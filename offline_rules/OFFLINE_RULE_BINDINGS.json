@@ -1,0 +1,41 @@
+{
+  "contract": "K0_MULTI_OFFLINE_RULE_BINDINGS_V1",
+  "mode": "OFFLINE_TEST_ONLY",
+  "production_enabled": false,
+  "publish_allowed": false,
+  "original_k0_read_only": true,
+  "missing_portal_binding_action": "BLOCK",
+  "shared_catalog": {
+    "path": "offline_rules/shared/RULE_CATALOG.json",
+    "git_blob_sha1": "0c66a8589eac6081bbcb54bb0a1eb34e2de0d6ee",
+    "contract": "K10_CENTRAL_RULE_CATALOG_V2",
+    "expected_hard_rules": 114,
+    "expected_all_rules": 121
+  },
+  "portals": {
+    "pferdeatelier": {
+      "state": "REFERENCE_ONLY_BLOCKED",
+      "values_path": "offline_rules/pferdeatelier/RULE_VALUES.json",
+      "values_git_blob_sha1": "ed5e058ffd76571b94c739dd1d85b482d24e4a65",
+      "article_types_approved": [],
+      "category_binding": null,
+      "wordpress_endpoint": null
+    },
+    "hobby_depot": {
+      "state": "NO_VALUES_BLOCKED",
+      "values_path": null,
+      "article_types_approved": [],
+      "category_binding": null,
+      "wordpress_endpoint": null
+    },
+    "hab_und_bewahr": {
+      "state": "NO_VALUES_BLOCKED",
+      "values_path": null,
+      "article_types_approved": [],
+      "category_binding": null,
+      "wordpress_endpoint": null
+    }
+  },
+  "hard_rule_weakening_allowed": false,
+  "implicit_values_fallback_allowed": false
+}
