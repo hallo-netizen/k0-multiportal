@@ -1,0 +1,94 @@
+{
+  "contract": "K0_MULTI_CANONICAL_RULE_AUDIT_V1",
+  "scope": "OFFLINE_RULE_DATA_ONLY",
+  "branch": "k0-offline-rule-bindings-20261027",
+  "canonical_catalog_blob": "0c66a8589eac6081bbcb54bb0a1eb34e2de0d6ee",
+  "canonical_values_blob": "ed5e058ffd76571b94c739dd1d85b482d24e4a65",
+  "checks": [
+    {
+      "name": "catalog_exact_original_blob",
+      "status": "PASS"
+    },
+    {
+      "name": "values_exact_original_blob",
+      "status": "PASS"
+    },
+    {
+      "name": "catalog_contract",
+      "status": "PASS"
+    },
+    {
+      "name": "values_contract",
+      "status": "PASS"
+    },
+    {
+      "name": "both_publish_disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "catalog_121",
+      "status": "PASS"
+    },
+    {
+      "name": "hard_114",
+      "status": "PASS"
+    },
+    {
+      "name": "targets_7",
+      "status": "PASS"
+    },
+    {
+      "name": "unique_rule_ids",
+      "status": "PASS"
+    },
+    {
+      "name": "all_rules_implemented",
+      "status": "PASS"
+    },
+    {
+      "name": "hard_rules_owned",
+      "status": "PASS"
+    },
+    {
+      "name": "manifest_no_implicit_fallback",
+      "status": "PASS"
+    },
+    {
+      "name": "manifest_rejects_hard_rule_weakening",
+      "status": "PASS"
+    },
+    {
+      "name": "manifest_disables_production",
+      "status": "PASS"
+    },
+    {
+      "name": "separate_three_portals",
+      "status": "PASS"
+    },
+    {
+      "name": "pferde_reference_only",
+      "status": "PASS"
+    },
+    {
+      "name": "hobby_no_pferde_values",
+      "status": "PASS"
+    },
+    {
+      "name": "hab_no_pferde_values",
+      "status": "PASS"
+    },
+    {
+      "name": "all_categories_unbound",
+      "status": "PASS"
+    },
+    {
+      "name": "all_article_types_unapproved",
+      "status": "PASS"
+    }
+  ],
+  "total": 20,
+  "passed": 20,
+  "production_ready": false,
+  "publish_allowed": false,
+  "status": "PASS_DATA_INTEGRITY_ONLY"
+}
