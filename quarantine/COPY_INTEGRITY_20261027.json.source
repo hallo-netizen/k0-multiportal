@@ -1,0 +1,251 @@
+{
+  "contract": "K0_MULTI_QUARANTINE_AUDIT_V1",
+  "source_repo": "hallo-netizen/affiliate-pferdeportal",
+  "source_commit": "cefe63b644d7b365dc61fccd76d6adc245de0fd1",
+  "destination_repo": "hallo-netizen/k0-multiportal",
+  "destination_tree_before_audit": "d3d20d32120a24eb71e1cb804f55304b6f4a4004",
+  "reference_files": 38,
+  "source_modules": 33,
+  "dependency_evidence": 5,
+  "byte_identical_to_git_blob": true,
+  "unapproved_active_files": 0,
+  "github_workflows_present": false,
+  "git_history_copied": false,
+  "production_assets_copied": false,
+  "excluded_binary_assets": [
+    "k0_canonical_assets/PPM_6.7.9.zip",
+    "k0_canonical_assets/PSERC_BINDING.zip"
+  ],
+  "production_allowed": false,
+  "status": "REFERENCE_COPY_COMPLETE_NOT_EXECUTABLE",
+  "files": [
+    {
+      "original_path": "FIELD_POLICY.json",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/FIELD_POLICY.json.source",
+      "source_blob_sha1": "35db39ff0260b7ab591b2c77ad922a9bc9c97984"
+    },
+    {
+      "original_path": "K0_GOAL_CONTRACT.json",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/K0_GOAL_CONTRACT.json.source",
+      "source_blob_sha1": "972bc099f370f936c2f6ad540e70743b989841a7"
+    },
+    {
+      "original_path": "K0_PORTAL_REGISTRY.json",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/K0_PORTAL_REGISTRY.json.source",
+      "source_blob_sha1": "9931184b10204c3878c860359de1d006e11f516d"
+    },
+    {
+      "original_path": "K0_PRODUCT_PROPERTY_STORE.json",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/K0_PRODUCT_PROPERTY_STORE.json.source",
+      "source_blob_sha1": "3687cdb477b0bf8abf28381bc2ade571504b2ea5"
+    },
+    {
+      "original_path": "RULE_CATALOG.json",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/RULE_CATALOG.json.source",
+      "source_blob_sha1": "0c66a8589eac6081bbcb54bb0a1eb34e2de0d6ee"
+    },
+    {
+      "original_path": "RULE_VALUES.json",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/RULE_VALUES.json.source",
+      "source_blob_sha1": "ed5e058ffd76571b94c739dd1d85b482d24e4a65"
+    },
+    {
+      "original_path": "engine/canonical_binding.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/canonical_binding.py.source",
+      "source_blob_sha1": "1127a27be6af62b23477db4a7c0d59551cc464c3"
+    },
+    {
+      "original_path": "engine/catalog_guard.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/catalog_guard.py.source",
+      "source_blob_sha1": "1b3fd78c3c1438fccf063dc4af0959785dbef04d"
+    },
+    {
+      "original_path": "engine/checkers.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/checkers.py.source",
+      "source_blob_sha1": "0c7bcec015080847c638636f0a81db17a42b2a05"
+    },
+    {
+      "original_path": "engine/core.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/core.py.source",
+      "source_blob_sha1": "81a8cf26369a0d51049102c7fc4c57968aac39ba"
+    },
+    {
+      "original_path": "engine/field_coverage.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/field_coverage.py.source",
+      "source_blob_sha1": "5b664ed81aa5d2dc6c2a26a532362a91752309a5"
+    },
+    {
+      "original_path": "engine/final_integrity.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/final_integrity.py.source",
+      "source_blob_sha1": "54f0aa9663db6e4b864565b088661f04c0d4b956"
+    },
+    {
+      "original_path": "engine/html_design.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/html_design.py.source",
+      "source_blob_sha1": "c4c703f3ccbbd426dab9003d54e80c5e9ea80212"
+    },
+    {
+      "original_path": "engine/isolation_guard.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/isolation_guard.py.source",
+      "source_blob_sha1": "a3f8ecbd39a98f97450b00e7e6af45477021eeb3"
+    },
+    {
+      "original_path": "engine/k0_full_rules.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/k0_full_rules.py.source",
+      "source_blob_sha1": "da82fbd6c40184db8e6ce9b59b8c9d1e328acc27"
+    },
+    {
+      "original_path": "engine/k0_portal_resolver.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/k0_portal_resolver.py.source",
+      "source_blob_sha1": "46b01e932a28bdd1b58a1cd39c12fb2f711d5e87"
+    },
+    {
+      "original_path": "engine/k0_product_property_research.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/k0_product_property_research.py.source",
+      "source_blob_sha1": "224bb8db8394228e7b30d283b35b81b2b664554e"
+    },
+    {
+      "original_path": "engine/k0_production_gate.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/k0_production_gate.py.source",
+      "source_blob_sha1": "d5ea708d89be09dd71c966548daf863d5828509b"
+    },
+    {
+      "original_path": "engine/k0_wordpress_export.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/k0_wordpress_export.py.source",
+      "source_blob_sha1": "8ce38ef9891483ec4982af8a79179829d15e5759"
+    },
+    {
+      "original_path": "engine/k0_writer_station.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/k0_writer_station.py.source",
+      "source_blob_sha1": "7c3ad1ead844c1126338b3556af804d69407ca08"
+    },
+    {
+      "original_path": "engine/lt68_external.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/lt68_external.py.source",
+      "source_blob_sha1": "3894394d12c30e35583b0fccd18e9473bc7f72ef"
+    },
+    {
+      "original_path": "engine/optimization_proof.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/optimization_proof.py.source",
+      "source_blob_sha1": "5919fa9dba8760c54bcd8b94264e748cfcade191"
+    },
+    {
+      "original_path": "engine/owner_guard.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/owner_guard.py.source",
+      "source_blob_sha1": "dbef0807ada732eac0e9c3af78b1aaf2dd042f09"
+    },
+    {
+      "original_path": "engine/package_adapters.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/package_adapters.py.source",
+      "source_blob_sha1": "4df73698cb8afcc61ab16a3e9f1dba791d4d50a7"
+    },
+    {
+      "original_path": "engine/ppm_parity_guard.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/ppm_parity_guard.py.source",
+      "source_blob_sha1": "bfe0f0261e9db7e93e265c00edf84b8aafcba144"
+    },
+    {
+      "original_path": "engine/preflight.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/preflight.py.source",
+      "source_blob_sha1": "e5d33a154254bb6cf9911d905aa20af3d7b230ab"
+    },
+    {
+      "original_path": "engine/production_entry.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/production_entry.py.source",
+      "source_blob_sha1": "5ca0a648efac71c07b725d2c4f61306c4721e5bd"
+    },
+    {
+      "original_path": "engine/real_proof.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/real_proof.py.source",
+      "source_blob_sha1": "facc783a117b96696243e568969140dd8f8ae3c9"
+    },
+    {
+      "original_path": "engine/receipt.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/receipt.py.source",
+      "source_blob_sha1": "cda39de0627e384015aab6cd3e88edcf6d764bcb"
+    },
+    {
+      "original_path": "engine/system_guard.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/system_guard.py.source",
+      "source_blob_sha1": "526d08f4b2c694cbdc5484dad2d48864c51868e7"
+    },
+    {
+      "original_path": "engine/wordpress_batch_export.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/wordpress_batch_export.py.source",
+      "source_blob_sha1": "adc58b04f7bc627c53992b6f4fb5a70ed01481e3"
+    },
+    {
+      "original_path": "engine/wordpress_export.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/wordpress_export.py.source",
+      "source_blob_sha1": "0ccf21198a812a12f52ff5654068fc0cf3abce43"
+    },
+    {
+      "original_path": "engine/writer_contract_guard.py",
+      "kind": "SOURCE",
+      "dest_path": "quarantine/k0_sources/engine/writer_contract_guard.py.source",
+      "source_blob_sha1": "4d60ed32baed87f6c3d67dca46bd8141e5a93ceb"
+    },
+    {
+      "original_path": "K9_BASELINE_REFERENCE.json",
+      "kind": "DEPENDENCY_EVIDENCE",
+      "dest_path": "quarantine/k0_dependencies/K9_BASELINE_REFERENCE.json.source",
+      "source_blob_sha1": "9054e2e329974816cd7cbad813f1cec5c70be3ff"
+    },
+    {
+      "original_path": "K10_GOAL_CONTRACT.json",
+      "kind": "DEPENDENCY_EVIDENCE",
+      "dest_path": "quarantine/k0_dependencies/K10_GOAL_CONTRACT.json.source",
+      "source_blob_sha1": "fc4d9a0be3e577dec4e91b5e34d2d79c04df75a1"
+    },
+    {
+      "original_path": "PPM_PARITY_MAP.json",
+      "kind": "DEPENDENCY_EVIDENCE",
+      "dest_path": "quarantine/k0_dependencies/PPM_PARITY_MAP.json.source",
+      "source_blob_sha1": "68e45889c849d62a935c0bc06bc8ac024d4806e7"
+    },
+    {
+      "original_path": "evidence/K9_RULE_FIELD_INVENTORY.json",
+      "kind": "DEPENDENCY_EVIDENCE",
+      "dest_path": "quarantine/k0_dependencies/evidence/K9_RULE_FIELD_INVENTORY.json.source",
+      "source_blob_sha1": "8167225cfb205950ef5bf6a73b4a79970a5d7dfc"
+    },
+    {
+      "original_path": "evidence/PPM679_EXACT_104_RULE_INVENTORY.json",
+      "kind": "DEPENDENCY_EVIDENCE",
+      "dest_path": "quarantine/k0_dependencies/evidence/PPM679_EXACT_104_RULE_INVENTORY.json.source",
+      "source_blob_sha1": "db8d0c41170ec9ad1f62d6cdf31e388f6b2243ba"
+    }
+  ]
+}
