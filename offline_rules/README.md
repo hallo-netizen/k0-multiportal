@@ -1,11 +1,22 @@
-# K0 Multiportal: zentraler Regelkatalog im Offline-Entwicklungsbranch
+# K0 Multiportal: zentraler Regelbestand – Offline-Entwicklung
 
-**Nicht produktiv. Kein Publizieren, keine externen Schnittstellen und kein Fallback.**
+**KEINE PRODUKTION. KEIN WORDPRESS. KEINE GITHUB-ACTIONS. KEIN FALLBACK.**
 
-- `shared/RULE_CATALOG.json` ist ein bytegenauer Originalkatalog mit **121 Regeln, davon 114 HARD**.
-- `pferdeatelier/RULE_VALUES.json` ist die bytegenaue ursprüngliche Wertetabelle **nur für Pferdeatelier**; ausdrücklich noch nicht zum produktiven Einsatz freigegeben.
-- `OFFLINE_RULE_BINDINGS.json` bindet die beiden Dateien an die Original-Prüfsummen und blockiert jede Veröffentlichung.
-- Für `hobby_depot` und `hab_und_bewahr` bestehen **keine freigegebenen eigenen Wertetabellen**. Die Anwendung hat dann zu stoppen, niemals Pferdeatelier-Regeln als Ersatz zu verwenden.
-- `RULE_DATA_AUDIT_20261027.json` hält den durchgeführten Vergleich mit den originalen Regeln fest (20 von 20 Datenprüfungen bestanden).
+## Geprüfte Originaldaten (Branch nur zur Entwicklung)
 
-Dieser Branch enthält keine GitHub Actions. Ein erfolgreiches Daten-Audit ist **keine** bestandene K0-Produktionskette. Die eigentliche Einbindung in die vollständige Schreibstation, die PPM/PSERC-Zuordnung und jede WordPress-Anbindung bleiben gesperrt.
+1. `shared/RULE_CATALOG.json`: 121 Regeln, 114 HARD insgesamt, davon 85 HARD für Artikel.
+2. `pferdeatelier/RULE_VALUES.json`: Originalregelwerte für Pferdeatelier, mit 4 Original-Beitragsarten: Beratung, FAQ, Pflege, Vergleich.
+3. `shared/FIELD_POLICY.json`: Original-Feldvorgaben.
+4. `shared/TEXTMACHINE_SCOPE_REFERENCE.json`: Originalvorgaben zur **einen zentralen Prüfung**; keine doppelte Prüfung bereits bestandener Artikelregeln.
+
+Diese vier Dateien wurden am 30.10.2026 unverändert mit ihren ursprünglichen Git-Blob-Prüfsummen verglichen. Die externe Datenprüfung beweist noch keinen vollständigen K0-Schreibprozess.
+
+`OFFLINE_RULE_BINDINGS.json` sperrt weiterhin alle Portale, Veröffentlichungen und produktiven Schnittstellen. Hobby Depot und Hab & Bewahr haben keine eigenen genehmigten Wertetabellen; **Pferdeatelier-Regeln sind kein Ersatz**.
+
+## Lokal geprüfter Übergang (V8)
+
+In der Offline-Werkbank ist `scripts/audit_rule_bindings.py` die **eine zentrale Regelprüfstelle**. Sie bindet alle vier unveränderten Quelldateien anhand ihrer Original-Prüfsummen. Unbekannte Beitragsarten, fehlende Quellen und fremde Portale werden blockiert. Dies ist eine Referenz-Regelbindung, **keine Schreib- oder Produktionsfreigabe**.
+
+Der unabhängige Artikel-/WordPress-Gesamtdurchlauf, die alten isolierten PPM-/PSERC-Pakete und die eigenen Fachregelwerte für Hobby Depot und Hab & Bewahr bleiben offen.
+
+**Status: Offline-Datenprüfung PASS; Produktionsfreigabe NO-GO.**
