@@ -1,0 +1,40 @@
+{
+  "contract": "K0_MULTI_OFFLINE_WRITER_INTEGRATION_V9",
+  "date": "2026-11-02",
+  "source_original_k0_commit": "cefe63b644d7b365dc61fccd76d6adc245de0fd1",
+  "status": "OFFLINE_PROBE_ONLY_NOT_PRODUCTION",
+  "canonical_sources": {
+    "rules": "0c66a8589eac6081bbcb54bb0a1eb34e2de0d6ee",
+    "values": "ed5e058ffd76571b94c739dd1d85b482d24e4a65",
+    "field_policy": "35db39ff0260b7ab591b2c77ad922a9bc9c97984",
+    "textmachine_scope": "08f1d37b040c15a411943fcdc1b612ab537f0b97"
+  },
+  "real_github_data_sha_checked": true,
+  "total_rules": 121,
+  "hard_rules": 114,
+  "article_hard_rules": 85,
+  "original_canonical_article_types": [
+    "Beratung",
+    "FAQ",
+    "Pflege",
+    "Vergleich"
+  ],
+  "local_offline_test_suite": {
+    "tests_passed": 177,
+    "real_canonical_data_in_local_zip": false,
+    "real_article_writer_quality_module": true,
+    "full_original_k0_writer_station_run": false,
+    "integrated_positive_tests_use_mocked_rule_data": true
+  },
+  "active_github_workflows": false,
+  "publish_allowed": false,
+  "production_ready": false,
+  "release": "NO_GO",
+  "critical_open_items": [
+    "Put four exact canonical files into runnable offline ZIP and repeat tests without mocks",
+    "Bring remaining original runtime modules into isolated executable copy",
+    "Prove real K0 article job (preflight, write, full rules, LT68, export) offline",
+    "Approve distinct per-portal categories and values; prevent cross portal fallback",
+    "Audit external PPM/PSERC packages in isolation before connecting any WordPress"
+  ]
+}
