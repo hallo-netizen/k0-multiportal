@@ -34,12 +34,12 @@ class AuthoringStationTests(unittest.TestCase):
             [j["rulebook_id"] for j in result["jobs"]],
             ["HAB_RATGEBER", "HAB_FAQ", "HAB_ANLEITUNG", "HAB_VERGLEICH", "HAB_ANLEITUNG"]
         )
-        for job in result["jobs"]:
+        for index, job in enumerate(result["jobs"]):
             self.assertEqual(job["rulebook"]["portal"], "hab_und_bewahr")
             self.assertEqual(len(job["rulebook"]["grundregeln_original_unveraendert"]["regelkatalog_vollkopie"]["rules"]), 117)
             self.assertEqual(job["rulebook"]["grundregeln_original_unveraendert"]["allgemeine_regelwerte_vollkopie"]["balance"]["hard_total_words_min"], 750)
             self.assertEqual(job["rulebook"]["grundregeln_original_unveraendert"]["allgemeine_regelwerte_vollkopie"]["balance"]["hard_total_words_max"], 900)
-            self.assertEqual(job["original_five_fields"]["article_type"], job["original_five_fields"]["article_type"])
+            self.assertEqual(job["original_five_fields"], saved["items"][index])
             self.assertIsNone(job["sources_from_verified_research"])
             self.assertFalse(job["publish_allowed"])
             self.assertEqual(job["external_footnote_selection"], [])
