@@ -1,0 +1,60 @@
+{
+  "contract": "KMULTI_PORTAL_ARTICLE_RULE_SOURCE_MAP_V1",
+  "portal_id": "hab_und_bewahr",
+  "status": "SOURCE_MAP_ONLY_NOT_REGISTERED_NOT_EXECUTABLE",
+  "owner": "K-MULTI zentrale technische Produktionsanbindung",
+  "source_rule_owner": "Hab & Bewahr Büro: getrennte verbindliche Regelbücher",
+  "article_types": [
+    {
+      "type_id": "HAB_FAQ",
+      "article_type": "FAQ",
+      "source_repo": "hallo-netizen/affiliate-pferdeportal",
+      "source_ref": "work/texterstellung-hobby-hab-arbeitskopien-20261116",
+      "source_path": "protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/BEITRAGSARTEN_HAB_V1/AUTARKE_REGELBUECHER_K0_STAND_20261119/10_FAQ.json",
+      "source_git_blob_sha": "32ad155befaeb8ceb36d8e529d17335277fc9c6f",
+      "quality_gate": "BLOCKED_NOT_READY"
+    },
+    {
+      "type_id": "HAB_RATGEBER",
+      "article_type": "Ratgeber & Wissen",
+      "source_repo": "hallo-netizen/affiliate-pferdeportal",
+      "source_ref": "work/texterstellung-hobby-hab-arbeitskopien-20261116",
+      "source_path": "protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/BEITRAGSARTEN_HAB_V1/AUTARKE_REGELBUECHER_K0_STAND_20261119/20_RATGEBER_WISSEN.json",
+      "source_git_blob_sha": "e1e18bb9a5bd90bf2a256555a3c4052aabed01a2",
+      "quality_gate": "BLOCKED_NOT_READY"
+    },
+    {
+      "type_id": "HAB_VERGLEICH",
+      "article_type": "Vergleich",
+      "source_repo": "hallo-netizen/affiliate-pferdeportal",
+      "source_ref": "work/texterstellung-hobby-hab-arbeitskopien-20261116",
+      "source_path": "protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/BEITRAGSARTEN_HAB_V1/AUTARKE_REGELBUECHER_K0_STAND_20261119/30_VERGLEICH.json",
+      "source_git_blob_sha": "295bbb5921e44820fe987c5edf95d08fc7160754",
+      "quality_gate": "BLOCKED_NOT_READY"
+    },
+    {
+      "type_id": "HAB_ANLEITUNG",
+      "article_type": "Anleitung & Checkliste",
+      "source_repo": "hallo-netizen/affiliate-pferdeportal",
+      "source_ref": "work/texterstellung-hobby-hab-arbeitskopien-20261116",
+      "source_path": "protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/BEITRAGSARTEN_HAB_V1/AUTARKE_REGELBUECHER_K0_STAND_20261119/40_ANLEITUNG_CHECKLISTE.json",
+      "source_git_blob_sha": "c6fc3f18e3af52727644fb81f873a32af30fb7cc",
+      "quality_gate": "BLOCKED_NOT_READY"
+    },
+    {
+      "type_id": "HAB_BERICHT",
+      "article_type": "Bericht & Praxisfall",
+      "source_repo": "hallo-netizen/affiliate-pferdeportal",
+      "source_ref": "work/texterstellung-hobby-hab-arbeitskopien-20261116",
+      "source_path": "protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/BEITRAGSARTEN_HAB_V1/AUTARKE_REGELBUECHER_K0_STAND_20261119/50_BERICHT_PRAXISFALL.json",
+      "source_git_blob_sha": "428e993c8c3828026cd6c4a516fcab77cbf22f8f",
+      "quality_gate": "BLOCKED_NOT_READY"
+    }
+  ],
+  "expected_rules_count": 5,
+  "identity_policy": "Nur exakt gebundene Portal-ID und vorher festgelegter Artikeltyp; unbekannt oder abweichend => BLOCK. Keine fremden Portalregeln und kein Fallback.",
+  "no_workflow_modification": true,
+  "notes": "Zuordnungsdatei allein startet nichts und aktiviert keine Runtime. Die neue Produktionsmaschine ist im geprüften Offlinezweig noch nicht vollständig lauffähig; Hab-Typen sind Fachentwürfe. Vor Aktivierung alle Regeln fachlich abnehmen, externe Behördenlinks als optionales Hab-Thema umsetzen, genaue Portalerkennung und Writer-E2E nachweisen.",
+  "optional_hab_external_links_decision": "Freiwillige amtliche Verweise am Artikelende, nur bei Zusatznutzen, ausschließlich vorab verifizierte staatliche Websites, rel=nofollow; no link = valid; technisch noch nicht aktiv.",
+  "central_single_owner": "Nur K-Multi integriert; Hab ändert fachliche Regelbücher; kein paralleler Workflow-Umbau durch zwei Chats"
+}
