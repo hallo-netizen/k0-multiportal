@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-19",
+  "subject": "K-Multi: gemeinsamer Fakten-/Quellenbeleg vor Textweiche",
+  "contract": "KMULTI_SHARED_FACT_RESEARCH_OFFLINE_QA_V1",
+  "source": "offline_writer_dev/kmulti_shared_research_evidence.py",
+  "source_git_blob": "03db61ef846f04b484e3e44a7a2e6aa73dece4df",
+  "tests": "offline_writer_dev/test_kmulti_shared_research_evidence.py",
+  "tests_git_blob": "82316fcac1fe544be46237e0a943d347cbd2e27d",
+  "local_execution": "Python unittest; exakt identische Git-Blob-Pruefsummen von Programm und Tests vorher nachgerechnet; 8 PASS, 0 FAIL",
+  "cases": [
+    "gleicher Quellennachweis für zwei thematisch verschiedene Keywords, Abruf einmal",
+    "fehlender Quellenabruf gesperrt",
+    "leere Fakten gesperrt",
+    "Beleg fehlt im Originaltext gesperrt",
+    "Selbstbeleg gesperrt",
+    "unverschluesselte HTTP-Quelle gesperrt",
+    "falscher Recherchestatus gesperrt",
+    "fehlende Rechercheposition gesperrt"
+  ],
+  "concept": "Ein gemeinsames portalneutrales Recherchegleis, erst danach Text-Weiche. Keine zweite Redaktion-/Artikelartentscheidung.",
+  "limit": "Die Tests verwenden eine synthetische, als Beispiel markierte Website und einen lokalen Fake-Quellenabruf. Sie beweisen nur den Code zur Belegprüfung, KEINE echte Recherche, keine realen Webseiten, keine Quellenqualitaetsfreigabe, keinen fertigen Artikel.",
+  "next": "Zuverlaessigen echten Quellenabruf und einheitliche autoritative Quellenfreigabe in genau dieser Recherchestelle anschliessen; dann echten Faktenlauf mit überprüften Originalquellen; erst danach Schreib-Weiche freigeben.",
+  "unmodified": [
+    "K0 Original",
+    "K-Multi Quarantaene und globale Offline-Bindung",
+    "WordPress-Plugins",
+    "WordPress-Daten",
+    "Hab-Regelbuch"
+  ]
+}
