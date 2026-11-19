@@ -1,0 +1,129 @@
+{
+  "contract": "K0_CURRENT_STATE_V1",
+  "role": "SOLE_CURRENT_AUTHORITY",
+  "concept": "K0",
+  "branch": "konzept0-portal-neutral-20261002",
+  "status": "READY_FOR_FRESH_K0_START",
+  "first_open_blocker": null,
+  "next_action": "K0:start",
+  "work_binding": {
+    "start_command": "K0:start",
+    "start_ref": "K0_START_HERE.md",
+    "goal_ref": "K0_GOAL_CONTRACT.json",
+    "canonical_route": [
+      "PSERC_TEXTMACHINE_METADATA_BATCH_V2_EXACT_FIVE_FIELDS",
+      "K0_AUTHORING_CONTEXT_V1_TEXT_FREE_WITH_COMPLETE_RULE_CONTEXT",
+      "FULL_CANONICAL_RULE_BUNDLE_BOUND_BEFORE_WRITER",
+      "K0_WRITER_JOB_V1_IMMUTABLE",
+      "K0_WRITER_DRAFT_V1_ONLY_TEXT_INGRESS",
+      "K0_WRITER_SEAL_V1_WITH_FULL_RULE_PROVENANCE",
+      "ALL_HARD_ARTICLE_RULES_PRE_LT68",
+      "LANGUAGETOOL_6_8",
+      "ALL_HARD_ARTICLE_RULES_FINAL",
+      "CANONICAL_ARTICLE_ID_FROM_PPM679_REGISTRY",
+      "SYSTEM4_WORDPRESS_HANDOFF_V1_CANONICAL_STRUCTURE"
+    ],
+    "direct_article_package_start_allowed": false,
+    "writer_self_stamping_allowed": false,
+    "alternate_route_allowed": false,
+    "quality_reduction_allowed": false,
+    "performance_regression_allowed": false,
+    "publish_allowed": false,
+    "public_start_router_ref": "main:K0_START_HERE.md",
+    "current_authority_ref": "konzept0-portal-neutral-20261002:K0_CURRENT_STATE.json",
+    "do_not_touch": [
+      "WRITER_CONTENT_RULES_EXCEPT_EXISTING_LINK_DISTRIBUTION_LOCK",
+      "TABLE_LOGIC",
+      "ARTICLE_TYPES",
+      "LANGUAGETOOL_6_8",
+      "PPM_6_7_9",
+      "WORDPRESS_HANDOFF_CONTRACT",
+      "CANONICAL_ID_BINDING",
+      "PUBLISH_SAFETY",
+      "OTHER_PLUGINS_OR_DESIGN_AREAS"
+    ],
+    "start_mechanism": {
+      "type": "EXISTING_GITHUB_FILE_TRIGGER_FOR_CURRENT_UPLOAD",
+      "assignment_authority": "CURRENT_VALID_UPLOAD_ONLY",
+      "process_every_current_upload_entry": true,
+      "fixed_upload_item_limit": false,
+      "per_item_run_required": true,
+      "trigger_workflow": ".github/workflows/k0-authoring-context.yml",
+      "writer_core_mode": "UNCHANGED_SINGLE_ITEM",
+      "final_reassembly": "engine/wordpress_batch_export.py",
+      "final_order": "ORIGINAL_UPLOAD_ORDER",
+      "workflow_dispatch_required": false,
+      "after_each_intake": "RESEARCH_THEN_WRITE_AUTHORING_CONTEXT_IN_SAME_RUN",
+      "prior_state_may_assign_or_block_current_upload": false,
+      "resume_identical_current_intake_at_first_missing_artifact": true
+    }
+  },
+  "wordpress_export": {
+    "contract": "SYSTEM4_WORDPRESS_HANDOFF_V1",
+    "article_id_rule": "canonical article:[0-9a-f]{24} from PPM 6.7.9 registry",
+    "plan_slot_rule": "SHA256(\"pserc-plan-slot-v2|\" + article_id)",
+    "production_context_fields": [
+      "fact_pack",
+      "production_plan_item"
+    ],
+    "production_plan_item_requires": [
+      "canonical_article_id",
+      "article_type",
+      "target_keyword",
+      "topic",
+      "canonical_article",
+      "quality_binding",
+      "runtime_order"
+    ],
+    "live_wordpress_category_binding_required": true,
+    "compact_pferde_import_contract_forbidden": true,
+    "article_id_equals_plan_slot_forbidden": true,
+    "publish_allowed": false
+  },
+  "full_rule_chain": {
+    "rule_sources": [
+      "RULE_CATALOG.json",
+      "RULE_VALUES.json",
+      "FIELD_POLICY.json",
+      "TEXTMACHINE_SCOPE_REFERENCE.json"
+    ],
+    "article_hard_rule_count": 81,
+    "pre_lt68_hard_rule_count": 80,
+    "final_hard_rule_count": 81,
+    "complete_rules_bound_before_writer": true,
+    "writer_job_contains_complete_rule_bundle": true,
+    "writer_job_contains_complete_article_rule_context": true,
+    "final_wordpress_export_requires_full_rule_pass": true,
+    "ppm679_parity_is_not_article_quality_pass": true,
+    "required_regression_proofs": {
+      "missing_internal_links": "BLOCK",
+      "missing_required_list": "BLOCK",
+      "missing_post_table_summary": "BLOCK",
+      "valid_complete_article": "PASS"
+    },
+    "owner_single_decision_20261110": "SEARCH_INTENT_TITLE_KEYWORD_ARTICLE_TYPE_CATEGORY_DECIDED_UPSTREAM_ONCE; K0_VERIFIES_UNCHANGED_BINDING_AND_WRITTEN_ARTICLE_ONLY"
+  },
+  "link_distribution": {
+    "rule": "EXACTLY_3_INTERNAL_LINKS; parent_category + semantic_related in distinct main-text blocks, further_information in further_information only; each target must be authoritative existing C-category or published C-article, and each visible link text must be the exact official WordPress C name/title; the writer makes surrounding German prose grammatical; original links.bound_pairs_exact returns mismatches to same writer job without creating a second checker. semantic_related and further_information MUST match the current article's specific topic according to the existing pre-writer target resolution; broad or unrelated fallback destinations are forbidden, even if published and link-count correct.",
+    "canonical_names_bound_pre_writer": true,
+    "single_checker_rule_id": "links.bound_pairs_exact",
+    "repair_owner": "SAME_K0_WRITER_JOB",
+    "topic_match_owner": "EXISTING_PRE_WRITER_C_TARGET_RESOLUTION"
+  },
+  "old_chat_or_archive_authority": false,
+  "publish_allowed": false,
+  "wordpress_k0_ingress": {
+    "accepted_package_contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "original_batch_key": "k0_intake",
+    "original_receipt_key": "word_press_order_receipt",
+    "receipt_contract": "WP_K0_SOURCE_RECEIPT_V1",
+    "existing_unpacker": "engine.k0_wp_upload",
+    "existing_k0_proof_slot": "PSERC_SOURCE_MANIFEST.json",
+    "existing_owner_binder": "engine.k0_seo_owner_binding.inspect",
+    "old_pserc_source_export_additionally_required": false,
+    "metadata_redecision_allowed": false,
+    "no_extra_user_upload": true,
+    "same_writer_and_quality_rules": true,
+    "downstream_route_unchanged": true
+  }
+}
