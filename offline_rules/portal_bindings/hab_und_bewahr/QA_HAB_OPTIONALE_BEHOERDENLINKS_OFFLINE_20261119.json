@@ -1,0 +1,58 @@
+{
+  "datum": "2026-11-19",
+  "status": "OFFLINE_ONLY_NOT_WRITER_E2E",
+  "component": "Hab optionale amtliche Informations-Fußnote",
+  "program_git_blob_sha": "79c2dad61b777226b0673c5ec7be0b03544d7dbd",
+  "test_git_blob_sha": "60b14fec9b6a495cc793cb3132de190f9d3b24fa",
+  "whitelist_git_blob_sha": "3cde7166aa2b8eb13699caa3fb70da2afed283ea",
+  "tests_real_executed": 9,
+  "tests_passed": 9,
+  "tests_failed": 0,
+  "tests_command": "python -m unittest -v test_hab_official_links.py",
+  "test_execution_scope": "isolated Python 3 tests with local exact SHA-identical GitHub source and test blobs; not a K-Multi writer test",
+  "test_cases": [
+    "no link -> empty output",
+    "approved government source with rel=nofollow",
+    "two approved sources -> only one note",
+    "non-government source ID, free URLs blocked",
+    "non-list selection blocked",
+    "duplicate source ID blocked",
+    "all known list entries have canonical HTTPS roots",
+    "tampered government whitelist detected and blocked",
+    "malformed source object blocked"
+  ],
+  "editorial_authority": "User explicitly authorized only voluntary topic-useful government references; no compulsory citations, root websites okay, all rel=nofollow",
+  "official_sources": [
+    {
+      "id": "bundesrecht",
+      "owner": "Bundesministerium der Justiz und Bundesamt für Justiz",
+      "proof": "https://www.gesetze-im-internet.de/impressum.html"
+    },
+    {
+      "id": "polizei_praevention",
+      "owner": "Polizeiliche Kriminalprävention der Länder und des Bundes",
+      "proof": "https://www.polizei-beratung.de/ueber-uns"
+    },
+    {
+      "id": "bund_datenschutz",
+      "owner": "Bundesbeauftragter für den Datenschutz",
+      "proof": "https://www.bfdi.bund.de/"
+    },
+    {
+      "id": "bsi",
+      "owner": "Bundesamt für Sicherheit in der Informationstechnik",
+      "proof": "https://www.bsi.bund.de/"
+    }
+  ],
+  "no_writer_activation": true,
+  "no_new_checker_stage": true,
+  "no_wordpress_plugins_modified": true,
+  "existing_workflow_files_changed": 0,
+  "old_global_binding_production_enabled": false,
+  "known_open_points": [
+    "K-Multi writer entrypoint not available as executable in either repo branch",
+    "Hab article type Bericht & Praxisfall not available in current plugin, Journal draft is NOT_CONFIGURED",
+    "No actual WP imported draft test",
+    "No proof URLs remain unchanged forever; reverify official source at later substantive updates"
+  ]
+}

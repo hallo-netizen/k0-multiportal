@@ -1,3 +1,17 @@
+# 19.11.2026 – AMTLICHE FUSSNOTENLINKS OFFLINE TECHNISCH VORBEREITET
+
+**Abgeschlossen:** Eine streng begrenzte, fachlich geprüfte Liste mit vier nachgewiesenen staatlichen Einrichtungen/amtlichen Angeboten (`HAB_APPROVED_STATE_LINKS.json`) und `hab_official_links.py` als **eine** optionale Ausgabe-Funktion. Sie akzeptiert ausschließlich die vier geprüften Quellkennungen, erzeugt bei keiner Auswahl exakt **keine** Fußnote, setzt bei Linkausgabe stets `rel="nofollow"` und blockiert fremde Ziele. Die Liste ist gegen unbemerkte Veränderungen abgesichert, keine externen freien URLs aus dem Text werden angenommen.
+
+**Echt lokal ausgeführt:** 9/9 isolierte Python-Tests PASS, einschließlich einer absichtlich manipulierten Website-Liste, fremder Adressen, fehlendem Link, mehreren zulässigen Links und zwingendem nofollow. Die ausgeführten Quell-/Testdateien sind per Git-Blob-Prüfsumme nachweislich exakt identisch mit der hier gespeicherten Fassung (Programm `79c2dad61b777226b0673c5ec7be0b03544d7dbd`, Test `60b14fec9b6a495cc793cb3132de190f9d3b24fa`). **Keine zusätzliche Prüfstation**; nur optionale Ausgabefunktion, bislang nicht in Writer eingehängt.
+
+**Wichtige technische Bestandsprüfung:** Das K-Multi-Repository hat in beiden vorhandenen Zweigen **noch keinen ausführbaren vollständigen Schreibablauf**; es enthält archivierte .source-Referenzen und getrennte Offline-Konfigurationen. Die Quarantänequellen dürfen nicht als produktiver Writer genutzt werden. Der bestehende Hab-Pluginstand `0.4.31.6` hat zwar eine Journal/Erweiterungs-Vorbereitung, deren Manifest leer und deren Laufzeit ausdrücklich `NOT_CONFIGURED` ist; Bericht/Praxisfall wird deshalb nicht still als Journal oder Beratung ausgegeben. Erst zusammen mit dem tatsächlich freigegebenen neuen Writer darf die minimale Ausgabestelle angeschlossen werden.
+
+**Produktionsgrenze:** Es gibt keinen nachgewiesenen echten K-Multi-Artikel, keine echte Sprachprüfung und keine neue WordPress-Importdatei. Ein Link im Test-HTML ist kein verifizierter WordPress-Import. Originaler Produktionsworkflow, Plugin, originale textliche Hab-Regeln und globale K-Multi-Bindung unverändert.
+
+**Nächster konkreter Schritt:** Vollständige, isolierte **neue K-Multi-Writer-Runtime** mit wirklicher Aufrufstelle/Tests bereitstellen; an bestehende Hab-Fünffeld-Brücke und optionalen Amtslink-Ausgeber anschließen, keine neue Textentscheidung. Bericht erst nach nachgewiesener Magazin-Taxonomie/Artfreigabe, anschließend echte Artikel und WP-Entwurfsimport. Keine neuen Plugins im Klein-Klein.
+
+---
+
 # AKTUELLER STAND – HAB-FUENFFELD-UEBERGABE NACHGEWIESEN (19.11.2026)
 
 **Erledigt:** Echtes unverändertes Hab-Plugin `0.4.31.6` erneut lokal geladen und dessen Original-Übergabe-/Rückgabe-Prüfungen **31/31 bestanden**. Einen aus Original-PHP erzeugten Fünffelder-Export ausschließlich **offline** mit den getrennten Hab-Regelbüchern verbunden: Beratung → Ratgeber/Wissen, FAQ → FAQ, Vergleich → Vergleich, Anleitung/Pflege → Anleitung & Checkliste (die ursprünglichen Typnamen bleiben unverändert). **8/8** positive/negative lokale Bridge-Tests; keine zusätzlichen Exportfelder und kein Workflowumbau.
