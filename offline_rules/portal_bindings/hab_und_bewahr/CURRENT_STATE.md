@@ -1,3 +1,15 @@
+# STAND 19.11.2026 – GEMEINSAME FAKTENBELEG-VERARBEITUNG ALS K-MULTI-BAUSTEIN
+
+**Schritt 8 abgeschlossen (nur Offline-Code):** Eigenständige portalneutrale Quellen-/Faktenbelegverarbeitung mit nachgeprüfter Abgleichfunktion. Sie nimmt alle Artikel unabhängig vom Portal gleich entgegen, sieht keine eigenen Beitragsregelbücher und gibt weiterhin `writer_can_run=false` aus. Der erste Textregel-Weichenaufruf bleibt gesperrt.
+
+**Nachweis:** `offline_writer_dev/SCHRITT_8_RECHERCHE_NACHWEIS_20261119.md` und `offline_writer_dev/QA_SHARED_RESEARCH_OFFLINE_20261119.json`. Lokaler Unit-Test: **8 von 8 bestanden** mit synthetischem Quellenabruf; genau dieselben Python-Dateien/Tests liegen mit nachgeprüfter Git-Blob-Prüfsumme im K-Multi-Büro.
+
+**Wichtig:** Der Rückgriff auf die echten amtlichen Originaltexte über eine geprüfte Quellenabruf-Stelle steht noch aus. **Keine** echte Internetrecherche, echte Quellenqualitätsfreigabe oder WordPress-/Artikel-Fertigstellung behaupten. Keine Änderungen an K0, WordPress, Plugins und bestehenden Prod-Bindungen.
+
+**Nächster Arbeitsschritt:** Den tatsächlichen Quellenabruf an **diese eine gemeinsame Stelle** binden und mit einem realen, belegten Faktensatz testen; danach erst die bereits vorhandenen eigenständigen Hab-Schreibregeln. Keine zweite Rechercheweiche und kein selbst erfundenes Quellenzeugnis.
+
+---
+
 # WICHTIG – AKTUELLER K-MULTI-HAB-STAND 19.11.2026 (gilt vor älteren Abschnitten)
 
 Der **verbindliche Zielvertrag samt Originalquellen ist nachgewiesen überprüft**: `offline_writer_dev/ZIELVERTRAG_KONZEPT_ABGLEICH_20261119.md`. Fehler frühere Hab-Regelbuchwahl vor Faktenrecherche identifiziert und **in der separaten K-Multi-Schreiberentwicklung korrigiert**.
