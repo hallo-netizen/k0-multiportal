@@ -25,7 +25,7 @@ def stable_digest(value):
         separators=(",", ":"), sort_keys=True).encode("utf-8")).hexdigest()
 
 
-def bind_hab_batch(batch, *, root=None):
+def bind_hab_batch(batch, *, root=None, include_rulebooks=False):
     """Route unmodified existing five-field batch; return OFFLINE binding receipts.
 
     The historical category snapshot is an offline test gate, NEVER live authority.
@@ -83,6 +83,8 @@ def bind_hab_batch(batch, *, root=None):
             "source_batch_sha256": supplied_hash,
             "status": "OFFLINE_RULEBOOK_RESOLVED_NOT_WRITER_READY",
         })
+        if include_rulebooks:
+            receipts[-1]["rulebook"] = book  # Already selected and integrity-checked above; no second decision.
     return {"contract": "KMULTI_HAB_OFFLINE_RULEBOOK_HANDOFF_V1",
             "status": "OFFLINE_ONLY_NO_WORDPRESS_WRITES", "bindings": receipts,
             "input_unchanged": True, "writer_ready": False,
