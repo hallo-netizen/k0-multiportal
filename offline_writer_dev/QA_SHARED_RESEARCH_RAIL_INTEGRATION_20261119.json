@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-19",
+  "contract": "KMULTI_ONE_SHARED_RESEARCH_RAIL_INTEGRATION_QA_V1",
+  "ref_commit_before_tests": "4929564c79d338e84a7217e5f62ff05ebe7ab1e0",
+  "source_shared_entry": "offline_writer_dev/kmulti_common_research_entry.py",
+  "source_shared_entry_sha": "626b3fce7e3fa8b1cb6fe52a576b6503c024c963",
+  "source_fact_owner": "offline_writer_dev/kmulti_shared_research_evidence.py",
+  "source_fact_owner_sha": "03db61ef846f04b484e3e44a7a2e6aa73dece4df",
+  "test_files": [
+    "offline_writer_dev/test_kmulti_rail_integration.py",
+    "offline_writer_dev/test_kmulti_shared_research_evidence.py"
+  ],
+  "test_blobs": [
+    "220cd9ca242f3348f7702f7dfecf5daece998558",
+    "82316fcac1fe544be46237e0a943d347cbd2e27d"
+  ],
+  "local_python": "python -m unittest -v test_kmulti_rail_integration.py test_kmulti_shared_research_evidence.py",
+  "tested_and_passed": 12,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    "Zwei sachlich verschiedene Themen durchlaufen identisches generisches Recherchegleis; URL nur einmal abgerufen",
+    "Keine Textregeln/Artentscheidung im Rechercheteil; Daten des Inputs bleiben unverändert",
+    "Manipulierter Original-Fünffelderauftrag wird blockiert",
+    "Ohne echte Source-Callback-Verbindung keine fälschliche Quelle als erfolgreich markiert",
+    "Fehlende Quelle/Originaltext/Beleg führen zu Sperre",
+    "Textweiche/Writer/WordPress bleiben deaktiviert"
+  ],
+  "limitations": "Alle Quellenauszüge in den 12 Tests stammen aus einem absichtlich synthetischen Callback, kein echter Netzwerkabruf, keine amtliche Quellenqualitätsprüfung; folglich keine authentische Faktenrecherche-Freigabe. Die Quelle example.gov ist nur eine Demo, keine geprüfte Seite.",
+  "contract_checked_first": "offline_writer_dev/ZIELVERTRAG_KONZEPT_ABGLEICH_20261119.md",
+  "further_work": "Originalquelle tatsächlich vertrauenswürdig abrufen und prüfen; dann für alle Portale ein gemeinsamer Recherchelauf, erst danach Textregelweiche."
+}
