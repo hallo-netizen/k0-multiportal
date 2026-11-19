@@ -1,3 +1,21 @@
+# KORREKTUR 19.11.2026 – ERNEUTER ORIGINAL-ABGLEICH / NÄCHSTER SCHRITT
+
+**Zielvertrag Original** geprüft: `hallo-netizen/affiliate-pferdeportal`, `work/texterstellung-hobby-hab-arbeitskopien-20261116`, `protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/ZIELVERTRAG_UNIVERSELLE_TEXTERSTELLUNG_20261118.md`, Git-Blob `792c4b24e23081a1a59a62a82971e805c7a03cd7`, insbesondere R1 (bestehende einmalige Recherche), R4 (einmalige Artikelartentscheidung), R9 (echte durchgängige QA) und R10 (kein Plugin für Kleinigkeiten).
+
+**Neuer Produktionsvertrag Original** geprüft: `.../BEITRAGSARTEN_HAB_V1/100_NEUER_PRODUKTIONSLAUF_PORTALEIGENE_REGELN_VERBINDLICH_20261119.md`, Git-Blob `f76242ab87635efd62175eb065ed2a5c75104bf7`. Verpflichtend: einheitliche Recherche und **erst danach** eigene Portal-/Beitragsregelwerke; keine zusätzliche Entscheidung, keine K0-Änderung.
+
+**Originale Recherchegrenze nachgewiesen**: `.../MINIMAL_0431_ORIGINAL_RECHERCHE_GRENZE_20261118.md`, Blob `daa16908d876eaddf90b8bcd295ce411d48e9c0e`. Die Recherche/Originalfunktionen sind bereits vorhanden; keine Ersatz-Recherche erfinden. `.../ORIGINAL_RECHERCHE_SEMANTIK_30_TESTS_OHNE_UMBAU_20261118.md`, Blob `948139cbb666db2b6330545d5c7368adb8d22747`: bestehende Semantik nicht mit Fake-Artikeltypen umgehen. Bestehende Fünffelder-Übergabe im Hab-Plugin 0.4.31.6 mit 31/31 dokumentierten Tests, Git-Blob `c30778affe03683797c92fbc06154c481f3e4d49`.
+
+**Original-Recherche-Ausgabe als REFERENZ gelesen, KEIN K0-Eingriff:** Branch `konzept0-portal-neutral-20261002`, `engine/production_entry.py` nutzt `RESEARCH.json` mit Vertrag `K10_REAL_RESEARCH_V1`; `engine/k0_writer_station.py` benötigt die vorhandenen Recherche-/Faktenfelder in `AUTHORING_CONTEXT.json` und `production_context.fact_pack`. Dies beweist die vorhandenen Daten-/Vertragsfelder, aber nicht automatisch, dass der neue K-Multi-Writer bereits einen fertigen Live-Rechercheadapter hat.
+
+**Befund an der eigenen K-Multi-Arbeit:** Die nachträglich angelegten `offline_writer_dev/kmulti_shared_research_evidence.py` und seine Tests waren ein redundanter eigener Quellenprüfversuch. Dessen synthetische 8-/12-Testläufe **ersetzen keine bestehende Original-Recherche** und sind **keine Grundlage für die Produktionsfreigabe**. Keine weitere Erweiterung der eigenen Recherche-/Quellenprüfungen.
+
+**Einziger jetzt zulässiger technischer Arbeitsschritt:** Den tatsächlichen vorhandenen Recherche-Ergebnisvertrag und die Fünffelderidentität **einmalig am Übergang** zum neuen K-Multi-Writersystem anschließen, ohne Recherche neu zu implementieren. Alte Zusatz-Quellenprüfmodule aus dem aktiven neuen Aufrufweg heraushalten; genau danach **eine** Weiche zu den portaleigenen, vollständigen Beitragsregeln. End-to-End-Regel-/Sprach-/WP-Entwurf nachweisen; kein Vorab-GO.
+
+**Wichtig:** Heute mit dieser Korrektur **nur das Protokoll geändert**, keine Python-/Plugin-Originaldatei und keine K0-Funktion. K-Multi-Offlineproduktion bleibt gesperrt.
+
+---
+
 # AKTUELLER STAND 19.11.2026 – GEMEINSAME RECHERCHE ANGESCHLOSSEN (nur offline)
 
 **Zielvertrag:** Siehe `offline_writer_dev/ZIELVERTRAG_KONZEPT_ABGLEICH_20261119.md`. Ein gemeinsamer faktenbasierter Rechercheweg für alle Portale, erste Weiche zu den eigenen Textregelbüchern erst danach.
