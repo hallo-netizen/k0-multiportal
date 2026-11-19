@@ -1,3 +1,15 @@
+# STAND 19.11.2026 – GEMEINSAME FAKTENBELEG-VERARBEITUNG ALS K-MULTI-BAUSTEIN
+
+**Schritt 8 abgeschlossen (nur Offline-Code):** Eigenständige portalneutrale Quellen-/Faktenbelegverarbeitung mit nachgeprüfter Abgleichfunktion. Sie nimmt alle Artikel unabhängig vom Portal gleich entgegen, sieht keine eigenen Beitragsregelbücher und gibt weiterhin `writer_can_run=false` aus. Der erste Textregel-Weichenaufruf bleibt gesperrt.
+
+**Nachweis:** `offline_writer_dev/SCHRITT_8_RECHERCHE_NACHWEIS_20261119.md` und `offline_writer_dev/QA_SHARED_RESEARCH_OFFLINE_20261119.json`. Lokaler Unit-Test: **8 von 8 bestanden** mit synthetischem Quellenabruf; genau dieselben Python-Dateien/Tests liegen mit nachgeprüfter Git-Blob-Prüfsumme im K-Multi-Büro.
+
+**Wichtig:** Der Rückgriff auf die echten amtlichen Originaltexte über eine geprüfte Quellenabruf-Stelle steht noch aus. **Keine** echte Internetrecherche, echte Quellenqualitätsfreigabe oder WordPress-/Artikel-Fertigstellung behaupten. Keine Änderungen an K0, WordPress, Plugins und bestehenden Prod-Bindungen.
+
+**Nächster Arbeitsschritt:** Den tatsächlichen Quellenabruf an **diese eine gemeinsame Stelle** binden und mit einem realen, belegten Faktensatz testen; danach erst die bereits vorhandenen eigenständigen Hab-Schreibregeln. Keine zweite Rechercheweiche und kein selbst erfundenes Quellenzeugnis.
+
+---
+
 # AKTUELLER FORTSCHRITT – 19.11.2026, K-Multi-Schreiber
 
 **Schritt 4 – Zielvertrag/Konzept vor dem Umbau vollständig gelesen und nachgewiesen:** `offline_writer_dev/ZIELVERTRAG_KONZEPT_ABGLEICH_20261119.md`, zuerst gespeichert als Commit `2a4aafe718254c434d9f426b264a6daff0f12834`. Volltext-Zielvertrag und separater Hab-Neuproduktionsvertrag, Grundkonzept der neuen K-Multi-Ablage und realer Ist-Code gegeneinander tabellarisch abgeglichen. **Verbindlich: ein gemeinsamer Rechercheablauf; erst danach die erste Textregeln-Weiche.** Früherer Vorab-Eintritt in Hab-Regeln wurde als Vertragsverstoß benannt.
