@@ -1,3 +1,15 @@
+# NACHPRÜFUNG 19.11.2026 – ISOLIERTE HAB-REGELWAHL ERSTELLT
+
+**Status für Folgechats:** Fünf eigenständige Hab-Beitragsregelbücher sind im K-Multi-Büro als **unveränderte lokale Kopien** abgelegt. Die eigene, unabhängig nutzbare Auswahl `offline_rule_selector.py` bindet exakt **Portal + Beitragsart** und sperrt fremde Portale, unbekannte Typen, manipulierte Quellen und die vorzeitige Übergabe an einen Writer. **Noch kein Aufruf aus einem echten neuen Schreibworkflow!** `OFFLINE_RULE_BINDINGS.json` weiterhin bewusst NO_VALUES_BLOCKED.
+
+**Technisch geprüft:** 5 positive und 4 negative isolierte Auswahltests an synthetischen Testdaten PASS; zusätzlich 5/5 tatsächlich im GitHub-Büro gespeicherte Fachregelkopien mit unveränderten Git-Dateiprüfsummen PASS. Keine alte Datei außerhalb dieses Ordners, kein Plugin, kein WordPress und keine Textregel verändert. **Prüfbeleg:** `QA_OFFLINE_BINDING_20261119.json`.
+
+**Fachlicher Status:** Fünf Beitragsarten existieren, aber einzelne Hab-spezifische Regeln und drei Typabgrenzungen sind noch fachlich offen. Freiwillige, ausschließlich staatliche Fußnotenlinks mit `nofollow` sind besprochen, im Writer noch nicht aktiv. Originaltextlänge 750–900 Wörter bleibt unverändert.
+
+**Nächste Arbeit in beliebigem Chat:** Das echte Einsprungmodul des *neuen* K-Multi-Writers identifizieren und nur dort den einen vorhandenen Regelwähler anschließen; keine neue Textentscheidung, keine neuen Prüfstationen, kein Umbau des übrigen Workflows. Dann End-to-End-Artikelauftrag und Test-WordPress-Entwurf mit echten Prüfnachweisen. Erst danach Aktivierung.
+
+---
+
 # K-Multi – Hab-&-Bewahr-Anbindung: zentraler Übergabestand (19.11.2026)
 
 **Stand:** Fünf getrennte, inhaltsgleiche Regelbücher liegen lokal im K-Multi-Entwicklungsbüro (`rulebooks/`). Die Zuordnung `BINDING_MANIFEST.json` und der eigenständige `offline_rule_selector.py` ermöglichen eine **offline prüfbare** Auswahl anhand bereits festgestelltem Portal + Beitragsart. Noch **KEINE** technische Aufrufstelle im Schreibworkflow und **KEINE** produktive Freigabe.
