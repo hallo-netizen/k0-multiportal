@@ -17,7 +17,7 @@ BINDINGS = Path(__file__).resolve().parents[1] / "offline_rules" / "portal_bindi
 if str(BINDINGS) not in sys.path:
     sys.path.insert(0, str(BINDINGS))
 
-from hab_five_field_bridge import bind_hab_batch
+from kmulti_common_research_entry import prepare_shared_research
 
 
 class AuthoringBlocked(ValueError):
@@ -30,7 +30,7 @@ def digest(obj):
     ).hexdigest()
 
 
-def _compile_post_research_hab_jobs_OFFLINE_PROTOTYPE(batch, *, root=None):
+def _compile_post_research_hab_jobs_OFFLINE_PROTOTYPE(batch, *, root=None, research_fixture=None):
     """Ausschliesslich OFFLINE-PROTOTYP fuer die Zeit NACH gemeinsamer Recherche.
 
     Nicht aus dem Start-Eingang aufrufen; es fehlt die echte abgeschlossene
@@ -38,6 +38,18 @@ def _compile_post_research_hab_jobs_OFFLINE_PROTOTYPE(batch, *, root=None):
     die EINE Portal-/Typ-Bindung durch
     und gibt das genau einmal gepruefte Regelbuch direkt mit aus.
     """
+    # Entwicklungs-Probe NACH dem gemeinsamen Recherchegleis, niemals Produktion.
+    neutral = prepare_shared_research(batch)
+    expected = {
+        "contract": "KMULTI_SYNTHETIC_RESEARCH_TEST_FIXTURE_V1",
+        "status": "SYNTHETIC_NOT_REALLY_RESEARCHED",
+        "source_batch_sha256": neutral["source_batch_sha256"],
+        "item_count": len(neutral["items"]),
+    }
+    if research_fixture != expected:
+        raise AuthoringBlocked("SHARED_RESEARCH_FIRST_OR_FIXTURE_REQUIRED")
+    # Portal-/Textregel-Bindung wird ERST an dieser Weiche importiert.
+    from hab_five_field_bridge import bind_hab_batch
     actual_root = Path(root).resolve() if root is not None else BINDINGS
     before = digest(batch)
     handoff = bind_hab_batch(batch, root=actual_root, include_rulebooks=True)
@@ -71,7 +83,7 @@ def _compile_post_research_hab_jobs_OFFLINE_PROTOTYPE(batch, *, root=None):
             raise AuthoringBlocked("BOUND_IDENTITY_MISMATCH")
         job = {
             "contract": "KMULTI_HAB_AUTHORING_JOB_V1",
-            "status": "WAITING_FOR_UPSTREAM_RESEARCH_AND_REAL_WRITER",
+            "status": "OFFLINE_DEMO_ONLY_RESEARCH_NOT_VERIFIED",
             "publish_allowed": False,
             "writer_can_run": False,
             "portal_id": "hab_und_bewahr",
@@ -87,7 +99,7 @@ def _compile_post_research_hab_jobs_OFFLINE_PROTOTYPE(batch, *, root=None):
         jobs.append(job)
     return {
         "contract": "KMULTI_HAB_AUTHORING_BATCH_V1",
-        "status": "OFFLINE_JOBS_ONLY",
+        "status": "SYNTHETIC_POST_RESEARCH_DEMO_NOT_PRODUCTION",
         "publish_allowed": False,
         "writer_can_run": False,
         "source_intake_unchanged": True,
@@ -96,13 +108,12 @@ def _compile_post_research_hab_jobs_OFFLINE_PROTOTYPE(batch, *, root=None):
 
 
 def prepare_authoring_jobs(batch, *, root=None):
-    """Öffentlicher Schreiber-Einstieg: zwingend erst gemeinsame Recherche.
+    """Einziger Eingang: zunächst NUR gemeinsamen Rechercheauftrag erstellen.
 
-    Das vorhandene Recherche-Ergebnisformat und dessen echte Abnahme sind
-    hier noch NICHT nachgewiesen. Daher kein vorzeitiges Laden von Hab-Regeln,
-    keine erfundenen Recherchequittungen und kein stiller Notweg.
+    Kein Import von Hab-Textregeln, keine Quellenpruefung behaupten.
+    Ein echter Rechercheergebnis-Adapter fehlt weiterhin und sperrt das Schreiben.
     """
-    raise AuthoringBlocked("SHARED_PORTAL_NEUTRAL_RESEARCH_FIRST_NOT_CONNECTED")
+    return prepare_shared_research(batch)  # Textregel-Weiche wird NICHT betreten.
 
 
 def require_verified_writer_readiness(jobs):
