@@ -1,0 +1,23 @@
+{
+  "titel": "K-Multi Hab – isolierte Regelbuchanbindung / technische Vorprüfung",
+  "datum": "2026-11-19",
+  "stand": "BINDUNG_OFFLINE_GETESTET_NOCH_KEIN_SCHREIBWORKFLOW_AUFRUF",
+  "original_commit": "95df04bbe467f302efe9690fe106aa6503da3aad",
+  "originaldatei_kopie": "5/5 wirkliche GitHub-Regelbuchdateien zurückgelesen, identische Original-Git-Blob-SHAs, Portal- und Beitragsartidentität bestätigt",
+  "testergebnis": {
+    "source_selector_copy": "Genau derselbe Python-Quelltext wie im GitHub-Blob (Git SHA stimmt überein), lokal in isolierter Umgebung ausgeführt",
+    "5_positive_cases": "PASS (fünf zulässige Hab-Beitragsarten; SYNTHETISCHE Datenfixtures)",
+    "4_negative_cases": "PASS (falsches Portal, unbekannte Beitragsart, vorzeitiger Writer-Aufruf, manipulierte Regelbuchdatei; SYNTHETISCHE Datenfixtures)",
+    "git_rulebook_identity": "PASS 5/5 am echten GitHub-Kopienbestand",
+    "git_scope_isolated": "PASS: nur neun neue Dateien unter offline_rules/portal_bindings/hab_und_bewahr, keine zuvor bestehende Datei geändert",
+    "textlength": "750–900 in allen fünf Originalkopien unverändert"
+  },
+  "wichtige_begrenzung": "Die Offline-Funktion wurde mit synthetischen Testregelbüchern ausgeführt und zusätzlich mit tatsächlichen GitHub-Dateiinhalten statisch gegengeprüft. Ein echter neuer K-Multi Writer-/Sprachprüf-/WordPress-Importlauf war nicht möglich. Keine laufende Anbindung behaupten.",
+  "restaufgaben": [
+    "Endgültige fachliche Freigabe von Hab-Sonderregeln und der besonderen Typen Ratgeber, Anleitung/Checkliste, Bericht",
+    "Neue K-Multi-Writer-Aufrufstelle an vorhandenen isolierten Wähler binden, ohne übrige Funktionen zu ändern",
+    "Freiwillige staatliche Informationslinks bei Hab, ausschließlich bei Sinn, mit nofollow und erlaubter behördlicher Domain in endgültige Regelpakete und Writer einführen",
+    "Komplette positive und negative Original-Regressionsprüfung mit realen Artikelaufträgen, Sprachprüfung, Ausgabeformat und Test-WordPress-Entwurf"
+  ],
+  "risiko": "Bestehender Multi-Offline-Bestand ist nicht produktionsbereit, das alte OFFLINE_RULE_BINDINGS.json meldet Hab NO_VALUES_BLOCKED. Unverändert belassen. Manuelle Aktivierung verboten."
+}
