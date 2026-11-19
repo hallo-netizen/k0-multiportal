@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parent
 BRIDGE_ROOT = ROOT.parent / "offline_rules" / "portal_bindings" / "hab_und_bewahr"
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(BRIDGE_ROOT))
-from kmulti_authoring_station import prepare_authoring_jobs, require_verified_writer_readiness, AuthoringBlocked
+from kmulti_authoring_station import (_compile_post_research_hab_jobs_OFFLINE_PROTOTYPE as offline_demo_compile,
+    prepare_authoring_jobs, require_verified_writer_readiness, AuthoringBlocked)
 from hab_five_field_bridge import BindingBlocked, stable_digest
 
 BATCH = BRIDGE_ROOT / "HAB_04316_ORIGINAL_PHP_FIVE_FIELD_BATCH_TEST_FIXTURE.json"
@@ -23,9 +24,17 @@ class AuthoringStationTests(unittest.TestCase):
             k: v for k, v in self.batch.items() if k != "batch_sha256"
         })
 
+    def test_railroad_order_blocked_before_common_research(self):
+        untouched = copy.deepcopy(self.batch)
+        with self.assertRaisesRegex(AuthoringBlocked, "SHARED_PORTAL_NEUTRAL_RESEARCH_FIRST_NOT_CONNECTED"):
+            prepare_authoring_jobs(self.batch, root=BRIDGE_ROOT)
+        self.assertEqual(self.batch, untouched)
+
+    # The following cases exercise only the isolated post-research *prototype*.
+    # No test claims that the shared research station has already run.
     def test_all_five_original_plugin_rows_get_only_approved_hab_books(self):
         saved = copy.deepcopy(self.batch)
-        result = prepare_authoring_jobs(self.batch, root=BRIDGE_ROOT)
+        result = offline_demo_compile(self.batch, root=BRIDGE_ROOT)
         self.assertEqual(saved, self.batch, "Original 5-field intake must remain unchanged")
         self.assertEqual(result["contract"], "KMULTI_HAB_AUTHORING_BATCH_V1")
         self.assertFalse(result["writer_can_run"])
@@ -48,27 +57,27 @@ class AuthoringStationTests(unittest.TestCase):
         self.batch["items"][0]["portal_id"] = "hab_und_bewahr"
         self.resign()
         with self.assertRaisesRegex(BindingBlocked, "ITEM_FIELDS_INVALID"):
-            prepare_authoring_jobs(self.batch, root=BRIDGE_ROOT)
+            offline_demo_compile(self.batch, root=BRIDGE_ROOT)
 
     def test_wrong_portal_category_no_fallback(self):
         self.batch["items"][0]["category"] = "pferdeartikel"
         self.resign()
         with self.assertRaisesRegex(BindingBlocked, "CATEGORY_NOT_IN_HAB"):
-            prepare_authoring_jobs(self.batch, root=BRIDGE_ROOT)
+            offline_demo_compile(self.batch, root=BRIDGE_ROOT)
 
     def test_unknown_report_is_not_secretly_renamed(self):
         self.batch["items"][0]["article_type"] = "Bericht"
         self.resign()
         with self.assertRaisesRegex(BindingBlocked, "SOURCE_ARTICLE_TYPE_UNSUPPORTED"):
-            prepare_authoring_jobs(self.batch, root=BRIDGE_ROOT)
+            offline_demo_compile(self.batch, root=BRIDGE_ROOT)
 
     def test_mutation_after_signing_rejected(self):
         self.batch["items"][0]["title"] = "Manipulierter Inhalt"
         with self.assertRaisesRegex(BindingBlocked, "BATCH_HASH_MISMATCH"):
-            prepare_authoring_jobs(self.batch, root=BRIDGE_ROOT)
+            offline_demo_compile(self.batch, root=BRIDGE_ROOT)
 
     def test_no_article_writer_without_research_and_real_qa(self):
-        packet = prepare_authoring_jobs(self.batch, root=BRIDGE_ROOT)
+        packet = offline_demo_compile(self.batch, root=BRIDGE_ROOT)
         with self.assertRaisesRegex(AuthoringBlocked, "REAL_RESEARCH_FULL_WRITER_LANGUAGETOOL"):
             require_verified_writer_readiness(packet)
 
@@ -77,7 +86,7 @@ class AuthoringStationTests(unittest.TestCase):
             require_verified_writer_readiness({"contract": "arbitrary"})
 
     def test_no_publish_ever_in_job(self):
-        result = prepare_authoring_jobs(self.batch, root=BRIDGE_ROOT)
+        result = offline_demo_compile(self.batch, root=BRIDGE_ROOT)
         for job in result["jobs"]:
             self.assertFalse(job["publish_allowed"])
             self.assertFalse(job["writer_can_run"])
