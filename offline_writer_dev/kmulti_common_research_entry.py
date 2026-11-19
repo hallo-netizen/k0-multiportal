@@ -74,3 +74,17 @@ def prepare_shared_research(batch):
         "publish_allowed": False,
         "items": ordered,
     }
+
+
+def document_shared_source_evidence(batch, fact_candidates, *, retrieve_original=None):
+    """One common evidence owner after the original five-field intake.
+
+    Does not load or route any portal's writing rulebook. The caller's source
+    retrieval must be independently trusted and must check source authority.
+    No retrieved sources => blocked, not a fake research completion.
+    """
+    research_order = prepare_shared_research(batch)
+    from kmulti_shared_research_evidence import document_evidence
+    return document_evidence(
+        research_order, fact_candidates, retrieve_original=retrieve_original
+    )
