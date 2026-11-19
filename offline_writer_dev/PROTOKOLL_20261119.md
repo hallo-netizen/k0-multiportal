@@ -1,3 +1,17 @@
+# AKTUELLER STAND 19.11.2026 – GEMEINSAME RECHERCHE ANGESCHLOSSEN (nur offline)
+
+**Zielvertrag:** Siehe `offline_writer_dev/ZIELVERTRAG_KONZEPT_ABGLEICH_20261119.md`. Ein gemeinsamer faktenbasierter Rechercheweg für alle Portale, erste Weiche zu den eigenen Textregelbüchern erst danach.
+
+**Tatsächlicher technischer Stand:** `kmulti_common_research_entry.py` erstellt einen gemeinsamen Rechercheauftrag aus der unveränderten fünfteiligen Plugin-Übergabe und kann jetzt mit `document_shared_source_evidence` die einzige Quellenbeleg-Stelle `kmulti_shared_research_evidence.py` anrufen. Sie wählt **keine** Textregeln, liest keine fremden Portalinhalte und setzt `writer_can_run=false`. Gleiche Quelle wird innerhalb des Auftrags nur einmal abgeglichen.
+
+**Abnahme:** 12/12 Python-Unit-Tests lokal ausgeführt, identische Git-Dateiprüfsummen geprüft. Reine Beispieldaten ohne echte Quellenabfrage; Details in `offline_writer_dev/QA_SHARED_RESEARCH_RAIL_INTEGRATION_20261119.json`. Stand der Schritte 8+9 in `offline_writer_dev/SCHRITT_8_RECHERCHE_NACHWEIS_20261119.md` und `SCHRITT_9_RAIL_INTEGRATION_20261119.md`.
+
+**Wichtig:** Ein geprüfter, authentischer Livequellenabruf und ein zentraler Quellen-Qualitätsentscheid fehlen weiterhin. Der Writer, die Sprachprüfung und die WordPress-Entwurfsdatei sind **noch nicht** end-to-end bereit. Alle alten K0-Quellen, aktiven Plugins und WordPress-Bestände unverändert; K-Multi-Produktion ausdrücklich gesperrt.
+
+**Nächster konkreter Schritt:** Den tatsächlich gesicherten Quellenabruf samt Quellenqualität **einmalig** an genau dieser Stelle anschließen, mit echten Quellen testen. Danach erst eine belastbare Freigabe an die Textregel-Weiche und die vollständige neue Writer-Qualitätskette.
+
+---
+
 # STAND 19.11.2026 – GEMEINSAME FAKTENBELEG-VERARBEITUNG ALS K-MULTI-BAUSTEIN
 
 **Schritt 8 abgeschlossen (nur Offline-Code):** Eigenständige portalneutrale Quellen-/Faktenbelegverarbeitung mit nachgeprüfter Abgleichfunktion. Sie nimmt alle Artikel unabhängig vom Portal gleich entgegen, sieht keine eigenen Beitragsregelbücher und gibt weiterhin `writer_can_run=false` aus. Der erste Textregel-Weichenaufruf bleibt gesperrt.
