@@ -1,0 +1,58 @@
+{
+  "contract": "KMULTI_RAILROAD_TARGET_CONTRACT_QA_V1",
+  "date": "2026-11-19",
+  "audit_first_commit": "2a4aafe718254c434d9f426b264a6daff0f12834",
+  "purpose": "Nur neue K-Multi-Entwicklung: gemeinsames Recherchegleis vor jedem Laden eines portal-spezifischen Textregelbuchs",
+  "source_targets": {
+    "universal_goal": "hallo-netizen/affiliate-pferdeportal/work/texterstellung-hobby-hab-arbeitskopien-20261116/protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/ZIELVERTRAG_UNIVERSELLE_TEXTERSTELLUNG_20261118.md",
+    "universal_goal_blob": "792c4b24e23081a1a59a62a82971e805c7a03cd7",
+    "hab_writer_contract_blob": "f76242ab87635efd62175eb065ed2a5c75104bf7",
+    "proof_path": "offline_writer_dev/ZIELVERTRAG_KONZEPT_ABGLEICH_20261119.md"
+  },
+  "tested_exact_github_python_blobs": {
+    "common_research": "085a026e6fc6b035ca9acaa79b89c41b9d3c6c61",
+    "authoring_station": "7bb7a7921e531322c4ea89f389fb74a6cc8c6d6c",
+    "existing_hab_bridge": "8611ef7a94a99d2e77d5055bacf3ef0444037a3f",
+    "existing_rule_selector": "f97f1461454699b448f23b10ab5e4ff227a4bc7a"
+  },
+  "test_execution": {
+    "environment": "Local offline Python unittest, exact GitHub source blobs compared via git blob sha; /mnt/data/kmulti_test/offline_writer_dev/test_railroad_contract_real_original_batch.py",
+    "test_script_git_blob": "03ec9988c754f4a12eca3f17ed7e5fa02f070902",
+    "source_input": "five-field batch emitted by unmodified Hab 0.4.31.6 PHP",
+    "source_batch_sha256": "a2cc19cc6b833218a05c42a212f64280ef75187c6a0847b47670f17adbfa753c",
+    "input_items": 5,
+    "simulated_resources": "Synthetic 285-category historical snapshot and synthetic rulebook fixtures; never current WordPress state",
+    "run_command": "python -m unittest -v test_railroad_contract_real_original_batch.py",
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      "Unmodified original PHP five-field batch enters common research only; zero portal text rules loaded",
+      "Common research still starts when Hab rulebook files are absent",
+      "Unknown future writing article type does not change portal-neutral research rules",
+      "Post-research text binding cannot run without explicit offline test fixture",
+      "Arbitrary self-declared research-complete payload cannot open text switch",
+      "Research receipt with wrong batch digest cannot open text switch",
+      "Explicitly labeled synthetic test fixture exercises only post-research binding of original five Hab input rows (not real research)",
+      "Report type is blocked only at post-research Hab text switch, not by common research stage",
+      "Altered batch contents without updated signed hash rejected",
+      "Illegal sixth metadata field rejected by common intake",
+      "Automatic publish rejected",
+      "Upstream text content payload rejected",
+      "Real writer / LanguageTool / WP draft output stays blocked"
+    ]
+  },
+  "git_repository_scope": "Only new K-Multi development branch; changes after audit in offline_writer_dev/ only.",
+  "production_ready": false,
+  "full_research_implemented": false,
+  "genuine_language_tool_checked": false,
+  "genuine_article_written": false,
+  "wordpress_draft_import_tested": false,
+  "official_links_in_writer_active": false,
+  "observed_remaining_blocker": "A genuinely running portal-neutral facts/source-research component with verifiable completion is not connected. No synthetic fixture may count as real verification. Therefore writer must remain disabled.",
+  "next_steps": [
+    "Bind the actual shared research component to its one upstream K-Multi research entry, with unchanged quality criteria and no duplicated editorial decision.",
+    "After genuine research evidence is verified, route to exactly one portal/type rulebook; no fallback to original portal types.",
+    "Complete independent K-Multi writer plus full quality/LanguageTool and WordPress draft-only end-to-end; produce genuine QA evidence before activation."
+  ]
+}
