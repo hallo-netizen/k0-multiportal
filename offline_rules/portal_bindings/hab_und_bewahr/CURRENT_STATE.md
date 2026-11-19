@@ -1,3 +1,17 @@
+# WICHTIG – AKTUELLER K-MULTI-HAB-STAND 19.11.2026 (gilt vor älteren Abschnitten)
+
+Der **verbindliche Zielvertrag samt Originalquellen ist nachgewiesen überprüft**: `offline_writer_dev/ZIELVERTRAG_KONZEPT_ABGLEICH_20261119.md`. Fehler frühere Hab-Regelbuchwahl vor Faktenrecherche identifiziert und **in der separaten K-Multi-Schreiberentwicklung korrigiert**.
+
+**Reihenfolge:** Einmalige SEO-Keywordrecherche und Kategorie-/Artentscheidung im vorgelagerten Textplugin → **ein gemeinsamer portalneutraler Fakten-/Quellen-Rechercheablauf in K-Multi** → **erst danach** die Weiche zum bereits festgelegten Portal-/Beitragsregelbuch → Schreiben → vollständige Qualitäts-/Sprachprüfung → nur WordPress-Entwurf.
+
+**Heute implementiert:** `offline_writer_dev/kmulti_common_research_entry.py` (neuer einziger Eingang: bereitet gemeinsames Recherchegleis vor, liest keinerlei Hab-Regelbücher), `offline_writer_dev/kmulti_authoring_station.py` (verfrühter Regeleingang entfernt; privater Demonstrationsweg nur für offen als künstlich gekennzeichnete Testdaten). Lokale Tests **13/13 PASS** mit originalem Hab-Fünffeld-Export + synthetischen Regel- und Kategorietestdaten. Echte Quell-/Datenrecherche **noch nicht angeschlossen**; daher keine Writer-/WP-Freigabe.
+
+**Prüf- und Änderungsbelege:** `offline_writer_dev/PROTOKOLL_20261119.md` und `offline_writer_dev/QA_RECHERCHE_VOR_TEXTWEICHE_20261119.json`. Nur K-Multi-Entwicklungsdateien geändert; Original-K0, aktive Plugins und anderer Workflow nicht berührt. Der alte, nachstehend protokollierte Übergabestand ist Historie, keine aktuelle Freigabe.
+
+**Nächster Schritt:** gemeinsame Quellen-Recherche real anbinden und beweisen, ohne sie zu duplizieren, erst danach den eigenständigen Textschreiber mit allen echten Qualitäts- und WordPress-Entwurfstests verbinden.
+
+---
+
 # 19.11.2026 – AMTLICHE FUSSNOTENLINKS OFFLINE TECHNISCH VORBEREITET
 
 **Abgeschlossen:** Eine streng begrenzte, fachlich geprüfte Liste mit vier nachgewiesenen staatlichen Einrichtungen/amtlichen Angeboten (`HAB_APPROVED_STATE_LINKS.json`) und `hab_official_links.py` als **eine** optionale Ausgabe-Funktion. Sie akzeptiert ausschließlich die vier geprüften Quellkennungen, erzeugt bei keiner Auswahl exakt **keine** Fußnote, setzt bei Linkausgabe stets `rel="nofollow"` und blockiert fremde Ziele. Die Liste ist gegen unbemerkte Veränderungen abgesichert, keine externen freien URLs aus dem Text werden angenommen.
