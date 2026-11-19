@@ -1,0 +1,65 @@
+{
+  "schema": "KMULTI_DEDICATED_HAB_RULEBOOK_BINDING_V1",
+  "portal_id": "hab_und_bewahr",
+  "state": "OFFLINE_RULE_SELECTION_PREPARED_NOT_ATTACHED_TO_WRITER",
+  "writer_ready": false,
+  "wordpress_enabled": false,
+  "scope": "Only select one self-contained portal-specific rulebook; no modifications to other workflow modules.",
+  "accepted_types": [
+    {
+      "type_id": "HAB_FAQ",
+      "label": "FAQ",
+      "file": "rulebooks/10_FAQ.json",
+      "source_blob_sha": "32ad155befaeb8ceb36d8e529d17335277fc9c6f",
+      "source_repo": "hallo-netizen/affiliate-pferdeportal",
+      "source_ref": "work/texterstellung-hobby-hab-arbeitskopien-20261116",
+      "source_rule_status": "AUTARKER_FACHENTWURF_NICHT_K0_KMULTI_READY"
+    },
+    {
+      "type_id": "HAB_RATGEBER",
+      "label": "Ratgeber & Wissen",
+      "file": "rulebooks/20_RATGEBER_WISSEN.json",
+      "source_blob_sha": "e1e18bb9a5bd90bf2a256555a3c4052aabed01a2",
+      "source_repo": "hallo-netizen/affiliate-pferdeportal",
+      "source_ref": "work/texterstellung-hobby-hab-arbeitskopien-20261116",
+      "source_rule_status": "AUTARKER_FACHENTWURF_NICHT_K0_KMULTI_READY"
+    },
+    {
+      "type_id": "HAB_VERGLEICH",
+      "label": "Vergleich",
+      "file": "rulebooks/30_VERGLEICH.json",
+      "source_blob_sha": "295bbb5921e44820fe987c5edf95d08fc7160754",
+      "source_repo": "hallo-netizen/affiliate-pferdeportal",
+      "source_ref": "work/texterstellung-hobby-hab-arbeitskopien-20261116",
+      "source_rule_status": "AUTARKER_FACHENTWURF_NICHT_K0_KMULTI_READY"
+    },
+    {
+      "type_id": "HAB_ANLEITUNG",
+      "label": "Anleitung & Checkliste",
+      "file": "rulebooks/40_ANLEITUNG_CHECKLISTE.json",
+      "source_blob_sha": "c6fc3f18e3af52727644fb81f873a32af30fb7cc",
+      "source_repo": "hallo-netizen/affiliate-pferdeportal",
+      "source_ref": "work/texterstellung-hobby-hab-arbeitskopien-20261116",
+      "source_rule_status": "AUTARKER_FACHENTWURF_NICHT_K0_KMULTI_READY"
+    },
+    {
+      "type_id": "HAB_BERICHT",
+      "label": "Bericht & Praxisfall",
+      "file": "rulebooks/50_BERICHT_PRAXISFALL.json",
+      "source_blob_sha": "428e993c8c3828026cd6c4a516fcab77cbf22f8f",
+      "source_repo": "hallo-netizen/affiliate-pferdeportal",
+      "source_ref": "work/texterstellung-hobby-hab-arbeitskopien-20261116",
+      "source_rule_status": "AUTARKER_FACHENTWURF_NICHT_K0_KMULTI_READY"
+    }
+  ],
+  "usage": "Caller must pass already-verified portal_id and already-selected article_type_id. No type reinterpretation in selector. One book per request. Unknown values => hard block. No cross-portal fallback.",
+  "existing_offline_bindings": "Remain unchanged, including hab_und_bewahr=NO_VALUES_BLOCKED; no production activation.",
+  "optional_official_links": {
+    "state": "EDITORIAL_AGREEMENT_NOT_IMPLEMENTED",
+    "permitted": "Only if topic genuinely benefits, footnote or end of article, verified government/official state institution home or top-level site, nofollow mandatory",
+    "forbidden": "Mandatory links, private insurers, associations, shops, third-party sites or authority-free URLs",
+    "unchanged": "All existing text rules including text lengths; no old crossportal rules activated"
+  },
+  "remaining": "Hab-specific editorial supplements and report/knowledge/instruction type boundaries need sign-off; writer and WP import full end-to-end tests absent.",
+  "single_owner": "K-Multi office: technical selector. Hab office: source of editorial rules."
+}
