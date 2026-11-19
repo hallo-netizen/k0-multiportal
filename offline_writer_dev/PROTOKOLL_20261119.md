@@ -1,3 +1,17 @@
+# AKTUELLER FORTSCHRITT – 19.11.2026, K-Multi-Schreiber
+
+**Schritt 4 – Zielvertrag/Konzept vor dem Umbau vollständig gelesen und nachgewiesen:** `offline_writer_dev/ZIELVERTRAG_KONZEPT_ABGLEICH_20261119.md`, zuerst gespeichert als Commit `2a4aafe718254c434d9f426b264a6daff0f12834`. Volltext-Zielvertrag und separater Hab-Neuproduktionsvertrag, Grundkonzept der neuen K-Multi-Ablage und realer Ist-Code gegeneinander tabellarisch abgeglichen. **Verbindlich: ein gemeinsamer Rechercheablauf; erst danach die erste Textregeln-Weiche.** Früherer Vorab-Eintritt in Hab-Regeln wurde als Vertragsverstoß benannt.
+
+**Schritt 5 – ausschließlich K-Multi-Code danach geändert:** `kmulti_common_research_entry.py` erstellt (Blob `085a026e6fc6b035ca9acaa79b89c41b9d3c6c61`); `kmulti_authoring_station.py` korrigiert (Blob `7bb7a7921e531322c4ea89f389fb74a6cc8c6d6c`). Der EINZIGE öffentliche Eingang erzeugt nur den gemeinsamen Rechercheauftrag aus dem unveränderten Fünffeld-Export, **ohne** Zugriff auf Hab-Regelbücher oder auf eine weitere Artikelartentscheidung. Der spätere Hab-Regelbuch-Prototyp ist **ausschließlich separat und nur mit einer ausdrücklich künstlichen Testquittung** prüfbar; das ist keine echte Recherche- oder Produktionsfreigabe. Die unveränderten Original-Engine-Quellblobs dienen ausschließlich als Entwicklungsreferenz, niemals als Hab-Schreiber oder aktive Pferde-Regeln.
+
+**Schritt 6 – Tests der tatsächlich geschriebenen Dateien:** `QA_RECHERCHE_VOR_TEXTWEICHE_20261119.json`. Lokal wurden **13/13 Python-Unittest-Fälle ausgeführt**, davon echte unveränderte Hab-0.4.31.6-PHP-Exportdaten mit fünf Aufträgen und explizite synthetische Testbuch-/Kategoriedaten. Die exakten Python-Git-Blob-Prüfsummen der ausgeführten Module stimmen mit GitHub überein. Vor verifizierter Recherche keine Textweiche, kein Writer, kein Publish, kein fremder Typ. Keine Behauptung eines echten abgeschlossenen Recherchelaufs oder fertigen Artikels.
+
+**Schritt 7 – Änderungsgrenze separat geprüft:** Alle Codeänderungen nach dem dokumentierten Zielvertragsabgleich ausschließlich in `offline_writer_dev/`. K-Multi-Globalbindung `offline_rules/OFFLINE_RULE_BINDINGS.json` weiterhin `NO_VALUES_BLOCKED` für Hab und `production_enabled=false`. Keine Änderungen an Original-K0, WordPress, Plugins, anderen Portalregeln oder Archivquellen.
+
+**Stand/Blocker:** Der **tatsächliche gemeinsame Quellen-/Fakten-Rechercheprozess** muss noch mit dieser neuen ersten Schiene verbunden werden; Keywordrecherche im vorgelagerten WordPress-Plugin ist nicht mit einer bereits abgeschlossenen Faktenrecherche gleichzusetzen. Erst nach echter Quellenrecherche darf die Textregel-Weiche die passenden portaleigenen Schreibregeln laden. Originale Textprüfung, LanguageTool 6.8 und WordPress-Entwurfsimport für K-Multi sind noch nicht end-to-end nachgewiesen. Freigabe weiterhin **NEIN**.
+
+---
+
 # K-Multi – Schreiberentwicklung, einzelnes laufendes Arbeitsprotokoll (19.11.2026)
 
 ## Schritt 1 – verbindliche Quellen im Original geprüft
