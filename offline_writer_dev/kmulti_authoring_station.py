@@ -30,10 +30,12 @@ def digest(obj):
     ).hexdigest()
 
 
-def prepare_authoring_jobs(batch, *, root=None):
-    """Kompiliert Schreiber-Auftraege ohne neuerliche Typ- oder Portalentscheidung.
+def _compile_post_research_hab_jobs_OFFLINE_PROTOTYPE(batch, *, root=None):
+    """Ausschliesslich OFFLINE-PROTOTYP fuer die Zeit NACH gemeinsamer Recherche.
 
-    Die vorhandene Bridge fuehrt die EINE Portal-/Typ-Bindung durch
+    Nicht aus dem Start-Eingang aufrufen; es fehlt die echte abgeschlossene
+    Recherche-Uebergabe. Die vorhandene Bridge fuehrt erst NACH dieser Weiche
+    die EINE Portal-/Typ-Bindung durch
     und gibt das genau einmal gepruefte Regelbuch direkt mit aus.
     """
     actual_root = Path(root).resolve() if root is not None else BINDINGS
@@ -91,6 +93,16 @@ def prepare_authoring_jobs(batch, *, root=None):
         "source_intake_unchanged": True,
         "jobs": jobs,
     }
+
+
+def prepare_authoring_jobs(batch, *, root=None):
+    """Öffentlicher Schreiber-Einstieg: zwingend erst gemeinsame Recherche.
+
+    Das vorhandene Recherche-Ergebnisformat und dessen echte Abnahme sind
+    hier noch NICHT nachgewiesen. Daher kein vorzeitiges Laden von Hab-Regeln,
+    keine erfundenen Recherchequittungen und kein stiller Notweg.
+    """
+    raise AuthoringBlocked("SHARED_PORTAL_NEUTRAL_RESEARCH_FIRST_NOT_CONNECTED")
 
 
 def require_verified_writer_readiness(jobs):
