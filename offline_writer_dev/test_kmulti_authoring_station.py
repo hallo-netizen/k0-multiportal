@@ -12,6 +12,7 @@ sys.path.insert(0, str(BRIDGE_ROOT))
 from kmulti_authoring_station import (_compile_post_research_hab_jobs_OFFLINE_PROTOTYPE as offline_demo_compile,
     prepare_authoring_jobs, require_verified_writer_readiness, AuthoringBlocked)
 from hab_five_field_bridge import BindingBlocked, stable_digest
+from kmulti_common_research_entry import CommonResearchBlocked
 
 BATCH = BRIDGE_ROOT / "HAB_04316_ORIGINAL_PHP_FIVE_FIELD_BATCH_TEST_FIXTURE.json"
 
@@ -80,7 +81,7 @@ class AuthoringStationTests(unittest.TestCase):
     def test_no_original_fields_added(self):
         self.batch["items"][0]["portal_id"] = "hab_und_bewahr"
         self.resign()
-        with self.assertRaisesRegex(BindingBlocked, "ITEM_FIELDS_INVALID"):
+        with self.assertRaisesRegex(CommonResearchBlocked, "NOT_EXACT_FIVE_FIELDS"):
             offline_demo_compile(self.batch, root=BRIDGE_ROOT, research_fixture=self.fake_research())
 
     def test_wrong_portal_category_no_fallback(self):
@@ -97,7 +98,7 @@ class AuthoringStationTests(unittest.TestCase):
 
     def test_mutation_after_signing_rejected(self):
         self.batch["items"][0]["title"] = "Manipulierter Inhalt"
-        with self.assertRaisesRegex(BindingBlocked, "BATCH_HASH_MISMATCH"):
+        with self.assertRaisesRegex(CommonResearchBlocked, "INTAKE_TAMPERED"):
             offline_demo_compile(self.batch, root=BRIDGE_ROOT, research_fixture=self.fake_research())
 
     def test_no_article_writer_without_research_and_real_qa(self):
