@@ -1,3 +1,17 @@
+# AKTUELLER STAND – HAB-FUENFFELD-UEBERGABE NACHGEWIESEN (19.11.2026)
+
+**Erledigt:** Echtes unverändertes Hab-Plugin `0.4.31.6` erneut lokal geladen und dessen Original-Übergabe-/Rückgabe-Prüfungen **31/31 bestanden**. Einen aus Original-PHP erzeugten Fünffelder-Export ausschließlich **offline** mit den getrennten Hab-Regelbüchern verbunden: Beratung → Ratgeber/Wissen, FAQ → FAQ, Vergleich → Vergleich, Anleitung/Pflege → Anleitung & Checkliste (die ursprünglichen Typnamen bleiben unverändert). **8/8** positive/negative lokale Bridge-Tests; keine zusätzlichen Exportfelder und kein Workflowumbau.
+
+**Noch nicht möglich:** Die fünfte Hab-Fachart „Bericht & Praxisfall“ ist im jetzigen Plugin **nicht auswählbar**; keine erfundene Ersatzzuordnung. Die 285 Kategorien sind historischer Testbestand, kein aktueller WordPress-Beweis. Der neue K-Multi-Komplettschreiber liegt in dieser Ablage weiterhin **nicht** ausführbar vor. `writer_ready=false`, `production_enabled=false`, keine WordPress-Schreibaktion.
+
+**Einzige neue technische Stelle:** `hab_five_field_bridge.py` neben dem bestehenden `offline_rule_selector.py`. Es ist keine zusätzliche Beitragsart-Entscheidung, sondern die feste Übersetzung der einmal im Plugin gewählten fünf Typnamen in das eine zuständige Hab-Regelbuch. Keine Fremdportal-Fallbacks.
+
+**Echte Quellen/Testnachweise:** `QA_HAB_04316_TO_KMULTI_OFFLINE_20261119.json`, `test_hab_five_field_bridge.py`, `HAB_04316_ORIGINAL_PHP_FIVE_FIELD_BATCH_TEST_FIXTURE.json` und `HAB_285_HISTORICAL_CATEGORIES_OFFLINE_ONLY.json`.
+
+**Nächster Schritt:** Nur wenn der neue K-Multi-Writereingang tatsächlich vorliegt, an diese eine Stelle anschließen und echte Artikel inklusive Sprachprüfung/WordPress-Entwurf testen. Der alte Produktionsweg, die WordPress-Plugins und die anderen Portalregeln bleiben unberührt.
+
+---
+
 # 19.11.2026 – AKTUELLER HAB-FACHREGELSTAND IN K-MULTI NACHGEFÜHRT
 
 **Fachlich freigegeben:** Alle fünf Hab-Regelbücher sind mit den fünf aktuellen Hab-Büro-Dateien exakt synchronisiert. Pro Datei genau eine genehmigte Artikelausrichtung und zwei verbindliche Hab-Grundregeln (Sicherheits-/Sachlichkeitsregel, freiwilliger staatlicher Informationslink am Ende mit `nofollow` nur bei Mehrwert). Alte formale Textregeln einschließlich 750–900 Wörter bleiben erhalten.

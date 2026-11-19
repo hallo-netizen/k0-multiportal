@@ -1,0 +1,49 @@
+{
+  "datum": "2026-11-19",
+  "stand": "HAB_ORIGINAL_PLUGIN_EXPORT_ZU_FACHREGELN_OFFLINE_VERKNUEPFT_NO_WRITER",
+  "plugin": "Hab Texterstellung 0.4.31.6",
+  "plugin_zip_sha256": "29769acb82fc6aef9bee68de87248ed70d2af51fe454d1218af887f5b501a7eb",
+  "original_php_lokal_neu_ausgefuehrt": {
+    "metadaten_und_kategorie": 17,
+    "export_und_rueckgabe": 14,
+    "gesamt_positiv": 31,
+    "gesamt_fehler": 0,
+    "wordpress_schreibvorgaenge": 0,
+    "kostenpflichtige_abfragen": 0
+  },
+  "original_export": "Aus unverändertem Original-PHP-Testszenario wurde ein PSERC_TEXTMACHINE_METADATA_BATCH_V2 mit exakt fünf Originalfeldern je Zeile erzeugt; 5 synthetische Aufträge, Original-Prüfsumme verifiziert.",
+  "bridge_python_qa": {
+    "tests_passed": 8,
+    "tests_failed": 0,
+    "testmodus": "Original-PHP-Fünffelderbatch + synthetische 285er-Liste und synthetische SHA-gebundene Typregelbücher lokal. GitHub enthält unabhängig davon die identischen fünf echten Fachbücher und die exakte historische 285er-Quelle.",
+    "pass_faelle": [
+      "5 echte von PHP erzeugte Zeilen -> 5 feste Regelbuchzuordnungen",
+      "falsche Batch-Prüfsumme blockiert",
+      "fremde Kategorie blockiert",
+      "Bericht als im Plugin nicht vorkommender Typ blockiert",
+      "sechstes Feld blockiert",
+      "Veröffentlichen blockiert",
+      "Historischer Kategorienstand als NICHT AKTIV markiert",
+      "manipuliertes Regelbuch blockiert"
+    ]
+  },
+  "source_rulebooks_from_hab": "Fünf versionierte Hab-Regelbücher in K-Multi bereits 5/5 original-identisch gespeichert; in diesem Commit nicht geändert.",
+  "zuordnung_alt_nach_neu": {
+    "Beratung": "HAB_RATGEBER",
+    "FAQ": "HAB_FAQ",
+    "Pflege": "HAB_ANLEITUNG",
+    "Vergleich": "HAB_VERGLEICH",
+    "Anleitung": "HAB_ANLEITUNG"
+  },
+  "original_typ_weiterhin_erhalten": true,
+  "keine_zweite_inhaltliche_entscheidung": true,
+  "ausdrueckliche_grenzen": [
+    "Bericht & Praxisfall: im aktuellen originalen 0.4.31.6-Artikeltypenvertrag NICHT auswählbar. Erweiterung nur als später freizugebende, gebündelte Pluginänderung.",
+    "Reines Erklärwissen ist als eigener Redaktionsfall im Original-MINI-Vertrag noch nicht nachgewiesen, bloßes Umbenennen von Beratung löst das nicht automatisch.",
+    "Kategorieliste hat 285 historische Term-Slugs vom 13.10.2026, kein aktueller Live-Readback, insbesondere Magazin nicht belegt.",
+    "Kein lauffähiger K-Multi-Originalwriter inklusive Sprachprüfung und fertiger WP-JSON-Ausgabe in diesem Repo; nur Offline-Vorbereitung.",
+    "Keine neue Produktionsfreigabe, kein echter WordPress-Entwurf und kein Pluginupdate."
+  ],
+  "geaenderte_bestehende_produktionsdateien": 0,
+  "naechster_schritt": "Aktuellen K-Multi-Writer außerhalb des isolierten Offline-Repos sichern und separaten Einstieg identifizieren; danach neue fünf Hab-Typen und optionale staatliche nofollow-Links end-to-end prüfen. Für Bericht bei nächster gebündelter Pluginfreigabe einmalige Artikelart-Quelle erweitern; niemals zweiten Typentscheid nachschalten."
+}
