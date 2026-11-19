@@ -1,3 +1,14 @@
+# 19.11.2026 – AKTUELLER HAB-FACHREGELSTAND IN K-MULTI NACHGEFÜHRT
+
+**Fachlich freigegeben:** Alle fünf Hab-Regelbücher sind mit den fünf aktuellen Hab-Büro-Dateien exakt synchronisiert. Pro Datei genau eine genehmigte Artikelausrichtung und zwei verbindliche Hab-Grundregeln (Sicherheits-/Sachlichkeitsregel, freiwilliger staatlicher Informationslink am Ende mit `nofollow` nur bei Mehrwert). Alte formale Textregeln einschließlich 750–900 Wörter bleiben erhalten.
+
+**Technik:** `offline_rule_selector.py` wählt offline genau eines der fünf Bücher; fremde Portale und unbekannte Typen gesperrt. `writer_ready=false` und unveränderte globale OFFLINE-Regeln. **Weder richtiger neuer Schreibablauf noch Sprachprüfung oder WordPress-Import damit vollständig getestet.** Kein Produktions-GO.
+
+**Nachweise:** `QA_FACHREGELN_SYNC_20261119.json`; lokale Regelbuchdateien im Ordner `rulebooks/`. Aktualisierte Zuordnung: `BINDING_MANIFEST.json`, archivierter Quellweg `SOURCE_MAP_ONLY_20261119.json`.
+
+**Weiter in jedem Chat:** Neuer Workflow nutzt zentral die bestehende Auswahlstelle, keine Eigenregeln eines anderen Portals. Für die optionalen amtlichen Links darf erst nach echtem Writer-Test eine eng begrenzte Hab-spezifische Ausgabeunterstützung aktiviert werden; sonst unverändert.
+
+---
 # NACHPRÜFUNG 19.11.2026 – ISOLIERTE HAB-REGELWAHL ERSTELLT
 
 **Status für Folgechats:** Fünf eigenständige Hab-Beitragsregelbücher sind im K-Multi-Büro als **unveränderte lokale Kopien** abgelegt. Die eigene, unabhängig nutzbare Auswahl `offline_rule_selector.py` bindet exakt **Portal + Beitragsart** und sperrt fremde Portale, unbekannte Typen, manipulierte Quellen und die vorzeitige Übergabe an einen Writer. **Noch kein Aufruf aus einem echten neuen Schreibworkflow!** `OFFLINE_RULE_BINDINGS.json` weiterhin bewusst NO_VALUES_BLOCKED.

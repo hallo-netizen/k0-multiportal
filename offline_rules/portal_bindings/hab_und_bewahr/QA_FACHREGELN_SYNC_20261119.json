@@ -1,0 +1,53 @@
+{
+  "datum": "2026-11-19",
+  "repository": "hallo-netizen/k0-multiportal",
+  "branch": "k0-offline-rule-bindings-20261027",
+  "status": "OFFLINE_FACHREGELN_AKTUALISIERT_KEIN_E2E",
+  "dateien": [
+    {
+      "file": "offline_rules/portal_bindings/hab_und_bewahr/rulebooks/10_FAQ.json",
+      "hab_original_blob_sha": "a666b0c6bc8a8e4cf4e04c8e8adb713f8132a1e7",
+      "multi_copy_blob_sha": "a666b0c6bc8a8e4cf4e04c8e8adb713f8132a1e7",
+      "identisch": true
+    },
+    {
+      "file": "offline_rules/portal_bindings/hab_und_bewahr/rulebooks/20_RATGEBER_WISSEN.json",
+      "hab_original_blob_sha": "790940bc82c81b5884bc8b4dddd2779d6ab555bc",
+      "multi_copy_blob_sha": "790940bc82c81b5884bc8b4dddd2779d6ab555bc",
+      "identisch": true
+    },
+    {
+      "file": "offline_rules/portal_bindings/hab_und_bewahr/rulebooks/30_VERGLEICH.json",
+      "hab_original_blob_sha": "3f0d1fe9356f5a5ae3609bf2fa523fc3ee0fd4be",
+      "multi_copy_blob_sha": "3f0d1fe9356f5a5ae3609bf2fa523fc3ee0fd4be",
+      "identisch": true
+    },
+    {
+      "file": "offline_rules/portal_bindings/hab_und_bewahr/rulebooks/40_ANLEITUNG_CHECKLISTE.json",
+      "hab_original_blob_sha": "0725ade5b21ac998dd74c062d6faf2a3e3759cf7",
+      "multi_copy_blob_sha": "0725ade5b21ac998dd74c062d6faf2a3e3759cf7",
+      "identisch": true
+    },
+    {
+      "file": "offline_rules/portal_bindings/hab_und_bewahr/rulebooks/50_BERICHT_PRAXISFALL.json",
+      "hab_original_blob_sha": "d98dd1fed2e0832dd20f2155bc43b1576981a8b8",
+      "multi_copy_blob_sha": "d98dd1fed2e0832dd20f2155bc43b1576981a8b8",
+      "identisch": true
+    }
+  ],
+  "nachweise": [
+    "Hab-Fachregelbuch 5/5 gegen vorheriges fachliches Regelschema geprüft: sämtliche ursprünglichen Regel- und Wertteilbäume unverändert.",
+    "Je Buch 2 Hab-KISS-Regeln und 1 eigene Typausrichtung vorhanden.",
+    "Git-Blob-Inhalte aller fünf lokalen K-Multi-Kopien beim Anlegen bytegleich zum Hab-Original (SHA-Gleichheit).",
+    "Nur neue/aktualisierte Dateien unter offline_rules/portal_bindings/hab_und_bewahr; nach dem Commit Diff separat prüfen."
+  ],
+  "gesperrt": [
+    "Original-K0",
+    "alter produktiver Workflow",
+    "K-Multi-OFFLINE_RULE_BINDINGS.json",
+    "WordPress-Plugins",
+    "WordPress-Import",
+    "alle anderen Portale"
+  ],
+  "naechstes": "Echten neuen Writer-Einsprung prüfen, genau eine Portal- und Typ-Auswahl binden und reale positive/negative End-to-End-Texte testen. Bis dahin writer_ready=false, NO GO."
+}
