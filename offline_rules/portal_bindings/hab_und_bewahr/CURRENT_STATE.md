@@ -1,3 +1,13 @@
+# 20.11.2026 – HAB v0.4.31.10: alter, signierter FINALIZE reaktivierbar; K-MULTI UNVERÄNDERT
+
+Der Benutzer hat um 13:41 mit tatsächlich installiertem Hab 0.4.31.9 einen alten lokalen Finalize-Speicherfehler gezeigt (`PAUSED_ERROR`, `BLOCKED_PENDING_PARK`, 9 Rohkeywords). Version 0.4.31.9 besaß sicheren Sandbox-Init für *neue* Durchläufe, aber keinen Weg, den bereits signierten vorher gestoppten Auftrag erneut freizugeben. Version **0.4.31.10** enthält jetzt einen expliziten Einmal-Knopf zur Wiederaufnahme nur dieses ursprünglichen LOCAL-FINALIZE, ohne Anbieter-/Keyword-Neurecherche.
+
+**Echte lokale Abnahme am final entpackten Hab-ZIP:** 134/134 originale PHP Positiv-/Negativtests, dabei 5/5 mit den beiden echten ursprünglichen Research-Job- und Queue-PHP-Klassen zusammen und erhaltenen 9 Rohkeywords; 78/78 PHP-Syntax, 87/87 ZIP-CRC, 83/87 Dateien unverändert. Keine bezahlte DataForSEO-Anfrage und kein WP-Schreibvorgang im Test. ZIP `Texterstellung_HAB_UND_BEWAHR_0.4.31.10_BESTEHENDEN_ABSCHLUSS_FORTSETZEN.zip` SHA256 `a63bd75a9a4d2a127299477bf2c78742a156da63932bab4574f050c233a27b99` im Hab-Plugin-Büro. Bericht: `hallo-netizen/affiliate-pferdeportal` Branch `work/texterstellung-hobby-hab-arbeitskopien-20261116`, `protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/HAB_043110_SICHERE_WIEDERAUFNAHME_ALTEN_FINALIZE_20261120.md`.
+
+**Kein KMulti-Writer-Code geändert:** Eigenständige K-Multi-Autorenschaft, echte LT68 und WordPress-Draft-Endabnahme weiterhin OFFEN; `writer_can_run=false`. Original K0 unangetastet. Erst der neue WordPress-Readback nach exakt einem Klick auf `Vorhandenen Abschluss ohne neue Kosten fortsetzen` kann den Live-Fortschritt bestätigen.
+
+---
+
 # 20.11.2026 – HAB 0.4.31.9, ORIGINAL-HOBBY FEHLERLISTE UND 11 ECHTE LOKALE TESTPROGRAMME
 
 **AKTUELLSTER HAB-INSTALLATIONSKANDIDAT, noch nicht live installiert:** `Texterstellung_HAB_UND_BEWAHR_0.4.31.9_HOBBY_FEHLERLISTE_ORIGINAL_GEPRUEFT.zip`, SHA256 `c6565150120d2f493d811e2e2185f92cce3a6d46d41f8199bce4d9b4086e222e`, im Hab-Texterstellung-Plugin-Büro archiviert. Originalcode aus Horse 0.4.34, Hobby 0.4.24.13/15, Hab 0.4.31.8 analysiert und funktionsgleich lokal getestet. Genau dokumentiert `hallo-netizen/affiliate-pferdeportal` Branch `work/texterstellung-hobby-hab-arbeitskopien-20261116`: `protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/HAB_04319_HOBBY_GESAMTFEHLERLISTE_PFERDEATELIER_ORIGINALTEST_20261120.md`.
