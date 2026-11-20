@@ -1,3 +1,17 @@
+# 20.11.2026 – HAB 0.4.31.9, ORIGINAL-HOBBY FEHLERLISTE UND 11 ECHTE LOKALE TESTPROGRAMME
+
+**AKTUELLSTER HAB-INSTALLATIONSKANDIDAT, noch nicht live installiert:** `Texterstellung_HAB_UND_BEWAHR_0.4.31.9_HOBBY_FEHLERLISTE_ORIGINAL_GEPRUEFT.zip`, SHA256 `c6565150120d2f493d811e2e2185f92cce3a6d46d41f8199bce4d9b4086e222e`, im Hab-Texterstellung-Plugin-Büro archiviert. Originalcode aus Horse 0.4.34, Hobby 0.4.24.13/15, Hab 0.4.31.8 analysiert und funktionsgleich lokal getestet. Genau dokumentiert `hallo-netizen/affiliate-pferdeportal` Branch `work/texterstellung-hobby-hab-arbeitskopien-20261116`: `protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/HAB_04319_HOBBY_GESAMTFEHLERLISTE_PFERDEATELIER_ORIGINALTEST_20261120.md`.
+
+**Ursache Echtbild:** `PSTE_SANDBOX_RECORD_STORE_LEGACY_OPTION_MISSING` nach 9 Rohkeywords. Identische PHP-Klassen aus Horse 0.4.34 und Hab 0.4.31.8 scheitern beim leeren WP-Datenspeicher; Hobby15 bestand, dessen bestehender sicherer Init-/Wiederaufnahmeweg in Hab19 übernommen. Weitere alte Hobby-Fixes für Null-Keywordmigration, Phantomdateien in Recherche-Audit (92/92 original) und MINI-Wiederausgabe/Original-Pferdeatelier-Veröffentlichungsschutz auf Hab angepasst. PAA-Recovery unverändert aus Hab0.4.31.8.
+
+**Technischer POS/NEG-Test:** 11 tatsächlich direkt am neu extrahierten finalen Hab19-ZIP gestartete PHP-Testprogramme, **228 Einzelprüfungen PASS**, 78 PHP-Lints PASS, 87 ZIP-CRC PASS, **80/87 Originalarchivdateien unverändert**; 0 kostenpflichtige API-Abfragen, 0 echte WordPress-Schreiboperationen. Horse echte frühere 2 Original-K0-Artikel als zwei WP-Mock-Drafts, Hobby originale MINI→K0-Paket→WP-Mock-Draftstrecke PASS.
+
+**Harte Grenze unverändert:** Es existiert KEIN geschlossener vollständiger erfolgreicher Hab-Keyword→Redaktion→K0-Multi-Artikel→WP-Live-Draft-Echtlauf. Original-Hab-Portal-Relevanz blockiert Test ohne echten Portalnachweis `EXTERNAL_REVIEW_REQUIRED`, WP-Mock hatte kein `get_posts`; nicht überspielt. **KMulti eigener Writer weiterhin nicht fertig und `writer_can_run=false`; keine erfundene Live-/QA-Freigabe.** Original K0-Code niemals angefasst. Hab C23-Satzfamilien-Filter kann Synonyme `Paketbox` weiterhin zu streng bewerten, nur bestehende einzelne Original-Zuordnungsstelle darf korrigiert werden.
+
+**Nächster User-Ablauf:** Nach WP-Backup Hab alte Version durch 0.4.31.9 überinstallieren, alte ursprüngliche Recherche fortsetzen statt neue bezahlte starten, dann aktuelle Diagnose JSON und bei erfolgreichem ursprünglichen FINALIZE den unveränderten MINI-Export. Keine neuen Installationspakete wegen jeder einzelnen Zwischenprüfung.
+
+---
+
 # 20.11.2026 – HAB Original-PAA-Timeout mit bestehender Hobbydepot-Lösung repariert (keine K-Multi-Codeänderung)
 
 Der bestehende Hab-Recherchejob ist aus echter hochgeladener Diagnose `texterstellung-diagnose-20261120-094148.json` als `COMPLETE/BLOCKED_PARKED`, `PSTE_PAA_TASK_TIMEOUT`, 5 Rohkeywords und vorhandene gespeicherte bezahlte PAA-Task-ID nachgewiesen. Ursache: wie im ursprünglichen Pferdeatelier 0.4.34 hielt alte `tasks_ready`-Liste den Lauf >30 Minuten auf; diese Liste ist keine verbindliche Statusquelle der exakten Task-ID.
