@@ -33,6 +33,35 @@ jobs:
             --rulebook ../../offline_rules/portal_bindings/hobby_depot/proposals_20261120/candidate_complete_books/20_FAQ_FULL_SOURCE_CANDIDATE.json \
             --output KMULTI_HOBBY_3_FAQ_PREVIEW.json
           python -c 'import json;p=json.load(open("KMULTI_HOBBY_3_FAQ_PREVIEW.json"));assert p["article_count"]==3 and not p["ready_for_wordpress_import"] and p["own_rulebook_verified"]["full_rules"]==121'
+      - name: Install signed K-Multi QA certificate verifier (test dependency only)
+        run: python -m pip install --disable-pip-version-check 'cryptography==46.0.3'
+      - name: Exercise one-file final WordPress transport and 24 hard release-gate cases
+        run: python -m unittest -v test_kmulti_single_release.py
+      - name: Prove current unapproved Hobby rulebook cannot produce an import file
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from kmulti_single_release import quality_payload
+          from kmulti_hobby_bridge import KMultiBlocked
+          current = Path('../../offline_rules/portal_bindings/hobby_depot/proposals_20261120/candidate_complete_books/20_FAQ_FULL_SOURCE_CANDIDATE.json')
+          source=json.loads(Path('fixtures/original_wordpress_hobby_3.json').read_text())
+          draft=json.loads(Path('fixtures/kmulti_hobby_3_authored_faq.json').read_text())
+          book=json.loads(current.read_text())
+          expected='HOBBY_FORMAL_RULEBOOK_NOT_APPROVED'
+          try:
+              quality_payload(source,draft,{},book)
+          except KMultiBlocked as ex:
+              assert str(ex)==expected,(str(ex),expected)
+              print(json.dumps({'contract':'KMULTI_REAL_CURRENT_RELEASE_PROBE_V1',
+                'status':'BLOCKED_NO_WORDPRESS_IMPORT_FILE',
+                'reason':str(ex),'portal':'hobby_depot',
+                'article_count':3,'old_k0_called':False,
+                'publish_allowed':False},ensure_ascii=False))
+          else:
+              raise AssertionError('Unsafe: current unapproved Hobby source was treated as releasable')
+          assert not Path('KMULTI_WORDPRESS_FINAL_IMPORT.json').exists()
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: KMulti-Hobby-3-FAQ-Offline-Preview-Not-Approved
