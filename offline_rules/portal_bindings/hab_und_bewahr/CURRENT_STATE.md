@@ -1,3 +1,15 @@
+# 20.11.2026 – 3-PORTALE ORIGINALVERGLEICH UND VOLLSTRECKE-SIMULATION (neuster Stand)
+
+**Verbindlicher Prüfbericht:** `offline_writer_dev/QA_PFERD_HOBBY_HAB_KMULTI_DREI_PORTALE_20261120.md`; Hab-Doppelursache: voller C23-Satz als DataForSEO-Seed UND derselbe Satz als zwingende SEO-Keyword-Match-Wortliste. Zwei-Quellen-Regression nachgewiesen; kein blinder Ein-Wort-Fix, weil Original-Familienzuordnung R3/C23/Geschwister und Term-IDs schützen muss. Pferdeatelier v0.4.34 original verglichen, dort Produktseed kurz. Hobby v0.4.24.13 Fehler bei MINI reproduziert, lokal neue Hobby v0.4.24.15 vollständige Original-PHP-MINI→K0-Paket→WordPress-MOCK-Entwurf erfolgreich. Originales Pferdeatelier K0: zwei *früher echte* verifizierte Artikel akzeptiert beim simulierten WP-Import, kein neuer Original-K0-Schreibdurchlauf.
+
+**Eigenständiges K-Multi:** Bestehende Original-Fünffelder-Charge aus Hobby15 erfolgreich im Offline-Übergabeschritt `KMULTI_EXISTING_RESEARCH_HANDOFF_V1` mit *synthetischem* Recherchepaket getestet. 15/15 Python-PASS, aber `writer_can_run=false`; es gibt weiterhin **keine** vom neuen K-Multi-Writer geschriebene geprüfte WordPress-Importdatei. Original-K0 und sämtliche bestehenden Plugins unangetastet.
+
+**Nächster einziger Reparaturblock außerhalb K0:** Hab eigene Original-PSTE-Recherche/Familien-Owner an bestehender R3-/C23-Hierarchie ausrichten, **ohne zusätzliche Recherche oder zweite Redaktion**; dann Original-Queue/Provider-Mock/Mehrdeutigkeit/MINI/K0-Fünffeld/PSERC auf einmal umfassend simulieren. Kein Installations-Paket, bevor daraus vollständiger nachweislich funktionsgleicher POS/NEG-Test wird. Den auf dem Benutzerbild um 09:27 noch aktiven gebührenpflichtigen Hab-Job nicht blind wiederholen oder mitten im Lauf austauschen. Hobby live erst anhand tatsächlicher 0.4.24.15-Installation und Bestandskeyword-Readback prüfen; keinen neuen bezahlten Lauf.
+
+**Referenz:** `hallo-netizen/affiliate-pferdeportal` Branch `work/texterstellung-hobby-hab-arbeitskopien-20261116`, `protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/QA_RECHERCHE_PHRASE_ORIGINAL_PFERD_HOBBY_KMULTI_20261120.md`.
+
+---
+
 # VERBINDLICHER ÜBERGABESTAND – 20.11.2026 (K-MULTI; KEIN K0-EINGRIFF)
 
 **Beweisgrundlage:** Zielvertrag `ZIELVERTRAG_UNIVERSELLE_TEXTERSTELLUNG_20261118.md` (Original-Blob `792c4b24e23081a1a59a62a82971e805c7a03cd7`), neuer Produktionslauf `100_NEUER_PRODUKTIONSLAUF_PORTALEIGENE_REGELN_VERBINDLICH_20261119.md` (Original-Blob `f76242ab87635efd62175eb065ed2a5c75104bf7`), Hab-PHP-Testprotokoll (Original-Blob `c30778affe03683797c92fbc06154c481f3e4d49`), K-Multi-`QA_BESTEHENDE_RECHERCHE_UEBERGABE_20261120.json` (Blob `2a052c130727ab76db6b52d036bb3c7e87870c96`). GitHub-Arbeitszweig zuletzt vor dieser Protokollierung: `8c495b5c26f8a57acacaa1743b1c37adbfd9dea4`.
