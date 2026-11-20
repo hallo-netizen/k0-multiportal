@@ -37,6 +37,10 @@ jobs:
         run: python -m pip install --disable-pip-version-check 'cryptography==46.0.3'
       - name: Exercise one-file final WordPress transport and 24 hard release-gate cases
         run: python -m unittest -v test_kmulti_single_release.py
+      - name: Test independent LanguageTool 6.8 adapter and deny missing jar (no false real PASS)
+        run: |
+          python -m unittest -v test_kmulti_lt68.py
+          python -c 'from kmulti_lt68 import check_language,LanguageBlocked; from pathlib import Path; exec("try:\\n check_language(Path(\"LT68_NOT_INSTALLED.jar\"),[{\"article_id\":\"test\",\"html\":\"<p>Test.</p>\"}])\\nexcept LanguageBlocked as e:\\n assert str(e)==\"LT68_JAR_NOT_AVAILABLE\"\\nelse:\\n raise RuntimeError(\"Missing real language engine improperly accepted\")")'
       - name: Prove current unapproved Hobby rulebook cannot produce an import file
         run: |
           python - <<'PY'
