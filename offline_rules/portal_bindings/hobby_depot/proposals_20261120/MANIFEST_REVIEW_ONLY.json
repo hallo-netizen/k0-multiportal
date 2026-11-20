@@ -1,0 +1,64 @@
+{
+  "contract": "KMULTI_HOBBY_PORTAL_RULEBOOK_PROPOSALS_V1",
+  "date": "2026-11-20",
+  "status": "NOT_APPROVED_NO_PRODUCTION_BINDING",
+  "target_repo": "hallo-netizen/k0-multiportal",
+  "portal_id": "hobby_depot",
+  "target_type_count": 5,
+  "source": "2026-11-20 user WordPress MINI full category snapshot; Pferdeatelier/K0 and Hab editorial source rules",
+  "source_counts": {
+    "all_wp_categories": 3520,
+    "production_mapped": 2241,
+    "quarantined": 113,
+    "ignored": 1166,
+    "magazine_post_categories_approved": 0,
+    "magazine_pages": 2,
+    "portal_pages": 454
+  },
+  "current_wp_mini_types": [
+    "Beratung",
+    "FAQ",
+    "Pflege",
+    "Vergleich",
+    "Anleitung"
+  ],
+  "draft_new_writer_types": [
+    {
+      "type_id": "HOBBY_RATGEBER_WISSEN",
+      "label": "Ratgeber & Wissen",
+      "file": "10_RATGEBER_WISSEN.json"
+    },
+    {
+      "type_id": "HOBBY_FAQ",
+      "label": "FAQ",
+      "file": "20_FAQ.json"
+    },
+    {
+      "type_id": "HOBBY_ANLEITUNG_PFLEGE",
+      "label": "Anleitung & Pflege",
+      "file": "30_ANLEITUNG_PFLEGE.json"
+    },
+    {
+      "type_id": "HOBBY_VERGLEICH",
+      "label": "Vergleich",
+      "file": "40_VERGLEICH.json"
+    },
+    {
+      "type_id": "HOBBY_PORTRAET_BERICHT",
+      "label": "Porträt & Bericht",
+      "file": "50_PORTRAET_BERICHT.json"
+    }
+  ],
+  "current_kmulti_binding": "offline_rules/OFFLINE_RULE_BINDINGS.json still hobby_depot NO_VALUES_BLOCKED; do not modify",
+  "transition_rule": "DO NOT REWRITE/MAP existing signed five fields. If proposal approved, change authorised WordPress MINI offer ONCE for future orders, add new K-Multi rulebook selector and verify technical return format. Existing K0 orders unchanged.",
+  "wording": "Only editorial design. Not five technically approved type definitions or a K-Multi full writer; user approval required before values change.",
+  "general_rulebooks_are_independent": true,
+  "runtime_import_from_other_portals": false,
+  "critical_open_items": [
+    "Approve five editorial types and explicit formal quality/word/link values before release",
+    "Find and verify real WordPress magazine POST category; a page 'magazin'/'journal' is not enough",
+    "Verify existing active 2241 term mappings; quarantine 113, ignore 1166",
+    "Create a full independent executable book per approved type from source rules and test single authorised selection",
+    "Complete K-Multi shared evidence research, writer, LT 6.8, full QA, WP draft E2E before production"
+  ]
+}
