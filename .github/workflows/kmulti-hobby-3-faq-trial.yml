@@ -40,7 +40,19 @@ jobs:
       - name: Test independent LanguageTool 6.8 adapter and deny missing jar (no false real PASS)
         run: |
           python -m unittest -v test_kmulti_lt68.py
-          python -c 'from kmulti_lt68 import check_language,LanguageBlocked; from pathlib import Path; exec("try:\\n check_language(Path(\"LT68_NOT_INSTALLED.jar\"),[{\"article_id\":\"test\",\"html\":\"<p>Test.</p>\"}])\\nexcept LanguageBlocked as e:\\n assert str(e)==\"LT68_JAR_NOT_AVAILABLE\"\\nelse:\\n raise RuntimeError(\"Missing real language engine improperly accepted\")")'
+          python - <<'PY'
+          from kmulti_lt68 import check_language, LanguageBlocked
+          from pathlib import Path
+          try:
+              check_language(Path('LT68_NOT_INSTALLED.jar'), [
+                  {'article_id': 'test', 'html': '<p>Test.</p>'}
+              ])
+          except LanguageBlocked as exc:
+              assert str(exc) == 'LT68_JAR_NOT_AVAILABLE', str(exc)
+              print('PASS: absent real LanguageTool 6.8 JAR blocks article release')
+          else:
+              raise RuntimeError('Missing real language engine improperly accepted')
+          PY
       - name: Prove current unapproved Hobby rulebook cannot produce an import file
         run: |
           python - <<'PY'
