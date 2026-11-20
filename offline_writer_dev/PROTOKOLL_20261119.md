@@ -1,3 +1,21 @@
+# 20.11.2026 – BESTEHENDE RECHERCHE ÜBERGEBEN, NICHT NEU RECHERCHIEREN
+
+**Zielvertrag vor dem Code nochmals im Original geprüft:** `ZIELVERTRAG_UNIVERSELLE_TEXTERSTELLUNG_20261118.md` (Git-Blob `792c4b24e23081a1a59a62a82971e805c7a03cd7`) und `100_NEUER_PRODUKTIONSLAUF_PORTALEIGENE_REGELN_VERBINDLICH_20261119.md` (Blob `f76242ab87635efd62175eb065ed2a5c75104bf7`).
+
+**Originale bestehende Recherche-Ausgabe geprüft:** `K10_REAL_RESEARCH_V1` mit `article_id`, `sources`, `claims`. Echter archivierter Referenzfall `real_runs/20261002_independence_reitplatzbewaesserung/RESEARCH.json` (Blob `9ea4bc8b5e195787ec9be95bc31919cdf9054c9e`). Die Quelle ist NUR ein historischer Feldvertrag, kein Aufruf oder Umbau des K0-Writers. Der historische WordPress-Auftrag enthält zusätzlich zwei Alt-Felder, die **nicht** in die aktuelle Hab-Auftragsdatei kopiert werden.
+
+**Technisch neu:** `offline_writer_dev/kmulti_existing_research_handoff.py` akzeptiert einen von der bestehenden Recherchezuständigkeit vorbereiteten Forschungsdatensatz pro unverändertem `plan_slot`. Es bindet nur die Original-Artikelkennung und übernimmt `sources/claims` **ohne zweite fachliche Prüfung**. Der eine öffentliche K-Multi-Eingang `kmulti_authoring_station.prepare_authoring_jobs` nimmt diese vorhandene Rechercheausgabe optional an. **Keine** Artikelart-Entscheidung, kein Laden eines Hab-Regelbuchs vor Recherche, kein K0-Lauf.
+
+**Prüfbeweis:** 15/15 lokal ausgeführte Python-Tests am exakt identisch gespeicherten Übergabebaustein, unverändertem vorherigen K-Multi-Fünffeld-Eingang und dem echten 5×5-Felder-Original-Hab-PHP-Export als Testinput. Die Rechercheergebnisse in den Hab-Tests sind **synthetisch**, keine echten Fakten! Exakt dokumentiert in `offline_writer_dev/QA_BESTEHENDE_RECHERCHE_UEBERGABE_20261120.json`.
+
+**Kein doppeltes Recherchegleis:** Die vorher experimentell erstellten `kmulti_shared_research_evidence.py` und künstlichen Quellen-Abruf-Tests bleiben lediglich historischer Entwicklungsbestand. Der **aktuelle K-Multi-Schreibereingang verwendet sie nicht**. Keine Quellen werden neu gesucht, bewertet oder nochmals kontrolliert. Alte Dateien nicht als positive E2E-Nachweise verwenden.
+
+**Offene echte Grenze:** Die aktuelle Hab-Fünffeld-Auftragsdatei hat noch keinen dazu passenden vom originalen Rechercheowner erfolgreich erstellten Forschungsdatensatz. Der neue K-Multi-Writer bleibt gesperrt; Sprache, vollständige Prüfung und WordPress-Entwurf noch nicht durchgehend getestet. **KEINE** Produktionsfreigabe, keine Änderung an K0/WordPress/Plugin.
+
+**Nächster Schritt:** Einen tatsächlichen vorhandenen Rechercheergebnis-Satz vom Original-Rechercheowner mit dem neuen K-Multi-Schreibereingang verbinden; danach EINMAL die Weiche zu den fünf Hab-Regelbüchern öffnen, wenn die Originalquelle das belegt. Kein neues Recherchekonzept.
+
+---
+
 # KORREKTUR 19.11.2026 – ERNEUTER ORIGINAL-ABGLEICH / NÄCHSTER SCHRITT
 
 **Zielvertrag Original** geprüft: `hallo-netizen/affiliate-pferdeportal`, `work/texterstellung-hobby-hab-arbeitskopien-20261116`, `protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/ZIELVERTRAG_UNIVERSELLE_TEXTERSTELLUNG_20261118.md`, Git-Blob `792c4b24e23081a1a59a62a82971e805c7a03cd7`, insbesondere R1 (bestehende einmalige Recherche), R4 (einmalige Artikelartentscheidung), R9 (echte durchgängige QA) und R10 (kein Plugin für Kleinigkeiten).

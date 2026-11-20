@@ -1,0 +1,76 @@
+{
+  "stand": "2026-11-20",
+  "projekt": "K-Multi, NUR neuer Schreiber-Entwicklungszweig",
+  "aufgabe": "Vorhandene Rechercheausgabe 1:1 auf die existierenden Fünffelder-Aufträge binden; KEINE zweite Recherche",
+  "zuerst_gepruefte_originalvertraege": [
+    {
+      "pfad": "affiliate-pferdeportal/work/texterstellung-hobby-hab-arbeitskopien-20261116/.../ZIELVERTRAG_UNIVERSELLE_TEXTERSTELLUNG_20261118.md",
+      "git_blob": "792c4b24e23081a1a59a62a82971e805c7a03cd7"
+    },
+    {
+      "pfad": "affiliate-pferdeportal/work/texterstellung-hobby-hab-arbeitskopien-20261116/.../100_NEUER_PRODUKTIONSLAUF_PORTALEIGENE_REGELN_VERBINDLICH_20261119.md",
+      "git_blob": "f76242ab87635efd62175eb065ed2a5c75104bf7"
+    }
+  ],
+  "referenz_fuer_vorhandene_rechercheausgabe": {
+    "datenvertrag": "K10_REAL_RESEARCH_V1",
+    "quelle": "affiliate-pferdeportal:konzept0-portal-neutral-20261002/real_runs/20261002_independence_reitplatzbewaesserung/RESEARCH.json",
+    "source_git_blob": "9ea4bc8b5e195787ec9be95bc31919cdf9054c9e",
+    "referenz_nur": "Dient als existierender ORIGINAL-Feldvertrag; KEINE Ausfuehrung des K0-Writers und KEINE Pferde-Fachregel in Hab",
+    "enthaelt": [
+      "article_id",
+      "sources",
+      "claims",
+      "retrieved_at",
+      "publish_allowed"
+    ],
+    "artikel_id_match": "original RESEARCH.article_id ist Original plan_slot, nachgewiesen an historischem K0-Referenzfall",
+    "alter_fuenffeldexport_abweichung": "historischer historischer WP-Intake des Referenzfalls hat zwei Zusatzfelder, deshalb NICHT als aktuellen Hab-Fünffeld-Auftrag ausgeben"
+  },
+  "neue_ausgabedateien": [
+    {
+      "datei": "offline_writer_dev/kmulti_existing_research_handoff.py",
+      "git_blob": "c234fc0b42154ef24694606f2359dc9e097e4a9f"
+    },
+    {
+      "datei": "offline_writer_dev/test_kmulti_existing_research_handoff.py",
+      "git_blob": "4000d5fd3815bfb840d6edbb705ca15a8a3f00d9"
+    },
+    {
+      "datei": "offline_writer_dev/test_hab_original_five_field_research_transfer.py",
+      "git_blob": "93b8d15dde6dfd4a17d1e5cf725dbeff9709e841"
+    }
+  ],
+  "bereits_angepasste_oeffentliche_einstiegsfunktion": {
+    "pfad": "offline_writer_dev/kmulti_authoring_station.py",
+    "git_blob": "41ef1040a389565902f0a568f853205c9f05be23",
+    "hinweis": "nimmt bei vorhandener RESEARCH.json nur die Unterlagen entgegen; bei fehlender Recherche bleibt er beim alten neutralen Rechercheauftrag"
+  },
+  "test": {
+    "art": "15 echte lokal ausgefuehrte Python-Unittests, alter echter Hab-0.4.31.6-Fünffelder-Testexport als Eingangsfixture, kuenstliche Rechercheunterlagen ausdrücklich als Simulation",
+    "testbefehl": "python -m unittest discover -s /mnt/data/kmulti_bridge_tests -p 'test_*.py' -v",
+    "bestanden": 15,
+    "fehlgeschlagen": 0,
+    "testgrundlage_original_hab_batch_git_blob": "96f2bd35bf90c2f630df2ee6a59d2c48203d8ede",
+    "bestehender_gemeinsamer_kmulti_eingang_exact_sha": "626b3fce7e3fa8b1cb6fe52a576b6503c024c963",
+    "wichtig": "Die 15 Tests prüfen den NEUEN Übergabebaustein und seine ursprüngliche fünfteilige Eingangsfunktion, NICHT den vollständigen K-Multi-Writer/LT68/WP. Die öffentliche Funktion wurde am GitHub-Quellstand geprüft, ist aber nicht Gegenstand dieser 15 lokalen Tests."
+  },
+  "geprueft": {
+    "unveraenderte_fuenf_felder": true,
+    "kein_recherchefachurteil_im_neuen_adapter": true,
+    "keine_quellenneupruefung": true,
+    "keine_portalregel_vor_dem_rechercheergebnis": true,
+    "zuordnung_nur_an_original_artikel_id": true,
+    "quelle_und_fakten_werden_als_input_unveraendert_kopiert": true,
+    "offener_fehler_bei_unpassender_oder_fehlender_artikel_id": true,
+    "publizieren_verboten": true
+  },
+  "grenzen": [
+    "Fuer Hab existiert weiterhin KEIN echter fertig recherchierter Quellenbericht, der dem aktuellen Hab-Fünffelderexport entspricht. Tests nutzen synthetische Rechercheunterlagen.",
+    "Das historische K10-RESEARCH.json-Format ist nur eine belegte Bestandsreferenz und keine verifizierte Live-K-Multi-Autoritaet.",
+    "Es gibt noch keinen getesteten vollstaendigen K-Multi-Schreiber; vollstaendige Sprachpruefung und WordPress-Entwurfsimport sind offen.",
+    "Ein RESEARCH.json-Transport kann die Recherchequalitaet nicht selbst bestaetigen. Diese bleibt allein beim vorherigen Original-Rechercheowner.",
+    "Bericht & Praxisfall ist im Original-Hab-Plugin bisher kein waehlenbarer Artikeltp."
+  ],
+  "naechster_schritt": "Tatsaechliches vom bestehenden Rechercheowner freigegebenes K-Multi-Ergebnis mit Original-Fünffeldplan verknuepfen; anschliessend einmal zur Portal-/Artikelartregelweiche und zum K-Multi-Schreiber gehen. Keine neue Rechercheentwicklung."
+}
