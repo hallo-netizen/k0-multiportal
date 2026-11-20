@@ -1,3 +1,13 @@
+# 20.11.2026 – HAB BREITE KEYWORDRECHERCHE 4 ORIGINALWEGE AN K-MULTI-GRENZE
+
+**Neuer Hab-Plugin-Kandidat:** Version 0.4.31.7, ZIP und vollständige Tests nachweislich im Hab-Texterstellung-Büro. Vier Methoden aus ORIGINAL-Pferdeatelier unverändert: `KEYWORD_SUGGESTIONS`, `RELATED_KEYWORDS`, `KEYWORD_IDEAS`, `QUESTIONS/PAA`. Nur ursprünglicher Hab-Ausgangsseed: bisher längster C23-Satz, jetzt original R3-Themenseite beziehungsweise eindeutig vorhandener Produkt-Kopf (`Abholbox` statt `Abholbox mit passenden Zugangsrechten und Schutz ausstatten Hab`). Einmalige Original-Kategoriebindung, C23-ID, K0-Fünffelder unverändert.
+
+**Prüfung:** 48/48 Original-PHP-Rechercheschnittstellenprüfungen plus 31/31 ursprüngliche Hab-MINI/K0-Import-Schnittstellentests, 78/78 PHP-Lints, 87/87 ZIP-CRC, 83/87 identische Ursprungsdateien. Kein API-/kostenpflichtiger Echtlauf, kein neues K0-Ergebnis. Quelle: `hallo-netizen/affiliate-pferdeportal` Branch `work/texterstellung-hobby-hab-arbeitskopien-20261116`, Datei `protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/HAB_04317_ORIGINAL_BREITE_RECHERCHE_4_STATIONEN_QA_20261120.md`. ZIP SHA256 `974cc101c52f274a1abf0a4777ada114e08610a5f08b10f386c3da1ff0760459`.
+
+**Neue K-Multi-Weitergabe:** Noch KEIN Echt-Recherchebeleg in dieser Version. `writer_can_run=false` bleibt. Der originale nachgeschaltete Hab-Familienfilter kann weiterhin verwandte Begriffe ablehnen / REVIEW setzen; gerade **keine** stillschweigende neue Keywords- oder Kategorieentscheidung im K-Multi. Erst bereits bezahlten offenen Hab-Job abschließen und Diagnose, dann kontrollierte Live-4-Wege-Recherche, danach originale eine Relevanz-/Kategorieprüfung, erst danach neue K-Multi-Schreibweiche. **Original-K0 unangetastet.**
+
+---
+
 # 20.11.2026 – 3-PORTALE ORIGINALVERGLEICH UND VOLLSTRECKE-SIMULATION (neuster Stand)
 
 **Verbindlicher Prüfbericht:** `offline_writer_dev/QA_PFERD_HOBBY_HAB_KMULTI_DREI_PORTALE_20261120.md`; Hab-Doppelursache: voller C23-Satz als DataForSEO-Seed UND derselbe Satz als zwingende SEO-Keyword-Match-Wortliste. Zwei-Quellen-Regression nachgewiesen; kein blinder Ein-Wort-Fix, weil Original-Familienzuordnung R3/C23/Geschwister und Term-IDs schützen muss. Pferdeatelier v0.4.34 original verglichen, dort Produktseed kurz. Hobby v0.4.24.13 Fehler bei MINI reproduziert, lokal neue Hobby v0.4.24.15 vollständige Original-PHP-MINI→K0-Paket→WordPress-MOCK-Entwurf erfolgreich. Originales Pferdeatelier K0: zwei *früher echte* verifizierte Artikel akzeptiert beim simulierten WP-Import, kein neuer Original-K0-Schreibdurchlauf.
