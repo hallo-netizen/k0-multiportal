@@ -1,3 +1,15 @@
+# 20.11.2026 – HAB Original-PAA-Timeout mit bestehender Hobbydepot-Lösung repariert (keine K-Multi-Codeänderung)
+
+Der bestehende Hab-Recherchejob ist aus echter hochgeladener Diagnose `texterstellung-diagnose-20261120-094148.json` als `COMPLETE/BLOCKED_PARKED`, `PSTE_PAA_TASK_TIMEOUT`, 5 Rohkeywords und vorhandene gespeicherte bezahlte PAA-Task-ID nachgewiesen. Ursache: wie im ursprünglichen Pferdeatelier 0.4.34 hielt alte `tasks_ready`-Liste den Lauf >30 Minuten auf; diese Liste ist keine verbindliche Statusquelle der exakten Task-ID.
+
+In bereits vorhandener Hobbydepot v0.4.24.15 gelöste Originalmethoden für direkten `task_get/advanced/<gespeicherte ID>` und archivierte Wiederaufnahme in Hab v0.4.31.8 übertragen; **kein neuer bezahlter Task**, 4 alte Keywordrecherchewege, MINI, K0-Fünffelder unberührt. Test-Retest **am endgültigen ZIP**: 109/109 reale Original-PHP-Methoden und Positiv-/Negativfälle mit Provider/WP-Mocks, 78/78 PHP-Syntax, 87/87 ZIP-CRC, 82/87 Dateien unverändert; **keine Live-API oder WP-Schreiboperation**. Hab-Büro `/hab-und-bewahr/TEXTERSTELLUNG/PRUEFUNG_PAA_20261120/`, ZIP Freigabekandidat `...0.4.31.8_ORIGINAL_PAA_RETTUNG.zip` SHA256 `386f303f97c117ad639f2ceeaafe26c86045705b33d810fe4667c615c50ec24a`.
+
+**Echte fehlende Grenze für K-Multi unverändert:** `writer_can_run=false`; nur original signierte fünfteilige Übergabe mit synthetischem Forschungspaket belegt, **noch kein K-Multi-Artikel oder echten WordPress-Draft/LT68**. Nach bereits laufender Hab-Recherche-Rettung ist weiter originale Keywordfamilienprüfung/Synonyme prüfen, *keine doppelte Recherche- oder Artikeltypentscheidung*. Original-K0-Code unverändert.
+
+**Nutzerklick nach WP-Backup und Ersetzung Hab Plugin:** `Texterstellung → Recherche → Gesperrten Auftrag prüfen und falls fertig fortsetzen`, einmal, danach neue Diagnose-JSON. Kein neuer kostenpflichtiger Lauf.
+
+---
+
 # 20.11.2026 – HAB BREITE KEYWORDRECHERCHE 4 ORIGINALWEGE AN K-MULTI-GRENZE
 
 **Neuer Hab-Plugin-Kandidat:** Version 0.4.31.7, ZIP und vollständige Tests nachweislich im Hab-Texterstellung-Büro. Vier Methoden aus ORIGINAL-Pferdeatelier unverändert: `KEYWORD_SUGGESTIONS`, `RELATED_KEYWORDS`, `KEYWORD_IDEAS`, `QUESTIONS/PAA`. Nur ursprünglicher Hab-Ausgangsseed: bisher längster C23-Satz, jetzt original R3-Themenseite beziehungsweise eindeutig vorhandener Produkt-Kopf (`Abholbox` statt `Abholbox mit passenden Zugangsrechten und Schutz ausstatten Hab`). Einmalige Original-Kategoriebindung, C23-ID, K0-Fünffelder unverändert.
