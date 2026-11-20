@@ -1,0 +1,118 @@
+"""Executable, independent gate tests; no K0 runtime, no WordPress writes."""
+import copy
+import json
+import unittest
+from pathlib import Path
+import kmulti_hobby_bridge as k
+
+BASE=Path(__file__).resolve().parent/'fixtures'
+PKG=json.loads((BASE/'original_wordpress_hobby_3.json').read_text())
+DRAFT=json.loads((BASE/'kmulti_hobby_3_authored_faq.json').read_text())
+
+class OriginalIntakeTests(unittest.TestCase):
+    def setUp(self):
+        self.p=copy.deepcopy(PKG)
+    def test_real_three_articles(self):
+        v=k.prepare(self.p);self.assertEqual(len(v['items']),3);self.assertFalse(v['writer_can_run']);self.assertFalse(v['publish_allowed'])
+        self.assertTrue(all(x['own_rulebook']=='HOBBY_FAQ' for x in v['items']))
+    def test_signed_metadata_immutable(self):
+        self.p['k0_intake']['items'][0]['title']='Falscher Titel'
+        with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
+    def test_manifest_detects_even_recomputed_batch(self):
+        self.p['word_press_order_receipt']['site_host']='pferde-atelier.de'
+        with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
+    def test_batch_checksum(self):
+        self.p['k0_intake']['batch_sha256']='0'*64
+        with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
+    def test_recipient_receipt_immutable(self):
+        self.p['word_press_order_receipt']['items'][0]['metadata_binding']['category']='wrong'
+        with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
+    def test_top_envelope(self):
+        self.p['contract']='OTHER'
+        with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
+    def test_no_extra_fields(self):
+        self.p['k0_intake']['items'][0]['new_decision']='should not exist'
+        with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
+    def test_duplicate_original_id(self):
+        self.p['word_press_order_receipt']['items'][1]['article_id']=self.p['word_press_order_receipt']['items'][0]['article_id']
+        with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
+    def test_article_type_other_than_existing_faq_blocked(self):
+        self.p['k0_intake']['items'][0]['article_type']='Beratung'
+        with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
+    def test_no_incoming_article_content(self):
+        self.p['k0_intake']['content_or_format_payload_present']=True
+        with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
+    def test_no_publishing(self):
+        self.p['publish_allowed']=True
+        with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
+    def test_reorder_does_not_silently_reconcile(self):
+        self.p['k0_intake']['items'].reverse()
+        with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
+
+class IndependentlyAuthoredTrialTests(unittest.TestCase):
+    def setUp(self):
+        self.d=copy.deepcopy(DRAFT)
+    def test_all_three_true_authored_texts(self):
+        result=k.verify_draft_and_make_preview(PKG,self.d)
+        self.assertEqual(result['article_count'],3)
+        self.assertEqual(result['status'],'STRUCTURAL_TRIAL_PASS_FULL_LT68_AND_RULEBOOK_QA_OPEN')
+        self.assertFalse(result['ready_for_wordpress_import'])
+        for article in result['articles']:
+            self.assertTrue(500<=article['word_count']<=800)
+            self.assertTrue(2<=article['h2_count']<=4)
+            self.assertTrue(article['body'].startswith('<article'))
+    def test_stable_idempotent_preview(self):
+        self.assertEqual(k.verify_draft_and_make_preview(PKG,self.d),k.verify_draft_and_make_preview(PKG,self.d))
+    def test_no_old_k0_call(self):
+        self.assertFalse(k.prepare(PKG)['k0_runtime_used'])
+    def test_title_rewrite_blocked(self):
+        self.d['articles'][0]['original_five_fields']['title']='Changed Title'
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_plan_slot_rewrite_blocked(self):
+        self.d['articles'][0]['original_five_fields']['plan_slot']='0'*64
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_articles_out_of_order_blocked(self):
+        self.d['articles'].reverse()
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_missing_article_blocked(self):
+        self.d['articles'].pop()
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_other_batch_blocked(self):
+        self.d['source_batch_sha256']='0'*64
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_no_unsafe_html(self):
+        self.d['articles'][0]['html']+='<script>alert(1)</script>'
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_no_iframe(self):
+        self.d['articles'][0]['html']+='<iframe src="...">'
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_min_words(self):
+        self.d['articles'][0]['html']='<article><p>Zu kurz.</p></article>'
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_h2_limits(self):
+        self.d['articles'][0]['html']=self.d['articles'][0]['html'].replace('<h2>','<h3>')
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_missing_sources(self):
+        self.d['articles'][0]['sources']=[]
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_untrusted_sources(self):
+        self.d['articles'][0]['sources'][0]='https://some-random-blog.example/fake'
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_domain_suffix_escape_blocked(self):
+        self.d['articles'][0]['sources'][0]='https://dsb.de.attacker.com/evil'
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_duplicate_source_blocked(self):
+        self.d['articles'][0]['sources'][1]=self.d['articles'][0]['sources'][0]
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_publish_allowed_mutation_blocked(self):
+        self.d['publish_allowed']=True
+        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+    def test_rulebook_required_profile_when_given(self):
+        with self.assertRaises(FileNotFoundError):
+            k.prepare(PKG,rulebook_path='/nonexistent/KMULTI_HOBBY_FAQ.json')
+    def test_no_claim_full_qa(self):
+        res=k.verify_draft_and_make_preview(PKG,self.d)
+        self.assertIn('LANGUAGETOOL_6_8',res['missing_full_quality_proof'])
+        self.assertFalse(res['ready_for_wordpress_import'])
+
+if __name__=='__main__':unittest.main(verbosity=2)
