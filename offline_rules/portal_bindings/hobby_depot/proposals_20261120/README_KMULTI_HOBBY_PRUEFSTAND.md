@@ -44,3 +44,20 @@ Sechs neue GitHub JSON-Artefakte einzeln erneut eingelesen: **6/6 valide**, alle
 - [GitHub-Rücktest 56/56 PASS](CANDIDATE_COMPLETE_BOOKS_READBACK_QA_20261120.json): 5 vollständige Dateien erneut gegen den Originalkatalog/Feldpolitik/Prüfumfang eingelesen; keine fremde Fachwerte-Aktivierung, alter `NO_VALUES_BLOCKED` bleibt.
 - Echter lokaler Offline-Preflight der Nutzerdaten: **23/23 PASS** mit allen 3.520 WordPress-Term-Zuständen und einer unveränderten signierten K0-Datei mit drei Artikeln. Nicht als K-Multi-E2E ausgeben.
 - **Keine produktive Freigabe, keine Pluginänderung, keine DataForSEO-Anbieteraufrufe, kein durchgeführter echter K-Multi-Writer/LT68-Durchlauf.**
+
+
+## Konkrete Formempfehlungen je Typ (NOT_APPROVED)
+
+Die fünf Quellen-vollständigen Hobby-Kandidaten führen jetzt **jeweils eigene vorgeschlagene Werte** für Länge, H2, Links, Listen, Tabellen und Schluss. Dies sind redaktionelle **Vorschläge**, keine erlaubte Abweichung von K0 und keine aktive K-Multi-Qualitätsgrenze:
+
+| Typ | Wörter (Vorschlag) | H2 (Vorschlag) | Schluss |
+| --- | ---: | ---: | --- |
+| Ratgeber & Wissen | 800–1.100 | 3–5 | Fazit vorgeschlagen |
+| FAQ | 500–800 | 2–4 | Kurzabschluss ohne Fülltext; Fazit noch zu entscheiden |
+| Anleitung & Pflege | 700–1.100 | 3–5 | Fazit vorgeschlagen |
+| Vergleich | 850–1.100 | 3–5 | Fazit vorgeschlagen |
+| Porträt & Bericht | 650–1.000 | 2–5 | Natürlicher Schluss, keine künstliche Fazit-Pflicht |
+
+Für alle Typen: höchstens 3 wirklich sinnvolle interne Links, keine Fülllinks; Quellen und redaktionelle K0-/Hab-Fachregeln niemals als Fallback in Hobby. Der 121er-Katalog enthält aktuell 114 HARD-Regeln, doch erst ein technisch getester neuer Writer darf nach expliziter Freigabe hobbyeigene Zahlen dazu verwenden.
+
+**Aktueller Rücktest:** [66/66 PASS nach zusätzlicher Prüfung der Formatentwürfe](CANDIDATE_FULL_FORMAL_READBACK_QA_20261120.json). Dieser Test beweist Regelvollständigkeit, Formatentwurf, Portaltrennung und Produktionssperre, **nicht** tatsächliche Textqualität oder LanguageTool.
