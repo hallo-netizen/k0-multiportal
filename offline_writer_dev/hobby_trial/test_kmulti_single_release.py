@@ -1,0 +1,169 @@
+"""Release-contract tests only. Synthetic certificates do NOT certify real texts."""
+import base64, copy, hashlib, json, os, unittest
+from pathlib import Path
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives import serialization
+from kmulti_hobby_bridge import KMultiBlocked, sha
+from kmulti_single_release import (
+    quality_payload, verify_signed_cert, release, canonical, digest_bytes,
+    CERT_CONTRACT, IMPORT_CONTRACT, LT68_JAR_SHA,
+)
+
+ROOT=Path(__file__).parent
+ORIGINAL=json.loads((ROOT/'fixtures/original_wordpress_hobby_3.json').read_text())
+DRAFT=json.loads((ROOT/'fixtures/kmulti_hobby_3_authored_faq.json').read_text())
+
+class IndependentOneFileReleaseTests(unittest.TestCase):
+    def setUp(self):
+        self.original=copy.deepcopy(ORIGINAL)
+        self.draft=copy.deepcopy(DRAFT)
+        # Only a deliberately fabricated test-stage *simulated* approval.
+        # NEVER store this as a production approved rulebook or deploy the key.
+        book_candidates=list(ROOT.glob('fixtures/test_book_source.json'))
+        if book_candidates:
+            self.book=json.loads(book_candidates[0].read_text())
+        else:
+            self.book={'portal':'hobby_depot','article_type_id':'HOBBY_FAQ',
+                'status':'KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED',
+                'shared_quality_tools_canonical_complete_COPY_NOT_RUNNABLE':{
+                   'full_rule_catalog_v2':{'rules':[
+                       {'id':f'hard.test_{i}','classification':'HARD'} for i in range(114)]
+                       +[{'id':f'target.test_{i}','classification':'TARGET'} for i in range(7)]}}}
+        self.key=Ed25519PrivateKey.generate()
+        self.pub=self.key.public_key().public_bytes(encoding=serialization.Encoding.Raw,format=serialization.PublicFormat.Raw).hex()
+        self.evidence=self.fake_evidence()
+        self.cert=self.make_cert()
+
+    def fake_evidence(self):
+        # Simulated receipts only. This validates the format and defensive gate,
+        # NOT that any actual rule / research / LT tool was run.
+        items=[]
+        for src,dr in zip(self.original['word_press_order_receipt']['items'],self.draft['articles']):
+            html_digest=digest_bytes(dr['html'])
+            items.append({'article_id':src['article_id'],'plan_slot':dr['original_five_fields']['plan_slot'],
+              'html_sha256':html_digest,'research':{'status':'PASS','sources_verified':True,'claims_traced':True,'article_html_sha256':html_digest},
+              'language':{'status':'PASS','engine':'LanguageTool 6.8','jar_sha256':LT68_JAR_SHA,'unresolved_findings':0,'article_html_sha256':html_digest},
+              'rules':{'status':'PASS','article_html_sha256':html_digest,'results':[
+                  {'rule_id':r['id'],'status':'PASS'} for r in self.book['shared_quality_tools_canonical_complete_COPY_NOT_RUNNABLE']['full_rule_catalog_v2']['rules']]},
+              'authoring_approved':True})
+        return {'contract':'KMULTI_HOBBY_FULL_QA_EVIDENCE_V1','source_batch_sha256':self.original['k0_intake']['batch_sha256'],
+            'rulebook_sha256':sha(self.book),'items':items}
+
+    def make_cert(self):
+        p=quality_payload(self.original,self.draft,self.evidence,self.book)
+        return {'contract':CERT_CONTRACT,'signed_payload_sha256':hashlib.sha256(canonical(p)).hexdigest(),
+             'signature_base64':base64.b64encode(self.key.sign(canonical(p))).decode('ascii')}
+
+    def assert_block(self,code,original=None,draft=None,evidence=None,book=None,cert=None,pub=None):
+        with self.assertRaisesRegex(KMultiBlocked,code):
+            release(self.original if original is None else original,
+                    self.draft if draft is None else draft,
+                    self.evidence if evidence is None else evidence,
+                    self.book if book is None else book,
+                    self.cert if cert is None else cert,
+                    self.pub if pub is None else pub)
+
+    def test_hypothetical_fully_signed_fixture_one_file(self):
+        value=release(self.original,self.draft,self.evidence,self.book,self.cert,self.pub)
+        self.assertEqual(value['contract'],IMPORT_CONTRACT)
+        self.assertEqual(len(value['articles']),3)
+        self.assertIs(value['publish_allowed'],False)
+        for row, source in zip(value['articles'], self.original['k0_intake']['items']):
+            self.assertEqual([row[x] for x in ('title','category','article_type','plan_slot','target_keyword')],
+                             [source[x] for x in ('title','category','article_type','plan_slot','target_keyword')])
+            self.assertEqual(len(row),8)
+            self.assertGreater(len(row['body']),2500)
+
+    def test_actual_book_is_not_authorized(self):
+        copybook=copy.deepcopy(self.book);copybook['status']='NOT_APPROVED_OFFLINE_ONLY_NO_WRITER'
+        self.assert_block('HOBBY_FORMAL_RULEBOOK_NOT_APPROVED',book=copybook)
+
+    def test_wrong_portal_blocked(self):
+        b=copy.deepcopy(self.book);b['portal']='pferdeatelier'
+        self.assert_block('PORTAL_RULEBOOK_MISMATCH',book=b)
+
+    def test_research_not_certified(self):
+        e=copy.deepcopy(self.evidence);e['items'][0]['research']['status']='MISSING'
+        self.assert_block('EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED',evidence=e)
+
+    def test_research_reference_to_other_body(self):
+        e=copy.deepcopy(self.evidence);e['items'][0]['research']['article_html_sha256']='0'*64
+        self.assert_block('RESEARCH_PROOF_TEXT_CHANGED',evidence=e)
+
+    def test_language_not_certified(self):
+        e=copy.deepcopy(self.evidence);e['items'][0]['language']['status']='REPAIR_REQUIRED'
+        self.assert_block('REAL_LANGUAGE_TOOL_6_8_QA_NOT_CERTIFIED',evidence=e)
+
+    def test_language_wrong_jar(self):
+        e=copy.deepcopy(self.evidence);e['items'][0]['language']['jar_sha256']='0'*64
+        self.assert_block('REAL_LANGUAGE_TOOL_6_8_QA_NOT_CERTIFIED',evidence=e)
+
+    def test_language_unresolved_one(self):
+        e=copy.deepcopy(self.evidence);e['items'][0]['language']['unresolved_findings']=1
+        self.assert_block('REAL_LANGUAGE_TOOL_6_8_QA_NOT_CERTIFIED',evidence=e)
+
+    def test_hard_rule_failed(self):
+        e=copy.deepcopy(self.evidence);e['items'][0]['rules']['results'][0]['status']='FAIL'
+        self.assert_block('HARD_RULE_NOT_PASSED',evidence=e)
+
+    def test_missing_hard_rule(self):
+        e=copy.deepcopy(self.evidence);e['items'][0]['rules']['results'].pop()
+        self.assert_block('ALL_121_RULES_NOT_RUN',evidence=e)
+
+    def test_duplicate_hard_rule(self):
+        e=copy.deepcopy(self.evidence);e['items'][0]['rules']['results'][-1]=e['items'][0]['rules']['results'][0]
+        self.assert_block('ALL_121_RULES_NOT_RUN',evidence=e)
+
+    def test_changed_article_body(self):
+        d=copy.deepcopy(self.draft);d['articles'][0]['html']+='\n<p>NEW</p>'
+        self.assert_block('QUALITY_PROOF_ON_DIFFERENT_ARTICLE_TEXT',draft=d)
+
+    def test_changed_metadata(self):
+        d=copy.deepcopy(self.draft);d['articles'][0]['original_five_fields']['category']='nicht-vorhanden'
+        self.assert_block('QA_METADATA_BINDING_MISMATCH',draft=d)
+
+    def test_foreign_batch(self):
+        e=copy.deepcopy(self.evidence);e['source_batch_sha256']='a'*64
+        self.assert_block('QA_EVIDENCE_NOT_BOUND_TO_CURRENT_BATCH_AND_RULEBOOK',evidence=e)
+
+    def test_changed_rulebook(self):
+        b=copy.deepcopy(self.book);b['unsafe_new_rule']=True
+        self.assert_block('QA_EVIDENCE_NOT_BOUND_TO_CURRENT_BATCH_AND_RULEBOOK',book=b)
+
+    def test_fake_signature(self):
+        c=copy.deepcopy(self.cert);c['signature_base64']=base64.b64encode(b'\x00'*64).decode()
+        self.assert_block('K_MULTI_QA_SIGNATURE_NOT_TRUSTED',cert=c)
+
+    def test_wrong_public_key(self):
+        k=Ed25519PrivateKey.generate()
+        pub=k.public_key().public_bytes(encoding=serialization.Encoding.Raw,format=serialization.PublicFormat.Raw).hex()
+        self.assert_block('K_MULTI_QA_SIGNATURE_NOT_TRUSTED',pub=pub)
+
+    def test_missing_trusted_public_key(self):
+        self.assert_block('TRUSTED_K_MULTI_QA_SIGNER_NOT_CONFIGURED',pub='')
+
+    def test_recomputed_evidence_requires_new_signed_cert(self):
+        e=copy.deepcopy(self.evidence);e['items'][0]['research']['additional_note']='check'
+        self.assert_block('K_MULTI_SIGNED_RECEIPT_DOES_NOT_MATCH',evidence=e)
+
+    def test_publish_source_banned(self):
+        o=copy.deepcopy(self.original);o['publish_allowed']=True
+        self.assert_block('ORIGINAL_WORDPRESS_ENVELOPE_INVALID',original=o)
+
+    def test_self_authored_unsanctioned(self):
+        e=copy.deepcopy(self.evidence);e['items'][0]['authoring_approved']=False
+        self.assert_block('INDEPENDENT_KMULTI_AUTHOR_NOT_APPROVED',evidence=e)
+
+    def test_source_without_article_body(self):
+        d=copy.deepcopy(self.draft);d['articles'][0]['html']=''
+        self.assert_block('QUALITY_PROOF_ON_DIFFERENT_ARTICLE_TEXT',draft=d)
+
+    def test_receipt_other_article(self):
+        e=copy.deepcopy(self.evidence);e['items'][0]['article_id']=e['items'][1]['article_id']
+        self.assert_block('QA_ARTICLE_ID_MISMATCH',evidence=e)
+
+    def test_wrong_article_count(self):
+        e=copy.deepcopy(self.evidence);e['items'].pop()
+        self.assert_block('QUALITY_ITEM_COUNT_MISMATCH',evidence=e)
+
+if __name__=='__main__':unittest.main()
