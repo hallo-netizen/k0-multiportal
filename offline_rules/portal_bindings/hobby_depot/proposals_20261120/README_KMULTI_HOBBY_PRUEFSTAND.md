@@ -34,3 +34,13 @@ Die aktuellen fünf WordPress-MINI-Typen sind `Beratung, FAQ, Pflege, Vergleich,
 
 ## Tatsächliche Prüfung
 Sechs neue GitHub JSON-Artefakte einzeln erneut eingelesen: **6/6 valide**, alle fünf Bücher besitzen je 16 vollständige eigene redaktionelle Vorschlagsregeln, tragen gleiche Portal-ID und `authoring_allowed=false`; aktive K-Multi-Produktionsbindung bleibt gesperrt (**7/7 Prüfungen bestanden**). Die maschinenlesbare Aufstellung aller 3.520 Original-Kategorien wurde separat als nutzerverfügbarer JSON-Prüfbericht erstellt (nicht als Produktionskategorienliste zurück ins WordPress importieren).
+
+
+## Vervollständigung 20.11.2026 – Originalquellen 121 statt 117
+
+- Die 5 eigenständigen Hobbydepot-Vollquellen-Kandidaten liegen unter [candidate_complete_books/](candidate_complete_books/) – jeder enthält **vollständigen aktuellen K-Multi-Katalog (121 Regeln, 114 HARD)**, vollständige gemeinsame Feldrichtlinie/Prüfreferenz, 16 eigenständige allgemeine Hobby-Sprach-/Inhaltsregeln und eigenständige Typvorgaben. Keine Laufzeit-Abhängigkeit von Hab-/Pferde-Fachbüchern.
+- **Wichtiger echter Originaldelta:** Die in den Hab-Fachbüchern eingebettete ältere Katalogkopie hat nur 117 Regeln; es fehlen gegenüber dem aktuellen 121er-Original vier HARD-Regeln: `heading.target_phrase_control`, `title.colon_forbidden`, `title.keyword_required`, `type.question_mark_policy`.
+- Die Pferdeatelier-Formalwerte (750–900 Wörter usw.) sind ausdrücklich **Referenz und nicht automatisch gültige Hobby-Regel**. Exakte Formatwerte, K0→K-Multi-Zuordnung und eigener Writer bleiben bis zur fachlichen und technischen Freigabe offen.
+- [GitHub-Rücktest 56/56 PASS](CANDIDATE_COMPLETE_BOOKS_READBACK_QA_20261120.json): 5 vollständige Dateien erneut gegen den Originalkatalog/Feldpolitik/Prüfumfang eingelesen; keine fremde Fachwerte-Aktivierung, alter `NO_VALUES_BLOCKED` bleibt.
+- Echter lokaler Offline-Preflight der Nutzerdaten: **23/23 PASS** mit allen 3.520 WordPress-Term-Zuständen und einer unveränderten signierten K0-Datei mit drei Artikeln. Nicht als K-Multi-E2E ausgeben.
+- **Keine produktive Freigabe, keine Pluginänderung, keine DataForSEO-Anbieteraufrufe, kein durchgeführter echter K-Multi-Writer/LT68-Durchlauf.**
