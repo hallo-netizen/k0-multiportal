@@ -2142,7 +2142,25 @@
     "h2_rules": "UNDECIDED",
     "list_rules": "UNDECIDED",
     "table_rules": "UNDECIDED",
-    "conclusion_policy": "UNDECIDED"
+    "conclusion_policy": "UNDECIDED",
+    "specific_recommended_values_NOT_APPROVED": {
+      "word_min": 650,
+      "word_max": 1000,
+      "h2_min": 2,
+      "h2_max": 5,
+      "internal_links_min": 0,
+      "internal_links_max": 3,
+      "conclusion": "passender natürlicher Schluss; 'Fazit' nicht ungefragt verpflichtend",
+      "table": "keine obligatorische Tabelle",
+      "list": "keine obligatorische Checkliste",
+      "word_count_interpretation": "echter Artikeltext ohne HTML/Navigation, kein Fülltext zur Mindestlänge",
+      "h2_interpretation": "echte semantische Abschnitte; Länge/Anzahl fachlich testen",
+      "internal_links_interpretation": "nur tatsächlich vorhandene, semantisch passende Seiten oder Kategorien; nie fiktive Ersatzlinks",
+      "source_references": "zentrale Faktenrecherche und konkrete Belegführung, kein Pflichtlinkquoten-Füller",
+      "langtool": "LanguageTool 6.8 als gemeinsames Prüfwerkzeug, nicht eigener zweiter Redaktionsentscheid",
+      "table_and_list_rules": "Quellen und Mehrwert entscheiden; keine synthetischen Vergleiche/Tabellen",
+      "final_authority": "Erst nach ausdrücklicher Freigabe und 121-Regel-Compiler-/Writer-Test als harte Werte behandeln"
+    }
   },
   "technical_gate": {
     "production_enabled": false,
