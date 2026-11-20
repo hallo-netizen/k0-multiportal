@@ -1,3 +1,32 @@
+# VERBINDLICHER ÜBERGABESTAND – 20.11.2026 (K-MULTI; KEIN K0-EINGRIFF)
+
+**Beweisgrundlage:** Zielvertrag `ZIELVERTRAG_UNIVERSELLE_TEXTERSTELLUNG_20261118.md` (Original-Blob `792c4b24e23081a1a59a62a82971e805c7a03cd7`), neuer Produktionslauf `100_NEUER_PRODUKTIONSLAUF_PORTALEIGENE_REGELN_VERBINDLICH_20261119.md` (Original-Blob `f76242ab87635efd62175eb065ed2a5c75104bf7`), Hab-PHP-Testprotokoll (Original-Blob `c30778affe03683797c92fbc06154c481f3e4d49`), K-Multi-`QA_BESTEHENDE_RECHERCHE_UEBERGABE_20261120.json` (Blob `2a052c130727ab76db6b52d036bb3c7e87870c96`). GitHub-Arbeitszweig zuletzt vor dieser Protokollierung: `8c495b5c26f8a57acacaa1743b1c37adbfd9dea4`.
+
+**Nachweislich erledigt:**
+- Original-Hab-Textplugin **0.4.31.6**: dokumentierte **31/31 lokale PHP-Schnittstellentests** einschließlich MINI/Fünffelder-Export und fiktivem Rückimport; **kein** vollständiger WordPress-Echtlauf.
+- Fünf eigenständige Hab-Beitragsregelbücher fachlich genehmigt und 5/5 nach K-Multi gespiegelt; vier davon sind über die bestehenden Plugin-Artikeltypnamen erreichbar, `Bericht & Praxisfall` noch nicht.
+- K-Multi: Übergabe des bestehenden fünfteiligen Textauftrags und bereits vorhandener Rechercheunterlagen anhand derselben Original-`plan_slot`-Kennung, **15/15 isolierte Python-Tests**; die Rechercheunterlagen in den Hab-Tests sind **synthetisch**. Keine zweite Faktenprüfung, kein neues Quellenrecherchekonzept.
+- K-Multi ist **nicht produktiv**, `production_enabled=false`, `hab_und_bewahr=NO_VALUES_BLOCKED`. Original-K0 unberührt.
+
+**Nicht nachgewiesen / echte Lücken:**
+- Ob bestehende WordPress-Recherche und DataForSEO im **aktuellen Hab-Plugin** live von Anfang bis zum tatsächlichen Export durchlaufen; bisher nur isolierte Bestandteile.
+- Passendes **echtes**, vom zuständigen Rechercheablauf erzeugtes und akzeptiertes Artikel-Faktenpaket für einen aktuellen Hab-Fünffelderauftrag.
+- Ein vollständiger **neuer** K-Multi-Artikelschreiber mit allen Hab-Regeln, LanguageTool-6.8-Echtprüfung und verifiziertem WordPress-**Entwurfs**import.
+- Ein Mehrfachlauf und Portalwechsel zu Hobbydepot. `Bericht & Praxisfall` im Hab-Plugin noch nicht wählbar; Hobbydepot-eigenes Regelbuch und aktuelle Übergabe ebenfalls vor Portalfreigabe echt zu prüfen.
+
+**Verbindlicher kürzester Arbeitsplan, in dieser Reihenfolge und möglichst gebündelt:**
+1. **Recherche-Echtlauf:** bestehendes Hab-Textplugin 0.4.31.6 und seine vorhandenen Recherche-/MINI-/Fünffeld-Funktionen mit **einem echten Keyword** laufen lassen. Reale Diagnose + Export prüfen. Keine zweite Recherchefunktion entwickeln, keine neue Kategorie-/Typentscheidung.
+2. **Einzeltext-Echtlauf:** zu genau diesem aktuellen Planplatz ein belegtes, vom ursprünglichen Rechercheowner freigegebenes Forschungsresultat in den NEUEN K-Multi-Schreiber übernehmen. Danach EINMAL Portal/Beitragsart-Weiche zu eigenem vollständigem Hab-Regelbuch; vollwertigen K-Multi-Writer samt Sprach- und Link-/Formatprüfung sowie WordPress-Entwurfsdatei belegen. Keine Original-K0-Codeänderung.
+3. **Hab-Multitest:** die erreichbaren Hab-Beitragsarten als eigene vollständige Testartikel in einem gebündelten Lauf testen; `Bericht & Praxisfall` ist gesondert blockiert, bis die Artikelauswahl wirklich existiert – nicht als PASS zählen.
+4. **Portalwechsel-Test:** die gleiche gemeinsame Recherche/Writer-Technik mit einer **nachweislich vorbereiteten eigenständigen Hobbydepot-Konfiguration/Regelbuch** testen, ohne Hab-Regeln als Ersatz und ohne alte K0-Produktionsfunktionen anzufassen. Erst nach Volltests Freigabe.
+
+**Arbeitsaufteilung:** Assistent prüft und vervollständigt neue K-Multi-Arbeitskopie und stellt konkret nachgewiesene Dateien bereit. Nutzer startet im vorhandenen Hab-WordPress-Textplugin den echten Recherche-Test und stellt die reale Export-/Diagnose-Datei im Chat bereit, **soweit kein autorisierter Live-WP-Zugriff existiert**. Keine vorschnell neue Pluginversion; keine wiederholten Rekonzeptionen. Pro abgeschlossenem Block diesen einen zentralen Stand samt Testbeleg aktualisieren.
+
+**Nächste sofortige Benutzeraktion:** Im bereits installierten **Hab & Bewahr – Texterstellung** genau einen echten Rechercheauftrag/Keyword über die vorhandene Bedienoberfläche starten und anschließend **die tatsächlich dort vorhandene Export- oder Diagnose-JSON** hochladen. Kein Upload einer erfundenen `RESEARCH.json`; diese ist nur ein ursprüngliches intern nachgewiesenes Datenformat. Ist der Lauf/Export nicht möglich, stattdessen die vorhandene Diagnose exportieren. Klickpfad vor Nennung aus vorhandenem Plugin/Handbuch nachweisen.
+
+**Sicherheitsgrenzen:** Kein K0-Umbau, keine doppelten Recherche-/Qualitätsentscheidungen, keine Veröffentlichung, keine unerlaubten DataForSEO-Kosten, keine Plugin-ZIPs ohne installationsreife vollständige QA.
+
+---
 # 20.11.2026 – BESTEHENDE RECHERCHE ÜBERGEBEN, NICHT NEU RECHERCHIEREN
 
 **Zielvertrag vor dem Code nochmals im Original geprüft:** `ZIELVERTRAG_UNIVERSELLE_TEXTERSTELLUNG_20261118.md` (Git-Blob `792c4b24e23081a1a59a62a82971e805c7a03cd7`) und `100_NEUER_PRODUKTIONSLAUF_PORTALEIGENE_REGELN_VERBINDLICH_20261119.md` (Blob `f76242ab87635efd62175eb065ed2a5c75104bf7`).
