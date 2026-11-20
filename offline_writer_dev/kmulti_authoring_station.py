@@ -18,6 +18,7 @@ if str(BINDINGS) not in sys.path:
     sys.path.insert(0, str(BINDINGS))
 
 from kmulti_common_research_entry import prepare_shared_research
+from kmulti_existing_research_handoff import bind_existing_research
 
 
 class AuthoringBlocked(ValueError):
@@ -107,13 +108,17 @@ def _compile_post_research_hab_jobs_OFFLINE_PROTOTYPE(batch, *, root=None, resea
     }
 
 
-def prepare_authoring_jobs(batch, *, root=None):
-    """Einziger Eingang: zunächst NUR gemeinsamen Rechercheauftrag erstellen.
+def prepare_authoring_jobs(batch, *, root=None, research_documents_by_slot=None):
+    """Einziger Eingang: vorhandene Recherche entgegennehmen, nicht wiederholen.
 
-    Kein Import von Hab-Textregeln, keine Quellenpruefung behaupten.
-    Ein echter Rechercheergebnis-Adapter fehlt weiterhin und sperrt das Schreiben.
+    Ohne Forschungsergebnis: unveraenderter portalneutraler Rechercheauftrag.
+    Mit Original-Ergebnisdateien: nur Artikel-ID und technische Uebergabe binden.
+    Quellenurteil und Recherchefreigabe verbleiben beim bisherigen Owner.
+    Die Textregel-Weiche/der Writer bleiben bis zu echtem Upstream-Beleg gesperrt.
     """
-    return prepare_shared_research(batch)  # Textregel-Weiche wird NICHT betreten.
+    if research_documents_by_slot is None:
+        return prepare_shared_research(batch)
+    return bind_existing_research(batch, research_documents_by_slot)
 
 
 def require_verified_writer_readiness(jobs):
