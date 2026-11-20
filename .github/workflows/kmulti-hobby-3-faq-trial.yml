@@ -1,0 +1,42 @@
+name: K-Multi independent Hobby 3 FAQ trial
+on:
+  push:
+    branches: [k0-offline-rule-bindings-20261027]
+    paths:
+      - 'offline_writer_dev/hobby_trial/**'
+      - 'offline_rules/portal_bindings/hobby_depot/proposals_20261120/candidate_complete_books/20_FAQ_FULL_SOURCE_CANDIDATE.json'
+      - '.github/workflows/kmulti-hobby-3-faq-trial.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-hobby-kmulti-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: offline_writer_dev/hobby_trial
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify independent K-Multi bridge against real frozen 3-article input
+        run: python -m unittest -v test_kmulti_hobby_bridge.py
+      - name: Verify one real dedicated Hobby FAQ rulebook after research boundary
+        run: |
+          python kmulti_hobby_bridge.py prepare fixtures/original_wordpress_hobby_3.json \
+            --rulebook ../../offline_rules/portal_bindings/hobby_depot/proposals_20261120/candidate_complete_books/20_FAQ_FULL_SOURCE_CANDIDATE.json \
+            --output KMULTI_HOBBY_3_FAQ_TESTAUFTRAEGE.json
+          python kmulti_hobby_bridge.py preview fixtures/original_wordpress_hobby_3.json \
+            fixtures/kmulti_hobby_3_authored_faq.json \
+            --rulebook ../../offline_rules/portal_bindings/hobby_depot/proposals_20261120/candidate_complete_books/20_FAQ_FULL_SOURCE_CANDIDATE.json \
+            --output KMULTI_HOBBY_3_FAQ_PREVIEW.json
+          python -c 'import json;p=json.load(open("KMULTI_HOBBY_3_FAQ_PREVIEW.json"));assert p["article_count"]==3 and not p["ready_for_wordpress_import"] and p["own_rulebook_verified"]["full_rules"]==121'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMulti-Hobby-3-FAQ-Offline-Preview-Not-Approved
+          path: |
+            offline_writer_dev/hobby_trial/KMULTI_HOBBY_3_FAQ_TESTAUFTRAEGE.json
+            offline_writer_dev/hobby_trial/KMULTI_HOBBY_3_FAQ_PREVIEW.json
+          retention-days: 7
