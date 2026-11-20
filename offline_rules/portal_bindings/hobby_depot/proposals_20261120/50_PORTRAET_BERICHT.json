@@ -1,0 +1,138 @@
+{
+  "contract": "KMULTI_HOBBY_DEDICATED_EDITORIAL_RULEBOOK_PROPOSAL_V1",
+  "status": "CONCEPT_FOR_REVIEW_NOT_APPROVED_NOT_WRITER_READY",
+  "portal": "hobby_depot",
+  "proposed_type_id": "HOBBY_PORTRAET_BERICHT",
+  "proposed_type_label": "Porträt & Bericht",
+  "already_accepted_in_wordpress_mini": false,
+  "must_not_change_existing_signed_orders": true,
+  "authoring_allowed": false,
+  "wordpress_enabled": false,
+  "publish_allowed": false,
+  "selection_authority": "ORIGINAL_WORDPRESS_MINI_ONE_DECISION_ONLY",
+  "before_rulebook": "SHARED_RESEARCH_COMPLETED_WITH_OWNER_RECEIPT",
+  "goal": "Besondere Hobbys, reale Menschen/Projekte, belegte Veranstaltungen oder Entwicklungen lebendig und sachlich vorstellen.",
+  "when_to_choose_in_original_mini": "Ein reales Hobby-Porträt, belegter Praxisfall, Projekt, Vereins-/Community-Ereignis, dokumentierter Trend oder Interview ist der eigenständige Anlass.",
+  "when_not_to_choose": "Allgemeines Dauerwissen (Ratgeber), Einzelantwort (FAQ), Arbeitsanleitung (Anleitung), Alternativenvergleich (Vergleich).",
+  "article_outline": [
+    "Worum geht es, welcher reale Anlass oder welcher Gegenstand steht im Mittelpunkt?",
+    "Belegte Herkunft, Beteiligte, Zeitraum, Ort oder Quelle nach Relevanz nennen",
+    "Was macht das Hobby/Projekt besonders? Konkrete beobachtbare Fakten statt Werbesprache",
+    "Voraussetzungen oder Perspektiven nur mit belastbarer Quelle; subjektive Aussagen zuordnen",
+    "Nutzbare Einordnung, Quellenstand und offene Fragen transparent abschließen"
+  ],
+  "hobby_specific_directives": [
+    "Keine fiktiven Reportagen, Interviews, Zitate, selbst durchgeführte Besuche oder Nutzerstimmen",
+    "Aktuelle Ereignisse: Zeitpunkt, Veranstalter, Originalquelle und Stand nennen",
+    "Tatsachen, Fremdaussagen und Deutung ausdrücklich unterscheiden",
+    "MAGAZIN ist NUR Route, kein Kategorie-Slug. Erst nach bestätigter bestehender WordPress-Magazin-POST-KATEGORIE und geänderter autorisierter MINI-Typauswahl freigeben",
+    "Keine künstliche Kaufrubrik oder Checkliste nur für formale K0-Struktur"
+  ],
+  "grounded_category_examples": [
+    "Dokumentiertes Community-Projekt im Dioramenbau vorstellen",
+    "Ein tatsächlich stattgefundenes Hobby-Event sachlich zusammenfassen",
+    "Ein geprüftes seltenes Hobby erklären, ohne angebliche Interviews oder Erlebnisse zu erfinden"
+  ],
+  "shared_general_rules_copied_as_self_contained_proposals": [
+    {
+      "id": "ONE_AUTHORITY_AND_RESEARCH",
+      "owner": "shared_research_station",
+      "rule": "Einmalige nachvollziehbare Faktenrecherche VOR der Portal-Textregel-Weiche. Originalquellen und Belegstellen kontrollieren, bei unbekanntem Wahrheitswert nicht behaupten. Keine zweite Rechercheentscheidung im Hobby-Regelbuch.",
+      "basis": "K-Multi Zielvertrag 19.11"
+    },
+    {
+      "id": "TRACEABLE_FACTS",
+      "owner": "shared_research_station",
+      "rule": "Zahlen, Regeln, Wirkversprechen, Preise und sicherheitsrelevante Aussagen an überprüfte Originalquellen binden; Tatsachen, Schätzungen und Meinungen sprachlich trennen.",
+      "basis": "Pferdeatelier K0 Faktenbelege; Hab sachliche Sicherheit"
+    },
+    {
+      "id": "NATURAL_GERMAN",
+      "owner": "one_quality_station",
+      "rule": "Korrekte deutsche Grammatik, Komposita, Satzzeichen, Bezüge und natürliche Redewendungen; technische Begriffe erklären, keine künstlichen Keyword-Sätze.",
+      "basis": "Pferdeatelier / Hab gemeinsame Sprachregeln, LanguageTool 6.8"
+    },
+    {
+      "id": "SEMANTIC_HOBBY_HEADINGS",
+      "owner": "one_quality_station",
+      "rule": "Überschriften beschreiben die tatsächliche Tätigkeit grammatisch: 'Passt Münzensammeln zu dir?' statt 'Passen Münzen zu dir?'; 'Wo kann man Münzen sammeln?' statt 'Wo kann man Münzen ausüben?'.",
+      "basis": "Hobbydepot Register-Qualitätsfälle und Original heading.natural_concrete_section_language"
+    },
+    {
+      "id": "NO_FILLER_OR_REPETITION",
+      "owner": "one_quality_station",
+      "rule": "Keine Phrasenwiederholung, Scheinautorität, gekaufte Superlative, generierte Floskeln, erzwungene Tabellen oder Keyword-Stakkato; jeder Absatz liefert Mehrwert.",
+      "basis": "Pferdeatelier und Hab: surface.non_template_language / surface.repetition_forbidden"
+    },
+    {
+      "id": "INTENT_FROZEN",
+      "owner": "original_wordpress_mini",
+      "rule": "Die einmalige Wahl von Titel, Suchabsicht, bestehender Kategorie und Beitragsart gehört WordPress/MINI. K-Multi übernimmt fünf Felder unverändert, bestimmt keine Artikelart nachträglich.",
+      "basis": "K-Multi Zielvertrag; fünf Felder"
+    },
+    {
+      "id": "CONCRETE_INTRO_STRUCTURE",
+      "owner": "one_quality_station",
+      "rule": "Klarer Einstieg mit Leserfrage/Nutzen, sachlich passende Abschnitte, verständlicher Schluss; keine erfundenen Zusatzkapitel nur für Formvorgaben. Aktuelle harte Absatz-/Längen-/H2-Werte erst nach genehmigter eigener Buchvorlage.",
+      "basis": "Pferdeatelier/Hab Gliederung; formal technische Werte noch offen"
+    },
+    {
+      "id": "CONCLUSION_NO_NEW_FACTS",
+      "owner": "one_quality_station",
+      "rule": "Schluss fasst belegte Hauptaussagen zusammen, keine neuen Fakten oder Angebote; originale Pflichtüberschrift 'Fazit' ist als Standard-Vorlage zu prüfen, Reportagen benötigen gesonderte fachliche Freigabe ihrer Schlussform.",
+      "basis": "K0 Fazit-Regel und fachliche Bericht-Unterschiede"
+    },
+    {
+      "id": "TABLE_ONLY_IF_USEFUL",
+      "owner": "one_quality_station",
+      "rule": "Nur echte Mehrwerttabellen auf vergleichbarer Datengrundlage; keine Füllspalten, nach vorhandener Tabelle sachliche kurze Einordnung; Vergleich benötigt echte Vergleichbarkeit.",
+      "basis": "Pferdeatelier/Hab Tabellenregeln"
+    },
+    {
+      "id": "LINKS_REALLY_RELEVANT",
+      "owner": "one_quality_station",
+      "rule": "Interne Links nur zu existierenden, thematisch passenden WordPress-Seiten/Kategorien mit korrektem sichtbarem Namen; externe Quellenlinks nur bei belegtem Mehrwert. Zahl/Position interner Links nicht pauschal aus fremdem Portal kopieren.",
+      "basis": "K0 Linkbindung; Hab optionale Behördenlinks NICHT für Hobby übernehmen"
+    },
+    {
+      "id": "SAFE_HOBBY_PRACTICE",
+      "owner": "hobby_specific_rulebook",
+      "rule": "Bei Verletzungs-, Werkzeug-, Elektro-, Chemie-, Umwelt- oder Tierschutzrisiken reale Gefahren und sichere Grenzen themenbezogen benennen. Keine Anleitung zu gefährlichem oder verbotenem Verhalten.",
+      "basis": "Hab Gefahrenabgrenzung als Struktur, Hobby-Sachbezug eigenständig"
+    },
+    {
+      "id": "FAIR_AFFILIATE",
+      "owner": "hobby_specific_rulebook",
+      "rule": "Affiliate-Möglichkeit darf nie Fakten, Produktauswahl, Ranking oder behauptete Sieger festlegen. Preise nur mit überprüftem Zeitpunkt, Kostenumfang und Größenordnung.",
+      "basis": "Hobbyportal Monetarisierung; K0 Eigenschaftssieger"
+    },
+    {
+      "id": "NO_INVENTED_REALITY",
+      "owner": "hobby_specific_rulebook",
+      "rule": "Keine erfundenen Erfahrungsberichte, Interviews, Veranstaltungen, lokalen Anbieter, Vereinsregeln, Zitate, Testkäufe, persönlichen eigenen Versuche oder Umfragezahlen.",
+      "basis": "Hab Bericht/Praxisfall, auf Hobby zugeschnitten"
+    },
+    {
+      "id": "NO_PORTAL_LEAKAGE",
+      "owner": "k_multi_rulebook_selector",
+      "rule": "Dieses vollständig eigenständige Hobbybuch ist keine Kopie einer Hab-Fachentscheidung; keine Pferde-/Hab-Fachwerte zur Laufzeit ergänzen. Fehlendes eigenes Buch sperrt.",
+      "basis": "K-Multi Fachregel-Zielvertrag 19.11"
+    },
+    {
+      "id": "ONE_QA_ONE_REPAIR",
+      "owner": "one_quality_station",
+      "rule": "Vollständige originale Sprach-/Qualitätswerkzeuge einmal pro zuständigem Inhaltspunkt; Mängel an denselben Autor zurück; keine nachgelagerte konkurrierende Prüfung und keine neue Entscheidung.",
+      "basis": "K-Multi Konzept einmalige Regelprüfung"
+    },
+    {
+      "id": "DRAFT_ONLY",
+      "owner": "wordpress_import",
+      "rule": "Nur verifizierte WordPress-Entwurfsdatei; nie automatisiert veröffentlichen; fehlende aktuelle Kategoriebindung und fehlende Journalterm-ID blockieren.",
+      "basis": "K-Multi / WordPress Zielvertrag"
+    }
+  ],
+  "formal_layout_contract": "NOT_SETTLED: old Hab/horse length, headings, list and link quotas may not automatically become Hobby rules; collect user approval and exact versioned source first",
+  "category_route_rule": "Existing WordPress category_slug independently verified, MAGAZIN never a slug",
+  "target_new_mini_type_not_yet_supported": true,
+  "runtime_rulebook_fallback_allowed": false
+}
