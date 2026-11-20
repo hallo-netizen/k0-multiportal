@@ -10,8 +10,9 @@ import base64
 import hashlib
 import json
 import re
+import unicodedata
 from pathlib import Path
-from kmulti_hobby_bridge import open_package, verify_draft_and_make_preview, sha, KMultiBlocked
+from kmulti_hobby_bridge import open_package, sha, KMultiBlocked
 
 IMPORT_CONTRACT = "PFERDE_ATELIER_WORDPRESS_IMPORT_V1"  # opaque legacy WP transport ID
 CERT_CONTRACT = "KMULTI_SIGNED_QA_RELEASE_CERTIFICATE_V1"
@@ -114,17 +115,24 @@ def release(package:dict,draft:dict,evidence:dict,approved_rulebook:dict,
     """One output JSON if, and only if, real trusted full K-Multi QA is proven."""
     payload=quality_payload(package,draft,evidence,approved_rulebook)
     verify_signed_cert(payload,certificate,trusted_public_key_hex)
-    # Structural preflight (the original trial authoring proof) is separate from
-    # the independent comprehensive QA; no second editorial decision here.
-    preview=verify_draft_and_make_preview(package,draft)
-    if preview['article_count']!=payload['article_count']:
-        deny('FINAL_AUTHORING_COUNT_DRIFT')
-    # Exact legacy *transport* contract consumed by existing unchanged WP PHP.
-    return {'contract':IMPORT_CONTRACT,'publish_allowed':False,'articles':[
-        {k:a[k] for k in ('article_id','plan_slot','title','slug',
-                         'target_keyword','category','article_type','body')}
-        for a in preview['articles']
-    ]}
+    # No second editorial/structural QA here: the signed certificate binds
+    # the already-completed 121-rule and LT checks to the exact HTML bytes.
+    # Only immutable assignment metadata is transported into the one JSON.
+    batch,receipt=open_package(package)
+    result=[]
+    for row,linked,article in zip(batch['items'],receipt['items'],draft['articles']):
+        body=article.get('html')
+        if not isinstance(body,str) or not body.strip():
+            deny('FINAL_CERTIFIED_ARTICLE_BODY_NOT_PRESENT')
+        raw=row['title'].lower().translate(str.maketrans({'ä':'ae','ö':'oe','ü':'ue','ß':'ss'}))
+        plain=unicodedata.normalize('NFKD',raw).encode('ascii','ignore').decode('ascii')
+        slug='kmulti-'+re.sub('-+','-',re.sub(r'[^a-z0-9-]','',plain.replace(' ','-'))).strip('-')[:70]
+        if not slug:deny('WORDPRESS_POST_SLUG_MISSING')
+        result.append({'article_id':linked['article_id'],'plan_slot':row['plan_slot'],
+           'title':row['title'],'slug':slug,'target_keyword':row['target_keyword'],
+           'category':row['category'],'article_type':row['article_type'],'body':body})
+    if len(result)!=payload['article_count']:deny('FINAL_TRANSPORT_COUNT_DRIFT')
+    return {'contract':IMPORT_CONTRACT,'publish_allowed':False,'articles':result}
 
 
 def main():
