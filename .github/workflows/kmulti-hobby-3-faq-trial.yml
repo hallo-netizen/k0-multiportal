@@ -37,8 +37,8 @@ jobs:
           python -c 'import json;p=json.load(open("KMULTI_HOBBY_3_FAQ_PREVIEW.json"));assert p["article_count"]==3 and not p["ready_for_wordpress_import"] and p["own_rulebook_verified"]["full_rules"]==121'
       - name: Install signed K-Multi QA certificate verifier (test dependency only)
         run: python -m pip install --disable-pip-version-check 'cryptography==46.0.3'
-      - name: Exercise one-file final WordPress transport and 24 hard release-gate cases
-        run: python -m unittest -v test_kmulti_single_release.py
+      - name: Exercise original FAQ release and all-five Hobby single-file signed QA transport, still test-only
+        run: python -m unittest -v test_kmulti_single_release.py test_kmulti_five_type_release.py
       - name: Test independent LanguageTool 6.8 adapter and deny missing jar (no false real PASS)
         run: |
           python -m unittest -v test_kmulti_lt68.py
