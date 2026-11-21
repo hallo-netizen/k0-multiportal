@@ -95,3 +95,42 @@ def capture_one(url,portal_id,*,factual_claim_scope=None,retrieve_original=None)
        'content_sha256':hashlib.sha256(content.encode('utf-8')).hexdigest(),
        'text_characters':len(content),'article_authoring_approved':False,
        'publish_allowed':False}
+
+def verify_excerpts_once(url,portal_id,claims,*,factual_claim_scope=None,retrieve_original=None):
+    """One original-source admission and retrieval for N excerpts, no second QA.
+
+    Exact occurrence of a quotation proves provenance ONLY. Whether the quote
+    entails the stated article claim is an editorial research-owner decision,
+    never auto-claimed by this simple transport/evidence matcher.
+    """
+    if not isinstance(claims,list) or not claims:
+        raise CaptureBlocked('CLAIM_EXCERPTS_MISSING')
+    try:
+        admitted=approved_source_url(url,portal_id,factual_claim_scope=factual_claim_scope)
+    except SourceBlocked as e:
+        raise CaptureBlocked(str(e)) from e
+    content=(_retrieve_once(admitted,portal_id,factual_claim_scope) if retrieve_original is None
+             else retrieve_original(admitted['url']))
+    if not isinstance(content,str) or len(content)<60:
+        raise CaptureBlocked('SOURCE_TEXT_NOT_SUBSTANTIVE')
+    normalized=' '.join(content.split()).casefold()
+    excerpts=[]
+    for i,claim in enumerate(claims):
+        if not isinstance(claim,dict) or set(claim)!={'statement','evidence_text'}:
+            raise CaptureBlocked('CLAIM_EXCERPT_SCHEMA_INVALID')
+        statement,quote=claim['statement'],claim['evidence_text']
+        if not isinstance(statement,str) or not isinstance(quote,str) or not quote.strip() or not statement.strip():
+            raise CaptureBlocked('CLAIM_EXCERPT_EMPTY')
+        if ' '.join(statement.split()).casefold()==' '.join(quote.split()).casefold():
+            raise CaptureBlocked('CLAIM_MUST_NOT_REPEAT_QUOTE_AS_PROOF')
+        if ' '.join(quote.split()).casefold() not in normalized:
+            raise CaptureBlocked('EXCERPT_NOT_IN_RETRIEVED_ORIGINAL:'+str(i))
+        excerpts.append({'position':i,'statement':statement,'evidence_text':quote,
+             'evidence_sha256':hashlib.sha256(quote.encode('utf-8')).hexdigest()})
+    return {'contract':'KMULTI_REAL_ORIGINAL_SOURCE_EXCERPTS_V1',
+        'status':'EXCERPTS_MATCHED_SEMANTIC_RESEARCH_APPROVAL_OPEN',
+        'owner':'SHARED_RESEARCH_OWNER','portal_id':portal_id,
+        'source_url':admitted['url'],'source_kind':admitted['source_kind'],
+        'retrieved_original_sha256':hashlib.sha256(content.encode('utf-8')).hexdigest(),
+        'excerpt_count':len(excerpts),'excerpts':excerpts,
+        'research_complete':False,'writer_allowed':False,'publish_allowed':False}
