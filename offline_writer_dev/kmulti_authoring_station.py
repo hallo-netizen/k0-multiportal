@@ -128,3 +128,102 @@ def require_verified_writer_readiness(jobs):
     raise AuthoringBlocked(
         "REAL_RESEARCH_FULL_WRITER_LANGUAGETOOL_AND_WP_DRAFT_QA_NOT_READY"
     )
+
+
+def handoff_hobby_research_to_authoring(worker_handoff, research_handoff):
+    """Join two EXISTING owner receipts after research, without deciding types.
+
+    Only the original K-Multi portal entry sets the five Hobby book paths.
+    Only the existing shared research owner can ultimately approve evidence.
+    This is an identity-preserving, non-writing queue, NEVER a research PASS.
+    """
+    from copy import deepcopy
+
+    if not isinstance(worker_handoff, dict) or (
+            worker_handoff.get("contract") != "KMULTI_SINGLE_UPLOAD_WORKER_HANDOFF_V1"
+            or worker_handoff.get("status") != "WAITING_FOR_SHARED_RESEARCH_OWNER"
+            or worker_handoff.get("portal_id") != "hobby_depot"):
+        raise AuthoringBlocked("HOBBY_ORIGINAL_WORKER_HANDOFF_REQUIRED")
+    if not isinstance(research_handoff, dict) or (
+            research_handoff.get("contract") != "KMULTI_EXISTING_RESEARCH_HANDOFF_V1"
+            or research_handoff.get("status") !=
+            "EXISTING_RESEARCH_BOUND_NEEDS_UPSTREAM_QA_AUTHORITY"):
+        raise AuthoringBlocked("HOBBY_EXISTING_SHARED_RESEARCH_RECEIPT_REQUIRED")
+    if (worker_handoff.get("source_batch_sha256") !=
+            research_handoff.get("source_batch_sha256")):
+        raise AuthoringBlocked("HOBBY_SOURCE_BATCH_CHANGED_BETWEEN_OWNERS")
+    if (worker_handoff.get("research_confirmed") is not False or
+            worker_handoff.get("writer_allowed") is not False or
+            worker_handoff.get("publish_allowed") is not False or
+            research_handoff.get("writer_can_run") is not False or
+            research_handoff.get("publish_allowed") is not False or
+            research_handoff.get("portal_text_rules_loaded") is not False or
+            research_handoff.get("new_source_quality_decision") is not False):
+        raise AuthoringBlocked("HOBBY_RESEARCH_OR_WRITER_PREMATURE_APPROVAL")
+    workers = worker_handoff.get("workers")
+    sources = research_handoff.get("items")
+    if (not isinstance(workers, list) or not isinstance(sources, list) or
+            len(workers) == 0 or len(workers) != len(sources) or
+            worker_handoff.get("item_count") != len(workers)):
+        raise AuthoringBlocked("HOBBY_RESEARCH_WORKER_COUNT_MISMATCH")
+    result = []
+    slots = set()
+    for position, (worker, source) in enumerate(zip(workers, sources)):
+        if not isinstance(worker, dict) or not isinstance(source, dict):
+            raise AuthoringBlocked("HOBBY_RESEARCH_WORKER_ROW_INVALID")
+        fields = worker.get("original_five_fields")
+        original = source.get("original_five_fields")
+        if (not isinstance(fields, dict) or len(fields) != 5 or
+                fields != original or source.get("position") != position or
+                source.get("status") != "EXISTING_RESEARCH_RECEIVED_NOT_REVALIDATED"):
+            raise AuthoringBlocked("HOBBY_FROZEN_FIVE_FIELD_IDENTITY_MISMATCH")
+        slot = fields.get("plan_slot")
+        if not isinstance(slot, str) or slot in slots:
+            raise AuthoringBlocked("HOBBY_DUPLICATE_OR_MISSING_SLOT")
+        slots.add(slot)
+        original_document = source.get("research_document")
+        if (not isinstance(original_document, dict) or
+                original_document.get("article_id") != slot):
+            raise AuthoringBlocked("HOBBY_RESEARCH_RECEIPT_SLOT_MISMATCH")
+        if (worker.get("portal_id") != "hobby_depot" or
+                worker.get("research_worker") != "SHARED_FACTS_OWNER" or
+                worker.get("rulebook_load_allowed") is not False or
+                worker.get("writer_allowed") is not False):
+            raise AuthoringBlocked("HOBBY_EDITORIAL_GATE_BYPASS")
+        book_path = worker.get("portal_rulebook_file_after_research")
+        shared_path = worker.get("shared_hobby_rules_file_after_research")
+        rule_id = worker.get("portal_rulebook_id_after_research")
+        # Never compute a new type by title, category or keyword; these paths
+        # were already chosen exactly once at the original K-Multi entry.
+        if (not isinstance(rule_id, str) or
+                book_path != "offline_rules/portal_bindings/hobby_depot/regelbuecher/" + rule_id + ".json" or
+                shared_path != "offline_rules/portal_bindings/hobby_depot/regelbuecher/05_GEMEINSAME_REGELN.json"):
+            raise AuthoringBlocked("HOBBY_ORIGINAL_RULEBOOK_PATH_MISMATCH")
+        result.append({
+            "position": position,
+            "article_id": worker["article_id"],
+            "original_five_fields": deepcopy(fields),
+            "research_document_digest": source["research_document_digest"],
+            "research_owner_receipt_status": source["status"],
+            "rulebook_id_after_research": rule_id,
+            "rulebook_file_after_research": book_path,
+            "shared_hobby_rules_file_after_research": shared_path,
+            "rulebooks_loaded": False,
+            "research_quality_certified": False,
+            "writer_can_run": False,
+            "publish_allowed": False,
+        })
+    return {
+        "contract": "KMULTI_HOBBY_POST_RESEARCH_AUTHORING_QUEUE_V1",
+        "status": "RESEARCH_DOCUMENTS_RECEIVED_WAITING_OWNER_FACT_QA_AND_RULEBOOK_APPROVAL",
+        "portal_id": "hobby_depot",
+        "source_batch_sha256": worker_handoff["source_batch_sha256"],
+        "item_count": len(result),
+        "source_quality_decided_again": False,
+        "article_type_decided_again": False,
+        "rulebooks_loaded": False,
+        "writer_can_run": False,
+        "publish_allowed": False,
+        "legacy_k0_called": False,
+        "jobs": result,
+    }

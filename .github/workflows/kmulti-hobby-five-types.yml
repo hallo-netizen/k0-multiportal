@@ -84,6 +84,10 @@ jobs:
           path: KMULTI_HOBBY_EXISTING_THREE_FAQ_RESEARCH_HANDOFF_NOT_IMPORT.json
           if-no-files-found: error
           retention-days: 7
+      - name: Verify five types join the EXISTING research-to-author handoff without release
+        run: |
+          cd offline_writer_dev
+          python -m unittest -v test_hobby_authoring_handoff.py
       - name: Prove no K0 or WordPress production release is enabled
         run: |
           python - <<'PY'
