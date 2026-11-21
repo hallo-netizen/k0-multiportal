@@ -30,6 +30,60 @@ jobs:
         run: |
           cd offline_writer_dev/portal_auto
           python -m unittest -v test_hobby_all_five_typebooks.py
+      - name: Create concrete read-only 3-FAQ research handoff from ORIGINAL WordPress records
+        run: |
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,'offline_writer_dev/portal_auto')
+          sys.path.insert(0,'offline_writer_dev')
+          from kmulti_portal_entry import load_registry,verify_source,build_worker_handoff
+          from kmulti_common_research_entry import prepare_shared_research
+          root=Path('offline_writer_dev/portal_auto')
+          source=json.loads((root/'fixtures/original_wordpress_hobby_3.json').read_text(encoding='utf-8'))
+          registry=load_registry(root/'KMULTI_PORTAL_REGISTRY.json')
+          routed=verify_source(source,registry)
+          worker=build_worker_handoff(routed)
+          neutral=prepare_shared_research(source['k0_intake'])
+          assert worker['source_batch_sha256']==neutral['source_batch_sha256']
+          assert [i['input_metadata'] for i in neutral['items']]==[
+              x['original_five_fields'] for x in worker['workers']]
+          assert worker['item_count']==3
+          assert [x['portal_rulebook_id_after_research'] for x in worker['workers']]==['HOBBY_FAQ']*3
+          assert neutral['portal_rules_loaded'] is False and neutral['writer_can_run'] is False
+          assert worker['writer_allowed'] is False and worker['publish_allowed'] is False
+          result={
+            'contract':'KMULTI_HOBBY_EXISTING_THREE_FAQ_SHARED_RESEARCH_HANDOFF_PROOF_V1',
+            'status':'VALIDATED_WAITING_SHARED_RESEARCH_NOT_WRITER_APPROVED',
+            'real_wordpress_original_fixture':str(root/'fixtures/original_wordpress_hobby_3.json'),
+            'portal_id':routed['portal_id'],
+            'original_envelope_contract':source['contract'],
+            'source_batch_sha256':routed['source_batch_sha256'],
+            'original_article_count':3,
+            'type_decided_again':routed['article_type_decided_again'],
+            'validated_portal_routing':routed,
+            'single_shared_research_order':neutral,
+            'workers_with_five_type_rulebook_paths_after_research':worker,
+            'source_retrieval_performed_in_this_step':False,
+            'fact_owner_approved':False,
+            'rulebooks_loaded':False,
+            'authoring_allowed':False,
+            'publish_allowed':False,
+            'legacy_K0_called':False,
+            'wordpress_import_file_created':False
+          }
+          output=Path('KMULTI_HOBBY_EXISTING_THREE_FAQ_RESEARCH_HANDOFF_NOT_IMPORT.json')
+          output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'status':result['status'],'portal':result['portal_id'],
+                            'real_original_orders':3,'source_order_matches_workers':True,
+                            'writer_allowed':False,'output':str(output)},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-HOBBY-THREE-REAL-FAQ-SHARED-RESEARCH-HANDOFF-NOT-IMPORT
+          path: KMULTI_HOBBY_EXISTING_THREE_FAQ_RESEARCH_HANDOFF_NOT_IMPORT.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Prove no K0 or WordPress production release is enabled
         run: |
           python - <<'PY'
