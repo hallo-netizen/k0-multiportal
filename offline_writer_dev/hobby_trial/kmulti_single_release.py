@@ -136,17 +136,11 @@ def release(package:dict,draft:dict,evidence:dict,approved_rulebook:dict,
 
 
 def main():
-    ap=argparse.ArgumentParser(description='One final K-Multi WordPress JSON. Full signed QA is required, no fallback.')
-    ap.add_argument('package');ap.add_argument('draft');ap.add_argument('evidence');ap.add_argument('approved_rulebook');ap.add_argument('certificate')
-    ap.add_argument('--trusted-public-key-hex',required=True)
-    ap.add_argument('--output',required=True)
-    args=ap.parse_args()
-    def read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
-    try:
-        output=release(read(args.package),read(args.draft),read(args.evidence),read(args.approved_rulebook),read(args.certificate),args.trusted_public_key_hex)
-    except (KMultiBlocked,ValueError,KeyError) as e:
-        print(json.dumps({'status':'BLOCKED_NO_WORDPRESS_FILE','reason':str(e),'publish_allowed':False},ensure_ascii=False))
-        raise SystemExit(2)
-    Path(args.output).write_text(json.dumps(output,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-    print(json.dumps({'status':RELEASE_STATUS,'article_count':len(output['articles']),'output':args.output,'publish_allowed':False},ensure_ascii=False))
-if __name__=='__main__':main()
+    """ONE entry for final output; no caller-selected QA public key.
+    The trusted verifier key comes only from the K-Multi runner configuration.
+    """
+    from kmulti_safe_delivery import main as safe_final_output_main
+    return safe_final_output_main()
+
+if __name__ == '__main__':
+    main()
