@@ -63,7 +63,7 @@ jobs:
           assert result['status']=='EXCERPTS_MATCHED_SEMANTIC_RESEARCH_APPROVAL_OPEN'
           assert result['excerpt_count']==3
           assert result['research_complete'] is False
-          assert result['article_authoring_approved'] is False
+          assert result['writer_allowed'] is False
           PY
       - name: Test that ONLY the fresh single upload can be selected
         run: |
