@@ -1,6 +1,7 @@
 """Release-contract tests only. Synthetic certificates do NOT certify real texts."""
 import base64, copy, hashlib, json, os, unittest
 from pathlib import Path
+from unittest.mock import patch
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives import serialization
 from kmulti_hobby_bridge import KMultiBlocked, sha
@@ -73,6 +74,14 @@ class IndependentOneFileReleaseTests(unittest.TestCase):
                              [source[x] for x in ('title','category','article_type','plan_slot','target_keyword')])
             self.assertEqual(len(row),8)
             self.assertGreater(len(row['body']),2500)
+
+    def test_current_wordpress_identity_examined_only_once_per_release(self):
+        # Same source identity must NOT be parsed and independently judged twice.
+        from kmulti_hobby_bridge import open_package as canonical_open
+        with patch('kmulti_single_release.open_package', wraps=canonical_open) as checked:
+            result=release(self.original,self.draft,self.evidence,self.book,self.cert,self.pub)
+        checked.assert_called_once()
+        self.assertEqual(len(result['articles']),3)
 
     def test_actual_book_is_not_authorized(self):
         copybook=copy.deepcopy(self.book);copybook['status']='NOT_APPROVED_OFFLINE_ONLY_NO_WRITER'
