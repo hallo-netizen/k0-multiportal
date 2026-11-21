@@ -1,0 +1,51 @@
+name: K-Multi Hab original full-chain QA and source audit
+on:
+  push:
+    branches: [k0-offline-rule-bindings-20261027]
+    paths:
+      - '.github/workflows/kmulti-hab-fullchain-qa.yml'
+      - 'offline_writer_dev/**'
+      - 'offline_rules/**'
+      - 'kmulti_inbox/20261121-hab-3-current-original-upload-1940.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect-and-test-existing-original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Original current K-Multi tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m compileall -q offline_writer_dev offline_rules
+          cd offline_writer_dev
+          python -m unittest -v test_kmulti_authoring_station.py test_kmulti_existing_research_handoff.py test_kmulti_shared_research_evidence.py
+          cd portal_auto
+          python -m unittest -v test_kmulti_portal_entry.py test_kmulti_current_upload.py
+      - name: Snapshot exact original sources for full multi-stage code audit
+        shell: bash
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          roots=['offline_writer_dev','offline_rules','kmulti_inbox','.github/workflows']
+          with zipfile.ZipFile('KMULTI_ORIGINAL_SOURCE_FOR_FULLCHAIN_AUDIT.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for r in roots:
+                  for p in sorted(Path(r).rglob('*')):
+                      if p.is_file() and '__pycache__' not in p.parts:
+                          z.write(p,arcname=str(p))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-ORIGINAL-SOURCE-FULLCHAIN-QA
+          path: KMULTI_ORIGINAL_SOURCE_FOR_FULLCHAIN_AUDIT.zip
+          if-no-files-found: error
+          retention-days: 5
