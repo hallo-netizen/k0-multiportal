@@ -186,7 +186,7 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
     except EntryBlocked as exc:
         raise ProfileBlocked("ORIGINAL_WORDPRESS_RECEIPT_NOT_ACCEPTED") from exc
     require(routing.get("portal_id") == "hobby_depot" and
-            routing.get("item_count") == 3 and
+            routing.get("original_item_count") == 3 and
             len(draft.get("articles", [])) == 3 and
             len(review.get("articles", [])) == 3,
             "ONLY_CURRENT_3_REAL_FAQ_SAMPLE_SUPPORTED")
