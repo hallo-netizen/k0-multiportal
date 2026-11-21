@@ -67,3 +67,19 @@ Am 21.11.2026 wurde **das unveränderte Hobbydepot-WordPress-Plugin 0.4.24.18 wi
 - K-Multi bleibt **`NO_VALUES_BLOCKED` / `production_enabled=false`**, K0 unverändert. Keine K-Multi-Registry-, Binding-, Workflow-, Writer- oder Prüfcode-Datei verändert. Das WordPress-Plugin 0.4.24.18 blieb **bytegenau erhalten**; lokales ZIP-SHA256 `03f21ca678f003ab55a2a3a86ccd44c0cceb1ed59b2cb1e6a758b6bb129de19b` und ZIP-Inhaltsprüfung erfolgreich.
 
 **Grenze dieses Nachtrags:** nachgewiesene Hobbydepot-seitige *Vorbereitung*, keine produktive Artikel-Freigabe und kein vorweggenommener K-Multi-Umbau.
+
+## Erster tatsächlich ausgeführter Hobbydepot-→-K-Multi-Eingangstest – PASS 15/15 (21.11.2026)
+
+**Ausgeführt, nicht nur gelesen:** Die originale Python-Datei `offline_writer_dev/portal_auto/kmulti_portal_entry.py` wurde lokal geladen und auf `verify_source()` sowie `build_worker_handoff()` getestet. Die Python-Datei ist über Git-Blob `be4cd4884b82b324453624a4897f4763e09a778f` **bytegenau** identisch mit dem unveränderten Original im K-Multi-Büro, ebenso die Portalregistry über `811abd6063796369320ecdb8ff953a3467d31ae0`.
+
+**Eingabe:** die aus `offline_writer_dev/portal_auto/fixtures/original_wordpress_hobby_3.json` nachgebildeten **drei bestehenden Hobby-FAQ-Aufträge**. Die JSON-Eingabedatei wurde nach Quelldaten reproduziert, nicht als byteidentische GitHub-Datei ausgegeben. Die beiden gespeicherten ORIGINAL-Prüfsummen `batch_sha256=c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de` und `manifest_sha256=208dbf523da3c71f489b67808b3848d1c5ddc1a9860199796b5ef44d5a9a84e2` bestanden durch den originalen K-Multi-Code. Die Prüfsummen sind keine fälschlich behauptete Aussteller-Signatur.
+
+**Positiv:** `www.hobby-depot.de` → `hobby_depot`, **3/3 FAQ → HOBBY_FAQ**, alle ursprünglichen fünf Felder unverändert, `VALIDATED_WAITING_SHARED_RESEARCH` → `WAITING_FOR_SHARED_RESEARCH_OWNER`. Die Anwendung der Artikelregeln beginnt weiterhin erst nach der gemeinsamen Faktenrecherche. `writer_allowed=false`, `publish_allowed=false`, `portal_rulebooks_loaded=false`, `legacy_k0_called=false`.
+
+**Negativ:** Zusätzlich sechs gezielte Fehlerfälle korrekt gesperrt: unzulässiges neues Portal-Feld; manipulierte Artikel-Metadaten; nicht registrierte Website trotz gültiger Prüfsummen; sechste unbelegte Artikelart trotz gültiger Prüfsummen; vorzeitige Freigabe zur Veröffentlichung; abweichende gebundene Auftragsdaten.
+
+**Gesamt:** 15/15 geprüfte Bedingungen **PASS**; echtes K-Multi-Eingangsprogramm lokal ausgeführt, **kein** WordPress-Live-Test und **keine** komplette Recherche-/Writer-/121-Regel- oder Veröffentlichungsprobe.
+
+**Belege:** [Hobbydepot-Büro, testtechnischer Bericht](https://github.com/hallo-netizen/affiliate-pferdeportal/blob/work/texterstellung-hobby-hab-arbeitskopien-20261116/protocol/PROJECT_MEMORY/PROJEKTE/HOBBYRAUSCH/TEXTERSTELLUNG/BEITRAGSREGELN_EIGENSTAENDIG_20261121/97_ERSTER_ECHTER_KMULTI_EINGANGSTEST_20261121.json); lokaler vollständiger Testdatensatz `/mnt/data/hobby_kmulti_first_test/erster_kmulti_echttest_hobbydepot_20261121.json` (SHA256 `00f42f65654a77bae0f747d87a29831eeb5e916e9c25979fdf748790bdbb96b8`).
+
+**Noch offen, unverändert:** K-Multi global `NO_VALUES_BLOCKED`; `Pflege` und `Anleitung` zeigen beide weiter auf `HOBBY_ANLEITUNG_PFLEGE`. K0, K-Multi-Programm, K-Multi-Registry, K-Multi-Regelbindung und WordPress-Plugin wurden **nicht** geändert.
