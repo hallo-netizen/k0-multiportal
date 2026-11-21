@@ -25,4 +25,19 @@ class SourcePolicy(unittest.TestCase):
     def test_facts_not_claimed(self):
         x=approved_source_url('https://dsb.de/','hobby_depot');self.assertEqual(x['status'],'URL_POLICY_APPROVED_NOT_FACT_CHECKED')
 
+    def test_real_hab_official_police_publisher_allowed_once(self):
+        x=approved_source_url('https://www.polizei-beratung.de/themen-und-tipps/einbruch/technische-sicherheit/','hab_und_bewahr')
+        self.assertEqual(x['status'],'URL_POLICY_APPROVED_NOT_FACT_CHECKED')
+        self.assertEqual(x['source_kind'],'VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER')
+    def test_police_source_not_open_for_hobby_without_owner_authority(self):
+        self.reject('https://www.polizei-beratung.de/themen-und-tipps/einbruch/','SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS',portal='hobby_depot')
+    def test_fake_police_similar_domain_rejected(self):
+        self.reject('https://notpolizei-beratung.de/','SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS',portal='hab_und_bewahr')
+    def test_other_official_police_domain_not_blindly_whitelisted(self):
+        self.reject('https://polizei-info.example/','SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS',portal='hab_und_bewahr')
+    def test_hab_official_police_issuer_is_not_fact_verification(self):
+        x=approved_source_url('https://polizei-beratung.de/themen-und-tipps/einbruch/','hab_und_bewahr')
+        self.assertNotIn('facts_checked',x)
+        self.assertEqual(x['status'],'URL_POLICY_APPROVED_NOT_FACT_CHECKED')
+
 if __name__=='__main__':unittest.main()
