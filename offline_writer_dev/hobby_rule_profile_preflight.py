@@ -27,6 +27,9 @@ REGISTRY = HERE / "portal_auto" / "KMULTI_PORTAL_REGISTRY.json"
 WP = HERE / "portal_auto" / "fixtures" / "original_wordpress_hobby_3.json"
 DRAFT = HERE / "hobby_trial" / "fixtures" / "kmulti_hobby_3_authored_faq.json"
 REVIEW = HERE / "hobby_trial" / "HOBBY_3_FACT_REVIEW_20261121.json"
+LT_EVIDENCE = HERE / "hobby_trial" / "fixtures" / "KMULTI_REAL_LT68_RESULT_20261121.json"
+LT_ORIGINAL_BYTES_SHA256 = "9aa0241a3c7b7627c77460342c4ea6d878e32b2b50ca22b3d0b238f6ebbb78c9"
+LT_RUN = "https://github.com/hallo-netizen/k0-multiportal/actions/runs/44931783156"
 TYPES = ("Beratung", "FAQ", "Pflege", "Vergleich", "Anleitung")
 TYPE_IDS = (
     "HOBBY_RATGEBER_WISSEN", "HOBBY_FAQ", "HOBBY_PFLEGE",
@@ -176,11 +179,31 @@ def compile_candidate(*, root=ROOT, registry=None, catalog=None, books=None):
         "wordpress_import_created": False,
     }
 
-def three_original_faq_preflight(candidate, *, original=None, draft=None, review=None):
+def three_original_faq_preflight(candidate, *, original=None, draft=None, review=None, language_report=None):
     """Actual original 3 FAQ text *shape*; NEVER re-approve research/QA."""
     original = load(WP) if original is None else copy.deepcopy(original)
     draft = load(DRAFT) if draft is None else copy.deepcopy(draft)
     review = load(REVIEW) if review is None else copy.deepcopy(review)
+    if language_report is None:
+        require(hashlib.sha256(LT_EVIDENCE.read_bytes()).hexdigest() ==
+                LT_ORIGINAL_BYTES_SHA256,
+                "REAL_LANGUAGE_GITHUB_ARTIFACT_COPY_CHANGED")
+        language_report = load(LT_EVIDENCE)
+    else:
+        language_report = copy.deepcopy(language_report)
+    require(language_report.get("contract") == "KMULTI_INDEPENDENT_LT68_BATCH_V1" and
+            language_report.get("engine") == "LanguageTool 6.8" and
+            language_report.get("jar_sha256") ==
+                "2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8" and
+            language_report.get("status") == "PASS" and
+            language_report.get("article_count") == 3 and
+            language_report.get("java_process_count") == 1 and
+            language_report.get("release_allowed") is False and
+            language_report.get("run_kind") == "REAL_LANGUAGE_DIAGNOSTIC_NOT_RELEASE" and
+            isinstance(language_report.get("items"), list) and
+            len(language_report["items"]) == 3,
+            "REAL_LANGUAGE_OWNER_EVIDENCE_INVALID")
+
     try:
         routing = verify_source(original, load(REGISTRY))
     except EntryBlocked as exc:
@@ -203,6 +226,14 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
             routing["items"], draft["articles"], review["articles"])):
         original_row = original["k0_intake"]["items"][i]
         linked = original["word_press_order_receipt"]["items"][i]
+        lt = language_report["items"][i]
+        require(lt.get("article_id") == linked["article_id"] and
+                lt.get("engine") == "LanguageTool 6.8" and
+                lt.get("jar_sha256") == language_report["jar_sha256"] and
+                lt.get("status") == "PASS" and
+                lt.get("unresolved_findings") == 0 and
+                lt.get("findings") == [],
+                "REAL_LANGUAGE_PER_ARTICLE_PROOF_INVALID:" + str(i))
         require(bound["article_type_id"] == "HOBBY_FAQ" and
                 original_row["article_type"] == "FAQ" and
                 art.get("article_id") == linked["article_id"] and
@@ -213,6 +244,9 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
         require(isinstance(html, str) and html.startswith("<article") and
                 html.rstrip().endswith("</article>"),
                 "ORIGINAL_ARTICLE_BODY_MISSING:" + str(i))
+        require(hashlib.sha256(html.encode("utf-8")).hexdigest() ==
+                lt.get("article_html_sha256"),
+                "REAL_LT68_ARTICLE_HTML_HASH_MISMATCH:" + str(i))
         plain = unescape(re.sub(r"<[^>]*>", " ", html))
         word_count = len(re.findall(r"\b[\wÄÖÜäöüß-]+\b", plain))
         h2_count = len(re.findall(r"<h2\b", html, re.I))
@@ -237,6 +271,9 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
             "title": original_row["title"],
             "unchanged_original_five_fields": copy.deepcopy(original_row),
             "article_html_sha256": hashlib.sha256(html.encode("utf-8")).hexdigest(),
+            "actual_language_owner_status": "PASS_ON_CURRENT_EXACT_HTML",
+            "actual_language_owner_rule_id": "lt68.language_zero_unresolved",
+            "actual_language_owner_open_findings": 0,
             "visible_word_count": word_count,
             "h2_count": h2_count,
             "paragraph_count": len(paragraphs),
@@ -255,6 +292,16 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
         "source_list_unique_urls": len(all_sources),
         "earlier_evidenced_source_quotes": all_referenced_quotes,
         "research_complete": False,
+        "previous_actual_LT68_owner_evidence": {
+            "verified_unchanged_byte_copy": True,
+            "file_sha256": LT_ORIGINAL_BYTES_SHA256,
+            "actual_source_run": LT_RUN,
+            "owner_rule_id": "lt68.language_zero_unresolved",
+            "article_count": 3,
+            "all_current_html_hashes_match": True,
+            "zero_open_findings": True,
+            "proof_is_NOT_a_signed_final_QA_certificate": True,
+        },
         "hard_rules_executed_as_121_QA": 0,
         "wordpress_release_allowed": False,
         "rows": rows,

@@ -185,5 +185,38 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         self.assertFalse(actual["original_three_FAQ_preflight"]["wordpress_release_allowed"])
         self.assertEqual(len(actual["hard_rule_ids_NOT_RUN"]),114)
 
+
+    def test_33_original_real_language_tool_exact_all_3_html_hashes(self):
+        lt = self.preview["previous_actual_LT68_owner_evidence"]
+        self.assertTrue(lt["verified_unchanged_byte_copy"])
+        self.assertEqual(lt["file_sha256"],
+                         "9aa0241a3c7b7627c77460342c4ea6d878e32b2b50ca22b3d0b238f6ebbb78c9")
+        self.assertEqual(lt["article_count"], 3)
+        self.assertTrue(lt["zero_open_findings"])
+        self.assertTrue(all(x["actual_language_owner_status"] == "PASS_ON_CURRENT_EXACT_HTML"
+                            for x in self.preview["rows"]))
+        self.assertFalse(self.profile["full_121_owner_QA_executed"])
+
+    def test_34_language_owner_report_not_current_html_must_block(self):
+        from hobby_rule_profile_preflight import DRAFT
+        altered = load(DRAFT)
+        altered["articles"][0]["html"] += "<p>changed after LanguageTool proof</p>"
+        with self.assertRaisesRegex(ProfileBlocked,"REAL_LT68_ARTICLE_HTML_HASH_MISMATCH"):
+            three_original_faq_preflight(self.profile,draft=altered)
+
+    def test_35_fake_language_owner_pass_is_rejected(self):
+        from hobby_rule_profile_preflight import LT_EVIDENCE
+        altered = load(LT_EVIDENCE)
+        altered["items"][1]["unresolved_findings"] = 1
+        with self.assertRaisesRegex(ProfileBlocked,"REAL_LANGUAGE_PER_ARTICLE_PROOF_INVALID"):
+            three_original_faq_preflight(self.profile,language_report=altered)
+
+    def test_36_language_owner_different_tool_cannot_claim_pass(self):
+        from hobby_rule_profile_preflight import LT_EVIDENCE
+        altered = load(LT_EVIDENCE)
+        altered["engine"] = "FakeLanguageTool"
+        with self.assertRaisesRegex(ProfileBlocked,"REAL_LANGUAGE_OWNER_EVIDENCE_INVALID"):
+            three_original_faq_preflight(self.profile,language_report=altered)
+
 if __name__=="__main__":
     unittest.main(verbosity=2)
