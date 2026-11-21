@@ -1,0 +1,189 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "1f3d002295c0dfe9d82e2fb686b8403a4ff0d48ac6ab29d9bfedaeeceea3376c",
+  "item_count": 3,
+  "total_claims": 12,
+  "distinct_official_sources": 5,
+  "sources": {
+    "https://www.polizei-beratung.de/themen-und-tipps/raub/raubueberfall-auf-gewerbe/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "44ba7d3f7681aea6bdf19cd98d8ef8362e5b1ef40ddf4589a338b6bf685b4d3e",
+      "matched_claim_count": 1
+    },
+    "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "882b6e359cb0ae141b4d10156e256e38c3655820dbb681f26f3e93b61208e181",
+      "matched_claim_count": 5
+    },
+    "https://www.polizei-beratung.de/aktuelles/detailansicht/passwoerter-vs-passkeys/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "00e4e729eea48d11917e35d07d6fe9201fdfc7c6223948bff44999656228c42c",
+      "matched_claim_count": 1
+    },
+    "https://www.polizei-beratung.de/themen-und-tipps/staedtebau/gewerbe/gestaltung-der-gebaeude/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "af5000ea7bcafbfcc4a2d7710b8777fc3351c77f92ceaedfc64f1868ac4049b1",
+      "matched_claim_count": 2
+    },
+    "https://www.lda.bayern.de/de/thema_videoueberwachung.html": {
+      "source_kind": "VERIFIED_OFFICIAL_BAVARIAN_DATA_PROTECTION_AUTHORITY",
+      "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b",
+      "matched_claim_count": 3
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:834deefdefbcd8bf9fd831fe",
+      "original_five_fields": {
+        "title": "Abholbox mit Code sicher auswählen und Zugänge verwalten",
+        "target_keyword": "abholbox mit code",
+        "category": "c22-zugang-berechtigung-f4d2e45cae",
+        "article_type": "Beratung",
+        "plan_slot": "0ad94d567e915c50fdf6561b9bff61236f12b3df248f73bb7f28f6b67aac4314"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "5bc68866120d2696",
+          "statement": "In kleinen Betrieben sollten sensible Bereiche nur mit geregelten Zutrittsberechtigungen zugänglich sein.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/raub/raubueberfall-auf-gewerbe/",
+          "evidence_text": "Sichern Sie sensible Bereiche besonders",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "44ba7d3f7681aea6bdf19cd98d8ef8362e5b1ef40ddf4589a338b6bf685b4d3e"
+        },
+        {
+          "fact_id": "01453638b3a6f3ab",
+          "statement": "Bei digital verwalteten Zugängen sind getrennte Nutzerprofile mit möglichst eingeschränkten Rechten zu bevorzugen.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "nur mit den notwendigsten Rechten ein",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "882b6e359cb0ae141b4d10156e256e38c3655820dbb681f26f3e93b61208e181"
+        },
+        {
+          "fact_id": "647c089cf3e7193e",
+          "statement": "Vorbelegte Passwörter an vernetzten Geräten sollten durch sichere eigene Passwörter ersetzt werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "882b6e359cb0ae141b4d10156e256e38c3655820dbb681f26f3e93b61208e181"
+        },
+        {
+          "fact_id": "49620aa064907ac0",
+          "statement": "Bei kompromittierten digitalen Zugangspasswörtern ist ein rascher Wechsel sinnvoll; häufiges anlassloses Wechseln ist dagegen nicht allgemein empfohlen.",
+          "source_url": "https://www.polizei-beratung.de/aktuelles/detailansicht/passwoerter-vs-passkeys/",
+          "evidence_text": "nur bei Verdacht auf Diebstahl oder Kompromittierung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "00e4e729eea48d11917e35d07d6fe9201fdfc7c6223948bff44999656228c42c"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:110f9c3a97b41c4366d8b94c",
+      "original_five_fields": {
+        "title": "Kameras mit Bewegungsmelder für Haus und Grundstück vergleichen",
+        "target_keyword": "kamera mit bewegungsmelder",
+        "category": "c23-alarmanlagen-kameras-und-bewegungsmelder-vergleichen-3718eb84ec",
+        "article_type": "Vergleich",
+        "plan_slot": "8045cc4c8340b3dcb3540c245c076748c08f358121a2350dfefe2e15934b1041"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "da2bb1eaafa746f8",
+          "statement": "Videotechnik kann die Lageeinschätzung nach einem Alarm unterstützen, wenn eine zeitnahe Reaktion tatsächlich vorgesehen ist.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/staedtebau/gewerbe/gestaltung-der-gebaeude/",
+          "evidence_text": "Wenn die zeitnahe Intervention sichergestellt ist",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "af5000ea7bcafbfcc4a2d7710b8777fc3351c77f92ceaedfc64f1868ac4049b1"
+        },
+        {
+          "fact_id": "95f5be326f0aa908",
+          "statement": "Eine Kamera ersetzt keine fachgerechte mechanische Grundsicherung von Gebäuden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/staedtebau/gewerbe/gestaltung-der-gebaeude/",
+          "evidence_text": "mechanische Sicherungstechnik an erster Stelle stehen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "af5000ea7bcafbfcc4a2d7710b8777fc3351c77f92ceaedfc64f1868ac4049b1"
+        },
+        {
+          "fact_id": "2417f9a53f9808a5",
+          "statement": "Ein Videoüberwachungssystem darf sich grundsätzlich nicht ohne Weiteres auf Gehwege, Straßen oder Nachbargrundstücke erstrecken.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "34b217c04eda7ad5",
+          "statement": "Bei personenbezogenen Videoaufnahmen muss eine erforderliche Speicherbegrenzung beachtet werden.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "unverzüglich zu löschen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:6e24a424a60fddc6c3984c6c",
+      "original_five_fields": {
+        "title": "Smart-Home-Kamera für die Sicherheit zu Hause auswählen",
+        "target_keyword": "smart home kamera",
+        "category": "c23-einbruchalarm-und-kameraueberwachung-sinnvoll-planen-c8800d2262",
+        "article_type": "Beratung",
+        "plan_slot": "1c7bd532e473f7a9e548c339844ce1d7b251e59ad340d1920f167cea46721d3a"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "0bea78b843fbc417",
+          "statement": "Für vernetzte Kameras sind Herstellerbetreuung und eine nachvollziehbare Updateversorgung wichtige Auswahlkriterien.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "eine Updategarantie anbieten",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "882b6e359cb0ae141b4d10156e256e38c3655820dbb681f26f3e93b61208e181"
+        },
+        {
+          "fact_id": "1c64c34f1fb29a7f",
+          "statement": "Für vernetzte Geräte empfiehlt die Polizei ein separates WLAN oder Gastnetz.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "einen Gastzugang auf dem heimischen Router",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "882b6e359cb0ae141b4d10156e256e38c3655820dbb681f26f3e93b61208e181"
+        },
+        {
+          "fact_id": "9c8a977795a0a80a",
+          "statement": "Die Datenübertragung vernetzter Kameras sollte verschlüsselt werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Aktivieren Sie die Verschlüsselung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "882b6e359cb0ae141b4d10156e256e38c3655820dbb681f26f3e93b61208e181"
+        },
+        {
+          "fact_id": "aace871012d22460",
+          "statement": "Auch private Kameras können unter Datenschutzvorschriften fallen, wenn sie über den rein privaten Bereich hinaus filmen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "für privat betriebene Videoüberwachungsanlagen gelten",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "old_k0_called": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}

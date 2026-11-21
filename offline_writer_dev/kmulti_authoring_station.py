@@ -227,3 +227,142 @@ def handoff_hobby_research_to_authoring(worker_handoff, research_handoff):
         "legacy_k0_called": False,
         "jobs": result,
     }
+
+
+def validate_current_hab_author_draft_preflight(package, author_draft,
+                                                original_real_source_receipt,
+                                                *,registry_path):
+    """EXISTING K-Multi author-owner entry: real draft presence/identity proof.
+
+    Authors may submit a manuscript after the source-owner evidence capture.
+    This owner verifies *transport identity* and baseline structural limits,
+    but deliberately does NOT assert independent semantic source approval,
+    real LT68 or full 110-HARD Hab checks. Those stay separate original owners.
+    """
+    from html.parser import HTMLParser
+    from pathlib import Path
+    import re
+    import hashlib
+    from portal_auto.kmulti_portal_entry import verify_source,load_registry,build_worker_handoff
+    route=verify_source(package,load_registry(Path(registry_path)))
+    if route['portal_id']!='hab_und_bewahr':
+        raise AuthoringBlocked('HAB_DRAFT_PORTAL_WRONG')
+    workers=build_worker_handoff(route)
+    if (not isinstance(original_real_source_receipt,dict) or
+        original_real_source_receipt.get('contract')!='KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1' or
+        original_real_source_receipt.get('status')!=
+        'ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED' or
+        original_real_source_receipt.get('source_batch_sha256')!=route['source_batch_sha256'] or
+        original_real_source_receipt.get('item_count')!=workers['item_count'] or
+        original_real_source_receipt.get('writer_allowed') is not False or
+        original_real_source_receipt.get('semantic_fact_approval') is not False):
+        raise AuthoringBlocked('REAL_SOURCE_RECEIPT_NOT_ORIGINAL_OR_PREMATURE_APPROVAL')
+    if (not isinstance(author_draft,dict) or
+        author_draft.get('contract')!='KMULTI_HAB_AUTHOR_DRAFT_V1' or
+        author_draft.get('status')!=
+        'THREE_MANUALLY_AUTHORED_CHATS_DRAFTS_NOT_KMULTI_PRODUCTION_RELEASE' or
+        author_draft.get('source_batch_sha256')!=route['source_batch_sha256'] or
+        author_draft.get('publish_allowed') is not False or
+        author_draft.get('full_hab_110_hard_rules_verified') is not False or
+        author_draft.get('real_languagetool_verified') is not False or
+        author_draft.get('independent_source_fact_approval_verified') is not False or
+        author_draft.get('old_k0_called') is not False):
+        raise AuthoringBlocked('AUTHOR_DRAFT_NOT_FROZEN_OR_FALSE_RELEASE')
+    if author_draft.get('real_source_receipt_sha256') is None:
+        raise AuthoringBlocked('AUTHOR_SOURCE_RECEIPT_HASH_MISSING')
+    receipt_sha=hashlib.sha256((json.dumps(original_real_source_receipt,
+        ensure_ascii=False,indent=2)+'\n').encode('utf-8')).hexdigest()
+    if author_draft['real_source_receipt_sha256']!=receipt_sha:
+        raise AuthoringBlocked('AUTHOR_SOURCE_RECEIPT_HASH_CHANGED')
+    rows=author_draft.get('articles')
+    if not isinstance(rows,list) or len(rows)!=workers['item_count']:
+        raise AuthoringBlocked('AUTHOR_DRAFT_COUNT_INCOMPLETE')
+    original_receipts=original_real_source_receipt.get('items')
+    if not isinstance(original_receipts,list) or len(original_receipts)!=len(rows):
+        raise AuthoringBlocked('REAL_SOURCE_ARTICLE_COUNT_CHANGED')
+
+    class Shape(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.words=[];self.skip=0;self.h1=0;self.h2=0
+            self.article_open=0;self.article_close=0;self.table=0
+            self.internal_links=[];self.source_trace=[];self.paragraphs=0
+            self.section_count=0;self.table_rows=0;self.table_cells=0;self.bad=False
+        def handle_starttag(self,t,attrs):
+            a=dict(attrs)
+            if t in ('table','h2'):self.skip+=1
+            if t=='article':self.article_open+=1
+            if t=='section':self.section_count+=1
+            if t=='p':self.paragraphs+=1
+            if t=='h1':self.h1+=1
+            if t=='h2':self.h2+=1
+            if t=='table':
+                self.table+=1
+                if not {'system-129-table','comparison-table'}.issubset(
+                    set((a.get('class') or '').split())):self.bad=True
+            if t=='tr':self.table_rows+=1
+            if t in ('td','th'):self.table_cells+=1
+            if t=='a':
+                href=a.get('href','')
+                self.internal_links.append(href)
+            if t=='span' and 'ppm-source-trace' in (a.get('class') or '').split():
+                self.source_trace.append((a.get('data-fact-id'),a.get('data-source-hash'),
+                    a.get('data-source-title')))
+        def handle_endtag(self,t):
+            if t in ('table','h2'):self.skip=max(0,self.skip-1)
+            if t=='article':self.article_close+=1
+        def handle_data(self,v):
+            if self.skip==0:self.words.append(v)
+        def total(self):return len(' '.join(self.words).split())
+
+    status=[]
+    for i,(row,worker,source_row) in enumerate(zip(rows,workers['workers'],original_receipts)):
+        if (not isinstance(row,dict) or row.get('article_id')!=worker['article_id'] or
+            row.get('article_id')!=source_row.get('article_id') or
+            row.get('original_five_fields')!=worker['original_five_fields'] or
+            source_row.get('original_five_fields')!=worker['original_five_fields'] or
+            row.get('author_status')!=
+            'MANUSCRIPT_PRESENT_4_REAL_SOURCE_TRACES_LANGUAGETOOL_AND_FULL_QA_OPEN'):
+            raise AuthoringBlocked('AUTHOR_DRAFT_ORIGINAL_ARTICLE_IDENTITY_MISMATCH:'+str(i))
+        body=row.get('html')
+        if not isinstance(body,str) or not body.strip():
+            raise AuthoringBlocked('AUTHOR_DRAFT_BODY_MISSING:'+str(i))
+        s=Shape();s.feed(body)
+        if (s.article_open!=1 or s.article_close!=1 or s.h1 or s.h2<4 or
+            s.table!=1 or s.table_rows<5 or s.table_cells<15 or
+            s.section_count<5 or s.paragraphs<10 or s.bad):
+            raise AuthoringBlocked('AUTHOR_DRAFT_BASIC_STRUCTURE_UNSUITABLE:'+str(i))
+        if not 750<=s.total()<=900:
+            raise AuthoringBlocked('AUTHOR_DRAFT_WORD_RANGE_750_TO_900_NOT_MET:'+str(i)+':'+str(s.total()))
+        if len(s.internal_links)!=3 or any(not v.startswith('/category/') or
+              '://' in v or '..' in v for v in s.internal_links):
+            raise AuthoringBlocked('AUTHOR_DRAFT_THREE_INTERNAL_LINKS_INVALID:'+str(i))
+        traces={r['fact_id']:r['retrieved_original_sha256']
+                for r in source_row.get('fact_rows',[])}
+        if (len(traces)!=len(source_row.get('fact_rows',[])) or
+            len(s.source_trace)!=len(traces) or
+            {(a,b) for a,b,c in s.source_trace}!={(a,b) for a,b in traces.items()} or
+            any(not c for a,b,c in s.source_trace)):
+            raise AuthoringBlocked('AUTHOR_DRAFT_SOURCE_TRACE_BINDING_INVALID:'+str(i))
+        if set(row.get('source_fact_ids',[]))!=set(traces):
+            raise AuthoringBlocked('AUTHOR_DRAFT_FACT_IDS_DRIFT:'+str(i))
+        if set(row.get('source_reference_urls',[])) != {
+                f['source_url'] for f in source_row['fact_rows']}:
+            raise AuthoringBlocked('AUTHOR_DRAFT_OFFICIAL_SOURCE_URLS_DRIFT:'+str(i))
+        status.append({'article_id':row['article_id'],
+            'original_article_type':row['original_five_fields']['article_type'],
+            'word_count_excluding_tables_and_h2':s.total(),
+            'original_source_traces':len(s.source_trace),
+            'original_source_hashes_preserved':True,
+            'internal_links_in_draft':len(s.internal_links),
+            'draft_html_sha256':hashlib.sha256(body.encode('utf-8')).hexdigest(),
+            'language_tool_performed':False,'all_110_hab_hard_rules_performed':False,
+            'wordpress_import_approved':False})
+    return {'contract':'KMULTI_HAB_ORIGINAL_AUTHOR_DRAFT_PREFLIGHT_V1',
+        'status':'THREE_REAL_TEXT_DRAFTS_AND_SOURCE_TRACES_PASS_NOT_FINAL_QA',
+        'source_batch_sha256':route['source_batch_sha256'],
+        'article_count':len(status),'items':status,
+        'source_owner_record_reused_not_queried_again':True,
+        'fact_owner_semantic_approval':False,'full_hab_quality_approved':False,
+        'language_tool_performed':False,'writer_release_ready':False,
+        'word_press_import_file_created':False,'publish_allowed':False}

@@ -13,7 +13,7 @@ permissions:
 jobs:
   inspect-and-test-existing-original:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 13
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,7 +27,7 @@ jobs:
           set -euo pipefail
           python -m compileall -q offline_writer_dev offline_rules
           cd offline_writer_dev
-          python -m unittest -v test_kmulti_authoring_station.py test_kmulti_existing_research_handoff.py test_kmulti_shared_research_evidence.py
+          python -m unittest -v test_kmulti_authoring_station.py test_kmulti_existing_research_handoff.py test_kmulti_shared_research_evidence.py test_kmulti_hab_authored_drafts.py
           cd portal_auto
           python -m unittest -v test_kmulti_portal_entry.py test_kmulti_current_upload.py test_kmulti_source_owner_policy.py test_kmulti_primary_source_capture.py test_kmulti_hab_real_research.py
       - name: Verify complete Hab three-order K-Multi chain without synthetic PASS
@@ -66,31 +66,101 @@ jobs:
           python -m pip install --disable-pip-version-check 'cryptography==46.0.3'
           cd offline_writer_dev/hobby_trial
           python -m unittest -v test_kmulti_lt68.py test_kmulti_single_release.py test_kmulti_safe_delivery.py
-      - name: REAL official Hab source retrieval by existing K-Multi source owner (no fake fact PASS)
+
+      - name: Preserve the proven prior ORIGINAL source-owner receipt without re-query
         shell: bash
         run: |
           set -euo pipefail
-          python offline_writer_dev/portal_auto/kmulti_hab_real_research.py \
-            kmulti_inbox/20261121-hab-3-current-original-upload-1940.json \
-            offline_writer_dev/portal_auto/hab_current/official_research_requests.json \
-            --registry offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json \
-            --output KMULTI_HAB_REAL_OFFICIAL_SOURCE_EXCERPTS_NOT_APPROVED.json
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          path=Path('offline_writer_dev/portal_auto/hab_current/real_source_receipt_20261121.json')
+          assert hashlib.sha256(path.read_bytes()).hexdigest()=='fbb129c0388c435f83f3102a57ab6d929e4d356ddb4c678ccb616b035236e990'
+          r=json.loads(path.read_text())
+          assert r['item_count']==3 and r['total_claims']==12 and r['distinct_official_sources']==5
+          assert not r['semantic_fact_approval'] and not r['research_complete']
+          assert not r['writer_allowed'] and not r['wordpress_import_created']
+          print('Original real official source owner run 44944107333 retained; no repeat source HTTP, no false semantic PASS.')
+          PY
+      - name: Execute ORIGINAL independent Hab author draft binding and source-trace preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev
           python - <<'PY'
           import json
           from pathlib import Path
-          r=json.loads(Path('KMULTI_HAB_REAL_OFFICIAL_SOURCE_EXCERPTS_NOT_APPROVED.json').read_text())
-          assert (r['item_count'],r['total_claims'],r['distinct_official_sources'])==(3,12,5)
-          assert not r['semantic_fact_approval'] and not r['research_complete']
-          assert not r['writer_allowed'] and not r['wordpress_import_created']
-          assert not Path('KMULTI_WORDPRESS_IMPORT.json').exists()
-          print('REAL official captures PASS; semantic facts/authoring/WordPress NOT APPROVED')
+          from kmulti_authoring_station import validate_current_hab_author_draft_preflight
+          root=Path('..')
+          pkg=json.loads((root/'kmulti_inbox/20261121-hab-3-current-original-upload-1940.json').read_text())
+          draft=json.loads(Path('portal_auto/hab_current/hab_3_original_authored_drafts_NOT_RELEASED.json').read_text())
+          sources=json.loads(Path('portal_auto/hab_current/real_source_receipt_20261121.json').read_text())
+          result=validate_current_hab_author_draft_preflight(
+              pkg,draft,sources,registry_path=Path('portal_auto/KMULTI_PORTAL_REGISTRY.json'))
+          assert result['article_count']==3
+          assert not result['fact_owner_semantic_approval'] and not result['full_hab_quality_approved']
+          assert not result['word_press_import_file_created']
+          (root/'KMULTI_HAB_REAL_THREE_AUTHOR_DRAFT_PREFLIGHT_NOT_RELEASE.json').write_text(
+              json.dumps(result,indent=2,ensure_ascii=False)+'\\n')
+          print('KMulti Hab actual drafts and real source traces PASS preflight, no final release')
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: KMULTI-HAB-REAL-OFFICIAL-SOURCE-EXCERPTS-NOT-RELEASED
-          path: KMULTI_HAB_REAL_OFFICIAL_SOURCE_EXCERPTS_NOT_APPROVED.json
+          name: KMULTI-HAB-THREE-REAL-AUTHOR-DRAFTS-PREFLIGHT-NOT-RELEASED
+          path: KMULTI_HAB_REAL_THREE_AUTHOR_DRAFT_PREFLIGHT_NOT_RELEASE.json
           if-no-files-found: error
           retention-days: 7
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch exact pinned original LanguageTool 6.8
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kmulti-lt68
+          curl --fail --location --retry 3 --connect-timeout 25 --max-time 240 \\
+            'https://github.com/jxmorris12/language_tool_python/releases/download/LanguageTool-6.8/LanguageTool-6.8.zip' \\
+            -o /tmp/kmulti-lt68/LanguageTool-6.8.zip
+          echo '6a7f6b67b779ae9505f7579f0c41453ea8d1bd72ae750bdc2c55ba974281467d  /tmp/kmulti-lt68/LanguageTool-6.8.zip' | sha256sum -c -
+          unzip -q /tmp/kmulti-lt68/LanguageTool-6.8.zip -d /tmp/kmulti-lt68
+          echo '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8  /tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar' | sha256sum -c -
+      - name: REAL LanguageTool 6.8 on original three Hab draft texts
+        id: hablt
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev/hobby_trial
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from kmulti_lt68 import check_language
+          drafts=json.loads(Path('../portal_auto/hab_current/hab_3_original_authored_drafts_NOT_RELEASED.json').read_text())
+          rows=drafts['articles']
+          report=check_language('/tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar',rows)
+          report['source_batch_sha256']=drafts['source_batch_sha256']
+          report['run_kind']='REAL_LT68_ON_REAL_HAB_DRAFTS_NOT_FULL_HAB_QA'
+          report['full_110_rule_QA_passed']=False
+          report['word_press_import_created']=False
+          Path('../../KMULTI_HAB_REAL_3_LT68_FINDINGS_NOT_RELEASED.json').write_text(
+              json.dumps(report,ensure_ascii=False,indent=2)+'\\n')
+          print(json.dumps({'real_engine':report['engine'],'status':report['status'],
+              'counts':[x['unresolved_findings'] for x in report['items']],
+              'articles':report['article_count'],'full_qa_passed':False},ensure_ascii=False))
+          if report['status']!='PASS':
+              raise SystemExit('ACTUAL_HAB_LANGUAGE_ERRORS_BLOCK_RELEASE')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KMULTI-HAB-REAL-3-LANGUAGE-TOOL-68-FINDINGS-NOT-RELEASED
+          path: KMULTI_HAB_REAL_3_LT68_FINDINGS_NOT_RELEASED.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Stop on actual Hab LT68 findings; NEVER fake a green full article release
+        if: steps.hablt.outcome == 'failure'
+        run: exit 1
       - name: Snapshot exact original sources for full multi-stage code audit
         shell: bash
         run: |
