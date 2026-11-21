@@ -25,6 +25,12 @@ IDS = ("HOBBY_RATGEBER_WISSEN", "HOBBY_FAQ", "HOBBY_PFLEGE",
        "HOBBY_VERGLEICH", "HOBBY_ANLEITUNG")
 RULE_DIR = REPO / HOBBY_RULEBOOK_DIRECTORY
 
+# Reuse the EXISTING portal-neutral research station; never add a second one.
+import sys
+sys.path.insert(0,str(REPO / 'offline_writer_dev'))
+from kmulti_common_research_entry import prepare_shared_research, document_shared_source_evidence, CommonResearchBlocked
+from kmulti_shared_research_evidence import ResearchBlocked
+
 
 def build_five_synthetic_orders():
     """5 synthetic records with valid ORIGINAL identity+metadata receipt structure."""
@@ -183,6 +189,63 @@ class HobbyFiveTypesRealRouting(unittest.TestCase):
         portal = [p for p in REG["portals"] if p["id"] == "hobby_depot"][0]
         self.assertNotIn("Porträt & Bericht", portal["article_type_bindings"])
         self.assertNotIn("Inspiration", portal["article_type_bindings"])
+
+
+    def test_17_real_three_faq_reaches_original_shared_research_input(self):
+        routing = build_worker_handoff(verify_source(SOURCE, REG))
+        shared = prepare_shared_research(SOURCE["k0_intake"])
+        self.assertEqual(shared["source_batch_sha256"], routing["source_batch_sha256"])
+        self.assertEqual([item["input_metadata"] for item in shared["items"]],
+                         [worker["original_five_fields"] for worker in routing["workers"]])
+        self.assertEqual(shared["status"], "WAITING_SHARED_RESEARCH")
+        self.assertFalse(shared["portal_rules_loaded"])
+        self.assertFalse(shared["writer_can_run"])
+        self.assertFalse(routing["writer_allowed"])
+
+    def test_18_all_five_go_through_one_research_station_without_type_decision(self):
+        routing = build_worker_handoff(verify_source(self.sample, REG))
+        shared = prepare_shared_research(self.sample["k0_intake"])
+        self.assertEqual(shared["source_batch_sha256"], routing["source_batch_sha256"])
+        self.assertEqual([x["input_metadata"]["article_type"] for x in shared["items"]], list(TYPES))
+        self.assertEqual([x["input_metadata"] for x in shared["items"]],
+                         [x["original_five_fields"] for x in routing["workers"]])
+        self.assertFalse(shared["portal_text_type_selected_again"])
+        self.assertFalse(shared["portal_rules_loaded"])
+        self.assertTrue(all(x["research_status"]=="NOT_STARTED" for x in shared["items"]))
+        self.assertTrue(all(not x["rulebook_load_allowed"] for x in routing["workers"]))
+
+    def test_19_shared_owner_retrieves_same_synthetic_source_once_never_approves(self):
+        url = "https://www.example.org/synthetic-research-only"
+        quote = "Diese Quelle ist ein künstlicher Testtext, keine reale Quellenfreigabe."
+        statements = {i: [{"statement": "Testpflicht: künstlicher Beleg, kein echter Artikel.",
+                           "source_url":url, "evidence_text":quote}] for i in range(5)}
+        retrieved = []
+        original = "Hier steht eine Testnotiz. " + quote
+        result = document_shared_source_evidence(
+            self.sample["k0_intake"], statements,
+            retrieve_original=lambda u: (retrieved.append(u), original)[1])
+        self.assertEqual(retrieved, [url])
+        self.assertEqual(len(result["items"]), 5)
+        self.assertEqual(result["status"], "SOURCE_EXCERPTS_MATCHED_OFFLINE_NO_WRITER_RELEASE")
+        self.assertFalse(result["portal_text_rules_loaded"])
+        self.assertFalse(result["writer_can_run"])
+        self.assertFalse(result["publish_allowed"])
+
+    def test_20_without_source_retriever_research_is_blocked(self):
+        src = "https://www.example.org/synthetic-only"
+        facts = {i: [{"statement":"Nur synthetischer Test",
+                      "source_url":src,"evidence_text":"Vollständige künstliche Belegstelle"}]
+                 for i in range(5)}
+        with self.assertRaisesRegex(ResearchBlocked,
+                                    "TRUSTED_SOURCE_RETRIEVAL_NOT_CONNECTED"):
+            document_shared_source_evidence(self.sample["k0_intake"], facts)
+
+    def test_21_modified_wordpress_five_fields_cannot_enter_research(self):
+        changed = copy.deepcopy(self.sample["k0_intake"])
+        changed["items"][0]["article_type"] = "FAQ" if TYPES[0]!="FAQ" else "Pflege"
+        with self.assertRaisesRegex(CommonResearchBlocked, "INTAKE_TAMPERED"):
+            prepare_shared_research(changed)
+
 
 
 if __name__ == "__main__":

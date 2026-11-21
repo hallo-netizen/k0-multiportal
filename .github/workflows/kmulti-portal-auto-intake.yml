@@ -130,11 +130,27 @@ jobs:
           from sys import path
           path.insert(0,'offline_writer_dev/portal_auto')
           from kmulti_portal_entry import build_worker_handoff
+          path.insert(0,'offline_writer_dev')
+          from kmulti_common_research_entry import prepare_shared_research
           route=json.loads(Path('KMULTI_SINGLE_UPLOAD_ROUTING.json').read_text())
           handoff=build_worker_handoff(route)
+          # The one validated original WordPress file is the only source for
+          # the existing portal-neutral research stage. Do not pick type again.
+          import os
+          original=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          research=prepare_shared_research(original['k0_intake'])
+          assert research['source_batch_sha256']==handoff['source_batch_sha256']
+          assert [x['input_metadata'] for x in research['items']]==[
+              w['original_five_fields'] for w in handoff['workers']]
+          assert research['status']=='WAITING_SHARED_RESEARCH'
+          assert research['portal_rules_loaded'] is False
+          assert research['writer_can_run'] is False
+          Path('KMULTI_SHARED_RESEARCH_ORDER.json').write_text(
+              json.dumps(research,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           Path('KMULTI_WORKER_HANDOFF.json').write_text(json.dumps(handoff,ensure_ascii=False,indent=2)+'\n')
           print(json.dumps({'status':handoff['status'],'portal_from_upload':handoff['portal_id'],
             'article_count':handoff['item_count'],'worker_rulebook_ids':[x['portal_rulebook_id_after_research'] for x in handoff['workers']],
+            'shared_research':research['status'],
             'text_rules_loaded':False,'writer_allowed':False,'old_k0_used':False},ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
@@ -144,5 +160,6 @@ jobs:
           path: |
             KMULTI_SINGLE_UPLOAD_ROUTING.json
             KMULTI_WORKER_HANDOFF.json
+            KMULTI_SHARED_RESEARCH_ORDER.json
           if-no-files-found: error
           retention-days: 7
