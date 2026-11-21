@@ -15,6 +15,13 @@ import tempfile
 JAR_SHA256 = '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8'
 ENGINE='LanguageTool 6.8'
 
+# Exact, independently documented sports term. This is the single LT owner
+# decision, not a later editorial or release re-check.
+OFFICIAL_SPECIALIST_TERMS = {
+    'Blankbogen': 'https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d',
+}
+
+
 class LanguageBlocked(ValueError):pass
 
 class VisibleReader(HTMLParser):
@@ -72,7 +79,7 @@ def check_language(jar,articles):
     except (ValueError,TypeError) as e:raise LanguageBlocked('LT68_JSON_INVALID') from e
     findings=result.get('matches')
     if not isinstance(findings,list):raise LanguageBlocked('LT68_MATCH_LIST_MISSING')
-    buckets=[[] for _ in blocks]
+    buckets=[[] for _ in blocks]\n    recognized=[[] for _ in blocks]
     for match in findings:
         if not isinstance(match,dict):raise LanguageBlocked('LT68_MATCH_INVALID')
         off=match.get('offset');n=match.get('length')
@@ -81,13 +88,23 @@ def check_language(jar,articles):
         owners=[idx for idx,row in enumerate(blocks) if row['start']<=off and off+n<=row['end']]
         if len(owners)!=1:raise LanguageBlocked('LT68_FINDING_CROSSES_ARTICLE_BOUNDARY')
         owner=owners[0]
-        buckets[owner].append({'rule_id':str((match.get('rule') or {}).get('id') or ''),
+        rule_id=str((match.get('rule') or {}).get('id') or '')
+        token=combined[off:off+n]
+        before=combined[off-1] if off else ''
+        after=combined[off+n] if off+n<len(combined) else ''
+        if (rule_id=='GERMAN_SPELLER_RULE' and token in OFFICIAL_SPECIALIST_TERMS
+                and not before.isalpha() and not after.isalpha()):
+            recognized[owner].append({'term':token,'source':OFFICIAL_SPECIALIST_TERMS[token],
+                'offset':off-blocks[owner]['start']})
+            continue
+        buckets[owner].append({'rule_id':rule_id,
              'message':str(match.get('message') or ''),'offset':off-blocks[owner]['start'],'length':n})
     checks=[]
-    for row,issues in zip(blocks,buckets):
+    for row,issues,allowed in zip(blocks,buckets,recognized):
         checks.append({'article_id':row['article_id'],'article_html_sha256':row['html_sha256'],
             'engine':ENGINE,'jar_sha256':JAR_SHA256,'status':'PASS' if not issues else 'REPAIR_REQUIRED',
-            'unresolved_findings':len(issues),'findings':issues})
+            'unresolved_findings':len(issues),'findings':issues,
+            'recognized_official_terms':allowed})
     return {'contract':'KMULTI_INDEPENDENT_LT68_BATCH_V1','engine':ENGINE,'jar_sha256':JAR_SHA256,
        'status':'PASS' if all(x['status']=='PASS' for x in checks) else 'REPAIR_REQUIRED',
        'java_process_count':1,'article_count':len(checks),'items':checks}
