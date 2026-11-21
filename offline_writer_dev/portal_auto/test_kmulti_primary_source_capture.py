@@ -34,3 +34,29 @@ class SourceCaptureTests(unittest.TestCase):
    capture_one('https://www.dsb.de/','hobby_depot',retrieve_original=lambda _:self.example())
   fn.assert_called_once()
 if __name__=='__main__':unittest.main()
+
+class RealQuoteOwnerTests(unittest.TestCase):
+ def facts(self):return [{'statement':'Eine 3D-Runde umfasst eine bestimmte Anzahl Ziele.',
+                          'evidence_text':'24 Ziele'},
+                         {'statement':'Es gibt Vorgaben zur Pfeilzahl.',
+                          'evidence_text':'2 Pfeile pro Ziel in 120 Sekunden'}]
+ def document(self):return ('Originaltexte des Verbandes und weitere Angaben. '+' '*3+'24 Ziele und 2 Pfeile pro Ziel in 120 Sekunden; insgesamt mehrere Fakten. ')*4
+ def test_original_document_evidence_once(self):
+  from kmulti_primary_source_capture import verify_excerpts_once
+  with patch('kmulti_primary_source_capture.approved_source_url',wraps=__import__('kmulti_source_owner_policy').approved_source_url) as source:
+   with patch('kmulti_primary_source_capture._retrieve_once',return_value=self.document()) as retrieval:
+    x=verify_excerpts_once('https://dsb.de/test','hobby_depot',self.facts())
+  source.assert_called_once();retrieval.assert_called_once()
+  self.assertEqual(x['excerpt_count'],2)
+  self.assertFalse(x['research_complete'])
+  self.assertFalse(x['writer_allowed'])
+ def test_false_quote_must_fail_in_same_research_owner(self):
+  from kmulti_primary_source_capture import verify_excerpts_once
+  bad=self.facts();bad[0]['evidence_text']='Niemals vorhandenes Beweiszitat'
+  with self.assertRaisesRegex(CaptureBlocked,'EXCERPT_NOT_IN_RETRIEVED_ORIGINAL'):
+   verify_excerpts_once('https://dsb.de/test','hobby_depot',bad,retrieve_original=lambda _:self.document())
+ def test_cannot_claim_source_quote_as_statement(self):
+  from kmulti_primary_source_capture import verify_excerpts_once
+  bad=self.facts();bad[0]['statement']='24 Ziele'
+  with self.assertRaisesRegex(CaptureBlocked,'CLAIM_MUST_NOT_REPEAT_QUOTE_AS_PROOF'):
+   verify_excerpts_once('https://dsb.de/test','hobby_depot',bad,retrieve_original=lambda _:self.document())
