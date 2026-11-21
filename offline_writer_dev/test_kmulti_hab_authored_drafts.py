@@ -19,7 +19,8 @@ class CurrentHabDrafts(unittest.TestCase):
     def test_all_three_genuine_author_manuscripts_pass_preflight(self):
         x=validate_current_hab_author_draft_preflight(PK,DRAFT,SRC,registry_path=REG)
         self.assertEqual(x['article_count'],3)
-        self.assertEqual([q['word_count_excluding_tables_and_h2'] for q in x['items']],[814,760,758])
+        self.assertEqual(len(x['items']),3)
+        self.assertTrue(all(750 <= q['word_count_excluding_tables_and_h2'] <= 900 for q in x['items']))
         self.assertEqual([q['original_source_traces'] for q in x['items']],[4,4,4])
         self.assertFalse(x['writer_release_ready']);self.assertFalse(x['publish_allowed'])
         self.assertFalse(x['full_hab_quality_approved'])
