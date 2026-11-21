@@ -19,6 +19,7 @@ ENGINE='LanguageTool 6.8'
 # decision, not a later editorial or release re-check.
 OFFICIAL_SPECIALIST_TERMS = {
     'Blankbogen': 'https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d',
+    'Instinktivbogen': 'https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d',
 }
 
 

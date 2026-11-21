@@ -58,6 +58,27 @@ class LanguageAdapterTests(unittest.TestCase):
         self.assertEqual(result['items'][0]['unresolved_findings'],0)
         self.assertEqual(result['items'][0]['recognized_official_terms'][0]['term'],'Blankbogen')
 
+    def test_official_instinktivbogen_exactly_recognized(self):
+        self.articles[0]['html']='<p>Ein Instinktivbogen ist eine Bogenart.</p>'
+        phrase='Instinktivbogen'
+        off=visible_text(self.articles[0]['html']).index(phrase)
+        match={'offset':off,'length':len(phrase),'rule':{'id':'GERMAN_SPELLER_RULE'}}
+        with patch('kmulti_lt68.sha_bytes',side_effect=lambda x: JAR_SHA256 if x==b'not an actual jar' else __import__('hashlib').sha256(x).hexdigest()):
+          with patch('kmulti_lt68.subprocess.run',return_value=self.mock_call(json.dumps({'matches':[match]}))):
+            result=check_language(self.jar,self.articles)
+        self.assertEqual(result['status'],'PASS')
+        self.assertEqual(result['items'][0]['recognized_official_terms'][0]['term'],phrase)
+    def test_instinktivbogen_typo_still_blocks(self):
+        self.articles[0]['html']='<p>Ein Instinktivboegn ist eine Bogenart.</p>'
+        phrase='Instinktivboegn'
+        off=visible_text(self.articles[0]['html']).index(phrase)
+        match={'offset':off,'length':len(phrase),'rule':{'id':'GERMAN_SPELLER_RULE'}}
+        with patch('kmulti_lt68.sha_bytes',side_effect=lambda x: JAR_SHA256 if x==b'not an actual jar' else __import__('hashlib').sha256(x).hexdigest()):
+          with patch('kmulti_lt68.subprocess.run',return_value=self.mock_call(json.dumps({'matches':[match]}))):
+            result=check_language(self.jar,self.articles)
+        self.assertEqual(result['status'],'REPAIR_REQUIRED')
+        self.assertEqual(result['items'][0]['unresolved_findings'],1)
+
     def test_unapproved_spelling_word_still_blocks(self):
         self.articles[0]['html']='<p>Ein Blankbogenn ist eine Bogenart.</p>'
         text=visible_text(self.articles[0]['html'])
