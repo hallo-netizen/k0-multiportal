@@ -38,12 +38,10 @@ class CurrentHabDrafts(unittest.TestCase):
     def test_other_article_id_rejected(self):self.blocked(lambda a:a['articles'][1].update(article_id='article:'+'a'*24),code='IDENTITY_MISMATCH')
     def test_too_short_article_rejected(self):
         a=copy.deepcopy(DRAFT)
-        a['articles'][1]['html']=a['articles'][1]['html'].replace(
-            'Eine Bewegungserkennung soll auf relevante Veränderungen reagieren, nicht auf jede Kleinigkeit.',
-            'Bewegung erkennen.')
         # Removing a 100+ word paragraph is a guaranteed word-budget violation.
         import re
         a['articles'][1]['html']=re.sub(r'<p>Bei Kameras können Aufnahmen.*?</p>','',a['articles'][1]['html'],count=1,flags=re.S)
+        a['articles'][1]['html']=re.sub(r'<p>Eine Bewegungserkennung soll.*?</p>','',a['articles'][1]['html'],count=1,flags=re.S)
         with self.assertRaisesRegex(AuthoringBlocked,'WORD_RANGE_750_TO_900_NOT_MET'):
             validate_current_hab_author_draft_preflight(PK,a,SRC,registry_path=REG)
     def test_removed_trace_rejected(self):self.blocked(lambda a:a['articles'][0].update(html=a['articles'][0]['html'].replace('ppm-source-trace','not-a-source-trace',1)),code='SOURCE_TRACE_BINDING_INVALID')
@@ -59,6 +57,30 @@ class CurrentHabDrafts(unittest.TestCase):
         from portal_auto.kmulti_portal_entry import EntryBlocked
         p=copy.deepcopy(PK);p['k0_intake']['items'][0]['target_keyword']='changed'
         with self.assertRaises(EntryBlocked):validate_current_hab_author_draft_preflight(p,DRAFT,SRC,registry_path=REG)
+    def test_missing_approved_type_metadata_refused(self):
+        self.blocked(lambda a:a['articles'][0].pop('type_metadata'),code='TYPE_METADATA_MISSING_OR_WRONG')
+    def test_missing_criteria_list_refused(self):
+        self.blocked(lambda a:a['articles'][0].update(html=a['articles'][0]['html'].replace('data-kmulti-list="criteria"','data-kmulti-list="other"',1)),code='APPROVED_TYPE_LISTS_MISSING')
+    def test_missing_comparison_disadvantages_refused(self):
+        self.blocked(lambda a:a['articles'][1].update(html=a['articles'][1]['html'].replace('data-kmulti-list="disadvantages"','data-kmulti-list="other"',1)),code='APPROVED_TYPE_LISTS_MISSING')
+    def test_wrong_original_link_role_refused(self):
+        self.blocked(lambda a:a['articles'][0].update(html=a['articles'][0]['html'].replace('data-kmulti-link-role="parent_category"','data-kmulti-link-role="duplicate"',1)),code='THREE_LINK_ROLES_MISSING')
+    def test_missing_further_information_refused(self):
+        self.blocked(lambda a:a['articles'][1].update(html=a['articles'][1]['html'].replace('data-kmulti-block="further_information"','data-kmulti-block="other"',1)),code='TYPE_BLOCKS_MISSING')
+    def test_duplicate_original_section_ids_refused(self):
+        self.blocked(lambda a:a['articles'][0].update(html=a['articles'][0]['html'].replace('id="kmulti-hab-section-2"','id="kmulti-hab-section-1"',1)),code='DUPLICATE_OR_UNBOUND_SECTION_ID')
+    def test_short_original_conclusion_refused(self):
+        import re
+        def short(a):
+            original=a['articles'][0]['html']
+            a['articles'][0]['html']=re.sub(r'(<section\b[^>]*data-kmulti-block="conclusion"[^>]*><h2>Fazit</h2>\s*<p>).*?(</p>)',r'\1Kurzes Fazit.\2',original,count=1,flags=re.S)
+        self.blocked(short,code='TYPE_CONCLUSION_RATIO_TOO_LOW')
+    def test_missing_post_table_summary_refused(self):
+        import re
+        def clear(a):
+            original=a['articles'][1]['html']
+            a['articles'][1]['html']=re.sub(r'(</table>\s*<p>).*?(</p>)',r'\1Kurz.\2',original,count=1,flags=re.S)
+        self.blocked(clear,code='TABLE_SUMMARY_REQUIRED_12_TO_35')
     def test_original_article_metadata_immutable(self):
         before=copy.deepcopy(PK),copy.deepcopy(DRAFT),copy.deepcopy(SRC)
         validate_current_hab_author_draft_preflight(PK,DRAFT,SRC,registry_path=REG)

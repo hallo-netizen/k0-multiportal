@@ -337,6 +337,54 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         if len(s.internal_links)!=3 or any(not v.startswith('/category/') or
               '://' in v or '..' in v for v in s.internal_links):
             raise AuthoringBlocked('AUTHOR_DRAFT_THREE_INTERNAL_LINKS_INVALID:'+str(i))
+        # Current Hab rulebooks require one metadata schema, explicit section
+        # blocks and lists for the preselected type. These are authoring-owner
+        # checks, NOT the full 110 independent hard-rule content/WordPress gate.
+        kind=row['original_five_fields']['article_type']
+        meta=row.get('type_metadata')
+        fields=(('decision_goal','decision_criteria') if kind=='Beratung' else
+                ('comparison_targets','comparison_criteria') if kind=='Vergleich' else None)
+        if fields is None or not isinstance(meta,dict) or set(meta)!=set(fields):
+            raise AuthoringBlocked('HAB_AUTHOR_TYPE_METADATA_MISSING_OR_WRONG:'+str(i))
+        if kind=='Beratung' and (not isinstance(meta['decision_goal'],str) or
+                len(meta['decision_goal'].strip())<8):
+            raise AuthoringBlocked('HAB_AUTHOR_DECISION_GOAL_INVALID:'+str(i))
+        list_keys=[fields[1]] if kind=='Beratung' else list(fields)
+        for key in list_keys:
+            val=meta.get(key)
+            if (not isinstance(val,list) or len(val)<2 or
+                    not all(isinstance(z,str) and len(z.strip())>=3 for z in val) or
+                    len(set(val))!=len(val)):
+                raise AuthoringBlocked('HAB_AUTHOR_TYPE_LIST_INVALID:'+key+':'+str(i))
+        role_ids=re.findall(r'data-kmulti-link-role="([^"]+)"',body)
+        if sorted(role_ids)!=sorted(('parent_category','semantic_related','further_information')):
+            raise AuthoringBlocked('HAB_AUTHOR_ORIGINAL_THREE_LINK_ROLES_MISSING:'+str(i))
+        required_blocks={'intro','conclusion','further_information','table'}
+        required_lists={'criteria'} if kind=='Beratung' else {'advantages','disadvantages'}
+        required_blocks|=({'criteria','decision'} if kind=='Beratung' else {'options','comparison'})
+        observed_blocks=re.findall(r'data-kmulti-block="([^"]+)"',body)
+        if not required_blocks.issubset(set(observed_blocks)):
+            raise AuthoringBlocked('HAB_AUTHOR_APPROVED_TYPE_BLOCKS_MISSING:'+str(i))
+        list_names=re.findall(r'<ul\b[^>]*data-kmulti-list="([^"]+)"',body)
+        if set(list_names)!=required_lists or len(list_names)!=len(required_lists):
+            raise AuthoringBlocked('HAB_AUTHOR_APPROVED_TYPE_LISTS_MISSING:'+str(i))
+        section_ids=re.findall(r'<section\b[^>]*\bid="([^"]+)"',body)
+        if len(section_ids)!=len(set(section_ids)) or len(section_ids)!=s.section_count:
+            raise AuthoringBlocked('HAB_AUTHOR_DUPLICATE_OR_UNBOUND_SECTION_ID:'+str(i))
+        part=re.search(r'<section\b(?=[^>]*data-kmulti-block="conclusion")[^>]*>(.*?)</section>',body,re.S)
+        if not part:
+            raise AuthoringBlocked('HAB_AUTHOR_CONCLUSION_MISSING:'+str(i))
+        clean=re.sub(r'<h2[^>]*>.*?</h2>',' ',part.group(1),flags=re.S)
+        clean=re.sub('<[^>]+>',' ',clean)
+        concluding=len(clean.split())
+        required_ratio=0.10 if kind=='Beratung' else 0.09
+        if concluding/s.total()<required_ratio:
+            raise AuthoringBlocked('HAB_AUTHOR_TYPE_CONCLUSION_RATIO_TOO_LOW:'+str(i))
+        if not re.search(r'<h2>Weiterführende Informationen</h2>',body):
+            raise AuthoringBlocked('HAB_AUTHOR_FURTHER_INFORMATION_HEADING_MISSING:'+str(i))
+        summary=re.search(r'</table>\s*<p>(.*?)</p>',body,re.S)
+        if not summary or not 12<=len(re.sub('<[^>]+>',' ',summary.group(1)).split())<=35:
+            raise AuthoringBlocked('HAB_AUTHOR_TABLE_SUMMARY_REQUIRED_12_TO_35:'+str(i))
         traces={r['fact_id']:r['retrieved_original_sha256']
                 for r in source_row.get('fact_rows',[])}
         if (len(traces)!=len(source_row.get('fact_rows',[])) or
