@@ -32,7 +32,7 @@ def deny(code: str):
     raise KMultiBlocked(code)
 
 
-def quality_payload(package: dict, draft: dict, evidence: dict, book: dict) -> dict:
+def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict):
     """Verify the *contents* referenced by a signing key; no new source/type decisions.
 
     This only checks the receipt binding and coverage. Genuine QA needs to have
@@ -89,9 +89,16 @@ def quality_payload(package: dict, draft: dict, evidence: dict, book: dict) -> d
         if any(v not in ('PASS','NOT_APPLICABLE') for v in byid.values()):
             deny('INVALID_RULE_RESULT_STATUS')
         if qa.get('authoring_approved') is not True:deny('INDEPENDENT_KMULTI_AUTHOR_NOT_APPROVED')
-    return {'source_batch_sha256':batch['batch_sha256'],'rulebook_sha256':sha(book),
+    payload={'source_batch_sha256':batch['batch_sha256'],'rulebook_sha256':sha(book),
        'draft_sha256':sha(draft),'quality_evidence_sha256':sha(evidence),
        'article_count':len(items),'publish_allowed':False,'status':'RELEASE_QA_BOUND'}
+    return payload,batch,receipt
+
+
+def quality_payload(package: dict, draft: dict, evidence: dict, book: dict) -> dict:
+    """Public proof builder: same single source validation as the final release."""
+    payload,_,_=_quality_payload_once(package,draft,evidence,book)
+    return payload
 
 
 def verify_signed_cert(payload: dict, cert: dict, trusted_public_key_hex: str) -> None:
@@ -113,12 +120,11 @@ def verify_signed_cert(payload: dict, cert: dict, trusted_public_key_hex: str) -
 def release(package:dict,draft:dict,evidence:dict,approved_rulebook:dict,
             certificate:dict,trusted_public_key_hex:str) -> dict:
     """One output JSON if, and only if, real trusted full K-Multi QA is proven."""
-    payload=quality_payload(package,draft,evidence,approved_rulebook)
+    payload,batch,receipt=_quality_payload_once(package,draft,evidence,approved_rulebook)
     verify_signed_cert(payload,certificate,trusted_public_key_hex)
     # No second editorial/structural QA here: the signed certificate binds
     # the already-completed 121-rule and LT checks to the exact HTML bytes.
     # Only immutable assignment metadata is transported into the one JSON.
-    batch,receipt=open_package(package)
     result=[]
     for row,linked,article in zip(batch['items'],receipt['items'],draft['articles']):
         body=article.get('html')
