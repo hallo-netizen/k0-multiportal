@@ -1,0 +1,189 @@
+"""Actual K-Multi five-type original routing to five independent Hobby books.
+
+This tests ORIGINAL verify_source / build_worker_handoff. Every type except
+existing FAQ is a deliberately SYNTHETIC original-format order. Not a new
+article writer, research approval, nor WordPress production run.
+"""
+import copy
+import hashlib
+import json
+import re
+import unittest
+from pathlib import Path
+
+from kmulti_portal_entry import (
+    verify_source, build_worker_handoff, load_registry, stable_sha, EntryBlocked,
+    HOBBY_RULEBOOK_DIRECTORY, HOBBY_SHARED_RULES_PATH,
+)
+
+ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parents[1]
+REG = load_registry(ROOT / "KMULTI_PORTAL_REGISTRY.json")
+SOURCE = json.loads((ROOT / "fixtures" / "original_wordpress_hobby_3.json").read_text())
+TYPES = ("Beratung", "FAQ", "Pflege", "Vergleich", "Anleitung")
+IDS = ("HOBBY_RATGEBER_WISSEN", "HOBBY_FAQ", "HOBBY_PFLEGE",
+       "HOBBY_VERGLEICH", "HOBBY_ANLEITUNG")
+RULE_DIR = REPO / HOBBY_RULEBOOK_DIRECTORY
+
+
+def build_five_synthetic_orders():
+    """5 synthetic records with valid ORIGINAL identity+metadata receipt structure."""
+    original = copy.deepcopy(SOURCE)
+    batch = original["k0_intake"]
+    receipt = original["word_press_order_receipt"]
+    rows = []
+    linked = []
+    for i, kind in enumerate(TYPES):
+        # Synthetic identities must never be confused with real WP orders.
+        aid = "article:" + format(0xA1B2C3D4E5F60000 + i, "024x")
+        row = copy.deepcopy(batch["items"][i % len(batch["items"])])
+        row["article_type"] = kind
+        row["plan_slot"] = hashlib.sha256(("pserc-plan-slot-v2|" + aid).encode()).hexdigest()
+        ritem = copy.deepcopy(receipt["items"][i % len(receipt["items"])])
+        ritem["article_id"] = aid
+        ritem["metadata_binding"] = copy.deepcopy(row)
+        ritem["order_id"] = "SYNTHETIC-NOT-WORDPRESS-ORDER-" + str(i)
+        rows.append(row)
+        linked.append(ritem)
+    batch["items"] = rows
+    batch["item_count"] = len(rows)
+    batch["batch_sha256"] = stable_sha({k: v for k, v in batch.items() if k != "batch_sha256"})
+    receipt["items"] = linked
+    receipt["next_textmachine_metadata_batch"] = copy.deepcopy(batch)
+    receipt["manifest_sha256"] = stable_sha({k: v for k, v in receipt.items() if k != "manifest_sha256"})
+    return original
+
+
+class HobbyFiveTypesRealRouting(unittest.TestCase):
+    def setUp(self):
+        self.sample = build_five_synthetic_orders()
+
+    def test_01_original_three_faq_still_work(self):
+        result = verify_source(SOURCE, REG)
+        self.assertEqual(result["portal_id"], "hobby_depot")
+        self.assertEqual([a["article_type_id"] for a in result["items"]], ["HOBBY_FAQ"] * 3)
+        self.assertEqual(build_worker_handoff(result)["status"], "WAITING_FOR_SHARED_RESEARCH_OWNER")
+
+    def test_02_all_five_distinct_original_wp_types_now_route_to_own_book(self):
+        result = verify_source(self.sample, REG)
+        self.assertEqual(result["portal_id"], "hobby_depot")
+        self.assertEqual([a["article_type_id"] for a in result["items"]], list(IDS))
+        self.assertFalse(result["article_type_decided_again"])
+        self.assertFalse(result["portal_rulebooks_loaded"])
+
+    def test_03_all_five_handoff_rulebook_files_exist_by_the_same_id(self):
+        result = build_worker_handoff(verify_source(self.sample, REG))
+        paths = [a["portal_rulebook_file_after_research"] for a in result["workers"]]
+        self.assertEqual(paths, [HOBBY_RULEBOOK_DIRECTORY + "/" + x + ".json" for x in IDS])
+        for i, article in enumerate(result["workers"]):
+            with self.subTest(type=TYPES[i]):
+                path = REPO / article["portal_rulebook_file_after_research"]
+                self.assertTrue(path.is_file(), str(path))
+                book = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(book["portal_id"], "hobby_depot")
+                self.assertEqual(book["wordpress_article_type"], TYPES[i])
+                self.assertEqual(book["hobby_rulebook_id"], IDS[i])
+                self.assertEqual(book["shared_hobby_policy_ref"], "05_GEMEINSAME_REGELN.json")
+                self.assertEqual(book["status"], "HOBBY_EDITORIAL_DRAFT_COMPLETE_NOT_ACTIVATED")
+                self.assertFalse(article["rulebook_load_allowed"])
+                self.assertFalse(article["writer_allowed"])
+
+    def test_04_only_one_shared_rule_file_used_by_all(self):
+        routed = build_worker_handoff(verify_source(self.sample, REG))
+        shared_paths = {x["shared_hobby_rules_file_after_research"] for x in routed["workers"]}
+        self.assertEqual(shared_paths, {HOBBY_SHARED_RULES_PATH})
+        shared = json.loads((REPO / HOBBY_SHARED_RULES_PATH).read_text(encoding="utf-8"))
+        self.assertEqual(shared["status"], "EDITORIAL_DRAFT_ONLY_NOT_RUNTIME_APPROVED")
+        self.assertEqual(len(shared["shared_rules"]), 12)
+        self.assertEqual(len({x["id"] for x in shared["shared_rules"]}), 12)
+
+    def test_05_all_five_type_specific_rules_maintained(self):
+        expected = [4, 5, 5, 5, 6]
+        counts = []
+        for id in IDS:
+            book = json.loads((RULE_DIR / (id + ".json")).read_text(encoding="utf-8"))
+            counts.append(len(book["additional_type_rules"]))
+        self.assertEqual(counts, expected)
+        self.assertEqual(sum(counts), 25)
+
+    def test_06_real_receipt_original_five_fields_unchanged(self):
+        routed = verify_source(SOURCE, REG)
+        for i, a in enumerate(routed["items"]):
+            self.assertEqual(a["original_five_fields"], SOURCE["k0_intake"]["items"][i])
+
+    def test_07_valid_five_sample_original_five_fields_unchanged(self):
+        handoff = build_worker_handoff(verify_source(self.sample, REG))
+        for i, article in enumerate(handoff["workers"]):
+            self.assertEqual(article["original_five_fields"], self.sample["k0_intake"]["items"][i])
+
+    def test_08_unknown_type_even_with_recomputed_hashes_blocked(self):
+        p = copy.deepcopy(self.sample)
+        p["k0_intake"]["items"][2]["article_type"] = "Porträt & Bericht"
+        p["word_press_order_receipt"]["items"][2]["metadata_binding"]["article_type"] = "Porträt & Bericht"
+        p["k0_intake"]["batch_sha256"] = stable_sha({k:v for k,v in p["k0_intake"].items() if k!="batch_sha256"})
+        p["word_press_order_receipt"]["next_textmachine_metadata_batch"] = copy.deepcopy(p["k0_intake"])
+        p["word_press_order_receipt"]["manifest_sha256"] = stable_sha({k:v for k,v in p["word_press_order_receipt"].items() if k!="manifest_sha256"})
+        with self.assertRaisesRegex(EntryBlocked, "PORTAL_OWN_ARTICLE_TYPE_NOT_BOUND"):
+            verify_source(p, REG)
+
+    def test_09_unmodified_other_portals(self):
+        for portal_id, host, expected in (
+           ("pferdeatelier", "www.pferde-atelier.de", "PFERDEATELIER_FAQ"),
+           ("hab_und_bewahr", "www.hab-und-bewahr.de", "HAB_FAQ")):
+            with self.subTest(portal=portal_id):
+                p = copy.deepcopy(SOURCE)
+                p["word_press_order_receipt"]["site_host"] = host
+                p["word_press_order_receipt"]["manifest_sha256"] = stable_sha(
+                    {k:v for k,v in p["word_press_order_receipt"].items() if k!="manifest_sha256"})
+                got = verify_source(p, REG)
+                self.assertEqual(got["portal_id"], portal_id)
+                self.assertEqual(got["items"][0]["article_type_id"], expected)
+                w = build_worker_handoff(got)["workers"][0]
+                self.assertNotIn("shared_hobby_rules_file_after_research", w)
+
+    def test_10_no_writer_k0_or_publication(self):
+        response = build_worker_handoff(verify_source(self.sample, REG))
+        self.assertFalse(response["writer_allowed"])
+        self.assertFalse(response["publish_allowed"])
+        self.assertFalse(response["legacy_k0_called"])
+        self.assertFalse(response["research_confirmed"])
+        self.assertTrue(all(not x["writer_allowed"] and not x["rulebook_load_allowed"]
+                            for x in response["workers"]))
+
+    def test_11_global_production_values_still_blocked(self):
+        values = json.loads((REPO / "offline_rules" / "OFFLINE_RULE_BINDINGS.json").read_text())
+        self.assertFalse(values["production_enabled"])
+        self.assertFalse(values["publish_allowed"])
+        self.assertEqual(values["portals"]["hobby_depot"]["state"], "NO_VALUES_BLOCKED")
+
+    def test_12_original_hobby_type_bindings_are_exact_five(self):
+        portal = [p for p in REG["portals"] if p["id"] == "hobby_depot"][0]
+        self.assertEqual(set(portal["article_type_bindings"]), set(TYPES))
+        self.assertEqual([portal["article_type_bindings"][t] for t in TYPES], list(IDS))
+
+    def test_13_never_fallback_to_combined_old_care_instruction_book(self):
+        portal = [p for p in REG["portals"] if p["id"] == "hobby_depot"][0]
+        self.assertNotIn("HOBBY_ANLEITUNG_PFLEGE", portal["article_type_bindings"].values())
+        self.assertNotEqual(portal["article_type_bindings"]["Pflege"],
+                            portal["article_type_bindings"]["Anleitung"])
+
+    def test_14_mutated_article_metadata_still_rejected(self):
+        p = copy.deepcopy(self.sample)
+        p["k0_intake"]["items"][0]["title"] += " manipuliert"
+        with self.assertRaisesRegex(EntryBlocked, "BATCH_INTEGRITY_FAILED"):
+            verify_source(p, REG)
+
+    def test_15_untrusted_approval_flag_cannot_enable_rulebooks(self):
+        validated = verify_source(self.sample, REG)
+        validated["status"] = "RESEARCH_COMPLETE_BY_CALLER"
+        with self.assertRaisesRegex(EntryBlocked, "UNVERIFIED_AUTO_PORTAL_ROUTING"):
+            build_worker_handoff(validated)
+
+    def test_16_no_fictitious_magazine_type(self):
+        portal = [p for p in REG["portals"] if p["id"] == "hobby_depot"][0]
+        self.assertNotIn("Porträt & Bericht", portal["article_type_bindings"])
+        self.assertNotIn("Inspiration", portal["article_type_bindings"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

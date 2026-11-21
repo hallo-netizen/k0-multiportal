@@ -18,6 +18,9 @@ ENVELOPE = {'contract', 'publish_allowed', 'k0_intake', 'word_press_order_receip
 HEX64 = re.compile(r'[0-9a-f]{64}\Z')
 ARTICLE_ID = re.compile(r'article:[0-9a-f]{24}\Z')
 
+HOBBY_RULEBOOK_DIRECTORY = 'offline_rules/portal_bindings/hobby_depot/regelbuecher'
+HOBBY_SHARED_RULES_PATH = HOBBY_RULEBOOK_DIRECTORY + '/05_GEMEINSAME_REGELN.json'
+
 class EntryBlocked(ValueError):
     pass
 
@@ -147,6 +150,30 @@ if __name__ == '__main__':
     main()
 
 
+def _handoff_worker(item):
+    """Provide exact future book path using the ONE type already chosen by MINI.
+
+    Do not read or apply any book before the shared research owner approves it.
+    This is only a technical path, not another article-type decision.
+    """
+    worker = {'article_id': item['article_id'],
+              'portal_id': item['portal_id'],
+              'portal_rulebook_id_after_research': item['article_type_id'],
+              'original_five_fields': item['original_five_fields'],
+              'research_worker': 'SHARED_FACTS_OWNER',
+              'rulebook_load_allowed': False,
+              'writer_allowed': False}
+    if item['portal_id'] == 'hobby_depot':
+        kind = item['article_type_id']
+        require(isinstance(kind, str) and
+                re.fullmatch(r'HOBBY_[A-Z0-9_]+', kind) is not None,
+                'HOBBY_RULEBOOK_ID_INVALID')
+        worker['portal_rulebook_file_after_research'] = (
+            HOBBY_RULEBOOK_DIRECTORY + '/' + kind + '.json')
+        worker['shared_hobby_rules_file_after_research'] = HOBBY_SHARED_RULES_PATH
+    return worker
+
+
 def build_worker_handoff(validated):
     """One shared research intake; portal hints available now, no text-rule branch yet."""
     require(validated.get('contract') == 'KMULTI_AUTO_PORTAL_INTAKE_V1' and
@@ -159,12 +186,6 @@ def build_worker_handoff(validated):
         'source_batch_sha256':validated['source_batch_sha256'],
         'source_manifest_sha256':validated['source_receipt_manifest_sha256'],
         'item_count':validated['original_item_count'],
-        'workers':[{'article_id':x['article_id'],
-                    'portal_id':x['portal_id'],
-                    'portal_rulebook_id_after_research':x['article_type_id'],
-                    'original_five_fields':x['original_five_fields'],
-                    'research_worker':'SHARED_FACTS_OWNER',
-                    'rulebook_load_allowed':False,
-                    'writer_allowed':False} for x in validated['items']],
+        'workers':[_handoff_worker(x) for x in validated['items']],
         'research_confirmed':False,'writer_allowed':False,
         'publish_allowed':False,'legacy_k0_called':False}
