@@ -32,6 +32,11 @@ jobs:
           set -euo pipefail
           cd offline_writer_dev/portal_auto
           python -m unittest -v test_kmulti_portal_entry.py
+      - name: Confirm sole shared-research source policy owner (18 regression cases)
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev/portal_auto
+          python -m unittest -v test_kmulti_source_owner_policy.py
       - name: Test that ONLY the fresh single upload can be selected
         run: |
           set -euo pipefail
