@@ -1,0 +1,270 @@
+{
+  "contract": "KMULTI_HOBBY_THIRTY_PARAGRAPH_FACT_REVIEW_V1",
+  "state": "ALL_30_PARAGRAPHS_MANUALLY_CATEGORIZED_NOT_A_SIGNED_FULL_RESEARCH_PASS",
+  "date": "2026-11-21",
+  "owner": "ONE_SHARED_RESEARCH_OWNER",
+  "source_fixture": "offline_writer_dev/hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json",
+  "target": "three original WordPress FAQ metadata records, unchanged",
+  "actual_changes": [
+    {
+      "article_number": 2,
+      "old_text": "darunter Recurvebögen, Compoundbögen, Blankbogen, Langbögen und traditionelle Bögen",
+      "new_text": "darunter Recurvebogen, Compoundbogen, Blankbogen, Langbogen und Instinktivbogen"
+    },
+    {
+      "article_number": 3,
+      "old_text": "Vereins- und Turnierkontakte helfen häufig dabei, zugängliche Anlagen in der Umgebung zu finden.",
+      "new_text": "Veranstaltungsberichte nennen zum Teil ausrichtende Vereine. Dort kannst du gezielt nach 3D-Parcours in deiner Region fragen."
+    },
+    {
+      "article_number": 3,
+      "old_text": "Einige Anlagen werden von Vereinen betrieben und sind nur zu bestimmten Trainingszeiten oder nach Anmeldung nutzbar.",
+      "new_text": "Vereinsanlagen können eigene Zugangsregeln haben. Beim 1. BSC Karlsruhe ist für bestimmte Anlagen beispielsweise ein Zugangsschlüssel nötig."
+    }
+  ],
+  "independently_read_pdf_not_machine_bound": {
+    "url": "https://www.dsb.de/fileadmin/DSB.DE/PDF/PDF_2024/Sicherheitsregeln_fuer_Bogensportanlagen_05-2024.pdf",
+    "safety": "Stand Mai 2024, DSB: nicht in gefährdete Schussrichtung schießen, Aufsicht/Anweisungen, Schießen bei Störung beenden",
+    "proof_status": "HUMAN_REVIEW_ONLY_NO_HTML_CAPTURE"
+  },
+  "research_complete": false,
+  "writer_allowed": false,
+  "publish_allowed": false,
+  "limits": [
+    "Exact official-page excerpt matches prove quotation existence, not every semantic entailment.",
+    "No full external research-owner signature, no approved Hobby FAQ values, no 121-rule execution.",
+    "No separate WordPress upload; no old K0 workflow invoked."
+  ],
+  "articles": [
+    {
+      "article_id": "article:387ff7fd7e0dac85286fd337",
+      "title": "Ist Bogenschießen ein teures Hobby?",
+      "paragraphs": [
+        {
+          "paragraph_number": 1,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Der Einstieg kann vergleichsweise günstig sein",
+          "review_note": "Günstiger Einstieg folgt als bedingte Einordnung aus ausdrücklich genannten Leihangeboten; keine pauschalen Marktpreise",
+          "source_url": "https://www.tsv-jahn-freising.de/abteilungen/bogenschiessen/fragen-und-antworten/",
+          "source_excerpt": "In der Regel leiht man sich den Bogen bei einem Händler aus."
+        },
+        {
+          "paragraph_number": 2,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Beim BSC Heidelberg gehört eine gestellte Ausrüstung",
+          "review_note": "Konkretes Angebot des Vereins, keine Aussage für alle Vereine",
+          "source_url": "https://www.bsc-heidelberg.de/aktiv-beim-bsc/schnuppertraining-einsteigerkurse.html",
+          "source_excerpt": "Bögen und das weitere notwendige Zubehör werden für das Schnuppertraining vom Verein gestellt."
+        },
+        {
+          "paragraph_number": 3,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Er nennt für einen Anfängerkurs unterschiedliche Beiträge",
+          "review_note": "TSV nennt Kursentgelte; zugrundeliegende FAQ nennt manche Ausrüstungszahlen Stand 2019, daher keine aktuelle deutschlandweite Preisbehauptung",
+          "source_url": "https://www.tsv-jahn-freising.de/abteilungen/bogenschiessen/fragen-und-antworten/",
+          "source_excerpt": "Die Kosten für den Anfängerkurs betragen für Jugendliche ab 9 Jahren 30,- Euro"
+        },
+        {
+          "paragraph_number": 4,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Der 1. BSC Karlsruhe beschreibt ein Leihprogramm",
+          "review_note": "Vom Verein selbst ausdrücklich erwähnt; keine Garantie aktuell freier Ausrüstung",
+          "source_url": "https://www.bsc-karlsruhe.de/einsteiger-faq/",
+          "source_excerpt": "Der Verein betreibt auch ein Leihprogramm"
+        },
+        {
+          "paragraph_number": 5,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Eine Vereinsmitgliedschaft kann Trainingsmöglichkeiten",
+          "review_note": "Beispiel TSV bestätigt Training im Mitgliedsbeitrag, übrige Kosten sind Fragen an Betreiber",
+          "source_url": "https://www.tsv-jahn-freising.de/abteilungen/bogenschiessen/fragen-und-antworten/",
+          "source_excerpt": "Die Teilnahme am Trainingsbetrieb ist im Vereinsbeitrag enthalten."
+        },
+        {
+          "paragraph_number": 6,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Pfeile können verschleißen, beschädigt werden oder verloren gehen",
+          "review_note": "Vereinsbeschreibung stützt Materialverschleiß und Verlust, Zubehörliste als typische Planung",
+          "source_url": "https://www.tsv-jahn-freising.de/abteilungen/bogenschiessen/fragen-und-antworten/",
+          "source_excerpt": "Pfeile verschleissen oder gehen verloren."
+        },
+        {
+          "paragraph_number": 7,
+          "kind": "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC",
+          "article_quote": "Entscheidend ist auch die persönliche Trainingshäufigkeit",
+          "review_note": "Kostenvergleich als nachvollziehbare Budgetüberlegung, keine unbelegte konkrete Jahreszahl"
+        },
+        {
+          "paragraph_number": 8,
+          "kind": "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC",
+          "article_quote": "Beginne mit einem betreuten Probetraining",
+          "review_note": "Handlungsempfehlung. Der 1. BSC Karlsruhe empfiehlt selbst Beratung vor dem Kauf."
+        },
+        {
+          "paragraph_number": 9,
+          "kind": "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC",
+          "article_quote": "Für die eigene Kostenübersicht reichen zunächst vier Fragen",
+          "review_note": "Praktischer Fragenkatalog, keine behauptete Marktstatistik"
+        },
+        {
+          "paragraph_number": 10,
+          "kind": "CONCLUSION_RESTATING_REVIEWED_POINTS",
+          "article_quote": "Bogenschießen muss am Anfang kein teures Hobby sein",
+          "review_note": "Zusammenfassung der belegten Leih- und Schnupperangebote"
+        }
+      ]
+    },
+    {
+      "article_id": "article:3330932ffcc7b7476ce744bf",
+      "title": "Welche Regeln gelten beim 3D-Bogenschießen?",
+      "paragraphs": [
+        {
+          "paragraph_number": 1,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Grundsätzlich wird auf dreidimensionale Tierattrappen geschossen",
+          "review_note": "DSB erklärt Zielscheiben als Tiernachbauten, nicht lebende Tiere; hier keine Rechtsaussage",
+          "source_url": "https://www.dsb.de/bogensport/news/artikel/news/dsb-themenwoche-die-entwicklung-der-zielscheiben-im-schiess-und-bogensport",
+          "source_excerpt": "3D-Schützen hingegen verwenden Tiernachbauten als Zielscheibe"
+        },
+        {
+          "paragraph_number": 2,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Die Ziele können sich in Größe und Entfernung unterscheiden",
+          "review_note": "DSB-WA-3D-Wettkampfformat beschreibt variable Ziele und Entfernungen; nicht pauschal auf alle Freizeitparcours übertragen",
+          "source_url": "https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d",
+          "source_excerpt": "4 verschiedene Größen (Gruppe 1, 2, 3, 4)"
+        },
+        {
+          "paragraph_number": 3,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "darunter Recurvebogen, Compoundbogen, Blankbogen, Langbogen und Instinktivbogen",
+          "review_note": "Bogenarten an die ausdrücklich dokumentierten DSB-Begriffe angepasst; keine stillschweigende Nutzung einer erst 2027 gültigen Sportordnung",
+          "source_url": "https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d",
+          "source_excerpt": "Recurve-, Compound-, Blank-, Lang- und Instinktivbogen"
+        },
+        {
+          "paragraph_number": 4,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Häufig sind an 3D-Zielen besondere Wertungsbereiche markiert",
+          "review_note": "Der DSB nennt Wertungsbereiche für sein WA-3D-Format, kein universelles Wertungssystem",
+          "source_url": "https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d",
+          "source_excerpt": "vor jedem 3D Ziel steht eine Tafel, auf der die Wertungszonen dargestellt werden"
+        },
+        {
+          "paragraph_number": 5,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Schussbahn frei sein",
+          "review_note": "Sicherheitsangabe anhand DSB Sicherheitsregeln Stand Mai 2024 zusätzlich fachlich gegengelesen. PDF ist im bestehenden HTML-only-Quellenprogramm noch nicht als maschineller Wortbeleg eingebunden; keine vollständige Besitzerfreigabe behauptet.",
+          "source_url": "https://www.dfbv.de/2025/11/neue-sicherheitstechnische-und-bauliche-regeln-fuer-bogenplaetze/",
+          "source_excerpt": "sicherer offener oder geschlossener Bogenplatz"
+        },
+        {
+          "paragraph_number": 6,
+          "kind": "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC",
+          "article_quote": "Die Wege zum nächsten Ziel und zum Einsammeln der Pfeile",
+          "review_note": "Sicherheitsempfehlung, lokale Wege und Betreiberanweisungen müssen vor Ort abgefragt werden; keine universell einheitliche Parcoursordnung behauptet"
+        },
+        {
+          "paragraph_number": 7,
+          "kind": "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC",
+          "article_quote": "Prüfe vor Beginn, ob dein Bogen und deine Pfeile",
+          "review_note": "Sicherheitsempfehlungen und mögliche örtliche Einschränkungen; mögliche Regeln ausdrücklich nicht als bestätigte Existenz bei jedem Betreiber dargestellt"
+        },
+        {
+          "paragraph_number": 8,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "In Deutschland sind unter anderem der Deutsche Schützenbund und der Deutsche Feldbogen Sportverband",
+          "review_note": "Beide Verbände bieten eigene Wettkampfinformationen; die DFBV-Website erwähnt eigene Sportordnung",
+          "source_url": "https://www.dfbv.de/",
+          "source_excerpt": "rechtliche Entwicklung bezüglich unserer Sportordnung"
+        },
+        {
+          "paragraph_number": 9,
+          "kind": "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC",
+          "article_quote": "Regelwerke ändern sich",
+          "review_note": "Aktualitäts- und Sicherheitsratschlag, keine Behauptung eines konkreten zukünftigen Regelstandes"
+        },
+        {
+          "paragraph_number": 10,
+          "kind": "CONCLUSION_RESTATING_REVIEWED_POINTS",
+          "article_quote": "Beim 3D-Bogenschießen stehen sichere Schießpositionen",
+          "review_note": "Schluss ohne neue Fakten; trennt Freizeitparcours und Wettkampf"
+        }
+      ]
+    },
+    {
+      "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+      "title": "Wie finde ich einen 3D-Bogenschießen-Parcours?",
+      "paragraphs": [
+        {
+          "paragraph_number": 1,
+          "kind": "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC",
+          "article_quote": "Am besten suchst du zunächst über einen Bogensportverein",
+          "review_note": "Rechercheempfehlung, keine existierende Anlage oder Zugangsberechtigung behauptet"
+        },
+        {
+          "paragraph_number": 2,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Ein sinnvoller erster Einstieg ist die offizielle Vereinssuche",
+          "review_note": "Deutscher Schützenbund bietet Filter nach Region und Sportangebot; nicht als 3D-Parcoursverzeichnis bezeichnet",
+          "source_url": "https://www.dsb.de/der-verband/vereinssuche",
+          "source_excerpt": "Sportangebote:"
+        },
+        {
+          "paragraph_number": 3,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Veranstaltungsberichte nennen zum Teil ausrichtende Vereine",
+          "review_note": "DFBV-Bericht nennt lokalen Ausrichter; keine Garantie, dass Besucher einen Parcours benutzen dürfen",
+          "source_url": "https://www.dfbv.de/2020/10/der-wettergott-muss-ein-bowhunter-sein/",
+          "source_excerpt": "als lokaler Ausrichter"
+        },
+        {
+          "paragraph_number": 4,
+          "kind": "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC",
+          "article_quote": "Für eine gezielte Suche kannst du deinen Ort oder deine Region",
+          "review_note": "Vorgeschlagene Suchwörter, keine Behauptung über konkrete Treffer oder Anlagen"
+        },
+        {
+          "paragraph_number": 5,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Beim 1. BSC Karlsruhe ist für bestimmte Anlagen beispielsweise ein Zugangsschlüssel nötig",
+          "review_note": "Präzises belegtes Beispiel statt unbewiesener Pauschale zu Vereinsöffnungszeiten",
+          "source_url": "https://www.bsc-karlsruhe.de/einsteiger-faq/",
+          "source_excerpt": "Für den Zugang zu den Anlagen in Hagsfeld benötigt man einen Chipkey"
+        },
+        {
+          "paragraph_number": 6,
+          "kind": "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC",
+          "article_quote": "Wenn du Anfänger bist, kläre, ob es eine Einweisung",
+          "review_note": "Praktische Sicherheits-Checkliste; Betreiberregeln müssen im Einzelfall bestätigt werden"
+        },
+        {
+          "paragraph_number": 7,
+          "kind": "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC",
+          "article_quote": "Zur Planung gehören auch praktische Punkte",
+          "review_note": "Fragen zur Anreise, Eignung und Begleitung ohne behauptete Daten über einen Ort"
+        },
+        {
+          "paragraph_number": 8,
+          "kind": "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC",
+          "article_quote": "Gehe nicht unvorbereitet allein auf einen unbekannten Parcours",
+          "review_note": "Sicherheitsratschlag. Kein behaupteter allgemeiner Wetter-Grenzwert oder Öffnungsstatus"
+        },
+        {
+          "paragraph_number": 9,
+          "kind": "SOURCE_CONTEXT_REVIEWED",
+          "article_quote": "Falls der gewünschte 3D-Parcours keine Einsteiger anbietet",
+          "review_note": "Vereine wie Karlsruhe bieten betreutes Schnuppertraining; Empfehlung als Möglichkeit, kein Verfügbarkeitsversprechen",
+          "source_url": "https://www.bsc-karlsruhe.de/einsteiger-faq/",
+          "source_excerpt": "Ein erfahrenes Mitglied erklärt die Sicherheitsregeln"
+        },
+        {
+          "paragraph_number": 10,
+          "kind": "CONCLUSION_RESTATING_REVIEWED_POINTS",
+          "article_quote": "Nutze Vereins- und Verbandskontakte für die Suche",
+          "review_note": "Schluss aus den zuvor beschriebenen geprüften Quellen und Handlungsempfehlungen"
+        }
+      ]
+    }
+  ]
+}

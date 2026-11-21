@@ -1,0 +1,31 @@
+name: K-Multi Hobby real source and 30 paragraph research audit
+on:
+  push:
+    branches: [k0-offline-rule-bindings-20261027]
+    paths:
+      - 'offline_writer_dev/hobby_trial/HOBBY_3_FACT_REVIEW_20261121.json'
+      - 'offline_writer_dev/hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json'
+      - 'offline_writer_dev/hobby_trial/kmulti_fact_review.py'
+      - '.github/workflows/kmulti-hobby-fact-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review-all-paragraphs-one-source-owner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check original WordPress text paragraphs against real primary sources once
+        run: python offline_writer_dev/hobby_trial/kmulti_fact_review.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMulti-30-Paragraph-Real-Source-Review-Not-Final-QA
+          path: offline_writer_dev/hobby_trial/KMULTI_HOBBY_FACT_AUDIT_RESULT.json
+          if-no-files-found: error
+          retention-days: 7
