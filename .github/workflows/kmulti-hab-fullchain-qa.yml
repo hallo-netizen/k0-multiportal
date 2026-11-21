@@ -29,7 +29,7 @@ jobs:
           cd offline_writer_dev
           python -m unittest -v test_kmulti_authoring_station.py test_kmulti_existing_research_handoff.py test_kmulti_shared_research_evidence.py
           cd portal_auto
-          python -m unittest -v test_kmulti_portal_entry.py test_kmulti_current_upload.py test_kmulti_source_owner_policy.py test_kmulti_primary_source_capture.py
+          python -m unittest -v test_kmulti_portal_entry.py test_kmulti_current_upload.py test_kmulti_source_owner_policy.py test_kmulti_primary_source_capture.py test_kmulti_hab_real_research.py
       - name: Verify complete Hab three-order K-Multi chain without synthetic PASS
         shell: bash
         run: |
@@ -66,6 +66,31 @@ jobs:
           python -m pip install --disable-pip-version-check 'cryptography==46.0.3'
           cd offline_writer_dev/hobby_trial
           python -m unittest -v test_kmulti_lt68.py test_kmulti_single_release.py test_kmulti_safe_delivery.py
+      - name: REAL official Hab source retrieval by existing K-Multi source owner (no fake fact PASS)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python offline_writer_dev/portal_auto/kmulti_hab_real_research.py \
+            kmulti_inbox/20261121-hab-3-current-original-upload-1940.json \
+            offline_writer_dev/portal_auto/hab_current/official_research_requests.json \
+            --registry offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json \
+            --output KMULTI_HAB_REAL_OFFICIAL_SOURCE_EXCERPTS_NOT_APPROVED.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('KMULTI_HAB_REAL_OFFICIAL_SOURCE_EXCERPTS_NOT_APPROVED.json').read_text())
+          assert (r['item_count'],r['total_claims'],r['distinct_official_sources'])==(3,12,5)
+          assert not r['semantic_fact_approval'] and not r['research_complete']
+          assert not r['writer_allowed'] and not r['wordpress_import_created']
+          assert not Path('KMULTI_WORDPRESS_IMPORT.json').exists()
+          print('REAL official captures PASS; semantic facts/authoring/WordPress NOT APPROVED')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-HAB-REAL-OFFICIAL-SOURCE-EXCERPTS-NOT-RELEASED
+          path: KMULTI_HAB_REAL_OFFICIAL_SOURCE_EXCERPTS_NOT_APPROVED.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Snapshot exact original sources for full multi-stage code audit
         shell: bash
         run: |

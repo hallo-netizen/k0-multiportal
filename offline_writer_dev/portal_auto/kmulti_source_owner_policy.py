@@ -66,6 +66,8 @@ def approved_source_url(url: str, portal_id: str, *, factual_claim_scope: str | 
         kind='OFFICIAL_AUTHORITY'
     elif portal_id=='hab_und_bewahr' and any(host_is(host,domain) for domain in HAB_OFFICIAL_POLICE_PUBLISHERS):
         kind='VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER'
+    elif portal_id=='hab_und_bewahr' and host in ('lda.bayern.de','www.lda.bayern.de'):
+        kind='VERIFIED_OFFICIAL_BAVARIAN_DATA_PROTECTION_AUTHORITY'
     elif portal_id=='hobby_depot' and any(host_is(host,domain) for domain in HOBBY_PRIMARY):
         if not any(host_is(host,d) for d in ('dsb.de','dfbv.de','bssb.de')) and factual_claim_scope not in ('OWN_EVENT','OWN_FACILITY','OWN_FIRST_HAND_RULES'):
             raise SourceBlocked('CLUB_SITE_ONLY_FOR_OWN_FIRST_HAND_FACTS')

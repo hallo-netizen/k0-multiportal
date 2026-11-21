@@ -40,4 +40,15 @@ class SourcePolicy(unittest.TestCase):
         self.assertNotIn('facts_checked',x)
         self.assertEqual(x['status'],'URL_POLICY_APPROVED_NOT_FACT_CHECKED')
 
+    def test_real_hab_lda_is_official_and_not_fact_approval(self):
+        result=approved_source_url('https://www.lda.bayern.de/de/thema_videoueberwachung.html','hab_und_bewahr')
+        self.assertEqual(result['source_kind'],'VERIFIED_OFFICIAL_BAVARIAN_DATA_PROTECTION_AUTHORITY')
+        self.assertEqual(result['status'],'URL_POLICY_APPROVED_NOT_FACT_CHECKED')
+    def test_lda_not_open_to_hobby_by_hab_exception(self):
+        self.reject('https://www.lda.bayern.de/de/thema_videoueberwachung.html','SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS')
+    def test_fake_lda_prefix_banned(self):
+        self.reject('https://notlda.bayern.de/de/thema_videoueberwachung.html','SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS','hab_und_bewahr')
+    def test_unknown_lda_subdomain_banned(self):
+        self.reject('https://evil.lda.bayern.de/de/thema_videoueberwachung.html','SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS','hab_und_bewahr')
+
 if __name__=='__main__':unittest.main()
