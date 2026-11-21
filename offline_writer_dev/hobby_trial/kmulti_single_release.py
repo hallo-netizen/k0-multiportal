@@ -32,19 +32,94 @@ def deny(code: str):
     raise KMultiBlocked(code)
 
 
-def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict):
-    """Verify the *contents* referenced by a signing key; no new source/type decisions.
+FIVE_TYPE_APPROVED_BUNDLE = "KMULTI_HOBBY_APPROVED_FIVE_TYPE_RULEBOOK_BUNDLE_V1"
 
-    This only checks the receipt binding and coverage. Genuine QA needs to have
-    run elsewhere. Caller must independently trust the certifying QA owner.
+
+def _approved_catalog_and_original_identity(package, book):
+    """Use ORIGINAL K-Multi decision, not title/category guesses or a second router.
+
+    The single common catalog is read from its existing file. Approved Hobby
+    books are only checked against the ORIGINAL already-chosen type and ID.
+    This does not approve any book, fact or article; the trusted final QA
+    signature is still mandatory.
     """
-    batch, receipt=open_package(package)
-    if not isinstance(book,dict) or book.get('portal')!='hobby_depot' or book.get('article_type_id')!='HOBBY_FAQ':
-        deny('PORTAL_RULEBOOK_MISMATCH')
-    if book.get('status')!='KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED':
-        deny('HOBBY_FORMAL_RULEBOOK_NOT_APPROVED')
-    tools=book.get('shared_quality_tools_canonical_complete_COPY_NOT_RUNNABLE') or {}
-    catalog=tools.get('full_rule_catalog_v2') or {}
+    from pathlib import Path
+    import sys
+    directory = Path(__file__).resolve().parents[1] / "portal_auto"
+    if str(directory) not in sys.path:
+        sys.path.insert(0, str(directory))
+    from kmulti_portal_entry import load_registry, verify_source, EntryBlocked
+
+    try:
+        registry = load_registry(directory / "KMULTI_PORTAL_REGISTRY.json")
+        routing = verify_source(package, registry)
+    except (EntryBlocked, ValueError, KeyError, TypeError) as ex:
+        deny("ORIGINAL_KMULTI_PORTAL_INPUT_NOT_VERIFIED:" + str(ex))
+    if routing.get("portal_id") != "hobby_depot" or (
+            routing.get("article_type_decided_again") is not False or
+            routing.get("portal_rulebooks_loaded") is not False):
+        deny("HOBBY_ORIGINAL_TYPE_SOURCE_UNTRUSTED")
+    batch = package["k0_intake"]
+    receipt = package["word_press_order_receipt"]
+    if (not isinstance(book, dict) or
+            book.get("contract") != FIVE_TYPE_APPROVED_BUNDLE or
+            book.get("portal_id") != "hobby_depot" or
+            book.get("status") != "KMULTI_HOBBY_RULEBOOKS_APPROVED_AND_VERIFIED"):
+        deny("HOBBY_FORMAL_RULEBOOK_NOT_APPROVED")
+    own = book.get("books")
+    required_types = {row["article_type"] for row in batch["items"]}
+    if (not isinstance(own, dict) or set(own) != required_types or
+            len(own) > 5):
+        deny("HOBBY_APPROVED_TYPEBOOK_COVERAGE_MISMATCH")
+    shared = book.get("shared_hobby_rules")
+    if (not isinstance(shared, dict) or
+            shared.get("status") != "KMULTI_HOBBY_SHARED_RULES_APPROVED_AND_VERIFIED"):
+        deny("HOBBY_SHARED_RULES_NOT_APPROVED")
+    shared_rules = shared.get("shared_rules")
+    if (not isinstance(shared_rules, list) or len(shared_rules) != 12 or
+            len({r.get("id") for r in shared_rules if isinstance(r, dict)}) != 12):
+        deny("HOBBY_SHARED_RULES_INCOMPLETE")
+    for row, linked in zip(batch["items"], routing["items"]):
+        candidate = own.get(row["article_type"])
+        if (not isinstance(candidate, dict) or
+                candidate.get("portal_id") != "hobby_depot" or
+                candidate.get("wordpress_article_type") != row["article_type"] or
+                candidate.get("hobby_rulebook_id") != linked["article_type_id"]):
+            deny("HOBBY_ORIGINAL_TYPE_IDENTITY_OR_BOOK_MISMATCH")
+        if (candidate.get("status") != "KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED" or
+                candidate.get("shared_hobby_policy_ref") != "05_GEMEINSAME_REGELN.json"):
+            deny("HOBBY_FORMAL_RULEBOOK_NOT_APPROVED")
+        rules = candidate.get("additional_type_rules")
+        if (not isinstance(rules, list) or not rules or
+                len({r.get("id") for r in rules if isinstance(r, dict)}) != len(rules)):
+            deny("HOBBY_TYPE_SPECIFIC_RULES_NOT_VERIFIED")
+    path = Path(__file__).resolve().parents[2] / "offline_rules" / "shared" / "RULE_CATALOG.json"
+    try:
+        catalog = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as ex:
+        deny("ONE_SHARED_121_RULE_CATALOG_MISSING:" + str(ex))
+    if book.get("shared_catalog_sha256") != sha(catalog):
+        deny("ONE_SHARED_121_RULE_CATALOG_CHANGED")
+    return batch, receipt, catalog
+
+
+def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict):
+    """One quality evidence boundary, preserving FAQ-only legacy transport.
+
+    New five-type packages use the *same* unchanged full 121-rule evidence
+    checks and signed certificate. Nothing here asserts a real research PASS.
+    """
+    is_five = isinstance(book, dict) and book.get("contract") == FIVE_TYPE_APPROVED_BUNDLE
+    if is_five:
+        batch, receipt, catalog = _approved_catalog_and_original_identity(package, book)
+    else:
+        batch, receipt=open_package(package)
+        if not isinstance(book,dict) or book.get('portal')!='hobby_depot' or book.get('article_type_id')!='HOBBY_FAQ':
+            deny('PORTAL_RULEBOOK_MISMATCH')
+        if book.get('status')!='KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED':
+            deny('HOBBY_FORMAL_RULEBOOK_NOT_APPROVED')
+        tools=book.get('shared_quality_tools_canonical_complete_COPY_NOT_RUNNABLE') or {}
+        catalog=tools.get('full_rule_catalog_v2') or {}
     rules=catalog.get('rules')
     if not isinstance(rules,list) or len(rules)!=121 or len({r.get('id') for r in rules})!=121:
         deny('COMPLETE_RULE_CATALOG_NOT_BOUND')
@@ -92,6 +167,8 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
     payload={'source_batch_sha256':batch['batch_sha256'],'rulebook_sha256':sha(book),
        'draft_sha256':sha(draft),'quality_evidence_sha256':sha(evidence),
        'article_count':len(items),'publish_allowed':False,'status':'RELEASE_QA_BOUND'}
+    if is_five:
+        payload['shared_catalog_sha256'] = book['shared_catalog_sha256']
     return payload,batch,receipt
 
 
