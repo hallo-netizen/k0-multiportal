@@ -6,6 +6,8 @@ on:
       - 'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json'
       - 'offline_writer_dev/portal_auto/kmulti_portal_entry.py'
       - 'offline_writer_dev/portal_auto/test_hobby_all_five_typebooks.py'
+      - 'offline_writer_dev/kmulti_authoring_station.py'
+      - 'offline_writer_dev/test_hobby_authoring_handoff.py'
       - 'offline_rules/portal_bindings/hobby_depot/regelbuecher/**'
       - '.github/workflows/kmulti-hobby-five-types.yml'
   workflow_dispatch:
@@ -88,6 +90,57 @@ jobs:
         run: |
           cd offline_writer_dev
           python -m unittest -v test_hobby_authoring_handoff.py
+      - name: Produce REAL existing 3-FAQ reviewed-source author-queue proof, NOT final QA
+        run: |
+          cd offline_writer_dev
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from test_hobby_authoring_handoff import (
+              EXISTING,REG,build_existing_review_documents_for_TEST_ONLY
+          )
+          from portal_auto.kmulti_portal_entry import verify_source,build_worker_handoff
+          from kmulti_existing_research_handoff import bind_existing_research
+          from kmulti_authoring_station import handoff_hobby_research_to_authoring
+          incoming=build_worker_handoff(verify_source(EXISTING,REG))
+          reviewed=build_existing_review_documents_for_TEST_ONLY()
+          previous=bind_existing_research(EXISTING["k0_intake"],reviewed)
+          handoff=handoff_hobby_research_to_authoring(incoming,previous)
+          assert handoff["item_count"]==3
+          assert sum(len(x["claims"]) for x in reviewed.values())==16
+          assert len({s["url"] for x in reviewed.values() for s in x["sources"]})==10
+          assert all(not j["research_quality_certified"] and
+                     not j["writer_can_run"] for j in handoff["jobs"])
+          result={
+             "contract":"KMULTI_HOBBY_3_REAL_REVIEWED_FAQ_POST_RESEARCH_AUTHOR_QUEUE_TEST_V1",
+             "status":"EXISTING_SOURCE_EXCERPTS_TRANSPORTED_NOT_FACILITY_OR_FACT_QA",
+             "actual_original_wordpress_source":"offline_writer_dev/portal_auto/fixtures/original_wordpress_hobby_3.json",
+             "review_source":"offline_writer_dev/hobby_trial/HOBBY_3_FACT_REVIEW_20261121.json",
+             "real_earlier_source_audit":"https://github.com/hallo-netizen/k0-multiportal/actions/runs/44889232903",
+             "original_article_count":3,
+             "source_urls_referenced":10,
+             "previously_evidenced_real_excerpt_quotes":16,
+             "research_documents_are_TEST_ONLY_REPACKAGED_NOT_K10_OWNER_SIGNED":True,
+             "original_research_complete":False,
+             "full_rule_qa_completed":False,
+             "writer_allowed":False,
+             "publish_allowed":False,
+             "K0_called":False,
+             "authoring_queue_result":handoff,
+          }
+          out=Path("KMULTI_HOBBY_3_REAL_REVIEWED_FAQ_POST_RESEARCH_QUEUE_NOT_IMPORT.json")
+          out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"status":result["status"],
+                            "real_original_article_count":3,
+                            "sources":10,"reviewed_source_excerpts":16,
+                            "writer_allowed":False},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-HOBBY-THREE-REAL-REVIEWED-FAQ-POST-RESEARCH-NOT-IMPORT
+          path: offline_writer_dev/KMULTI_HOBBY_3_REAL_REVIEWED_FAQ_POST_RESEARCH_QUEUE_NOT_IMPORT.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Prove no K0 or WordPress production release is enabled
         run: |
           python - <<'PY'
