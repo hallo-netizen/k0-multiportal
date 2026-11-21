@@ -79,7 +79,8 @@ def check_language(jar,articles):
     except (ValueError,TypeError) as e:raise LanguageBlocked('LT68_JSON_INVALID') from e
     findings=result.get('matches')
     if not isinstance(findings,list):raise LanguageBlocked('LT68_MATCH_LIST_MISSING')
-    buckets=[[] for _ in blocks]\n    recognized=[[] for _ in blocks]
+    buckets=[[] for _ in blocks]
+    recognized=[[] for _ in blocks]
     for match in findings:
         if not isinstance(match,dict):raise LanguageBlocked('LT68_MATCH_INVALID')
         off=match.get('offset');n=match.get('length')
