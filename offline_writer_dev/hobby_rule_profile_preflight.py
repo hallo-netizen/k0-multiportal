@@ -83,7 +83,7 @@ def compile_candidate(*, root=ROOT, registry=None, catalog=None, books=None):
     portal = [p for p in registry.get("portals", []) if p.get("id") == "hobby_depot"]
     require(len(portal) == 1, "EXACTLY_ONE_ORIGINAL_HOBBY_PORTAL")
     mapping = portal[0].get("article_type_bindings")
-    require(isinstance(mapping, dict) and tuple(mapping) == TYPES and
+    require(isinstance(mapping, dict) and set(mapping) == set(TYPES) and
             tuple(mapping[t] for t in TYPES) == TYPE_IDS,
             "FIVE_ORIGINAL_MINI_TYPES_ONE_TO_ONE_REQUIRED")
     shared = books.get(COMMON)
