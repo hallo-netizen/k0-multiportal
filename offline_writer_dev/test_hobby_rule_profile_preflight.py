@@ -331,5 +331,67 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         self.assertFalse(data["full_121_owner_QA_executed"])
         self.assertFalse(data["actual_121_owner_readiness_audit"]["publish_allowed"])
 
+
+    def test_51_current_real_github_source_audit_byteexact_and_reused(self):
+        import hashlib
+        from hobby_rule_profile_preflight import SOURCE_AUDIT, SOURCE_AUDIT_BYTES_SHA256
+        self.assertEqual(hashlib.sha256(SOURCE_AUDIT.read_bytes()).hexdigest(),
+                         SOURCE_AUDIT_BYTES_SHA256)
+        r=self.preview["actual_original_source_owner_receipt"]
+        self.assertEqual(r["source_count"],10)
+        self.assertEqual(r["reviewed_paragraphs"],30)
+        self.assertEqual(r["reviewed_source_quote_count"],16)
+        self.assertFalse(r["source_semantics_approved"])
+        self.assertFalse(self.preview["research_complete"])
+
+    def test_52_all_30_quotes_are_in_the_same_actual_paragraph(self):
+        self.assertTrue(all(row[
+            "all_reviewed_paragraph_quotes_match_exact_current_html"]
+            for row in self.preview["rows"]))
+
+    def test_53_per_source_excerpt_counts_match_original_github_audit(self):
+        self.assertTrue(self.preview[
+            "actual_original_source_owner_receipt"
+        ]["all_original_source_excerpt_counts_match"])
+        self.assertEqual(self.preview["source_list_unique_urls"],10)
+
+    def test_54_forged_article_quote_is_blocked_without_research_redo(self):
+        from hobby_rule_profile_preflight import REVIEW
+        review=load(REVIEW)
+        review["articles"][0]["paragraphs"][0]["article_quote"]="not present in paragraph"
+        with self.assertRaisesRegex(ProfileBlocked,"EXISTING_FACT_REVIEW_QUOTE_CHANGED_IN_ARTICLE"):
+            three_original_faq_preflight(self.profile,review=review)
+
+    def test_55_shifted_review_paragraph_is_blocked(self):
+        from hobby_rule_profile_preflight import REVIEW
+        review=load(REVIEW)
+        review["articles"][1]["paragraphs"][0]["paragraph_number"]=5
+        with self.assertRaisesRegex(ProfileBlocked,"EXISTING_FACT_REVIEW_PARAGRAPH_ORDER_CHANGED"):
+            three_original_faq_preflight(self.profile,review=review)
+
+    def test_56_changed_official_source_excerpt_count_blocks(self):
+        from hobby_rule_profile_preflight import SOURCE_AUDIT
+        audit=load(SOURCE_AUDIT)
+        audit["sources"][0]["excerpt_count"] += 1
+        with self.assertRaisesRegex(ProfileBlocked,
+            "REAL_OWNER_SOURCE_EXCERPT_COUNTS_DIFFER_FROM_ARTICLE_REVIEW"):
+            three_original_faq_preflight(self.profile,source_owner_report=audit)
+
+    def test_57_forged_positive_research_owner_status_blocks(self):
+        from hobby_rule_profile_preflight import SOURCE_AUDIT
+        audit=load(SOURCE_AUDIT)
+        audit["research_complete"]=True
+        with self.assertRaisesRegex(ProfileBlocked,
+            "REAL_SOURCE_OWNER_RECEIPT_MISSING_OR_UNTRUSTWORTHY"):
+            three_original_faq_preflight(self.profile,source_owner_report=audit)
+
+    def test_58_new_unreviewed_source_in_article_blocks(self):
+        from hobby_rule_profile_preflight import DRAFT
+        altered=load(DRAFT)
+        altered["articles"][0]["sources"].append("https://example.invalid/new-source")
+        with self.assertRaisesRegex(ProfileBlocked,
+            "EXISTING_ARTICLE_SOURCES_NOT_IDENTICAL_TO_REAL_OWNER_RECEIPT"):
+            three_original_faq_preflight(self.profile,draft=altered)
+
 if __name__=="__main__":
     unittest.main(verbosity=2)

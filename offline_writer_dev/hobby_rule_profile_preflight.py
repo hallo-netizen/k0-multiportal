@@ -30,6 +30,10 @@ DRAFT = HERE / "hobby_trial" / "fixtures" / "kmulti_hobby_3_authored_faq.json"
 REVIEW = HERE / "hobby_trial" / "HOBBY_3_FACT_REVIEW_20261121.json"
 LT_EVIDENCE = HERE / "hobby_trial" / "fixtures" / "KMULTI_REAL_LT68_RESULT_20261121.json"
 LT_ORIGINAL_BYTES_SHA256 = "9aa0241a3c7b7627c77460342c4ea6d878e32b2b50ca22b3d0b238f6ebbb78c9"
+SOURCE_AUDIT = HERE / "hobby_trial" / "fixtures" / "KMULTI_REAL_ORIGINAL_SOURCE_AUDIT_20261121.json"
+SOURCE_AUDIT_BYTES_SHA256 = "301cac754dc9c510c1eed29b5ad995752e46ad1f60d582143aae7b4da3732d72"
+SOURCE_AUDIT_RUN = "https://github.com/hallo-netizen/k0-multiportal/actions/runs/44931906892"
+
 LT_RUN = "https://github.com/hallo-netizen/k0-multiportal/actions/runs/44931783156"
 LEGACY_HORSE_REFERENCE_ONLY = ROOT / "offline_rules" / "pferdeatelier" / "RULE_VALUES.json"
 TYPES = ("Beratung", "FAQ", "Pflege", "Vergleich", "Anleitung")
@@ -181,11 +185,54 @@ def compile_candidate(*, root=ROOT, registry=None, catalog=None, books=None):
         "wordpress_import_created": False,
     }
 
-def three_original_faq_preflight(candidate, *, original=None, draft=None, review=None, language_report=None):
+def three_original_faq_preflight(candidate, *, original=None, draft=None, review=None, language_report=None, source_owner_report=None):
     """Actual original 3 FAQ text *shape*; NEVER re-approve research/QA."""
     original = load(WP) if original is None else copy.deepcopy(original)
     draft = load(DRAFT) if draft is None else copy.deepcopy(draft)
     review = load(REVIEW) if review is None else copy.deepcopy(review)
+    if source_owner_report is None:
+        require(hashlib.sha256(SOURCE_AUDIT.read_bytes()).hexdigest() ==
+                SOURCE_AUDIT_BYTES_SHA256, "EXISTING_SOURCE_OWNER_ARTIFACT_CHANGED")
+        source_owner_report = load(SOURCE_AUDIT)
+    else:
+        source_owner_report = copy.deepcopy(source_owner_report)
+    require(
+        source_owner_report.get("contract") ==
+            "KMULTI_HOBBY_SOURCE_EVIDENCE_PARAGRAPH_AUDIT_V1" and
+        source_owner_report.get("status") ==
+            "THIRTY_PARAGRAPHS_REVIEWED_ORIGINAL_QUOTES_MATCHED_NO_FINAL_RESEARCH_SIGNOFF" and
+        source_owner_report.get("paragraphs_reviewed") == 30 and
+        source_owner_report.get("distinct_original_sources_checked_once") == 10 and
+        source_owner_report.get("real_source_excerpt_count") == 16 and
+        source_owner_report.get("paragraph_kinds") == {
+            "SOURCE_CONTEXT_REVIEWED":16,
+            "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC":11,
+            "CONCLUSION_RESTATING_REVIEWED_POINTS":3,
+        } and
+        source_owner_report.get("research_complete") is False and
+        source_owner_report.get("writer_allowed") is False and
+        source_owner_report.get("publish_allowed") is False and
+        source_owner_report.get("old_k0_called") is False and
+        isinstance(source_owner_report.get("sources"), list) and
+        len(source_owner_report["sources"]) == 10,
+        "REAL_SOURCE_OWNER_RECEIPT_MISSING_OR_UNTRUSTWORTHY")
+    validated_sources = {}
+    for source in source_owner_report["sources"]:
+        require(isinstance(source,dict) and
+                isinstance(source.get("url"),str) and
+                source["url"].startswith("https://") and
+                isinstance(source.get("excerpt_count"),int) and
+                source["excerpt_count"] >= 0 and
+                isinstance(source.get("source_sha256"),str) and
+                re.fullmatch("[0-9a-f]{64}",source["source_sha256"]) is not None and
+                source.get("status") in (
+                    "EXCERPTS_MATCHED_SEMANTIC_RESEARCH_APPROVAL_OPEN",
+                    "SOURCE_RETRIEVED_NOT_FACT_CHECKED"),
+                "REAL_SOURCE_OWNER_SITE_PROOF_INVALID")
+        require(source["url"] not in validated_sources,
+                "REAL_SOURCE_OWNER_DUPLICATE_ORIGIN")
+        validated_sources[source["url"]] = source
+
     if language_report is None:
         require(hashlib.sha256(LT_EVIDENCE.read_bytes()).hexdigest() ==
                 LT_ORIGINAL_BYTES_SHA256,
@@ -228,6 +275,13 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
     rows = []
     all_sources = set()
     all_referenced_quotes = 0
+    source_actual_counts = {url: 0 for url in validated_sources}
+    review_kind_actual_counts = {
+        "SOURCE_CONTEXT_REVIEWED":0,
+        "PRACTICAL_GUIDANCE_NOT_EMPIRICAL_STATISTIC":0,
+        "CONCLUSION_RESTATING_REVIEWED_POINTS":0,
+    }
+
     for i, (bound, art, proof) in enumerate(zip(
             routing["items"], draft["articles"], review["articles"])):
         original_row = original["k0_intake"]["items"][i]
@@ -293,6 +347,32 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
             "horse_only": horse_table_policy,
             "hobby_only": hobby_table_policy,
         }
+
+        for j,(actual_paragraph,review_paragraph) in enumerate(zip(
+                paragraphs,proof.get("paragraphs", []))):
+            require(isinstance(review_paragraph,dict) and
+                    review_paragraph.get("paragraph_number") == j + 1,
+                    "EXISTING_FACT_REVIEW_PARAGRAPH_ORDER_CHANGED:" + str(i))
+            kind = review_paragraph.get("kind")
+            require(kind in review_kind_actual_counts,
+                    "EXISTING_FACT_REVIEW_UNKNOWN_PARAGRAPH_KIND:" + str(i))
+            review_kind_actual_counts[kind] += 1
+            excerpt_in_article = re.sub(r"\\s+", " ", unescape(
+                re.sub(r"<[^>]*>", " ",actual_paragraph))).strip()
+            quoted = re.sub(r"\\s+", " ", str(review_paragraph.get("article_quote") or "")).strip()
+            require(quoted and quoted in excerpt_in_article,
+                    "EXISTING_FACT_REVIEW_QUOTE_CHANGED_IN_ARTICLE:" + str(i)+":"+str(j+1))
+            require(isinstance(review_paragraph.get("review_note"),str) and
+                    bool(review_paragraph["review_note"].strip()),
+                    "EXISTING_FACT_REVIEW_REASON_MISSING:" + str(i)+":"+str(j+1))
+            if kind == "SOURCE_CONTEXT_REVIEWED":
+                url = review_paragraph.get("source_url")
+                require(url in validated_sources and
+                        isinstance(review_paragraph.get("source_excerpt"),str) and
+                        review_paragraph["source_excerpt"].strip(),
+                        "EXISTING_FACT_REVIEW_SOURCE_PROOF_MISMATCH:" + str(i)+":"+str(j+1))
+                source_actual_counts[url] += 1
+
         counted = [p for p in proof.get("paragraphs", [])
                    if p.get("kind") == "SOURCE_CONTEXT_REVIEWED"]
         require(len(paragraphs) == len(proof.get("paragraphs", [])) and
@@ -320,6 +400,8 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
             "own_editorial_targets_match": True,
             "read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA": roles,
             "source_excerpts_cited_in_existing_review": len(counted),
+            "all_reviewed_paragraph_quotes_match_exact_current_html": True,
+            "source_owner_receipt_real_original_sites_referenced": True,
             "source_retrieval_recheck_in_this_step": False,
             "real_semantic_facts_approved": False,
             "real_121_rule_QA_run": False,
@@ -327,12 +409,32 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
         })
     require(len(all_sources) == 10 and all_referenced_quotes == 16,
             "EXISTING_SOURCE_REVIEW_COVERAGE_CHANGED")
+    require(set(all_sources) == set(validated_sources),
+            "EXISTING_ARTICLE_SOURCES_NOT_IDENTICAL_TO_REAL_OWNER_RECEIPT")
+    require(all(source_actual_counts[url] == proof["excerpt_count"]
+                for url,proof in validated_sources.items()),
+            "REAL_OWNER_SOURCE_EXCERPT_COUNTS_DIFFER_FROM_ARTICLE_REVIEW")
+    require(review_kind_actual_counts == source_owner_report["paragraph_kinds"],
+            "REAL_OWNER_PARAGRAPH_TYPES_DIFFER_FROM_ARTICLE_REVIEW")
+
     return {
         "status": "3_REAL_FAQ_METADATA_AND_EDITORIAL_TARGETS_CHECKED_NOT_APPROVED",
         "sample_count": 3,
         "source_list_unique_urls": len(all_sources),
         "earlier_evidenced_source_quotes": all_referenced_quotes,
         "research_complete": False,
+        "actual_original_source_owner_receipt": {
+            "original_real_github_run": SOURCE_AUDIT_RUN,
+            "verified_byteidentical_source_audit": True,
+            "source_report_sha256": SOURCE_AUDIT_BYTES_SHA256,
+            "source_count": len(validated_sources),
+            "reviewed_paragraphs": sum(review_kind_actual_counts.values()),
+            "reviewed_source_quote_count": sum(source_actual_counts.values()),
+            "all_quotes_in_same_article_and_paragraph": True,
+            "all_original_source_excerpt_counts_match": True,
+            "source_semantics_approved": False,
+            "receipt_not_a_research_signoff": True,
+        },
         "legacy_horse_values_never_imported_or_enforced": True,
         "legacy_horse_reference_only": "offline_rules/pferdeatelier/RULE_VALUES.json",
         "cross_portal_policy_conflicts_per_article": 7,
