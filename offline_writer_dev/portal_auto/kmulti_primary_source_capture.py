@@ -57,7 +57,7 @@ def _same_official_publisher(original_host, target_host):
 def _retrieve_once(approved,portal_id,scope):
     """Network transport after one research-owner suitability decision."""
     class SamePublisher(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self,req,fp,code,msg,newurl):
+        def redirect_request(self,req,fp,code,msg,headers,newurl):
             try:
                 new=approved_source_url(newurl,portal_id,factual_claim_scope=scope)
             except SourceBlocked as e:
@@ -69,7 +69,7 @@ def _retrieve_once(approved,portal_id,scope):
             if not _same_official_publisher(original,target):
                 raise CaptureBlocked('SOURCE_REDIRECT_CHANGED_PUBLISHER')
             _public_dns(target)
-            return super().redirect_request(req,fp,code,msg,newurl)
+            return super().redirect_request(req,fp,code,msg,headers,newurl)
     _public_dns(urlsplit(approved['url']).hostname)
     try:
         request=urllib.request.Request(approved['url'],headers={
