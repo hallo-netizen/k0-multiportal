@@ -25,7 +25,7 @@ def stable_digest(value):
         separators=(",", ":"), sort_keys=True).encode("utf-8")).hexdigest()
 
 
-def bind_hab_batch(batch, *, root=None, include_rulebooks=False):
+def bind_hab_batch(batch, *, root=None, include_rulebooks=False, verified_current_route=None):
     """Route unmodified existing five-field batch; return OFFLINE binding receipts.
 
     The historical category snapshot is an offline test gate, NEVER live authority.
@@ -45,13 +45,45 @@ def bind_hab_batch(batch, *, root=None, include_rulebooks=False):
         raise BindingBlocked("BATCH_HASH_FORMAT_INVALID")
     if stable_digest({k: v for k, v in batch.items() if k != "batch_sha256"}) != supplied_hash:
         raise BindingBlocked("BATCH_HASH_MISMATCH")
-    historic = json.loads((folder / "HAB_285_HISTORICAL_CATEGORIES_OFFLINE_ONLY.json").read_text(encoding="utf-8"))
-    if historic.get("state") != "HISTORICAL_ONLY_DO_NOT_ACTIVATE" or historic.get("contract") != "HAB_KMULTI_PRE_REGISTRY_FROZEN_HISTORY_V1":
-        raise BindingBlocked("CATEGORY_REGISTRY_NOT_HISTORICAL_FIXTURE")
-    identities = historic.get("identities") or []
-    categories = {x["slug"] for x in identities}
-    if len(categories) != 285 or len(identities) != 285:
-        raise BindingBlocked("HISTORIC_CATEGORY_FIXTURE_INCOMPLETE")
+    # Backward-compatible OFFLINE historical fixture path. For a CURRENT
+    # original WordPress upload, the one original K-Multi entrance has already
+    # confirmed the original WP receipt and its exact category slugs. Do not
+    # reject the live categories against this explicitly historical 285 test set.
+    # This is routing only, NOT fact research, writer approval or publication.
+    if verified_current_route is not None:
+        route = verified_current_route
+        if (not isinstance(route, dict)
+                or route.get("contract") != "KMULTI_AUTO_PORTAL_INTAKE_V1"
+                or route.get("status") != "VALIDATED_WAITING_SHARED_RESEARCH"
+                or route.get("portal_id") != "hab_und_bewahr"
+                or route.get("source_batch_sha256") != supplied_hash
+                or route.get("original_item_count") != len(items)
+                or route.get("writer_allowed") is not False
+                or route.get("publish_allowed") is not False
+                or route.get("portal_rulebooks_loaded") is not False
+                or route.get("article_type_decided_again") is not False):
+            raise BindingBlocked("CURRENT_WORDPRESS_ORIGINAL_ROUTE_NOT_VERIFIED")
+        identity_items = route.get("items")
+        if (not isinstance(identity_items, list) or len(identity_items) != len(items)):
+            raise BindingBlocked("CURRENT_WORDPRESS_ORIGINAL_ITEM_COUNT_MISMATCH")
+        for position, (row, linked) in enumerate(zip(items, identity_items)):
+            if (not isinstance(linked, dict)
+                    or linked.get("position") != position
+                    or linked.get("original_five_fields") != row
+                    or linked.get("portal_id") != "hab_und_bewahr"
+                    or linked.get("article_type_id") != TYPE_MAP.get(row.get("article_type"))):
+                raise BindingBlocked("CURRENT_WORDPRESS_ORIGINAL_ROW_MISMATCH:" + str(position))
+        categories = {row["category"] for row in items}
+        historical_categories_only = False
+    else:
+        historic = json.loads((folder / "HAB_285_HISTORICAL_CATEGORIES_OFFLINE_ONLY.json").read_text(encoding="utf-8"))
+        if historic.get("state") != "HISTORICAL_ONLY_DO_NOT_ACTIVATE" or historic.get("contract") != "HAB_KMULTI_PRE_REGISTRY_FROZEN_HISTORY_V1":
+            raise BindingBlocked("CATEGORY_REGISTRY_NOT_HISTORICAL_FIXTURE")
+        identities = historic.get("identities") or []
+        categories = {x["slug"] for x in identities}
+        if len(categories) != 285 or len(identities) != 285:
+            raise BindingBlocked("HISTORIC_CATEGORY_FIXTURE_INCOMPLETE")
+        historical_categories_only = True
     receipts = []
     titles, slots = set(), set()
     for i, item in enumerate(items):
@@ -88,4 +120,4 @@ def bind_hab_batch(batch, *, root=None, include_rulebooks=False):
     return {"contract": "KMULTI_HAB_OFFLINE_RULEBOOK_HANDOFF_V1",
             "status": "OFFLINE_ONLY_NO_WORDPRESS_WRITES", "bindings": receipts,
             "input_unchanged": True, "writer_ready": False,
-            "historical_categories_only": True}
+            "historical_categories_only": historical_categories_only}
