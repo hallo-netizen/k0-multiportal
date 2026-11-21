@@ -200,7 +200,7 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
     def test_34_language_owner_report_not_current_html_must_block(self):
         from hobby_rule_profile_preflight import DRAFT
         altered = load(DRAFT)
-        altered["articles"][0]["html"] += "<p>changed after LanguageTool proof</p>"
+        altered["articles"][0]["html"] = altered["articles"][0]["html"].replace("Bogenschießen", "Bogenschiessen", 1)
         with self.assertRaisesRegex(ProfileBlocked,"REAL_LT68_ARTICLE_HTML_HASH_MISMATCH"):
             three_original_faq_preflight(self.profile,draft=altered)
 
