@@ -1,0 +1,286 @@
+"""Read-only, original-owner Hobby rule profile preflight.
+
+Compiles FIVE existing Hobby editorial source books against ONE immutable shared
+121-rule catalog. It does NOT approve, execute or replace 121 actual QA owners.
+No hard PASS, research owner signoff, writer, original K0 or WordPress call.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+from html import unescape
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "portal_auto"))
+from kmulti_portal_entry import load_registry, verify_source, EntryBlocked
+
+CANDIDATE_CONTRACT = "KMULTI_HOBBY_FIVE_EDITORIAL_PROFILES_ONE_121_CATALOG_V1"
+RULE_DIR = ROOT / "offline_rules" / "portal_bindings" / "hobby_depot" / "regelbuecher"
+CATALOG = ROOT / "offline_rules" / "shared" / "RULE_CATALOG.json"
+REGISTRY = HERE / "portal_auto" / "KMULTI_PORTAL_REGISTRY.json"
+WP = HERE / "portal_auto" / "fixtures" / "original_wordpress_hobby_3.json"
+DRAFT = HERE / "hobby_trial" / "fixtures" / "kmulti_hobby_3_authored_faq.json"
+REVIEW = HERE / "hobby_trial" / "HOBBY_3_FACT_REVIEW_20261121.json"
+TYPES = ("Beratung", "FAQ", "Pflege", "Vergleich", "Anleitung")
+TYPE_IDS = (
+    "HOBBY_RATGEBER_WISSEN", "HOBBY_FAQ", "HOBBY_PFLEGE",
+    "HOBBY_VERGLEICH", "HOBBY_ANLEITUNG",
+)
+COMMON = "05_GEMEINSAME_REGELN.json"
+
+class ProfileBlocked(ValueError):
+    pass
+
+def require(test, message):
+    if not test:
+        raise ProfileBlocked(message)
+
+def load(path):
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ProfileBlocked("SOURCE_FILE_NOT_READABLE:" + str(path)) from exc
+    require(isinstance(data, dict), "JSON_OBJECT_REQUIRED")
+    return data
+
+def digest(obj):
+    return hashlib.sha256(json.dumps(
+        obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")).hexdigest()
+
+def compile_candidate(*, root=ROOT, registry=None, catalog=None, books=None):
+    """ONE manifest-derived view: no new article-type or hard-rule decision."""
+    root = Path(root)
+    registry = copy.deepcopy(registry) if registry is not None else load(REGISTRY)
+    catalog = copy.deepcopy(catalog) if catalog is not None else load(CATALOG)
+    if books is None:
+        books = {p.name: load(p) for p in (RULE_DIR / COMMON, *(
+            RULE_DIR / (rule_id + ".json") for rule_id in TYPE_IDS
+        ))}
+    else:
+        books = copy.deepcopy(books)
+    require(catalog.get("contract") == "K10_CENTRAL_RULE_CATALOG_V2",
+            "ONE_SHARED_CATALOG_CONTRACT_INVALID")
+    rules = catalog.get("rules")
+    require(isinstance(rules, list) and len(rules) == 121, "121_CATALOG_INCOMPLETE")
+    ids = [r.get("id") for r in rules]
+    require(len(set(ids)) == 121 and all(isinstance(i, str) and i for i in ids),
+            "CATALOG_RULE_ID_DUPLICATE_OR_MISSING")
+    require(all(r.get("classification") in ("HARD", "TARGET") and
+                isinstance(r.get("owner"), str) and r.get("owner") and
+                isinstance(r.get("scope"), str) for r in rules),
+            "SINGLE_ORIGINAL_OWNER_REQUIRED")
+    hard = [r["id"] for r in rules if r["classification"] == "HARD"]
+    guidance = [r["id"] for r in rules if r["classification"] == "TARGET"]
+    require(len(hard) == 114 and len(guidance) == 7,
+            "114_HARD_7_TARGET_CATALOG_EXPECTED")
+    portal = [p for p in registry.get("portals", []) if p.get("id") == "hobby_depot"]
+    require(len(portal) == 1, "EXACTLY_ONE_ORIGINAL_HOBBY_PORTAL")
+    mapping = portal[0].get("article_type_bindings")
+    require(isinstance(mapping, dict) and tuple(mapping) == TYPES and
+            tuple(mapping[t] for t in TYPES) == TYPE_IDS,
+            "FIVE_ORIGINAL_MINI_TYPES_ONE_TO_ONE_REQUIRED")
+    shared = books.get(COMMON)
+    require(isinstance(shared, dict) and
+            shared.get("status") == "EDITORIAL_DRAFT_ONLY_NOT_RUNTIME_APPROVED",
+            "UNAUTHORIZED_SHARED_BOOK_STATE")
+    shared_rules = shared.get("shared_rules")
+    require(isinstance(shared_rules, list) and len(shared_rules) == 12 and
+            len({r.get("id") for r in shared_rules if isinstance(r, dict)}) == 12,
+            "TWELVE_SHARED_RULES_ONE_OWNER")
+    require(all(r.get("owner") and r.get("rule") for r in shared_rules),
+            "SHARED_OWNER_REQUIRED")
+    profiles = []
+    own_ids = []
+    for typ, rule_id in zip(TYPES, TYPE_IDS):
+        file_name = rule_id + ".json"
+        book = books.get(file_name)
+        require(isinstance(book, dict), "TYPE_BOOK_MISSING:" + typ)
+        require(book.get("portal_id") == "hobby_depot" and
+                book.get("wordpress_article_type") == typ and
+                book.get("hobby_rulebook_id") == rule_id and
+                book.get("original_wordpress_type_is_authority") is True,
+                "ORIGINAL_HOBBY_TYPE_OR_ID_CHANGED:" + typ)
+        require(book.get("status") == "HOBBY_EDITORIAL_DRAFT_COMPLETE_NOT_ACTIVATED",
+                "UNAUTHORIZED_TYPE_BOOK_STATE:" + typ)
+        require(book.get("shared_hobby_policy_ref") == COMMON,
+                "SHARED_RULES_NOT_SINGLE_REFERENCE:" + typ)
+        own = book.get("additional_type_rules")
+        require(isinstance(own, list) and own and all(
+            isinstance(r, dict) and r.get("id") and r.get("owner") and r.get("rule")
+            for r in own), "TYPE_SPECIFIC_RULES_MISSING:" + typ)
+        own_ids.extend(r["id"] for r in own)
+        fm = book.get("format_guidance")
+        require(isinstance(fm, dict) and
+                fm.get("values_are") ==
+                   "HOBBY_EDITORIAL_TARGETS_NOT_AUTOMATIC_RUNTIME_HARD_LIMITS" and
+                all(isinstance(fm.get(k), list) and len(fm[k]) == 2 and
+                    all(type(x) is int for x in fm[k]) and
+                    0 < fm[k][0] < fm[k][1] for k in ("words", "h2")),
+                "UNAPPROVED_HARD_VALUES_OR_INVALID_TARGETS:" + typ)
+        profiles.append({
+            "original_wordpress_type": typ,
+            "original_kmulti_rulebook_id": rule_id,
+            "source_file": "offline_rules/portal_bindings/hobby_depot/regelbuecher/" + file_name,
+            "source_sha256": digest(book),
+            "shared_rulebook_file": "offline_rules/portal_bindings/hobby_depot/regelbuecher/" + COMMON,
+            "editorial_targets_ONLY": copy.deepcopy(fm),
+            "own_type_rule_ids": [r["id"] for r in own],
+            "source_book_status": book["status"],
+            "profile_state": "CANDIDATE_UNAPPROVED_NO_121_RULE_EXECUTION",
+        })
+    require(len(own_ids) == 25 and len(set(own_ids)) == 25,
+            "TWENTYFIVE_UNIQUE_TYPE_RULES_REQUIRED")
+    require(not (set(own_ids) & {r["id"] for r in shared_rules}),
+            "SHARED_TYPE_RULE_ID_DUPLICATION")
+    active = load(ROOT / "offline_rules" / "OFFLINE_RULE_BINDINGS.json")
+    hobby = active.get("portals", {}).get("hobby_depot", {})
+    require(active.get("production_enabled") is False and
+            active.get("publish_allowed") is False and
+            hobby.get("state") == "NO_VALUES_BLOCKED" and
+            hobby.get("values_path") is None and
+            hobby.get("article_types_approved") == [],
+            "PRODUCTION_APPROVAL_UNEXPECTED")
+    return {
+        "contract": CANDIDATE_CONTRACT,
+        "status": "FIVE_PROFILE_SOURCES_BOUND_ONE_CATALOG_QA_NOT_RUN",
+        "portal_id": "hobby_depot",
+        "authoritative_type_owner": "ORIGINAL_WORDPRESS_MINI_THROUGH_EXISTING_KMULTI_REGISTRY",
+        "shared_catalog_file": "offline_rules/shared/RULE_CATALOG.json",
+        "shared_catalog_sha256": digest(catalog),
+        "original_121_rule_ids": ids,
+        "original_121_rule_owners": {r["id"]: r["owner"] for r in rules},
+        "rule_scopes": {
+            scope: [r["id"] for r in rules if r["scope"] == scope]
+            for scope in ("ARTICLE", "PACKAGE_INTEGRITY", "SYSTEM")
+        },
+        "hard_rule_ids_NOT_RUN": hard,
+        "guidance_rule_ids_NOT_A_HARD_PASS": guidance,
+        "hard_qa_passes_claimed": 0,
+        "shared_rule_count_once": 12,
+        "type_specific_rule_count_total": 25,
+        "shared_hobby_rulebook_sha256": digest(shared),
+        "profiles": profiles,
+        "approved_hobby_values": False,
+        "real_facts_owner_approved": False,
+        "full_121_owner_QA_executed": False,
+        "trusted_QA_signer_approved": False,
+        "writer_allowed": False,
+        "publish_allowed": False,
+        "wordpress_import_created": False,
+    }
+
+def three_original_faq_preflight(candidate, *, original=None, draft=None, review=None):
+    """Actual original 3 FAQ text *shape*; NEVER re-approve research/QA."""
+    original = load(WP) if original is None else copy.deepcopy(original)
+    draft = load(DRAFT) if draft is None else copy.deepcopy(draft)
+    review = load(REVIEW) if review is None else copy.deepcopy(review)
+    try:
+        routing = verify_source(original, load(REGISTRY))
+    except EntryBlocked as exc:
+        raise ProfileBlocked("ORIGINAL_WORDPRESS_RECEIPT_NOT_ACCEPTED") from exc
+    require(routing.get("portal_id") == "hobby_depot" and
+            routing.get("item_count") == 3 and
+            len(draft.get("articles", [])) == 3 and
+            len(review.get("articles", [])) == 3,
+            "ONLY_CURRENT_3_REAL_FAQ_SAMPLE_SUPPORTED")
+    require(review.get("research_complete") is False,
+            "ORIGINAL_RESEARCH_APPROVAL_STATUS_MUST_NOT_BE_FORGED")
+    faq = next(x for x in candidate["profiles"]
+               if x["original_wordpress_type"] == "FAQ")
+    words_min, words_max = faq["editorial_targets_ONLY"]["words"]
+    h2_min, h2_max = faq["editorial_targets_ONLY"]["h2"]
+    rows = []
+    all_sources = set()
+    all_referenced_quotes = 0
+    for i, (bound, art, proof) in enumerate(zip(
+            routing["items"], draft["articles"], review["articles"])):
+        original_row = original["k0_intake"]["items"][i]
+        linked = original["word_press_order_receipt"]["items"][i]
+        require(bound["article_type_id"] == "HOBBY_FAQ" and
+                original_row["article_type"] == "FAQ" and
+                art.get("article_id") == linked["article_id"] and
+                proof.get("article_id") == linked["article_id"] and
+                art.get("original_five_fields") == original_row,
+                "FAQ_ORIGINAL_ARTICLE_IDENTITY_CHANGED:" + str(i))
+        html = art.get("html")
+        require(isinstance(html, str) and html.startswith("<article") and
+                html.rstrip().endswith("</article>"),
+                "ORIGINAL_ARTICLE_BODY_MISSING:" + str(i))
+        plain = unescape(re.sub(r"<[^>]*>", " ", html))
+        word_count = len(re.findall(r"\b[\wÄÖÜäöüß-]+\b", plain))
+        h2_count = len(re.findall(r"<h2\b", html, re.I))
+        paragraphs = re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", html, re.I | re.S)
+        targets_match = words_min <= word_count <= words_max and h2_min <= h2_count <= h2_max
+        require(targets_match, "ORIGINAL_FAQ_EDITORIAL_TARGET_DRIFT:" + str(i))
+        counted = [p for p in proof.get("paragraphs", [])
+                   if p.get("kind") == "SOURCE_CONTEXT_REVIEWED"]
+        require(len(paragraphs) == len(proof.get("paragraphs", [])) and
+                len(counted) >= 1, "FAQ_SOURCE_PARAGRAPH_COUNT_CHANGED:" + str(i))
+        sources = art.get("sources", [])
+        require(isinstance(sources, list) and len(set(sources)) == len(sources) and
+                all(isinstance(s, str) and s.startswith("https://") for s in sources),
+                "ARTICLE_SOURCE_LIST_INVALID:" + str(i))
+        require(all(x["source_url"] in sources for x in counted),
+                "RESEARCH_QUOTE_NOT_IN_ORIGINAL_SOURCE_LIST:" + str(i))
+        all_sources.update(sources)
+        all_referenced_quotes += len(counted)
+        rows.append({
+            "article_id": linked["article_id"],
+            "original_type": "FAQ",
+            "title": original_row["title"],
+            "unchanged_original_five_fields": copy.deepcopy(original_row),
+            "article_html_sha256": hashlib.sha256(html.encode("utf-8")).hexdigest(),
+            "visible_word_count": word_count,
+            "h2_count": h2_count,
+            "paragraph_count": len(paragraphs),
+            "own_editorial_targets_match": True,
+            "source_excerpts_cited_in_existing_review": len(counted),
+            "source_retrieval_recheck_in_this_step": False,
+            "real_semantic_facts_approved": False,
+            "real_121_rule_QA_run": False,
+            "article_authoring_approved": False,
+        })
+    require(len(all_sources) == 10 and all_referenced_quotes == 16,
+            "EXISTING_SOURCE_REVIEW_COVERAGE_CHANGED")
+    return {
+        "status": "3_REAL_FAQ_METADATA_AND_EDITORIAL_TARGETS_CHECKED_NOT_APPROVED",
+        "sample_count": 3,
+        "source_list_unique_urls": len(all_sources),
+        "earlier_evidenced_source_quotes": all_referenced_quotes,
+        "research_complete": False,
+        "hard_rules_executed_as_121_QA": 0,
+        "wordpress_release_allowed": False,
+        "rows": rows,
+    }
+
+def produce():
+    profile = compile_candidate()
+    profile["original_three_FAQ_preflight"] = three_original_faq_preflight(profile)
+    return profile
+
+def main():
+    p = argparse.ArgumentParser(description="Hobby QA source profile candidate only")
+    p.add_argument("--output", required=True)
+    a = p.parse_args()
+    data = produce()
+    out = Path(a.output)
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "status": data["status"],
+        "original_type_profiles": len(data["profiles"]),
+        "shared_catalog_rules": len(data["original_121_rule_ids"]),
+        "hard_rules_not_run": len(data["hard_rule_ids_NOT_RUN"]),
+        "original_FAQ_articles_sampled": data["original_three_FAQ_preflight"]["sample_count"],
+        "qa_approved": False,
+        "output_is_wordpress_import": False,
+    }, ensure_ascii=False))
+
+if __name__ == "__main__":
+    main()

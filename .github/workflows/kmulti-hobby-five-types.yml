@@ -7,6 +7,9 @@ on:
       - 'offline_writer_dev/portal_auto/kmulti_portal_entry.py'
       - 'offline_writer_dev/portal_auto/test_hobby_all_five_typebooks.py'
       - 'offline_writer_dev/kmulti_authoring_station.py'
+      - 'offline_writer_dev/hobby_rule_profile_preflight.py'
+      - 'offline_writer_dev/test_hobby_rule_profile_preflight.py'
+      - 'offline_rules/shared/RULE_CATALOG.json'
       - 'offline_writer_dev/test_hobby_authoring_handoff.py'
       - 'offline_writer_dev/hobby_trial/HOBBY_3_FACT_REVIEW_20261121.json'
       - 'offline_writer_dev/hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json'
@@ -141,6 +144,17 @@ jobs:
         with:
           name: KMULTI-HOBBY-THREE-REAL-REVIEWED-FAQ-POST-RESEARCH-NOT-IMPORT
           path: offline_writer_dev/KMULTI_HOBBY_3_REAL_REVIEWED_FAQ_POST_RESEARCH_QUEUE_NOT_IMPORT.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Check five original Hobby editorial profiles against ONE 121 catalog, fail closed
+        run: |
+          cd offline_writer_dev
+          python -m unittest -v test_hobby_rule_profile_preflight.py
+          python hobby_rule_profile_preflight.py --output HOBBY_RULE_PROFILE_121_PENDING_NOT_APPROVED.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HOBBY-FIVE-RULE-PROFILES-121-PENDING-NOT-APPROVED
+          path: offline_writer_dev/HOBBY_RULE_PROFILE_121_PENDING_NOT_APPROVED.json
           if-no-files-found: error
           retention-days: 7
       - name: Prove no K0 or WordPress production release is enabled

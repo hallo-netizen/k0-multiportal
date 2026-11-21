@@ -1,0 +1,189 @@
+"""Regression of the ONE real Hobby source-to-quality candidate compilation.
+
+The code does NOT execute 121 checks and MUST fail closed until 114 HARD owners
+have truly executed. Testing never produces release, signature, K0 or WP file.
+"""
+import copy
+import json
+import unittest
+from pathlib import Path
+from hobby_rule_profile_preflight import (
+    compile_candidate, three_original_faq_preflight, produce, ProfileBlocked,
+    REGISTRY, CATALOG, RULE_DIR, COMMON, TYPE_IDS, TYPES,
+)
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.profile = compile_candidate()
+        cls.preview = three_original_faq_preflight(cls.profile)
+        cls.registry = load(REGISTRY)
+        cls.catalog = load(CATALOG)
+        cls.books = {p.name:load(p) for p in (RULE_DIR / COMMON, *(
+            RULE_DIR / (i+".json") for i in TYPE_IDS))}
+
+    def test_01_five_exact_original_types(self):
+        self.assertEqual([x["original_wordpress_type"] for x in self.profile["profiles"]],list(TYPES))
+
+    def test_02_five_independent_own_id_bindings(self):
+        self.assertEqual([x["original_kmulti_rulebook_id"] for x in self.profile["profiles"]],list(TYPE_IDS))
+
+    def test_03_shared_catalog_only_once(self):
+        self.assertEqual(self.profile["shared_catalog_file"],"offline_rules/shared/RULE_CATALOG.json")
+        self.assertEqual(len(self.profile["original_121_rule_ids"]),121)
+
+    def test_04_114_hard_not_claimed_as_passed(self):
+        self.assertEqual(len(self.profile["hard_rule_ids_NOT_RUN"]),114)
+        self.assertEqual(self.profile["hard_qa_passes_claimed"],0)
+
+    def test_05_seven_targets_are_not_hard_gates(self):
+        self.assertEqual(len(self.profile["guidance_rule_ids_NOT_A_HARD_PASS"]),7)
+
+    def test_06_original_121_ids_unique(self):
+        self.assertEqual(len(set(self.profile["original_121_rule_ids"])),121)
+
+    def test_07_every_original_rule_has_one_original_owner(self):
+        self.assertEqual(set(self.profile["original_121_rule_owners"]),set(self.profile["original_121_rule_ids"]))
+        self.assertTrue(all(self.profile["original_121_rule_owners"].values()))
+
+    def test_08_all_three_original_scopes_accounted_once(self):
+        groups=self.profile["rule_scopes"]
+        self.assertEqual({k:len(v) for k,v in groups.items()},
+                         {"ARTICLE":92,"PACKAGE_INTEGRITY":21,"SYSTEM":8})
+        self.assertEqual(len(set(sum(groups.values(),[]))),121)
+
+    def test_09_shared_hobby_rules_not_copied_five_times(self):
+        self.assertEqual(self.profile["shared_rule_count_once"],12)
+        self.assertEqual(len({p["shared_rulebook_file"] for p in self.profile["profiles"]}),1)
+
+    def test_10_own_hobby_rule_count_unique(self):
+        self.assertEqual([len(p["own_type_rule_ids"]) for p in self.profile["profiles"]],
+                         [4,5,5,5,6])
+        self.assertEqual(self.profile["type_specific_rule_count_total"],25)
+        self.assertEqual(len(set(sum([p["own_type_rule_ids"] for p in self.profile["profiles"]],[]))),25)
+
+    def test_11_exact_five_word_targets(self):
+        self.assertEqual([p["editorial_targets_ONLY"]["words"] for p in self.profile["profiles"]],
+                         [[800,1100],[500,800],[650,950],[850,1100],[700,1100]])
+
+    def test_12_exact_five_h2_targets(self):
+        self.assertEqual([p["editorial_targets_ONLY"]["h2"] for p in self.profile["profiles"]],
+                         [[3,5],[2,4],[3,5],[3,5],[3,6]])
+
+    def test_13_no_external_horse_hard_word_750_as_FAQ_override(self):
+        faq=self.profile["profiles"][1]
+        self.assertEqual(faq["editorial_targets_ONLY"]["words"],[500,800])
+        self.assertNotIn("hard_total_words_min",faq["editorial_targets_ONLY"])
+
+    def test_14_no_forced_three_internal_links_for_FAQ(self):
+        self.assertIn("kein Linkfüllstoff",self.profile["profiles"][1]["editorial_targets_ONLY"]["links"])
+
+    def test_15_faq_table_is_not_mandatory(self):
+        self.assertEqual(self.profile["profiles"][1]["editorial_targets_ONLY"]["tables"],"Keine Pflichttabelle.")
+
+    def test_16_real_three_faq_metadata_match(self):
+        self.assertEqual(self.preview["sample_count"],3)
+        self.assertTrue(all(p["original_type"]=="FAQ" for p in self.preview["rows"]))
+
+    def test_17_current_three_FAQ_meet_only_editorial_targets(self):
+        self.assertTrue(all(p["own_editorial_targets_match"] for p in self.preview["rows"]))
+
+    def test_18_existing_source_review_is_not_re_signed(self):
+        self.assertEqual(self.preview["source_list_unique_urls"],10)
+        self.assertEqual(self.preview["earlier_evidenced_source_quotes"],16)
+        self.assertFalse(self.preview["research_complete"])
+
+    def test_19_no_quality_release_flag(self):
+        for k in ("approved_hobby_values","real_facts_owner_approved",
+                  "full_121_owner_QA_executed","trusted_QA_signer_approved",
+                  "writer_allowed","publish_allowed","wordpress_import_created"):
+            self.assertFalse(self.profile[k])
+
+    def test_20_tampered_fifth_type_binding_blocks(self):
+        x=copy.deepcopy(self.registry)
+        h=next(p for p in x["portals"] if p["id"]=="hobby_depot")
+        h["article_type_bindings"]["Anleitung"]="HOBBY_PFLEGE"
+        with self.assertRaisesRegex(ProfileBlocked,"FIVE_ORIGINAL_MINI_TYPES_ONE_TO_ONE_REQUIRED"):
+            compile_candidate(registry=x)
+
+    def test_21_unknown_additional_type_blocks(self):
+        x=copy.deepcopy(self.registry)
+        h=next(p for p in x["portals"] if p["id"]=="hobby_depot")
+        h["article_type_bindings"]["Porträt & Bericht"]="HOBBY_PORTRAET"
+        with self.assertRaisesRegex(ProfileBlocked,"FIVE_ORIGINAL_MINI_TYPES_ONE_TO_ONE_REQUIRED"):
+            compile_candidate(registry=x)
+
+    def test_22_missing_one_121_rule_blocks(self):
+        x=copy.deepcopy(self.catalog)
+        x["rules"].pop()
+        with self.assertRaisesRegex(ProfileBlocked,"121_CATALOG_INCOMPLETE"):
+            compile_candidate(catalog=x)
+
+    def test_23_duplicate_one_rule_id_blocks(self):
+        x=copy.deepcopy(self.catalog)
+        x["rules"][0]["id"]=x["rules"][1]["id"]
+        with self.assertRaisesRegex(ProfileBlocked,"CATALOG_RULE_ID_DUPLICATE_OR_MISSING"):
+            compile_candidate(catalog=x)
+
+    def test_24_unapproved_shared_book_cannot_be_forged_to_approved(self):
+        x=copy.deepcopy(self.books)
+        x[COMMON]["status"]="KMULTI_HOBBY_SHARED_RULES_APPROVED_AND_VERIFIED"
+        with self.assertRaisesRegex(ProfileBlocked,"UNAUTHORIZED_SHARED_BOOK_STATE"):
+            compile_candidate(books=x)
+
+    def test_25_unapproved_type_book_cannot_be_forged_to_approved(self):
+        x=copy.deepcopy(self.books)
+        x["HOBBY_FAQ.json"]["status"]="KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED"
+        with self.assertRaisesRegex(ProfileBlocked,"UNAUTHORIZED_TYPE_BOOK_STATE"):
+            compile_candidate(books=x)
+
+    def test_26_second_copy_of_shared_rules_blocks(self):
+        x=copy.deepcopy(self.books)
+        x["HOBBY_FAQ.json"]["shared_hobby_policy_ref"]="HOBBY_FAQ_DUPLICATE_COMMON.json"
+        with self.assertRaisesRegex(ProfileBlocked,"SHARED_RULES_NOT_SINGLE_REFERENCE"):
+            compile_candidate(books=x)
+
+    def test_27_nonaligned_type_book_blocks(self):
+        x=copy.deepcopy(self.books)
+        x["HOBBY_PFLEGE.json"]["wordpress_article_type"]="Anleitung"
+        with self.assertRaisesRegex(ProfileBlocked,"ORIGINAL_HOBBY_TYPE_OR_ID_CHANGED"):
+            compile_candidate(books=x)
+
+    def test_28_hard_value_injected_into_editorial_target_blocks(self):
+        x=copy.deepcopy(self.books)
+        x["HOBBY_FAQ.json"]["format_guidance"]["values_are"]="APPROVED_HARD_LIMITS"
+        with self.assertRaisesRegex(ProfileBlocked,"UNAPPROVED_HARD_VALUES_OR_INVALID_TARGETS"):
+            compile_candidate(books=x)
+
+    def test_29_source_owner_review_cannot_falsely_self_approve(self):
+        from hobby_rule_profile_preflight import REVIEW
+        x=load(REVIEW)
+        x["research_complete"]=True
+        with self.assertRaisesRegex(ProfileBlocked,"ORIGINAL_RESEARCH_APPROVAL_STATUS_MUST_NOT_BE_FORGED"):
+            three_original_faq_preflight(self.profile,review=x)
+
+    def test_30_real_article_text_identity_tamper_blocks(self):
+        from hobby_rule_profile_preflight import DRAFT
+        x=load(DRAFT)
+        x["articles"][0]["original_five_fields"]["article_type"]="Anleitung"
+        with self.assertRaisesRegex(ProfileBlocked,"FAQ_ORIGINAL_ARTICLE_IDENTITY_CHANGED"):
+            three_original_faq_preflight(self.profile,draft=x)
+
+    def test_31_missing_specific_source_citation_blocks(self):
+        from hobby_rule_profile_preflight import REVIEW
+        x=load(REVIEW)
+        x["articles"][0]["paragraphs"][0]["source_url"]="https://fake.invalid/"
+        with self.assertRaisesRegex(ProfileBlocked,"RESEARCH_QUOTE_NOT_IN_ORIGINAL_SOURCE_LIST"):
+            three_original_faq_preflight(self.profile,review=x)
+
+    def test_32_canonical_preflight_does_not_create_import_file(self):
+        actual=produce()
+        self.assertFalse(actual["wordpress_import_created"])
+        self.assertFalse(actual["original_three_FAQ_preflight"]["wordpress_release_allowed"])
+        self.assertEqual(len(actual["hard_rule_ids_NOT_RUN"]),114)
+
+if __name__=="__main__":
+    unittest.main(verbosity=2)
