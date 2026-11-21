@@ -1,0 +1,36 @@
+# K-Multi-Büro – Hobbydepot-Eingangsprotokoll: fünf eigene Beitragsarten (21.11.2026)
+
+**Status: ÜBERGABE DOKUMENTIERT, NICHT AKTIVIERT.** Dieser Eintrag ist ausschließlich Protokoll und nicht ausführbarer K-Multi-Programmcode. Der Nutzer hat ausdrücklich vorgegeben, **K0 und K-Multi nicht zu verändern**. Daher bleiben Portal-Routing, globaler Regel-Katalog, Produktionssperren, gemeinsame Recherche, Writer und QA unverändert.
+
+## Woher kommt die Hobbydepot-Übergabe?
+
+- Verbindliche Hobbydepot-Quellen: [eigenständiges Fünfer-Manifest](https://github.com/hallo-netizen/affiliate-pferdeportal/blob/work/texterstellung-hobby-hab-arbeitskopien-20261116/protocol/PROJECT_MEMORY/PROJEKTE/HOBBYRAUSCH/TEXTERSTELLUNG/BEITRAGSREGELN_EIGENSTAENDIG_20261121/00_MANIFEST.json) und fünf eigenständige Regelbücher im Hobbydepot-Büro, revisionsfest auf Hobbydepot-Commit `11e72a945c10fa5e55efd493a316fd2f56e38e44`. Diese Bücher sind **Hobby-Redaktionsentwürfe, nicht aktive K-Multi-Runtime-Regelwerte**.
+- WordPress-Originalexport 0.4.24.18: **ein** `WP_K0_UPLOAD_PACKAGE_V1` mit `word_press_order_receipt.site_host=www.hobby-depot.de` und pro Artikel exakt `title`, `target_keyword`, `category`, `article_type`, `plan_slot`.
+- Der bereits vorhandene read-only Portal-Eingang erkennt aus der vorhandenen Hostangabe **einmalig `hobby_depot`**. **Kein zusätzlicher `portal_id`-Parameter in der streng begrenzten Originaldatei**, keine zweite Datei, keine nachträgliche Typentscheidung. Drei historische reale FAQ-Aufträge haben die Portalentscheidung nachgewiesen. Die Prüfung dieser fünf Typen hier ist ausdrücklich **nur der Cross-Repo-Konfigurationsabgleich**, kein neuer WordPress-Echtlauf.
+
+## Cross-Repo-Readback der fünf Original-WordPress-Typen
+
+| Feste MINI-Beitragsart | Eigenes Hobbydepot-Buch | Bisherige K-Multi-Referenz | Bestandsabgleich |
+| --- | --- | --- | --- |
+| Beratung | [10_BERATUNG.json](https://github.com/hallo-netizen/affiliate-pferdeportal/blob/work/texterstellung-hobby-hab-arbeitskopien-20261116/protocol/PROJECT_MEMORY/PROJEKTE/HOBBYRAUSCH/TEXTERSTELLUNG/BEITRAGSREGELN_EIGENSTAENDIG_20261121/10_BERATUNG.json) (`HOBBY_RATGEBER_WISSEN`) | `HOBBY_RATGEBER_WISSEN` | passend |
+| FAQ | [20_FAQ.json](https://github.com/hallo-netizen/affiliate-pferdeportal/blob/work/texterstellung-hobby-hab-arbeitskopien-20261116/protocol/PROJECT_MEMORY/PROJEKTE/HOBBYRAUSCH/TEXTERSTELLUNG/BEITRAGSREGELN_EIGENSTAENDIG_20261121/20_FAQ.json) (`HOBBY_FAQ`) | `HOBBY_FAQ` | passend |
+| Pflege | [30_PFLEGE.json](https://github.com/hallo-netizen/affiliate-pferdeportal/blob/work/texterstellung-hobby-hab-arbeitskopien-20261116/protocol/PROJECT_MEMORY/PROJEKTE/HOBBYRAUSCH/TEXTERSTELLUNG/BEITRAGSREGELN_EIGENSTAENDIG_20261121/30_PFLEGE.json) (`HOBBY_PFLEGE`) | `HOBBY_ANLEITUNG_PFLEGE` | abweichend: nicht ohne K-Multi-Freigabe umstellen |
+| Vergleich | [40_VERGLEICH.json](https://github.com/hallo-netizen/affiliate-pferdeportal/blob/work/texterstellung-hobby-hab-arbeitskopien-20261116/protocol/PROJECT_MEMORY/PROJEKTE/HOBBYRAUSCH/TEXTERSTELLUNG/BEITRAGSREGELN_EIGENSTAENDIG_20261121/40_VERGLEICH.json) (`HOBBY_VERGLEICH`) | `HOBBY_VERGLEICH` | passend |
+| Anleitung | [50_ANLEITUNG.json](https://github.com/hallo-netizen/affiliate-pferdeportal/blob/work/texterstellung-hobby-hab-arbeitskopien-20261116/protocol/PROJECT_MEMORY/PROJEKTE/HOBBYRAUSCH/TEXTERSTELLUNG/BEITRAGSREGELN_EIGENSTAENDIG_20261121/50_ANLEITUNG.json) (`HOBBY_ANLEITUNG`) | `HOBBY_ANLEITUNG_PFLEGE` | abweichend: nicht ohne K-Multi-Freigabe umstellen |
+
+**Wichtige fachliche Abgrenzung:** `Pflege` bedeutet bestehende Dinge erhalten, reinigen und warten; `Anleitung` bedeutet eine neue Handlung bzw. ein Projekt in nachvollziehbaren Schritten ausführen. Ihre neuen Hobby-Bücher sind daher eigenständig. Die derzeitige K-Multi-Referenz für beide auf `HOBBY_ANLEITUNG_PFLEGE` bleibt **vorerst exakt wie bisher**. Es wird keine geheime Alias-Lösung, zweite Typentscheidung oder nachträgliche MINI-Umschreibung eingeführt.
+
+**Nicht als sechste WordPress-Beitragsart aktiviert:** Die frühere Idee `Porträt & Bericht` existiert als Fachkonzept, aber nicht als freigegebene ursprüngliche MINI-Art. Ohne bestehenden WordPress-Typ und bestätigte Magazin-Zielkategorie erfolgt keine Zuordnung.
+
+## Prüf- und Quellenbeleg
+
+- **10/10 direkt aus beiden GitHub-Repositories geprüfte Grenztests**: fünf gültige Originaltypen, fünf eigenständige Hobby-Bücher, identische Portal-ID, zwölf redaktionelle Grundregeln je Buch, Status auf Entwurf, alle fünf Typnamen im existierenden K-Multi-Register, genau zwei Abweichungen Pflege/Anleitung, `NO_VALUES_BLOCKED`, `production_enabled=false`, Website-Hosts korrekt, keine Produktionsaktivierung.
+- Unveränderte K-Multi-Bestandsquellen zum Prüfzeitpunkt: `offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json` (Git-Blob `811abd6063796369320ecdb8ff953a3467d31ae0`) und `offline_rules/OFFLINE_RULE_BINDINGS.json` (Git-Blob `b5bdc176a1a93af430003f91b6760ccd5ade81db`).
+- Unverändertes Hobby-Manifest (Git-Blob `58b92aff0ff8dc4b7f00ab041c7de7ab818a1331`); Bücher in der obigen Tabelle auf feste GitHub-Version `11e72a945c10fa5e55efd493a316fd2f56e38e44` zurückführbar.
+- Qualitäts-/Längen-/Tabellenwerte sind **nur redaktionelle Zielvorschläge**. **Kein** stillschweigendes Kopieren und Aktivieren der K0-Formalregeln, keine Behauptung von 121 ausführbaren Prüfungen aus diesen fünf Hobby-Entwürfen. K0 selbst nur lesend als fachliche Inspiration konsultiert.
+
+## Exakte offene Grenze
+
+Die Hobbydepot-Vorbereitung hat den technischen Übergabepunkt erreicht. Eine tatsächliche Umstellung der beiden bestehenden K-Multi-Typreferenzen, die redaktionelle Autorisierung der Werte und eine Produktionsfreigabe dürfen **nicht** aus diesem Bericht heraus abgeleitet werden. Dies erfordert einen ausdrücklich abgegrenzten separaten Integrationsauftrag an K-Multi, den der Nutzer bislang **nicht** erteilt hat.
+
+**Geänderte Dateien dieses Eintrags:** nur diese Büro-/Protokolldatei und ein Link im bestehenden zentralen K-Multi-Standbericht. **Keine** Änderung an K0, K-Multi-Programmcode, K-Multi-Register, K-Multi-Regelwerten oder WordPress.
