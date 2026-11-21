@@ -66,6 +66,18 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
     else:
         old_bridge_result = 'HISTORICAL_FIXTURE_ONLY_NOT_CURRENT_AUTHORITY'
 
+    # Prove that the SAME original Hab bridge can now accept the already
+    # verified current WordPress route, without using the historic 285 terms.
+    current_bridge = bind_hab_batch(incoming['k0_intake'],
+                                    verified_current_route=routing, include_rulebooks=False)
+    if (len(current_bridge['bindings']) != len(fields)
+            or current_bridge['writer_ready'] is not False
+            or current_bridge['historical_categories_only'] is not False
+            or [b['category_slug'] for b in current_bridge['bindings']] != source_slugs
+            or [b['rulebook_id'] for b in current_bridge['bindings']]
+                != [x['portal_rulebook_id_after_research'] for x in worker['workers']]):
+        raise AuditBlocked('CURRENT_HAB_ORIGINAL_ROUTING_PARITY_FAILED')
+
     # Verify the exact existing rulebook files *separately* for future readiness.
     # Do NOT apply portal text rules before a real shared research completion.
     manifest_dir = root / 'offline_rules' / 'portal_bindings' / 'hab_und_bewahr'
@@ -157,6 +169,12 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
             'old_offline_bridge_result':old_bridge_result,
             'historical_fixture_not_live_category_authority':True,
         },
+        'current_source_hab_bridge': {
+            'status':'PASS_ORIGINAL_ROUTING_ONLY_NOT_RESEARCH_WRITER_APPROVAL',
+            'category_count':len(current_bridge['bindings']),
+            'historical_fixture_used':False, 'writer_allowed':False,
+            'rulebook_ids':[x['rulebook_id'] for x in current_bridge['bindings']],
+            'metadata_unchanged':True},
         'rulebook_integrity_only':book_info,
         'central_vs_hab_catalog': {'central_rule_count':len(central_rules),
              'hab_rule_count':len(hab_ids),
