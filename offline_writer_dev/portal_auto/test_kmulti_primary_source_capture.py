@@ -22,6 +22,13 @@ class SourceCaptureTests(unittest.TestCase):
  def test_hobby_club_own_facility_can_be_checked(self):
   x=capture_one('https://bsc-heidelberg.de/','hobby_depot',factual_claim_scope='OWN_FACILITY',retrieve_original=lambda _:self.example())
   self.assertEqual(x['status'],'SOURCE_RETRIEVED_NOT_FACT_CHECKED')
+ def test_same_official_www_redirect_is_not_a_new_publisher(self):
+  from kmulti_primary_source_capture import _same_official_publisher
+  self.assertTrue(_same_official_publisher('www.tsv-jahn-freising.de','tsv-jahn-freising.de'))
+  self.assertTrue(_same_official_publisher('dsb.de','www.dsb.de'))
+  self.assertFalse(_same_official_publisher('www.dsb.de','dfbv.de'))
+  self.assertFalse(_same_official_publisher('www.dsb.de','club.dsb.de'))
+  self.assertFalse(_same_official_publisher('dsb.de','www.dsb.de.evil.org'))
  def test_no_original_text_is_blocked(self):
   with self.assertRaisesRegex(CaptureBlocked,'SOURCE_TEXT_NOT_SUBSTANTIVE'):
    capture_one('https://www.dsb.de/','hobby_depot',retrieve_original=lambda _: '')

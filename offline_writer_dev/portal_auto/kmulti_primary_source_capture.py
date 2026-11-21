@@ -42,6 +42,18 @@ def _public_dns(host):
         except ValueError as e:raise CaptureBlocked('SOURCE_DNS_INVALID_IP') from e
         if not addr.is_global:raise CaptureBlocked('SOURCE_DNS_NOT_PUBLIC')
 
+def _same_official_publisher(original_host, target_host):
+    """Accept only the conventional www/non-www alias, never arbitrary subdomains.
+
+    The redirect URL still passes the existing source policy and public-DNS
+    checks in the same research owner. This is transport, not a new fact PASS.
+    """
+    def canonical(host):
+        host = (host or '').lower().rstrip('.')
+        return host[4:] if host.startswith('www.') else host
+    return canonical(original_host) == canonical(target_host)
+
+
 def _retrieve_once(approved,portal_id,scope):
     """Network transport after one research-owner suitability decision."""
     class SamePublisher(urllib.request.HTTPRedirectHandler):
@@ -54,7 +66,7 @@ def _retrieve_once(approved,portal_id,scope):
             target=urlsplit(new['url']).hostname or ''
             # Avoid landing on a new site; later approval of a redirected domain
             # is a separate original source decision, not a hidden redirect.
-            if target.lower()!=original.lower():
+            if not _same_official_publisher(original,target):
                 raise CaptureBlocked('SOURCE_REDIRECT_CHANGED_PUBLISHER')
             _public_dns(target)
             return super().redirect_request(req,fp,code,msg,newurl)

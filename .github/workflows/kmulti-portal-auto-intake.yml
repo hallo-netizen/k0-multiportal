@@ -64,6 +64,26 @@ jobs:
           assert result['excerpt_count']==3
           assert result['research_complete'] is False
           assert result['writer_allowed'] is False
+          # Check each OTHER real cited original source exactly once in the
+          # EXISTING research owner. Reachability is not semantic facts QA.
+          from pathlib import Path
+          from kmulti_primary_source_capture import capture_one
+          draft=json.loads(Path('../hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json').read_text(encoding='utf-8'))
+          other_sources=sorted({u for article in draft['articles'] for u in article['sources']} - {url})
+          checked=[]
+          for source_url in other_sources:
+              host=__import__('urllib.parse',fromlist=['urlsplit']).urlsplit(source_url).hostname or ''
+              scope='OWN_FACILITY' if any(host.endswith(x) for x in
+                  ('bsc-heidelberg.de','tsv-jahn-freising.de','bsc-karlsruhe.de','bsv-erlangen.de')) else None
+              item=capture_one(source_url,'hobby_depot',factual_claim_scope=scope)
+              assert item['status']=='SOURCE_RETRIEVED_NOT_FACT_CHECKED'
+              assert item['article_authoring_approved'] is False
+              assert item['publish_allowed'] is False
+              checked.append({'url':source_url,'status':item['status'],
+                              'original_sha256':item['content_sha256']})
+          print(json.dumps({'status':'ALL_CITED_ORIGINALS_RETRIEVED_SEMANTIC_FACT_QA_OPEN',
+              'tested_articles':len(draft['articles']),'distinct_official_pages':1+len(checked),
+              'not_claimed_as_fact_pass':True,'sources':checked},ensure_ascii=False))
           PY
       - name: Test that ONLY the fresh single upload can be selected
         run: |
