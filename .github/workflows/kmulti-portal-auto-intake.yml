@@ -37,6 +37,26 @@ jobs:
           set -euo pipefail
           cd offline_writer_dev/portal_auto
           python -m unittest -v test_kmulti_source_owner_policy.py
+          python -m unittest -v test_kmulti_primary_source_capture.py
+      - name: Retrieve one REAL official DSB source through the shared research owner (DIAGNOSTIC ONLY)
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev/portal_auto
+          python - <<'PY'
+          import json
+          from kmulti_primary_source_capture import capture_one,CaptureBlocked
+          url='https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d'
+          try:
+              result=capture_one(url,'hobby_depot')
+          except CaptureBlocked as err:
+              print(json.dumps({'status':'REAL_SOURCE_RETRIEVAL_BLOCKED','reason':str(err),
+                'research_complete':False,'writer_allowed':False,'publish_allowed':False}))
+              raise
+          print(json.dumps(result,ensure_ascii=False))
+          assert result['status']=='SOURCE_RETRIEVED_NOT_FACT_CHECKED'
+          assert result['article_authoring_approved'] is False
+          PY
       - name: Test that ONLY the fresh single upload can be selected
         run: |
           set -euo pipefail
