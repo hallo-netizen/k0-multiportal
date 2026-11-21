@@ -1,0 +1,76 @@
+name: K-Multi single-file portal auto intake
+on:
+  push:
+    branches: [k0-offline-rule-bindings-20261027]
+    paths:
+      - 'kmulti_inbox/*.json'
+      - 'offline_writer_dev/portal_auto/**'
+      - '.github/workflows/kmulti-portal-auto-intake.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kmulti-single-input-test
+  cancel-in-progress: false
+jobs:
+  validate-original-wordpress-file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exercise portal and security checks
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev/portal_auto
+          python -m unittest -v test_kmulti_portal_entry.py
+      - name: Load exactly ONE original WordPress file and issue direct portal worker hints
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "push" ]; then
+            mapfile -t files < <(git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- 'kmulti_inbox/*.json')
+            if [ ${#files[@]} -eq 0 ]; then
+              echo 'NO_NEW_USER_UPLOAD_ON_CODE_ONLY_PUSH; checking frozen integration fixture'
+              files=('offline_writer_dev/portal_auto/fixtures/original_wordpress_hobby_3.json')
+            fi
+          else
+            files=('offline_writer_dev/portal_auto/fixtures/original_wordpress_hobby_3.json')
+          fi
+          if [ ${#files[@]} -ne 1 ]; then
+            echo "KMULTI_REQUIRES_EXACTLY_ONE_FILE: ${#files[@]}" >&2
+            exit 2
+          fi
+          python offline_writer_dev/portal_auto/kmulti_portal_entry.py "${files[0]}" \
+            --registry offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json \
+            --output KMULTI_SINGLE_UPLOAD_ROUTING.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from sys import path
+          path.insert(0,'offline_writer_dev/portal_auto')
+          from kmulti_portal_entry import build_worker_handoff
+          route=json.loads(Path('KMULTI_SINGLE_UPLOAD_ROUTING.json').read_text())
+          handoff=build_worker_handoff(route)
+          Path('KMULTI_WORKER_HANDOFF.json').write_text(json.dumps(handoff,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps({'status':handoff['status'],'portal_from_upload':handoff['portal_id'],
+            'article_count':handoff['item_count'],'worker_rulebook_ids':[x['portal_rulebook_id_after_research'] for x in handoff['workers']],
+            'text_rules_loaded':False,'writer_allowed':False,'old_k0_used':False},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-PORTAL-AUTO-ONE-UPLOAD-WORKER-HINTS-NOT-WRITTEN
+          path: |
+            KMULTI_SINGLE_UPLOAD_ROUTING.json
+            KMULTI_WORKER_HANDOFF.json
+          retention-days: 7
