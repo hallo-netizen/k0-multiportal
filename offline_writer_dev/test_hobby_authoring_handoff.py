@@ -42,6 +42,47 @@ def old_owner_receipts(package):
     return worker,shared
 
 
+def build_existing_review_documents_for_TEST_ONLY():
+    """Repackage EXISTING real-source review as a test-only K10-shaped transport.
+
+    The real earlier review has no research signoff. These envelopes are NOT
+    genuine approved K10 receipts, and this test MUST NEVER unlock writing.
+    No claim/quote/source is newly judged here.
+    """
+    review=json.loads((HERE/"hobby_trial/HOBBY_3_FACT_REVIEW_20261121.json").read_text())
+    authored=json.loads((HERE/"hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json").read_text())
+    if review["research_complete"] is not False or len(review["articles"])!=3:
+        raise ValueError("ORIGINAL_FACT_REVIEW_IS_NOT_THE_EXPECTED_UNAPPROVED_SOURCE")
+    docs={}
+    for pos,(source_row,proof,draft) in enumerate(zip(
+            EXISTING["k0_intake"]["items"],review["articles"],authored["articles"])):
+        expected_article=EXISTING["word_press_order_receipt"]["items"][pos]["article_id"]
+        if (proof["article_id"]!=expected_article or
+                draft["article_id"]!=expected_article or
+                draft["original_five_fields"]!=source_row):
+            raise ValueError("EXISTING_REVIEW_ARTICLE_IDENTITY_MISMATCH")
+        quoted=[p for p in proof["paragraphs"] if p["kind"]=="SOURCE_CONTEXT_REVIEWED"]
+        docs[source_row["plan_slot"]]={
+            "contract":"K10_REAL_RESEARCH_V1",
+            "article_id":source_row["plan_slot"],
+            "topic":source_row["target_keyword"],
+            "sources":[{"source_id":"S"+str(i+1),"url":url} for i,url in enumerate(draft["sources"])],
+            "claims":[{
+                "fact_id":"REVIEW_QUOTE_"+str(p["paragraph_number"]),
+                "statement":p["article_quote"],
+                "source_url":p["source_url"],
+                "evidence_text":p["source_excerpt"],
+                "review_note":p["review_note"],
+            } for p in quoted],
+            "test_only_repackaged_unapproved_review":True,
+            "original_review_research_complete":False,
+            "real_source_audit_reference":"https://github.com/hallo-netizen/k0-multiportal/actions/runs/44889232903",
+            "publish_allowed":False,
+        }
+    return docs
+
+
+
 class FiveTypeHobbyAuthorQueue(unittest.TestCase):
     def setUp(self):
         self.package=build_five_synthetic_orders()
@@ -153,6 +194,37 @@ class FiveTypeHobbyAuthorQueue(unittest.TestCase):
         b["batch_sha256"]=stable_sha({k:v for k,v in b.items() if k!="batch_sha256"})
         with self.assertRaises(ValueError):
             bind_existing_research(b,synthetic_research_docs(p))
+
+
+    def test_17_original_real_three_FAQ_source_review_documents_reach_author_queue(self):
+        """16 real excerpts/10 sources are transported but NOT declared QA PASS."""
+        worker=build_worker_handoff(verify_source(EXISTING,REG))
+        docs=build_existing_review_documents_for_TEST_ONLY()
+        shared=bind_existing_research(EXISTING["k0_intake"],docs)
+        queued=handoff_hobby_research_to_authoring(worker,shared)
+        self.assertEqual(queued["item_count"],3)
+        self.assertEqual(sum(len(d["claims"]) for d in docs.values()),16)
+        self.assertEqual(len({s["url"] for d in docs.values() for s in d["sources"]}),10)
+        self.assertEqual([j["rulebook_id_after_research"] for j in queued["jobs"]],
+                         ["HOBBY_FAQ"]*3)
+        self.assertTrue(all(j["original_five_fields"]==EXISTING["k0_intake"]["items"][i]
+                            for i,j in enumerate(queued["jobs"])))
+        self.assertFalse(queued["writer_can_run"])
+        self.assertFalse(queued["rulebooks_loaded"])
+
+    def test_18_repackaged_original_review_never_authorizes_writing(self):
+        docs=build_existing_review_documents_for_TEST_ONLY()
+        self.assertTrue(all(d["test_only_repackaged_unapproved_review"] and
+                            d["original_review_research_complete"] is False and
+                            d["publish_allowed"] is False
+                            for d in docs.values()))
+        worker=build_worker_handoff(verify_source(EXISTING,REG))
+        receipt=bind_existing_research(EXISTING["k0_intake"],docs)
+        queued=handoff_hobby_research_to_authoring(worker,receipt)
+        self.assertEqual(queued["status"],
+                         "RESEARCH_DOCUMENTS_RECEIVED_WAITING_OWNER_FACT_QA_AND_RULEBOOK_APPROVAL")
+        self.assertTrue(all(not x["research_quality_certified"] and not x["writer_can_run"]
+                            for x in queued["jobs"]))
 
 
 if __name__=="__main__":
