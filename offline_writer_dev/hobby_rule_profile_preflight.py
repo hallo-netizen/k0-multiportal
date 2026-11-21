@@ -7,6 +7,7 @@ No hard PASS, research owner signoff, writer, original K0 or WordPress call.
 from __future__ import annotations
 
 import argparse
+import ast
 import copy
 import hashlib
 from html import unescape
@@ -351,9 +352,114 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
         "rows": rows,
     }
 
+def qa_rule_owner_readiness(profile, *, legacy_engine_dir=None):
+    """Read-only audit of actual 121 owner identities and verified legacy code.
+
+    Code literals show only a historic implementation REFERENCE, never an
+    executed Hobby rule. This DOES NOT run the horse K0 checker, reinterpret
+    old hard limits, establish fact approval or certify any real QA PASS.
+    """
+    require(profile.get("contract") == CANDIDATE_CONTRACT and
+            profile.get("status") == "FIVE_PROFILE_SOURCES_BOUND_ONE_CATALOG_QA_NOT_RUN",
+            "HOBBY_PROFILE_CANDIDATE_REQUIRED")
+    catalog = load(CATALOG)
+    rules = catalog["rules"]
+    require([r["id"] for r in rules] == profile["original_121_rule_ids"],
+            "SINGLE_ORIGINAL_CATALOG_IDENTITY_CHANGED")
+    d = legacy_engine_dir or (HERE / "original_engine_verified" / "engine")
+    d = Path(d)
+    require(d.is_dir(), "VERIFIED_K0_REFERENCE_DIRECTORY_MISSING")
+    ids = {r["id"] for r in rules}
+    old_reference_map = {r["id"]: [] for r in rules}
+    files_scanned = 0
+    for path in sorted(d.glob("*.py")):
+        try:
+            source = path.read_text(encoding="utf-8")
+            parsed = ast.parse(source, filename=str(path))
+        except (OSError, SyntaxError) as ex:
+            raise ProfileBlocked("LEGACY_REFERENCE_UNREADABLE:" + path.name) from ex
+        files_scanned += 1
+        referenced = {node.value for node in ast.walk(parsed)
+                      if isinstance(node, ast.Constant) and
+                      isinstance(node.value, str) and node.value in ids}
+        for rule_id in referenced:
+            old_reference_map[rule_id].append(path.name)
+    require(files_scanned >= 20, "OLD_K0_REFERENCE_INCOMPLETE")
+    prior = profile.get("original_three_FAQ_preflight")
+    require(isinstance(prior, dict) and prior.get("sample_count") == 3 and
+            prior.get("research_complete") is False and
+            prior["previous_actual_LT68_owner_evidence"]["zero_open_findings"] is True,
+            "REAL_PRIOR_LANGUAGE_RECEIPT_REQUIRED")
+    conflicts = []
+    for row in prior["rows"]:
+        details = row["read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA"]
+        require(isinstance(details, dict) and len(details) == 7,
+                "SEVEN_PROVEN_LEGACY_COLLISIONS_REQUIRED")
+        require(all((bool(value) if isinstance(value, bool)
+                     else value.get("collision") is True)
+                    for value in details.values()), "LEGACY_CONFLICT_NOT_PROVEN_FOR_EACH_ARTICLE")
+        conflicts.append(set(details))
+    collision_set = set.intersection(*conflicts)
+    require(len(collision_set) == 7 and collision_set <= ids,
+            "SEVEN_CATALOG_CONFLICTS_INVALID")
+    rows = []
+    for rule in rules:
+        rid = rule["id"]
+        hard = rule["classification"] == "HARD"
+        category = (
+            "TARGET_GUIDANCE_NOT_A_PASS" if not hard else
+            "CURRENT_REAL_LANGUAGE_EVIDENCE_ONLY_NOT_FINAL_QA" if
+                  rid == "lt68.language_zero_unresolved" else
+            "HOBBY_SPECIFIC_HARD_POLICY_VALUES_NOT_APPROVED" if
+                  rid in collision_set else
+            "ORIGINAL_HOBBY_OWNER_CHECK_NOT_EXECUTED"
+        )
+        rows.append({
+            "rule_id": rid,
+            "classification": rule["classification"],
+            "scope": rule["scope"],
+            "stage": rule["check_stage"],
+            "one_original_owner": rule["owner"],
+            "status": category,
+            "original_K0_legacy_code_exact_id_literals_in": old_reference_map[rid],
+            "legacy_reference_is_executable_Hobby_QA": False,
+            "original_hobby_actual_121_qa_pass": False,
+        })
+    require(len(rows) == 121 and
+            len([r for r in rows if r["classification"] == "HARD"]) == 114 and
+            len([r for r in rows if r["status"] ==
+                 "HOBBY_SPECIFIC_HARD_POLICY_VALUES_NOT_APPROVED"]) == 7,
+            "QUALITY_AUDIT_COVERAGE_MISMATCH")
+    result = {
+        "contract": "KMULTI_HOBBY_OWNER_COVERAGE_AUDIT_NO_WRITER_RELEASE_V1",
+        "source_121_rule_catalog_sha256": profile["shared_catalog_sha256"],
+        "source_authority": "EXISTING_KMULTI_CATALOG_ONE_OWNER_PER_RULE",
+        "rule_rows": rows,
+        "total_rules": 121,
+        "hard_rules": 114,
+        "guidance_targets": 7,
+        "seven_old_cross_portal_hard_value_conflicts": sorted(collision_set),
+        "actual_LanguageTool_6_8_three_original_articles_PASS": True,
+        "actual_LanguageTool_is_not_signed_full_QA": True,
+        "legacy_K0_Python_files_read_only": files_scanned,
+        "legacy_exact_id_literals_found_in_original_K0_reference": sum(
+            bool(v) for v in old_reference_map.values()),
+        "legacy_exact_id_literals_NOT_found_in_original_K0_reference": sum(
+            not bool(v) for v in old_reference_map.values()),
+        "absence_of_exact_literal_does_not_prove_rule_unimplemented": True,
+        "actual_complete_Hobby_121_rule_QA_executed": False,
+        "actual_114_hard_rule_owner_receipts_all_signed_and_PASSED": False,
+        "writer_allowed": False,
+        "publish_allowed": False,
+        "wordpress_import_file_created": False,
+    }
+    return result
+
+
 def produce():
     profile = compile_candidate()
     profile["original_three_FAQ_preflight"] = three_original_faq_preflight(profile)
+    profile["actual_121_owner_readiness_audit"] = qa_rule_owner_readiness(profile)
     return profile
 
 def main():

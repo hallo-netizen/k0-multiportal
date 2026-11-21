@@ -257,5 +257,79 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         self.assertFalse(self.profile["approved_hobby_values"])
         self.assertEqual(self.profile["hard_qa_passes_claimed"],0)
 
+
+    def test_43_all_121_original_owner_ids_audited_exactly_once(self):
+        from hobby_rule_profile_preflight import qa_rule_owner_readiness
+        profile=produce()
+        qa=qa_rule_owner_readiness(profile)
+        self.assertEqual(len(qa["rule_rows"]),121)
+        self.assertEqual(len({r["rule_id"] for r in qa["rule_rows"]}),121)
+        self.assertEqual([r["rule_id"] for r in qa["rule_rows"]],
+                         profile["original_121_rule_ids"])
+
+    def test_44_hard_rules_are_not_claimed_as_real_quality_PASSES(self):
+        audit=produce()["actual_121_owner_readiness_audit"]
+        self.assertEqual(audit["hard_rules"],114)
+        self.assertFalse(audit["actual_complete_Hobby_121_rule_QA_executed"])
+        self.assertFalse(audit["actual_114_hard_rule_owner_receipts_all_signed_and_PASSED"])
+        self.assertFalse(audit["writer_allowed"])
+        self.assertFalse(audit["wordpress_import_file_created"])
+        self.assertTrue(all(not r["original_hobby_actual_121_qa_pass"]
+                            for r in audit["rule_rows"]))
+
+    def test_45_seven_old_foreign_hard_limits_are_explicitly_unapproved(self):
+        audit=produce()["actual_121_owner_readiness_audit"]
+        rows=[r for r in audit["rule_rows"] if
+              r["status"]=="HOBBY_SPECIFIC_HARD_POLICY_VALUES_NOT_APPROVED"]
+        self.assertEqual(len(rows),7)
+        self.assertEqual({r["rule_id"] for r in rows},
+                         set(audit["seven_old_cross_portal_hard_value_conflicts"]))
+        self.assertTrue(all(r["classification"]=="HARD" for r in rows))
+
+    def test_46_language_tool_owner_receipt_is_not_full_QA(self):
+        audit=produce()["actual_121_owner_readiness_audit"]
+        row=next(r for r in audit["rule_rows"]
+                 if r["rule_id"]=="lt68.language_zero_unresolved")
+        self.assertEqual(row["status"],
+                         "CURRENT_REAL_LANGUAGE_EVIDENCE_ONLY_NOT_FINAL_QA")
+        self.assertFalse(row["original_hobby_actual_121_qa_pass"])
+        self.assertTrue(audit["actual_LanguageTool_is_not_signed_full_QA"])
+
+    def test_47_original_K0_code_only_read_for_implementation_references(self):
+        audit=produce()["actual_121_owner_readiness_audit"]
+        self.assertGreaterEqual(audit["legacy_K0_Python_files_read_only"],20)
+        self.assertEqual(
+            audit["legacy_exact_id_literals_found_in_original_K0_reference"]+
+            audit["legacy_exact_id_literals_NOT_found_in_original_K0_reference"],121)
+        self.assertTrue(audit[
+            "absence_of_exact_literal_does_not_prove_rule_unimplemented"])
+        self.assertTrue(all(r["legacy_reference_is_executable_Hobby_QA"] is False
+                            for r in audit["rule_rows"]))
+
+    def test_48_every_original_owner_scope_and_stage_preserved(self):
+        audit=produce()["actual_121_owner_readiness_audit"]
+        rows=audit["rule_rows"]
+        catalog=self.catalog["rules"]
+        self.assertEqual(
+            [(r["rule_id"],r["one_original_owner"],r["scope"],r["stage"])
+             for r in rows],
+            [(r["id"],r["owner"],r["scope"],r["check_stage"])
+             for r in catalog])
+
+    def test_49_no_dangling_owner_if_original_catalog_was_corrupted(self):
+        from hobby_rule_profile_preflight import qa_rule_owner_readiness, ProfileBlocked
+        broken=copy.deepcopy(self.profile)
+        broken["original_121_rule_ids"][0]="forged.missing"
+        broken["original_three_FAQ_preflight"]=self.preview
+        with self.assertRaisesRegex(ProfileBlocked,"SINGLE_ORIGINAL_CATALOG_IDENTITY_CHANGED"):
+            qa_rule_owner_readiness(broken)
+
+    def test_50_still_no_end_to_end_facts_authoring_or_trusted_signer(self):
+        data=produce()
+        self.assertFalse(data["real_facts_owner_approved"])
+        self.assertFalse(data["trusted_QA_signer_approved"])
+        self.assertFalse(data["full_121_owner_QA_executed"])
+        self.assertFalse(data["actual_121_owner_readiness_audit"]["publish_allowed"])
+
 if __name__=="__main__":
     unittest.main(verbosity=2)
