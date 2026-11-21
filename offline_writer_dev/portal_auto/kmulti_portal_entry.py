@@ -51,7 +51,7 @@ def load_registry(path: Path):
         seen.update(hosts)
         require(isinstance(portal.get('article_type_bindings'), dict), 'TYPE_BINDING_MISSING')
         for k, v in portal['article_type_bindings'].items():
-            require(k and isinstance(v, str) and v.startswith('KMULTI_'), 'TYPE_BINDING_INVALID')
+            require(k and isinstance(v, str) and v.startswith(('HOBBY_', 'HAB_', 'PFERDEATELIER_')), 'TYPE_BINDING_INVALID')
     return data
 
 
@@ -145,3 +145,26 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+def build_worker_handoff(validated):
+    """One shared research intake; portal hints available now, no text-rule branch yet."""
+    require(validated.get('contract') == 'KMULTI_AUTO_PORTAL_INTAKE_V1' and
+        validated.get('status') == 'VALIDATED_WAITING_SHARED_RESEARCH' and
+        validated.get('portal_rulebooks_loaded') is False, 'UNVERIFIED_AUTO_PORTAL_ROUTING')
+    return {'contract':'KMULTI_SINGLE_UPLOAD_WORKER_HANDOFF_V1',
+        'status':'WAITING_FOR_SHARED_RESEARCH_OWNER',
+        'portal_id':validated['portal_id'],
+        'site_host':validated['site_host_from_wordpress_file'],
+        'source_batch_sha256':validated['source_batch_sha256'],
+        'source_manifest_sha256':validated['source_receipt_manifest_sha256'],
+        'item_count':validated['original_item_count'],
+        'workers':[{'article_id':x['article_id'],
+                    'portal_id':x['portal_id'],
+                    'portal_rulebook_id_after_research':x['article_type_id'],
+                    'original_five_fields':x['original_five_fields'],
+                    'research_worker':'SHARED_FACTS_OWNER',
+                    'rulebook_load_allowed':False,
+                    'writer_allowed':False} for x in validated['items']],
+        'research_confirmed':False,'writer_allowed':False,
+        'publish_allowed':False,'legacy_k0_called':False}
