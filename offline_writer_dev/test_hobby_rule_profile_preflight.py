@@ -218,5 +218,44 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         with self.assertRaisesRegex(ProfileBlocked,"REAL_LANGUAGE_OWNER_EVIDENCE_INVALID"):
             three_original_faq_preflight(self.profile,language_report=altered)
 
+
+    def test_37_foreign_750_word_floor_is_incompatible_with_real_three_FAQ(self):
+        field="words.hard_total_range"
+        self.assertTrue(all(
+            row["read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA"][field]
+            for row in self.preview["rows"]))
+        self.assertTrue(self.preview["legacy_horse_values_never_imported_or_enforced"])
+
+    def test_38_foreign_h2_and_paragraph_floors_not_inherited(self):
+        for field in ("structure.h2_floor","structure.paragraph_floor"):
+            self.assertTrue(all(
+                row["read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA"][field]
+                for row in self.preview["rows"]))
+
+    def test_39_foreign_exact_3_links_and_old_blocks_not_inherited(self):
+        for field in ("links.visible_exact","structure.required_blocks"):
+            self.assertTrue(all(
+                row["read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA"][field]
+                for row in self.preview["rows"]))
+
+    def test_40_foreign_inline_trace_marker_not_treated_as_signed_research(self):
+        self.assertTrue(all(row[
+            "read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA"
+        ]["facts.trace_required"] for row in self.preview["rows"]))
+        self.assertFalse(self.profile["real_facts_owner_approved"])
+
+    def test_41_hobby_FAQ_no_compulsory_table_vs_horse_conditional(self):
+        for row in self.preview["rows"]:
+            v=row["read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA"]["table.presence_policy"]
+            self.assertTrue(v["collision"])
+            self.assertTrue(v["not_a_current_article_failure"])
+            self.assertEqual(v["hobby_only"],"Keine Pflichttabelle.")
+
+    def test_42_no_horse_rule_can_be_promoted_to_approved_hobby_hard_rule(self):
+        self.assertTrue(self.preview["legacy_diagnostics_approve_no_hobby_rule"])
+        self.assertEqual(self.preview["cross_portal_policy_conflicts_per_article"],7)
+        self.assertFalse(self.profile["approved_hobby_values"])
+        self.assertEqual(self.profile["hard_qa_passes_claimed"],0)
+
 if __name__=="__main__":
     unittest.main(verbosity=2)

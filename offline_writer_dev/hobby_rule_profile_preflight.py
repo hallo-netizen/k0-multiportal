@@ -30,6 +30,7 @@ REVIEW = HERE / "hobby_trial" / "HOBBY_3_FACT_REVIEW_20261121.json"
 LT_EVIDENCE = HERE / "hobby_trial" / "fixtures" / "KMULTI_REAL_LT68_RESULT_20261121.json"
 LT_ORIGINAL_BYTES_SHA256 = "9aa0241a3c7b7627c77460342c4ea6d878e32b2b50ca22b3d0b238f6ebbb78c9"
 LT_RUN = "https://github.com/hallo-netizen/k0-multiportal/actions/runs/44931783156"
+LEGACY_HORSE_REFERENCE_ONLY = ROOT / "offline_rules" / "pferdeatelier" / "RULE_VALUES.json"
 TYPES = ("Beratung", "FAQ", "Pflege", "Vergleich", "Anleitung")
 TYPE_IDS = (
     "HOBBY_RATGEBER_WISSEN", "HOBBY_FAQ", "HOBBY_PFLEGE",
@@ -219,6 +220,10 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
                if x["original_wordpress_type"] == "FAQ")
     words_min, words_max = faq["editorial_targets_ONLY"]["words"]
     h2_min, h2_max = faq["editorial_targets_ONLY"]["h2"]
+    horse = load(LEGACY_HORSE_REFERENCE_ONLY)
+    require(horse.get("contract") == "K10_RULE_VALUES_V1" and
+            horse.get("types", {}).get("FAQ") is not None,
+            "ORIGINAL_REFERENCE_CONTEXT_CHANGED")
     rows = []
     all_sources = set()
     all_referenced_quotes = 0
@@ -253,6 +258,40 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
         paragraphs = re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", html, re.I | re.S)
         targets_match = words_min <= word_count <= words_max and h2_min <= h2_count <= h2_max
         require(targets_match, "ORIGINAL_FAQ_EDITORIAL_TARGET_DRIFT:" + str(i))
+        # Read-only DIAGNOSTIC: these are HORSE K0 fields. They must never
+        # silently become Hobby decisions or a second content quality gate.
+        horse_legacy = horse["ppm_parity"]["content"]
+        roles = {
+            "words.hard_total_range":
+              not (horse["balance"]["hard_total_words_min"] <= word_count
+                   <= horse["balance"]["hard_total_words_max"]),
+            "structure.h2_floor": h2_count < horse_legacy["minimum_h2"],
+            "structure.paragraph_floor":
+              len(paragraphs) < horse_legacy["minimum_paragraphs"],
+            "links.visible_exact":
+              len(re.findall(r"<a\\b", html, re.I)) !=
+              horse["global"]["visible_links_exact"],
+            "structure.required_blocks":
+              not all(('data-block="' + name + '"') in html
+                      for name in horse["types"]["FAQ"]["required_blocks"]),
+            "facts.trace_required":
+              len(re.findall(r'class=["\\\']ppm-source-trace\\b', html, re.I)) <
+              horse["global"]["source_trace"]["minimum_count"],
+        }
+        # A conditional old "REQUIRED_UNLESS_EXCEPTION" table versus Hobby
+        # "Keine Pflichttabelle" is a policy collision, NOT a proof the
+        # particular FAQ needs a table.
+        horse_table_policy = horse["table"]["presence_policy"]["FAQ"]
+        hobby_table_policy = faq["editorial_targets_ONLY"]["tables"]
+        require(horse_table_policy == "REQUIRED_UNLESS_EXCEPTION" and
+                hobby_table_policy == "Keine Pflichttabelle.",
+                "BASELINE_VS_HOBBY_POLICY_UNEXPECTED")
+        roles["table.presence_policy"] = {
+            "collision": True,
+            "not_a_current_article_failure": True,
+            "horse_only": horse_table_policy,
+            "hobby_only": hobby_table_policy,
+        }
         counted = [p for p in proof.get("paragraphs", [])
                    if p.get("kind") == "SOURCE_CONTEXT_REVIEWED"]
         require(len(paragraphs) == len(proof.get("paragraphs", [])) and
@@ -278,6 +317,7 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
             "h2_count": h2_count,
             "paragraph_count": len(paragraphs),
             "own_editorial_targets_match": True,
+            "read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA": roles,
             "source_excerpts_cited_in_existing_review": len(counted),
             "source_retrieval_recheck_in_this_step": False,
             "real_semantic_facts_approved": False,
@@ -292,6 +332,10 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
         "source_list_unique_urls": len(all_sources),
         "earlier_evidenced_source_quotes": all_referenced_quotes,
         "research_complete": False,
+        "legacy_horse_values_never_imported_or_enforced": True,
+        "legacy_horse_reference_only": "offline_rules/pferdeatelier/RULE_VALUES.json",
+        "cross_portal_policy_conflicts_per_article": 7,
+        "legacy_diagnostics_approve_no_hobby_rule": True,
         "previous_actual_LT68_owner_evidence": {
             "verified_unchanged_byte_copy": True,
             "file_sha256": LT_ORIGINAL_BYTES_SHA256,
