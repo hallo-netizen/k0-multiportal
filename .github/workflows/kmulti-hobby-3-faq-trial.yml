@@ -18,6 +18,8 @@ jobs:
         working-directory: offline_writer_dev/hobby_trial
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -52,6 +54,26 @@ jobs:
               print('PASS: absent real LanguageTool 6.8 JAR blocks article release')
           else:
               raise RuntimeError('Missing real language engine improperly accepted')
+          PY
+      - name: Verify no false WordPress file or stale output with independent security gate
+        run: |
+          python -m unittest -v test_kmulti_safe_delivery.py
+          python - <<'PY'
+          import subprocess,sys
+          from pathlib import Path
+          target=Path('KMULTI_WORDPRESS_IMPORT.json')
+          target.write_text('STALE_OLD_ARTICLE_FILE',encoding='utf-8')
+          p=subprocess.run([sys.executable,'kmulti_safe_delivery.py',
+            'fixtures/original_wordpress_hobby_3.json',
+            'fixtures/kmulti_hobby_3_authored_faq.json',
+            'missing_verified_research_and_121_rules.json',
+            '../../offline_rules/portal_bindings/hobby_depot/proposals_20261120/candidate_complete_books/20_FAQ_FULL_SOURCE_CANDIDATE.json',
+            'missing_real_trusted_QA_certificate.json',
+            '--output',str(target)],capture_output=True,text=True,check=False)
+          assert p.returncode==2,(p.returncode,p.stdout,p.stderr)
+          assert not target.exists(),'stale WordPress file survived blocked current release'
+          assert 'BLOCKED_NO_FINAL_WORDPRESS_FILE' in p.stdout,p.stdout
+          print('PASS: no qualified QA signature -> blocked; stale output removed')
           PY
       - name: Prove current unapproved Hobby rulebook cannot produce an import file
         run: |
