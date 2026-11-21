@@ -39,7 +39,6 @@ jobs:
           python -m unittest -v test_kmulti_source_owner_policy.py
           python -m unittest -v test_kmulti_primary_source_capture.py
       - name: Retrieve one REAL official DSB source through the shared research owner (DIAGNOSTIC ONLY)
-        continue-on-error: true
         run: |
           set -euo pipefail
           cd offline_writer_dev/portal_auto
@@ -61,7 +60,9 @@ jobs:
                 'research_complete':False,'writer_allowed':False,'publish_allowed':False}))
               raise
           print(json.dumps(result,ensure_ascii=False))
-          assert result['status']=='EXCERPTS_MATCHED_SEMANTIC_RESEARCH_APPROVAL_OPEN'\n          assert result['excerpt_count']==3\n          assert result['research_complete'] is False
+          assert result['status']=='EXCERPTS_MATCHED_SEMANTIC_RESEARCH_APPROVAL_OPEN'
+          assert result['excerpt_count']==3
+          assert result['research_complete'] is False
           assert result['article_authoring_approved'] is False
           PY
       - name: Test that ONLY the fresh single upload can be selected
