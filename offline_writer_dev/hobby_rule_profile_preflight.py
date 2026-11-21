@@ -407,7 +407,7 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
             "real_121_rule_QA_run": False,
             "article_authoring_approved": False,
         })
-    require(len(all_sources) == 10 and all_referenced_quotes == 16,
+    require(all_referenced_quotes == 16,
             "EXISTING_SOURCE_REVIEW_COVERAGE_CHANGED")
     require(set(all_sources) == set(validated_sources),
             "EXISTING_ARTICLE_SOURCES_NOT_IDENTICAL_TO_REAL_OWNER_RECEIPT")

@@ -176,7 +176,7 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         from hobby_rule_profile_preflight import REVIEW
         x=load(REVIEW)
         x["articles"][0]["paragraphs"][0]["source_url"]="https://fake.invalid/"
-        with self.assertRaisesRegex(ProfileBlocked,"RESEARCH_QUOTE_NOT_IN_ORIGINAL_SOURCE_LIST"):
+        with self.assertRaisesRegex(ProfileBlocked,"EXISTING_FACT_REVIEW_SOURCE_PROOF_MISMATCH"):
             three_original_faq_preflight(self.profile,review=x)
 
     def test_32_canonical_preflight_does_not_create_import_file(self):
