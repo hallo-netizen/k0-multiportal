@@ -29,7 +29,7 @@ jobs:
           cd offline_writer_dev
           python -m unittest -v test_kmulti_authoring_station.py test_kmulti_existing_research_handoff.py test_kmulti_shared_research_evidence.py
           cd portal_auto
-          python -m unittest -v test_kmulti_portal_entry.py test_kmulti_current_upload.py
+          python -m unittest -v test_kmulti_portal_entry.py test_kmulti_current_upload.py test_kmulti_source_owner_policy.py test_kmulti_primary_source_capture.py
       - name: Verify complete Hab three-order K-Multi chain without synthetic PASS
         shell: bash
         run: |
