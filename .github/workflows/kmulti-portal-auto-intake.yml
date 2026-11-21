@@ -45,16 +45,23 @@ jobs:
           cd offline_writer_dev/portal_auto
           python - <<'PY'
           import json
-          from kmulti_primary_source_capture import capture_one,CaptureBlocked
+          from kmulti_primary_source_capture import verify_excerpts_once,CaptureBlocked
           url='https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d'
           try:
-              result=capture_one(url,'hobby_depot')
+              result=verify_excerpts_once(url,'hobby_depot',[
+                  {'statement':'Der WA-3D-Wettkampf nutzt Ziele mit nicht vorgegebenen Entfernungen.',
+                   'evidence_text':'nur unbekannte Entfernungen'},
+                  {'statement':'Die Qualifikationsrunde hat 24 Ziele.',
+                   'evidence_text':'24 Ziele'},
+                  {'statement':'Je Ziel sind zwei Pfeile in der angegebenen Zeit vorgesehen.',
+                   'evidence_text':'2 Pfeile pro Ziel in 120 Sekunden'}
+              ])
           except CaptureBlocked as err:
               print(json.dumps({'status':'REAL_SOURCE_RETRIEVAL_BLOCKED','reason':str(err),
                 'research_complete':False,'writer_allowed':False,'publish_allowed':False}))
               raise
           print(json.dumps(result,ensure_ascii=False))
-          assert result['status']=='SOURCE_RETRIEVED_NOT_FACT_CHECKED'
+          assert result['status']=='EXCERPTS_MATCHED_SEMANTIC_RESEARCH_APPROVAL_OPEN'\n          assert result['excerpt_count']==3\n          assert result['research_complete'] is False
           assert result['article_authoring_approved'] is False
           PY
       - name: Test that ONLY the fresh single upload can be selected
