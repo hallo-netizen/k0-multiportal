@@ -19,6 +19,7 @@ sys.path.insert(0,str(REPO/'offline_writer_dev'))
 sys.path.insert(0,str(REPO/'offline_rules'/'portal_bindings'/'hab_und_bewahr'))
 from kmulti_hab_fullchain_audit import audit, AuditBlocked
 from kmulti_portal_entry import verify_source, load_registry, EntryBlocked, stable_sha
+from hab_five_field_bridge import bind_hab_batch, BindingBlocked
 from kmulti_common_research_entry import document_shared_source_evidence
 from kmulti_shared_research_evidence import ResearchBlocked
 from kmulti_source_owner_policy import approved_source_url, SourceBlocked
@@ -61,6 +62,35 @@ class OriginalHabFullChainTests(unittest.TestCase):
 
     def test_audit_reproducible_no_hidden_state(self):
         self.assertEqual(audit(ORIGINAL),audit(ORIGINAL))
+
+    def test_corrected_original_bridge_accepts_all_three_current_categories(self):
+        route=verify_source(self.p,REG)
+        h=bind_hab_batch(self.p['k0_intake'],verified_current_route=route)
+        self.assertEqual(len(h['bindings']),3)
+        self.assertFalse(h['historical_categories_only'])
+        self.assertFalse(h['writer_ready'])
+        self.assertEqual([x['category_slug'] for x in h['bindings']],
+                         [x['category'] for x in self.p['k0_intake']['items']])
+        self.assertEqual(audit(ORIGINAL)['current_source_hab_bridge']['status'],
+                         'PASS_ORIGINAL_ROUTING_ONLY_NOT_RESEARCH_WRITER_APPROVAL')
+
+    def test_forged_current_route_cannot_substitute_category(self):
+        route=verify_source(self.p,REG)
+        route['items'][0]['original_five_fields']['category']='fake-value'
+        with self.assertRaisesRegex(BindingBlocked,'CURRENT_WORDPRESS_ORIGINAL_ROW_MISMATCH'):
+            bind_hab_batch(self.p['k0_intake'], verified_current_route=route)
+
+    def test_wrong_portal_route_cannot_be_used(self):
+        route=verify_source(self.p,REG)
+        route['portal_id']='pferdeatelier'
+        with self.assertRaisesRegex(BindingBlocked,'CURRENT_WORDPRESS_ORIGINAL_ROUTE_NOT_VERIFIED'):
+            bind_hab_batch(self.p['k0_intake'], verified_current_route=route)
+
+    def test_reordered_current_route_items_blocked(self):
+        route=verify_source(self.p,REG)
+        route['items'][0],route['items'][1]=route['items'][1],route['items'][0]
+        with self.assertRaisesRegex(BindingBlocked,'CURRENT_WORDPRESS_ORIGINAL_ROW_MISMATCH'):
+            bind_hab_batch(self.p['k0_intake'], verified_current_route=route)
 
     def test_real_three_categories_not_in_historical_285(self):
         r=audit(ORIGINAL)
