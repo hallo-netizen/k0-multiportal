@@ -46,4 +46,36 @@ class LanguageAdapterTests(unittest.TestCase):
           with patch('kmulti_lt68.subprocess.run',return_value=self.mock_call('{}')):
             with self.assertRaisesRegex(LanguageBlocked,'LT68_MATCH_LIST_MISSING'):
               check_language(self.jar,self.articles)
+    def test_official_blankbogen_term_ignored_exactly_by_language_owner(self):
+        self.articles[0]['html']='<p>Ein Blankbogen ist eine Bogenart.</p>'
+        text=visible_text(self.articles[0]['html'])
+        off=text.index('Blankbogen')
+        match={'offset':off,'length':len('Blankbogen'),'rule':{'id':'GERMAN_SPELLER_RULE'}}
+        with patch('kmulti_lt68.sha_bytes',side_effect=lambda x: JAR_SHA256 if x==b'not an actual jar' else __import__('hashlib').sha256(x).hexdigest()):
+          with patch('kmulti_lt68.subprocess.run',return_value=self.mock_call(json.dumps({'matches':[match]}))):
+            result=check_language(self.jar,self.articles)
+        self.assertEqual(result['status'],'PASS')
+        self.assertEqual(result['items'][0]['unresolved_findings'],0)
+        self.assertEqual(result['items'][0]['recognized_official_terms'][0]['term'],'Blankbogen')
+
+    def test_unapproved_spelling_word_still_blocks(self):
+        self.articles[0]['html']='<p>Ein Blankbogenn ist eine Bogenart.</p>'
+        text=visible_text(self.articles[0]['html'])
+        off=text.index('Blankbogenn')
+        match={'offset':off,'length':len('Blankbogenn'),'rule':{'id':'GERMAN_SPELLER_RULE'}}
+        with patch('kmulti_lt68.sha_bytes',side_effect=lambda x: JAR_SHA256 if x==b'not an actual jar' else __import__('hashlib').sha256(x).hexdigest()):
+          with patch('kmulti_lt68.subprocess.run',return_value=self.mock_call(json.dumps({'matches':[match]}))):
+            result=check_language(self.jar,self.articles)
+        self.assertEqual(result['status'],'REPAIR_REQUIRED')
+        self.assertEqual(result['items'][0]['unresolved_findings'],1)
+
+    def test_official_term_not_a_blanket_exception_to_other_rules(self):
+        self.articles[0]['html']='<p>Ein Blankbogen ist eine Bogenart.</p>'
+        off=visible_text(self.articles[0]['html']).index('Blankbogen')
+        match={'offset':off,'length':len('Blankbogen'),'rule':{'id':'SOME_OTHER_RULE'}}
+        with patch('kmulti_lt68.sha_bytes',side_effect=lambda x: JAR_SHA256 if x==b'not an actual jar' else __import__('hashlib').sha256(x).hexdigest()):
+          with patch('kmulti_lt68.subprocess.run',return_value=self.mock_call(json.dumps({'matches':[match]}))):
+            result=check_language(self.jar,self.articles)
+        self.assertEqual(result['status'],'REPAIR_REQUIRED')
+
 if __name__=='__main__':unittest.main()
