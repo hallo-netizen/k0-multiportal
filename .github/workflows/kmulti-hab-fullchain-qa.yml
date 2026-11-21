@@ -30,6 +30,42 @@ jobs:
           python -m unittest -v test_kmulti_authoring_station.py test_kmulti_existing_research_handoff.py test_kmulti_shared_research_evidence.py
           cd portal_auto
           python -m unittest -v test_kmulti_portal_entry.py test_kmulti_current_upload.py
+      - name: Verify complete Hab three-order K-Multi chain without synthetic PASS
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev/portal_auto
+          python -m unittest -v test_kmulti_hab_fullchain_audit.py
+          cd ../..
+          python offline_writer_dev/portal_auto/kmulti_hab_fullchain_audit.py \
+            kmulti_inbox/20261121-hab-3-current-original-upload-1940.json \
+            --output KMULTI_HAB_CURRENT_FULLCHAIN_AUDIT_NOT_IMPORT.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('KMULTI_HAB_CURRENT_FULLCHAIN_AUDIT_NOT_IMPORT.json').read_text())
+          assert r['item_count']==3 and r['all_five_original_fields_unchanged']
+          assert r['stages'][0]['result']=='PASS' and r['stages'][-1]['result']=='NOT_CREATED'
+          assert r['stages'][7]['executed_checks']==0
+          assert r['central_vs_hab_catalog']['central_rule_count']==121
+          assert r['central_vs_hab_catalog']['hab_rule_count']==117
+          assert not r['verified_wordpress_import_exists']
+          assert not Path('KMULTI_WORDPRESS_IMPORT.json').exists()
+          print('PASS: full stage inventory checked. Release is BLOCKED, no fictitious WP import.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-HAB-THREE-ORIGINAL-FULLCHAIN-RECEIPT-NOT-IMPORT
+          path: KMULTI_HAB_CURRENT_FULLCHAIN_AUDIT_NOT_IMPORT.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Original independent LT68 and signed release gates reject missing QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check 'cryptography==46.0.3'
+          cd offline_writer_dev/hobby_trial
+          python -m unittest -v test_kmulti_lt68.py test_kmulti_single_release.py test_kmulti_safe_delivery.py
       - name: Snapshot exact original sources for full multi-stage code audit
         shell: bash
         run: |
