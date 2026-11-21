@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 from pathlib import Path
-from kmulti_portal_entry import verify_source,load_registry,stable_sha,EntryBlocked
+from kmulti_portal_entry import verify_source,load_registry,stable_sha,EntryBlocked,build_worker_handoff
 ROOT=Path(__file__).parent
 BASE=json.loads((ROOT/'fixtures/original_wordpress_hobby_3.json').read_text())
 REG=load_registry(ROOT/'KMULTI_PORTAL_REGISTRY.json')
@@ -16,14 +16,32 @@ class TestAutoPortal(unittest.TestCase):
   def blocked(self,p,code):
     with self.assertRaises(EntryBlocked) as ctx: verify_source(p,REG)
     self.assertIn(code,str(ctx.exception))
+  def test_worker_receipts_are_complete_and_do_not_preselect_rules(self):
+    result=build_worker_handoff(verify_source(BASE,REG))
+    self.assertEqual(result['portal_id'],'hobby_depot')
+    self.assertEqual(result['item_count'],3)
+    self.assertEqual(len(result['workers']),3)
+    self.assertEqual([x['portal_rulebook_id_after_research'] for x in result['workers']],['HOBBY_FAQ']*3)
+    self.assertTrue(all(not x['rulebook_load_allowed'] for x in result['workers']))
+    self.assertTrue(all(x['portal_id']=='hobby_depot' for x in result['workers']))
+
+  def test_no_worker_release_from_fake_proof(self):
+    a=verify_source(BASE,REG)
+    a['status']='RESEARCH_COMPLETE_BY_USER'
+    self.blocked_handoff(a,'UNVERIFIED_AUTO_PORTAL_ROUTING')
+
+  def blocked_handoff(self,value,code):
+    with self.assertRaises(EntryBlocked) as ctx:build_worker_handoff(value)
+    self.assertIn(code,str(ctx.exception))
+
   def test_real_hobby_batch(self):
     b=verify_source(BASE,REG);self.assertEqual(b['portal_id'],'hobby_depot');self.assertEqual(len(b['items']),3)
-    self.assertTrue(all(x['article_type_id']=='KMULTI_HOBBY_FAQ' for x in b['items']))
+    self.assertTrue(all(x['article_type_id']=='HOBBY_FAQ' for x in b['items']))
     self.assertTrue(all(x['portal_id']=='hobby_depot' for x in b['items']))
     self.assertFalse(b['portal_rulebooks_loaded']);self.assertFalse(b['writer_allowed'])
     self.assertFalse(b['legacy_k0_called']);self.assertFalse(b['article_type_decided_again'])
   def test_domains_are_distinct(self):
-    for host,portal,kind in [('www.hobby-depot.de','hobby_depot','KMULTI_HOBBY_FAQ'),('pferde-atelier.de','pferdeatelier','KMULTI_PFERDEATELIER_FAQ'),('www.hab-und-bewahr.de','hab_und_bewahr','KMULTI_HAB_FAQ')]:
+    for host,portal,kind in [('www.hobby-depot.de','hobby_depot','HOBBY_FAQ'),('pferde-atelier.de','pferdeatelier','PFERDEATELIER_FAQ'),('www.hab-und-bewahr.de','hab_und_bewahr','HAB_FAQ')]:
       p=copy.deepcopy(BASE);p['word_press_order_receipt']['site_host']=host;resign(p)
       b=verify_source(p,REG);self.assertEqual((b['portal_id'],b['items'][0]['article_type_id']),(portal,kind))
   def test_fake_site(self):
