@@ -249,6 +249,40 @@ jobs:
       - name: Stop on real candidate text errors; no false K-Multi release
         if: steps.habstylelt.outcome == 'failure'
         run: exit 1
+      - name: REAL owner merge - 50 of 110 Hab rules per current article
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev/hobby_trial
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from kmulti_lt68 import bind_hab_original_hard_language_receipt
+          root=Path('../..')
+          candidates=json.loads(Path('../portal_auto/hab_current/hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json').read_text())
+          original_receipt=json.loads((root/'KMULTI_HAB_REAL_THREE_AUTHOR_DRAFT_PREFLIGHT_NOT_RELEASE.json').read_text())
+          author=original_receipt['editorial_candidate_gate']
+          real_lt=json.loads((root/'KMULTI_HAB_EDITORIAL_3_REAL_LT68_NOT_RELEASED.json').read_text())
+          merged=bind_hab_original_hard_language_receipt(candidates,author,real_lt)
+          assert merged['article_count']==3
+          assert all((row['original_hab_110_partial']['passed'],
+                      row['original_hab_110_partial']['not_executed'],
+                      row['original_hab_110_partial']['failed'])==(50,60,0)
+                     for row in merged['items'])
+          assert not merged['full_hab_quality_approved']
+          assert not merged['fact_owner_semantic_approval']
+          assert not merged['word_press_import_file_created']
+          assert not merged['publish_allowed']
+          (root/'KMULTI_HAB_REAL_3_HARD_50_PLUS_REAL_LT68_NOT_IMPORT.json').write_text(
+              json.dumps(merged,ensure_ascii=False,indent=2)+chr(10))
+          print('PASS: 50/110 real original KMulti HARD receipts per article, including one genuine pinned LT68 receipt, 60 UNEXECUTED, release BLOCKED')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-HAB-REAL-50-OF-110-HARD-RECEIPTS-NOT-IMPORT
+          path: KMULTI_HAB_REAL_3_HARD_50_PLUS_REAL_LT68_NOT_IMPORT.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Snapshot exact original sources for full multi-stage code audit
         shell: bash
         run: |
