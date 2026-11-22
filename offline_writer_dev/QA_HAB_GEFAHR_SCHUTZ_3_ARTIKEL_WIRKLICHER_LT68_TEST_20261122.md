@@ -1,5 +1,23 @@
 # Original-K-Multi Hab: Gefahr-&-Schutz-Gestaltungsprobe – erfolgreich, NICHT freigegeben
 
+## Verbindlicher technischer Anschlussstand – 22.11.2026, Fortsetzung nach dem Ersttest
+
+**Dieser Abschnitt hat Vorrang gegenüber älteren, unten weiterhin als Historie erhaltenen Zwischenständen.**
+
+1. **Merksatz-Pflicht aktiv beim bestehenden Original-K-Multi-Autoren-Owner** für die gegenwärtigen vollwertigen Hab-Fachartikel: Ohne Merksatz wird der aktuelle Originalautoren-Preflight standardmäßig abgewiesen. Die unveränderte alte 3er-Datei dient ausdrücklich nur als historische Kontrollreferenz mit bewusst ausgeschaltetem neuen Stilcheck. Die **separate überarbeitete 3er-Datei** besteht den Standardcheck mit exakt drei Merksätzen und einem thematisch begründeten „Wichtig“-Hinweis. Die bisherigen fünf Fachregelbücher und der Original-K0 wurden nicht geändert. Noch keine pauschale FAQ- oder Berichts-Pflicht – die fachlich vorgesehenen Ausnahmen bleiben getrennt zu prüfen.
+2. **Quellenprüfung konkret weitergeführt:** Die 12 bereits bestehenden Textbelege aus den fünf amtlichen Original-Quellenseiten wurden anhand der öffentlich lesbaren Originalseiten im Zusammenhang überprüft. Die neue, gesondert dokumentierte **Kontextprüfung** ist innerhalb des bestehenden Original-Quellen-Owners mit allen 12 ursprünglichen Faktenkennungen, Aussagen, URLs und Original-Auszügen verbunden; 10 Negativ-/Positivtests schützen gegen stilles Austauschen und falsche Vollfreigaben. **Keine** erneute Keyword-/Quellenrecherche in GitHub Actions, keine neue bezahlte API-Abfrage. Vollständige fachliche Freigabe **aller Aussagen der Artikel bleibt weiterhin offen**.
+3. **Echter Original-GitHub-Actions-Lauf:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45010584262 – **SUCCESS**, 69 + 98 + 26 + 53 = **246 technische Tests bestanden**, nicht als 110-Hab-Regelprüfungen ausgegeben. LanguageTool 6.8 **auf den drei Original- und den drei ergänzten Texten jeweils [0,0,0] offene Sprachfehler**.
+4. **Gesamtprüfung korrigiert:** Das ursprüngliche K-Multi-Gesamtprotokoll erkennt jetzt tatsächlich **drei geschriebene Artikel**, den vorgeschriebenen Merksatz und die **12 geprüften Quellenbelege aus fünf amtlichen Quellen**. Die ältere Anzeige „NOT_RUN_NO_ARTICLES“ ist als sachlich veraltet ersetzt. K-Multi bleibt ausdrücklich gesperrt, solange die originale vollständige **110-HARD-Prüfung**, alle Artikel-Fakten, die WordPress-Rendering-/Integritätsprüfung und die unabhängige signierte Release-Autorität nicht vollständig bestanden sind.
+5. **Erhalt nachgewiesen:** Alle fünf ursprünglichen Hab-Regelbücher und die Original-3er-Artikeldatei waren nach dem Test in GitHub **6/6 byteidentisch** zu ihren vorher festgehaltenen Git-Blob-Werten. Keine WordPress-Inbetriebnahme, kein neues Plugin, kein freigegebener Import.
+
+**Künftiger Arbeitsfokus:** fehlende ursprüngliche vollständige 110-HARD-Fach- und Artikel-Endkontrolle im selben Original-K-Multi schließen; valide Tatsache/Quelle nachweisen; Layout der bestehenden Hab-Warn-/Merksatz-Boxen am echten WordPress-Frontend prüfen, erst danach Signatur und Import. Keine Behauptung einer bereits erfolgten K-Multi-Gesamtfreigabe.
+
+**Nachweise:** [Original-GitHub-Testlauf](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45010584262) · [Quellenkontext 12/12 mit Sperre](https://github.com/hallo-netizen/k0-multiportal/blob/k0-offline-rule-bindings-20261027/offline_writer_dev/portal_auto/hab_current/HAB_12_CLAIMS_OFFICIAL_CONTEXT_REVIEW_PARTIAL_20261122.json) · [aktuelle Hab-Ausgangs- und Textprüfung](https://github.com/hallo-netizen/k0-multiportal/blob/k0-offline-rule-bindings-20261027/offline_writer_dev/portal_auto/kmulti_hab_fullchain_audit.py)
+
+---
+
+
+
 Datum 22.11.2026. Originalworkflow: https://github.com/hallo-netizen/k0-multiportal/actions/runs/45009404608
 
 ## Geprüfte Ist-Fakten
