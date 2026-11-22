@@ -140,7 +140,7 @@ class OriginalHabLanguageHardBindingTests(unittest.TestCase):
         self.assertEqual(result['article_count'],3)
         for row in result['items']:
             ledger=row['original_hab_110_partial']
-            self.assertEqual((ledger['passed'],ledger['not_executed'],ledger['failed']),(50,60,0))
+            self.assertEqual((ledger['passed'],ledger['not_executed'],ledger['failed']),(57,53,0))
             self.assertFalse(ledger['full_110_hard_rules_verified'])
             self.assertFalse(ledger['publish_allowed'])
         self.assertFalse(result['writer_release_ready'])
