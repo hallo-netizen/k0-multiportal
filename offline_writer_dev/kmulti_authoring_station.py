@@ -96,6 +96,141 @@ def inspect_hab_editorial_style(article_html, *, require_merksatz=False):
     }
 
 
+
+def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_blocks, required_lists):
+    """Run precisely named, actually measurable Hab HARD rules in EXISTING author owner.
+
+    Never treat the remaining unexecuted 110-catalog entries as PASS. Source
+    meaning, semantic appropriateness and release remain independent blockers.
+    This is K-MULTI code; it does not import/call original legacy K0.
+    """
+    import re
+    import html as htmllib
+
+    body = article["html"]
+    values = rulebook["grundregeln_original_unveraendert"]["allgemeine_regelwerte_vollkopie"]
+    catalog = rulebook["grundregeln_original_unveraendert"]["regelkatalog_vollkopie"]["rules"]
+    hard = [x for x in catalog if x["classification"] == "HARD"]
+    if len(hard) != 110 or len({x["id"] for x in hard}) != 110:
+        raise AuthoringBlocked("HAB_ORIGINAL_110_CATALOG_INTEGRITY_FAIL")
+    def text_only(x):
+        return " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", x)).split())
+    def word_count(x):
+        return len(text_only(x).split())
+    def check(condition, reason):
+        return {"pass": bool(condition), "evidence": reason}
+
+    h2s = [text_only(x) for x in re.findall(r"<h2\b[^>]*>(.*?)</h2>", body, re.S | re.I)]
+    paras = len(re.findall(r"<p\b", body, re.I))
+    lists = list(re.finditer(r"<ul\b[^>]*>(.*?)</ul>", body, re.S | re.I))
+    max_list = max([(len(re.findall(r"<li\b", x.group(1), re.I))) for x in lists] or [0])
+    links = list(re.finditer(r"<a\b([^>]*)>(.*?)</a>", body, re.S | re.I))
+    link_roles = re.findall(r'data-kmulti-link-role="([^"]+)"', body)
+    observed_blocks = re.findall(r'data-kmulti-block="([^"]+)"', body)
+    observed_lists = re.findall(r'<ul\b[^>]*data-kmulti-list="([^"]+)"', body)
+    sect_ids = re.findall(r'<section\b[^>]*\bid="([^"]+)"', body)
+    tables = re.findall(r"<table\b([^>]*)>(.*?)</table>", body, re.S | re.I)
+    conclusion = re.search(r'<section\b(?=[^>]*data-kmulti-block="conclusion")[^>]*>(.*?)</section>', body, re.S)
+    further = re.search(r'<section\b(?=[^>]*data-kmulti-block="further_information")[^>]*>(.*?)</section>', body, re.S)
+    post = re.search(r"</table>\s*<p>(.*?)</p>", body, re.S)
+    settings = values["ppm_parity"]
+    table = tables[0] if len(tables) == 1 else ("", "")
+    table_rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", table[1], re.S | re.I)
+    headings = [text_only(x) for x in re.findall(r"<th\b[^>]*>(.*?)</th>", table[1], re.S | re.I)]
+    cells = [[text_only(x) for x in re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S | re.I)]
+             for row in table_rows]
+    cells = [r for r in cells if r]
+    sentence_count = len(re.findall(r"(?<=[.!?])\s+", text_only(post.group(1)))) + 1 if post else 0
+    # A factual reference ID being present proves only its binding, not truth.
+    claims = source_row.get("fact_rows", [])
+    refs = re.findall(r'data-fact-id="([^"]+)"', body)
+    hashes = re.findall(r'data-source-hash="([^"]+)"', body)
+    expected = {x["fact_id"]:x["retrieved_original_sha256"] for x in claims}
+    actual = dict(zip(refs, hashes)) if len(refs) == len(hashes) else {}
+    further_html = further.group(1) if further else ""
+    actual_hard = {
+        "structure.paragraph_floor":check(
+            paras >= settings["content"]["minimum_paragraphs"],
+            {"actual":paras,"minimum":settings["content"]["minimum_paragraphs"]}),
+        "structure.list_minimum_items":check(
+            max_list >= settings["lists"]["minimum_items_in_one_list"],
+            {"actual":max_list,"minimum":settings["lists"]["minimum_items_in_one_list"]}),
+        "conclusion.minimum_paragraphs":check(
+            bool(conclusion) and len(re.findall(r"<p\b",conclusion.group(1)))>=2,
+            {"actual":len(re.findall(r"<p\b",conclusion.group(1))) if conclusion else 0,"minimum":2}),
+        "links.visible_exact":check(len(links)==values["global"]["visible_links_exact"],{"actual":len(links)}),
+        "links.required_roles":check(
+            sorted(link_roles)==sorted(values["global"]["required_link_roles"]),
+            {"roles":sorted(link_roles)}),
+        "links.relative_internal_only":check(all(re.search(r'href="/category/[^"]+"',a.group(0)) and
+               "://" not in a.group(0).split("href=",1)[-1].split('"',2)[1]
+               for a in links), {"count":len(links)}),
+        "structure.body_h1_forbidden":check(not re.search(r"<h1\b",body,re.I),{"h1":len(re.findall(r"<h1\b",body,re.I))}),
+        "structure.h2_floor":check(len(h2s)>=settings["content"]["minimum_h2"],{"count":len(h2s)}),
+        "structure.duplicate_block_names_forbidden":check(
+            len(observed_blocks)==len(set(observed_blocks)),{"block_count":len(observed_blocks)}),
+        "structure.section_ids_unique":check(len(sect_ids)==len(set(sect_ids)),{"section_count":len(sect_ids)}),
+        "structure.required_blocks":check(set(required_blocks).issubset(observed_blocks),{"required":sorted(required_blocks)}),
+        "structure.required_lists":check(set(observed_lists)==set(required_lists),{"required":sorted(required_lists)}),
+        "table.canonical_classes":check(len(tables)==1 and
+            set(values["global"]["canonical_table_classes"]).issubset(set(re.search(
+                r'class="([^"]+)"',table[0]).group(1).split()))
+            if len(tables)==1 and re.search(r'class="([^"]+)"',table[0]) else False,{"tables":len(tables)}),
+        "table.minimum_rows":check(len(cells)>=settings["table"]["minimum_body_rows"],{"body_rows":len(cells)}),
+        "table.compact_labels":check(all(word_count(x)<=values["table"]["header_maximum_words"] for x in headings) and
+            all(word_count(row[0])<=values["table"]["first_column_maximum_words"] for row in cells),
+            {"headers":headings,"first_column":[row[0] for row in cells]}),
+        "table.compact_cells":check(all(word_count(x)<=values["table"]["other_cells_hard_maximum_words"]
+            for row in cells for x in row[1:]),{"cells_checked":sum(len(row)-1 for row in cells)}),
+        "heading.hard_length":check(all(len(x)<=values["heading"]["hard_h2_chars_max"] and
+            word_count(x)<=values["heading"]["hard_h2_words_max"] for x in h2s),
+            {"headings_checked":len(h2s)}),
+        "structure.visible_test_marker_forbidden":check(
+            not re.search(settings["visible_test_marker_regex"],text_only(body),re.I),{}),
+        "structure.machine_status_word_forbidden":check(
+            all(w.casefold() not in text_only(body).casefold() for w in settings["forbidden_machine_status_words"]),{}),
+        "words.further_information_maximum":check(bool(further) and
+            word_count(further_html)<=values["balance"]["further_information_maximum_words"],
+            {"actual":word_count(further_html)}),
+        "table.post_summary_policy":check(bool(post) and
+            values["global"]["post_table_summary"]["words_min"] <= word_count(post.group(1)) <=
+            values["global"]["post_table_summary"]["words_max"] and
+            values["global"]["post_table_summary"]["sentences_min"] <= sentence_count <=
+            values["global"]["post_table_summary"]["sentences_max"],
+            {"words":word_count(post.group(1)) if post else 0,"sentences":sentence_count}),
+        "links.further_information_position":check(
+            len(re.findall(r'data-kmulti-link-role="further_information"',body))==1 and
+            len(re.findall(r'data-kmulti-link-role="further_information"',further_html))==1,
+            {"further_links":len(re.findall(r'data-kmulti-link-role="further_information"',further_html))}),
+        "facts.trace_binding":check(len(expected)==len(refs)==len(actual) and actual==expected,
+            {"source_trace_ids":len(refs),"original_receipt_claim_ids":len(expected)}),
+        "facts.referenced_fact_exists":check(set(article.get("source_fact_ids",[]))==set(expected),
+            {"fact_ids":len(expected)}),
+    }
+    if not set(actual_hard).issubset({x["id"] for x in hard}):
+        raise AuthoringBlocked("HAB_HARD_SUBSET_RULE_ID_NOT_IN_ORIGINAL_CATALOG")
+    ledger = [{"id":r["id"], "owner":r["owner"],
+               "status": ("PASS" if actual_hard[r["id"]]["pass"] else "FAIL")
+                         if r["id"] in actual_hard else "NOT_EXECUTED",
+               "evidence":actual_hard[r["id"]]["evidence"] if r["id"] in actual_hard else None}
+              for r in hard]
+    counts={k:sum(r["status"]==k for r in ledger)
+            for k in ("PASS","FAIL","NOT_EXECUTED")}
+    if sum(counts.values())!=110:
+        raise AuthoringBlocked("HAB_HARD_SUBSET_TOTAL_NOT_110")
+    return {
+        "contract":"KMULTI_HAB_ORIGINAL_HARD_RULE_PARTIAL_V1",
+        "full_110_hard_rules_verified":False,
+        "original_hard_rule_catalog_total":110,
+        "actually_executed":counts["PASS"]+counts["FAIL"],
+        "passed":counts["PASS"],
+        "failed":counts["FAIL"],
+        "not_executed":counts["NOT_EXECUTED"],
+        "rules":ledger,
+        "publish_allowed":False,
+    }
+
+
 def digest(obj):
     return hashlib.sha256(
         json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -302,7 +437,8 @@ def handoff_hobby_research_to_authoring(worker_handoff, research_handoff):
 
 def validate_current_hab_author_draft_preflight(package, author_draft,
                                                 original_real_source_receipt,
-                                                *,registry_path, require_editorial_style=True):
+                                                *,registry_path, require_editorial_style=True,
+                                                enforce_hab_hard_subset=True):
     """EXISTING K-Multi author-owner entry: real draft presence/identity proof.
 
     Authors may submit a manuscript after the source-owner evidence capture.
@@ -474,6 +610,22 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         # Single existing authoring owner: trial editorial format gate, no second QA owner.
         editorial_style = inspect_hab_editorial_style(
             body, require_merksatz=require_editorial_style)
+        # Load only the ALREADY selected original Hab type id. No second decision.
+        assigned = worker.get('portal_rulebook_id_after_research')
+        manifest = json.loads((BINDINGS/'BINDING_MANIFEST.json').read_text(encoding='utf-8'))
+        candidates = [x for x in manifest['accepted_types'] if x['type_id']==assigned]
+        if len(candidates)!=1:
+            raise AuthoringBlocked('HAB_HARD_RULEBOOK_ORIGINAL_BINDING_MISSING:'+str(i))
+        rulebook=json.loads((BINDINGS/candidates[0]['file']).read_text(encoding='utf-8'))
+        if rulebook.get('typ_id')!=assigned:
+            raise AuthoringBlocked('HAB_HARD_RULEBOOK_ID_DRIFT:'+str(i))
+        actual_hard=inspect_hab_original_hard_subset(
+            row,source_row,rulebook=rulebook,required_blocks=required_blocks,
+            required_lists=required_lists)
+        if enforce_hab_hard_subset and actual_hard['failed']>0:
+            raise AuthoringBlocked('HAB_ORIGINAL_HARD_SUBSET_FAILED:'+str(i)+':'+
+                                   ','.join(x['id'] for x in actual_hard['rules']
+                                            if x['status']=='FAIL'))
         status.append({'article_id':row['article_id'],
             'original_article_type':row['original_five_fields']['article_type'],
             'word_count_excluding_tables_and_h2':s.total(),
@@ -482,6 +634,7 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
             'internal_links_in_draft':len(s.internal_links),
             'draft_html_sha256':hashlib.sha256(body.encode('utf-8')).hexdigest(),
             'editorial_safety_style_format_only':editorial_style,
+            'original_hab_110_partial':actual_hard,
             'language_tool_performed':False,'all_110_hab_hard_rules_performed':False,
             'wordpress_import_approved':False})
     return {'contract':'KMULTI_HAB_ORIGINAL_AUTHOR_DRAFT_PREFLIGHT_V1',
