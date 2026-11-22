@@ -110,3 +110,81 @@ def check_language(jar,articles):
     return {'contract':'KMULTI_INDEPENDENT_LT68_BATCH_V1','engine':ENGINE,'jar_sha256':JAR_SHA256,
        'status':'PASS' if all(x['status']=='PASS' for x in checks) else 'REPAIR_REQUIRED',
        'java_process_count':1,'article_count':len(checks),'items':checks}
+
+def bind_hab_original_hard_language_receipt(candidate, original_author_preflight, real_lt):
+    """Original independent LT68 owner attaches its ONE proven HARD rule only.
+
+    No second grammar decision, no old K0, no WordPress release, no signature.
+    Requires exact original article IDs, text SHA256, verified pinned engine
+    receipt and 49 actual author rules. Does not re-run LanguageTool.
+    """
+    from copy import deepcopy
+    if (not isinstance(candidate, dict) or not isinstance(original_author_preflight, dict)
+            or not isinstance(real_lt, dict)):
+        raise LanguageBlocked("HAB_LT_RECEIPT_ARGUMENTS_INVALID")
+    original_items = original_author_preflight.get("items")
+    articles = candidate.get("articles")
+    lt_items = real_lt.get("items")
+    if (candidate.get("publish_allowed") is not False or
+            original_author_preflight.get("contract") !=
+              "KMULTI_HAB_ORIGINAL_AUTHOR_DRAFT_PREFLIGHT_V1" or
+            original_author_preflight.get("full_hab_quality_approved") is not False or
+            original_author_preflight.get("source_batch_sha256") !=
+              candidate.get("source_batch_sha256") or
+            real_lt.get("contract") != "KMULTI_INDEPENDENT_LT68_BATCH_V1" or
+            real_lt.get("run_kind") !=
+              "REAL_LT68_ON_THREE_HAB_EDITORIAL_STYLE_CANDIDATES_NOT_RELEASED" or
+            real_lt.get("source_batch_sha256") != candidate.get("source_batch_sha256") or
+            real_lt.get("engine") != ENGINE or
+            real_lt.get("jar_sha256") != JAR_SHA256 or
+            real_lt.get("java_process_count") != 1 or
+            real_lt.get("status") != "PASS" or
+            not isinstance(articles, list) or len(articles) != 3 or
+            not isinstance(original_items, list) or len(original_items) != 3 or
+            not isinstance(lt_items, list) or len(lt_items) != 3):
+        raise LanguageBlocked("HAB_LT_REAL_BATCH_OR_OWNER_NOT_BOUND")
+    output = deepcopy(original_author_preflight)
+    for article, author, lt in zip(articles, output["items"], lt_items):
+        actual_hash = sha_bytes(article["html"].encode("utf-8"))
+        if (article["article_id"] != author["article_id"] or
+                author["draft_html_sha256"] != actual_hash or
+                lt.get("article_id") != author["article_id"] or
+                lt.get("article_html_sha256") != actual_hash or
+                lt.get("status") != "PASS" or
+                lt.get("unresolved_findings") != 0 or
+                lt.get("findings") != [] or
+                lt.get("engine") != ENGINE or
+                lt.get("jar_sha256") != JAR_SHA256):
+            raise LanguageBlocked("HAB_LT_ACTUAL_ARTICLE_HASH_OR_LANGUAGE_FINDINGS")
+        ledger = author.get("original_hab_110_partial")
+        if (not isinstance(ledger, dict) or
+                ledger.get("original_hard_rule_catalog_total") != 110 or
+                ledger.get("passed") != 49 or ledger.get("failed") != 0 or
+                ledger.get("not_executed") != 61 or
+                ledger.get("full_110_hard_rules_verified") is not False or
+                ledger.get("publish_allowed") is not False):
+            raise LanguageBlocked("HAB_LT_AUTHOR_HARD_LEDGER_NOT_FROZEN")
+        matches = [r for r in ledger["rules"] if r.get("id") ==
+                   "lt68.language_zero_unresolved"]
+        if len(matches) != 1 or matches[0].get("status") != "NOT_EXECUTED" or matches[0].get("owner") != "lt68_adapter":
+            raise LanguageBlocked("HAB_LT_OWNER_RULE_ALREADY_DECIDED_OR_MISSING")
+        matches[0]["status"] = "PASS"
+        matches[0]["evidence"] = {
+            "engine": ENGINE, "pinned_jar_sha256": JAR_SHA256,
+            "actual_article_html_sha256": actual_hash,
+            "real_original_lt_run_kind": real_lt["run_kind"],
+            "unresolved_findings": 0}
+        ledger["passed"] = 50
+        ledger["actually_executed"] = 50
+        ledger["not_executed"] = 60
+        ledger["full_110_hard_rules_verified"] = False
+        ledger["publish_allowed"] = False
+    output["contract"] = "KMULTI_HAB_ORIGINAL_50_HARD_WITH_REAL_LT68_V1"
+    output["status"] = "FIFTY_REAL_ORIGINAL_OWNER_HARD_RULES_PER_ARTICLE_SIXTY_UNEXECUTED_NO_RELEASE"
+    output["language_tool_performed"] = True
+    output["fact_owner_semantic_approval"] = False
+    output["full_hab_quality_approved"] = False
+    output["writer_release_ready"] = False
+    output["word_press_import_file_created"] = False
+    output["publish_allowed"] = False
+    return output
