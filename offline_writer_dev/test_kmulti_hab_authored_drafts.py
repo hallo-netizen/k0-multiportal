@@ -253,14 +253,14 @@ class HabOriginalHardSubsetTests(unittest.TestCase):
         return validate_current_hab_author_draft_preflight(
             PK,data,SRC,registry_path=REG)
 
-    def test_original_catalog_110_explicit_pass_49_unexecuted_61(self):
+    def test_original_catalog_110_explicit_pass_56_unexecuted_54(self):
         report=self.run_trial()
         self.assertEqual(report['article_count'],3)
         for a in report['items']:
             x=a['original_hab_110_partial']
             self.assertEqual(x['original_hard_rule_catalog_total'],110)
             self.assertEqual((x['actually_executed'],x['passed'],x['failed'],
-                              x['not_executed']),(49,49,0,61))
+                              x['not_executed']),(56,56,0,54))
             self.assertEqual(len(x['rules']),110)
             self.assertEqual(len({r['id'] for r in x['rules']}),110)
             self.assertFalse(x['full_110_hard_rules_verified'])
