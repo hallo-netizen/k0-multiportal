@@ -61,9 +61,9 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
 
     def test_10_own_hobby_rule_count_unique(self):
         self.assertEqual([len(p["own_type_rule_ids"]) for p in self.profile["profiles"]],
-                         [4,5,5,5,6])
-        self.assertEqual(self.profile["type_specific_rule_count_total"],25)
-        self.assertEqual(len(set(sum([p["own_type_rule_ids"] for p in self.profile["profiles"]],[]))),25)
+                         [6,5,6,7,7])
+        self.assertEqual(self.profile["type_specific_rule_count_total"],31)
+        self.assertEqual(len(set(sum([p["own_type_rule_ids"] for p in self.profile["profiles"]],[]))),31)
 
     def test_11_exact_five_word_targets(self):
         self.assertEqual([p["editorial_targets_ONLY"]["words"] for p in self.profile["profiles"]],
@@ -392,6 +392,34 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         with self.assertRaisesRegex(ProfileBlocked,
             "EXISTING_ARTICLE_SOURCES_NOT_IDENTICAL_TO_REAL_OWNER_RECEIPT"):
             three_original_faq_preflight(self.profile,draft=altered)
+
+
+    def test_59_original_user_kite_model_merksatz_is_optional_design_owned(self):
+        from hobby_rule_profile_preflight import RULE_DIR
+        shared=json.loads((RULE_DIR/"05_GEMEINSAME_REGELN.json").read_text())
+        x=shared["single_owner_nonrule_context"]["optional_reader_elements"]
+        self.assertIn("HD003_DESIGN",x["authority"])
+        self.assertTrue(x["same_single_editorial_owner"])
+        self.assertIn("Optional",x["merksatz"])
+        self.assertEqual(self.profile["shared_rule_count_once"],12)
+
+    def test_60_all_five_specific_rule_counts_updated_without_QA_approval(self):
+        self.assertEqual([len(p["own_type_rule_ids"]) for p in self.profile["profiles"]],
+                         [6,5,6,7,7])
+        self.assertEqual(self.profile["type_specific_rule_count_total"],31)
+        self.assertEqual(len(set(sum((p["own_type_rule_ids"] for p in
+                            self.profile["profiles"]),[]))),31)
+        self.assertFalse(self.profile["approved_hobby_values"])
+        self.assertFalse(self.profile["full_121_owner_QA_executed"])
+
+    def test_61_original_three_real_FAQ_still_not_forced_into_artificial_sections(self):
+        self.assertEqual(self.preview["sample_count"],3)
+        self.assertEqual([r["original_type"] for r in self.preview["rows"]],
+                         ["FAQ"]*3)
+        self.assertTrue(all(r["own_editorial_targets_match"] for r in
+                            self.preview["rows"]))
+        self.assertFalse(self.preview["research_complete"])
+        self.assertEqual(self.preview["hard_rules_executed_as_121_QA"],0)
 
 if __name__=="__main__":
     unittest.main(verbosity=2)

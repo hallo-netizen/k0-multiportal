@@ -144,8 +144,8 @@ def compile_candidate(*, root=ROOT, registry=None, catalog=None, books=None):
             "source_book_status": book["status"],
             "profile_state": "CANDIDATE_UNAPPROVED_NO_121_RULE_EXECUTION",
         })
-    require(len(own_ids) == 25 and len(set(own_ids)) == 25,
-            "TWENTYFIVE_UNIQUE_TYPE_RULES_REQUIRED")
+    require(len(own_ids) == 31 and len(set(own_ids)) == 31,
+            "THIRTYONE_UNIQUE_TYPE_RULES_REQUIRED")
     require(not (set(own_ids) & {r["id"] for r in shared_rules}),
             "SHARED_TYPE_RULE_ID_DUPLICATION")
     active = load(ROOT / "offline_rules" / "OFFLINE_RULE_BINDINGS.json")
@@ -173,7 +173,7 @@ def compile_candidate(*, root=ROOT, registry=None, catalog=None, books=None):
         "guidance_rule_ids_NOT_A_HARD_PASS": guidance,
         "hard_qa_passes_claimed": 0,
         "shared_rule_count_once": 12,
-        "type_specific_rule_count_total": 25,
+        "type_specific_rule_count_total": 31,
         "shared_hobby_rulebook_sha256": digest(shared),
         "profiles": profiles,
         "approved_hobby_values": False,

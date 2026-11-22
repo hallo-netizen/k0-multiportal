@@ -104,13 +104,13 @@ class HobbyFiveTypesRealRouting(unittest.TestCase):
         self.assertEqual(len({x["id"] for x in shared["shared_rules"]}), 12)
 
     def test_05_all_five_type_specific_rules_maintained(self):
-        expected = [4, 5, 5, 5, 6]
+        expected = [6, 5, 6, 7, 7]
         counts = []
         for id in IDS:
             book = json.loads((RULE_DIR / (id + ".json")).read_text(encoding="utf-8"))
             counts.append(len(book["additional_type_rules"]))
         self.assertEqual(counts, expected)
-        self.assertEqual(sum(counts), 25)
+        self.assertEqual(sum(counts), 31)
 
     def test_06_real_receipt_original_five_fields_unchanged(self):
         routed = verify_source(SOURCE, REG)
@@ -246,6 +246,33 @@ class HobbyFiveTypesRealRouting(unittest.TestCase):
         with self.assertRaisesRegex(CommonResearchBlocked, "INTAKE_TAMPERED"):
             prepare_shared_research(changed)
 
+
+
+    def test_22_original_kite_article_model_rules_are_selective_not_global(self):
+        from pathlib import Path
+        data={x:json.loads((RULE_DIR/(y+".json")).read_text(encoding="utf-8"))
+              for x,y in zip(TYPES,IDS)}
+        h=json.loads((RULE_DIR/"05_GEMEINSAME_REGELN.json").read_text(encoding="utf-8"))
+        merksatz=h["single_owner_nonrule_context"]["optional_reader_elements"]
+        self.assertIn("Optional",merksatz["merksatz"])
+        self.assertTrue(merksatz["old_design_plugin_not_modified"])
+        self.assertEqual(len(h["shared_rules"]),12)
+        self.assertEqual([len(data[t]["additional_type_rules"]) for t in TYPES],
+                         [6,5,6,7,7])
+        self.assertIn("Für wen",next(r["rule"] for r in data["Beratung"]["additional_type_rules"]
+                            if r["id"]=="B02_EIGNUNG"))
+        self.assertIn("Für wen",next(r["rule"] for r in data["Vergleich"]["additional_type_rules"]
+                            if r["id"]=="V04_FAIRE_EINORDNUNG"))
+
+    def test_23_FAQ_stays_one_question_and_safety_has_single_owner(self):
+        faq=json.loads((RULE_DIR/"HOBBY_FAQ.json").read_text(encoding="utf-8"))
+        common=json.loads((RULE_DIR/"05_GEMEINSAME_REGELN.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(faq["additional_type_rules"]),5)
+        self.assertIn("Keine zusätzlichen",next(r["rule"] for r in faq["additional_type_rules"]
+                         if r["id"]=="F02_EINE_FRAGE"))
+        self.assertEqual(sum(r["id"]=="H06_SICHERHEIT" for r in common["shared_rules"]),1)
+        self.assertTrue(all(x["status"]=="HOBBY_EDITORIAL_DRAFT_COMPLETE_NOT_ACTIVATED"
+                            for x in [faq]))
 
 
 if __name__ == "__main__":
