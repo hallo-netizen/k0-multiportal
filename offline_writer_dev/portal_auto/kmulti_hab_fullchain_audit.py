@@ -21,7 +21,8 @@ from kmulti_portal_entry import load_registry, verify_source, build_worker_hando
 from kmulti_common_research_entry import prepare_shared_research
 from hab_five_field_bridge import bind_hab_batch, BindingBlocked
 from offline_rule_selector import select_rulebook
-from kmulti_authoring_station import require_verified_writer_readiness, AuthoringBlocked
+from kmulti_authoring_station import require_verified_writer_readiness, validate_current_hab_author_draft_preflight, AuthoringBlocked
+from kmulti_hab_real_research import bind_reviewed_claim_context
 from kmulti_source_owner_policy import approved_source_url, SourceBlocked
 from kmulti_lt68 import check_language, LanguageBlocked
 from kmulti_single_release import release, KMultiBlocked
@@ -106,6 +107,26 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
     if len(central_rules) != 121 or len(missing_shared_rules) != 4:
         raise AuditBlocked('CENTRAL_VERSUS_HAB_RULE_CATALOG_DIFF_CHANGED')
 
+    # CURRENT source owner and author owner both already possess real,
+    # unapproved documents. Bind exact existing frozen receipts without
+    # a second source HTTP request or a second article/type decision.
+    current_dir = root / 'offline_writer_dev' / 'portal_auto' / 'hab_current'
+    source_receipt = json.loads((current_dir/'real_source_receipt_20261121.json').read_text(encoding='utf-8'))
+    source_context = json.loads((current_dir/'HAB_12_CLAIMS_OFFICIAL_CONTEXT_REVIEW_PARTIAL_20261122.json').read_text(encoding='utf-8'))
+    source_review = bind_reviewed_claim_context(source_receipt, source_context)
+    candidate = json.loads((current_dir/'hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json').read_text(encoding='utf-8'))
+    candidate_preflight = validate_current_hab_author_draft_preflight(
+        incoming, candidate, source_receipt,
+        registry_path=root / 'offline_writer_dev' / 'portal_auto' / 'KMULTI_PORTAL_REGISTRY.json')
+    if (source_review['reviewed_claim_contexts'] != 12 or
+            source_review['sources_present_in_frozen_receipt'] != 5 or
+            candidate_preflight['article_count'] != 3 or
+            any(i['editorial_safety_style_format_only']['merksatz_count'] != 1
+                for i in candidate_preflight['items']) or
+            source_review['full_article_semantic_approval'] is not False or
+            candidate_preflight['publish_allowed'] is not False):
+        raise AuditBlocked('HAB_CURRENT_SOURCE_OR_AUTHOR_CANDIDATE_NOT_FAIL_CLOSED')
+
     # Original owners reject premature continuation. This is an E2E stop test,
     # not synthetic evidence for claiming writing, LT or WordPress success.
     writer_gate = None
@@ -153,12 +174,12 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
             {'stage':'01_original_wordpress_input','result':'PASS','real_original_function':'verify_source'},
             {'stage':'02_portal_and_article_type_identity','result':'PASS','real_original_function':'build_worker_handoff'},
             {'stage':'03_shared_research_order','result':'PASS_CREATED_NOT_RESEARCHED','real_original_function':'prepare_shared_research'},
-            {'stage':'04_shared_fact_source_owner','result':'BLOCKED_NOT_REAL_RESEARCH_COMPLETE','real_original_owner':'kmulti_primary_source_capture / kmulti_shared_research_evidence'},
+            {'stage':'04_shared_fact_source_owner','result':'PARTIAL_12_CONTEXTUAL_CLAIMS_NOT_FULL_ARTICLE_APPROVAL','real_original_owner':'kmulti_primary_source_capture / kmulti_hab_real_research','claims_reviewed':12,'sources_reviewed':5,'semantic_fact_approval':False},
             {'stage':'05_post_research_hab_rulebook_application','result':'BLOCKED_BEFORE_FACT_OWNER_APPROVAL',
              'books_integrity_audited_separately':True},
-            {'stage':'06_hab_writer_and_repair','result':'BLOCKED','original_guard':writer_gate},
-            {'stage':'07_real_language_tool_6_8','result':'NOT_RUN_NO_ARTICLES','fail_closed_guard':lt_gate},
-            {'stage':'08_all_hab_hard_rules','result':'NOT_RUN_NO_ARTICLES',
+            {'stage':'06_hab_writer_and_repair','result':'THREE_MANUAL_EDITORIAL_DRAFTS_PASS_PREFLIGHT_WRITER_RELEASE_BLOCKED','original_guard':writer_gate,'drafts_present':3,'editorial_merksaetze':3,'full_qa_approved':False},
+            {'stage':'07_real_language_tool_6_8','result':'NOT_RUN_IN_THIS_AUDIT_SEPARATE_ORIGINAL_LT68_GITHUB_JOB','fail_closed_guard':lt_gate},
+            {'stage':'08_all_hab_hard_rules','result':'NOT_RUN_FULL_110_WITH_THREE_EXISTING_DRAFTS',
              'required_hard_checks_per_article':110,'executed_checks':0},
             {'stage':'09_independent_signed_quality_release','result':'BLOCKED','original_guard':release_gate},
             {'stage':'10_wordpress_draft_json','result':'NOT_CREATED', 'publish_allowed':False},
@@ -175,6 +196,10 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
             'historical_fixture_used':False, 'writer_allowed':False,
             'rulebook_ids':[x['rulebook_id'] for x in current_bridge['bindings']],
             'metadata_unchanged':True},
+        'original_source_claim_context_review':source_review,
+        'real_three_editorial_author_preflight':candidate_preflight,
+        'all_three_articles_written_as_drafts':True,
+        'full_hab_110_hard_rules_verified':False,
         'rulebook_integrity_only':book_info,
         'central_vs_hab_catalog': {'central_rule_count':len(central_rules),
              'hab_rule_count':len(hab_ids),
