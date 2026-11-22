@@ -123,6 +123,30 @@ class OneFileOutputSafetyTests(unittest.TestCase):
         with self.assertRaisesRegex(KMultiBlocked,'TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED'):
             self.call({})
 
+    def test_real_hab_source_and_partial_qa_cannot_be_released_as_hobby(self):
+        """REAL Hab input, not mocked: no Hobby fallback and no stale file."""
+        repo_root=Path(__file__).resolve().parents[2]
+        sources=[
+            repo_root/'kmulti_inbox/20261121-hab-3-current-original-upload-1940.json',
+            repo_root/'offline_writer_dev/portal_auto/hab_current/hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json',
+            repo_root/'offline_writer_dev/portal_auto/hab_current/HAB_12_CLAIMS_OFFICIAL_CONTEXT_REVIEW_PARTIAL_20261122.json',
+            repo_root/'offline_rules/portal_bindings/hab_und_bewahr/BINDING_MANIFEST.json',
+        ]
+        self.assertTrue(all(p.is_file() for p in sources))
+        for target,source in zip(self.files[:4],sources):
+            target.write_bytes(source.read_bytes())
+        # Deliberately forged certificate cannot authorize another portal.
+        self.files[4].write_text(json.dumps({
+            'contract':'KMULTI_SIGNED_QA_RELEASE_CERTIFICATE_V1',
+            'signed_payload_sha256':'0'*64,'signature_base64':'YQ=='
+        }))
+        self.target.write_text('OLD_WORDPRESS_SUCCESS')
+        with self.assertRaises(KMultiBlocked):
+            self.call()
+        self.assertFalse(self.target.exists())
+        for target,source in zip(self.files[:4],sources):
+            self.assertEqual(target.read_bytes(),source.read_bytes())
+
     def test_final_gate_called_exactly_once(self):
         result={'contract':'PFERDE_ATELIER_WORDPRESS_IMPORT_V1',
                 'publish_allowed':False,'articles':[{'id':1}]}
