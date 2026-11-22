@@ -99,4 +99,82 @@ class LanguageAdapterTests(unittest.TestCase):
             result=check_language(self.jar,self.articles)
         self.assertEqual(result['status'],'REPAIR_REQUIRED')
 
+
+# Contract-only negative tests. These fixture reports are NOT real LanguageTool
+# runs. The real separate owner must supply a pinned JAR result in GitHub Actions.
+from copy import deepcopy
+import sys
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'offline_writer_dev'))
+from kmulti_authoring_station import validate_current_hab_author_draft_preflight
+from kmulti_lt68 import bind_hab_original_hard_language_receipt,ENGINE
+
+class OriginalHabLanguageHardBindingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.candidate=json.loads((ROOT/'offline_writer_dev/portal_auto/hab_current/hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json').read_text())
+        pkg=json.loads((ROOT/'kmulti_inbox/20261121-hab-3-current-original-upload-1940.json').read_text())
+        source=json.loads((ROOT/'offline_writer_dev/portal_auto/hab_current/real_source_receipt_20261121.json').read_text())
+        cls.author=validate_current_hab_author_draft_preflight(
+            pkg,cls.candidate,source,registry_path=ROOT/'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json')
+        cls.fake_lt={
+            'contract':'KMULTI_INDEPENDENT_LT68_BATCH_V1',
+            'engine':ENGINE,'jar_sha256':JAR_SHA256,'status':'PASS',
+            'java_process_count':1,'article_count':3,
+            'run_kind':'REAL_LT68_ON_THREE_HAB_EDITORIAL_STYLE_CANDIDATES_NOT_RELEASED',
+            'source_batch_sha256':cls.candidate['source_batch_sha256'],
+            'items':[{'article_id':r['article_id'],
+                      'article_html_sha256':sha_bytes(r['html'].encode()),
+                      'engine':ENGINE,'jar_sha256':JAR_SHA256,
+                      'status':'PASS','unresolved_findings':0,'findings':[]}
+                     for r in cls.candidate['articles']]}
+
+    def call(self,c=None,a=None,l=None):
+        return bind_hab_original_hard_language_receipt(
+            self.candidate if c is None else c,
+            self.author if a is None else a,
+            self.fake_lt if l is None else l)
+
+    def test_mock_only_proves_binding_contract_never_real_language_pass(self):
+        result=self.call()
+        self.assertEqual(result['article_count'],3)
+        for row in result['items']:
+            ledger=row['original_hab_110_partial']
+            self.assertEqual((ledger['passed'],ledger['not_executed'],ledger['failed']),(50,60,0))
+            self.assertFalse(ledger['full_110_hard_rules_verified'])
+            self.assertFalse(ledger['publish_allowed'])
+        self.assertFalse(result['writer_release_ready'])
+        self.assertFalse(result['word_press_import_file_created'])
+        self.assertFalse(result['full_hab_quality_approved'])
+
+    def test_wrong_html_hash_fails(self):
+        l=deepcopy(self.fake_lt);l['items'][0]['article_html_sha256']='0'*64
+        with self.assertRaisesRegex(LanguageBlocked,'HASH_OR_LANGUAGE_FINDINGS'):self.call(l=l)
+
+    def test_one_language_finding_blocks(self):
+        l=deepcopy(self.fake_lt);l['items'][1]['unresolved_findings']=1
+        with self.assertRaisesRegex(LanguageBlocked,'HASH_OR_LANGUAGE_FINDINGS'):self.call(l=l)
+
+    def test_wrong_batch_blocks(self):
+        l=deepcopy(self.fake_lt);l['source_batch_sha256']='0'*64
+        with self.assertRaisesRegex(LanguageBlocked,'REAL_BATCH_OR_OWNER'):self.call(l=l)
+
+    def test_fake_report_status_blocks(self):
+        l=deepcopy(self.fake_lt);l['status']='REPAIR_REQUIRED'
+        with self.assertRaisesRegex(LanguageBlocked,'REAL_BATCH_OR_OWNER'):self.call(l=l)
+
+    def test_other_jar_blocks(self):
+        l=deepcopy(self.fake_lt);l['jar_sha256']='0'*64
+        with self.assertRaisesRegex(LanguageBlocked,'REAL_BATCH_OR_OWNER'):self.call(l=l)
+
+    def test_existing_false_language_pass_blocks_second_decision(self):
+        a=deepcopy(self.author)
+        for r in a['items'][0]['original_hab_110_partial']['rules']:
+            if r['id']=='lt68.language_zero_unresolved':r['status']='PASS'
+        with self.assertRaisesRegex(LanguageBlocked,'ALREADY_DECIDED_OR_MISSING'):self.call(a=a)
+
+    def test_mutated_article_body_blocks(self):
+        c=deepcopy(self.candidate);c['articles'][2]['html']+='Zusatzsatz.'
+        with self.assertRaisesRegex(LanguageBlocked,'HASH_OR_LANGUAGE_FINDINGS'):self.call(c=c)
+
 if __name__=='__main__':unittest.main()
