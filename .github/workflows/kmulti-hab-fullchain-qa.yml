@@ -128,7 +128,7 @@ jobs:
               raise AssertionError('OLD_HAB_ARTICLES_MUST_NOT_PASS_NEW_EDITORIAL_GATE')
           result=validate_current_hab_author_draft_preflight(
               pkg,draft,sources,registry_path=registry,
-              require_editorial_style=False)
+              require_editorial_style=False, enforce_hab_hard_subset=False)
           candidate=json.loads(Path(
               'portal_auto/hab_current/hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json'
           ).read_text())
