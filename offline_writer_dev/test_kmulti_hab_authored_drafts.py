@@ -151,7 +151,24 @@ class HabEditorialSafetyStyleTests(unittest.TestCase):
             def visible_words(x):
                 return sorted(re.sub(r'<[^>]+>', ' ', unescape(x))
                               .split())
-            original_words = visible_words(o['html'])
+            original_html = o['html']
+            if o['original_five_fields']['title'].startswith('Abholbox mit Code'):
+                # Exactly the five pre-reviewed redundant sentences were
+                # removed to meet the genuine 900-word HARD ceiling.
+                removed = [
+                    'Notiere die typischen Sendungen, die Abholzeiten und die Personen, die Waren einlegen oder entnehmen dürfen.',
+                    'Diese technische Grenze muss schon bei der Auswahl deutlich werden.',
+                    'Pauschale Sicherheitsversprechen ohne nachvollziehbare Prüfung reichen nicht.',
+                    'Für größere Teams hilft eine nachvollziehbare Rechtevergabe.',
+                    'Entscheide daher zuerst anhand der tatsächlichen Nutzung, nicht anhand einer möglichst langen Funktionsliste.',
+                ]
+                self.assertEqual(
+                    STYLE_TRIAL['editorial_safety_style_trial']
+                    ['article_word_length_repair']['abholbox_removed_exact_sentences'],removed)
+                for sentence in removed:
+                    self.assertEqual(original_html.count(sentence),1)
+                    original_html=original_html.replace(sentence,'')
+            original_words = visible_words(original_html)
             candidate_words = visible_words(n['html'])
             # Only two heading LABELS ("Merksatz", and maybe "Wichtig") differ;
             # all original user-visible content words remain letter-identical.
