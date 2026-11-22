@@ -215,6 +215,52 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
     first_overlap=bool(significant_terms and
         any(t in body_first_sentence.casefold() for t in significant_terms))
 
+    # Direct source-equivalent editorial checks from the ALREADY selected
+    # Hab rulebook. Only deterministic surface/heading rules, no semantic
+    # truth judgment, no second proof owner.
+    from collections import Counter
+    def normalize_heading(txt):
+        txt=text_only(txt).casefold().replace("ß","ss")
+        return " ".join(re.sub(r"[^a-z0-9äöü]+"," ",txt).split())
+    normalized_headings=[normalize_heading(x) for x in h2s]
+    special={"fazit","weiterführende informationen","weiterfuehrende informationen"}
+    substantial=[z for z in normalized_headings if z and z not in special]
+    kw_cfg=values['heading']
+    kw_stop=set(kw_cfg['significant_keyword_stop_tokens'])
+    kw=[t for t in normalize_heading(article['original_five_fields']['target_keyword']).split()
+        if len(t)>=4 and t not in kw_stop]
+    kw_counts={t:sum(t in h.split() for h in normalized_headings) for t in set(kw)}
+    lead_count=Counter(h.split()[0] for h in substantial)
+    end_count=Counter(h.split()[-1] for h in substantial)
+    plain_cf=text_only(body).casefold()
+    forbidden_generated=[p for p in values['surface']['forbidden_generator_phrases']
+                         if p.casefold() in plain_cf]
+    # Exact original sentence-normalization threshold, without inventing
+    # fact meaning or a new language-tool result.
+    normal_sentences=[]
+    for piece in re.split(r'(?<=[.!?])\s+',text_only(body)):
+        if policy_words(piece)>=5:
+            normal_sentences.append(normalize_heading(piece))
+    repeated=Counter(normal_sentences)
+    sentence_duplicate_excess=sum(max(0,n-1) for n in repeated.values())
+    sentence_duplicate_ratio=(
+        sentence_duplicate_excess/len(normal_sentences) if normal_sentences else 0)
+    sig_stops={"der","die","das","den","dem","des","ein","eine","einer","eines",
+        "und","oder","mit","ohne","für","fuer","von","vor","nach","bei","im",
+        "in","am","an","auf","aus","zu","zum","zur","ist","sind","wird",
+        "werden","was","wie","wann","warum","welche","welcher","welches"}
+    def signature(t):
+        return {v for v in normalize_heading(t).split()
+                if len(v)>=4 and v not in sig_stops}
+    heads=[(h,signature(h)) for h in substantial if signature(h)]
+    similar_pairs=[]
+    max_sim=float(settings['headings']['near_duplicate_token_similarity'])
+    for j,(h1,set1) in enumerate(heads):
+        for h2,set2 in heads[j+1:]:
+            similarity=len(set1&set2)/len(set1|set2)
+            if similarity>=max_sim:
+                similar_pairs.append((h1,h2,similarity))
+
     actual_hard = {
         "structure.paragraph_floor":check(
             paras >= settings["content"]["minimum_paragraphs"],
@@ -351,6 +397,25 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
             values['intro_orientation']['first_sentence_minimum_words']<=first_words<=
             values['intro_orientation']['first_sentence_maximum_words'] and first_overlap,
             {"first_words":first_words,"target_overlap":first_overlap}),
+        "heading.keyword_staccato_forbidden":check(
+            all(n<=kw_cfg['significant_target_keyword_token_h2_occurrences_max']
+                for n in kw_counts.values()),{"significant_target_counts":kw_counts}),
+        "heading.phrase_family_repetition_forbidden":check(
+            all(n<=kw_cfg['repeated_heading_lead_word_max']
+                for n in lead_count.values()),{"heading_leads":dict(lead_count)}),
+        "heading.grammatical_variety":check(
+            all(n<=kw_cfg['repeated_heading_end_word_max']
+                for n in end_count.values()),{"heading_endings":dict(end_count)}),
+        "surface.non_template_language":check(
+            not forbidden_generated,{"forbidden_generator_phrases":forbidden_generated}),
+        "surface.repetition_forbidden":check(
+            all(n==1 for n in repeated.values()),
+            {"duplicate_sentence_count":sentence_duplicate_excess}),
+        "surface.duplicate_sentence_ratio":check(
+            sentence_duplicate_ratio<=settings['content']['maximum_duplicate_sentence_ratio'],
+            {"actual_duplicate_ratio":sentence_duplicate_ratio}),
+        "heading.semantic_duplicate_forbidden":check(
+            not similar_pairs,{"near_duplicate_pairs":similar_pairs}),
     }
     if not set(actual_hard).issubset({x["id"] for x in hard}):
         raise AuthoringBlocked("HAB_HARD_SUBSET_RULE_ID_NOT_IN_ORIGINAL_CATALOG")
