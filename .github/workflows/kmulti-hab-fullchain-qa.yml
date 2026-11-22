@@ -159,6 +159,50 @@ jobs:
       - name: Stop on actual Hab LT68 findings; NEVER fake a green full article release
         if: steps.hablt.outcome == 'failure'
         run: exit 1
+      - name: REAL LT68 on three Hab editorial safety-style candidates
+        id: habstylelt
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev/hobby_trial
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from kmulti_lt68 import check_language
+          original=json.loads(Path('../portal_auto/hab_current/hab_3_original_authored_drafts_NOT_RELEASED.json').read_text())
+          candidate=json.loads(Path('../portal_auto/hab_current/hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json').read_text())
+          assert candidate['source_batch_sha256']==original['source_batch_sha256']
+          assert candidate['publish_allowed'] is False
+          assert candidate['editorial_safety_style_trial']['wordpress_import_allowed'] is False
+          report=check_language('/tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar',
+                                candidate['articles'])
+          report['run_kind']='REAL_LT68_ON_THREE_HAB_EDITORIAL_STYLE_CANDIDATES_NOT_RELEASED'
+          report['source_batch_sha256']=candidate['source_batch_sha256']
+          report['full_hab_110_hard_rules_verified']=False
+          report['semantic_fact_approval']=False
+          report['warning_severity_semantic_approval']=False
+          report['wordpress_import_allowed']=False
+          Path('../../KMULTI_HAB_EDITORIAL_3_REAL_LT68_NOT_RELEASED.json').write_text(
+              json.dumps(report,ensure_ascii=False,indent=2)+chr(10))
+          print(json.dumps({'status':report['status'],
+                            'real_engine':report['engine'],
+                            'actual_new_html_count':report['article_count'],
+                            'findings':[x['unresolved_findings'] for x in report['items']],
+                            'release':False},ensure_ascii=False))
+          if report['status']!='PASS':
+              raise SystemExit('HAB_EDITORIAL_CANDIDATE_LANGUAGE_FIX_REQUIRED')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KMULTI-HAB-EDITORIAL-3-REAL-LT68-NOT-RELEASED
+          path: KMULTI_HAB_EDITORIAL_3_REAL_LT68_NOT_RELEASED.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Stop on real candidate text errors; no false K-Multi release
+        if: steps.habstylelt.outcome == 'failure'
+        run: exit 1
       - name: Snapshot exact original sources for full multi-stage code audit
         shell: bash
         run: |
