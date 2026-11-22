@@ -95,14 +95,36 @@ jobs:
           pkg=json.loads((root/'kmulti_inbox/20261121-hab-3-current-original-upload-1940.json').read_text())
           draft=json.loads(Path('portal_auto/hab_current/hab_3_original_authored_drafts_NOT_RELEASED.json').read_text())
           sources=json.loads(Path('portal_auto/hab_current/real_source_receipt_20261121.json').read_text())
+          from kmulti_authoring_station import AuthoringBlocked
+          registry=Path('portal_auto/KMULTI_PORTAL_REGISTRY.json')
+          try:
+              validate_current_hab_author_draft_preflight(
+                  pkg,draft,sources,registry_path=registry)
+          except AuthoringBlocked as exc:
+              assert 'HAB_EDITORIAL_MERKSATZ_REQUIRED' in str(exc), str(exc)
+          else:
+              raise AssertionError('OLD_HAB_ARTICLES_MUST_NOT_PASS_NEW_EDITORIAL_GATE')
           result=validate_current_hab_author_draft_preflight(
-              pkg,draft,sources,registry_path=Path('portal_auto/KMULTI_PORTAL_REGISTRY.json'))
+              pkg,draft,sources,registry_path=registry,
+              require_editorial_style=False)
+          candidate=json.loads(Path(
+              'portal_auto/hab_current/hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json'
+          ).read_text())
+          upgraded=validate_current_hab_author_draft_preflight(
+              pkg,candidate,sources,registry_path=registry)
+          assert upgraded['article_count']==3
+          assert [x['editorial_safety_style_format_only']['merksatz_count']
+                  for x in upgraded['items']]==[1,1,1]
+          assert [x['editorial_safety_style_format_only']['warning_count']
+                  for x in upgraded['items']]==[1,0,0]
+          assert not upgraded['fact_owner_semantic_approval']
+          assert not upgraded['full_hab_quality_approved']
           assert result['article_count']==3
           assert not result['fact_owner_semantic_approval'] and not result['full_hab_quality_approved']
           assert not result['word_press_import_file_created']
           (root/'KMULTI_HAB_REAL_THREE_AUTHOR_DRAFT_PREFLIGHT_NOT_RELEASE.json').write_text(
-              json.dumps(result,indent=2,ensure_ascii=False)+chr(10))
-          print('KMulti Hab actual drafts and real source traces PASS preflight, no final release')
+              json.dumps({'original_baseline_only':result,'editorial_candidate_gate':upgraded,'original_now_blocked_for_editorial':True},indent=2,ensure_ascii=False)+chr(10))
+          print('Original Hab source and identity baseline PASS, old draft blocked by new Merksatz rule; editorial candidate PASS, still NO RELEASE')
           PY
       - uses: actions/upload-artifact@v4
         with:
