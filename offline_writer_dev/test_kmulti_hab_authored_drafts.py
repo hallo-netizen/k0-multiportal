@@ -86,4 +86,134 @@ class CurrentHabDrafts(unittest.TestCase):
         validate_current_hab_author_draft_preflight(PK,DRAFT,SRC,registry_path=REG)
         self.assertEqual(before,(PK,DRAFT,SRC))
 
+
+# Editorial safety-style regression uses the SAME original K-Multi author-owner.
+# It does not reinterpret the existing five Hab types or sign missing fact QA.
+from kmulti_authoring_station import inspect_hab_editorial_style
+from html import unescape
+import re
+STYLE_TRIAL = json.loads((
+    ROOT / 'offline_writer_dev/portal_auto/hab_current/'
+    'hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json'
+).read_text(encoding='utf-8'))
+
+
+class HabEditorialSafetyStyleTests(unittest.TestCase):
+    def test_three_true_original_articles_intentionally_fail_new_merksatz_gate(self):
+        with self.assertRaisesRegex(AuthoringBlocked, 'HAB_EDITORIAL_MERKSATZ_REQUIRED'):
+            validate_current_hab_author_draft_preflight(
+                PK, DRAFT, SRC, registry_path=REG,
+                require_editorial_style=True)
+
+    def test_trial_all_three_pass_same_original_author_owner(self):
+        result = validate_current_hab_author_draft_preflight(
+            PK, STYLE_TRIAL, SRC, registry_path=REG,
+            require_editorial_style=True)
+        self.assertEqual(result['article_count'], 3)
+        rows = [r['editorial_safety_style_format_only'] for r in result['items']]
+        self.assertEqual([r['merksatz_count'] for r in rows], [1, 1, 1])
+        self.assertEqual([r['warning_count'] for r in rows], [1, 0, 0])
+        self.assertTrue(all(r['status'] == 'MERKSATZ_FORMAT_PASS_NOT_FACT_RELEASE'
+                            for r in rows))
+        self.assertTrue(all(not r['warning_semantic_risk_and_action_approved']
+                            for r in rows))
+        self.assertFalse(result['fact_owner_semantic_approval'])
+        self.assertFalse(result['full_hab_quality_approved'])
+        self.assertFalse(result['publish_allowed'])
+
+    def test_new_trial_does_not_change_original_five_fields_or_facts(self):
+        self.assertEqual(STYLE_TRIAL['source_batch_sha256'],
+                         DRAFT['source_batch_sha256'])
+        self.assertEqual(len(STYLE_TRIAL['articles']), 3)
+        for o, n in zip(DRAFT['articles'], STYLE_TRIAL['articles']):
+            for key in o.keys():
+                if key != 'html':
+                    self.assertEqual(o[key], n[key], key)
+            old_sources = re.findall(r'<span[^>]*class="ppm-source-trace"[^>]*>',
+                                     o['html'])
+            new_sources = re.findall(r'<span[^>]*class="ppm-source-trace"[^>]*>',
+                                     n['html'])
+            self.assertEqual(old_sources, new_sources)
+            self.assertEqual(re.findall(r'<a\b[^>]*>', o['html']),
+                             re.findall(r'<a\b[^>]*>', n['html']))
+            self.assertEqual(re.findall(r'<h2[^>]*>.*?</h2>', o['html']),
+                             re.findall(r'<h2[^>]*>.*?</h2>', n['html']))
+
+            def visible_words(x):
+                return sorted(re.sub(r'<[^>]+>', ' ', unescape(x))
+                              .split())
+            original_words = visible_words(o['html'])
+            candidate_words = visible_words(n['html'])
+            # Only two heading LABELS ("Merksatz", and maybe "Wichtig") differ;
+            # all original user-visible content words remain letter-identical.
+            candidate_words.remove('Merksatz')
+            if 'data-kmulti-editorial="achtung"' in n['html']:
+                candidate_words.remove('Wichtig')
+            self.assertEqual(original_words, candidate_words)
+
+    def test_duplicate_merksatz_is_rejected(self):
+        h = STYLE_TRIAL['articles'][0]['html']
+        merk = re.search(r'<aside\b[^>]*data-kmulti-editorial="merksatz"[^>]*>.*?</aside>',
+                         h, re.S).group()
+        with self.assertRaisesRegex(AuthoringBlocked, 'DUPLICATE_MERKSATZ'):
+            inspect_hab_editorial_style(h.replace('</article>', merk + '</article>'),
+                                        require_merksatz=True)
+
+    def test_duplicate_warning_is_rejected(self):
+        h = STYLE_TRIAL['articles'][0]['html']
+        w = re.search(r'<aside\b[^>]*data-kmulti-editorial="achtung"[^>]*>.*?</aside>',
+                      h, re.S).group()
+        with self.assertRaisesRegex(AuthoringBlocked, 'DUPLICATE_WARNING'):
+            inspect_hab_editorial_style(h.replace('</article>', w + '</article>'),
+                                        require_merksatz=True)
+
+    def test_missing_merksatz_blocked(self):
+        h = STYLE_TRIAL['articles'][1]['html']
+        h = re.sub(r'<aside\b[^>]*data-kmulti-editorial="merksatz"[^>]*>.*?</aside>',
+                   '', h, count=1, flags=re.S)
+        with self.assertRaisesRegex(AuthoringBlocked, 'MERKSATZ_REQUIRED'):
+            inspect_hab_editorial_style(h, require_merksatz=True)
+
+    def test_unlabelled_box_rejected(self):
+        h = STYLE_TRIAL['articles'][1]['html'].replace(
+            '<strong>Merksatz</strong>', '<strong>Verschiedenes</strong>', 1)
+        with self.assertRaisesRegex(AuthoringBlocked, 'CONTENT_INVALID'):
+            inspect_hab_editorial_style(h, require_merksatz=True)
+
+    def test_short_warntext_rejected(self):
+        h = STYLE_TRIAL['articles'][0]['html']
+        h = re.sub(r'(<aside\b[^>]*data-kmulti-editorial="achtung"[^>]*>'
+                   r'<strong>Wichtig</strong><p>).*?(</p></aside>)',
+                   r'\1Gefahr beachten.\2', h, count=1, flags=re.S)
+        with self.assertRaisesRegex(AuthoringBlocked, 'LENGTH_INVALID'):
+            inspect_hab_editorial_style(h, require_merksatz=True)
+
+    def test_duplicate_text_rejected(self):
+        h = STYLE_TRIAL['articles'][2]['html']
+        statement = re.search(r'<aside\b[^>]*data-kmulti-editorial="merksatz"'
+                              r'[^>]*><strong>Merksatz</strong><p>(.*?)</p></aside>',
+                              h, re.S).group(1)
+        h = h.replace('<p data-kmulti-block="intro">',
+                      '<p data-kmulti-block="intro">' + statement + ' ', 1)
+        with self.assertRaisesRegex(AuthoringBlocked, 'DUPLICATE_TEXT'):
+            inspect_hab_editorial_style(h, require_merksatz=True)
+
+    def test_merksatz_after_conclusion_rejected(self):
+        h = STYLE_TRIAL['articles'][0]['html']
+        marker = re.search(r'<aside\b[^>]*data-kmulti-editorial="merksatz"[^>]*>'
+                           r'.*?</aside>', h, re.S).group()
+        h = h.replace(marker, '').replace('</article>', marker + '</article>')
+        with self.assertRaisesRegex(AuthoringBlocked, 'POSITION_INVALID'):
+            inspect_hab_editorial_style(h, require_merksatz=True)
+
+    def test_never_claims_real_hab_110_or_wordpress_release(self):
+        self.assertFalse(STYLE_TRIAL['publish_allowed'])
+        self.assertFalse(STYLE_TRIAL['full_hab_110_hard_rules_verified'])
+        self.assertFalse(STYLE_TRIAL['independent_source_fact_approval_verified'])
+        self.assertFalse(STYLE_TRIAL['real_languagetool_verified'])
+        self.assertFalse(STYLE_TRIAL['old_k0_called'])
+        self.assertFalse(STYLE_TRIAL['editorial_safety_style_trial']
+                         ['wordpress_import_allowed'])
+
+
 if __name__=='__main__':unittest.main()
