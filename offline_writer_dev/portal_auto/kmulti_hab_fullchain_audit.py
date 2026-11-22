@@ -120,8 +120,8 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
         registry_path=root / 'offline_writer_dev' / 'portal_auto' / 'KMULTI_PORTAL_REGISTRY.json')
     hard_audits=[x['original_hab_110_partial'] for x in candidate_preflight['items']]
     if len(hard_audits)!=3 or any(a['original_hard_rule_catalog_total']!=110 or
-            a['failed']!=0 or a['actually_executed']!=39 or
-            a['not_executed']!=71 or a['full_110_hard_rules_verified'] is not False
+            a['failed']!=0 or a['actually_executed']!=49 or
+            a['not_executed']!=61 or a['full_110_hard_rules_verified'] is not False
             for a in hard_audits):
         raise AuditBlocked('HAB_ACTUAL_ORIGINAL_110_PARTIAL_NOT_VERIFIED')
     if (source_review['reviewed_claim_contexts'] != 12 or
@@ -185,8 +185,8 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
              'books_integrity_audited_separately':True},
             {'stage':'06_hab_writer_and_repair','result':'THREE_MANUAL_EDITORIAL_DRAFTS_PASS_PREFLIGHT_WRITER_RELEASE_BLOCKED','original_guard':writer_gate,'drafts_present':3,'editorial_merksaetze':3,'full_qa_approved':False},
             {'stage':'07_real_language_tool_6_8','result':'NOT_RUN_IN_THIS_AUDIT_SEPARATE_ORIGINAL_LT68_GITHUB_JOB','fail_closed_guard':lt_gate},
-            {'stage':'08_all_hab_hard_rules','result':'PARTIAL_39_OF_110_PER_ARTICLE_71_NOT_EXECUTED',
-             'required_hard_checks_per_article':110,'executed_checks':39,
+            {'stage':'08_all_hab_hard_rules','result':'PARTIAL_49_OF_110_PER_ARTICLE_61_NOT_EXECUTED',
+             'required_hard_checks_per_article':110,'executed_checks':49,
              'executed_checks_per_article':[a['actually_executed'] for a in hard_audits],
              'passes_per_article':[a['passed'] for a in hard_audits],
              'remaining_checks_per_article':[a['not_executed'] for a in hard_audits],
