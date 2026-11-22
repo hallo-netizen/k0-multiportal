@@ -46,7 +46,9 @@ jobs:
           r=json.loads(Path('KMULTI_HAB_CURRENT_FULLCHAIN_AUDIT_NOT_IMPORT.json').read_text())
           assert r['item_count']==3 and r['all_five_original_fields_unchanged']
           assert r['stages'][0]['result']=='PASS' and r['stages'][-1]['result']=='NOT_CREATED'
-          assert r['stages'][7]['executed_checks']==0
+          assert r['stages'][7]['executed_checks']==24
+          assert r['stages'][7]['remaining_checks_per_article']==[86,86,86]
+          assert r['stages'][7]['passes_per_article']==[24,24,24]
           assert r['central_vs_hab_catalog']['central_rule_count']==121
           assert r['central_vs_hab_catalog']['hab_rule_count']==117
           assert not r['verified_wordpress_import_exists']
