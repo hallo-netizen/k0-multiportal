@@ -225,4 +225,67 @@ class HabEditorialSafetyStyleTests(unittest.TestCase):
                          ['wordpress_import_allowed'])
 
 
+
+class HabOriginalHardSubsetTests(unittest.TestCase):
+    """Actual existing Hab author-owner evaluation; all unexecuted IDs stay NOT_EXECUTED."""
+
+    def run_trial(self, changed=None):
+        data=copy.deepcopy(STYLE_TRIAL)
+        if changed:
+            changed(data)
+        return validate_current_hab_author_draft_preflight(
+            PK,data,SRC,registry_path=REG)
+
+    def test_original_catalog_110_explicit_pass_24_unexecuted_86(self):
+        report=self.run_trial()
+        self.assertEqual(report['article_count'],3)
+        for a in report['items']:
+            x=a['original_hab_110_partial']
+            self.assertEqual(x['original_hard_rule_catalog_total'],110)
+            self.assertEqual((x['actually_executed'],x['passed'],x['failed'],
+                              x['not_executed']),(24,24,0,86))
+            self.assertEqual(len(x['rules']),110)
+            self.assertEqual(len({r['id'] for r in x['rules']}),110)
+            self.assertFalse(x['full_110_hard_rules_verified'])
+            self.assertFalse(x['publish_allowed'])
+        self.assertFalse(report['full_hab_quality_approved'])
+        self.assertFalse(report['word_press_import_file_created'])
+
+    def blocked(self,change,rule_id):
+        with self.assertRaisesRegex(AuthoringBlocked,
+                                    'HAB_ORIGINAL_HARD_SUBSET_FAILED:.*'+re.escape(rule_id)):
+            self.run_trial(change)
+
+    def test_three_item_criteria_list_is_rejected(self):
+        def change(d):
+            h=d['articles'][0]['html']
+            h=h.replace('<li>Prüfe die Vertragsbedingungen zu Updates, Ersatzteilen und laufenden Gebühren.</li>','',1)
+            d['articles'][0]['html']=h
+        self.blocked(change,'structure.list_minimum_items')
+
+    def test_one_paragraph_fazit_rejected(self):
+        def change(d):
+            h=d['articles'][0]['html']
+            begin=h.index('data-kmulti-block="conclusion"')
+            first=h.index('</p>\n<p>',begin)
+            h=h[:first]+h[first:].replace('</p>\n<p>',' ',1)
+            d['articles'][0]['html']=h
+        self.blocked(change,'conclusion.minimum_paragraphs')
+
+    def test_too_few_paragraphs_rejected(self):
+        def change(d):
+            h=d['articles'][0]['html']
+            h=h.replace('</p>\n<p>',' ',2)
+            d['articles'][0]['html']=h
+        self.blocked(change,'structure.paragraph_floor')
+
+    def test_long_h2_rejected(self):
+        def change(d):
+            h=d['articles'][0]['html']
+            h=h.replace('<h2>Welche Aufgabe soll die Abholbox erfüllen?</h2>',
+                        '<h2>Welche Aufgabe soll die Abholbox im individuellen betrieblichen Auslieferungsprozess mit zeitversetzter Übergabe genau erfüllen?</h2>',1)
+            d['articles'][0]['html']=h
+        self.blocked(change,'heading.hard_length')
+
+
 if __name__=='__main__':unittest.main()
