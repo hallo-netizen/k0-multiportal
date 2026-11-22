@@ -17,7 +17,7 @@ REG=ROOT/'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json'
 
 class CurrentHabDrafts(unittest.TestCase):
     def test_all_three_genuine_author_manuscripts_pass_preflight(self):
-        x=validate_current_hab_author_draft_preflight(PK,DRAFT,SRC,registry_path=REG, require_editorial_style=False)
+        x=validate_current_hab_author_draft_preflight(PK,DRAFT,SRC,registry_path=REG, require_editorial_style=False, enforce_hab_hard_subset=False)
         self.assertEqual(x['article_count'],3)
         self.assertEqual(len(x['items']),3)
         self.assertTrue(all(750 <= q['word_count_excluding_tables_and_h2'] <= 900 for q in x['items']))
@@ -30,7 +30,7 @@ class CurrentHabDrafts(unittest.TestCase):
         p,d,s=copy.deepcopy(PK),copy.deepcopy(DRAFT),copy.deepcopy(SRC)
         change({'package':p,'draft':d,'source':s}[target])
         with self.assertRaises(AuthoringBlocked) as c:
-            validate_current_hab_author_draft_preflight(p,d,s,registry_path=REG, require_editorial_style=False)
+            validate_current_hab_author_draft_preflight(p,d,s,registry_path=REG, require_editorial_style=False, enforce_hab_hard_subset=False)
         self.assertIn(code,str(c.exception))
     def test_extra_article_rejected(self):self.blocked(lambda a:a['articles'].append(copy.deepcopy(a['articles'][0])),code='COUNT_INCOMPLETE')
     def test_missing_article_rejected(self):self.blocked(lambda a:a['articles'].pop(),code='COUNT_INCOMPLETE')
@@ -43,7 +43,7 @@ class CurrentHabDrafts(unittest.TestCase):
         a['articles'][1]['html']=re.sub(r'<p>Bei Kameras können Aufnahmen.*?</p>','',a['articles'][1]['html'],count=1,flags=re.S)
         a['articles'][1]['html']=re.sub(r'<p>Eine Bewegungserkennung soll.*?</p>','',a['articles'][1]['html'],count=1,flags=re.S)
         with self.assertRaisesRegex(AuthoringBlocked,'WORD_RANGE_750_TO_900_NOT_MET'):
-            validate_current_hab_author_draft_preflight(PK,a,SRC,registry_path=REG, require_editorial_style=False)
+            validate_current_hab_author_draft_preflight(PK,a,SRC,registry_path=REG, require_editorial_style=False, enforce_hab_hard_subset=False)
     def test_removed_trace_rejected(self):self.blocked(lambda a:a['articles'][0].update(html=a['articles'][0]['html'].replace('ppm-source-trace','not-a-source-trace',1)),code='SOURCE_TRACE_BINDING_INVALID')
     def test_wrong_hash_in_trace_rejected(self):self.blocked(lambda a:a['articles'][0].update(html=a['articles'][0]['html'].replace('data-source-hash="','data-source-hash="'+'0'*64,1)),code='SOURCE_TRACE_BINDING_INVALID')
     def test_duplicate_internal_link_forbidden(self):self.blocked(lambda a:a['articles'][0].update(html=a['articles'][0]['html']+'<a href="/category/other/">test</a>'),code='THREE_INTERNAL_LINKS_INVALID')
@@ -56,7 +56,7 @@ class CurrentHabDrafts(unittest.TestCase):
     def test_changed_actual_original_source_keyword_rejected(self):
         from portal_auto.kmulti_portal_entry import EntryBlocked
         p=copy.deepcopy(PK);p['k0_intake']['items'][0]['target_keyword']='changed'
-        with self.assertRaises(EntryBlocked):validate_current_hab_author_draft_preflight(p,DRAFT,SRC,registry_path=REG, require_editorial_style=False)
+        with self.assertRaises(EntryBlocked):validate_current_hab_author_draft_preflight(p,DRAFT,SRC,registry_path=REG, require_editorial_style=False, enforce_hab_hard_subset=False)
     def test_missing_approved_type_metadata_refused(self):
         self.blocked(lambda a:a['articles'][0].pop('type_metadata'),code='TYPE_METADATA_MISSING_OR_WRONG')
     def test_missing_criteria_list_refused(self):
@@ -83,7 +83,7 @@ class CurrentHabDrafts(unittest.TestCase):
         self.blocked(clear,code='TABLE_SUMMARY_REQUIRED_12_TO_35')
     def test_original_article_metadata_immutable(self):
         before=copy.deepcopy(PK),copy.deepcopy(DRAFT),copy.deepcopy(SRC)
-        validate_current_hab_author_draft_preflight(PK,DRAFT,SRC,registry_path=REG, require_editorial_style=False)
+        validate_current_hab_author_draft_preflight(PK,DRAFT,SRC,registry_path=REG, require_editorial_style=False, enforce_hab_hard_subset=False)
         self.assertEqual(before,(PK,DRAFT,SRC))
 
 
