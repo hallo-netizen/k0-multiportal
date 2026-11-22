@@ -116,6 +116,85 @@ def run(package:dict, request:dict, *, registry_path:Path,
         'wordpress_import_created':False}
 
 
+
+def bind_reviewed_claim_context(original_receipt: dict, contextual_review: dict) -> dict:
+    """Same K-Multi SOURCE owner: bind a partial human source-context review.
+
+    This proves the review dossier matches all original article/claim identity
+    fields. It does NOT claim that all body assertions are checked, nor replace
+    full independent semantic QA. No second source lookup, no K0, no release.
+    """
+    check(isinstance(original_receipt, dict) and
+          original_receipt.get("contract") ==
+          "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1" and
+          original_receipt.get("semantic_fact_approval") is False and
+          original_receipt.get("publish_allowed") is False,
+          "HAB_REVIEW_ORIGINAL_SOURCE_NOT_FROZEN")
+    check(isinstance(contextual_review, dict) and
+          contextual_review.get("contract") ==
+          "KMULTI_HAB_HUMAN_REVIEW_OF_TWELVE_RECEIPTED_CLAIMS_V1" and
+          contextual_review.get("status") ==
+          "PARTIAL_SOURCE_CLAIM_CONTEXT_REVIEW_NOT_FULL_FACT_APPROVAL" and
+          contextual_review.get("source_batch_sha256") ==
+          original_receipt.get("source_batch_sha256") and
+          contextual_review.get("semantic_fact_approval") is False and
+          contextual_review.get("publish_allowed") is False,
+          "HAB_REVIEW_NOT_PARTIAL_OR_ORIGINAL_BATCH")
+    rows = original_receipt.get("items")
+    expected = {}
+    for i, article in enumerate(rows or []):
+        for fact in article.get("fact_rows", []):
+            fid = fact["fact_id"]
+            check(fid not in expected, "HAB_REVIEW_ORIGINAL_FACT_IDS_DUPLICATE")
+            expected[fid] = (
+                i + 1, article["article_id"], fact["statement"],
+                fact["source_url"], fact["evidence_text"])
+    claims = contextual_review.get("claims")
+    check(len(expected) == 12 and isinstance(claims, list) and
+          len(claims) == len(expected) and
+          contextual_review.get("total_claims_reviewed") == len(expected) and
+          contextual_review.get("claims_consistent_with_checked_official_context")
+          == len(expected), "HAB_REVIEW_CLAIM_COUNT_MISMATCH")
+    found = set()
+    for r in claims:
+        check(isinstance(r, dict) and isinstance(r.get("fact_id"), str),
+              "HAB_REVIEW_CLAIM_INVALID")
+        fid = r["fact_id"]
+        check(fid in expected and fid not in found,
+              "HAB_REVIEW_CLAIM_ID_MISSING_OR_DUPLICATE")
+        found.add(fid)
+        assert_fields = (
+            r.get("article_index"), r.get("article_id"), r.get("statement"),
+            r.get("original_exact_source_url"), r.get("original_evidence_text"))
+        check(assert_fields == expected[fid],
+              "HAB_REVIEW_CLAIM_SOURCE_TEXT_OR_ARTICLE_DRIFT:" + fid)
+        check(r.get("review") ==
+              "SUPPORTED_IN_REVIEWED_CONTEXT_WITH_SCOPE_QUALIFICATION_NOT_FULL_ARTICLE_APPROVAL" and
+              isinstance(r.get("scope_comment"), str) and len(r["scope_comment"]) > 15 and
+              isinstance(r.get("actual_official_context_paraphrase"), str) and
+              len(r["actual_official_context_paraphrase"]) > 15 and
+              r.get("current_source_byte_hash_compared_to_20261121") is False,
+              "HAB_REVIEW_QUALIFICATION_MISSING:" + fid)
+    source_urls = set(expected[fid][3] for fid in expected)
+    check(source_urls == set(contextual_review.get("official_sources", [])) and
+          contextual_review.get("examined_source_count") == len(source_urls) == 5 and
+          found == set(expected), "HAB_REVIEW_SOURCE_COVERAGE_DRIFT")
+    return {
+        "contract": "KMULTI_HAB_ORIGINAL_SOURCE_OWNER_PARTIAL_CONTEXT_BINDING_V1",
+        "status": "TWELVE_SOURCE_CLAIM_CONTEXTS_REVIEWED_FIVE_SOURCES_NO_ARTICLE_APPROVAL",
+        "source_batch_sha256": original_receipt["source_batch_sha256"],
+        "claims_present_in_frozen_receipt": len(expected),
+        "sources_present_in_frozen_receipt": len(source_urls),
+        "reviewed_claim_contexts": len(found),
+        "original_source_fetch_repeated": False,
+        "reviewer_context_is_independent_of_original_bytes": True,
+        "full_article_semantic_approval": False,
+        "all_110_hab_rules_verified": False,
+        "writer_allowed": False,
+        "publish_allowed": False,
+    }
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('original_wordpress_source')
