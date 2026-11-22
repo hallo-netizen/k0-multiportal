@@ -96,4 +96,69 @@ class ResearchTests(unittest.TestCase):
                          {'VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER',
                           'VERIFIED_OFFICIAL_BAVARIAN_DATA_PROTECTION_AUTHORITY'})
 
+
+from kmulti_hab_real_research import bind_reviewed_claim_context
+REAL_SOURCE_RECEIPT=json.loads(
+    (HERE/'hab_current/real_source_receipt_20261121.json').read_text())
+PARTIAL_REVIEW=json.loads(
+    (HERE/'hab_current/HAB_12_CLAIMS_OFFICIAL_CONTEXT_REVIEW_PARTIAL_20261122.json').read_text())
+
+
+class PartialSourceReviewTests(unittest.TestCase):
+    def call(self,review=None):
+        return bind_reviewed_claim_context(REAL_SOURCE_RECEIPT,
+                                           PARTIAL_REVIEW if review is None else review)
+
+    def blocked(self,alter,code):
+        r=copy.deepcopy(PARTIAL_REVIEW)
+        alter(r)
+        with self.assertRaises(ResearchBlocked) as e:self.call(r)
+        self.assertIn(code,str(e.exception))
+
+    def test_exact_12_claims_from_real_receipt_pass_partial_only(self):
+        report=self.call()
+        self.assertEqual(report['claims_present_in_frozen_receipt'],12)
+        self.assertEqual(report['reviewed_claim_contexts'],12)
+        self.assertEqual(report['sources_present_in_frozen_receipt'],5)
+        self.assertFalse(report['original_source_fetch_repeated'])
+        self.assertFalse(report['full_article_semantic_approval'])
+        self.assertFalse(report['all_110_hab_rules_verified'])
+        self.assertFalse(report['writer_allowed'])
+        self.assertFalse(report['publish_allowed'])
+
+    def test_wrong_article_id_fails(self):
+        self.blocked(lambda r:r['claims'][0].update(article_id='article:wrong'),
+                     'SOURCE_TEXT_OR_ARTICLE_DRIFT')
+
+    def test_forged_statement_fails(self):
+        self.blocked(lambda r:r['claims'][0].update(statement='Original anders'),
+                     'SOURCE_TEXT_OR_ARTICLE_DRIFT')
+
+    def test_missing_claim_fails(self):
+        self.blocked(lambda r:r['claims'].pop(),'CLAIM_COUNT_MISMATCH')
+
+    def test_duplicate_claim_fails(self):
+        self.blocked(lambda r:r['claims'][1].update(r['claims'][0]),
+                     'ID_MISSING_OR_DUPLICATE')
+
+    def test_fake_full_fact_approval_fails(self):
+        self.blocked(lambda r:r.update(semantic_fact_approval=True),
+                     'NOT_PARTIAL_OR_ORIGINAL_BATCH')
+
+    def test_fake_publish_fails(self):
+        self.blocked(lambda r:r.update(publish_allowed=True),
+                     'NOT_PARTIAL_OR_ORIGINAL_BATCH')
+
+    def test_wrong_original_batch_fails(self):
+        self.blocked(lambda r:r.update(source_batch_sha256='f'*64),
+                     'NOT_PARTIAL_OR_ORIGINAL_BATCH')
+
+    def test_wrong_official_source_fails(self):
+        self.blocked(lambda r:r['official_sources'].pop(),
+                     'SOURCE_COVERAGE_DRIFT')
+
+    def test_unsupported_claim_context_is_refused(self):
+        self.blocked(lambda r:r['claims'][0].update(scope_comment='n'),
+                     'QUALIFICATION_MISSING')
+
 if __name__=='__main__':unittest.main()
