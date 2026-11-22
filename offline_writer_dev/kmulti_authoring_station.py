@@ -302,10 +302,13 @@ def handoff_hobby_research_to_authoring(worker_handoff, research_handoff):
 
 def validate_current_hab_author_draft_preflight(package, author_draft,
                                                 original_real_source_receipt,
-                                                *,registry_path, require_editorial_style=False):
+                                                *,registry_path, require_editorial_style=True):
     """EXISTING K-Multi author-owner entry: real draft presence/identity proof.
 
     Authors may submit a manuscript after the source-owner evidence capture.
+    For current full-length Hab articles the editorial Merksatz format gate is
+    now ON by default; historical baseline regression can opt out explicitly.
+    FAQ/short report exceptions require their own future type-owner binding.
     This owner verifies *transport identity* and baseline structural limits,
     but deliberately does NOT assert independent semantic source approval,
     real LT68 or full 110-HARD Hab checks. Those stay separate original owners.
