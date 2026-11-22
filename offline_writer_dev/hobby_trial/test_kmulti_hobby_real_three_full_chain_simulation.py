@@ -380,8 +380,15 @@ def main():
     out=Path(p.report)
     confirm(out.name=="KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json",
             "SIMULATION_REPORT_MUST_NOT_RESEMBLE_WORDPRESS_IMPORT")
-    actual=run_real_hobby_three_chain_simulation()
-    fake=simulated_happy_path_transport_ONLY()
+    # Execute ONE complete simulation via unittest; write the report from
+    # the same results, not a second research/writer/release execution.
+    suite=unittest.defaultTestLoader.loadTestsFromTestCase(
+        OriginalThreeHobbyFullChainSimulation)
+    result=unittest.TextTestRunner(verbosity=2).run(suite)
+    confirm(result.wasSuccessful() and result.testsRun==10,
+            "TEN_END_TO_END_INTEGRATION_TESTS_REQUIRED")
+    actual=OriginalThreeHobbyFullChainSimulation.real
+    fake=OriginalThreeHobbyFullChainSimulation.hypothetical
     report={
         "contract":"KMULTI_HOBBY_FULL_CHAIN_SIMULATION_EVIDENCE_NOT_IMPORT_V1",
         "status":"ACTUAL_THREE_FAQ_END_TO_END_REHEARSAL_BLOCKED_AS_REQUIRED",
