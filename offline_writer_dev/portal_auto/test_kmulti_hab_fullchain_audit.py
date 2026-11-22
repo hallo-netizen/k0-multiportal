@@ -60,6 +60,22 @@ class OriginalHabFullChainTests(unittest.TestCase):
         self.assertEqual(r['stages'][-1]['result'],'NOT_CREATED')
         self.assertEqual(r['stages'][7]['executed_checks'],0)
 
+    def test_actual_three_articles_and_twelve_claims_visible_without_false_release(self):
+        r=audit(ORIGINAL)
+        self.assertTrue(r['all_three_articles_written_as_drafts'])
+        self.assertEqual(r['original_source_claim_context_review']['reviewed_claim_contexts'],12)
+        self.assertEqual(r['original_source_claim_context_review']['sources_present_in_frozen_receipt'],5)
+        self.assertEqual(r['real_three_editorial_author_preflight']['article_count'],3)
+        self.assertTrue(all(x['editorial_safety_style_format_only']['merksatz_count']==1
+                            for x in r['real_three_editorial_author_preflight']['items']))
+        self.assertEqual(r['stages'][5]['result'],
+                         'THREE_MANUAL_EDITORIAL_DRAFTS_PASS_PREFLIGHT_WRITER_RELEASE_BLOCKED')
+        self.assertEqual(r['stages'][7]['result'],
+                         'NOT_RUN_FULL_110_WITH_THREE_EXISTING_DRAFTS')
+        self.assertFalse(r['full_hab_110_hard_rules_verified'])
+        self.assertFalse(r['original_source_claim_context_review']['full_article_semantic_approval'])
+        self.assertFalse(r['verified_wordpress_import_exists'])
+
     def test_audit_reproducible_no_hidden_state(self):
         self.assertEqual(audit(ORIGINAL),audit(ORIGINAL))
 
