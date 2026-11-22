@@ -1,0 +1,410 @@
+"""ONE real-original-FAQ, complete K-Multi DRY RUN with truthful proof boundaries.
+
+Execution of original WP intake, common research order, existing research
+transfer, author handoff, existing three authored FAQ, actual original-source
+and LT 6.8 receipts, original 121-owner readiness audit, real final release
+gate and safe one-file delivery. It never calls the old K0.
+
+Only the isolated *hypothetical* success case for the final transport creates
+simulated positive QA, an ephemeral signing key and a draft WordPress JSON
+inside a temporary directory, destroyed before exit. NEVER a real QA PASS.
+"""
+from __future__ import annotations
+
+import base64
+import copy
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+WRITER = ROOT / "offline_writer_dev"
+PORTAL = WRITER / "portal_auto"
+for base in (str(HERE),str(WRITER),str(PORTAL)):
+    if base not in sys.path:
+        sys.path.insert(0,base)
+
+from kmulti_portal_entry import load_registry,verify_source,build_worker_handoff
+from kmulti_common_research_entry import prepare_shared_research
+from kmulti_existing_research_handoff import bind_existing_research
+from kmulti_authoring_station import handoff_hobby_research_to_authoring
+from test_hobby_authoring_handoff import build_existing_review_documents_for_TEST_ONLY
+from hobby_rule_profile_preflight import produce
+from kmulti_hobby_bridge import verify_draft_and_make_preview, KMultiBlocked, sha
+from kmulti_single_release import (
+    release,quality_payload,canonical,CERT_CONTRACT,FIVE_TYPE_APPROVED_BUNDLE
+)
+from kmulti_safe_delivery import finalize_from_current_file,FINAL_NAME,TRUST_ENV
+from test_kmulti_five_type_release import hypothetical_bundle,hypothetical_evidence
+
+WP_PATH = PORTAL / "fixtures" / "original_wordpress_hobby_3.json"
+DRAFT_PATH = HERE / "fixtures" / "kmulti_hobby_3_authored_faq.json"
+RULES = ROOT / "offline_rules" / "portal_bindings" / "hobby_depot" / "regelbuecher"
+CATALOG = ROOT / "offline_rules" / "shared" / "RULE_CATALOG.json"
+VALUES = ROOT / "offline_rules" / "OFFLINE_RULE_BINDINGS.json"
+FIVE = ("title","target_keyword","category","article_type","plan_slot")
+EXPECTED_TYPES = ("Beratung","FAQ","Pflege","Vergleich","Anleitung")
+EXPECTED_IDS = ("HOBBY_RATGEBER_WISSEN","HOBBY_FAQ","HOBBY_PFLEGE",
+                "HOBBY_VERGLEICH","HOBBY_ANLEITUNG")
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+def confirm(condition,message):
+    if not condition:
+        raise AssertionError(message)
+
+def blocked(fn,expected):
+    try:
+        fn()
+    except KMultiBlocked as ex:
+        confirm(expected in str(ex),"WRONG_GATE_BLOCK:"+str(ex))
+        return str(ex)
+    raise AssertionError("RELEASE_GUARD_BYPASSED:"+expected)
+
+def actual_unapproved_bundle():
+    """Read the real, UNAPPROVED books; no copied/fake permission bits."""
+    book = load(RULES / "HOBBY_FAQ.json")
+    shared = load(RULES / "05_GEMEINSAME_REGELN.json")
+    catalog = load(CATALOG)
+    return {
+        "contract":FIVE_TYPE_APPROVED_BUNDLE,
+        "portal_id":"hobby_depot",
+        "status":"HOBBY_EDITORIAL_DRAFT_COMPLETE_NOT_ACTIVATED",
+        "books":{"FAQ":book},
+        "shared_hobby_rules":shared,
+        "shared_catalog_sha256":sha(catalog),
+    }
+
+def run_real_hobby_three_chain_simulation():
+    """The one integrated dry run. The real result MUST remain blocked."""
+    original = load(WP_PATH)
+    drafts = load(DRAFT_PATH)
+    registry = load_registry(PORTAL / "KMULTI_PORTAL_REGISTRY.json")
+
+    routed = verify_source(original,registry)
+    worker = build_worker_handoff(routed)
+    batch = original["k0_intake"]
+    research = prepare_shared_research(batch)
+    confirm(routed["portal_id"]=="hobby_depot","PORTAL_NOT_HOBBY")
+    confirm([x["article_type_id"] for x in routed["items"]]==["HOBBY_FAQ"]*3,
+            "THREE_REAL_FAQ_EXPECTED")
+    confirm(worker["source_batch_sha256"]==research["source_batch_sha256"]==
+            batch["batch_sha256"],"RESEARCH_IDENTITY_DRIFT")
+    confirm([x["input_metadata"] for x in research["items"]]==batch["items"],
+            "RESEARCH_CHANGED_ORIGINAL_METADATA")
+    confirm(not worker["writer_allowed"] and not research["writer_can_run"],
+            "SHARED_RESEARCH_GATE_BYPASS")
+
+    # This is a transport shape repackaging of *existing source quotes*.
+    # It is NOT genuine K10 owner approval; the corresponding flags stay false.
+    test_only_docs = build_existing_review_documents_for_TEST_ONLY()
+    confirm(len(test_only_docs)==3 and all(
+        d["test_only_repackaged_unapproved_review"] is True and
+        d["original_review_research_complete"] is False
+        for d in test_only_docs.values()),"UPSTREAM_FACT_APPROVAL_WAS_FORGED")
+    research_transfer = bind_existing_research(batch,test_only_docs)
+    handoff = handoff_hobby_research_to_authoring(worker,research_transfer)
+    confirm(handoff["item_count"]==3 and not handoff["writer_can_run"] and
+            not handoff["rulebooks_loaded"] and
+            all(not x["research_quality_certified"] for x in handoff["jobs"]),
+            "WRITER_GATE_BYPASS")
+    confirm([x["original_five_fields"] for x in handoff["jobs"]]==batch["items"],
+            "HANDOFF_REDECIDED_ORIGINAL_FIVE_FIELDS")
+
+    # Existing real previously written text: DO NOT pretend this call wrote it.
+    preview=verify_draft_and_make_preview(original,drafts)
+    confirm(preview["article_count"]==3 and
+            not preview["ready_for_wordpress_import"] and
+            not preview["publish_allowed"],"FAQ_PREVIEW_GATE_BYPASS")
+    confirm(all(
+        article["original_five_fields"]==row
+        for article,row in zip(drafts["articles"],batch["items"])),
+        "ORIGINAL_ARTICLE_METADATA_REWRITTEN")
+    original_html_sha256=[
+        hashlib.sha256(x["html"].encode("utf-8")).hexdigest()
+        for x in drafts["articles"]
+    ]
+    profile=produce()
+    proof=profile["original_three_FAQ_preflight"]
+    readiness=profile["actual_121_owner_readiness_audit"]
+    confirm(proof["sample_count"]==3 and
+            proof["actual_original_source_owner_receipt"]["reviewed_paragraphs"]==30 and
+            proof["actual_original_source_owner_receipt"]["reviewed_source_quote_count"]==16 and
+            proof["actual_original_source_owner_receipt"]["source_count"]==10,
+            "REAL_OFFICIAL_SOURCE_RECEIPT_NOT_BOUND")
+    confirm(proof["previous_actual_LT68_owner_evidence"]["all_current_html_hashes_match"] is True and
+            proof["previous_actual_LT68_owner_evidence"]["zero_open_findings"] is True,
+            "REAL_LT68_RECEIPT_NOT_BOUND")
+    confirm([x["article_html_sha256"] for x in proof["rows"]]==original_html_sha256,
+            "REAL_AUTHOR_ARTICLE_HTML_HASH_CHANGED")
+    confirm(readiness["hard_rules"]==114 and len(readiness["rule_rows"])==121 and
+            not readiness["actual_complete_Hobby_121_rule_QA_executed"],
+            "FORGED_121_HARD_QA_PASS")
+    binding=load(VALUES)
+    confirm(binding["portals"]["hobby_depot"]["state"]=="NO_VALUES_BLOCKED" and
+            not binding["production_enabled"] and not binding["publish_allowed"],
+            "PRODUCTION_GATE_WAS_CHANGED")
+    unapproved=actual_unapproved_bundle()
+
+    # Deliberately invoke real final WordPress release with REAL inputs and
+    # REAL unapproved books. It MUST block before any fake QA can matter.
+    release_block=blocked(
+        lambda: release(original,drafts,{},unapproved,{},""),
+        "HOBBY_FORMAL_RULEBOOK_NOT_APPROVED"
+    )
+
+    # Also actually run the existing protected file writer against missing
+    # production signer. Even a stale output must be destroyed, never offered.
+    with tempfile.TemporaryDirectory(prefix="kmulti-hobby-real-blocked-") as td:
+        target=Path(td)/FINAL_NAME
+        target.write_text("STALE_OUTPUT_MUST_BE_DELETED",encoding="utf-8")
+        blocker=blocked(
+            lambda: finalize_from_current_file(WP_PATH,DRAFT_PATH,WP_PATH,
+                      RULES/"HOBBY_FAQ.json",DRAFT_PATH,target,env={}),
+            "TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER"
+        )
+        confirm(not target.exists(),"STALE_WORDPRESS_FILE_WAS_NOT_DESTROYED")
+
+    # Do a separate all-five routing/queue rehearsal with explicitly
+    # synthetic original-format identities: 4 other *real* WP orders absent.
+    from test_hobby_all_five_typebooks import build_five_synthetic_orders
+    from test_hobby_authoring_handoff import synthetic_research_docs
+    five=build_five_synthetic_orders()
+    five_route=verify_source(five,registry)
+    five_worker=build_worker_handoff(five_route)
+    five_common=prepare_shared_research(five["k0_intake"])
+    five_sources=bind_existing_research(
+        five["k0_intake"],synthetic_research_docs(five))
+    five_queue=handoff_hobby_research_to_authoring(five_worker,five_sources)
+    confirm([x["article_type_id"] for x in five_route["items"]]==list(EXPECTED_IDS) and
+            [x["original_five_fields"]["article_type"] for x in five_queue["jobs"]]==
+                list(EXPECTED_TYPES),
+            "FIVE_SYNTHETIC_TYPE_HANDOFF_INCORRECT")
+    confirm(not five_common["writer_can_run"] and not five_queue["writer_can_run"],
+            "FIVE_SYNTHETIC_WORKERS_WRONGFULLY_RELEASED")
+
+    return {
+        "contract":"KMULTI_HOBBY_ACTUAL_THREE_FAQ_END_TO_END_DRY_RUN_V1",
+        "status":"REAL_ORIGINAL_INPUT_TO_PROVEN_FINAL_RELEASE_BLOCK_AND_SYNTHETIC_5_TYPE_ROUTING",
+        "generated_at_runtime_only":True,
+        "original_three_wordpress_orders":3,
+        "original_article_ids":[x["article_id"] for x in
+                                original["word_press_order_receipt"]["items"]],
+        "original_wp_five_fields_unmodified":True,
+        "original_source_batch_sha256":batch["batch_sha256"],
+        "three_actual_original_article_body_sha256":original_html_sha256,
+        "real_stages":[
+            {"stage":"WORDPRESS_ORIGINAL_MINI_INPUT","status":"ORIGINAL_ACCEPTED"},
+            {"stage":"ONE_KMULTI_PORTAL_AND_ARTICLE_TYPE_ROUTER",
+             "status":"ORIGINAL_THREE_FAQ_IDENTITIES_VERIFIED"},
+            {"stage":"ONE_COMMON_RESEARCH_ORDER","status":"ORIGINAL_METADATA_INTACT_WAITING_OWNER"},
+            {"stage":"RESEARCH_HANDOFF_TO_WRITER",
+             "status":"SOURCE_QUOTE_TEST_ONLY_REPACKAGING_OWNER_QA_OPEN"},
+            {"stage":"HOBBY_WRITER",
+             "status":"EXISTING_DRAFTS_REUSED_NOT_NEWLY_AUTHORED_WRITER_GATE_CLOSED"},
+            {"stage":"ORIGINAL_3_FAQ_STRUCTURAL_PREVIEW",
+             "status":"PREVIEW_ONLY_NOT_WORDPRESS_IMPORT"},
+            {"stage":"REUSED_REAL_10_OFFICIAL_SOURCES",
+             "status":"30_PARAGRAPHS_16_MATCHED_EXCERPTS_NO_SEMANTIC_APPROVAL"},
+            {"stage":"REUSED_REAL_LANGUAGETOOL_6_8",
+             "status":"3_OF_3_EXACT_ORIGINAL_HTML_PASS_ZERO_FINDINGS"},
+            {"stage":"ONE_121_RULE_OWNER_REGISTRY",
+             "status":"121_IDS_PRESENT_114_HARD_OWNER_QA_NOT_COMPLETED"},
+            {"stage":"EXISTING_SIGNED_FINAL_RELEASE",
+             "status":"REAL_UNAPPROVED_HOBBY_RULEBOOK_BLOCKED"},
+            {"stage":"EXISTING_SAFE_WORDPRESS_ONE_FILE_DELIVERY",
+             "status":"MISSING_TRUSTED_SIGNER_BLOCKED_STALE_FILE_DELETED"},
+        ],
+        "actual_source_audit_reference":proof["actual_original_source_owner_receipt"]["original_real_github_run"],
+        "actual_source_count":10,
+        "actual_source_excerpt_count":16,
+        "actual_reviewed_paragraph_count":30,
+        "actual_independent_language_proof_reference":
+            proof["previous_actual_LT68_owner_evidence"]["actual_source_run"],
+        "actual_LT68_passed_count":3,
+        "actual_121_rule_catalog_count":121,
+        "actual_114_hard_owner_QA_all_passed":False,
+        "seven_legacy_hard_policy_conflicts":readiness["seven_old_cross_portal_hard_value_conflicts"],
+        "missing_research_owner_semantic_approval":True,
+        "missing_final_author_121_QA_and_signer":True,
+        "actual_release_rejection":release_block,
+        "safe_writer_rejection":blocker,
+        "stale_prior_import_destroyed":True,
+        "other_four_types_are_synthetic_original_format_ONLY":True,
+        "five_original_type_ids_technically_routed":list(EXPECTED_IDS),
+        "actual_wordpress_import_created":False,
+        "publish_allowed":False,
+        "K0_legacy_writer_called":False,
+        "word_press_plugin_changed":False,
+    }
+
+def simulated_happy_path_transport_ONLY():
+    """Ephemeral fake-signature happy path tests the final bytes, NOT actual QA.
+
+    The temporary 'approved' book, paper 121 PASS and signing key are
+    fabricated *inside this method*. No signer public/private bytes, proof
+    or positive WordPress output survive the temporary directory.
+    """
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives import serialization
+
+    original=load(WP_PATH)
+    draft=load(DRAFT_PATH)
+    pretend=hypothetical_bundle(original)
+    pretend["books"]={"FAQ":pretend["books"]["FAQ"]}
+    confirm(pretend["SYNTHETIC_NOT_APPROVED"] is True,"NOT_TEST_BOOK")
+    evidence=hypothetical_evidence(original,draft,pretend)
+    confirm(evidence["SYNTHETIC_NOT_ACTUAL_QA"] is True,"NOT_TEST_QA")
+    key=Ed25519PrivateKey.generate()
+    pub=key.public_key().public_bytes(
+        encoding=serialization.Encoding.Raw,
+        format=serialization.PublicFormat.Raw).hex()
+    payload=quality_payload(original,draft,evidence,pretend)
+    certificate={
+        "contract":CERT_CONTRACT,
+        "signed_payload_sha256":hashlib.sha256(canonical(payload)).hexdigest(),
+        "signature_base64":base64.b64encode(
+            key.sign(canonical(payload))).decode("ascii"),
+    }
+    # Test the EXACT existing final WordPress writer, not a recreated mapper.
+    with tempfile.TemporaryDirectory(prefix="kmulti-FAKE-SIGNED-NEVER-PUBLISH-") as td:
+        directory=Path(td)
+        inputs=[]
+        for i,obj in enumerate((original,draft,evidence,pretend,certificate)):
+            path=directory/("input-%d.json"%i)
+            path.write_text(json.dumps(obj,ensure_ascii=False),encoding="utf-8")
+            inputs.append(path)
+        target=directory/FINAL_NAME
+        delivered=finalize_from_current_file(*inputs,target,
+                                             env={TRUST_ENV:pub})
+        serialized=load(target)
+        confirm(delivered["status"]=="VERIFIED_SINGLE_WORDPRESS_FILE_CREATED" and
+                serialized["publish_allowed"] is False and
+                len(serialized["articles"])==3,
+                "EXISTING_SAFE_DELIVERY_SIMULATED_BYTES_FAILURE")
+        for row,source,author in zip(serialized["articles"],
+                                     original["k0_intake"]["items"],
+                                     draft["articles"]):
+            confirm(all(row[k]==source[k] for k in FIVE),
+                    "SIMULATED_OUTPUT_CHANGED_ORIGINAL_WORDPRESS_METADATA")
+            confirm(row["article_id"]==author["article_id"] and
+                    row["body"]==author["html"],
+                    "SIMULATED_OUTPUT_CHANGED_ORIGINAL_HTML")
+        result={
+            "status":"SIMULATED_E2E_FINAL_TRANSPORT_SUCCEEDED_TEST_DATA_ONLY",
+            "disclaimer":"ARTIFICIAL_121_PASS_ARTIFICIAL_FACT_APPROVAL_ARTIFICIAL_AUTHOR_APPROVAL_ARTIFICIAL_SIGNING_KEY",
+            "fake_rulebook":True,"fake_QA_evidence":True,
+            "fake_trusted_signing_key_ephemeral":True,
+            "original_3_FAQ_HTML_and_five_fields_equal":True,
+            "existing_safe_writer_used":True,
+            "draft_wordpress_article_count_in_temp":3,
+            "import_contract":serialized["contract"],
+            "test_output_bytes_sha256":delivered["sha256"],
+            "temporary_output_is_deleted_after_simulation":True,
+            "real_wordpress_import_created":False,
+            "publish_allowed":False,
+        }
+    confirm(not target.exists() and not directory.exists(),
+            "FAKE_SIGNED_TEMPORARY_WORDPRESS_ARTIFACT_ESCAPED")
+    return result
+
+class OriginalThreeHobbyFullChainSimulation(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.real=run_real_hobby_three_chain_simulation()
+        cls.hypothetical=simulated_happy_path_transport_ONLY()
+
+    def test_01_real_original_three_faq_handoff(self):
+        self.assertEqual(self.real["original_three_wordpress_orders"],3)
+        self.assertTrue(self.real["original_wp_five_fields_unmodified"])
+        self.assertEqual(len(self.real["original_article_ids"]),3)
+
+    def test_02_research_sources_reused_not_falsely_approved(self):
+        self.assertEqual(self.real["actual_source_count"],10)
+        self.assertEqual(self.real["actual_source_excerpt_count"],16)
+        self.assertEqual(self.real["actual_reviewed_paragraph_count"],30)
+        self.assertTrue(self.real["missing_research_owner_semantic_approval"])
+
+    def test_03_real_language_proof_bound_to_exact_three_html(self):
+        self.assertEqual(self.real["actual_LT68_passed_count"],3)
+        self.assertEqual(len(self.real["three_actual_original_article_body_sha256"]),3)
+
+    def test_04_full_121_and_114_hard_is_not_claimed(self):
+        self.assertEqual(self.real["actual_121_rule_catalog_count"],121)
+        self.assertFalse(self.real["actual_114_hard_owner_QA_all_passed"])
+        self.assertEqual(len(self.real["seven_legacy_hard_policy_conflicts"]),7)
+
+    def test_05_actual_release_rulebook_not_approved(self):
+        self.assertIn("HOBBY_FORMAL_RULEBOOK_NOT_APPROVED",
+                      self.real["actual_release_rejection"])
+        self.assertFalse(self.real["actual_wordpress_import_created"])
+
+    def test_06_missing_signer_clears_stale_wordpress_json(self):
+        self.assertIn("TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED",
+                      self.real["safe_writer_rejection"])
+        self.assertTrue(self.real["stale_prior_import_destroyed"])
+
+    def test_07_other_four_types_are_only_synthetic_entries(self):
+        self.assertTrue(self.real["other_four_types_are_synthetic_original_format_ONLY"])
+        self.assertEqual(self.real["five_original_type_ids_technically_routed"],
+                         list(EXPECTED_IDS))
+
+    def test_08_simulated_signer_only_tests_bytes_not_quality(self):
+        self.assertTrue(self.hypothetical["fake_rulebook"])
+        self.assertTrue(self.hypothetical["fake_QA_evidence"])
+        self.assertTrue(self.hypothetical["fake_trusted_signing_key_ephemeral"])
+        self.assertTrue(self.hypothetical["original_3_FAQ_HTML_and_five_fields_equal"])
+        self.assertFalse(self.hypothetical["real_wordpress_import_created"])
+
+    def test_09_original_k0_never_called(self):
+        self.assertFalse(self.real["K0_legacy_writer_called"])
+        self.assertFalse(self.real["word_press_plugin_changed"])
+        self.assertFalse(self.real["publish_allowed"])
+
+    def test_10_no_test_only_success_leaks_as_an_approved_result(self):
+        self.assertEqual(self.hypothetical["status"],
+                         "SIMULATED_E2E_FINAL_TRANSPORT_SUCCEEDED_TEST_DATA_ONLY")
+        self.assertTrue(self.hypothetical["temporary_output_is_deleted_after_simulation"])
+        self.assertFalse(self.real["actual_wordpress_import_created"])
+
+def main():
+    import argparse
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--report",required=True)
+    p=ap.parse_args()
+    out=Path(p.report)
+    confirm(out.name=="KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json",
+            "SIMULATION_REPORT_MUST_NOT_RESEMBLE_WORDPRESS_IMPORT")
+    actual=run_real_hobby_three_chain_simulation()
+    fake=simulated_happy_path_transport_ONLY()
+    report={
+        "contract":"KMULTI_HOBBY_FULL_CHAIN_SIMULATION_EVIDENCE_NOT_IMPORT_V1",
+        "status":"ACTUAL_THREE_FAQ_END_TO_END_REHEARSAL_BLOCKED_AS_REQUIRED",
+        "real_original_path":actual,
+        "synthetic_positive_transport_test":fake,
+        "real_approved_article_count":0,
+        "real_wordpress_output_file":None,
+        "safe_to_publish":False,
+        "no_plugin_installation":True,
+    }
+    out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",
+                   encoding="utf-8")
+    print(json.dumps({
+        "status":report["status"],
+        "real_Faq":3,
+        "original_sources":10,
+        "matched_quotes":16,
+        "existing_LT68_passed":3,
+        "121_real_QA_owner_passed":False,
+        "actual_WordPress_import_created":False,
+        "fake_signed_positive_in_temporary_directory_deleted":True,
+        "report":str(out)
+    },ensure_ascii=False))
+
+if __name__=="__main__":
+    main()
