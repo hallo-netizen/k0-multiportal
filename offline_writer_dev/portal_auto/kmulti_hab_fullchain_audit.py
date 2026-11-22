@@ -118,6 +118,12 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
     candidate_preflight = validate_current_hab_author_draft_preflight(
         incoming, candidate, source_receipt,
         registry_path=root / 'offline_writer_dev' / 'portal_auto' / 'KMULTI_PORTAL_REGISTRY.json')
+    hard_audits=[x['original_hab_110_partial'] for x in candidate_preflight['items']]
+    if len(hard_audits)!=3 or any(a['original_hard_rule_catalog_total']!=110 or
+            a['failed']!=0 or a['actually_executed']!=24 or
+            a['not_executed']!=86 or a['full_110_hard_rules_verified'] is not False
+            for a in hard_audits):
+        raise AuditBlocked('HAB_ACTUAL_ORIGINAL_110_PARTIAL_NOT_VERIFIED')
     if (source_review['reviewed_claim_contexts'] != 12 or
             source_review['sources_present_in_frozen_receipt'] != 5 or
             candidate_preflight['article_count'] != 3 or
@@ -179,8 +185,13 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
              'books_integrity_audited_separately':True},
             {'stage':'06_hab_writer_and_repair','result':'THREE_MANUAL_EDITORIAL_DRAFTS_PASS_PREFLIGHT_WRITER_RELEASE_BLOCKED','original_guard':writer_gate,'drafts_present':3,'editorial_merksaetze':3,'full_qa_approved':False},
             {'stage':'07_real_language_tool_6_8','result':'NOT_RUN_IN_THIS_AUDIT_SEPARATE_ORIGINAL_LT68_GITHUB_JOB','fail_closed_guard':lt_gate},
-            {'stage':'08_all_hab_hard_rules','result':'NOT_RUN_FULL_110_WITH_THREE_EXISTING_DRAFTS',
-             'required_hard_checks_per_article':110,'executed_checks':0},
+            {'stage':'08_all_hab_hard_rules','result':'PARTIAL_24_OF_110_PER_ARTICLE_86_NOT_EXECUTED',
+             'required_hard_checks_per_article':110,'executed_checks':24,
+             'executed_checks_per_article':[a['actually_executed'] for a in hard_audits],
+             'passes_per_article':[a['passed'] for a in hard_audits],
+             'remaining_checks_per_article':[a['not_executed'] for a in hard_audits],
+             'failed_checks_per_article':[a['failed'] for a in hard_audits],
+             'full_hab_110_approved':False},
             {'stage':'09_independent_signed_quality_release','result':'BLOCKED','original_guard':release_gate},
             {'stage':'10_wordpress_draft_json','result':'NOT_CREATED', 'publish_allowed':False},
         ],
