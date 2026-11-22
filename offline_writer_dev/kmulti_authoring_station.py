@@ -25,6 +25,77 @@ class AuthoringBlocked(ValueError):
     pass
 
 
+
+def inspect_hab_editorial_style(article_html, *, require_merksatz=False):
+    """Hab editorial structure within existing K-Multi author-owner, not fact QA."""
+    import html as html_library
+    import re
+
+    if not isinstance(article_html, str) or not article_html.strip():
+        raise AuthoringBlocked("HAB_EDITORIAL_BODY_MISSING")
+    roles = re.findall(r'data-kmulti-editorial="([^"]+)"', article_html)
+    if set(roles) - {"merksatz", "achtung"}:
+        raise AuthoringBlocked("HAB_EDITORIAL_UNKNOWN_ROLE")
+
+    def find_boxes(role):
+        pattern = (r'<aside\b(?=[^>]*data-kmulti-editorial="' +
+                   role + r'")[^>]*>.*?</aside>')
+        matches = list(re.finditer(pattern, article_html, flags=re.S))
+        if len(matches) != roles.count(role):
+            raise AuthoringBlocked("HAB_EDITORIAL_MARKUP_UNBOUND:" + role)
+        return matches
+
+    merkboxes = find_boxes("merksatz")
+    warnboxes = find_boxes("achtung")
+    if len(merkboxes) > 1:
+        raise AuthoringBlocked("HAB_EDITORIAL_DUPLICATE_MERKSATZ")
+    if len(warnboxes) > 1:
+        raise AuthoringBlocked("HAB_EDITORIAL_DUPLICATE_WARNING")
+    if require_merksatz and not merkboxes:
+        raise AuthoringBlocked("HAB_EDITORIAL_MERKSATZ_REQUIRED")
+    conclusion = re.search(r'<section\b(?=[^>]*data-kmulti-block="conclusion")',
+                           article_html)
+
+    def validate_box(match, role, heading, min_words, max_words):
+        snippet = match.group()
+        expected = ("hab-editorial-merksatz" if role == "merksatz"
+                    else "hab-editorial-warnung")
+        if expected not in snippet.split(">", 1)[0]:
+            raise AuthoringBlocked("HAB_EDITORIAL_CLASS_MISSING:" + role)
+        content = re.search(r'<strong>\s*(' + heading +
+                            r')\s*</strong>\s*<p>(.*?)</p>', snippet, flags=re.S)
+        if not content or re.search(r'<(?:a|script|img)\b', snippet):
+            raise AuthoringBlocked("HAB_EDITORIAL_CONTENT_INVALID:" + role)
+        plain = " ".join(html_library.unescape(
+            re.sub(r'<[^>]+>', " ", content.group(2))).split())
+        if not min_words <= len(plain.split()) <= max_words:
+            raise AuthoringBlocked("HAB_EDITORIAL_LENGTH_INVALID:" + role)
+        if (not article_html.startswith("<article") or
+                (conclusion and match.start() >= conclusion.start())):
+            raise AuthoringBlocked("HAB_EDITORIAL_POSITION_INVALID:" + role)
+        rest = article_html[:match.start()] + article_html[match.end():]
+        rest_visible = " ".join(html_library.unescape(
+            re.sub(r'<[^>]+>', " ", rest)).split()).casefold()
+        if plain.casefold() in rest_visible:
+            raise AuthoringBlocked("HAB_EDITORIAL_DUPLICATE_TEXT:" + role)
+        return {"label": content.group(1), "words": len(plain.split())}
+
+    merk = (validate_box(merkboxes[0], "merksatz", "Merksatz", 7, 45)
+            if merkboxes else None)
+    warn = (validate_box(warnboxes[0], "achtung", "Wichtig|Achtung", 10, 65)
+            if warnboxes else None)
+    return {
+        "status": ("MERKSATZ_FORMAT_PASS_NOT_FACT_RELEASE" if merk
+                   else "MERKSATZ_NOT_PRESENT_OLD_DRAFT"),
+        "merksatz_count": len(merkboxes),
+        "warning_count": len(warnboxes),
+        "merksatz": merk,
+        "warning": warn,
+        "warning_semantic_risk_and_action_approved": False,
+        "publish_allowed": False,
+    }
+
+
 def digest(obj):
     return hashlib.sha256(
         json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -231,7 +302,7 @@ def handoff_hobby_research_to_authoring(worker_handoff, research_handoff):
 
 def validate_current_hab_author_draft_preflight(package, author_draft,
                                                 original_real_source_receipt,
-                                                *,registry_path):
+                                                *,registry_path, require_editorial_style=False):
     """EXISTING K-Multi author-owner entry: real draft presence/identity proof.
 
     Authors may submit a manuscript after the source-owner evidence capture.
@@ -397,6 +468,9 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         if set(row.get('source_reference_urls',[])) != {
                 f['source_url'] for f in source_row['fact_rows']}:
             raise AuthoringBlocked('AUTHOR_DRAFT_OFFICIAL_SOURCE_URLS_DRIFT:'+str(i))
+        # Single existing authoring owner: trial editorial format gate, no second QA owner.
+        editorial_style = inspect_hab_editorial_style(
+            body, require_merksatz=require_editorial_style)
         status.append({'article_id':row['article_id'],
             'original_article_type':row['original_five_fields']['article_type'],
             'word_count_excluding_tables_and_h2':s.total(),
@@ -404,6 +478,7 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
             'original_source_hashes_preserved':True,
             'internal_links_in_draft':len(s.internal_links),
             'draft_html_sha256':hashlib.sha256(body.encode('utf-8')).hexdigest(),
+            'editorial_safety_style_format_only':editorial_style,
             'language_tool_performed':False,'all_110_hab_hard_rules_performed':False,
             'wordpress_import_approved':False})
     return {'contract':'KMULTI_HAB_ORIGINAL_AUTHOR_DRAFT_PREFLIGHT_V1',
