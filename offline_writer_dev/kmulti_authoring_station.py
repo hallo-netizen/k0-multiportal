@@ -175,6 +175,46 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
     if conclusion_minimum is None:
         raise AuthoringBlocked("HAB_HARD_SUBSET_UNEXPECTED_ORIGINAL_TYPE")
 
+    from html.parser import HTMLParser
+    class Balanced(HTMLParser):
+        VOID={"br","hr","img","input","link","meta","source","wbr","area","base","col"}
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.stack=[]
+            self.good=True
+        def handle_starttag(self,tag,attrs):
+            if tag not in self.VOID:self.stack.append(tag)
+        def handle_startendtag(self,tag,attrs):
+            return
+        def handle_endtag(self,tag):
+            if tag in self.VOID:return
+            if not self.stack or self.stack[-1]!=tag:self.good=False
+            else:self.stack.pop()
+    balance_parser=Balanced()
+    try:balance_parser.feed(body);balance_parser.close()
+    except ValueError:balance_parser.good=False
+    html_balanced=balance_parser.good and not balance_parser.stack
+    plain_all=text_only(body).casefold()
+    section_matches=list(re.finditer(
+        r'<section\b(?=[^>]*data-kmulti-block="([^"]+)")[^>]*>(.*?)</section>',body,re.S|re.I))
+    def link_section(link):
+        found=[z.group(1) for z in section_matches
+               if z.start()<=link.start() and link.end()<=z.end()]
+        return found[0] if len(found)==1 else None
+    link_sections=[link_section(x) for x in links]
+    wanted_order=(['intro','criteria','body-2','table','body-3','body-4','decision',
+                   'conclusion','further_information'] if valid_type=="Beratung"
+                  else ['intro','options','body-2','table','body-3','body-4',
+                        'comparison','conclusion','further_information'])
+    body_first_sentence=(re.split(r'(?<=[.!?])\s+',text_only(intro.group(1)))[0]
+                         if intro else '')
+    significant_terms=[t.casefold() for t in re.findall(r'\b[\wÄÖÜäöüß-]+\b',
+        article['original_five_fields']['target_keyword'],re.U)
+        if len(t)>=4]
+    first_words=policy_words(body_first_sentence)
+    first_overlap=bool(significant_terms and
+        any(t in body_first_sentence.casefold() for t in significant_terms))
+
     actual_hard = {
         "structure.paragraph_floor":check(
             paras >= settings["content"]["minimum_paragraphs"],
@@ -281,6 +321,36 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
             settings['table']['minimum_body_rows'] and
             all(len(row)==len(headings) for row in cells),
             {"columns":len(headings),"body_rows":len(cells)}),
+        "structure.html_balanced":check(html_balanced,{"unclosed":balance_parser.stack}),
+        "structure.title_not_repeated_in_body":check(
+            article['original_five_fields']['title'].casefold() not in plain_all,{}),
+        "structure.required_blocks_nonempty":check(
+            bool(intro) and bool(text_only(intro.group(1))) and
+            all(bool(text_only(block)) for typ,block in section_rows
+                if typ in required_blocks),
+            {"required":sorted(required_blocks)}),
+        "structure.section_order":check(observed_blocks==wanted_order,
+            {"observed":observed_blocks,"expected":wanted_order}),
+        "links.distributed_across_blocks":check(
+            len(link_sections)==3 and None not in link_sections and
+            len(set(link_sections))==3,{"actual":link_sections}),
+        "links.not_clustered_at_end":check(
+            len(links)==3 and
+            all(section!="further_information" for section,role in zip(link_sections,link_roles)
+                if role!="further_information") and
+            all(section=="further_information" for section,role in zip(link_sections,link_roles)
+                if role=="further_information"),{"roles":link_roles,"sections":link_sections}),
+        "surface.known_regression_patterns_forbidden":check(
+            all(p.casefold() not in plain_all for p in
+                settings['known_error_regression_patterns']),{}),
+        "surface.known_unnatural_language_forbidden":check(
+            all(p.casefold() not in plain_all for p in
+                settings['known_language_regression_phrases']),{}),
+        "table.presence_policy":check(len(tables)==1,{"table_count":len(tables)}),
+        "intro.orientation_sentence":check(intro_first and
+            values['intro_orientation']['first_sentence_minimum_words']<=first_words<=
+            values['intro_orientation']['first_sentence_maximum_words'] and first_overlap,
+            {"first_words":first_words,"target_overlap":first_overlap}),
     }
     if not set(actual_hard).issubset({x["id"] for x in hard}):
         raise AuthoringBlocked("HAB_HARD_SUBSET_RULE_ID_NOT_IN_ORIGINAL_CATALOG")
