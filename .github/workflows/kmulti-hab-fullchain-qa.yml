@@ -80,8 +80,30 @@ jobs:
           assert r['item_count']==3 and r['total_claims']==12 and r['distinct_official_sources']==5
           assert not r['semantic_fact_approval'] and not r['research_complete']
           assert not r['writer_allowed'] and not r['wordpress_import_created']
-          print('Original real official source owner run 44944107333 retained; no repeat source HTTP, no false semantic PASS.')
+          import sys
+          sys.path.insert(0,'offline_writer_dev/portal_auto')
+          from kmulti_hab_real_research import bind_reviewed_claim_context
+          review=json.loads(Path(
+              'offline_writer_dev/portal_auto/hab_current/'
+              'HAB_12_CLAIMS_OFFICIAL_CONTEXT_REVIEW_PARTIAL_20261122.json'
+          ).read_text())
+          partial=bind_reviewed_claim_context(r,review)
+          assert partial['reviewed_claim_contexts']==12
+          assert partial['sources_present_in_frozen_receipt']==5
+          assert partial['full_article_semantic_approval'] is False
+          assert partial['all_110_hab_rules_verified'] is False
+          assert partial['publish_allowed'] is False
+          Path('KMULTI_HAB_12_CONTEXT_REVIEW_NOT_RELEASE.json').write_text(
+              json.dumps(partial,ensure_ascii=False,indent=2)+chr(10))
+          print('Original Hab source-owner 12/12 context claims bound to 5 verified sources; full article semantic approval stays BLOCKED. No extra HTTP.')
+
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-HAB-12-OFFICIAL-CONTEXT-PARTIAL-NOT-RELEASE
+          path: KMULTI_HAB_12_CONTEXT_REVIEW_NOT_RELEASE.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Execute ORIGINAL independent Hab author draft binding and source-trace preflight
         shell: bash
         run: |
