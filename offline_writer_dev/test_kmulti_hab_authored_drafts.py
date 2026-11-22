@@ -296,6 +296,32 @@ class HabOriginalHardSubsetTests(unittest.TestCase):
             d['articles'][0]['html']=h
         self.blocked(change,'structure.paragraph_floor')
 
+    def test_duplicate_sentence_from_new_catalog_rules_fails(self):
+        def change(d):
+            h=d['articles'][2]['html']
+            sentence='Eine Kamera allein verhindert keinen Zutritt.'
+            self.assertEqual(h.count(sentence),1)
+            d['articles'][2]['html']=h.replace(sentence,sentence+' '+sentence,1)
+        self.blocked(change,'surface.repetition_forbidden')
+
+    def test_three_same_heading_start_words_rejected(self):
+        def change(d):
+            h=d['articles'][2]['html']
+            h=h.replace('<h2>Cloud, lokale Speicherung und Fernzugriff</h2>',
+                        '<h2>Welche Cloud, lokale Speicherung und Fernzugriff?</h2>',1)
+            h=h.replace('<h2>Sicherheitsupdates und Netzwerk einbeziehen</h2>',
+                        '<h2>Welche Sicherheitsupdates und Netzwerke?</h2>',1)
+            d['articles'][2]['html']=h
+        self.blocked(change,'heading.phrase_family_repetition_forbidden')
+
+    def test_forbidden_generator_phrase_rejected(self):
+        def change(d):
+            h=d['articles'][2]['html']
+            d['articles'][2]['html']=h.replace(
+                '<p data-kmulti-block="intro">',
+                '<p data-kmulti-block="intro">Beim Thema „Sicherheit“ ',1)
+        self.blocked(change,'surface.non_template_language')
+
     def test_long_h2_rejected(self):
         def change(d):
             h=d['articles'][0]['html']
