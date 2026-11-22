@@ -148,6 +148,33 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
     expected = {x["fact_id"]:x["retrieved_original_sha256"] for x in claims}
     actual = dict(zip(refs, hashes)) if len(refs) == len(hashes) else {}
     further_html = further.group(1) if further else ""
+    # Numeric checks read their exact limits from the same selected Hab book.
+    # Normal sections exclude table, conclusion and further-information.
+    section_rows = [(m.group(1), m.group(2)) for m in re.finditer(
+        r'<section\b(?=[^>]*data-kmulti-block="([^"]+)")[^>]*>(.*?)</section>',
+        body, re.S | re.I)]
+    normal_rows = [(typ, html) for typ, html in section_rows
+                   if typ not in ("table","conclusion","further_information")]
+    def policy_words(value):
+        return len(re.findall(r'\b[\wÄÖÜäöüß-]+\b',text_only(value),re.U))
+    total_policy_words = policy_words(body)
+    sec_lengths = [policy_words(re.sub(r'<h2\b[^>]*>.*?</h2>',' ',chunk,flags=re.S|re.I))
+                   for _,chunk in normal_rows]
+    conclusion_words = policy_words(conclusion.group(1)) if conclusion else 0
+    concl_count = len(re.findall(r'<p\b',conclusion.group(1))) if conclusion else 0
+    conclusion_share = conclusion_words / total_policy_words if total_policy_words else 0.0
+    intro = re.search(r'<p\b[^>]*data-kmulti-block="intro"[^>]*>(.*?)</p>',body,re.S|re.I)
+    intro_words = policy_words(intro.group(1)) if intro else 0
+    intro_first = bool(re.match(
+        r'(?s)^\s*<article\b[^>]*>\s*<p\b[^>]*data-kmulti-block="intro"',body))
+    post_h2 = [chunk for typ,chunk in section_rows if typ!="table"]
+    adjacent_headings = bool(re.search(r'</h[2-6]>\s*<h[2-6]\b',body,re.I))
+    heading_normalized = [re.sub(r'\W+',' ',x.casefold()).strip() for x in h2s]
+    valid_type = article['original_five_fields']['article_type']
+    conclusion_minimum = 0.10 if valid_type=="Beratung" else 0.09 if valid_type=="Vergleich" else None
+    if conclusion_minimum is None:
+        raise AuthoringBlocked("HAB_HARD_SUBSET_UNEXPECTED_ORIGINAL_TYPE")
+
     actual_hard = {
         "structure.paragraph_floor":check(
             paras >= settings["content"]["minimum_paragraphs"],
@@ -206,6 +233,54 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
             {"source_trace_ids":len(refs),"original_receipt_claim_ids":len(expected)}),
         "facts.referenced_fact_exists":check(set(article.get("source_fact_ids",[]))==set(expected),
             {"fact_ids":len(expected)}),
+        "words.hard_total_range":check(values['balance']['hard_total_words_min'] <=
+            total_policy_words <= values['balance']['hard_total_words_max'],
+            {"total":total_policy_words,"min":values['balance']['hard_total_words_min'],
+             "max":values['balance']['hard_total_words_max']}),
+        "words.section_range":check(bool(sec_lengths) and all(
+            values['balance']['normal_h2_section_min_words'] <= x <=
+            values['balance']['normal_h2_section_max_words'] for x in sec_lengths),
+            {"counts":sec_lengths}),
+        "words.section_balance_ratio":check(bool(sec_lengths) and min(sec_lengths)>0 and
+            max(sec_lengths)/min(sec_lengths) <=
+            values['balance']['normal_h2_longest_to_shortest_max_ratio'],
+            {"counts":sec_lengths}),
+        "words.main_text_minimum_ratio":check(total_policy_words>0 and
+            sum(sec_lengths)/total_policy_words >=
+            values['balance']['normal_h2_combined_minimum_ratio'],
+            {"main_words":sum(sec_lengths),"total_words":total_policy_words}),
+        "conclusion.hard_limits":check(bool(conclusion) and 1<=concl_count<=
+            values['balance']['conclusion_maximum_paragraphs'] and
+            conclusion_share<=values['balance']['conclusion_maximum_ratio'],
+            {"paragraphs":concl_count,"ratio":conclusion_share}),
+        "conclusion.type_minimum_ratio":check(bool(conclusion) and
+            conclusion_share>=conclusion_minimum,
+            {"ratio":conclusion_share,"minimum":conclusion_minimum}),
+        "structure.intro_first":check(intro_first,{"first_p_is_intro":intro_first}),
+        "structure.intro_structure":check(intro_first and
+            settings['intro']['minimum_words'] <= intro_words <=
+            settings['intro']['maximum_words'] and not re.search(r'<h[1-6]\b',intro.group(1))
+            if intro else False,{"intro_words":intro_words}),
+        "structure.adjacent_headings_forbidden":check(not adjacent_headings,{}),
+        "structure.section_h2_exact_one":check(bool(post_h2) and all(
+            len(re.findall(r'<h2\b',x,re.I))==1 for x in post_h2),
+            {"non_table_sections":len(post_h2)}),
+        "structure.section_paragraph_required":check(bool(post_h2) and all(
+            len(re.findall(r'<p\b',x,re.I))>=1 for x in post_h2),
+            {"non_table_sections":len(post_h2)}),
+        "structure.text_between_headings_minimum":check(bool(sec_lengths) and
+            all(x>=settings['headings']['minimum_words_between_headings'] for x in sec_lengths),
+            {"section_word_counts":sec_lengths}),
+        "heading.duplicate_normalized_forbidden":check(
+            len(heading_normalized)==len(set(heading_normalized)),
+            {"headings":len(heading_normalized)}),
+        "table.required_for_comparison":check(valid_type!="Vergleich" or len(tables)==1,
+            {"article_type":valid_type,"tables":len(tables)}),
+        "table.structure":check(len(tables)==1 and
+            len(headings)>=settings['table']['minimum_columns'] and len(cells)>=
+            settings['table']['minimum_body_rows'] and
+            all(len(row)==len(headings) for row in cells),
+            {"columns":len(headings),"body_rows":len(cells)}),
     }
     if not set(actual_hard).issubset({x["id"] for x in hard}):
         raise AuthoringBlocked("HAB_HARD_SUBSET_RULE_ID_NOT_IN_ORIGINAL_CATALOG")
