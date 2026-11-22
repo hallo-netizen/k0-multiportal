@@ -46,9 +46,9 @@ jobs:
           r=json.loads(Path('KMULTI_HAB_CURRENT_FULLCHAIN_AUDIT_NOT_IMPORT.json').read_text())
           assert r['item_count']==3 and r['all_five_original_fields_unchanged']
           assert r['stages'][0]['result']=='PASS' and r['stages'][-1]['result']=='NOT_CREATED'
-          assert r['stages'][7]['executed_checks']==49
-          assert r['stages'][7]['remaining_checks_per_article']==[61,61,61]
-          assert r['stages'][7]['passes_per_article']==[49,49,49]
+          assert r['stages'][7]['executed_checks']==56
+          assert r['stages'][7]['remaining_checks_per_article']==[54,54,54]
+          assert r['stages'][7]['passes_per_article']==[56,56,56]
           assert r['central_vs_hab_catalog']['central_rule_count']==121
           assert r['central_vs_hab_catalog']['hab_rule_count']==117
           assert not r['verified_wordpress_import_exists']
@@ -249,7 +249,7 @@ jobs:
       - name: Stop on real candidate text errors; no false K-Multi release
         if: steps.habstylelt.outcome == 'failure'
         run: exit 1
-      - name: REAL owner merge - 50 of 110 Hab rules per current article
+      - name: REAL owner merge - 57 of 110 Hab rules per current article
         shell: bash
         run: |
           set -euo pipefail
@@ -267,19 +267,19 @@ jobs:
           assert merged['article_count']==3
           assert all((row['original_hab_110_partial']['passed'],
                       row['original_hab_110_partial']['not_executed'],
-                      row['original_hab_110_partial']['failed'])==(50,60,0)
+                      row['original_hab_110_partial']['failed'])==(57,53,0)
                      for row in merged['items'])
           assert not merged['full_hab_quality_approved']
           assert not merged['fact_owner_semantic_approval']
           assert not merged['word_press_import_file_created']
           assert not merged['publish_allowed']
-          (root/'KMULTI_HAB_REAL_3_HARD_50_PLUS_REAL_LT68_NOT_IMPORT.json').write_text(
+          (root/'KMULTI_HAB_REAL_3_HARD_57_PLUS_REAL_LT68_NOT_IMPORT.json').write_text(
               json.dumps(merged,ensure_ascii=False,indent=2)+chr(10))
-          print('PASS: 50/110 real original KMulti HARD receipts per article, including one genuine pinned LT68 receipt, 60 UNEXECUTED, release BLOCKED')
+          print('PASS: 57/110 real original KMulti HARD receipts per article, including one genuine pinned LT68 receipt, 53 UNEXECUTED, release BLOCKED')
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: KMULTI-HAB-REAL-50-OF-110-HARD-RECEIPTS-NOT-IMPORT
+          name: KMULTI-HAB-REAL-57-OF-110-HARD-RECEIPTS-NOT-IMPORT
           path: KMULTI_HAB_REAL_3_HARD_50_PLUS_REAL_LT68_NOT_IMPORT.json
           if-no-files-found: error
           retention-days: 7
