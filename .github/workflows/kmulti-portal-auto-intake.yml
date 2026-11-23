@@ -153,6 +153,42 @@ jobs:
             'shared_research':research['status'],
             'text_rules_loaded':False,'writer_allowed':False,'old_k0_used':False},ensure_ascii=False))
           PY
+      - name: Pass original WordPress batch into isolated K-Multi run folders using copied K0 intake only
+        if: steps.select.outputs.has_upload == 'true'
+        env:
+          CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "hallo-netizen/k0-multiportal"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from offline_writer_dev.original_engine_verified.engine.k0_wp_upload import write_runs
+          from offline_writer_dev.portal_auto.kmulti_portal_entry import load_registry, verify_source
+          incoming = Path(os.environ['CURRENT_UPLOAD'])
+          package = json.loads(incoming.read_text(encoding='utf-8'))
+          registry = load_registry(Path('offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json'))
+          validated = verify_source(package, registry)
+          assert validated['portal_id'] == 'hobby_depot', 'ISOLATED_HOBBY_ONLY'
+          assert validated['status'] == 'VALIDATED_WAITING_SHARED_RESEARCH'
+          assert validated['portal_rulebooks_loaded'] is False
+          assert validated['writer_allowed'] is False
+          root = Path('KMULTI_OWN_RUNS') / package['k0_intake']['batch_sha256']
+          targets = write_runs(incoming, root)
+          assert len(targets) == len(package['k0_intake']['items'])
+          for directory, source_row in zip(targets, package['k0_intake']['items']):
+              intake = json.loads((directory / 'WORDPRESS_INTAKE.json').read_text(encoding='utf-8'))
+              receipt = json.loads((directory / 'PSERC_SOURCE_MANIFEST.json').read_text(encoding='utf-8'))
+              assert intake['items'] == [source_row], 'SOURCE_ITEM_MUTATED'
+              assert intake['publish_allowed'] is False, 'PUBLISH_NOT_ALLOWED'
+              assert receipt == package['word_press_order_receipt'], 'WP_RECEIPT_MUTATED'
+          print(json.dumps({'status':'KMULTI_ISOLATED_ORIGINAL_K0_INTAKE_BOUND',
+                            'repository':os.environ['GITHUB_REPOSITORY'],
+                            'articles':len(targets),'original_five_fields_unchanged':True,
+                            'k0_remote_called':False,'k0_source_modified':False,
+                            'hobby_rules_or_qa_changed':False,'writer_can_run':False,
+                            'publish_allowed':False},ensure_ascii=False))
+          PY
       - uses: actions/upload-artifact@v4
         if: steps.select.outputs.has_upload == 'true'
         with:
@@ -161,5 +197,6 @@ jobs:
             KMULTI_SINGLE_UPLOAD_ROUTING.json
             KMULTI_WORKER_HANDOFF.json
             KMULTI_SHARED_RESEARCH_ORDER.json
+            KMULTI_OWN_RUNS/
           if-no-files-found: error
           retention-days: 7
