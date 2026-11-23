@@ -31,6 +31,48 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Prove original K0 copy accepts the REAL Hobby WP transport, but NOT Pferdeatelier content rules
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from offline_writer_dev.original_engine_verified.engine.k0_wp_upload import unpack
+          from offline_writer_dev.original_engine_verified.engine.k0_full_rules import writer_rule_bundle
+          root=Path('.')
+          source=json.loads((root/'kmulti_inbox/20261123-hobby-real-upload-3-faq-0949.json').read_text(encoding='utf-8'))
+          frozen=json.loads((root/'offline_writer_dev/portal_auto/fixtures/original_wordpress_hobby_3.json').read_text(encoding='utf-8'))
+          assert source == frozen, 'ACTUAL_HOBBY_WORDPRESS_FILE_CHANGED'
+          original=source['k0_intake']['items']
+          jobs=unpack(source)
+          assert len(jobs)==3 and len(original)==3
+          assert [x[0]['items'][0] for x in jobs]==original, 'ORIGINAL_FIVE_FIELD_TRANSFER_NOT_PRESERVED'
+          assert all(x[1] == source['word_press_order_receipt'] for x in jobs)
+          horse=writer_rule_bundle('FAQ')
+          assert horse['article_hard_rule_count']==81
+          values=horse['rule_values']
+          assert values['balance']['hard_total_words_min']==750
+          assert values['balance']['hard_total_words_max']==900
+          book=json.loads((root/'offline_rules/portal_bindings/hobby_depot/regelbuecher/HOBBY_FAQ.json').read_text(encoding='utf-8'))
+          bindings=json.loads((root/'offline_rules/OFFLINE_RULE_BINDINGS.json').read_text(encoding='utf-8'))
+          catalog=json.loads((root/'offline_rules/shared/RULE_CATALOG.json').read_text(encoding='utf-8'))
+          assert book['status']=='HOBBY_EDITORIAL_DRAFT_COMPLETE_NOT_ACTIVATED'
+          assert bindings['portals']['hobby_depot']['state']=='NO_VALUES_BLOCKED'
+          assert bindings['production_enabled'] is False
+          assert sum(x['classification']=='HARD' for x in catalog['rules'])==114
+          assert horse['article_hard_rule_count'] != 114, 'K0_HORSE_81_CANNOT_BE_MISTAKEN_FOR_HOBBY_114'
+          print(json.dumps({
+            'status':'K0_ORIGINAL_TRANSPORT_PARITY_PASS_HOBBY_CONTENT_ACTIVATION_BLOCKED',
+            'original_real_hobby_faq_count':len(jobs),
+            'exact_five_fields_preserved':True,
+            'horse_hard_rules_not_hobby_catalog':{'horse':81,'kmulti':114},
+            'horse_word_range':[750,900],
+            'hobby_type_book_status':book['status'],
+            'hobby_production_enabled':False,
+            'original_k0_invoked_for_writing':False,
+            'article_writer_released':False,
+            'word_press_import_created':False
+          },ensure_ascii=False))
+          PY
       - name: Run original K-Multi entry regression tests
         run: |
           cd offline_writer_dev/portal_auto
