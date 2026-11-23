@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-19",
+  "date": "2026-11-23",
   "source_repo": "hallo-netizen/affiliate-pferdeportal",
   "source_ref": "konzept0-portal-neutral-20261002",
   "status": "EXACT_SOURCE_COPY_VERIFIED_NOT_WRITER_READY",
@@ -30,7 +30,7 @@
     },
     {
       "path": "K0_PORTAL_REGISTRY.json",
-      "original_blob_sha": "9931184b10204c3878c860359de1d006e11f516d",
+      "original_blob_sha": "697ba3b81c0369bbe95fe6ea0acced57adc09300",
       "dest_path": "offline_writer_dev/original_engine_verified/K0_PORTAL_REGISTRY.json",
       "match": true
     },
@@ -42,7 +42,7 @@
     },
     {
       "path": "RULE_VALUES.json",
-      "original_blob_sha": "ba21ba4869936edd639d5f16b9346a315482a123",
+      "original_blob_sha": "c1da9975dff2a6efead3eb6c084a7ddd76f03696",
       "dest_path": "offline_writer_dev/original_engine_verified/RULE_VALUES.json",
       "match": true
     },
@@ -66,7 +66,7 @@
     },
     {
       "path": "engine/checkers.py",
-      "original_blob_sha": "2e5e069ad201c7ace4c4e8d09787dbc470b47d7f",
+      "original_blob_sha": "25b0c11a39fd736bd66fcc256fe78a5c1697e5b0",
       "dest_path": "offline_writer_dev/original_engine_verified/engine/checkers.py",
       "match": true
     },
@@ -102,13 +102,13 @@
     },
     {
       "path": "engine/k0_full_rules.py",
-      "original_blob_sha": "24303372b841a9291997981e4cbaaed6217b1f90",
+      "original_blob_sha": "ad2d85422727d28a92147ac1adc74249e422137f",
       "dest_path": "offline_writer_dev/original_engine_verified/engine/k0_full_rules.py",
       "match": true
     },
     {
       "path": "engine/k0_portal_resolver.py",
-      "original_blob_sha": "46b01e932a28bdd1b58a1cd39c12fb2f711d5e87",
+      "original_blob_sha": "7a88fce6ad3144cca148e1575982ee7dd376cff4",
       "dest_path": "offline_writer_dev/original_engine_verified/engine/k0_portal_resolver.py",
       "match": true
     },
@@ -120,7 +120,7 @@
     },
     {
       "path": "engine/k0_production_gate.py",
-      "original_blob_sha": "7b7983ea8a817c8a7b357c49e833cbfc9f78ff04",
+      "original_blob_sha": "f4f78d5bc9eeee2cc1a9f3284da828113a0d2c3d",
       "dest_path": "offline_writer_dev/original_engine_verified/engine/k0_production_gate.py",
       "match": true
     },
@@ -144,7 +144,7 @@
     },
     {
       "path": "engine/k0_writer_station.py",
-      "original_blob_sha": "2810612365438c6d0c057a50ceb44f30f0acc334",
+      "original_blob_sha": "e481e304966e19b41bd1892b069d3cd3d62d4666",
       "dest_path": "offline_writer_dev/original_engine_verified/engine/k0_writer_station.py",
       "match": true
     },
@@ -228,7 +228,7 @@
     },
     {
       "path": "engine/writer_contract_guard.py",
-      "original_blob_sha": "4d60ed32baed87f6c3d67dca46bd8141e5a93ceb",
+      "original_blob_sha": "2543128fc49926e94243844768ec333e5e3d6f60",
       "dest_path": "offline_writer_dev/original_engine_verified/engine/writer_contract_guard.py",
       "match": true
     }
@@ -236,5 +236,8 @@
   "count": 38,
   "engine_modules": 30,
   "not_activated": true,
-  "warning": "Do not treat original portal registry or rule values as Hab; no direct runtime activation."
+  "warning": "Only dormant source snapshot synchronized to current K0. DO NOT use its Pferdeatelier RULE_VALUES or registry as Hobby rules; no production execution or K-Multi writer approval.",
+  "source_commit_sha": "c326c6eb6fb0503387888b57b5825a86872e06ad",
+  "updated_inactive_reference_files": 8,
+  "no_runtime_or_rulebook_activation": true
 }

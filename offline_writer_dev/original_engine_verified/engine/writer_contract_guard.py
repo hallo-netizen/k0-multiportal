@@ -21,6 +21,10 @@ POLICY={
   'special_blocks':['table','conclusion','further_information'],
 }
 
+# Enforce new K0 writer quality rule without changing the sealed legacy POLICY
+# or the hashes of already prepared writer jobs.
+LIST_BRIDGE_MIN_WORDS=18
+
 class WriterContractBlocked(RuntimeError):
     pass
 
@@ -54,6 +58,33 @@ def _sections(article_html):
         })
     return rows
 
+def _check_list_bridge_before_fazit(article_html):
+    """Require prose after a list when the next section is Fazit.
+
+    Table sections already have a separate required post-table summary.
+    """
+    sections=list(re.finditer(
+        r"""(?is)<section\b[^>]*data-block\s*=\s*(["'])([^"']+)\1[^>]*>(.*?)</section>""",
+        article_html,
+    ))
+    at=next((i for i,m in enumerate(sections) if m.group(2)=='conclusion'),None)
+    if at is None or at==0 or sections[at-1].group(2)=='table':
+        return
+    preceding=sections[at-1].group(3)
+    lists=list(re.finditer(r"(?is)</(?:ul|ol)\s*>",preceding))
+    if not lists:
+        return
+    tail=preceding[lists[-1].end():]
+    paragraphs=list(re.finditer(r"(?is)<p\b[^>]*>(.*?)</p>",tail))
+    if not paragraphs:
+        raise WriterContractBlocked('WRITER_LIST_BEFORE_FAZIT_BRIDGE_REQUIRED')
+    last=paragraphs[-1]
+    if (tail[last.end():].strip()
+            or _word_count(last.group(1))<LIST_BRIDGE_MIN_WORDS
+            or not re.search(r'[.!?][\s"»”’]*$',_plain(last.group(1)))):
+        raise WriterContractBlocked('WRITER_LIST_BEFORE_FAZIT_BRIDGE_REQUIRED')
+
+
 def inspect_html(article_html):
     if not isinstance(article_html,str) or not article_html.strip():
         raise WriterContractBlocked('WRITER_BODY_EMPTY')
@@ -84,6 +115,11 @@ def inspect_html(article_html):
         raise WriterContractBlocked(f'WRITER_H2_IMBALANCE:{lo}:{hi}:{POLICY["normal_h2_max_ratio"]:.2f}')
 
     conclusion=[r for r in rows if r['block_id']=='conclusion'][0]
+    # Existing writer owns this check once, before any seal, rule gate or WordPress output.
+    # A semantic conclusion block alone is not a visible heading named 'Fazit'.
+    if not conclusion['has_h2'] or conclusion['heading']!='Fazit':
+        raise WriterContractBlocked('WRITER_CONCLUSION_HEADING_INVALID')
+    _check_list_bridge_before_fazit(article_html)
     cr=conclusion['word_count']/total
     if cr<POLICY['conclusion_ratio_min']:
         raise WriterContractBlocked(f'WRITER_CONCLUSION_TOO_SHORT:{cr:.6f}:{POLICY["conclusion_ratio_min"]:.6f}')
