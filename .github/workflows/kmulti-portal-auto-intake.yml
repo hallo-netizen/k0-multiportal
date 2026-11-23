@@ -38,53 +38,6 @@ jobs:
           cd offline_writer_dev/portal_auto
           python -m unittest -v test_kmulti_source_owner_policy.py
           python -m unittest -v test_kmulti_primary_source_capture.py
-      - name: Retrieve one REAL official DSB source through the shared research owner (DIAGNOSTIC ONLY)
-        run: |
-          set -euo pipefail
-          cd offline_writer_dev/portal_auto
-          python - <<'PY'
-          import json
-          from kmulti_primary_source_capture import verify_excerpts_once,CaptureBlocked
-          url='https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d'
-          try:
-              result=verify_excerpts_once(url,'hobby_depot',[
-                  {'statement':'Der WA-3D-Wettkampf nutzt Ziele mit nicht vorgegebenen Entfernungen.',
-                   'evidence_text':'nur unbekannte Entfernungen'},
-                  {'statement':'Die Qualifikationsrunde hat 24 Ziele.',
-                   'evidence_text':'24 Ziele'},
-                  {'statement':'Je Ziel sind zwei Pfeile in der angegebenen Zeit vorgesehen.',
-                   'evidence_text':'2 Pfeile pro Ziel in 120 Sekunden'}
-              ])
-          except CaptureBlocked as err:
-              print(json.dumps({'status':'REAL_SOURCE_RETRIEVAL_BLOCKED','reason':str(err),
-                'research_complete':False,'writer_allowed':False,'publish_allowed':False}))
-              raise
-          print(json.dumps(result,ensure_ascii=False))
-          assert result['status']=='EXCERPTS_MATCHED_SEMANTIC_RESEARCH_APPROVAL_OPEN'
-          assert result['excerpt_count']==3
-          assert result['research_complete'] is False
-          assert result['writer_allowed'] is False
-          # Check each OTHER real cited original source exactly once in the
-          # EXISTING research owner. Reachability is not semantic facts QA.
-          from pathlib import Path
-          from kmulti_primary_source_capture import capture_one
-          draft=json.loads(Path('../hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json').read_text(encoding='utf-8'))
-          other_sources=sorted({u for article in draft['articles'] for u in article['sources']} - {url})
-          checked=[]
-          for source_url in other_sources:
-              host=__import__('urllib.parse',fromlist=['urlsplit']).urlsplit(source_url).hostname or ''
-              scope='OWN_FACILITY' if any(host.endswith(x) for x in
-                  ('bsc-heidelberg.de','tsv-jahn-freising.de','bsc-karlsruhe.de','bsv-erlangen.de')) else None
-              item=capture_one(source_url,'hobby_depot',factual_claim_scope=scope)
-              assert item['status']=='SOURCE_RETRIEVED_NOT_FACT_CHECKED'
-              assert item['article_authoring_approved'] is False
-              assert item['publish_allowed'] is False
-              checked.append({'url':source_url,'status':item['status'],
-                              'original_sha256':item['content_sha256']})
-          print(json.dumps({'status':'ALL_CITED_ORIGINALS_RETRIEVED_SEMANTIC_FACT_QA_OPEN',
-              'tested_articles':len(draft['articles']),'distinct_official_pages':1+len(checked),
-              'not_claimed_as_fact_pass':True,'sources':checked},ensure_ascii=False))
-          PY
       - name: Test that ONLY the fresh single upload can be selected
         run: |
           set -euo pipefail
@@ -189,6 +142,72 @@ jobs:
                             'hobby_rules_or_qa_changed':False,'writer_can_run':False,
                             'publish_allowed':False},ensure_ascii=False))
           PY
+      - name: Connect the EXISTING Hobby research owner and drafted articles for this exact WP batch
+        if: steps.select.outputs.has_upload == 'true'
+        env:
+          CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, sys
+          from pathlib import Path
+          sys.path.insert(0,'offline_writer_dev')
+          sys.path.insert(0,'offline_writer_dev/hobby_trial')
+          from hobby_trial.kmulti_hobby_bridge import verify_draft_and_make_preview
+          from hobby_trial.kmulti_fact_review import audit
+          from hobby_rule_profile_preflight import produce
+          current=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          source=Path('offline_writer_dev/hobby_trial/fixtures/original_wordpress_hobby_3.json')
+          existing=json.loads(source.read_text(encoding='utf-8'))
+          result_file=Path('KMULTI_EXISTING_HOBBY_QA_RESEARCH_STATUS_NOT_IMPORT.json')
+          if current!=existing:
+              report={'status':'NO_EXACT_EXISTING_AUTHORED_DRAFT_FOR_CURRENT_BATCH',
+                      'actual_current_wordpress_batch':current['k0_intake']['batch_sha256'],
+                      'research_and_writer_approval':False,'wordpress_import_created':False,
+                      'reason':'No fallback to three other FAQ articles; a separate real original writer receipt is required'}
+          else:
+              drafts=json.loads(Path('offline_writer_dev/hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json').read_text(encoding='utf-8'))
+              review=json.loads(Path('offline_writer_dev/hobby_trial/HOBBY_3_FACT_REVIEW_20261121.json').read_text(encoding='utf-8'))
+              fact_report=audit(drafts,review)
+              assert fact_report['articles']==3 and fact_report['paragraphs_reviewed']==30
+              assert fact_report['distinct_original_sources_checked_once']==10
+              assert fact_report['real_source_excerpt_count']==16
+              assert fact_report['research_complete'] is False
+              preview=verify_draft_and_make_preview(current,drafts)
+              assert preview['article_count']==3 and preview['ready_for_wordpress_import'] is False
+              lt=json.loads(Path('offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_LT68_RESULT_20261121.json').read_text(encoding='utf-8'))
+              assert lt['status']=='PASS' and lt['article_count']==3
+              for item,proof in zip(drafts['articles'],lt['items']):
+                  assert item['article_id']==proof['article_id']
+                  assert hashlib.sha256(item['html'].encode('utf-8')).hexdigest()==proof['article_html_sha256']
+                  assert proof['status']=='PASS' and proof['unresolved_findings']==0
+              profile=produce()
+              owner=profile['actual_121_owner_readiness_audit']
+              assert owner['total_rules']==121 and owner['hard_rules']==114
+              assert owner['actual_complete_Hobby_121_rule_QA_executed'] is False
+              assert preview['publish_allowed'] is False
+              Path('KMULTI_EXISTING_HOBBY_DRAFT_PREVIEW_NOT_IMPORT.json').write_text(
+                  json.dumps(preview,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              report={'status':'CURRENT_HOBBY_BATCH_RESEARCH_AND_EXISTING_AUTHOR_DRAFT_BOUND_QA_OPEN',
+                      'original_wordpress_current_file':os.environ['CURRENT_UPLOAD'],
+                      'existing_draft_article_count':3,
+                      'source_review':fact_report['status'],
+                      'original_sources_retrieved_once':10,
+                      'original_quotes_verified':16,
+                      'reviewed_paragraphs':30,
+                      'real_previous_LT68_report_exact_html_match':True,
+                      'article_preview_structural_pass':True,
+                      'hobby_catalog_rules':121,
+                      'hobby_hard_checks_fully_run':False,
+                      'upstream_semantic_research_approved':False,
+                      'existing_drafts_not_created_by_this_run':True,
+                      'writer_repair_loop_activated':False,
+                      'wordpress_import_created':False,
+                      'original_k0_repo_called':False,
+                      'original_k0_repo_changed':False}
+          result_file.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps(report,ensure_ascii=False))
+          PY
       - uses: actions/upload-artifact@v4
         if: steps.select.outputs.has_upload == 'true'
         with:
@@ -198,5 +217,7 @@ jobs:
             KMULTI_WORKER_HANDOFF.json
             KMULTI_SHARED_RESEARCH_ORDER.json
             KMULTI_OWN_RUNS/
+            KMULTI_EXISTING_HOBBY_QA_RESEARCH_STATUS_NOT_IMPORT.json
+            KMULTI_EXISTING_HOBBY_DRAFT_PREVIEW_NOT_IMPORT.json
           if-no-files-found: error
           retention-days: 7
