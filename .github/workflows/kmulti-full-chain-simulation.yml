@@ -156,6 +156,7 @@ jobs:
           assert not report['word_press_import_file_created']
           p=root/'KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json'
           p.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('KMULTI_EXISTING_AUTHOR_REPAIR_OWNER_ACTIVE; attempts='+str(cycle['repair_attempts']))
           print(json.dumps({'status':report['status'],'current_article_count':report['article_count'],
             'word_counts':[x['word_count_excluding_tables_and_h2'] for x in report['items']],
             'Hab_110_hard_partial_pass':[x['original_hab_110_partial']['passed'] for x in report['items']],
@@ -208,7 +209,16 @@ jobs:
                          'rule':item['rule_id'],'message':item['message'],
                          'excerpt':text[max(0,position-50):position+item['length']+50]})
               print(json.dumps({'author_repair_instructions':issues},ensure_ascii=False))
-              raise SystemExit('CURRENT_HAB_CAMERA_LANGUAGE_FINDINGS_REPAIR_AT_AUTHOR_OWNER')
+              rewrite={'contract':'KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1',
+                  'status':'REPAIR_REQUIRED_AT_SAME_AUTHOR',
+                  'owner':'KMULTI_HAB_AUTHOR',
+                  'source_batch_sha256':draft['source_batch_sha256'],
+                  'original_article_ids':[x['article_id'] for x in draft['articles']],
+                  'reason':'LANGUAGETOOL_6_8_FINDINGS',
+                  'findings':issues, 'publish_allowed':False}
+              Path('KMULTI_SAME_AUTHOR_REWRITE_REQUEST_NOT_IMPORT.json').write_text(
+                  json.dumps(rewrite,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              raise SystemExit('CURRENT_HAB_CAMERA_LANGUAGE_FINDINGS_RETURNED_TO_ORIGINAL_AUTHOR')
           PY
       - name: Bind independent REAL LT68 result into ORIGINAL Hab 110-rule ledger, only once
         run: |
