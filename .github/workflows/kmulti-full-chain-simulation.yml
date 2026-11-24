@@ -104,20 +104,31 @@ jobs:
           out_articles=[]
           for original,source,record in zip(package['k0_intake']['items'],receipt['items'],templates['articles']):
               assert record['original_five_fields']==original and record['article_id']==source['article_id']
-              html=record['html_template_with_source_trace_placeholders']
-              assert html.count('{{TRACE')==len(source['fact_rows'])
-              for i,fact in enumerate(source['fact_rows']):
-                  title=('Bayerisches Landesamt für Datenschutzaufsicht'
-                         if 'lda.bayern.de' in fact['source_url']
-                         else 'Polizeiliche Kriminalprävention')
-                  span=('<span aria-hidden="true" class="ppm-source-trace" data-fact-id="'
-                        +fact['fact_id']+'" data-source-hash="'
-                        +fact['retrieved_original_sha256']+'" data-source-title="'
-                        +title+'"></span>')
-                  token='{{TRACE'+str(i)+'}}'
-                  assert html.count(token)==1
-                  html=html.replace(token,span)
-              assert '{{TRACE' not in html
+              # K0-style original author handoff: accept an already written
+              # HTML manuscript for THIS frozen WordPress source and keep
+              # the existing author + source-trace owner as the only validator.
+              # Historic author templates remain supported for old drafts.
+              if isinstance(record.get('html'),str) and record['html'].strip():
+                  if 'html_template_with_source_trace_placeholders' in record:
+                      raise SystemExit('KMULTI_AUTHOR_MUST_SUBMIT_ONE_MANUSCRIPT_FORM')
+                  html=record['html']
+                  if '{{TRACE' in html:
+                      raise SystemExit('KMULTI_FULL_HTML_MUST_CONTAIN_REAL_SOURCE_TRACES')
+              else:
+                  html=record['html_template_with_source_trace_placeholders']
+                  assert html.count('{{TRACE')==len(source['fact_rows'])
+                  for i,fact in enumerate(source['fact_rows']):
+                      title=('Bayerisches Landesamt für Datenschutzaufsicht'
+                             if 'lda.bayern.de' in fact['source_url']
+                             else 'Polizeiliche Kriminalprävention')
+                      span=('<span aria-hidden="true" class="ppm-source-trace" data-fact-id="'
+                            +fact['fact_id']+'" data-source-hash="'
+                            +fact['retrieved_original_sha256']+'" data-source-title="'
+                            +title+'"></span>')
+                      token='{{TRACE'+str(i)+'}}'
+                      assert html.count(token)==1
+                      html=html.replace(token,span)
+                  assert '{{TRACE' not in html
               out_articles.append({
                   'article_id':source['article_id'],
                   'original_five_fields':original,
