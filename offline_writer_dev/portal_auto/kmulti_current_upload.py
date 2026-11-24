@@ -37,3 +37,67 @@ def guard_git_diff(before, after):
     if run.returncode!=0:
         raise UploadBlocked('CURRENT_GITHUB_DIFF_NOT_AVAILABLE')
     return run.stdout.splitlines()
+
+def select_author_submission_original(before, after, repo_root):
+    """Existing single-file intake also resumes on ONE actual new writer draft.
+
+    Mirrors K0's *handoff*, not its code: the draft points to a verified
+    immutable original WordPress batch. Never fall back to a different batch.
+    The subsequent original portal routing and author owner still run.
+    """
+    import json
+    import subprocess
+    if not re.fullmatch(r"[a-f0-9]{40}", str(before)) or not re.fullmatch(
+            r"[a-f0-9]{40}", str(after)):
+        raise UploadBlocked("CURRENT_AUTHOR_GIT_BOUNDARY_INVALID")
+    run = subprocess.run(
+        ["git", "diff", "--name-only", "--diff-filter=AM", before, after,
+         "--", "kmulti_author_drafts/*.json"],
+        check=False, capture_output=True, text=True, timeout=15)
+    if run.returncode:
+        raise UploadBlocked("CURRENT_AUTHOR_DIFF_UNAVAILABLE")
+    changed = run.stdout.splitlines()
+    if not changed:
+        return None
+    if len(changed) != 1:
+        raise UploadBlocked("EXACTLY_ONE_CURRENT_AUTHOR_SUBMISSION_REQUIRED")
+    draft_name = changed[0]
+    m = re.fullmatch(r"kmulti_author_drafts/([0-9a-f]{64})\.json", draft_name)
+    if not m:
+        raise UploadBlocked("AUTHOR_SUBMISSION_FILENAME_INVALID")
+    target = Path(repo_root) / draft_name
+    if not target.is_file() or target.is_symlink():
+        raise UploadBlocked("AUTHOR_SUBMISSION_NOT_REGULAR_FILE")
+    try:
+        draft = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError) as exc:
+        raise UploadBlocked("CURRENT_AUTHOR_SUBMISSION_INVALID_JSON") from exc
+    if (not isinstance(draft, dict) or
+            draft.get("source_batch_sha256") != m.group(1) or
+            draft.get("publish_allowed") is not False or
+            not isinstance(draft.get("articles"), list) or
+            not draft["articles"]):
+        raise UploadBlocked("CURRENT_AUTHOR_SUBMISSION_IDENTITY_INVALID")
+    # Several real-wordpress replay files may contain the exact same batch.
+    # They are safe only if their original WordPress envelope is IDENTICAL.
+    selected = None
+    original_bytes = None
+    for candidate in sorted((Path(repo_root) / "kmulti_inbox").glob("*.json")):
+        if candidate.is_symlink() or not candidate.is_file():
+            continue
+        try:
+            raw = candidate.read_bytes()
+            obj = json.loads(raw)
+        except (OSError, UnicodeError, ValueError):
+            continue
+        if (not isinstance(obj, dict) or
+                not isinstance(obj.get("k0_intake"), dict) or
+                obj["k0_intake"].get("batch_sha256") != m.group(1)):
+            continue
+        if original_bytes is not None and raw != original_bytes:
+            raise UploadBlocked("CURRENT_AUTHOR_BATCH_AMBIGUOUS_ORIGINAL")
+        original_bytes = raw
+        selected = candidate
+    if selected is None:
+        raise UploadBlocked("CURRENT_AUTHOR_ORIGINAL_WORDPRESS_FILE_MISSING")
+    return selected.relative_to(repo_root).as_posix()
