@@ -135,7 +135,7 @@ jobs:
                   'owner':'KMULTI_HAB_AUTHOR','reason':problem,
                   'attempt':attempt,'publish_allowed':False}
               (root/'KMULTI_SAME_AUTHOR_REWRITE_REQUEST_NOT_IMPORT.json').write_text(
-                  json.dumps(request,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                  json.dumps(request,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
               revised=root/'offline_writer_dev/portal_auto/hab_current/KMULTI_SAME_AUTHOR_REVISION.json'
               if not revised.is_file():
                   return current
@@ -148,7 +148,7 @@ jobs:
               repair_author=same_existing_author,max_retries=3)
           report=cycle['preflight']
           draft=cycle['repaired_draft']
-          draft_path.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+          draft_path.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           assert report['article_count']==3
           assert all(x['original_hab_110_partial']['failed']==0 for x in report['items'])
           assert not report['full_hab_quality_approved']
