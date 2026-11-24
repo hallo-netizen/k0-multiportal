@@ -342,6 +342,32 @@ jobs:
           path=root/'kmulti_qa_evidence'/ (sha+'.json')
           path.parent.mkdir(exist_ok=True)
           path.write_text(json.dumps(packet,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          # Return every missing ORIGINAL rule directly to its catalog owner,
+          # in the SAME QA stage. No new decision or invented PASS.
+          owners={}
+          for i,item in enumerate(packet['items']):
+              fields=item['plan_slot']
+              article=draft['articles'][i]
+              kind='HAB_VERGLEICH' if article['original_five_fields']['article_type']=='Vergleich' else 'HAB_RATGEBER'
+              catalog=books['books'][kind]['grundregeln_original_unveraendert'][
+                  'regelkatalog_vollkopie']['rules']
+              statuses={row['rule_id']:row['status'] for row in item['rules']['results']}
+              for rule in catalog:
+                  if statuses[rule['id']]!='PASS':
+                      owner=rule['owner']
+                      owners.setdefault(owner,[]).append({
+                          'article_id':article['article_id'],
+                          'rule_id':rule['id'],'actual_status':statuses[rule['id']]})
+          repair={'contract':'KMULTI_EXISTING_QA_OWNER_REPAIR_REQUEST_V1',
+             'status':'RETURN_MISSING_EVIDENCE_TO_ORIGINAL_QA_OWNERS',
+             'source_batch_sha256':sha,
+             'responsible_original_owners':owners,
+             'independent_semantic_source_approval':False,
+             'trusted_quality_certificate_present':False,
+             'manual_publishing_allowed':False,
+             'legacy_k0_called':False}
+          (root/'KMULTI_ORIGINAL_QA_OWNER_REPAIR_REQUEST_NOT_IMPORT.json').write_text(
+              json.dumps(repair,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(json.dumps({'status':'ORIGINAL_QA_HANDOFF_ATTACHED_NOT_RELEASED',
              'articles':len(rows),
              'checked_all_original_rule_ids_once':all(len(r['rules']['results'])==117 for r in rows),
@@ -353,7 +379,9 @@ jobs:
         if: always()
         with:
           name: KMulti-Hab-Original-QA-Owner-Gesamtbeleg-UNVOLLSTAENDIG-KEIN-IMPORT
-          path: kmulti_qa_evidence/*.json
+          path: |
+            kmulti_qa_evidence/*.json
+            KMULTI_ORIGINAL_QA_OWNER_REPAIR_REQUEST_NOT_IMPORT.json
           if-no-files-found: warn
           retention-days: 7
       - uses: actions/upload-artifact@v4
