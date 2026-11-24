@@ -315,3 +315,24 @@ Der vorhandene einzelne QA-Übergabeschritt bildet jetzt alle **117 IDs des bere
 **Wahrheit über die Qualitätslage:** 117 Regel-IDs je Artikel vorhanden, davon 57 tatsächlich ausgeführte HARD-Regeln PASS; **53 verpflichtende HARD-Regeln nicht ausgeführt** und 7 sonstige Regeln nicht ausgeführt = 60 offene Regel-IDs. Der Recherchebesitzer hat noch **keine unabhängige Freigabe aller inhaltlichen Aussagen** erteilt; ein **freigabeberechtigter QA-Signierer samt vertrauenswürdigem Verifikationsschlüssel ist nicht konfiguriert**. Der selbst erstellte Sammelbeleg ist ausdrücklich **keine Freigabe**. Es gibt weiterhin keine komplette ausführbare Regel-/Signatur-Strecke und **keine** verifizierte WordPress-Importdatei. Fehlende Freigabe nicht durch neue Platzhalter ersetzen.
 
 **Als Nächstes tatsächlich zu implementieren, nicht zu raten:** Die 53 bisher nirgends ausführbaren originalen HARD-Prüfungen samt verantwortlichem Recherche-/Faktenbesitzer und signierter Freigabe **innerhalb der bestehenden K-Multi-Qualitätsstation** lauffähig machen. Nicht nochmals am Eingang oder bei LanguageTool neu anfangen. Für eine ursprünglich unabhängige Signatur ist eine vom berechtigten QA-Verantwortlichen eingerichtete Vertrauensgrundlage erforderlich; der GitHub-Zugriff hier kann keine Repository-Secrets setzen. Keine erneute Forderung nach einem Autorenmodell-API.
+
+---
+
+## 24.11.2026 – NACHWEIS DER EINZIGEN ORIGINALEN ARTIKELARTWEICHE UND DES LETZTEN GESAMTLAUFS
+
+Die am Ende der QA-Sammelübergabe auffallende erneute Abfrage der Beitragsart wurde **vollständig entfernt**, noch bevor eine freigegebene Ausgabe möglich war. Seit K-Multi-Commit `220bf631c5cef8278ed286111e3a09477c7179f6` liest die vollständige QA-Sammelübergabe die bereits eingefrorene `rulebook_id` und `rulebook` **direkt aus `KMULTI_HAB_AUTHOR_JOBS_FROM_REAL_RESEARCH_NOT_IMPORT.json`**, gleicht sie unverändert mit der freigegebenen Quellenbuchkopie ab, und benutzt dieselbe ID zum Rücklauf nach Regelbesitzer. Es wird **keine** neue Artikeltyp-Entscheidung aus Titeln, Themen oder sonstiger Heuristik durchgeführt.
+
+Echter unmittelbar danach neu gestarteter vollständiger GitHub-Lauf:
+https://github.com/hallo-netizen/k0-multiportal/actions/runs/45465191304
+
+Protokollierte, tatsächlich abgeschlossene Schritt-Ergebnisse:
+- Einziger Original-WordPress-Eingang: `success`
+- Ursprüngliche Quellenrecherche mit Original-Auftrag: `success`
+- Vorhandene drei Original-Autorenmanuskripte und Reparaturvorprüfung: `success`
+- Pin-verifiziertes LanguageTool 6.8 auf echten Artikeltexten: `success`, offene Befunde `[0,0,0]`
+- Vorhandene Gesamt-QA-Station: **Sammelübergabe und Rücklauf nach originalen Zuständigen `success`**, alle 117 Katalog-IDs pro Artikel exakt gebunden, aber nur 57 HARD-Ergebnisse tatsächlich PASS; weitere 53 HARD und 7 SOFT **nicht ausgeführt**; keine erfundene Freigabe
+- Einziger Original-WordPress-Abschluss: `failure`, genaue verbleibende Fehlermeldung `KMULTI_FINAL_OWNER_INPUTS_MISSING:TRUSTED_QA_CERTIFICATE,TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER`
+
+Alle neu angehängten Prüf-/Rücklaufschritte laufen innerhalb der **bereits vorhandenen** Original-Workflow-Datei, nicht als neue eigenständige Pipeline; Original-K0 **unverändert**. Die Code-Strecke benutzt **keine Modell-API**, keine Modell-API-Autorisierung und behauptet keine automatische Modellschreiberei. Das Original K-Multi nimmt von diesem Gespräch bereitgestellte vollständige Artikelmanuskripte entgegen.
+
+**Wichtig:** Das erfolgreiche Zurückliefern der 60 fehlenden Regelbefunde an die Besitzer bedeutet **nicht**, dass sie selbst nun ausgeführt wären. Damit gibt es weiterhin keine rechtsgültige Qualitätsunterschrift und keine verifizierte WordPress-Importdatei. Keine falsche Erfolgsmeldung.
