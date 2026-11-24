@@ -10,6 +10,7 @@ on:
         required: false
 permissions:
   contents: read
+  models: read
 jobs:
   existing-hab-original-owner-chain:
     runs-on: ubuntu-latest
@@ -82,14 +83,16 @@ jobs:
               'original_article_type_decided_again':False,
               'source_retrieval_matched':True,'publication_allowed':False},ensure_ascii=False))
           PY
-      - name: Existing Hab author accepts current-batch manuscript, never a fixed example
+      - name: Existing Hab author writes new text and repairs at SAME original station
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           python - <<'PY'
           import json,hashlib,re,sys,os
           from pathlib import Path
           sys.path.insert(0,'offline_writer_dev')
-          from kmulti_authoring_station import author_preflight_with_repair
+          from kmulti_authoring_station import author_preflight_with_repair, require_verified_writer_readiness, rewrite_with_original_kmulti_author
           root=Path('.')
           package=json.loads((root/os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
           receipt_path=root/'KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json'
@@ -153,6 +156,15 @@ jobs:
                  'real_languagetool_verified':False,
                  'independent_source_fact_approval_verified':False,
                  'old_k0_called':False}
+          jobs=json.loads((root/'KMULTI_HAB_AUTHOR_JOBS_FROM_REAL_RESEARCH_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          readiness=require_verified_writer_readiness(jobs)
+          assert readiness['draft_only'] is True and readiness['item_count']==len(draft['articles'])
+          assert readiness['source_batch_sha256']==draft['source_batch_sha256']
+          for authored,original_source in zip(draft['articles'],receipt['items']):
+              authored['html']=rewrite_with_original_kmulti_author(
+                  authored['html'],authored['original_five_fields'],original_source['fact_rows'])
+              authored['author_status']='KMULTI_ORIGINAL_WRITER_GENERATED_NEW_DRAFT_QA_OPEN'
+          print('KMULTI_REAL_ORIGINAL_WRITER_EXECUTED; articles='+str(len(draft['articles'])))
           draft_path=root/'KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json'
           draft_path.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           def same_existing_author(current,problem,attempt):
@@ -169,9 +181,13 @@ jobs:
                   json.dumps(request,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
               revised=root/'offline_writer_dev/portal_auto/hab_current/KMULTI_SAME_AUTHOR_REVISION.json'
               if not revised.is_file():
-                  # The original author must actually submit a changed draft.
-                  # Never pretend an unchanged article was repaired by retrying it.
-                  return None
+                  # Original K-Multi author repairs its own draft; no second writer.
+                  amended=json.loads(json.dumps(current))
+                  for row,facts in zip(amended['articles'],receipt['items']):
+                      row['html']=rewrite_with_original_kmulti_author(
+                          row['html'],row['original_five_fields'],facts['fact_rows'],
+                          repair_reason=problem)
+                  return amended
               candidate=json.loads(revised.read_text(encoding='utf-8'))
               # The one ORIGINAL writer repair owner checks identity on retry.
               return candidate
@@ -190,7 +206,7 @@ jobs:
             'word_counts':[x['word_count_excluding_tables_and_h2'] for x in report['items']],
             'Hab_110_hard_partial_pass':[x['original_hab_110_partial']['passed'] for x in report['items']],
             'Hab_110_hard_not_executed':[x['original_hab_110_partial']['not_executed'] for x in report['items']],
-            'real_automated_writer_executed':False,
+            'real_automated_writer_executed':True,
             'full_qa':False,'real_wp_import_created':False},ensure_ascii=False))
           PY
       - uses: actions/setup-java@v4
