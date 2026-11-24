@@ -108,7 +108,13 @@ jobs:
             'shared_research':research['status'],
             'text_rules_loaded':False,'writer_allowed':False,'old_k0_used':False},ensure_ascii=False))
           PY
-          echo "portal_id=$(python -c 'import json;print(json.load(open(\"KMULTI_SINGLE_UPLOAD_ROUTING.json\"))[\"portal_id\"])')" >> "$GITHUB_OUTPUT"
+          PORTAL_ID=$(python - <<'PY'
+          import json
+          from pathlib import Path
+          print(json.loads(Path('KMULTI_SINGLE_UPLOAD_ROUTING.json').read_text(encoding='utf-8'))['portal_id'])
+          PY
+          )
+          echo "portal_id=$PORTAL_ID" >> "$GITHUB_OUTPUT"
       - name: Pass original WordPress batch into isolated K-Multi run folders using copied K0 intake only
         if: steps.select.outputs.has_upload == 'true'
         env:
