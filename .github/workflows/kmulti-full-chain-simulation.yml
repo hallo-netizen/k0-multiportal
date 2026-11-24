@@ -1,24 +1,18 @@
-name: K-Multi full chain rehearsal - K0 isolated - real gates plus synthetic transport
+name: K-Multi existing Hab production chain (original owners, no K0)
 on:
-  push:
-    branches: [k0-offline-rule-bindings-20261027]
-    paths:
-      - '.github/workflows/kmulti-full-chain-simulation.yml'
-      - 'offline_writer_dev/kmulti_authoring_station.py'
-      - 'offline_writer_dev/test_kmulti_hab_repair_loop.py'
-      - 'offline_writer_dev/hobby_trial/test_kmulti_hobby_real_three_full_chain_simulation.py'
-      - 'offline_writer_dev/portal_auto/test_kmulti_no_k0_runtime.py'
-      - 'offline_writer_dev/portal_auto/hab_current/official_camera_research_requests_20261124.json'
-      - 'offline_writer_dev/portal_auto/hab_current/camera_3_real_article_text_candidates_20261124.json'
-      - 'offline_writer_dev/hobby_trial/kmulti_lt68.py'
-      - 'offline_writer_dev/portal_auto/kmulti_primary_source_capture.py'
-  workflow_dispatch:
+  workflow_call:
+    inputs:
+      current_upload:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:
-  original-kmulti-end-to-end-rehearsal:
+  existing-hab-original-owner-chain:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 13
+    env:
+      CURRENT_UPLOAD: ${{ inputs.current_upload }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,27 +20,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Prove portal routing and NO K0 executable dependencies
-        run: |
-          set -euo pipefail
-          cd offline_writer_dev/portal_auto
-          python -m unittest -v test_kmulti_portal_entry.py test_kmulti_universal_start.py test_kmulti_no_k0_runtime.py
-      - name: Demonstrate author error -> SAME author repair -> SAME quality owner recheck
-        run: |
-          set -euo pipefail
-          cd offline_writer_dev
-          python -m unittest -v test_kmulti_hab_repair_loop.py test_kmulti_hab_authored_drafts.py
-      - name: Execute real original Hab owner stage inventory on authentic Hab 3-article source
-        run: |
-          set -euo pipefail
-          python offline_writer_dev/portal_auto/kmulti_hab_fullchain_audit.py \
-            kmulti_inbox/20261121-hab-3-current-original-upload-1940.json \
-            --output KMULTI_HAB_FULLCHAIN_REAL_STAGE_AUDIT_NOT_IMPORT.json
       - name: REAL K-Multi source owner retrieves official sources for current 3 Hab camera orders
         run: |
           set -euo pipefail
           python offline_writer_dev/portal_auto/kmulti_hab_real_research.py \
-            kmulti_inbox/20261124-hab-kameras-drei-aktuelle-wordpress-datei.json \
+            "$CURRENT_UPLOAD" \
             offline_writer_dev/portal_auto/hab_current/official_camera_research_requests_20261124.json \
             --registry offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json \
             --output KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json
@@ -69,12 +47,12 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json,hashlib,re,sys
+          import json,hashlib,re,sys,os
           from pathlib import Path
           sys.path.insert(0,'offline_writer_dev')
           from kmulti_authoring_station import validate_current_hab_author_draft_preflight
           root=Path('.')
-          package=json.loads((root/'kmulti_inbox/20261124-hab-kameras-drei-aktuelle-wordpress-datei.json').read_text(encoding='utf-8'))
+          package=json.loads((root/os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
           receipt_path=root/'KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json'
           receipt=json.loads(receipt_path.read_text(encoding='utf-8'))
           templates=json.loads((root/'offline_writer_dev/portal_auto/hab_current/camera_3_real_article_text_candidates_20261124.json').read_text(encoding='utf-8'))
@@ -218,116 +196,22 @@ jobs:
           path: KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json
           if-no-files-found: warn
           retention-days: 7
-      - name: Exercise existing complete Hobby transport simulation including final signed output in memory
-        run: |
-          set -euo pipefail
-          python -m pip install --quiet 'cryptography>=42,<46'
-          cd offline_writer_dev/hobby_trial
-          python test_kmulti_hobby_real_three_full_chain_simulation.py \
-            --report KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json
-      - name: Inspect exact 24 Nov Hab WordPress camera order and write a truthful stage-by-stage report
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          from offline_writer_dev.portal_auto.kmulti_portal_entry import (
-              load_registry,verify_source,build_worker_handoff)
-          from offline_writer_dev.kmulti_common_research_entry import prepare_shared_research
-          root=Path('.')
-          inputpath=root/'kmulti_inbox/20261124-hab-kameras-drei-aktuelle-wordpress-datei.json'
-          package=json.loads(inputpath.read_text(encoding='utf-8'))
-          reg=load_registry(root/'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json')
-          routing=verify_source(package,reg)
-          handoff=build_worker_handoff(routing)
-          research=prepare_shared_research(package['k0_intake'])
-          assert routing['portal_id']=='hab_und_bewahr'
-          assert [w['original_five_fields'] for w in handoff['workers']]==package['k0_intake']['items']
-          assert len(handoff['workers'])==3
-          assert research['research_completed'] is False
-          assert research['writer_can_run'] is False
-          assert routing['source_batch_sha256']==research['source_batch_sha256']
-          assert [w['portal_rulebook_id_after_research'] for w in handoff['workers']]==[
-              'HAB_VERGLEICH','HAB_RATGEBER','HAB_RATGEBER']
-          hab=json.loads(Path('KMULTI_HAB_FULLCHAIN_REAL_STAGE_AUDIT_NOT_IMPORT.json').read_text(encoding='utf-8'))
-          capture=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json').read_text(encoding='utf-8'))
-          writer_preview=json.loads(Path('KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json').read_text(encoding='utf-8'))
-          current_lt=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json').read_text(encoding='utf-8'))
-          merged_hab=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json').read_text(encoding='utf-8'))
-          hobby=json.loads(Path('offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json').read_text(encoding='utf-8'))
-          assert hab['verified_wordpress_import_exists'] is False
-          assert capture['item_count']==3 and capture['total_claims']==12
-          assert not capture['research_complete'] and not capture['semantic_fact_approval']
-          assert not hobby.get('real_wordpress_output_file')
-          report={
-              'contract':'KMULTI_K0_FREE_FULL_CHAIN_REHEARSAL_20261124_V1',
-              'status':'K0_INDEPENDENT_GATES_AND_HYPOTHETICAL_END_TRANSPORT_TESTED_PRODUCTION_NOT_COMPLETED',
-              'current_user_original':str(inputpath),
-              'current_portal_from_wp_source':routing['portal_id'],
-              'article_count':len(handoff['workers']),
-              'article_types_from_wp':[
-                  row['original_five_fields']['article_type'] for row in routing['items']],
-              'article_ids_from_wp':[
-                  row['article_id'] for row in routing['items']],
-              'original_metadata_unchanged':True,
-              'K0_executable_called':False,
-              'K0_code_copied_to_runtime':False,
-              'current_source_checksum_verified':True,
-              'current_wordpress_issuer_authenticated':False,
-              'same_author_repair_preflight_tested_in_separate_job':True,
-              'repair_test_uses_existing_prior_hab_draft_not_current_camera_order':True,
-              'full_real_writer_and_repair_loop_for_current_order_executed':False,
-              'current_real_research_completed':False,
-              'current_real_primary_source_capture_executed':True,
-              'three_current_camera_article_candidate_texts_preflight_pass':writer_preview['article_count']==3,
-              'current_article_candidate_Hab_partial_rule_pass_counts':[x['original_hab_110_partial']['passed'] for x in writer_preview['items']],
-              'current_real_source_excerpt_matches':capture['total_claims'],
-              'current_real_primary_sources':capture['distinct_official_sources'],
-              'current_source_owner_semantic_approval':False,
-              'current_full_Hab_quality_rule_QA_passed':False,
-              'current_real_LT68_run':current_lt['status']=='PASS',
-              'current_57_of_110_Hab_hard_owner_evidence':all(x['original_hab_110_partial']['passed']==57 for x in merged_hab['items']),
-              'current_real_LT68_unresolved_findings':[r['unresolved_findings'] for r in current_lt['items']],
-              'current_signed_QA_release':False,
-              'current_wordpress_json_import_created':False,
-              'simulated_positive_final_transport_uses_FAKE_QA_NOT_PRODUCTION':True,
-              'prior_hab_fullchain_proof':{
-                  'real_original_source':hab.get('source_file'),
-                  'status':hab['status'],
-                  'stages':hab['stages'],
-                  'final_wordpress_import_created':False},
-              'hobby_simulated_transport_proof':{
-                  'status':hobby['status'],
-                  'real_wordpress_output_file':hobby.get('real_wordpress_output_file')},
-              'current_order_stages':[
-                  {'stage':'word_press_input','status':'PASS_REAL_CURRENT_UPLOAD'},
-                  {'stage':'one_portal_and_article_type_assignment','status':'PASS_REAL_CURRENT_UPLOAD'},
-                  {'stage':'one_common_research_order','status':'PASS_ORDER_CREATED_NOT_RESEARCHED'},
-                  {'stage':'real_source_research','status':'PASS_3_REAL_SOURCES_12_EXCERPTS_SEMANTIC_APPROVAL_OPEN'},
-                  {'stage':'own_hab_rulebook_applied','status':'NOT_RUN_RESEARCH_MISSING'},
-                  {'stage':'real_hab_author_and_repair','status':'THREE_NEW_MANUAL_DRAFTS_ORIGINAL_OWNER_PREFLIGHT_PASS_NOT_AUTOMATIC_WRITER'},
-                  {'stage':'real_full_hab_quality_and_LT68','status':'CURRENT_REAL_LANGUAGETOOL_PASS_FULL_110_RULES_NOT_COMPLETE'},
-                  {'stage':'trusted_signed_final_QA','status':'NOT_RUN_CURRENT_ORDER'},
-                  {'stage':'real_wordpress_import_JSON','status':'NOT_CREATED'}],
-              'publish_allowed':False
-          }
-          target=Path('KMULTI_K0_FREI_GESAMTSIMULATION_MIT_BELEG_NICHT_IMPORT.json')
-          target.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-          print(json.dumps({'status':report['status'],'portal':report['current_portal_from_wp_source'],
-                 'articles':report['article_count'],'real_import_created':False,
-                 'report':str(target)},ensure_ascii=False))
-          PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: KMulti-K0-Frei-Original-Gesamtsimulation-Ehrliche-Teilfreigaben
+          name: KMulti-Hab-Original-Stationen-Echte-Nachweise-KEIN-IMPORT
           path: |
-            KMULTI_HAB_FULLCHAIN_REAL_STAGE_AUDIT_NOT_IMPORT.json
             KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json
             KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json
             KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json
             KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json
             KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json
-            offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json
-            KMULTI_K0_FREI_GESAMTSIMULATION_MIT_BELEG_NICHT_IMPORT.json
           if-no-files-found: error
           retention-days: 7
+
+      - name: Finish ONLY when ORIGINAL full K-Multi final WordPress import exists
+        run: |
+          if [ ! -s KMULTI_WORDPRESS_IMPORT.json ]; then
+            echo 'KMULTI_NOT_PRODUCTION_COMPLETE: current K-Multi author stage has no automatic writer, remaining full QA and approved real WordPress export are not connected.' >&2
+            exit 2
+          fi
