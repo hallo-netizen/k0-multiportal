@@ -134,6 +134,43 @@ jobs:
             'real_automated_writer_executed':False,
             'full_qa':False,'real_wp_import_created':False},ensure_ascii=False))
           PY
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch verified original LanguageTool 6.8 for the three current camera manuscripts
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kmulti-camera-lt68
+          curl --fail --location --retry 3 --connect-timeout 25 --max-time 240 \
+            'https://github.com/jxmorris12/language_tool_python/releases/download/LanguageTool-6.8/LanguageTool-6.8.zip' \
+            -o /tmp/kmulti-camera-lt68/LanguageTool-6.8.zip
+          echo '6a7f6b67b779ae9505f7579f0c41453ea8d1bd72ae750bdc2c55ba974281467d  /tmp/kmulti-camera-lt68/LanguageTool-6.8.zip' | sha256sum -c -
+          unzip -q /tmp/kmulti-camera-lt68/LanguageTool-6.8.zip -d /tmp/kmulti-camera-lt68
+          echo '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8  /tmp/kmulti-camera-lt68/LanguageTool-6.8/languagetool-commandline.jar' | sha256sum -c -
+      - name: Check genuine LanguageTool 6.8 on exact three current Hab camera HTML files
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,'offline_writer_dev/hobby_trial')
+          from kmulti_lt68 import check_language
+          draft=json.loads(Path('KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          report=check_language('/tmp/kmulti-camera-lt68/LanguageTool-6.8/languagetool-commandline.jar',draft['articles'])
+          report['run_kind']='REAL_LT68_ON_CURRENT_THREE_HAB_CAMERA_MANUAL_CANDIDATES_NOT_PRODUCTION_RELEASE'
+          report['current_source_batch_sha256']=draft['source_batch_sha256']
+          report['full_hab_110_rule_qa_passed']=False
+          report['semantic_fact_approval']=False
+          report['wordpress_import_created']=False
+          Path('KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json').write_text(
+              json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'status':report['status'],'article_count':report['article_count'],
+            'unresolved_findings':[row['unresolved_findings'] for row in report['items']],
+            'engine':report['engine'],'real_import':False},ensure_ascii=False))
+          if report['status']!='PASS':
+              raise SystemExit('CURRENT_HAB_CAMERA_LANGUAGE_FINDINGS_REPAIR_AT_AUTHOR_OWNER')
+          PY
       - name: Exercise existing complete Hobby transport simulation including final signed output in memory
         run: |
           set -euo pipefail
@@ -168,6 +205,7 @@ jobs:
           hab=json.loads(Path('KMULTI_HAB_FULLCHAIN_REAL_STAGE_AUDIT_NOT_IMPORT.json').read_text(encoding='utf-8'))
           capture=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json').read_text(encoding='utf-8'))
           writer_preview=json.loads(Path('KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          current_lt=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json').read_text(encoding='utf-8'))
           hobby=json.loads(Path('offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json').read_text(encoding='utf-8'))
           assert hab['verified_wordpress_import_exists'] is False
           assert capture['item_count']==3 and capture['total_claims']==12
@@ -199,7 +237,8 @@ jobs:
               'current_real_primary_sources':capture['distinct_official_sources'],
               'current_source_owner_semantic_approval':False,
               'current_full_Hab_quality_rule_QA_passed':False,
-              'current_real_LT68_run':False,
+              'current_real_LT68_run':current_lt['status']=='PASS',
+              'current_real_LT68_unresolved_findings':[r['unresolved_findings'] for r in current_lt['items']],
               'current_signed_QA_release':False,
               'current_wordpress_json_import_created':False,
               'simulated_positive_final_transport_uses_FAKE_QA_NOT_PRODUCTION':True,
@@ -218,7 +257,7 @@ jobs:
                   {'stage':'real_source_research','status':'PASS_3_REAL_SOURCES_12_EXCERPTS_SEMANTIC_APPROVAL_OPEN'},
                   {'stage':'own_hab_rulebook_applied','status':'NOT_RUN_RESEARCH_MISSING'},
                   {'stage':'real_hab_author_and_repair','status':'THREE_NEW_MANUAL_DRAFTS_ORIGINAL_OWNER_PREFLIGHT_PASS_NOT_AUTOMATIC_WRITER'},
-                  {'stage':'real_full_hab_quality_and_LT68','status':'NOT_RUN_CURRENT_ORDER'},
+                  {'stage':'real_full_hab_quality_and_LT68','status':'CURRENT_REAL_LANGUAGETOOL_PASS_FULL_110_RULES_NOT_COMPLETE'},
                   {'stage':'trusted_signed_final_QA','status':'NOT_RUN_CURRENT_ORDER'},
                   {'stage':'real_wordpress_import_JSON','status':'NOT_CREATED'}],
               'publish_allowed':False
@@ -237,6 +276,7 @@ jobs:
             KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json
             KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json
             KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json
+            KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json
             offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json
             KMULTI_K0_FREI_GESAMTSIMULATION_MIT_BELEG_NICHT_IMPORT.json
           if-no-files-found: error
