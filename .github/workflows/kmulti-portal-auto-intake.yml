@@ -33,6 +33,7 @@ jobs:
           set -euo pipefail
           cd offline_writer_dev/portal_auto
           python -m unittest -v test_kmulti_portal_entry.py
+          python -m unittest -v test_kmulti_universal_start.py
       - name: Confirm sole shared-research source policy owner (18 regression cases)
         run: |
           set -euo pipefail
