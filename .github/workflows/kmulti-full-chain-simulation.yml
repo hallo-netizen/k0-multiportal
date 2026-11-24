@@ -117,9 +117,15 @@ jobs:
                   html=record['html_template_with_source_trace_placeholders']
                   assert html.count('{{TRACE')==len(source['fact_rows'])
                   for i,fact in enumerate(source['fact_rows']):
-                      title=('Bayerisches Landesamt für Datenschutzaufsicht'
-                             if 'lda.bayern.de' in fact['source_url']
-                             else 'Polizeiliche Kriminalprävention')
+                      # Bind the publisher already established by the SAME
+                      # existing source owner; never guess from an unrelated URL.
+                      kind=receipt['sources'][fact['source_url']]['source_kind']
+                      title=({'VERIFIED_OFFICIAL_BAVARIAN_DATA_PROTECTION_AUTHORITY':
+                                'Bayerisches Landesamt für Datenschutzaufsicht',
+                              'VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER':
+                                'Polizeiliche Kriminalprävention'}.get(kind)
+                              or __import__('urllib.parse',fromlist=['urlsplit']).urlsplit(
+                                  fact['source_url']).hostname or '')
                       span=('<span aria-hidden="true" class="ppm-source-trace" data-fact-id="'
                             +fact['fact_id']+'" data-source-hash="'
                             +fact['retrieved_original_sha256']+'" data-source-title="'
