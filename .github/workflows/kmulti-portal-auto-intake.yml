@@ -5,6 +5,9 @@ on:
     paths:
       - 'kmulti_inbox/*.json'
       - 'kmulti_author_drafts/*.json'
+      - 'kmulti_qa_evidence/*.json'
+      - 'kmulti_approved_rulebooks/*.json'
+      - 'kmulti_qa_certificates/*.json'
       - 'K_MULTI_START_HERE.md'
       - 'offline_writer_dev/portal_auto/**'
       - '.github/workflows/kmulti-portal-auto-intake.yml'
@@ -61,7 +64,7 @@ jobs:
           if [ -s /tmp/kmulti-current-file.txt ]; then
             echo 'has_upload=true' >> "$GITHUB_OUTPUT"
             echo "path=$(cat /tmp/kmulti-current-file.txt)" >> "$GITHUB_OUTPUT"
-            echo 'One ORIGINAL WordPress upload or exactly matched NEW author submission selected; no fallback.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'One ORIGINAL WordPress job resumed by its current source or one real author/QA owner receipt; no fallback.' >> "$GITHUB_STEP_SUMMARY"
           else
             echo 'has_upload=false' >> "$GITHUB_OUTPUT"
             echo 'NO NEW WordPress or author submission: no production run is started.' >> "$GITHUB_STEP_SUMMARY"
