@@ -782,8 +782,9 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         raise AuthoringBlocked('REAL_SOURCE_RECEIPT_NOT_ORIGINAL_OR_PREMATURE_APPROVAL')
     if (not isinstance(author_draft,dict) or
         author_draft.get('contract')!='KMULTI_HAB_AUTHOR_DRAFT_V1' or
-        author_draft.get('status')!=
-        'THREE_MANUALLY_AUTHORED_CHATS_DRAFTS_NOT_KMULTI_PRODUCTION_RELEASE' or
+        author_draft.get('status') not in (
+            'THREE_MANUALLY_AUTHORED_CHATS_DRAFTS_NOT_KMULTI_PRODUCTION_RELEASE',
+            'KMULTI_AUTHOR_MANUSCRIPT_SUBMITTED_NOT_PRODUCTION_RELEASE') or
         author_draft.get('source_batch_sha256')!=route['source_batch_sha256'] or
         author_draft.get('publish_allowed') is not False or
         author_draft.get('full_hab_110_hard_rules_verified') is not False or
