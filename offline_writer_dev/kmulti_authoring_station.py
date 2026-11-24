@@ -900,7 +900,23 @@ def author_preflight_with_repair(
         raise AuthoringBlocked("KMULTI_REPAIR_RETRY_BOUND_INVALID")
     draft = deepcopy(current_draft)
     observed = []
+    # Immutable WordPress article IDs and five original fields are NOT
+    # editable author problems. This guard runs before author-only repair:
+    # a missing Merksatz must never mask a forged source identity.
+    expected_rows = original_wordpress_package["k0_intake"]["items"]
+    expected_ids = [row["article_id"] for row in
+                    original_wordpress_package["word_press_order_receipt"]["items"]]
+    def require_original_identity(value):
+        articles = value.get("articles") if isinstance(value, dict) else None
+        if (not isinstance(articles, list) or len(articles) != len(expected_rows)
+                or any(not isinstance(row, dict) or
+                       row.get("article_id") != aid or
+                       row.get("original_five_fields") != source
+                       for row, aid, source in zip(articles, expected_ids,
+                                                   expected_rows))):
+            raise AuthoringBlocked("AUTHOR_DRAFT_ORIGINAL_ARTICLE_IDENTITY_MISMATCH")
     for attempt in range(max_retries + 1):
+        require_original_identity(draft)
         try:
             validated = validate_current_hab_author_draft_preflight(
                 original_wordpress_package, draft, original_source_receipt,
