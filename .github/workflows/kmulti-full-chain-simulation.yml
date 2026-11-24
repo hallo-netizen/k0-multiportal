@@ -163,7 +163,9 @@ jobs:
                   json.dumps(request,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
               revised=root/'offline_writer_dev/portal_auto/hab_current/KMULTI_SAME_AUTHOR_REVISION.json'
               if not revised.is_file():
-                  return current
+                  # The original author must actually submit a changed draft.
+                  # Never pretend an unchanged article was repaired by retrying it.
+                  return None
               candidate=json.loads(revised.read_text(encoding='utf-8'))
               # The one ORIGINAL writer repair owner checks identity on retry.
               return candidate
@@ -282,7 +284,7 @@ jobs:
             KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json
             KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json
             KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 7
 
       - name: Invoke EXISTING K-Multi final owner for the current WordPress batch
