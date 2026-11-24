@@ -103,3 +103,19 @@ Drei GitHub-Aktionsdateien zur Diagnose im erfolgreichen Run (als Artifact):
 - Die Abschlusssperre blieb absichtlich unverändert: Es gibt noch **keinen allgemeinen autorisierten produktiven Writer für neue beliebige Aufträge, keine Umsetzung der restlichen 53 Hab-HARD-Owner und keine vollständige sichere Hab-Endfreigabe/WordPress-Datei**. Der GitHub-Lauf hat deshalb korrekt `failure` als Gesamtresultat. **Keine vollständige Produktion behaupten.**
 
 **Aktueller Beweisstatus:** Der bislang wirklich fehlende reale Quellennachweis→originale Autorübergabe-Anschluss und die bisher nur simulierte Autor-Reparaturverbindung sind angeschlossen und am echten Eingang durchgelaufen. Eine vollständige Importproduktion ist wegen weiterhin fehlender existierender Owner-Funktionen nicht vorhanden; ihre Erfindung als neues System oder eine K0-Codekopie wäre ausdrücklich nicht beauftragt.
+
+---
+
+## 24.11.2026 – EIN K-MULTI-ABLAUF MIT ORIGINAL-SCHREIBEREINGANG UND ECHTEM AUSGABE-OWNER
+
+**Auftrag dieser Reparatur:** Gesamtstrecke nach dem bewährten K0-Arbeitsprinzip verbinden, keine individuellen Regelprüfer entwickeln. K0-Originalcode und -Repository unverändert.
+
+**Bestehende K-Multi-Dateien direkt angepasst:**
+1. `offline_writer_dev/portal_auto/kmulti_current_upload.py` prüft jetzt auch den **einen tatsächlich neuen oder geänderten Autorentwurf** und sucht streng nur die byteidentische ursprüngliche WordPress-Charge anhand der vorhandenen Batchkennung. Fremde oder widersprüchliche Chargen sind gesperrt.
+2. `.github/workflows/kmulti-portal-auto-intake.yml` startet bei neuem Original-WordPress-Auftrag **und** einem passend neu eingereichten `kmulti_author_drafts/*.json` den **gleichen vorhandenen Ablauf**. Keine neue Workflow-Datei, kein zweiter KI-/Redaktionsentscheider.
+3. `.github/workflows/kmulti-full-chain-simulation.yml` ruft nach den vorhandenen Autor-/Sprachstellen nun **wirklich** die bisher vorhandene finale K-Multi-Dateiausgabe `kmulti_safe_delivery.py` auf, statt nur das bloße Vorhandensein einer niemals erzeugten Datei zu prüfen. Die öffentliche vertrauenswürdige QA-Prüfsignatur erhält allein dieser vorhandene Ausgabe-Owner, falls korrekt in GitHub konfiguriert. Nur eine echt erzeugte freigegebene WordPress-Datei darf als Erfolgsartefakt erscheinen.
+4. Für die bestehende echte Hab-&-Bewahr-WordPress-Charge wurde der unveränderte Autorentwurf als neuer GitHub-Autoreneingang eingereicht. Der ursprüngliche WordPress-Auftrag wurde **nicht** erneut hochgeladen.
+
+**Real ausgeführter Ablauf:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45444049931. Originale WordPress-Charge automatisch wiedergefunden; Hab-Recherche, vorhandene Autorenstation und LanguageTool ausgeführt; anschließend der echte **bisher vorhandene finale K-Multi-Owner** gestartet. Endergebnis **BLOCKED_NO_FINAL_WORDPRESS_FILE**, konkreter Grund `TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER`. Kein unehrlicher Erfolgsbeleg, kein künstlicher QA-Aussteller, **keine Importdatei**.
+
+**Noch nicht produktionsbereit:** Die echte autorisierte QA-/Endstempel-Übergabe zur vorhandenen K-Multi-Dateiausgabe muss eingerichtet sein. Einzelregeln werden hier ausdrücklich nicht neu entwickelt. Die derzeitige K-Multi-Freigabe bleibt mangels echten signierten Abschlussbelegs gesperrt (`production_enabled=false`). K0 blieb unverändert.
