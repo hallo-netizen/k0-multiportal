@@ -197,7 +197,7 @@ jobs:
               lt['release_allowed']=False
               lt['run_kind']='REAL_LT68_ON_CURRENT_ORIGINAL_HOBBY_BATCH_NOT_RELEASE'
               Path('KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json').write_text(
-                  json.dumps(lt,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                  json.dumps(lt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
               profile=produce()
               owner=profile['actual_121_owner_readiness_audit']
               # Use the original routed worker receipt. No new type or category
