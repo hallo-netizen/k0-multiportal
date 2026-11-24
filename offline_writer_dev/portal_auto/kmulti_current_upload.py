@@ -52,7 +52,8 @@ def select_author_submission_original(before, after, repo_root):
         raise UploadBlocked("CURRENT_AUTHOR_GIT_BOUNDARY_INVALID")
     run = subprocess.run(
         ["git", "diff", "--name-only", "--diff-filter=AM", before, after,
-         "--", "kmulti_author_drafts/*.json"],
+         "--", "kmulti_author_drafts/*.json", "kmulti_qa_evidence/*.json",
+         "kmulti_approved_rulebooks/*.json", "kmulti_qa_certificates/*.json"],
         check=False, capture_output=True, text=True, timeout=15)
     if run.returncode:
         raise UploadBlocked("CURRENT_AUTHOR_DIFF_UNAVAILABLE")
@@ -62,7 +63,7 @@ def select_author_submission_original(before, after, repo_root):
     if len(changed) != 1:
         raise UploadBlocked("EXACTLY_ONE_CURRENT_AUTHOR_SUBMISSION_REQUIRED")
     draft_name = changed[0]
-    m = re.fullmatch(r"kmulti_author_drafts/([0-9a-f]{64})\.json", draft_name)
+    m = re.fullmatch(r"(kmulti_author_drafts|kmulti_qa_evidence|kmulti_approved_rulebooks|kmulti_qa_certificates)/([0-9a-f]{64})\.json", draft_name)
     if not m:
         raise UploadBlocked("AUTHOR_SUBMISSION_FILENAME_INVALID")
     target = Path(repo_root) / draft_name
@@ -72,12 +73,31 @@ def select_author_submission_original(before, after, repo_root):
         draft = json.loads(target.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, ValueError) as exc:
         raise UploadBlocked("CURRENT_AUTHOR_SUBMISSION_INVALID_JSON") from exc
-    if (not isinstance(draft, dict) or
-            draft.get("source_batch_sha256") != m.group(1) or
-            draft.get("publish_allowed") is not False or
-            not isinstance(draft.get("articles"), list) or
-            not draft["articles"]):
-        raise UploadBlocked("CURRENT_AUTHOR_SUBMISSION_IDENTITY_INVALID")
+    owner_kind = m.group(1)
+    source_hash = m.group(2)
+    if not isinstance(draft, dict):
+        raise UploadBlocked("CURRENT_OWNER_SUBMISSION_NOT_OBJECT")
+    if owner_kind == "kmulti_author_drafts":
+        if (draft.get("source_batch_sha256") != source_hash or
+                draft.get("publish_allowed") is not False or
+                not isinstance(draft.get("articles"), list) or
+                not draft["articles"]):
+            raise UploadBlocked("CURRENT_AUTHOR_SUBMISSION_IDENTITY_INVALID")
+    elif owner_kind == "kmulti_qa_certificates":
+        if (draft.get("contract") != "KMULTI_SIGNED_QA_RELEASE_CERTIFICATE_V1" or
+                not isinstance(draft.get("signed_payload_sha256"), str) or
+                not isinstance(draft.get("signature_base64"), str)):
+            raise UploadBlocked("CURRENT_QA_CERTIFICATE_FORMAT_INVALID")
+    elif owner_kind == "kmulti_qa_evidence":
+        if (draft.get("source_batch_sha256") != source_hash or
+                draft.get("publish_allowed") is not False):
+            raise UploadBlocked("CURRENT_QA_EVIDENCE_NOT_BOUND_TO_ORIGINAL")
+    else:
+        # Book approval is not granted by the presence of a JSON file.
+        # The original final release owner checks the exact bound books
+        # and the independently signed payload once at output.
+        if draft.get("portal_id") not in ("hab_und_bewahr", "hobby_depot"):
+            raise UploadBlocked("CURRENT_QA_RULEBOOK_PORTAL_INVALID")
     # Several real-wordpress replay files may contain the exact same batch.
     # They are safe only if their original WordPress envelope is IDENTICAL.
     selected = None
@@ -92,7 +112,7 @@ def select_author_submission_original(before, after, repo_root):
             continue
         if (not isinstance(obj, dict) or
                 not isinstance(obj.get("k0_intake"), dict) or
-                obj["k0_intake"].get("batch_sha256") != m.group(1)):
+                obj["k0_intake"].get("batch_sha256") != source_hash):
             continue
         if original_bytes is not None and raw != original_bytes:
             raise UploadBlocked("CURRENT_AUTHOR_BATCH_AMBIGUOUS_ORIGINAL")
