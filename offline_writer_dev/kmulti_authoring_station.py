@@ -881,3 +881,58 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         'fact_owner_semantic_approval':False,'full_hab_quality_approved':False,
         'language_tool_performed':False,'writer_release_ready':False,
         'word_press_import_file_created':False,'publish_allowed':False}
+
+def author_preflight_with_repair(
+        original_wordpress_package, current_draft, original_source_receipt, *,
+        registry_path, repair_author, max_retries=3):
+    """Retry only the existing Hab AUTHOR preflight at the same owner.
+
+    The callback must be the actual K-Multi author/repair owner, never an
+    automatic source-approval, fake QA signer, or legacy K0 code path.
+    Repeated repairs never change the original WordPress source; the existing
+    original validator checks identities, rulebook, formatting and source
+    traces on EVERY attempt. A preflight pass does not release an article.
+    """
+    from copy import deepcopy
+    if not callable(repair_author):
+        raise AuthoringBlocked("KMULTI_REPAIR_AUTHOR_CALLBACK_REQUIRED")
+    if not isinstance(max_retries, int) or not (1 <= max_retries <= 10):
+        raise AuthoringBlocked("KMULTI_REPAIR_RETRY_BOUND_INVALID")
+    draft = deepcopy(current_draft)
+    observed = []
+    for attempt in range(max_retries + 1):
+        try:
+            validated = validate_current_hab_author_draft_preflight(
+                original_wordpress_package, draft, original_source_receipt,
+                registry_path=registry_path)
+        except AuthoringBlocked as error:
+            reason = str(error)
+            # Source/identity/authorisation errors belong to another owner;
+            # an editorial callback may NOT replace or approve any source.
+            if not reason.startswith(("HAB_EDITORIAL_", "HAB_AUTHOR_",
+                                     "AUTHOR_DRAFT_", "HAB_HARD_")):
+                raise
+            if attempt == max_retries:
+                raise AuthoringBlocked(
+                    "KMULTI_AUTHOR_REPAIR_EXHAUSTED:" + reason) from error
+            observed.append({"attempt":attempt + 1, "owner":"KMULTI_AUTHOR",
+                             "repair_required":reason})
+            replacement = repair_author(deepcopy(draft), reason, attempt + 1)
+            if not isinstance(replacement, dict) or replacement == draft:
+                raise AuthoringBlocked("KMULTI_AUTHOR_REPAIR_NOT_PROVIDED")
+            draft = deepcopy(replacement)
+        else:
+            return {
+                "contract":"KMULTI_HAB_AUTHOR_OWNER_REPAIR_PREFLIGHT_V1",
+                "status":"AUTHOR_PREFLIGHT_PASSED_FULL_QA_NOT_APPROVED",
+                "repair_attempts":len(observed),
+                "repair_events":observed,
+                "checked_original_article_count":validated["article_count"],
+                "preflight":validated,
+                "repaired_draft":draft,
+                "independent_fact_approval":False,
+                "full_quality_approval":False,
+                "word_press_import_created":False,
+                "publish_allowed":False,
+            }
+    raise AuthoringBlocked("KMULTI_AUTHOR_REPAIR_UNREACHABLE")
