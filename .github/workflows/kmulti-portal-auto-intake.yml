@@ -8,9 +8,6 @@ on:
       - 'kmulti_qa_evidence/*.json'
       - 'kmulti_approved_rulebooks/*.json'
       - 'kmulti_qa_certificates/*.json'
-      - 'K_MULTI_START_HERE.md'
-      - 'offline_writer_dev/portal_auto/**'
-      - '.github/workflows/kmulti-portal-auto-intake.yml'
   workflow_dispatch:
 permissions:
   contents: read
