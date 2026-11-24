@@ -62,6 +62,9 @@ def finalize_from_current_file(input_file, draft_file, evidence_file,
     absent=[name for name,path in required.items()
             if not Path(path).is_file() or Path(path).is_symlink()]
     if absent:
+        if HEX_64.fullmatch(trusted) is not None and len(absent)==1:
+            # Preserve the original single-missing-input refusal contract.
+            raise KMultiBlocked("CURRENT_INPUT_FILE_NOT_FOUND")
         if HEX_64.fullmatch(trusted) is None:
             absent.append("TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER")
         raise KMultiBlocked("KMULTI_FINAL_OWNER_INPUTS_MISSING:"+",".join(absent))
