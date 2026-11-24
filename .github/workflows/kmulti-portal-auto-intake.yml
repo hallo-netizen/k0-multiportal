@@ -4,6 +4,7 @@ on:
     branches: [k0-offline-rule-bindings-20261027]
     paths:
       - 'kmulti_inbox/*.json'
+      - 'K_MULTI_START_HERE.md'
       - 'offline_writer_dev/portal_auto/**'
       - '.github/workflows/kmulti-portal-auto-intake.yml'
   workflow_dispatch:
@@ -69,6 +70,7 @@ jobs:
             echo 'NO CURRENT USER UPLOAD: test-only GitHub run. NO worker started. NO WordPress file emitted.' >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Route the genuine current WordPress upload (NO fallback, NO writing)
+        id: route
         if: steps.select.outputs.has_upload == 'true'
         env:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
@@ -106,6 +108,7 @@ jobs:
             'shared_research':research['status'],
             'text_rules_loaded':False,'writer_allowed':False,'old_k0_used':False},ensure_ascii=False))
           PY
+          echo "portal_id=$(python -c 'import json;print(json.load(open(\"KMULTI_SINGLE_UPLOAD_ROUTING.json\"))[\"portal_id\"])')" >> "$GITHUB_OUTPUT"
       - name: Pass original WordPress batch into isolated K-Multi run folders using copied K0 intake only
         if: steps.select.outputs.has_upload == 'true'
         env:
@@ -122,7 +125,7 @@ jobs:
           package = json.loads(incoming.read_text(encoding='utf-8'))
           registry = load_registry(Path('offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json'))
           validated = verify_source(package, registry)
-          assert validated['portal_id'] == 'hobby_depot', 'ISOLATED_HOBBY_ONLY'
+          assert validated['portal_id'] in {'hobby_depot', 'hab_und_bewahr', 'pferdeatelier'}, 'PORTAL_NOT_SUPPORTED_BY_OWN_REGISTRY'
           assert validated['status'] == 'VALIDATED_WAITING_SHARED_RESEARCH'
           assert validated['portal_rulebooks_loaded'] is False
           assert validated['writer_allowed'] is False
@@ -143,7 +146,7 @@ jobs:
                             'publish_allowed':False},ensure_ascii=False))
           PY
       - name: Connect the EXISTING Hobby research owner and drafted articles for this exact WP batch
-        if: steps.select.outputs.has_upload == 'true'
+        if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
         env:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
         run: |
