@@ -10,7 +10,6 @@ on:
         required: false
 permissions:
   contents: read
-  models: read
 jobs:
   existing-hab-original-owner-chain:
     runs-on: ubuntu-latest
@@ -85,7 +84,7 @@ jobs:
           PY
       - name: Existing Hab author writes new text and repairs at SAME original station
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KMULTI_WRITER_OPENAI_API_KEY: ${{ secrets.KMULTI_WRITER_OPENAI_API_KEY }}
         run: |
           set -euo pipefail
           python - <<'PY'
