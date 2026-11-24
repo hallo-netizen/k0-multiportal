@@ -119,3 +119,28 @@ Drei GitHub-Aktionsdateien zur Diagnose im erfolgreichen Run (als Artifact):
 **Real ausgeführter Ablauf:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45444049931. Originale WordPress-Charge automatisch wiedergefunden; Hab-Recherche, vorhandene Autorenstation und LanguageTool ausgeführt; anschließend der echte **bisher vorhandene finale K-Multi-Owner** gestartet. Endergebnis **BLOCKED_NO_FINAL_WORDPRESS_FILE**, konkreter Grund `TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER`. Kein unehrlicher Erfolgsbeleg, kein künstlicher QA-Aussteller, **keine Importdatei**.
 
 **Noch nicht produktionsbereit:** Die echte autorisierte QA-/Endstempel-Übergabe zur vorhandenen K-Multi-Dateiausgabe muss eingerichtet sein. Einzelregeln werden hier ausdrücklich nicht neu entwickelt. Die derzeitige K-Multi-Freigabe bleibt mangels echten signierten Abschlussbelegs gesperrt (`production_enabled=false`). K0 blieb unverändert.
+
+---
+
+## 24.11.2026 – NÄCHSTER ECHTER LIVE-TEST NACH ANBINDUNG DES HAB-ABSCHLUSS-OWNERS
+
+**Auftrag:** Bestehenden K-Multi-Gesamtweg von realer WordPress-/Autor-Eingabe bis zum einzigen signierten WordPress-Ausgang reparieren; keine zusätzliche Einzelregelstrecke und kein K0-Kopieren.
+
+**Bestehender Code tatsächlich erweitert, keine neuen Workflowdateien:**
+- `offline_writer_dev/hobby_trial/kmulti_single_release.py`: der bisher ausschließlich Hobby-spezifische **bestehende Ausgabebesitzer** akzeptiert nun auch Hab-&-Bewahr-Bundles, prüft ausschließlich die vorhandene ursprüngliche WordPress-/Typ-/Buchidentität und **verlangt weiterhin die echten vollständigen signierten Ergebnisse vom jeweiligen Original-Owner**. Die unveränderten Original-Hab-Regelbücher werden nur gebunden; keine zusätzlichen Inhaltsprüfer erstellt. Ursprüngliche Hobby-Verweigerung unverändert wiederhergestellt.
+- `offline_writer_dev/portal_auto/kmulti_current_upload.py` und `.github/workflows/kmulti-portal-auto-intake.yml`: die eine schon existierende GitHub-Eingangskette wird neben Original-WordPress und Autorentwurf nun auch bei **einem** neu eingehenden offiziellen QA-Ergebnis, freigegebenen Buch-Bundle oder QA-Signaturdokument wiederaufgenommen. Das Original-WordPress-Dokument muss anhand der unveränderlichen Chargenkennung identisch sein; keine nachgelagerte Beitragsartentscheidung.
+- `offline_writer_dev/hobby_trial/kmulti_safe_delivery.py`: derselbe Original-Endausgang nennt fehlende Owner-Eingänge **in einer Meldung**, statt immer nur die erste fehlende Voraussetzung aufzuzeigen. Keine automatische Signatur, keine erfundenen QA-Belege oder stillschweigende Freigabe.
+- Original-K0-Repository und ursprüngliche K0-Funktionen blieben unangetastet.
+
+**Nächster Live-Test des echten GitHub-Autoreneingangs:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45445624767, Quellcommit `d42e8de175085a2555b06c9eaff9640983c45ee0`, drei unverändert übernommene originale Hab-Kameraaufträge.
+
+**Echte Laufmessung:**
+1. WordPress-Auftrag automatisch wiedergefunden / passende Hab-Portalzuordnung / ursprüngliche Autoren-Zuordnung: **PASS**.
+2. Existierende Hab-Originalquellen- und Autorenstation sowie echte LanguageTool-6.8-Verarbeitung der drei vorhandenen Manuskripte: **PASS**, 0 offene LanguageTool-Befunde. Keine neue KI-Texterstellung behaupten.
+3. Die **wirklich aufgerufene Original-K-Multi-Abschlussstation**: **BLOCKED_NO_FINAL_WORDPRESS_FILE**, weil alle vier voneinander unabhängigen, bisher fehlenden Freigabe-Eingänge in diesem GitHub-Runner fehlen. Wortgenaue Ausgabe:
+`KMULTI_FINAL_OWNER_INPUTS_MISSING:FULL_QA_EVIDENCE,APPROVED_RULEBOOK,TRUSTED_QA_CERTIFICATE,TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER`.
+4. Echte QA-/Endfreigabe nicht künstlich auf PASS gesetzt; kein WordPress-Import erstellt; Gesamtlauf korrekt **failure**, nicht grüner Scheinerfolg.
+
+**Unveränderte bestehende Hobbydepot-Strecke kontrolliert:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45445547242 – `success`; bestehender Hab-Quellen-/Gesamt-Audit ebenfalls `success`: https://github.com/hallo-netizen/k0-multiportal/actions/runs/45445547877.
+
+**Technischer verbleibender Übergang:** Die **originalen QA-Owner müssen ihre tatsächlich geprüften Ergebnisse und den autorisierten signierten Endstempel** in die bereits anschlussbereite K-Multi-Ein-Datei-Ausgabe liefern. Der verifizierende öffentliche Schlüssel ist im Runner nicht konfiguriert. Fehlende Aussteller-Nachweise können nicht rechtmäßig durch ein Programm erzeugt oder mit einem Testschlüssel ersetzt werden. Dieses Protokoll genehmigt keine Veröffentlichung und keine neue Entscheidungskette.
