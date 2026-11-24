@@ -143,7 +143,7 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
         })
     except AuthoringBlocked as exc:
         writer_gate = str(exc)
-    if writer_gate != 'REAL_RESEARCH_AUTHOR_TASKS_NOT_VERIFIED':
+    if writer_gate != 'REAL_RESEARCH_FULL_WRITER_LANGUAGETOOL_AND_WP_DRAFT_QA_NOT_READY':
         raise AuditBlocked('UNEXPECTED_HAB_WRITER_PRODUCTION_APPROVAL')
 
     lt_gate = None
