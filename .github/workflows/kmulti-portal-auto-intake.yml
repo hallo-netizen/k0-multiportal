@@ -15,7 +15,7 @@ concurrency:
 jobs:
   validate-original-wordpress-file:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 13
     defaults:
       run:
         shell: bash
@@ -148,6 +148,16 @@ jobs:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
         run: |
           set -euo pipefail
+          # Reuse the identical pinned REAL LanguageTool 6.8 distribution
+          # from the existing independent K-Multi LanguageTool workflow.
+          java -version
+          mkdir -p /tmp/kmulti-lt68
+          curl --fail --location --retry 3 --connect-timeout 25 --max-time 240 \
+            'https://github.com/jxmorris12/language_tool_python/releases/download/LanguageTool-6.8/LanguageTool-6.8.zip' \
+            -o /tmp/kmulti-lt68/LanguageTool-6.8.zip
+          echo '6a7f6b67b779ae9505f7579f0c41453ea8d1bd72ae750bdc2c55ba974281467d  /tmp/kmulti-lt68/LanguageTool-6.8.zip' | sha256sum -c -
+          unzip -q /tmp/kmulti-lt68/LanguageTool-6.8.zip -d /tmp/kmulti-lt68
+          echo '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8  /tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar' | sha256sum -c -
           python - <<'PY'
           import hashlib, json, os, sys
           from pathlib import Path
@@ -175,12 +185,19 @@ jobs:
               assert fact_report['research_complete'] is False
               preview=verify_draft_and_make_preview(current,drafts)
               assert preview['article_count']==3 and preview['ready_for_wordpress_import'] is False
-              lt=json.loads(Path('offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_LT68_RESULT_20261121.json').read_text(encoding='utf-8'))
-              assert lt['status']=='PASS' and lt['article_count']==3
+              # One actual independent language owner, not a historical
+              # cached PASS. Same frozen draft HTML and original article IDs.
+              from hobby_trial.kmulti_lt68 import check_language
+              lt=check_language('/tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar',drafts['articles'])
+              assert lt['status']=='PASS' and lt['article_count']==3 and lt['java_process_count']==1
               for item,proof in zip(drafts['articles'],lt['items']):
                   assert item['article_id']==proof['article_id']
                   assert hashlib.sha256(item['html'].encode('utf-8')).hexdigest()==proof['article_html_sha256']
                   assert proof['status']=='PASS' and proof['unresolved_findings']==0
+              lt['release_allowed']=False
+              lt['run_kind']='REAL_LT68_ON_CURRENT_ORIGINAL_HOBBY_BATCH_NOT_RELEASE'
+              Path('KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json').write_text(
+                  json.dumps(lt,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
               profile=produce()
               owner=profile['actual_121_owner_readiness_audit']
               # Use the original routed worker receipt. No new type or category
@@ -262,7 +279,8 @@ jobs:
                       'original_sources_retrieved_once':10,
                       'original_quotes_verified':16,
                       'reviewed_paragraphs':30,
-                      'real_previous_LT68_report_exact_html_match':True,
+                      'actual_this_run_real_LT68_one_java_process_three_pass':True,
+                      'actual_real_LT68_batch_report':'KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json',
                       'article_preview_structural_pass':True,
                       'hobby_catalog_rules':121,
                       'actual_existing_hobby_FAQ_rule_sources_attached':3,
@@ -294,6 +312,7 @@ jobs:
             KMULTI_OWN_RUNS/
             KMULTI_EXISTING_HOBBY_QA_RESEARCH_STATUS_NOT_IMPORT.json
             KMULTI_EXISTING_HOBBY_DRAFT_PREVIEW_NOT_IMPORT.json
+            KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json
             KMULTI_EXISTING_SINGLE_QA_OWNER_BLOCK_NOT_IMPORT.json
           if-no-files-found: error
           retention-days: 7
