@@ -5,6 +5,9 @@ on:
       current_upload:
         type: string
         required: true
+    secrets:
+      KMULTI_TRUSTED_QA_PUBLIC_KEY_HEX:
+        required: false
 permissions:
   contents: read
 jobs:
@@ -297,9 +300,30 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Finish ONLY when ORIGINAL full K-Multi final WordPress import exists
+      - name: Invoke EXISTING K-Multi final owner for the current WordPress batch
+        env:
+          KMULTI_TRUSTED_QA_PUBLIC_KEY_HEX: ${{ secrets.KMULTI_TRUSTED_QA_PUBLIC_KEY_HEX }}
         run: |
-          if [ ! -s KMULTI_WORDPRESS_IMPORT.json ]; then
-            echo 'KMULTI_NOT_PRODUCTION_COMPLETE: current K-Multi author stage has no automatic writer, remaining full QA and approved real WordPress export are not connected.' >&2
-            exit 2
-          fi
+          set -euo pipefail
+          SOURCE_HASH=$(python - <<'PY'
+          import json,os
+          from pathlib import Path
+          doc=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          print(doc['k0_intake']['batch_sha256'])
+          PY
+          )
+          python offline_writer_dev/hobby_trial/kmulti_safe_delivery.py \
+            "$CURRENT_UPLOAD" \
+            KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json \
+            "kmulti_qa_evidence/${SOURCE_HASH}.json" \
+            "kmulti_approved_rulebooks/${SOURCE_HASH}.json" \
+            "kmulti_qa_certificates/${SOURCE_HASH}.json" \
+            --output KMULTI_WORDPRESS_IMPORT.json
+          test -s KMULTI_WORDPRESS_IMPORT.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: KMulti-VERIFIED-REAL-WordPress-ONEFILE
+          path: KMULTI_WORDPRESS_IMPORT.json
+          if-no-files-found: error
+          retention-days: 7
