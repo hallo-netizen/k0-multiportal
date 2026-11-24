@@ -30,6 +30,8 @@ jobs:
           python -m unittest -v test_kmulti_authoring_station.py test_kmulti_existing_research_handoff.py test_kmulti_shared_research_evidence.py test_kmulti_hab_authored_drafts.py
           cd portal_auto
           python -m unittest -v test_kmulti_portal_entry.py test_kmulti_current_upload.py test_kmulti_source_owner_policy.py test_kmulti_primary_source_capture.py test_kmulti_hab_real_research.py
+          cd ../../offline_rules/portal_bindings/hab_und_bewahr
+          python -m unittest -v test_hab_five_field_bridge.py test_rule_selector.py
       - name: Verify complete Hab three-order K-Multi chain without synthetic PASS
         shell: bash
         run: |
