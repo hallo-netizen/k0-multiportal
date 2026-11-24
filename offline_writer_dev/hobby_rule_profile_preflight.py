@@ -455,11 +455,10 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
     }
 
 def qa_rule_owner_readiness(profile, *, legacy_engine_dir=None):
-    """Read-only audit of actual 121 owner identities and verified legacy code.
+    """Audit the native K-Multi 121-rule owner list, without K0 code access.
 
-    Code literals show only a historic implementation REFERENCE, never an
-    executed Hobby rule. This DOES NOT run the horse K0 checker, reinterpret
-    old hard limits, establish fact approval or certify any real QA PASS.
+    K-Multi does not import, execute or inspect the legacy engine.
+    This still does not claim a completed full QA or article release.
     """
     require(profile.get("contract") == CANDIDATE_CONTRACT and
             profile.get("status") == "FIVE_PROFILE_SOURCES_BOUND_ONE_CATALOG_QA_NOT_RUN",
@@ -468,25 +467,12 @@ def qa_rule_owner_readiness(profile, *, legacy_engine_dir=None):
     rules = catalog["rules"]
     require([r["id"] for r in rules] == profile["original_121_rule_ids"],
             "SINGLE_ORIGINAL_CATALOG_IDENTITY_CHANGED")
-    d = legacy_engine_dir or (HERE / "original_engine_verified" / "engine")
-    d = Path(d)
-    require(d.is_dir(), "VERIFIED_K0_REFERENCE_DIRECTORY_MISSING")
+    # K0 code is not consulted, copied, imported, scanned or called by K-Multi.
+    # Historic literal source-code comparisons are disabled intentionally.
+    # The ONE native 121-rule catalog remains the only quality source.
     ids = {r["id"] for r in rules}
-    old_reference_map = {r["id"]: [] for r in rules}
+    old_reference_map = {rid: [] for rid in ids}
     files_scanned = 0
-    for path in sorted(d.glob("*.py")):
-        try:
-            source = path.read_text(encoding="utf-8")
-            parsed = ast.parse(source, filename=str(path))
-        except (OSError, SyntaxError) as ex:
-            raise ProfileBlocked("LEGACY_REFERENCE_UNREADABLE:" + path.name) from ex
-        files_scanned += 1
-        referenced = {node.value for node in ast.walk(parsed)
-                      if isinstance(node, ast.Constant) and
-                      isinstance(node.value, str) and node.value in ids}
-        for rule_id in referenced:
-            old_reference_map[rule_id].append(path.name)
-    require(files_scanned >= 20, "OLD_K0_REFERENCE_INCOMPLETE")
     prior = profile.get("original_three_FAQ_preflight")
     require(isinstance(prior, dict) and prior.get("sample_count") == 3 and
             prior.get("research_complete") is False and
