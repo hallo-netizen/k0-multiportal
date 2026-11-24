@@ -17,6 +17,10 @@ jobs:
   validate-original-wordpress-file:
     runs-on: ubuntu-latest
     timeout-minutes: 13
+    outputs:
+      has_upload: ${{ steps.select.outputs.has_upload }}
+      current_upload: ${{ steps.select.outputs.path }}
+      portal_id: ${{ steps.route.outputs.portal_id }}
     defaults:
       run:
         shell: bash
@@ -272,3 +276,9 @@ jobs:
             KMULTI_EXISTING_SINGLE_QA_OWNER_BLOCK_NOT_IMPORT.json
           if-no-files-found: error
           retention-days: 7
+  run-existing-hab-original-owners:
+    needs: validate-original-wordpress-file
+    if: needs.validate-original-wordpress-file.outputs.has_upload == 'true' && needs.validate-original-wordpress-file.outputs.portal_id == 'hab_und_bewahr'
+    uses: ./.github/workflows/kmulti-full-chain-simulation.yml
+    with:
+      current_upload: ${{ needs.validate-original-wordpress-file.outputs.current_upload }}
