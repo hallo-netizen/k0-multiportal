@@ -14,7 +14,7 @@
 3. `offline_writer_dev/portal_auto/test_kmulti_universal_start.py`: unmittelbare Test-Imports der K0-Komponenten entfernt.
 4. `offline_writer_dev/hobby_rule_profile_preflight.py`: vormals aktive Durchsuchung von K0-Python-Dateien deaktiviert; Fachregelverweise kommen aus dem K-Multi-Katalog, der Vollqualitäts-PASS bleibt gesperrt.
 5. `offline_writer_dev/kmulti_authoring_station.py`: wiederholtes Prüfen und Korrigieren beim **gleichen K-Multi-Autor** angebunden. Originalkennung/WordPress-Felder sind dabei unveränderlich. Ein Fehler in der Artikelkennung wird nicht stillschweigend vom Textautor überschrieben.
-6. `offline_writer_dev/portal_auto/test_kmulti_no_k0_runtime.py`: eigener Regressionstest prüft alle sechs aktiven Workflows sowie die K-Multi-Python-Imports auf K0-Ausführung.
+6. `offline_writer_dev/portal_auto/test_kmulti_no_k0_runtime.py`: eigener Regressionstest prüft alle aktiven Workflows sowie die K-Multi-Python-Imports auf K0-Ausführung.
 
 **Nicht angefasst:** Original-K0-Repository, dessen Writer und originale Quality Owner. Das historische Verzeichnis `offline_writer_dev/original_engine_verified` bleibt als archivierter Altbestand auf der Platte, ist aber aus den aktiven K-Multi-Workflows vollständig ausgeklinkt.
 
