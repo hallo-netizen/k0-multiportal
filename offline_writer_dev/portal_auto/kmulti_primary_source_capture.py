@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 from ipaddress import ip_address
 import socket
 import urllib.request
+import urllib.error
 from urllib.parse import urlsplit
 from kmulti_source_owner_policy import approved_source_url, SourceBlocked
 
@@ -86,7 +87,14 @@ def _retrieve_once(approved,portal_id,scope):
             parser=_HTMLText();parser.feed(page);text=parser.text()
     except CaptureBlocked:raise
     except (OSError,ValueError,UnicodeError) as e:
-        raise CaptureBlocked('SOURCE_REAL_RETRIEVAL_FAILED') from e
+        # One original source owner: distinguish an unreachable publisher from
+        # an invalid quote; never mistake failed network transport for fact QA.
+        reason=type(e).__name__
+        if isinstance(e,urllib.error.HTTPError):
+            reason+='_'+str(e.code)
+        elif isinstance(e,urllib.error.URLError) and e.reason is not None:
+            reason+='_'+type(e.reason).__name__
+        raise CaptureBlocked('SOURCE_REAL_RETRIEVAL_FAILED:'+reason) from e
     if len(text)<60:raise CaptureBlocked('SOURCE_TEXT_NOT_SUBSTANTIVE')
     return text
 
