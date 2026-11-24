@@ -155,7 +155,7 @@ jobs:
           import json,sys
           from pathlib import Path
           sys.path.insert(0,'offline_writer_dev/hobby_trial')
-          from kmulti_lt68 import check_language
+          from kmulti_lt68 import check_language,visible_text
           draft=json.loads(Path('KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json').read_text(encoding='utf-8'))
           report=check_language('/tmp/kmulti-camera-lt68/LanguageTool-6.8/languagetool-commandline.jar',draft['articles'])
           report['run_kind']='REAL_LT68_ON_CURRENT_THREE_HAB_CAMERA_MANUAL_CANDIDATES_NOT_PRODUCTION_RELEASE'
@@ -169,8 +169,24 @@ jobs:
             'unresolved_findings':[row['unresolved_findings'] for row in report['items']],
             'engine':report['engine'],'real_import':False},ensure_ascii=False))
           if report['status']!='PASS':
+              issues=[]
+              for article,result in zip(draft['articles'],report['items']):
+                  text=visible_text(article['html'])
+                  for item in result['findings']:
+                      position=item['offset']
+                      issues.append({'article_id':article['article_id'],
+                         'rule':item['rule_id'],'message':item['message'],
+                         'excerpt':text[max(0,position-50):position+item['length']+50]})
+              print(json.dumps({'author_repair_instructions':issues},ensure_ascii=False))
               raise SystemExit('CURRENT_HAB_CAMERA_LANGUAGE_FINDINGS_REPAIR_AT_AUTHOR_OWNER')
           PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KMulti-Real-Current-Hab-Camera-LanguageTool68-Repair-Report
+          path: KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Exercise existing complete Hobby transport simulation including final signed output in memory
         run: |
           set -euo pipefail
