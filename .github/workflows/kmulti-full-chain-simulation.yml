@@ -129,7 +129,7 @@ jobs:
               })
           source_hash=hashlib.sha256((json.dumps(receipt,ensure_ascii=False,indent=2)+'\n').encode('utf-8')).hexdigest()
           draft={'contract':'KMULTI_HAB_AUTHOR_DRAFT_V1',
-                 'status':'THREE_MANUALLY_AUTHORED_CHATS_DRAFTS_NOT_KMULTI_PRODUCTION_RELEASE',
+                 'status':'KMULTI_AUTHOR_MANUSCRIPT_SUBMITTED_NOT_PRODUCTION_RELEASE',
                  'source_batch_sha256':receipt['source_batch_sha256'],
                  'publish_allowed':False,'articles':out_articles,
                  'real_source_receipt_sha256':source_hash,
@@ -203,7 +203,7 @@ jobs:
           from kmulti_lt68 import check_language,visible_text
           draft=json.loads(Path('KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json').read_text(encoding='utf-8'))
           report=check_language('/tmp/kmulti-camera-lt68/LanguageTool-6.8/languagetool-commandline.jar',draft['articles'])
-          report['run_kind']='REAL_LT68_ON_CURRENT_THREE_HAB_CAMERA_MANUAL_CANDIDATES_NOT_PRODUCTION_RELEASE'
+          report['run_kind']='REAL_LT68_ON_CURRENT_HAB_SUBMITTED_MANUSCRIPTS_NOT_PRODUCTION_RELEASE'
           report['current_source_batch_sha256']=draft['source_batch_sha256']
           report['source_batch_sha256']=draft['source_batch_sha256']
           report['full_hab_110_rule_qa_passed']=False
