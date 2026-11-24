@@ -27,7 +27,7 @@ jobs:
           set -euo pipefail
           python -m compileall -q offline_writer_dev offline_rules
           cd offline_writer_dev
-          python -m unittest -v test_kmulti_authoring_station.py test_kmulti_existing_research_handoff.py test_kmulti_shared_research_evidence.py test_kmulti_hab_authored_drafts.py
+          python -m unittest -v test_kmulti_authoring_station.py test_kmulti_existing_research_handoff.py test_kmulti_shared_research_evidence.py test_kmulti_hab_authored_drafts.py test_kmulti_hab_repair_loop.py
           cd portal_auto
           python -m unittest -v test_kmulti_portal_entry.py test_kmulti_current_upload.py test_kmulti_source_owner_policy.py test_kmulti_primary_source_capture.py test_kmulti_hab_real_research.py
           cd ../../offline_rules/portal_bindings/hab_und_bewahr
