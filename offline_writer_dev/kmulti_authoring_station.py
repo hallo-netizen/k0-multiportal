@@ -584,6 +584,12 @@ def handoff_hobby_research_to_authoring(worker_handoff, research_handoff):
         raise AuthoringBlocked("HOBBY_RESEARCH_WORKER_COUNT_MISMATCH")
     result = []
     slots = set()
+    # Existing MINI/WordPress assignment is final. Attach the matching rule
+    # sources ONCE at this already-existing handoff; never select a type again.
+    # Attachment does not approve research, execute rules or release a writer.
+    source_root = Path(__file__).resolve().parents[1]
+    shared_book = None
+    attached_type_books = {}
     for position, (worker, source) in enumerate(zip(workers, sources)):
         if not isinstance(worker, dict) or not isinstance(source, dict):
             raise AuthoringBlocked("HOBBY_RESEARCH_WORKER_ROW_INVALID")
@@ -615,6 +621,22 @@ def handoff_hobby_research_to_authoring(worker_handoff, research_handoff):
                 book_path != "offline_rules/portal_bindings/hobby_depot/regelbuecher/" + rule_id + ".json" or
                 shared_path != "offline_rules/portal_bindings/hobby_depot/regelbuecher/05_GEMEINSAME_REGELN.json"):
             raise AuthoringBlocked("HOBBY_ORIGINAL_RULEBOOK_PATH_MISMATCH")
+        if shared_book is None:
+            shared_book = json.loads((source_root / shared_path).read_text(encoding="utf-8"))
+            if (shared_book.get("portal_id") != "hobby_depot" or
+                    shared_book.get("status") != "EDITORIAL_DRAFT_ONLY_NOT_RUNTIME_APPROVED" or
+                    len(shared_book.get("shared_rules", [])) != 12):
+                raise AuthoringBlocked("HOBBY_SHARED_RULE_SOURCE_NOT_ORIGINAL")
+        if rule_id not in attached_type_books:
+            own_book = json.loads((source_root / book_path).read_text(encoding="utf-8"))
+            if (own_book.get("portal_id") != "hobby_depot" or
+                    own_book.get("wordpress_article_type") != fields["article_type"] or
+                    own_book.get("hobby_rulebook_id") != rule_id or
+                    own_book.get("original_wordpress_type_is_authority") is not True or
+                    own_book.get("shared_hobby_policy_ref") != "05_GEMEINSAME_REGELN.json" or
+                    own_book.get("status") != "HOBBY_EDITORIAL_DRAFT_COMPLETE_NOT_ACTIVATED"):
+                raise AuthoringBlocked("HOBBY_EXISTING_TYPE_RULE_SOURCE_MISMATCH")
+            attached_type_books[rule_id] = own_book
         result.append({
             "position": position,
             "article_id": worker["article_id"],
@@ -624,6 +646,8 @@ def handoff_hobby_research_to_authoring(worker_handoff, research_handoff):
             "rulebook_id_after_research": rule_id,
             "rulebook_file_after_research": book_path,
             "shared_hobby_rules_file_after_research": shared_path,
+            "existing_type_rulebook_source": deepcopy(attached_type_books[rule_id]),
+            "rulebook_source_attached_only": True,
             "rulebooks_loaded": False,
             "research_quality_certified": False,
             "writer_can_run": False,
@@ -635,6 +659,8 @@ def handoff_hobby_research_to_authoring(worker_handoff, research_handoff):
         "portal_id": "hobby_depot",
         "source_batch_sha256": worker_handoff["source_batch_sha256"],
         "item_count": len(result),
+        "existing_shared_hobby_rulebook_source_once": deepcopy(shared_book),
+        "rulebook_sources_attached_only": True,
         "source_quality_decided_again": False,
         "article_type_decided_again": False,
         "rulebooks_loaded": False,
