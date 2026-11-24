@@ -252,7 +252,7 @@ jobs:
                       'author_repair_loop_activated':False,
                       'wordpress_import_created':False,
                       'K0_called':False
-                  },ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                  },ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
               Path('KMULTI_EXISTING_HOBBY_DRAFT_PREVIEW_NOT_IMPORT.json').write_text(
                   json.dumps(preview,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
               report={'status':'CURRENT_HOBBY_BATCH_RESEARCH_AND_EXISTING_AUTHOR_DRAFT_BOUND_QA_OPEN',
