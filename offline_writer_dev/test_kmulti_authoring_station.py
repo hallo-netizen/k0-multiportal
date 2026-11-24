@@ -19,6 +19,10 @@ BATCH = BRIDGE_ROOT / "HAB_04316_ORIGINAL_PHP_FIVE_FIELD_BATCH_TEST_FIXTURE.json
 class AuthoringStationTests(unittest.TestCase):
     def setUp(self):
         self.batch = json.loads(BATCH.read_text(encoding="utf-8"))
+        # Frozen historic plugin fixture includes obsolete Pferdeatelier "Pflege".
+        # Project only the test's fifth native Hab type; NEVER edit its source.
+        self.batch["items"][2]["article_type"] = "Bericht"
+        self.resign()
 
     def resign(self):
         self.batch["batch_sha256"] = stable_digest({
@@ -66,7 +70,7 @@ class AuthoringStationTests(unittest.TestCase):
         self.assertEqual(len(result["jobs"]), 5)
         self.assertEqual(
             [j["rulebook_id"] for j in result["jobs"]],
-            ["HAB_RATGEBER", "HAB_FAQ", "HAB_ANLEITUNG", "HAB_VERGLEICH", "HAB_ANLEITUNG"]
+            ["HAB_RATGEBER", "HAB_FAQ", "HAB_BERICHT", "HAB_VERGLEICH", "HAB_ANLEITUNG"]
         )
         for index, job in enumerate(result["jobs"]):
             self.assertEqual(job["rulebook"]["portal"], "hab_und_bewahr")
@@ -90,10 +94,10 @@ class AuthoringStationTests(unittest.TestCase):
         with self.assertRaisesRegex(BindingBlocked, "CATEGORY_NOT_IN_HAB"):
             offline_demo_compile(self.batch, root=BRIDGE_ROOT, research_fixture=self.fake_research())
 
-    def test_unknown_report_is_not_secretly_renamed(self):
-        self.batch["items"][0]["article_type"] = "Bericht"
+    def test_obsolete_care_type_never_becomes_anleitung_silently(self):
+        self.batch["items"][0]["article_type"] = "Pflege"
         self.resign()
-        with self.assertRaisesRegex(BindingBlocked, "SOURCE_ARTICLE_TYPE_UNSUPPORTED"):
+        with self.assertRaisesRegex(BindingBlocked, "SOURCE_ARTICLE_TYPE_UNSUPPORTED:Pflege"):
             offline_demo_compile(self.batch, root=BRIDGE_ROOT, research_fixture=self.fake_research())
 
     def test_mutation_after_signing_rejected(self):
