@@ -183,6 +183,31 @@ jobs:
                   assert proof['status']=='PASS' and proof['unresolved_findings']==0
               profile=produce()
               owner=profile['actual_121_owner_readiness_audit']
+              # Use the original routed worker receipt. No new type or category
+              # decision. Existing paragraph review is carried as TEST-ONLY:
+              # neither facts, writer, nor editorial rulebooks become approved.
+              from test_hobby_authoring_handoff import build_existing_review_documents_for_TEST_ONLY
+              from kmulti_existing_research_handoff import bind_existing_research
+              from kmulti_authoring_station import handoff_hobby_research_to_authoring
+              frozen_worker=json.loads(Path('KMULTI_WORKER_HANDOFF.json').read_text(encoding='utf-8'))
+              source_receipt=bind_existing_research(
+                  current['k0_intake'],build_existing_review_documents_for_TEST_ONLY())
+              queue=handoff_hobby_research_to_authoring(frozen_worker,source_receipt)
+              assert queue['item_count']==3
+              assert queue['rulebook_sources_attached_only'] is True
+              assert queue['rulebooks_loaded'] is False and queue['writer_can_run'] is False
+              assert queue['article_type_decided_again'] is False
+              assert queue['source_quality_decided_again'] is False
+              assert len(queue['existing_shared_hobby_rulebook_source_once']['shared_rules'])==12
+              assert all(j['existing_type_rulebook_source']['hobby_rulebook_id']=='HOBBY_FAQ'
+                         and j['existing_type_rulebook_source']['wordpress_article_type']
+                              == j['original_five_fields']['article_type']
+                         and j['rulebook_source_attached_only'] is True
+                         and j['research_quality_certified'] is False
+                         and j['writer_can_run'] is False
+                         for j in queue['jobs'])
+              assert all(j['original_five_fields']==row for j,row in
+                         zip(queue['jobs'],current['k0_intake']['items']))
               assert owner['total_rules']==121 and owner['hard_rules']==114
               assert owner['actual_complete_Hobby_121_rule_QA_executed'] is False
               assert preview['publish_allowed'] is False
@@ -198,6 +223,12 @@ jobs:
                       'real_previous_LT68_report_exact_html_match':True,
                       'article_preview_structural_pass':True,
                       'hobby_catalog_rules':121,
+                      'actual_existing_hobby_FAQ_rule_sources_attached':3,
+                      'shared_hobby_rulebook_attached_once':True,
+                      'original_five_field_assignment_reused':True,
+                      'new_or_later_editorial_decisions':False,
+                      'previous_research_review_envelope_test_only':True,
+                      'source_rules_not_yet_approved_for_writer_execution':True,
                       'hobby_hard_checks_fully_run':False,
                       'upstream_semantic_research_approved':False,
                       'existing_drafts_not_created_by_this_run':True,
