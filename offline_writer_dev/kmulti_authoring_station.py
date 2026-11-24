@@ -845,8 +845,9 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
             row.get('article_id')!=source_row.get('article_id') or
             row.get('original_five_fields')!=worker['original_five_fields'] or
             source_row.get('original_five_fields')!=worker['original_five_fields'] or
-            row.get('author_status')!=
-            'MANUSCRIPT_PRESENT_4_REAL_SOURCE_TRACES_LANGUAGETOOL_AND_FULL_QA_OPEN'):
+            row.get('author_status') not in (
+                'MANUSCRIPT_PRESENT_4_REAL_SOURCE_TRACES_LANGUAGETOOL_AND_FULL_QA_OPEN',
+                'MANUSCRIPT_PRESENT_REAL_SOURCE_TRACES_LANGUAGETOOL_AND_FULL_QA_OPEN')):
             raise AuthoringBlocked('AUTHOR_DRAFT_ORIGINAL_ARTICLE_IDENTITY_MISMATCH:'+str(i))
         body=row.get('html')
         if not isinstance(body,str) or not body.strip():
