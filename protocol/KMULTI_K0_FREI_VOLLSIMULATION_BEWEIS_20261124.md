@@ -190,3 +190,21 @@ Nachgewiesene technische Hindernisse (Originaldateien erneut direkt gelesen):
 - Der aktuelle GitHub-Konnektor kann Dateien und Workflows ändern, aber keine GitHub-Actions-Secrets setzen. Der vertrauenswürdige QA-Schlüssel ist im letzten Runner leer. Das bisher funktionierende K0-Originalsystem darf nicht geändert und keine fehlende unabhängige Qualitätssignatur gefälscht werden.
 
 **Schlussfolgerung:** Die bisherigen Codeverbindungen haben einen real ausführbaren **Teil**pfad aufgebaut; sie können aus einer hart gesperrten Offline-Branch keine vollständige Live-Produktion herstellen. Nur erneute Pushes des gleichen vorhandenen Drei-Artikel-Entwurfs erzeugen weitere erwartbare Fehlruns, **keinen** funktionierenden Import. Diese nachgewiesene Grundursache darf künftig nicht als isoliertes 53-Regel-Problem dargestellt werden. Ein vollständiger Live-Lauf erfordert wirklich existierende und autorisierte Schreib-, vollständige QA- und Freigabestationen sowie eine geprüfte produktive Bereitstellung. Ohne diese Voraussetzungen darf `production_enabled` nicht auf `true` oder `main` blind mit 369 experimentellen Commits überschrieben werden. **Keine neuen Einzeltests angefordert; keine Scheinfreigabe.**
+
+---
+
+## 24.11.2026 – K-MULTI-ORIGINALSTRECKE: KEINE FINGIERTEN AUTOR-REPARATUREN / QUELLEN-ZUORDNUNG VERBUNDEN
+
+**Alle Änderungen ausschließlich an der bestehenden K-Multi-Workflow-Datei**, K0 und dessen Kopien unberührt, keine neuen Module, keine neue Regelprüfung.
+
+1. Im **bestehenden** Autor-Reparaturanschluss `.github/workflows/kmulti-full-chain-simulation.yml` wird ein **nicht vorhandener echter Überarbeitungsentwurf nicht länger durch den unveränderten fehlerhaften Text ersetzt**. Die bestehende `author_preflight_with_repair`-Station erhält dann `None`, protokolliert den tatsächlich fehlenden Reparaturrücklauf und verweigert Scheinreparaturen. Vorher konnte derselbe unveränderte Entwurf mehrfach als Reparatur erneut vorgelegt werden.
+2. Der bereits existierende Reparatur- und Stationsnachweis wird auch bei Abbruch als GitHub-Artefakt erhalten; fehlende spätere Dateien maskieren den ursprünglichen Fehler nicht.
+3. Die Quellenmarkierung einer vorhandenen Autorenvorlage übernimmt den bereits von der einen K-Multi-Quellenstation verifizierten Herausgebertyp. Zuvor wurden **alle** URLs außer `lda.bayern.de` pauschal als „Polizeiliche Kriminalprävention“ etikettiert, obwohl die bestehende Original-Quellenstation auch sonstige Behörden erlaubt. Keine zweite Quellenentscheidung, kein neuer Fachprüfer.
+
+**Zwei echte GitHub-Gesamtläufe mit gleicher Original-WordPress-Charge, nicht als Produktionsfreigabe bezeichnet:**
+- https://github.com/hallo-netizen/k0-multiportal/actions/runs/45454307265 – realer WordPress-/Autor-/LT6.8-Durchlauf nach Reparatur-Anschlussänderung; Gesamtergebnis `failure` in derselben autorisierten Abschlussstation.
+- https://github.com/hallo-netizen/k0-multiportal/actions/runs/45454540147 – wiederholter echter Autoren-Durchlauf mit korrekt an die Originalquellen-Metadaten gebundener Herkunftskennzeichnung. Eingangsprüfung `success`; drei echte vorhandene Texte je 795/790/774 Wörter bestanden die bestehende Autor-Vorprüfung; LanguageTool 6.8 nachgewiesen `PASS`, 0/0/0 offene Sprachbefunde. Endausgabe verweigert unverändert `KMULTI_FINAL_OWNER_INPUTS_MISSING:FULL_QA_EVIDENCE,TRUSTED_QA_CERTIFICATE,TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER`; `KMULTI_WORDPRESS_IMPORT.json` nicht ausgegeben.
+
+**Nachweis der Gesamtgrenze:** Die Original-K-Multi-Basis besitzt keine bereits implementierte vollständige Fach-QA-Erzeugung für Hab und keinen autorisierten signierenden QA-Aussteller. Die vorhandene `offline_writer_dev/kmulti_authoring_station.py` enthält außerdem die weiterhin bedingungslose Sperre `REAL_RESEARCH_FULL_WRITER_LANGUAGETOOL_AND_WP_DRAFT_QA_NOT_READY` für die echte automatische Autorenfreigabe. GitHub-Konnektor kann keine Actions-Secrets setzen. Eine volle Produktionsfreigabe würde über reine Verdrahtung schon existierender Stationen hinausgehen; sie wird **nicht** durch abgeschaltete Kontrollen, frei erfundene Belege, einen selbst erzeugten Vertrauensschlüssel oder K0-Funktionsaufrufe vorgetäuscht.
+
+**Kein Neubau und kein K0-Eingriff; keine finale WordPress-Datei und keine unbewiesene Erfolgsmeldung.**
