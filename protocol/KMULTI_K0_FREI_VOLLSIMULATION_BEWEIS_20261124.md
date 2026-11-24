@@ -144,3 +144,17 @@ Drei GitHub-Aktionsdateien zur Diagnose im erfolgreichen Run (als Artifact):
 **Unveränderte bestehende Hobbydepot-Strecke kontrolliert:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45445547242 – `success`; bestehender Hab-Quellen-/Gesamt-Audit ebenfalls `success`: https://github.com/hallo-netizen/k0-multiportal/actions/runs/45445547877.
 
 **Technischer verbleibender Übergang:** Die **originalen QA-Owner müssen ihre tatsächlich geprüften Ergebnisse und den autorisierten signierten Endstempel** in die bereits anschlussbereite K-Multi-Ein-Datei-Ausgabe liefern. Der verifizierende öffentliche Schlüssel ist im Runner nicht konfiguriert. Fehlende Aussteller-Nachweise können nicht rechtmäßig durch ein Programm erzeugt oder mit einem Testschlüssel ersetzt werden. Dieses Protokoll genehmigt keine Veröffentlichung und keine neue Entscheidungskette.
+
+---
+
+## 24.11.2026 – ECHTER HAB-ORIGINAL-REGELBUCH-ÜBERGANG; LIVE-DURCHLAUF
+
+**Kein Plugin, kein neuer Prüfer, keine K0-Änderung, keine Veränderung der eigentlichen Artikelregeln.**
+
+Aus dem bestehenden `offline_rules/portal_bindings/hab_und_bewahr/BINDING_MANIFEST.json` wurden exakt die zwei vom originalen WordPress-Eingang bereits ausgewählten Hab-Fachregelbücher `HAB_VERGLEICH` und `HAB_RATGEBER` unverändert in **ein** bereits vom vorhandenen Abschluss-Owner erwartetes Buchpaket abgelegt:
+`kmulti_approved_rulebooks/7447dbb66cdf6634e71df9d135d3fef4b1c54770b8306deb576e41859decd024.json`. Vor dem Einfügen wurden beide GitHub-Datei-Prüfsummen **gegen die bereits freigegebenen Büro-Manifestwerte** bestätigt (Vergleich `3f0d1fe9356f5a5ae3609bf2fa523fc3ee0fd4be`, Ratgeber `790940bc82c81b5884bc8b4dddd2779d6ab555bc`). Der eigentliche Buchstatus bleibt **`FACHREGELN_FREIGEGEBEN_WRITER_NOCH_NICHT_GETESTET`**. Das Paket behauptet **keine** technische Schreiberfreigabe und gibt keine Artikel frei.
+
+**Echter GitHub-Live-Lauf nach dem neuen Buchpaket:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45446999353. Originaleingang, Hab-Quellenbesitzer, vorhandener Autor und echte LanguageTool-6.8-Stufe **durchlaufen**; bei den drei vorhandenen Kameratexten 0/0/0 offene Sprachbefunde. Der vorhandene Endbesitzer meldete danach erwartungsgemäß die echte Reduktion von vier auf **drei** fehlende Übergaben:
+`KMULTI_FINAL_OWNER_INPUTS_MISSING:FULL_QA_EVIDENCE,TRUSTED_QA_CERTIFICATE,TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER`.
+
+Die fehlenden drei sind nicht dadurch „erledigt“, dass ich sie als PASS schreibe. `FULL_QA_EVIDENCE` bedarf tatsächlicher vollständiger Original-Owner-Prüfung und Reparaturrücklauf; `TRUSTED_QA_CERTIFICATE` bedarf einer echten Signatur des beauftragten K-Multi-Prüfers; der vertrauenswürdige Schlüssel ist aktuell **nicht** im GitHub Runner eingerichtet. Die vorhandenen GitHub-Zugriffe können Repository-Inhalte und Workflows ändern, aber keine Actions-Secrets setzen. **Kein K0-Aufruf, kein unehrlich erstellter Nachweis, keine WordPress-Importdatei.**
