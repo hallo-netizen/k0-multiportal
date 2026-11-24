@@ -10,6 +10,7 @@ on:
       - 'offline_writer_dev/portal_auto/test_kmulti_no_k0_runtime.py'
       - 'offline_writer_dev/portal_auto/hab_current/official_camera_research_requests_20261124.json'
       - 'offline_writer_dev/portal_auto/hab_current/camera_3_real_article_text_candidates_20261124.json'
+      - 'offline_writer_dev/hobby_trial/kmulti_lt68.py'
       - 'offline_writer_dev/portal_auto/kmulti_primary_source_capture.py'
   workflow_dispatch:
 permissions:
@@ -160,6 +161,7 @@ jobs:
           report=check_language('/tmp/kmulti-camera-lt68/LanguageTool-6.8/languagetool-commandline.jar',draft['articles'])
           report['run_kind']='REAL_LT68_ON_CURRENT_THREE_HAB_CAMERA_MANUAL_CANDIDATES_NOT_PRODUCTION_RELEASE'
           report['current_source_batch_sha256']=draft['source_batch_sha256']
+          report['source_batch_sha256']=draft['source_batch_sha256']
           report['full_hab_110_rule_qa_passed']=False
           report['semantic_fact_approval']=False
           report['wordpress_import_created']=False
@@ -179,6 +181,35 @@ jobs:
                          'excerpt':text[max(0,position-50):position+item['length']+50]})
               print(json.dumps({'author_repair_instructions':issues},ensure_ascii=False))
               raise SystemExit('CURRENT_HAB_CAMERA_LANGUAGE_FINDINGS_REPAIR_AT_AUTHOR_OWNER')
+          PY
+      - name: Bind independent REAL LT68 result into ORIGINAL Hab 110-rule ledger, only once
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,'offline_writer_dev/hobby_trial')
+          from kmulti_lt68 import bind_hab_original_hard_language_receipt
+          root=Path('.')
+          draft=json.loads((root/'KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          preflight=json.loads((root/'KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          lt=json.loads((root/'KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          merged=bind_hab_original_hard_language_receipt(draft,preflight,lt)
+          assert merged['article_count']==3
+          assert all((x['original_hab_110_partial']['passed'],
+                      x['original_hab_110_partial']['not_executed'],
+                      x['original_hab_110_partial']['failed'])==(57,53,0)
+                     for x in merged['items'])
+          assert not merged['full_hab_quality_approved']
+          assert not merged['fact_owner_semantic_approval']
+          assert not merged['word_press_import_file_created']
+          path=root/'KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json'
+          path.write_text(json.dumps(merged,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'current_articles':3,'one_original_LT_owner_pass':3,
+              'Hab_HARD_pass_each':[57]*3,
+              'Hab_HARD_not_executed_each':[53]*3,
+              'second_language_approval_performed':False,
+              'word_press_import_created':False},ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
@@ -222,6 +253,7 @@ jobs:
           capture=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json').read_text(encoding='utf-8'))
           writer_preview=json.loads(Path('KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json').read_text(encoding='utf-8'))
           current_lt=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          merged_hab=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json').read_text(encoding='utf-8'))
           hobby=json.loads(Path('offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json').read_text(encoding='utf-8'))
           assert hab['verified_wordpress_import_exists'] is False
           assert capture['item_count']==3 and capture['total_claims']==12
@@ -254,6 +286,7 @@ jobs:
               'current_source_owner_semantic_approval':False,
               'current_full_Hab_quality_rule_QA_passed':False,
               'current_real_LT68_run':current_lt['status']=='PASS',
+              'current_57_of_110_Hab_hard_owner_evidence':all(x['original_hab_110_partial']['passed']==57 for x in merged_hab['items']),
               'current_real_LT68_unresolved_findings':[r['unresolved_findings'] for r in current_lt['items']],
               'current_signed_QA_release':False,
               'current_wordpress_json_import_created':False,
@@ -293,6 +326,7 @@ jobs:
             KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json
             KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json
             KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json
+            KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json
             offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json
             KMULTI_K0_FREI_GESAMTSIMULATION_MIT_BELEG_NICHT_IMPORT.json
           if-no-files-found: error
