@@ -8,6 +8,7 @@ on:
       - 'offline_writer_dev/test_kmulti_hab_repair_loop.py'
       - 'offline_writer_dev/hobby_trial/test_kmulti_hobby_real_three_full_chain_simulation.py'
       - 'offline_writer_dev/portal_auto/test_kmulti_no_k0_runtime.py'
+      - 'offline_writer_dev/portal_auto/hab_current/official_camera_research_requests_20261124.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,6 +39,29 @@ jobs:
           python offline_writer_dev/portal_auto/kmulti_hab_fullchain_audit.py \
             kmulti_inbox/20261121-hab-3-current-original-upload-1940.json \
             --output KMULTI_HAB_FULLCHAIN_REAL_STAGE_AUDIT_NOT_IMPORT.json
+      - name: REAL K-Multi source owner retrieves official sources for current 3 Hab camera orders
+        run: |
+          set -euo pipefail
+          python offline_writer_dev/portal_auto/kmulti_hab_real_research.py \
+            kmulti_inbox/20261124-hab-kameras-drei-aktuelle-wordpress-datei.json \
+            offline_writer_dev/portal_auto/hab_current/official_camera_research_requests_20261124.json \
+            --registry offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json \
+            --output KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json').read_text())
+          assert r['item_count']==3 and r['total_claims']==12
+          assert r['distinct_official_sources']==3
+          assert r['status']=='ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED'
+          assert not r['research_complete'] and not r['writer_allowed']
+          assert not r['semantic_fact_approval'] and not r['wordpress_import_created']
+          assert all(len(x['fact_rows'])==4 for x in r['items'])
+          print(json.dumps({'real_official_sources_retrieved':r['distinct_official_sources'],
+            'actual_claim_excerpts_matched':r['total_claims'],
+            'current_article_count':r['item_count'],
+            'semantic_approval_not_invented':True,'K0_called':False},ensure_ascii=False))
+          PY
       - name: Exercise existing complete Hobby transport simulation including final signed output in memory
         run: |
           set -euo pipefail
@@ -70,8 +94,11 @@ jobs:
           assert [w['portal_rulebook_id_after_research'] for w in handoff['workers']]==[
               'HAB_VERGLEICH','HAB_RATGEBER','HAB_RATGEBER']
           hab=json.loads(Path('KMULTI_HAB_FULLCHAIN_REAL_STAGE_AUDIT_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          capture=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json').read_text(encoding='utf-8'))
           hobby=json.loads(Path('offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json').read_text(encoding='utf-8'))
           assert hab['verified_wordpress_import_exists'] is False
+          assert capture['item_count']==3 and capture['total_claims']==12
+          assert not capture['research_complete'] and not capture['semantic_fact_approval']
           assert not hobby.get('real_wordpress_output_file')
           report={
               'contract':'KMULTI_K0_FREE_FULL_CHAIN_REHEARSAL_20261124_V1',
@@ -92,6 +119,10 @@ jobs:
               'repair_test_uses_existing_prior_hab_draft_not_current_camera_order':True,
               'full_real_writer_and_repair_loop_for_current_order_executed':False,
               'current_real_research_completed':False,
+              'current_real_primary_source_capture_executed':True,
+              'current_real_source_excerpt_matches':capture['total_claims'],
+              'current_real_primary_sources':capture['distinct_official_sources'],
+              'current_source_owner_semantic_approval':False,
               'current_full_Hab_quality_rule_QA_passed':False,
               'current_real_LT68_run':False,
               'current_signed_QA_release':False,
@@ -109,7 +140,7 @@ jobs:
                   {'stage':'word_press_input','status':'PASS_REAL_CURRENT_UPLOAD'},
                   {'stage':'one_portal_and_article_type_assignment','status':'PASS_REAL_CURRENT_UPLOAD'},
                   {'stage':'one_common_research_order','status':'PASS_ORDER_CREATED_NOT_RESEARCHED'},
-                  {'stage':'real_source_research','status':'NOT_RUN_CURRENT_ORDER'},
+                  {'stage':'real_source_research','status':'PASS_3_REAL_SOURCES_12_EXCERPTS_SEMANTIC_APPROVAL_OPEN'},
                   {'stage':'own_hab_rulebook_applied','status':'NOT_RUN_RESEARCH_MISSING'},
                   {'stage':'real_hab_author_and_repair','status':'NOT_RUN_CURRENT_ORDER'},
                   {'stage':'real_full_hab_quality_and_LT68','status':'NOT_RUN_CURRENT_ORDER'},
@@ -128,6 +159,7 @@ jobs:
           name: KMulti-K0-Frei-Original-Gesamtsimulation-Ehrliche-Teilfreigaben
           path: |
             KMULTI_HAB_FULLCHAIN_REAL_STAGE_AUDIT_NOT_IMPORT.json
+            KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json
             offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json
             KMULTI_K0_FREI_GESAMTSIMULATION_MIT_BELEG_NICHT_IMPORT.json
           if-no-files-found: error
