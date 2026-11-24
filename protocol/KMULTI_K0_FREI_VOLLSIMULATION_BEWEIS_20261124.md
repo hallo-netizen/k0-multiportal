@@ -70,3 +70,22 @@ Drei GitHub-Aktionsdateien zur Diagnose im erfolgreichen Run (als Artifact):
 **Aktuelles Urteil:** Für den aktuellen WordPress-Auftrag ist die echte K-Multi-Teilstrecke bis einschließlich 57 HARD-Regeln und LanguageTool **belegt**; eine **durchgehende freigegebene Produktionsstrecke bis zum realen Import wurde NICHT belegt**. Ein grüner Simulationstest ist kein Ersatz für die fehlenden 53 Regel-Owner und die echte Abschlussfreigabe.
 
 **Unveränderte Regeln:** `production_enabled=false`, `publish_allowed=false`, Original-K0 nicht verwendet oder verändert.
+
+---
+
+## 24.11.2026 – KISS-REPARATUR EINZIGER START → VORHANDENE STATIONEN
+
+**Nur zwei bestehende GitHub-Abläufe verbunden; keine neuen Python-Module, kein K0-Code kopiert oder ausgeführt.**
+
+1. `.github/workflows/kmulti-portal-auto-intake.yml`: Original-WordPress-Upload und einmalige Portalzuordnung bleiben der **eine Eingang**. Die bereits vorhandene Hab-Strecke ist jetzt direkt und abhängig vom erfolgreichen Eingang angeschlossen. Ein neues Original-WordPress-Paket löst die vorhandene weitere Strecke automatisch aus, ohne zweiten GitHub-Start.
+2. `.github/workflows/kmulti-full-chain-simulation.yml`: Der bisherige vorhandene Quellen-, Autor-, LanguageTool- und Regelbesitzerablauf ist als vom Eingang aufgerufener GitHub-Ablauf verwendbar; zuvor vorgeschaltete isolierte Tests, die fremde Hobby-Simulation und alte feste WP-Quelle aus diesem **tatsächlichen** Ablauf entfernt. Der aktuelle WordPress-Auftrag wird als Eingabe übergeben; der Quellen- und Textentwurf bleibt nur bei identischer Original-Auftragskennung zulässig. Kein Test-Fallback für andere Aufträge.
+3. Das vorhandene K-Multi-Prüfprotokoll wird weiterverwendet. Freigabe nur, wenn wirklich eine final geprüfte `KMULTI_WORDPRESS_IMPORT.json` existiert; ein erfolgreicher Eingang oder eine bestandene Sprachprüfung können keinen falschen grünen Produktionsnachweis erzeugen.
+
+**Echter aktueller Wiederholungslauf mit unveränderter Originaldatei:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45434085584, Original-Push `9a0ec92d91f8946e74b392780d7aeb96a2037580`.
+
+- Originaldatei-Eingang/Portal/Bearbeitungsart: **PASS**.
+- Die **danach automatisch aufgerufene echte Hab-Strecke** im selben GitHub-Gesamtlauf: echte drei amtliche Quellen / 12 belegbare Quellenausschnitte, bestehender Original-Hab-Autor-Prüfer an drei vorhandenen korrigierten ChatGPT-Texten, echter LanguageTool-6.8-Lauf mit 0/0/0 offenen Meldungen, 57 bestandene originale Hab-HARD-Regeln pro Artikel.
+- **Letzte Produktionsausgabe: FAIL** mit `KMULTI_NOT_PRODUCTION_COMPLETE` – keine neue Produktdatei. Die beiden vorhandenen Manuskriptbausteine waren zuvor von ChatGPT erstellt, **nicht automatisch von GitHub**. 53 der 110 Pflichtregeln sind pro Text noch nicht implementiert/angeschlossen; vollständige Faktenautorität und echter Hab-Signatur-/WordPress-Ausgabeweg sind nicht vorhanden.
+- Echte Beweisartefakte: `KMulti-Hab-Original-Stationen-Echte-Nachweise-KEIN-IMPORT`, `KMulti-Real-Current-Hab-Camera-LanguageTool68-Repair-Report` sowie `KMULTI-REAL-CURRENT-UPLOAD-ROUTED-NOT-WRITTEN` am verlinkten Lauf.
+
+**Fazit:** Die bisher getrennten echten vorhandenen Hab-Stationen starten jetzt automatisch nach dem einzigen WordPress-Eingang. **Die vollständige Produktionsfähigkeit ist dadurch nicht hergestellt.** Unvermeidbarer sachlicher Zielkonflikt: Ein allgemeiner ausführbarer K-Multi-Writer, die restlichen Hab-Qualitätsprüfungsbesitzer und die signierte Hab-Abschlussausgabe sind im vorhandenen Stand nicht verfügbar; sie lassen sich unter dem ausdrücklichen Verbot jeglicher Neuentwicklung nicht durch Umordnen der GitHub-Schritte herbeizaubern. Die Ausführung der originalen K0-Engine bleibt verboten und ist nicht erfolgt.
