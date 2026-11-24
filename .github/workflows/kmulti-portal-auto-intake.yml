@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  models: read
 concurrency:
   group: kmulti-single-input-test
   cancel-in-progress: false
