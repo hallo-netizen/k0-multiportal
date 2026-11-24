@@ -159,11 +159,17 @@ jobs:
           readiness=require_verified_writer_readiness(jobs)
           assert readiness['draft_only'] is True and readiness['item_count']==len(draft['articles'])
           assert readiness['source_batch_sha256']==draft['source_batch_sha256']
-          for authored,original_source in zip(draft['articles'],receipt['items']):
-              authored['html']=rewrite_with_original_kmulti_author(
-                  authored['html'],authored['original_five_fields'],original_source['fact_rows'])
-              authored['author_status']='KMULTI_ORIGINAL_WRITER_GENERATED_NEW_DRAFT_QA_OPEN'
-          print('KMULTI_REAL_ORIGINAL_WRITER_EXECUTED; articles='+str(len(draft['articles'])))
+          model_writer_available=bool(os.environ.get('KMULTI_WRITER_OPENAI_API_KEY'))
+          if model_writer_available:
+              for authored,original_source in zip(draft['articles'],receipt['items']):
+                  authored['html']=rewrite_with_original_kmulti_author(
+                      authored['html'],authored['original_five_fields'],original_source['fact_rows'])
+                  authored['author_status']='KMULTI_ORIGINAL_WRITER_GENERATED_NEW_DRAFT_QA_OPEN'
+              print('KMULTI_REAL_ORIGINAL_WRITER_EXECUTED; articles='+str(len(draft['articles'])))
+          else:
+              # Keep all pre-existing K-Multi author, research and LT function
+              # available; never pretend cached text is newly generated.
+              print('KMULTI_MODEL_AUTHOR_KEY_MISSING; ORIGINAL_MANUSCRIPT_PREFLIGHT_CONTINUES')
           draft_path=root/'KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json'
           draft_path.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           def same_existing_author(current,problem,attempt):
@@ -180,6 +186,8 @@ jobs:
                   json.dumps(request,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
               revised=root/'offline_writer_dev/portal_auto/hab_current/KMULTI_SAME_AUTHOR_REVISION.json'
               if not revised.is_file():
+                  if not model_writer_available:
+                      return None
                   # Original K-Multi author repairs its own draft; no second writer.
                   amended=json.loads(json.dumps(current))
                   for row,facts in zip(amended['articles'],receipt['items']):
@@ -205,7 +213,7 @@ jobs:
             'word_counts':[x['word_count_excluding_tables_and_h2'] for x in report['items']],
             'Hab_110_hard_partial_pass':[x['original_hab_110_partial']['passed'] for x in report['items']],
             'Hab_110_hard_not_executed':[x['original_hab_110_partial']['not_executed'] for x in report['items']],
-            'real_automated_writer_executed':True,
+            'real_automated_writer_executed':model_writer_available,
             'full_qa':False,'real_wp_import_created':False},ensure_ascii=False))
           PY
       - uses: actions/setup-java@v4
