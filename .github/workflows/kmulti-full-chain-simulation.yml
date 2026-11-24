@@ -78,7 +78,7 @@ jobs:
           import json,hashlib,re,sys,os
           from pathlib import Path
           sys.path.insert(0,'offline_writer_dev')
-          from kmulti_authoring_station import validate_current_hab_author_draft_preflight
+          from kmulti_authoring_station import author_preflight_with_repair
           root=Path('.')
           package=json.loads((root/os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
           receipt_path=root/'KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json'
@@ -124,9 +124,31 @@ jobs:
                  'old_k0_called':False}
           draft_path=root/'KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json'
           draft_path.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-          report=validate_current_hab_author_draft_preflight(
+          def same_existing_author(current,problem,attempt):
+              # K0-style SAME-author return, no new checker or decision.
+              # An explicitly revised original writer draft can be supplied
+              # through this existing author handoff; never forge a revision.
+              request={'contract':'KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1',
+                  'status':'REPAIR_REQUIRED_AT_SAME_AUTHOR',
+                  'source_batch_sha256':draft['source_batch_sha256'],
+                  'original_article_ids':[a['article_id'] for a in current['articles']],
+                  'owner':'KMULTI_HAB_AUTHOR','reason':problem,
+                  'attempt':attempt,'publish_allowed':False}
+              (root/'KMULTI_SAME_AUTHOR_REWRITE_REQUEST_NOT_IMPORT.json').write_text(
+                  json.dumps(request,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+              revised=root/'offline_writer_dev/portal_auto/hab_current/KMULTI_SAME_AUTHOR_REVISION.json'
+              if not revised.is_file():
+                  return current
+              candidate=json.loads(revised.read_text(encoding='utf-8'))
+              # The one ORIGINAL writer repair owner checks identity on retry.
+              return candidate
+          cycle=author_preflight_with_repair(
               package,draft,receipt,
-              registry_path=root/'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json')
+              registry_path=root/'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json',
+              repair_author=same_existing_author,max_retries=3)
+          report=cycle['preflight']
+          draft=cycle['repaired_draft']
+          draft_path.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
           assert report['article_count']==3
           assert all(x['original_hab_110_partial']['failed']==0 for x in report['items'])
           assert not report['full_hab_quality_approved']
@@ -232,6 +254,7 @@ jobs:
             KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json
             KMULTI_HAB_AUTHOR_JOBS_FROM_REAL_RESEARCH_NOT_IMPORT.json
             KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json
+            KMULTI_SAME_AUTHOR_REWRITE_REQUEST_NOT_IMPORT.json
             KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json
             KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json
             KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json
