@@ -1,5 +1,30 @@
 # K-Multi: Beweisstand 24.11.2026 — kein ausgeführter oder kopierter K0-Code
 
+
+## VERBINDLICHE KORREKTUR – API-ERFINDUNG VOLLSTÄNDIG ZURÜCKGENOMMEN
+
+**Die vorherigen Aussagen „Für den K-Multi-Schreiber ist ein Modell-API-Schlüssel notwendig“ und „Die GitHub-Model-API muss angeschlossen werden“ waren NICHT aus dem ursprünglichen K-Multi-Workflow belegt. Das war ein eigener falscher technischer Eingriff. Das Projekt `K_MULTI_START_HERE.md` schreibt ausschließlich den K-Multi-Originalweg vor, ohne externes Modell-API als Teil der Architektur. Behauptungen im weiteren Verlauf dieses historischen Protokolls, ein `KMULTI_WRITER_OPENAI_API_KEY` sei Originalvoraussetzung, sind **überholt und ausdrücklich widerrufen**.**
+
+**Nachgeprüfter Originalworkflow, nicht geschätzt:**
+1. `.github/workflows/kmulti-portal-auto-intake.yml`, Zeilen 3–10 / 36–95: EIN Original-WordPress-JSON oder dazu gehöriger originaler K-Multi-Autoren-/QA-Nachtrag; genau eine Portalerkennung und Zuordnung.
+2. `.github/workflows/kmulti-full-chain-simulation.yml`, Zeilen 26–84: vorhandene gemeinsame amtliche Quellenrecherche und Übergabe an den originalen Hab-Autorenauftrag. **Kein externer Modell-API-Aufruf.**
+3. Dieselbe Workflow-Datei, Zeilen 85–194: K-Multi nimmt den bereits im zugehörigen `kmulti_author_drafts/`-Auftrag gelieferten Manuskripttext entgegen und prüft ihn mit bestehender Autoren-Reparaturschleife. Das ist die tatsächlich vorhandene Manuskript-Übergabe; sie ist **kein autonomer Schreibprozess im GitHub-Runner**. Ein Writer-API-Schlüssel ist hierfür ausdrücklich NICHT Voraussetzung.
+4. Dieselbe Datei, Zeilen 200–271: echter LanguageTool-6.8-Lauf und Eintragung in vorhandenes Hab-Regelprotokoll. Hier sind noch nicht alle 110 Hab-HARD-Prüfungen ausgeführt.
+5. Dieselbe Datei, Zeilen 296–323 und `offline_writer_dev/hobby_trial/kmulti_safe_delivery.py`: existierender einmaliger WordPress-Endausgabe-Besitzer. Er verlangt echte vollständige Fach-QA, freigabeberechtigtes Zertifikat und dessen vertrauenswürdige Prüfung. Der echte GitHub-Lauf https://github.com/hallo-netizen/k0-multiportal/actions/runs/45460537232 kam bis hier und **endete mit `KMULTI_FINAL_OWNER_INPUTS_MISSING:FULL_QA_EVIDENCE,TRUSTED_QA_CERTIFICATE,TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER`**. Das ist die echte technische Endblockade, keine fehlende Autor-API.
+6. `K_MULTI_START_HERE.md` sagt selbst, dass die komplette Endfreigabe noch **nicht belegt** ist. Der Originalcode in `offline_writer_dev/kmulti_authoring_station.py` enthält eine bedingungslose Sperre für `require_verified_writer_readiness()` – dieser Aufruf ist aber NICHT Teil des tatsächlich ausgeführten oben genannten Autor-Manuskriptpfades. Die Sperre ist **nicht die Ursache** des letzten Live-GitHub-Fehlschlags.
+
+**Beleg der vollständigen Rücknahme ALLER fälschlich API-veränderten Produktions-/Prüfdateien:** Gegen den GitHub-Originalstand `1c29d2180e59f6e4aea5d79144fc2ef86ddf30ab` wurden die fünf später veränderten Dateien **bytegenau auf ihre ursprüngliche Git-Blob-ID zurückgesetzt**:
+- `offline_writer_dev/kmulti_authoring_station.py`: `8b635ace870cea79f1c666178d41737b8bedd5ee`
+- `.github/workflows/kmulti-full-chain-simulation.yml`: `ed8649e35d4eb0328e3b1cab6ec495287fe32c89`
+- `offline_writer_dev/test_kmulti_authoring_station.py`: `98c409bde2f0819e365953e3e5adb88d7af10714`
+- `offline_writer_dev/portal_auto/kmulti_hab_fullchain_audit.py`: `7dc673359fb146bff70fe44d83f0aedd2e6ab029`
+- `offline_writer_dev/portal_auto/test_kmulti_hab_fullchain_audit.py`: `63e71b116271161b1934bd880387b2c1be368502`
+- `.github/workflows/kmulti-portal-auto-intake.yml` war bereits unverändert exakt wie zuvor: `7ca4dc6ecc2637dfca8b9fd48162c456091646aa`.
+
+**Ergebnis:** Externe Autor-API-Einführung vollständig rückgängig; Original-Workflow- und Prüfercode unverändert wiederhergestellt. Keine neue API- oder Autorenarchitektur; kein Zugriff auf K0, kein Eingriff in K0. Keine unbelegte Produktionsfreigabe. Die eigentliche Gesamtstrecke ist weiterhin nicht fertig; dokumentierte Nachweise nur für tatsächlich ausgeführte Originalstufen.
+
+---
+
 ## Auftrag und unveränderte Originalquelle
 
 - Echter WordPress-Auftrag: `kmulti_inbox/20261124-hab-kameras-drei-aktuelle-wordpress-datei.json`
