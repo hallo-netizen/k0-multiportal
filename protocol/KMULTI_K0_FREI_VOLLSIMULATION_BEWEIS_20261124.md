@@ -175,3 +175,18 @@ Beweis: Der Original-WordPress-Eingang wurde automatisch wiedergefunden (**PASS*
 `KMULTI_FINAL_OWNER_INPUTS_MISSING:FULL_QA_EVIDENCE,TRUSTED_QA_CERTIFICATE,TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER`.
 
 Die bereits abgelegten freigegebenen Hab-Regelbücher werden am Ende erkannt; sie sind **kein Ersatz** für den vollständigen QA-/Signaturbeleg. Die erforderliche unterschriebene Freigabe und der verifizierende GitHub-Schlüssel existieren nicht in den verfügbaren Original-K-Multi-Eingängen. Eine nicht genehmigte Selbstsignatur oder erfundene Qualitätsfreigabe wäre eine sachlich falsche Erfolgsmeldung. Die echte Endfreigabe ist deshalb nicht erzeugt und `production_enabled` bleibt unverändert. **Kein neuer Regelprüfer, kein Neubau, kein K0-Rückbau.**
+
+---
+
+## 24.11.2026 – PRODUKTIONSAKTIVIERUNG: NACHGEWIESENE ROOT-CAUSE (keine weitere Regel-Einzelprüfung)
+
+**Wesentliche Korrektur der bisherigen Kommunikation:** Die als „Livetest“ bezeichneten GitHub-Runs fanden ausschließlich auf der Offline-Testbranch `k0-offline-rule-bindings-20261027` statt. GitHub-Metadaten zeigen `default_branch=main`; die Git-Tree-Abfrage des tatsächlichen `main` liefert **null** `.github/workflows/`-Dateien. **Es wurde bislang kein produktiver K-Multi auf `main` aktiviert.**
+
+Nachgewiesene technische Hindernisse (Originaldateien erneut direkt gelesen):
+- `offline_rules/OFFLINE_RULE_BINDINGS.json`: `mode=OFFLINE_TEST_ONLY`, `production_enabled=false`, `publish_allowed=false`.
+- `offline_writer_dev/kmulti_authoring_station.py` `require_verified_writer_readiness`: wirft **bedingungslos** `AuthoringBlocked("REAL_RESEARCH_FULL_WRITER_LANGUAGETOOL_AND_WP_DRAFT_QA_NOT_READY")`, selbst bei formal korrekter Batchform. Kein ausführbarer automatischer Produktionsschreiber.
+- Für Hab gibt es noch keinen vollständig ausgeführten, unabhängig bestätigten Original-K-Multi-Voll-QA-Abschluss; die registrierte Abschlussausgabe benötigt dessen echten Beleg und ein echtes autorisiertes Ed25519-Zertifikat. Bisherige Runs zeigen `KMULTI_FINAL_OWNER_INPUTS_MISSING:FULL_QA_EVIDENCE,TRUSTED_QA_CERTIFICATE,TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER`.
+- Die gespiegelte ursprüngliche K0-Engine im K-Multi-Repo ist keine unverändert lauffähige Hab-K0-Lösung: `original_engine_verified/K0_PORTAL_REGISTRY.json` kennt nur `hobby` und `pferdeatelier`, nicht `hab_und_bewahr`. Ein blindes Aktivieren oder Kopieren dieses Originals kann keine echte Hab-Freigabe erbringen.
+- Der aktuelle GitHub-Konnektor kann Dateien und Workflows ändern, aber keine GitHub-Actions-Secrets setzen. Der vertrauenswürdige QA-Schlüssel ist im letzten Runner leer. Das bisher funktionierende K0-Originalsystem darf nicht geändert und keine fehlende unabhängige Qualitätssignatur gefälscht werden.
+
+**Schlussfolgerung:** Die bisherigen Codeverbindungen haben einen real ausführbaren **Teil**pfad aufgebaut; sie können aus einer hart gesperrten Offline-Branch keine vollständige Live-Produktion herstellen. Nur erneute Pushes des gleichen vorhandenen Drei-Artikel-Entwurfs erzeugen weitere erwartbare Fehlruns, **keinen** funktionierenden Import. Diese nachgewiesene Grundursache darf künftig nicht als isoliertes 53-Regel-Problem dargestellt werden. Ein vollständiger Live-Lauf erfordert wirklich existierende und autorisierte Schreib-, vollständige QA- und Freigabestationen sowie eine geprüfte produktive Bereitstellung. Ohne diese Voraussetzungen darf `production_enabled` nicht auf `true` oder `main` blind mit 369 experimentellen Commits überschrieben werden. **Keine neuen Einzeltests angefordert; keine Scheinfreigabe.**
