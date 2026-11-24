@@ -40,3 +40,33 @@ Drei GitHub-Aktionsdateien zur Diagnose im erfolgreichen Run (als Artifact):
 - Die vereinbarte allgemeine Reparaturschleife braucht den tatsächlich ausführbaren jeweiligen Schreiber als Rückruf. Der bestehende Hab-Autorreparaturtest beweist den Rücklauf mit vorhandenem korrigiertem Entwurf, nicht einen neuen automatischen KI-Writervorgang.
 
 **Nächster sachlicher Umsetzungsschritt:** Bereits vorhandenen K-Multi-Recherche-Owner an den aktuellen Auftrag binden, dessen echte Belege ausführen, dann den eigenständigen K-Multi-Schreiber in die Autor-Reparaturschleife einhängen und erst danach die vorhandenen Fach-/Sprach-/Freigabeprüfer mit echten aktuellen Artikeltexten durchlaufen lassen. Keine neue Entscheidung, kein K0-Copy.
+
+---
+
+## 24.11.2026 – ECHTER AKTUELLER HAB-KAMERA-AUFTRAG: QUELLEN + 3 TEXTE + SPRACHE + 57/110
+
+**Echte Originalquelle:** `kmulti_inbox/20261124-hab-kameras-drei-aktuelle-wordpress-datei.json`, Eingangsprüfsumme `7447dbb66cdf6634e71df9d135d3fef4b1c54770b8306deb576e41859decd024`. Portal `hab_und_bewahr`; ein Vergleich und zwei Beratungen. Die drei unveränderten Artikelkennungen und ursprünglichen fünf Auftragsfelder sind im realen GitHub-Lauf geprüft.
+
+**Erfolgreicher vollständiger aktueller Teilstrecken-Lauf:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45430861895, Branch `k0-offline-rule-bindings-20261027`, Code `91d0abecdc68d627ed8457c71a32e6342502eaff`.
+
+**Ausgeführte, belegte Original-K-Multi-Stellen:**
+1. Der originale K-Multi-Ein-Datei-Eingang prüft und bindet alle drei WordPress-Themen, ohne K0-Code auszuführen.
+2. Die bereits vorhandene gemeinsame Quellencapture `kmulti_hab_real_research.py` + `kmulti_primary_source_capture.py` hat **drei öffentliche Originalseiten** (Polizeiliche Kriminalprävention und Bayerisches Landesamt für Datenschutzaufsicht) in GitHub **tatsächlich** geladen und **12 Fundstellen** mit dem übertragenen aktuellen Auftragsbeleg abgeglichen. Erst ein transportbedingter Abruffehler, danach echte erfolgreiche Wiederholung. `semantic_fact_approval=false`, weil ein Texttreffer keine vollständige fachliche Wahrheitsprüfung ist.
+3. Drei **für diesen Auftrag neu, manuell durch ChatGPT verfasste** Entwürfe (keine automatische K-Multi-Schreiberproduktion) mit ursprünglichen Artikelkennungen und **vier echten Quellenmarkern je Text** über den **vorhandenen Hab-Autor-Prüfer** geführt: `offline_writer_dev/portal_auto/hab_current/camera_3_real_article_text_candidates_20261124.json`. Zunächst scheiterten zwei Texte an Abschnittslängen; zielgerichtet repariert, dann ursprüngliche Prüfungen neu bestanden.
+4. Derselbe Hab-Autor-Prüfer hat **56 von 110** vorhandenen HARD-Regeln je Artikel durchgeführt und bestanden, **0 fehlgeschlagen**. Finale Wortzahlen ohne Tabellen und Überschriften: **795 / 790 / 774**.
+5. Der echte gepinnte Original-K-Multi-`LanguageTool 6.8`-Adapter wurde **genau einmal auf alle drei aktuellen HTML-Manuskripte** ausgeführt. Zunächst **2 / 0 / 1** Sprachfundstellen, Texte an derselben K-Multi-Autorstation korrigiert; erneuter identischer Sprachprüfer **0 / 0 / 0** offene Fehler.
+6. Der bereits vorhandene `bind_hab_original_hard_language_receipt` aus `kmulti_lt68.py` hat **ohne zweite Sprachentscheidung** das echte geprüfte Ergebnis in den originalen Hab-110-HARD-Katalog übernommen: **57 bestanden / 53 NICHT ausgeführt / 0 fehlgeschlagen pro Artikel**. Vollfreigabe weiterhin ausdrücklich `false`.
+
+**Artifacts zum Download am GitHub-Lauf:**
+- `KMulti-K0-Frei-Original-Gesamtsimulation-Ehrliche-Teilfreigaben`: echte Quellenquittung, drei neue HTML-Entwürfe mit echten Quellenhashes, tatsächlicher Hab-Autor-Prüfbeleg, LanguageTool-Bericht, 57-von-110-Prüfprotokoll und markierte Gesamtsimulation.
+- `KMulti-Real-Current-Hab-Camera-LanguageTool68-Repair-Report`: unabhängiger echter Sprachprüfbeleg.
+
+**NICHT nachgewiesen und weiterhin ausdrücklich gesperrt:**
+- Die selbsttätige Erstellung neuer Artikel *durch einen produktiven K-Multi-Schreiber* (die drei neuen Entwürfe wurden manuell verfasst und anschließend geprüft).
+- Vollständige inhaltliche Freigabe der Quellenbehauptungen und sämtlicher Textaussagen.
+- Die **noch 53 nicht ausgeführten Hab-HARD-Regeln je Artikel** einschließlich Fach-/Integritäts-/WordPress-Prüfungen. Es gilt weiter die Regel **ein Original-Owner je Prüfung**, nicht eine neue nachgelagerte Prüfung.
+- Die finale echte Hab-WordPress-Importdatei, da die vorhandene sichere Abschlussfreigabe `kmulti_single_release.py` derzeit auf Hobby Depot beschränkt ist und einen tatsächlich vertrauenswürdig signierten vollständigen QA-Beleg verlangt. **Keine falsche Freigabe, keine K0-Kopie, keine veröffentlichte Datei.**
+
+**Aktuelles Urteil:** Für den aktuellen WordPress-Auftrag ist die echte K-Multi-Teilstrecke bis einschließlich 57 HARD-Regeln und LanguageTool **belegt**; eine **durchgehende freigegebene Produktionsstrecke bis zum realen Import wurde NICHT belegt**. Ein grüner Simulationstest ist kein Ersatz für die fehlenden 53 Regel-Owner und die echte Abschlussfreigabe.
+
+**Unveränderte Regeln:** `production_enabled=false`, `publish_allowed=false`, Original-K0 nicht verwendet oder verändert.
