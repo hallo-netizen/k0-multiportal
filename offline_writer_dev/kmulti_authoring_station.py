@@ -656,7 +656,7 @@ def require_verified_writer_readiness(jobs):
 
 
 def rewrite_with_original_kmulti_author(html, metadata, official_facts, *, repair_reason=""):
-    """Make the existing author actually write, using scoped GitHub Models.
+    """Make the existing author actually write using the configured model provider.
 
     The generated output is always an unapproved DRAFT; original QA still owns
     all fact, editorial and WordPress release decisions.
@@ -666,9 +666,9 @@ def rewrite_with_original_kmulti_author(html, metadata, official_facts, *, repai
     import urllib.request
     import urllib.error
     import time
-    token=os.environ.get("GITHUB_TOKEN","")
+    token=os.environ.get("KMULTI_WRITER_OPENAI_API_KEY","")
     if not token:
-        raise AuthoringBlocked("KMULTI_REAL_AUTHOR_GITHUB_MODELS_TOKEN_MISSING")
+        raise AuthoringBlocked("KMULTI_REAL_AUTHOR_PROVIDER_SECRET_NOT_CONFIGURED")
     if not isinstance(html,str) or len(html)<500:
         raise AuthoringBlocked("KMULTI_ORIGINAL_AUTHOR_LAYOUT_MISSING")
     if not isinstance(official_facts,list) or len(official_facts)<3:
@@ -698,12 +698,12 @@ def rewrite_with_original_kmulti_author(html, metadata, official_facts, *, repai
                       ". Behebe dieses Problem bei derselben Artikelidentität.")
     context={"original_five_fields":metadata,"official_source_evidence":fact_brief,
              "html_layout_for_original_new_article":html}
-    payload={"model":"openai/gpt-4.1-mini",
+    payload={"model":"gpt-4.1-mini",
              "messages":[{"role":"system","content":instruction},
                          {"role":"user","content":json.dumps(context,ensure_ascii=False)}],
              "temperature":0.35,"max_tokens":5600}
     body=json.dumps(payload,ensure_ascii=False).encode("utf-8")
-    address="https://models.github.ai/inference/chat/completions"
+    address="https://api.openai.com/v1/chat/completions"
     for attempt in range(3):
         request=urllib.request.Request(
             address,data=body,method="POST",
@@ -711,7 +711,10 @@ def rewrite_with_original_kmulti_author(html, metadata, official_facts, *, repai
                      "Accept":"application/json","User-Agent":"KMULTI-original-author"})
         try:
             with urllib.request.urlopen(request,timeout=100) as response:
-                answer=json.loads(response.read().decode("utf-8"))
+                response_bytes=response.read()
+                if "application/json" not in response.headers.get("Content-Type",""):
+                    raise AuthoringBlocked("KMULTI_REAL_AUTHOR_PROVIDER_DID_NOT_RETURN_JSON")
+                answer=json.loads(response_bytes.decode("utf-8"))
             text=answer["choices"][0]["message"]["content"].strip()
             if text.startswith(chr(96)*3):
                 text=re.sub(r"^\x60{3}(?:html)?\s*","",text)
