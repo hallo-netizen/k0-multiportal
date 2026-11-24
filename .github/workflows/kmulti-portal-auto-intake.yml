@@ -4,6 +4,7 @@ on:
     branches: [k0-offline-rule-bindings-20261027]
     paths:
       - 'kmulti_inbox/*.json'
+      - 'kmulti_author_drafts/*.json'
       - 'K_MULTI_START_HERE.md'
       - 'offline_writer_dev/portal_auto/**'
       - '.github/workflows/kmulti-portal-auto-intake.yml'
@@ -43,19 +44,27 @@ jobs:
           import os, sys
           from pathlib import Path
           sys.path.insert(0,'offline_writer_dev/portal_auto')
-          from kmulti_current_upload import guard_git_diff, select_current_upload
-          current = select_current_upload(
-              guard_git_diff(os.environ['BEFORE'],os.environ['GITHUB_SHA'])
-              if os.environ['EVENT']=='push' else [],Path('.'))
+          from kmulti_current_upload import (guard_git_diff,
+              select_current_upload, select_author_submission_original)
+          if os.environ['EVENT']!='push':
+              current=None
+          else:
+              before,after=os.environ['BEFORE'],os.environ['GITHUB_SHA']
+              current=select_current_upload(guard_git_diff(before,after),Path('.'))
+              author_source=select_author_submission_original(before,after,Path('.'))
+              if current and author_source:
+                  raise SystemExit('KMULTI_ONE_INPUT_PER_GITHUB_EVENT_REQUIRED')
+              if author_source:
+                  current=author_source
           if current:print(current)
           PY
           if [ -s /tmp/kmulti-current-file.txt ]; then
             echo 'has_upload=true' >> "$GITHUB_OUTPUT"
             echo "path=$(cat /tmp/kmulti-current-file.txt)" >> "$GITHUB_OUTPUT"
-            echo 'One NEW WordPress upload has been selected; no fallback.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'One ORIGINAL WordPress upload or exactly matched NEW author submission selected; no fallback.' >> "$GITHUB_STEP_SUMMARY"
           else
             echo 'has_upload=false' >> "$GITHUB_OUTPUT"
-            echo 'NO CURRENT USER UPLOAD: test-only GitHub run. NO worker started. NO WordPress file emitted.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'NO NEW WordPress or author submission: no production run is started.' >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Route the genuine current WordPress upload (NO fallback, NO writing)
         id: route
