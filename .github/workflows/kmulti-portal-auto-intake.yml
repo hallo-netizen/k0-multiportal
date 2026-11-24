@@ -291,3 +291,5 @@ jobs:
     uses: ./.github/workflows/kmulti-full-chain-simulation.yml
     with:
       current_upload: ${{ needs.validate-original-wordpress-file.outputs.current_upload }}
+    secrets:
+      KMULTI_TRUSTED_QA_PUBLIC_KEY_HEX: ${{ secrets.KMULTI_TRUSTED_QA_PUBLIC_KEY_HEX }}
