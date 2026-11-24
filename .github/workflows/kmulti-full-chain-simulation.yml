@@ -286,11 +286,14 @@ jobs:
           pre=load('KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json')
           lt=load('KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json')
           books=load('kmulti_approved_rulebooks/'+sha+'.json')
+          author_jobs=load('KMULTI_HAB_AUTHOR_JOBS_FROM_REAL_RESEARCH_NOT_IMPORT.json')
           if not (sha==draft['source_batch_sha256']==research['source_batch_sha256']
                   ==pre['source_batch_sha256']==lt['source_batch_sha256']
                   ==books['source_batch_sha256']):
               raise SystemExit('KMULTI_QA_OWNER_ORIGINAL_BATCH_IDENTITY_MISMATCH')
-          if len(draft['articles'])!=len(pre['items']) or len(lt['items'])!=len(pre['items']):
+          if (len(draft['articles'])!=len(pre['items']) or
+              len(lt['items'])!=len(pre['items']) or
+              len(author_jobs['jobs'])!=len(pre['items'])):
               raise SystemExit('KMULTI_QA_OWNER_ARTICLE_COUNT_MISMATCH')
           digest=lambda obj:hashlib.sha256(json.dumps(
               obj,ensure_ascii=False,sort_keys=True,separators=(',',':')
@@ -299,7 +302,11 @@ jobs:
           for i,(article,existing,language,source) in enumerate(zip(
                   draft['articles'],pre['items'],lt['items'],research['items'])):
               meta=article['original_five_fields']
-              assigned='HAB_VERGLEICH' if meta['article_type']=='Vergleich' else 'HAB_RATGEBER'
+              assigned=author_jobs['jobs'][i]['rulebook_id']
+              if (author_jobs['jobs'][i]['article_id']!=article['article_id'] or
+                  author_jobs['jobs'][i]['original_five_fields']!=meta or
+                  books['books'].get(assigned)!=author_jobs['jobs'][i]['rulebook']):
+                  raise SystemExit('KMULTI_QA_OWNER_FROZEN_ORIGINAL_RULEBOOK_IDENTITY_DRIFT')
               catalog=books['books'][assigned]['grundregeln_original_unveraendert'][
                   'regelkatalog_vollkopie']['rules']
               original=existing['original_hab_110_partial']
@@ -346,9 +353,8 @@ jobs:
           # in the SAME QA stage. No new decision or invented PASS.
           owners={}
           for i,item in enumerate(packet['items']):
-              fields=item['plan_slot']
               article=draft['articles'][i]
-              kind='HAB_VERGLEICH' if article['original_five_fields']['article_type']=='Vergleich' else 'HAB_RATGEBER'
+              kind=author_jobs['jobs'][i]['rulebook_id']
               catalog=books['books'][kind]['grundregeln_original_unveraendert'][
                   'regelkatalog_vollkopie']['rules']
               statuses={row['rule_id']:row['status'] for row in item['rules']['results']}
