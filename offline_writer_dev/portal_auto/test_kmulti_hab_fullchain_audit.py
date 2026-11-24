@@ -200,7 +200,7 @@ class OriginalHabFullChainTests(unittest.TestCase):
             select_rulebook('hab_und_bewahr','HAB_VERGLEICH',for_writer=True)
 
     def test_premature_writer_always_fail_closed(self):
-        with self.assertRaisesRegex(AuthoringBlocked,'REAL_RESEARCH_FULL_WRITER_LANGUAGETOOL'):
+        with self.assertRaisesRegex(AuthoringBlocked,'REAL_RESEARCH_AUTHOR_TASKS_NOT_VERIFIED'):
             require_verified_writer_readiness({'contract':'KMULTI_HAB_AUTHORING_BATCH_V1','jobs':[]})
 
     def test_runtime_wordpress_file_never_appears_from_audit(self):
