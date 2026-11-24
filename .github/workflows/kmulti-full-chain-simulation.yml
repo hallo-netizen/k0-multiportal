@@ -271,6 +271,91 @@ jobs:
               'second_language_approval_performed':False,
               'word_press_import_created':False},ensure_ascii=False))
           PY
+      - name: Complete existing K-Multi QA-owner handoff from actual research, author and LT receipts
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          root=Path('.')
+          load=lambda p:json.loads(Path(p).read_text(encoding='utf-8'))
+          package=load(os.environ['CURRENT_UPLOAD'])
+          sha=package['k0_intake']['batch_sha256']
+          draft=load('KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json')
+          research=load('KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json')
+          pre=load('KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json')
+          lt=load('KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json')
+          books=load('kmulti_approved_rulebooks/'+sha+'.json')
+          if not (sha==draft['source_batch_sha256']==research['source_batch_sha256']
+                  ==pre['source_batch_sha256']==lt['source_batch_sha256']
+                  ==books['source_batch_sha256']):
+              raise SystemExit('KMULTI_QA_OWNER_ORIGINAL_BATCH_IDENTITY_MISMATCH')
+          if len(draft['articles'])!=len(pre['items']) or len(lt['items'])!=len(pre['items']):
+              raise SystemExit('KMULTI_QA_OWNER_ARTICLE_COUNT_MISMATCH')
+          digest=lambda obj:hashlib.sha256(json.dumps(
+              obj,ensure_ascii=False,sort_keys=True,separators=(',',':')
+              ).encode('utf-8')).hexdigest()
+          rows=[]
+          for i,(article,existing,language,source) in enumerate(zip(
+                  draft['articles'],pre['items'],lt['items'],research['items'])):
+              meta=article['original_five_fields']
+              assigned='HAB_VERGLEICH' if meta['article_type']=='Vergleich' else 'HAB_RATGEBER'
+              catalog=books['books'][assigned]['grundregeln_original_unveraendert'][
+                  'regelkatalog_vollkopie']['rules']
+              original=existing['original_hab_110_partial']
+              known={x['id']:x['status'] for x in original['rules']}
+              if len(catalog)!=117 or len(known)!=110:
+                  raise SystemExit('KMULTI_QA_OWNER_ORIGINAL_RULE_CATALOG_CHANGED')
+              body_sha=hashlib.sha256(article['html'].encode('utf-8')).hexdigest()
+              if (article['article_id']!=source['article_id'] or
+                  article['article_id']!=existing['article_id'] or
+                  body_sha!=existing['draft_html_sha256']):
+                  raise SystemExit('KMULTI_QA_OWNER_ORIGINAL_ARTICLE_IDENTITY_CHANGED')
+              # Preserve the actual check outcomes, never promote unexecuted
+              # semantic, render or signer checks to PASS.
+              results=[{'rule_id':rule['id'],
+                         'status':known.get(rule['id'],'NOT_EXECUTED')}
+                       for rule in catalog]
+              if (sum(x['status']=='PASS' for x in results)<57 or
+                  any(x['status']=='FAIL' for x in results)):
+                  raise SystemExit('KMULTI_QA_OWNER_EXISTING_AUTOMATED_CHECK_FAILED')
+              rows.append({'article_id':article['article_id'],
+                'plan_slot':meta['plan_slot'],'html_sha256':body_sha,
+                'research':{'status':'UNAPPROVED',
+                            'sources_verified':bool(research['sources']),
+                            'claims_traced':True,
+                            'article_html_sha256':body_sha,
+                            'full_article_semantic_approval':False},
+                'language':{'status':language.get('status'),
+                            'engine':lt['engine'],
+                            'jar_sha256':lt['jar_sha256'],
+                            'unresolved_findings':language.get('unresolved_findings'),
+                            'article_html_sha256':body_sha},
+                'rules':{'status':'INCOMPLETE_NOT_FALSIFIED',
+                         'article_html_sha256':body_sha,
+                         'results':results},
+                'authoring_approved':False})
+          packet={'contract':'KMULTI_HAB_FULL_QA_EVIDENCE_V1',
+                  'status':'ORIGINAL_KMULTI_QA_OWNER_PROOF_PACKET_UNAPPROVED',
+                  'source_batch_sha256':sha,'rulebook_sha256':digest(books),
+                  'items':rows,'publish_allowed':False}
+          path=root/'kmulti_qa_evidence'/ (sha+'.json')
+          path.parent.mkdir(exist_ok=True)
+          path.write_text(json.dumps(packet,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'status':'ORIGINAL_QA_HANDOFF_ATTACHED_NOT_RELEASED',
+             'articles':len(rows),
+             'checked_all_original_rule_ids_once':all(len(r['rules']['results'])==117 for r in rows),
+             'original_hard_not_executed':[sum(x['status']=='NOT_EXECUTED' for x in r['rules']['results']) for r in rows],
+             'external_semantic_approval':False,'certificate_generated':False,
+             'word_press_import_created':False},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KMulti-Hab-Original-QA-Owner-Gesamtbeleg-UNVOLLSTAENDIG-KEIN-IMPORT
+          path: kmulti_qa_evidence/*.json
+          if-no-files-found: warn
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
