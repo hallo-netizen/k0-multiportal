@@ -211,6 +211,48 @@ jobs:
               assert owner['total_rules']==121 and owner['hard_rules']==114
               assert owner['actual_complete_Hobby_121_rule_QA_executed'] is False
               assert preview['publish_allowed'] is False
+              # The one EXISTING release owner reads the already-bound exact
+              # Hobby sources. This is a genuine refusal with CURRENT data,
+              # not a synthetic QA pass, a new choice, or a new quality owner.
+              from kmulti_single_release import release,FIVE_TYPE_APPROVED_BUNDLE
+              from kmulti_hobby_bridge import KMultiBlocked,sha
+              exact_typebooks={}
+              for job in queue['jobs']:
+                  original_type=job['original_five_fields']['article_type']
+                  existing_typebook=job['existing_type_rulebook_source']
+                  if original_type in exact_typebooks:
+                      assert exact_typebooks[original_type]==existing_typebook
+                  else:
+                      exact_typebooks[original_type]=existing_typebook
+              unapproved_actual_books={
+                  'contract':FIVE_TYPE_APPROVED_BUNDLE,
+                  'portal_id':'hobby_depot',
+                  'status':'HOBBY_EDITORIAL_DRAFT_COMPLETE_NOT_ACTIVATED',
+                  'books':exact_typebooks,
+                  'shared_hobby_rules':queue['existing_shared_hobby_rulebook_source_once'],
+                  'shared_catalog_sha256':sha(json.loads(
+                      Path('offline_rules/shared/RULE_CATALOG.json').read_text(encoding='utf-8')))
+              }
+              try:
+                  release(current,drafts,{},unapproved_actual_books,{},'')
+              except KMultiBlocked as ex:
+                  real_release_refusal=str(ex)
+                  assert real_release_refusal=='HOBBY_FORMAL_RULEBOOK_NOT_APPROVED'
+              else:
+                  raise AssertionError('UNAPPROVED_REAL_HOBBY_WRITER_MUST_NOT_RELEASE')
+              Path('KMULTI_EXISTING_SINGLE_QA_OWNER_BLOCK_NOT_IMPORT.json').write_text(
+                  json.dumps({
+                      'status':'ORIGINAL_KMULTI_RELEASE_OWNER_REAL_BLOCK',
+                      'actual_original_batch_sha256':current['k0_intake']['batch_sha256'],
+                      'original_mini_type_decisions_reused':True,
+                      'original_3_FAQ_rule_sources_reused':True,
+                      'owner_release_refusal':real_release_refusal,
+                      'research_owner_signed_completion':False,
+                      'hobby_full_114_hard_QA_executed':False,
+                      'author_repair_loop_activated':False,
+                      'wordpress_import_created':False,
+                      'K0_called':False
+                  },ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
               Path('KMULTI_EXISTING_HOBBY_DRAFT_PREVIEW_NOT_IMPORT.json').write_text(
                   json.dumps(preview,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
               report={'status':'CURRENT_HOBBY_BATCH_RESEARCH_AND_EXISTING_AUTHOR_DRAFT_BOUND_QA_OPEN',
@@ -233,6 +275,8 @@ jobs:
                       'upstream_semantic_research_approved':False,
                       'existing_drafts_not_created_by_this_run':True,
                       'writer_repair_loop_activated':False,
+                      'original_existing_final_release_owner_called':True,
+                      'real_final_release_owner_refusal':real_release_refusal,
                       'wordpress_import_created':False,
                       'original_k0_repo_called':False,
                       'original_k0_repo_changed':False}
@@ -250,5 +294,6 @@ jobs:
             KMULTI_OWN_RUNS/
             KMULTI_EXISTING_HOBBY_QA_RESEARCH_STATUS_NOT_IMPORT.json
             KMULTI_EXISTING_HOBBY_DRAFT_PREVIEW_NOT_IMPORT.json
+            KMULTI_EXISTING_SINGLE_QA_OWNER_BLOCK_NOT_IMPORT.json
           if-no-files-found: error
           retention-days: 7
