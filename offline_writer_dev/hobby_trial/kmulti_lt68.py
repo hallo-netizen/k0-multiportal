@@ -132,8 +132,9 @@ def bind_hab_original_hard_language_receipt(candidate, original_author_preflight
             original_author_preflight.get("source_batch_sha256") !=
               candidate.get("source_batch_sha256") or
             real_lt.get("contract") != "KMULTI_INDEPENDENT_LT68_BATCH_V1" or
-            real_lt.get("run_kind") !=
-              "REAL_LT68_ON_THREE_HAB_EDITORIAL_STYLE_CANDIDATES_NOT_RELEASED" or
+            real_lt.get("run_kind") not in (
+              "REAL_LT68_ON_THREE_HAB_EDITORIAL_STYLE_CANDIDATES_NOT_RELEASED",
+              "REAL_LT68_ON_CURRENT_THREE_HAB_CAMERA_MANUAL_CANDIDATES_NOT_PRODUCTION_RELEASE") or
             real_lt.get("source_batch_sha256") != candidate.get("source_batch_sha256") or
             real_lt.get("engine") != ENGINE or
             real_lt.get("jar_sha256") != JAR_SHA256 or
