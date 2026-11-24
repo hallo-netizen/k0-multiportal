@@ -42,7 +42,7 @@ def run(package:dict, request:dict, *, registry_path:Path,
     routed=verify_source(package,load_registry(registry_path))
     check(routed['portal_id']=='hab_und_bewahr','CURRENT_WORDPRESS_PORTAL_NOT_HAB')
     workers=build_worker_handoff(routed)
-    check(workers['item_count']==3,'EXPECTED_ORIGINAL_THREE_ARTICLES')
+    check(1<=workers['item_count']<=50,'ORIGINAL_ARTICLE_COUNT_OUT_OF_BOUNDS')
     check(isinstance(request,dict) and request.get('contract')==CONTRACT,
           'RESEARCH_REQUEST_INVALID')
     check(request.get('source_batch_sha256')==routed['source_batch_sha256'],
