@@ -15,8 +15,8 @@ TYPE_MAP = {
     "FAQ": "HAB_FAQ",
     "Beratung": "HAB_RATGEBER",
     "Vergleich": "HAB_VERGLEICH",
-    "Pflege": "HAB_ANLEITUNG",
     "Anleitung": "HAB_ANLEITUNG",
+    "Bericht": "HAB_BERICHT",
 }
 
 
@@ -71,7 +71,7 @@ def bind_hab_batch(batch, *, root=None, include_rulebooks=False, verified_curren
                     or linked.get("position") != position
                     or linked.get("original_five_fields") != row
                     or linked.get("portal_id") != "hab_und_bewahr"
-                    or linked.get("article_type_id") != TYPE_MAP.get(row.get("article_type"))):
+                    or linked.get("article_type_id") not in TYPE_MAP.values()):
                 raise BindingBlocked("CURRENT_WORDPRESS_ORIGINAL_ROW_MISMATCH:" + str(position))
         categories = {row["category"] for row in items}
         historical_categories_only = False
@@ -103,7 +103,12 @@ def bind_hab_batch(batch, *, root=None, include_rulebooks=False, verified_curren
         input_type = item["article_type"]
         if input_type not in TYPE_MAP:
             raise BindingBlocked("SOURCE_ARTICLE_TYPE_UNSUPPORTED:" + input_type)
-        chosen_type = TYPE_MAP[input_type]
+        # CURRENT route: the original K-Multi entrance has decided exactly once.
+        # Only reuse its type ID; do not make or repeat a later editorial decision.
+        # Historical offline fixture (no current route): retain its old standalone
+        # test-only selector, with the same five valid Hab IDs.
+        chosen_type = (identity_items[i]["article_type_id"]
+                       if verified_current_route is not None else TYPE_MAP[input_type])
         book = select_rulebook("hab_und_bewahr", chosen_type, root=folder, for_writer=False)
         receipts.append({
             "position": i,
