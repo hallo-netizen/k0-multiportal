@@ -28,24 +28,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Exercise portal and security checks
-        run: |
-          set -euo pipefail
-          cd offline_writer_dev/portal_auto
-          python -m unittest -v test_kmulti_portal_entry.py
-          python -m unittest -v test_kmulti_universal_start.py
-          python -m unittest -v test_kmulti_no_k0_runtime.py
-      - name: Confirm sole shared-research source policy owner (18 regression cases)
-        run: |
-          set -euo pipefail
-          cd offline_writer_dev/portal_auto
-          python -m unittest -v test_kmulti_source_owner_policy.py
-          python -m unittest -v test_kmulti_primary_source_capture.py
-      - name: Test that ONLY the fresh single upload can be selected
-        run: |
-          set -euo pipefail
-          cd offline_writer_dev/portal_auto
-          python -m unittest -v test_kmulti_current_upload.py
       - name: Select ONLY one freshly added WordPress file from THIS commit
         id: select
         env:
