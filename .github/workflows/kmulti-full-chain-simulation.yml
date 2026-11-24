@@ -43,6 +43,34 @@ jobs:
             'current_article_count':r['item_count'],
             'semantic_approval_not_invented':True,'K0_called':False},ensure_ascii=False))
           PY
+      - name: Give existing Hab author its ORIGINAL jobs after real source capture
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,'offline_writer_dev')
+          from kmulti_authoring_station import prepare_authoring_jobs
+          from offline_writer_dev.portal_auto.kmulti_portal_entry import verify_source,load_registry
+          root=Path('.')
+          original=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          sources=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          route=verify_source(original,load_registry(root/'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json'))
+          jobs=prepare_authoring_jobs(original['k0_intake'],
+             research_documents_by_slot=sources,verified_current_route=route)
+          assert jobs['contract']=='KMULTI_HAB_AUTHORING_BATCH_V1'
+          assert jobs['author_draft_tasks_prepared'] is True
+          assert jobs['item_count']==len(original['k0_intake']['items'])
+          assert [j['original_five_fields'] for j in jobs['jobs']]==original['k0_intake']['items']
+          assert [j['article_id'] for j in jobs['jobs']]==[
+             x['article_id'] for x in original['word_press_order_receipt']['items']]
+          assert not jobs['writer_can_run'] and not jobs['publish_allowed']
+          Path('KMULTI_HAB_AUTHOR_JOBS_FROM_REAL_RESEARCH_NOT_IMPORT.json').write_text(
+              json.dumps(jobs,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'existing_author_jobs_received':jobs['item_count'],
+              'original_article_type_decided_again':False,
+              'source_retrieval_matched':True,'publication_allowed':False},ensure_ascii=False))
+          PY
       - name: Bind REAL current source excerpts to three newly authored Hab camera candidate texts at EXISTING author owner
         run: |
           set -euo pipefail
@@ -202,6 +230,7 @@ jobs:
           name: KMulti-Hab-Original-Stationen-Echte-Nachweise-KEIN-IMPORT
           path: |
             KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json
+            KMULTI_HAB_AUTHOR_JOBS_FROM_REAL_RESEARCH_NOT_IMPORT.json
             KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json
             KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json
             KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json
