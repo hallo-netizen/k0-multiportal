@@ -107,7 +107,9 @@ class AuthoringStationTests(unittest.TestCase):
 
     def test_no_article_writer_without_research_and_real_qa(self):
         packet = offline_demo_compile(self.batch, root=BRIDGE_ROOT, research_fixture=self.fake_research())
-        with self.assertRaisesRegex(AuthoringBlocked, "REAL_RESEARCH_FULL_WRITER_LANGUAGETOOL"):
+        # Synthetic/offline research may not be passed off as verified real
+        # author input. Real source excerpts permit drafting, not release.
+        with self.assertRaisesRegex(AuthoringBlocked, "REAL_RESEARCH_AUTHOR_TASKS_NOT_VERIFIED"):
             require_verified_writer_readiness(packet)
 
     def test_invalid_writer_batch_blocked(self):
