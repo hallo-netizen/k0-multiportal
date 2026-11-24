@@ -20,24 +20,36 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: REAL K-Multi source owner retrieves official sources for current 3 Hab camera orders
+      - name: Existing Hab source owner reads ONLY this WordPress batch's research request
         run: |
           set -euo pipefail
+          SOURCE_HASH=$(python - <<'PY'
+          import json,os
+          from pathlib import Path
+          package=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          print(package['k0_intake']['batch_sha256'])
+          PY
+          )
+          RESEARCH_REQUEST="kmulti_research_requests/${SOURCE_HASH}.json"
+          if [ ! -s "$RESEARCH_REQUEST" ]; then
+            echo "KMULTI_EXISTING_SOURCE_REQUEST_FOR_CURRENT_BATCH_MISSING:$SOURCE_HASH" >&2
+            exit 2
+          fi
           python offline_writer_dev/portal_auto/kmulti_hab_real_research.py \
             "$CURRENT_UPLOAD" \
-            offline_writer_dev/portal_auto/hab_current/official_camera_research_requests_20261124.json \
+            "$RESEARCH_REQUEST" \
             --registry offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json \
             --output KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json
           python - <<'PY'
           import json
           from pathlib import Path
           r=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json').read_text())
-          assert r['item_count']==3 and r['total_claims']==12
-          assert r['distinct_official_sources']==3
+          assert r['item_count']>=1 and r['total_claims']>=r['item_count']*3
+          assert r['distinct_official_sources']>=2
           assert r['status']=='ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED'
           assert not r['research_complete'] and not r['writer_allowed']
           assert not r['semantic_fact_approval'] and not r['wordpress_import_created']
-          assert all(len(x['fact_rows'])==4 for x in r['items'])
+          assert all(len(x['fact_rows'])>=3 for x in r['items'])
           print(json.dumps({'real_official_sources_retrieved':r['distinct_official_sources'],
             'actual_claim_excerpts_matched':r['total_claims'],
             'current_article_count':r['item_count'],
@@ -71,7 +83,7 @@ jobs:
               'original_article_type_decided_again':False,
               'source_retrieval_matched':True,'publication_allowed':False},ensure_ascii=False))
           PY
-      - name: Bind REAL current source excerpts to three newly authored Hab camera candidate texts at EXISTING author owner
+      - name: Existing Hab author accepts current-batch manuscript, never a fixed example
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -83,14 +95,17 @@ jobs:
           package=json.loads((root/os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
           receipt_path=root/'KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json'
           receipt=json.loads(receipt_path.read_text(encoding='utf-8'))
-          templates=json.loads((root/'offline_writer_dev/portal_auto/hab_current/camera_3_real_article_text_candidates_20261124.json').read_text(encoding='utf-8'))
+          author_file=root/'kmulti_author_drafts'/(receipt['source_batch_sha256']+'.json')
+          if not author_file.is_file() or author_file.is_symlink():
+              raise SystemExit('KMULTI_EXISTING_AUTHOR_MANUSCRIPT_FOR_CURRENT_BATCH_MISSING')
+          templates=json.loads(author_file.read_text(encoding='utf-8'))
           assert templates['source_batch_sha256']==receipt['source_batch_sha256']==package['k0_intake']['batch_sha256']
-          assert len(templates['articles'])==len(receipt['items'])==3
+          assert len(templates['articles'])==len(receipt['items'])==len(package['k0_intake']['items'])
           out_articles=[]
           for original,source,record in zip(package['k0_intake']['items'],receipt['items'],templates['articles']):
               assert record['original_five_fields']==original and record['article_id']==source['article_id']
               html=record['html_template_with_source_trace_placeholders']
-              assert html.count('{{TRACE')==4
+              assert html.count('{{TRACE')==len(source['fact_rows'])
               for i,fact in enumerate(source['fact_rows']):
                   title=('Bayerisches Landesamt für Datenschutzaufsicht'
                          if 'lda.bayern.de' in fact['source_url']
@@ -110,7 +125,7 @@ jobs:
                   'type_metadata':record['type_metadata'],
                   'source_fact_ids':[f['fact_id'] for f in source['fact_rows']],
                   'source_reference_urls':sorted({f['source_url'] for f in source['fact_rows']}),
-                  'author_status':'MANUSCRIPT_PRESENT_4_REAL_SOURCE_TRACES_LANGUAGETOOL_AND_FULL_QA_OPEN'
+                  'author_status':'MANUSCRIPT_PRESENT_REAL_SOURCE_TRACES_LANGUAGETOOL_AND_FULL_QA_OPEN'
               })
           source_hash=hashlib.sha256((json.dumps(receipt,ensure_ascii=False,indent=2)+'\n').encode('utf-8')).hexdigest()
           draft={'contract':'KMULTI_HAB_AUTHOR_DRAFT_V1',
@@ -149,7 +164,7 @@ jobs:
           report=cycle['preflight']
           draft=cycle['repaired_draft']
           draft_path.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-          assert report['article_count']==3
+          assert report['article_count']==len(package['k0_intake']['items'])
           assert all(x['original_hab_110_partial']['failed']==0 for x in report['items'])
           assert not report['full_hab_quality_approved']
           assert not report['fact_owner_semantic_approval']
@@ -233,7 +248,7 @@ jobs:
           preflight=json.loads((root/'KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json').read_text(encoding='utf-8'))
           lt=json.loads((root/'KMULTI_HAB_CAMERA_CURRENT_REAL_LT68_NOT_IMPORT.json').read_text(encoding='utf-8'))
           merged=bind_hab_original_hard_language_receipt(draft,preflight,lt)
-          assert merged['article_count']==3
+          assert merged['article_count']==len(draft['articles'])
           assert all((x['original_hab_110_partial']['passed'],
                       x['original_hab_110_partial']['not_executed'],
                       x['original_hab_110_partial']['failed'])==(57,53,0)
@@ -243,9 +258,9 @@ jobs:
           assert not merged['word_press_import_file_created']
           path=root/'KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json'
           path.write_text(json.dumps(merged,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-          print(json.dumps({'current_articles':3,'one_original_LT_owner_pass':3,
-              'Hab_HARD_pass_each':[57]*3,
-              'Hab_HARD_not_executed_each':[53]*3,
+          print(json.dumps({'current_articles':len(draft['articles']),'one_original_LT_owner_pass':len(draft['articles']),
+              'Hab_HARD_pass_each':[x['original_hab_110_partial']['passed'] for x in merged['items']],
+              'Hab_HARD_not_executed_each':[x['original_hab_110_partial']['not_executed'] for x in merged['items']],
               'second_language_approval_performed':False,
               'word_press_import_created':False},ensure_ascii=False))
           PY
