@@ -53,6 +53,18 @@ def finalize_from_current_file(input_file, draft_file, evidence_file,
         output.unlink()
     env=os.environ if env is None else env
     trusted=str(env.get(TRUST_ENV) or "")
+    # One existing final owner reports ALL missing upstream handoff artifacts
+    # together. Never fabricate a signing key, rule result, or QA certificate.
+    required={"ORIGINAL_WORDPRESS":input_file,"AUTHOR_DRAFT":draft_file,
+              "FULL_QA_EVIDENCE":evidence_file,
+              "APPROVED_RULEBOOK":approved_rulebook_file,
+              "TRUSTED_QA_CERTIFICATE":certificate_file}
+    absent=[name for name,path in required.items()
+            if not Path(path).is_file() or Path(path).is_symlink()]
+    if absent:
+        if HEX_64.fullmatch(trusted) is None:
+            absent.append("TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER")
+        raise KMultiBlocked("KMULTI_FINAL_OWNER_INPUTS_MISSING:"+",".join(absent))
     if HEX_64.fullmatch(trusted) is None:
         raise KMultiBlocked("TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER")
     package=load_one(input_file)
