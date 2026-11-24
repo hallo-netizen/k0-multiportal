@@ -9,6 +9,7 @@ on:
       - 'offline_writer_dev/hobby_trial/test_kmulti_hobby_real_three_full_chain_simulation.py'
       - 'offline_writer_dev/portal_auto/test_kmulti_no_k0_runtime.py'
       - 'offline_writer_dev/portal_auto/hab_current/official_camera_research_requests_20261124.json'
+      - 'offline_writer_dev/portal_auto/hab_current/camera_3_real_article_text_candidates_20261124.json'
       - 'offline_writer_dev/portal_auto/kmulti_primary_source_capture.py'
   workflow_dispatch:
 permissions:
@@ -63,6 +64,76 @@ jobs:
             'current_article_count':r['item_count'],
             'semantic_approval_not_invented':True,'K0_called':False},ensure_ascii=False))
           PY
+      - name: Bind REAL current source excerpts to three newly authored Hab camera candidate texts at EXISTING author owner
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,hashlib,re,sys
+          from pathlib import Path
+          sys.path.insert(0,'offline_writer_dev')
+          from kmulti_authoring_station import validate_current_hab_author_draft_preflight
+          root=Path('.')
+          package=json.loads((root/'kmulti_inbox/20261124-hab-kameras-drei-aktuelle-wordpress-datei.json').read_text(encoding='utf-8'))
+          receipt_path=root/'KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json'
+          receipt=json.loads(receipt_path.read_text(encoding='utf-8'))
+          templates=json.loads((root/'offline_writer_dev/portal_auto/hab_current/camera_3_real_article_text_candidates_20261124.json').read_text(encoding='utf-8'))
+          assert templates['source_batch_sha256']==receipt['source_batch_sha256']==package['k0_intake']['batch_sha256']
+          assert len(templates['articles'])==len(receipt['items'])==3
+          out_articles=[]
+          for original,source,record in zip(package['k0_intake']['items'],receipt['items'],templates['articles']):
+              assert record['original_five_fields']==original and record['article_id']==source['article_id']
+              html=record['html_template_with_source_trace_placeholders']
+              assert html.count('{{TRACE')==4
+              for i,fact in enumerate(source['fact_rows']):
+                  title=('Bayerisches Landesamt für Datenschutzaufsicht'
+                         if 'lda.bayern.de' in fact['source_url']
+                         else 'Polizeiliche Kriminalprävention')
+                  span=('<span aria-hidden="true" class="ppm-source-trace" data-fact-id="'
+                        +fact['fact_id']+'" data-source-hash="'
+                        +fact['retrieved_original_sha256']+'" data-source-title="'
+                        +title+'"></span>')
+                  token='{{TRACE'+str(i)+'}}'
+                  assert html.count(token)==1
+                  html=html.replace(token,span)
+              assert '{{TRACE' not in html
+              out_articles.append({
+                  'article_id':source['article_id'],
+                  'original_five_fields':original,
+                  'html':html,
+                  'type_metadata':record['type_metadata'],
+                  'source_fact_ids':[f['fact_id'] for f in source['fact_rows']],
+                  'source_reference_urls':sorted({f['source_url'] for f in source['fact_rows']}),
+                  'author_status':'MANUSCRIPT_PRESENT_4_REAL_SOURCE_TRACES_LANGUAGETOOL_AND_FULL_QA_OPEN'
+              })
+          source_hash=hashlib.sha256((json.dumps(receipt,ensure_ascii=False,indent=2)+'\n').encode('utf-8')).hexdigest()
+          draft={'contract':'KMULTI_HAB_AUTHOR_DRAFT_V1',
+                 'status':'THREE_MANUALLY_AUTHORED_CHATS_DRAFTS_NOT_KMULTI_PRODUCTION_RELEASE',
+                 'source_batch_sha256':receipt['source_batch_sha256'],
+                 'publish_allowed':False,'articles':out_articles,
+                 'real_source_receipt_sha256':source_hash,
+                 'full_hab_110_hard_rules_verified':False,
+                 'real_languagetool_verified':False,
+                 'independent_source_fact_approval_verified':False,
+                 'old_k0_called':False}
+          draft_path=root/'KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json'
+          draft_path.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          report=validate_current_hab_author_draft_preflight(
+              package,draft,receipt,
+              registry_path=root/'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json')
+          assert report['article_count']==3
+          assert all(x['original_hab_110_partial']['failed']==0 for x in report['items'])
+          assert not report['full_hab_quality_approved']
+          assert not report['fact_owner_semantic_approval']
+          assert not report['word_press_import_file_created']
+          p=root/'KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json'
+          p.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'status':report['status'],'current_article_count':report['article_count'],
+            'word_counts':[x['word_count_excluding_tables_and_h2'] for x in report['items']],
+            'Hab_110_hard_partial_pass':[x['original_hab_110_partial']['passed'] for x in report['items']],
+            'Hab_110_hard_not_executed':[x['original_hab_110_partial']['not_executed'] for x in report['items']],
+            'real_automated_writer_executed':False,
+            'full_qa':False,'real_wp_import_created':False},ensure_ascii=False))
+          PY
       - name: Exercise existing complete Hobby transport simulation including final signed output in memory
         run: |
           set -euo pipefail
@@ -96,6 +167,7 @@ jobs:
               'HAB_VERGLEICH','HAB_RATGEBER','HAB_RATGEBER']
           hab=json.loads(Path('KMULTI_HAB_FULLCHAIN_REAL_STAGE_AUDIT_NOT_IMPORT.json').read_text(encoding='utf-8'))
           capture=json.loads(Path('KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          writer_preview=json.loads(Path('KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json').read_text(encoding='utf-8'))
           hobby=json.loads(Path('offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json').read_text(encoding='utf-8'))
           assert hab['verified_wordpress_import_exists'] is False
           assert capture['item_count']==3 and capture['total_claims']==12
@@ -121,6 +193,8 @@ jobs:
               'full_real_writer_and_repair_loop_for_current_order_executed':False,
               'current_real_research_completed':False,
               'current_real_primary_source_capture_executed':True,
+              'three_current_camera_article_candidate_texts_preflight_pass':writer_preview['article_count']==3,
+              'current_article_candidate_Hab_partial_rule_pass_counts':[x['original_hab_110_partial']['passed'] for x in writer_preview['items']],
               'current_real_source_excerpt_matches':capture['total_claims'],
               'current_real_primary_sources':capture['distinct_official_sources'],
               'current_source_owner_semantic_approval':False,
@@ -143,7 +217,7 @@ jobs:
                   {'stage':'one_common_research_order','status':'PASS_ORDER_CREATED_NOT_RESEARCHED'},
                   {'stage':'real_source_research','status':'PASS_3_REAL_SOURCES_12_EXCERPTS_SEMANTIC_APPROVAL_OPEN'},
                   {'stage':'own_hab_rulebook_applied','status':'NOT_RUN_RESEARCH_MISSING'},
-                  {'stage':'real_hab_author_and_repair','status':'NOT_RUN_CURRENT_ORDER'},
+                  {'stage':'real_hab_author_and_repair','status':'THREE_NEW_MANUAL_DRAFTS_ORIGINAL_OWNER_PREFLIGHT_PASS_NOT_AUTOMATIC_WRITER'},
                   {'stage':'real_full_hab_quality_and_LT68','status':'NOT_RUN_CURRENT_ORDER'},
                   {'stage':'trusted_signed_final_QA','status':'NOT_RUN_CURRENT_ORDER'},
                   {'stage':'real_wordpress_import_JSON','status':'NOT_CREATED'}],
@@ -161,6 +235,8 @@ jobs:
           path: |
             KMULTI_HAB_FULLCHAIN_REAL_STAGE_AUDIT_NOT_IMPORT.json
             KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json
+            KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json
+            KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json
             offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json
             KMULTI_K0_FREI_GESAMTSIMULATION_MIT_BELEG_NICHT_IMPORT.json
           if-no-files-found: error
