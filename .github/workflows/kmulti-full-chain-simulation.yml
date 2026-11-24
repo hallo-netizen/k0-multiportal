@@ -44,7 +44,7 @@ jobs:
           python -m pip install --quiet 'cryptography>=42,<46'
           cd offline_writer_dev/hobby_trial
           python test_kmulti_hobby_real_three_full_chain_simulation.py \
-            --report KMULTI_HOBBY_FULLCHAIN_SYNTHETIC_TRANSPORT_NOT_IMPORT.json
+            --report KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json
       - name: Inspect exact 24 Nov Hab WordPress camera order and write a truthful stage-by-stage report
         run: |
           set -euo pipefail
@@ -70,7 +70,7 @@ jobs:
           assert [w['portal_rulebook_id_after_research'] for w in handoff['workers']]==[
               'HAB_VERGLEICH','HAB_RATGEBER','HAB_RATGEBER']
           hab=json.loads(Path('KMULTI_HAB_FULLCHAIN_REAL_STAGE_AUDIT_NOT_IMPORT.json').read_text(encoding='utf-8'))
-          hobby=json.loads(Path('offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULLCHAIN_SYNTHETIC_TRANSPORT_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          hobby=json.loads(Path('offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json').read_text(encoding='utf-8'))
           assert hab['verified_wordpress_import_exists'] is False
           assert not hobby.get('real_wordpress_output_file')
           report={
@@ -128,7 +128,7 @@ jobs:
           name: KMulti-K0-Frei-Original-Gesamtsimulation-Ehrliche-Teilfreigaben
           path: |
             KMULTI_HAB_FULLCHAIN_REAL_STAGE_AUDIT_NOT_IMPORT.json
-            offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULLCHAIN_SYNTHETIC_TRANSPORT_NOT_IMPORT.json
+            offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json
             KMULTI_K0_FREI_GESAMTSIMULATION_MIT_BELEG_NICHT_IMPORT.json
           if-no-files-found: error
           retention-days: 7
