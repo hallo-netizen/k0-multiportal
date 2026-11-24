@@ -93,6 +93,12 @@ class FiveTypeHobbyAuthorQueue(unittest.TestCase):
         self.assertEqual(result["item_count"],5)
         self.assertEqual([x["rulebook_id_after_research"] for x in result["jobs"]],list(IDS))
         self.assertEqual([x["original_five_fields"]["article_type"] for x in result["jobs"]],list(TYPES))
+        self.assertTrue(result["rulebook_sources_attached_only"])
+        self.assertEqual(len(result["existing_shared_hobby_rulebook_source_once"]["shared_rules"]),12)
+        self.assertEqual([job["existing_type_rulebook_source"]["wordpress_article_type"]
+                          for job in result["jobs"]],list(TYPES))
+        self.assertEqual([job["existing_type_rulebook_source"]["hobby_rulebook_id"]
+                          for job in result["jobs"]],list(IDS))
 
     def test_02_original_three_FAQ_identity_unchanged(self):
         worker,source=old_owner_receipts(EXISTING)
@@ -113,6 +119,11 @@ class FiveTypeHobbyAuthorQueue(unittest.TestCase):
     def test_04_never_prematurely_load_hobby_draft_books(self):
         result=handoff_hobby_research_to_authoring(self.worker,self.source)
         self.assertFalse(result["rulebooks_loaded"])
+        self.assertTrue(result["rulebook_sources_attached_only"])
+        self.assertTrue(all(x["rulebook_source_attached_only"]
+                            and x["existing_type_rulebook_source"]["status"]
+                                  == "HOBBY_EDITORIAL_DRAFT_COMPLETE_NOT_ACTIVATED"
+                            for x in result["jobs"]))
         self.assertTrue(all(not x["rulebooks_loaded"] and
                             not x["research_quality_certified"] and
                             not x["writer_can_run"] and not x["publish_allowed"]
