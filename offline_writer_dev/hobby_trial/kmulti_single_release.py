@@ -103,6 +103,64 @@ def _approved_catalog_and_original_identity(package, book):
     return batch, receipt, catalog
 
 
+def _hab_final_rulebook_binding(package: dict, bundle: dict):
+    """Reuse the one original K-Multi portal and rulebook decision at RELEASE.
+
+    Only transport verified, independently signed complete-owner results.
+    This does not execute individual text checks, approve books, or generate
+    any certificate. The original Hab books remain unchanged.
+    """
+    import sys
+    root=Path(__file__).resolve().parents[2]
+    portal_dir=root/"offline_writer_dev"/"portal_auto"
+    if str(portal_dir) not in sys.path:sys.path.insert(0,str(portal_dir))
+    from kmulti_portal_entry import load_registry,verify_source,EntryBlocked
+    try:
+        route=verify_source(package,load_registry(portal_dir/"KMULTI_PORTAL_REGISTRY.json"))
+    except (EntryBlocked,ValueError,KeyError,TypeError) as exc:
+        deny("HAB_ORIGINAL_WORDPRESS_NOT_VERIFIED:"+str(exc))
+    if route.get("portal_id")!="hab_und_bewahr":
+        deny("HAB_CROSS_PORTAL_RELEASE_FORBIDDEN")
+    if (not isinstance(bundle,dict) or
+            bundle.get("contract")!="KMULTI_HAB_APPROVED_RULEBOOK_BUNDLE_V1" or
+            bundle.get("portal_id")!="hab_und_bewahr" or
+            bundle.get("status")!="KMULTI_HAB_RULEBOOKS_APPROVED_AND_VERIFIED"):
+        deny("HAB_INDEPENDENT_RULEBOOK_APPROVAL_MISSING")
+    books=bundle.get("books")
+    identifiers={x["article_type_id"] for x in route["items"]}
+    files={"HAB_FAQ":"10_FAQ.json","HAB_RATGEBER":"20_RATGEBER_WISSEN.json",
+           "HAB_VERGLEICH":"30_VERGLEICH.json",
+           "HAB_ANLEITUNG":"40_ANLEITUNG_CHECKLISTE.json",
+           "HAB_BERICHT":"50_BERICHT_PRAXISFALL.json"}
+    if not isinstance(books,dict) or set(books)!=identifiers:
+        deny("HAB_ORIGINAL_RULEBOOK_TYPE_COVERAGE_MISMATCH")
+    source=root/"offline_rules"/"portal_bindings"/"hab_und_bewahr"/"rulebooks"
+    catalogs=[]
+    for linked in route["items"]:
+        original=linked["original_five_fields"]
+        kind=linked["article_type_id"]
+        bound=books[kind]
+        if (kind not in files or not isinstance(bound,dict) or
+                bound.get("portal")!="hab_und_bewahr" or
+                bound.get("typ_id")!=kind):
+            deny("HAB_ORIGINAL_ARTICLE_TYPE_RULEBOOK_MISMATCH")
+        try:
+            original_book=json.loads((source/files[kind]).read_text(encoding="utf-8"))
+        except (OSError,ValueError) as exc:
+            deny("HAB_ORIGINAL_RULEBOOK_MISSING:"+str(exc))
+        if bound!=original_book:
+            deny("HAB_ORIGINAL_RULEBOOK_CONTENT_CHANGED")
+        catalog=(bound.get("grundregeln_original_unveraendert") or {}).get(
+            "regelkatalog_vollkopie") or {}
+        rules=catalog.get("rules")
+        if (not isinstance(rules,list) or len(rules)!=117 or
+                len({r.get("id") for r in rules if isinstance(r,dict)})!=117 or
+                sum(r.get("classification")=="HARD" for r in rules)!=110):
+            deny("HAB_COMPLETE_ORIGINAL_RULE_CATALOG_NOT_BOUND")
+        catalogs.append(catalog)
+    return package["k0_intake"],package["word_press_order_receipt"],catalogs
+
+
 def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict):
     """One quality evidence boundary, preserving FAQ-only legacy transport.
 
@@ -110,7 +168,10 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
     checks and signed certificate. Nothing here asserts a real research PASS.
     """
     is_five = isinstance(book, dict) and book.get("contract") == FIVE_TYPE_APPROVED_BUNDLE
-    if is_five:
+    is_hab = isinstance(book,dict) and book.get("contract") == "KMULTI_HAB_APPROVED_RULEBOOK_BUNDLE_V1"
+    if is_hab:
+        batch, receipt, hab_catalogs = _hab_final_rulebook_binding(package,book)
+    elif is_five:
         batch, receipt, catalog = _approved_catalog_and_original_identity(package, book)
     else:
         batch, receipt=open_package(package)
@@ -120,12 +181,15 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
             deny('HOBBY_FORMAL_RULEBOOK_NOT_APPROVED')
         tools=book.get('shared_quality_tools_canonical_complete_COPY_NOT_RUNNABLE') or {}
         catalog=tools.get('full_rule_catalog_v2') or {}
-    rules=catalog.get('rules')
-    if not isinstance(rules,list) or len(rules)!=121 or len({r.get('id') for r in rules})!=121:
-        deny('COMPLETE_RULE_CATALOG_NOT_BOUND')
-    hard={r['id'] for r in rules if r.get('classification')=='HARD'}
-    if len(hard)!=114:deny('COMPLETE_HARD_RULE_SET_MISSING')
-    if not isinstance(evidence,dict) or evidence.get('contract')!='KMULTI_HOBBY_FULL_QA_EVIDENCE_V1':
+    if not is_hab:
+        rules=catalog.get('rules')
+        if not isinstance(rules,list) or len(rules)!=121 or len({r.get('id') for r in rules})!=121:
+            deny('COMPLETE_RULE_CATALOG_NOT_BOUND')
+        hard={r['id'] for r in rules if r.get('classification')=='HARD'}
+        if len(hard)!=114:deny('COMPLETE_HARD_RULE_SET_MISSING')
+    expected_qa=('KMULTI_HAB_FULL_QA_EVIDENCE_V1' if is_hab else
+                 'KMULTI_HOBBY_FULL_QA_EVIDENCE_V1')
+    if not isinstance(evidence,dict) or evidence.get('contract')!=expected_qa:
         deny('FULL_QA_EVIDENCE_ABSENT')
     if evidence.get('source_batch_sha256')!=batch['batch_sha256'] or evidence.get('rulebook_sha256')!=sha(book):
         deny('QA_EVIDENCE_NOT_BOUND_TO_CURRENT_BATCH_AND_RULEBOOK')
@@ -133,6 +197,9 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
     if not isinstance(items,list) or len(items)!=len(batch['items']):deny('QUALITY_ITEM_COUNT_MISMATCH')
     if len(draft.get('articles') or [])!=len(items):deny('AUTHOR_DRAFT_ITEM_COUNT_MISMATCH')
     for i,(orig,wr,qa) in enumerate(zip(batch['items'],draft['articles'],items)):
+        if is_hab:
+            rules=hab_catalogs[i]['rules']
+            hard={r['id'] for r in rules if r.get('classification')=='HARD'}
         if not isinstance(qa,dict): deny('INVALID_QA_ITEM')
         if wr.get('original_five_fields')!=orig or qa.get('plan_slot')!=orig['plan_slot']:
             deny('QA_METADATA_BINDING_MISMATCH')
@@ -153,9 +220,9 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
         ruleqa=qa.get('rules') or {}
         results=ruleqa.get('results')
         if (ruleqa.get('status')!='PASS' or ruleqa.get('article_html_sha256')!=expected_html
-            or not isinstance(results,list) or len(results)!=121
-            or len({r.get('rule_id') for r in results if isinstance(r,dict)})!=121):
-            deny('ALL_121_RULES_NOT_RUN')
+            or not isinstance(results,list) or len(results)!=len(rules)
+            or len({r.get('rule_id') for r in results if isinstance(r,dict)})!=len(rules)):
+            deny('ALL_ORIGINAL_PORTAL_RULES_NOT_RUN')
         byid={r['rule_id']:r.get('status') for r in results}
         if set(byid)!={r['id'] for r in rules}:
             deny('QA_RULE_IDS_NOT_CATALOG_IDENTICAL')
