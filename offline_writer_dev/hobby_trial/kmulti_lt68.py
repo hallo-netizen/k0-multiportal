@@ -134,15 +134,16 @@ def bind_hab_original_hard_language_receipt(candidate, original_author_preflight
             real_lt.get("contract") != "KMULTI_INDEPENDENT_LT68_BATCH_V1" or
             real_lt.get("run_kind") not in (
               "REAL_LT68_ON_THREE_HAB_EDITORIAL_STYLE_CANDIDATES_NOT_RELEASED",
-              "REAL_LT68_ON_CURRENT_THREE_HAB_CAMERA_MANUAL_CANDIDATES_NOT_PRODUCTION_RELEASE") or
+              "REAL_LT68_ON_CURRENT_THREE_HAB_CAMERA_MANUAL_CANDIDATES_NOT_PRODUCTION_RELEASE",
+              "REAL_LT68_ON_CURRENT_HAB_SUBMITTED_MANUSCRIPTS_NOT_PRODUCTION_RELEASE") or
             real_lt.get("source_batch_sha256") != candidate.get("source_batch_sha256") or
             real_lt.get("engine") != ENGINE or
             real_lt.get("jar_sha256") != JAR_SHA256 or
             real_lt.get("java_process_count") != 1 or
             real_lt.get("status") != "PASS" or
-            not isinstance(articles, list) or len(articles) != 3 or
-            not isinstance(original_items, list) or len(original_items) != 3 or
-            not isinstance(lt_items, list) or len(lt_items) != 3):
+            not isinstance(articles, list) or not articles or
+            not isinstance(original_items, list) or len(original_items) != len(articles) or
+            not isinstance(lt_items, list) or len(lt_items) != len(articles)):
         raise LanguageBlocked("HAB_LT_REAL_BATCH_OR_OWNER_NOT_BOUND")
     output = deepcopy(original_author_preflight)
     for article, author, lt in zip(articles, output["items"], lt_items):
