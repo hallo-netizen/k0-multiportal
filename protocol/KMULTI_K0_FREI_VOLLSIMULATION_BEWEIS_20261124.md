@@ -158,3 +158,20 @@ Aus dem bestehenden `offline_rules/portal_bindings/hab_und_bewahr/BINDING_MANIFE
 `KMULTI_FINAL_OWNER_INPUTS_MISSING:FULL_QA_EVIDENCE,TRUSTED_QA_CERTIFICATE,TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER`.
 
 Die fehlenden drei sind nicht dadurch „erledigt“, dass ich sie als PASS schreibe. `FULL_QA_EVIDENCE` bedarf tatsächlicher vollständiger Original-Owner-Prüfung und Reparaturrücklauf; `TRUSTED_QA_CERTIFICATE` bedarf einer echten Signatur des beauftragten K-Multi-Prüfers; der vertrauenswürdige Schlüssel ist aktuell **nicht** im GitHub Runner eingerichtet. Die vorhandenen GitHub-Zugriffe können Repository-Inhalte und Workflows ändern, aber keine Actions-Secrets setzen. **Kein K0-Aufruf, kein unehrlich erstellter Nachweis, keine WordPress-Importdatei.**
+
+---
+
+## 24.11.2026 – NÄCHSTER ECHTER AUTOR-LIVETEST OHNE KÜNSTLICHE EINZELREGEL-STOPPER
+
+Auf ausdrücklichen Auftrag wurden **nur die vorhandenen GitHub-Abläufe angepasst**, keine neuen Fachprüfungen, Writer, K0-Abhängigkeiten oder Workflows erstellt:
+
+- `.github/workflows/kmulti-full-chain-simulation.yml`: Vier reine Simulationserwartungen entfernt, die einen zukünftigen produktiven Verlauf künstlich wieder auf `research_complete=false`, `writer_can_run=false`, fehlende vollständige Qualitätsfreigabe oder genau `57 bestanden / 53 ungeprüft` festgelegt hätten. Die **echten vorhandenen** zuständigen Quellen-/Autoren-/Qualitätsbesitzer, die bestehende Autor-Reparaturschleife und die signierte finale WordPress-Freigabe bleiben **unverändert zuständig**; keine Prüfung wurde gefälscht oder freigegeben.
+- `.github/workflows/kmulti-portal-auto-intake.yml`: Reine Code-/Dokumentationsänderungen lösen keine irreführenden grünen Eingangsläufe mehr aus. Der eine Original-GitHub-Eingang reagiert nur noch auf echte WordPress-, Autor- oder QA-Eingaben.
+- Ein echter, zur unveränderten Original-WordPress-Charge passender, vorhandener Drei-Artikel-Autorentwurf wurde als neue Revision eingereicht. **Alle drei HTML-Artikel unverändert**, kein K0 gestartet.
+
+**Echter GitHub-Livetest:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45448818959, Commit `e9de4152fcea894227210816de81dae9d2bc783e`.
+
+Beweis: Der Original-WordPress-Eingang wurde automatisch wiedergefunden (**PASS**); die drei originalen Autorenaufträge erreichten die vorhandene Hab-Verarbeitung (**PASS**); bestehende Autoren-/Reparaturstation wurde aufgerufen (**0 erforderliche Reparaturwiederholungen für vorliegende Manuskripte**); echtes LanguageTool 6.8 ergab 0/0/0 offene Fehler (**PASS**); vorhandene K-Multi-Endausgabe wurde **wirklich ausgeführt**. Ausgabestufe korrekt **FEHLGESCHLAGEN, keine WordPress-Datei**:
+`KMULTI_FINAL_OWNER_INPUTS_MISSING:FULL_QA_EVIDENCE,TRUSTED_QA_CERTIFICATE,TRUSTED_QA_PUBLIC_KEY_NOT_CONFIGURED_IN_RUNNER`.
+
+Die bereits abgelegten freigegebenen Hab-Regelbücher werden am Ende erkannt; sie sind **kein Ersatz** für den vollständigen QA-/Signaturbeleg. Die erforderliche unterschriebene Freigabe und der verifizierende GitHub-Schlüssel existieren nicht in den verfügbaren Original-K-Multi-Eingängen. Eine nicht genehmigte Selbstsignatur oder erfundene Qualitätsfreigabe wäre eine sachlich falsche Erfolgsmeldung. Die echte Endfreigabe ist deshalb nicht erzeugt und `production_enabled` bleibt unverändert. **Kein neuer Regelprüfer, kein Neubau, kein K0-Rückbau.**
