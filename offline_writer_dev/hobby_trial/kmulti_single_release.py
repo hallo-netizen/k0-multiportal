@@ -222,7 +222,7 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
         if (ruleqa.get('status')!='PASS' or ruleqa.get('article_html_sha256')!=expected_html
             or not isinstance(results,list) or len(results)!=len(rules)
             or len({r.get('rule_id') for r in results if isinstance(r,dict)})!=len(rules)):
-            deny('ALL_ORIGINAL_PORTAL_RULES_NOT_RUN')
+            deny('ALL_ORIGINAL_PORTAL_RULES_NOT_RUN' if is_hab else 'ALL_121_RULES_NOT_RUN')
         byid={r['rule_id']:r.get('status') for r in results}
         if set(byid)!={r['id'] for r in rules}:
             deny('QA_RULE_IDS_NOT_CATALOG_IDENTICAL')
