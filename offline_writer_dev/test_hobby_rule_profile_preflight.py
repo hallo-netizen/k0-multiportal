@@ -295,14 +295,11 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         self.assertFalse(row["original_hobby_actual_121_qa_pass"])
         self.assertTrue(audit["actual_LanguageTool_is_not_signed_full_QA"])
 
-    def test_47_original_K0_code_only_read_for_implementation_references(self):
+    def test_47_kmulti_readiness_does_not_read_or_import_legacy_code(self):
         audit=produce()["actual_121_owner_readiness_audit"]
-        self.assertGreaterEqual(audit["legacy_K0_Python_files_read_only"],20)
-        self.assertEqual(
-            audit["legacy_exact_id_literals_found_in_original_K0_reference"]+
-            audit["legacy_exact_id_literals_NOT_found_in_original_K0_reference"],121)
-        self.assertTrue(audit[
-            "absence_of_exact_literal_does_not_prove_rule_unimplemented"])
+        self.assertEqual(audit["legacy_K0_Python_files_read_only"],0)
+        self.assertEqual(audit["legacy_exact_id_literals_found_in_original_K0_reference"],0)
+        self.assertEqual(audit["legacy_exact_id_literals_NOT_found_in_original_K0_reference"],121)
         self.assertTrue(all(r["legacy_reference_is_executable_Hobby_QA"] is False
                             for r in audit["rule_rows"]))
 
