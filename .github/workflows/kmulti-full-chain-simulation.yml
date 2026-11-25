@@ -500,6 +500,10 @@ jobs:
                   'regelkatalog_vollkopie']['rules']
               statuses={row['rule_id']:row['status'] for row in item['rules']['results']}
               for rule in catalog:
+                  # The original catalog says TARGET/description is guidance.
+                  # Only failed or unexecuted HARD owners receive repair tasks.
+                  if rule['classification']!='HARD':
+                      continue
                   if statuses[rule['id']]!='PASS':
                       owner=rule['owner']
                       owners.setdefault(owner,[]).append({
@@ -520,7 +524,7 @@ jobs:
           dest.write_text(json.dumps(repair,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(json.dumps({'status':'ORIGINAL_QA_HANDOFF_ATTACHED_NOT_RELEASED',
              'articles':len(rows),
-             'checked_all_original_rule_ids_once':all(len(r['rules']['results'])==117 for r in rows),
+             'all_original_rule_ids_listed_without_new_check':all(len(r['rules']['results'])==117 for r in rows),
              'original_hard_not_executed':[sum(x['status']=='NOT_EXECUTED' for x in r['rules']['results']) for r in rows],
              'external_semantic_approval':False,'certificate_generated':False,
              'word_press_import_created':False},ensure_ascii=False))
