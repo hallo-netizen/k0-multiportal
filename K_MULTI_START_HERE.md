@@ -26,6 +26,14 @@
 - **Verbleibende echte Sperre:** Die vorhandene Abschlussstelle meldet `EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED`; deshalb **keine verifizierte WordPress-Datei**. Die sachliche Quellenfreigabe und die fehlenden tatsächlichen Prüfbelege müssen von ihren **bestehenden** Ownern nachgeliefert werden. Einzelregel-Bastelei, neue Signatur, zusätzliche Prüfung oder eine Freigabe durch erfundene PASS-Einträge bleiben verboten.
 - **Abnahme unverändert:** Ein echter neuer Originalauftrag muss Research → Chatmanuskript → vorhandene Original-QA/Reparatur → unveränderte WordPress-Ausgabe **in einem Ende-zu-Ende-Prozess** durchlaufen, mit einem Verantwortlichen pro Prüfung. Bis zu diesem Beleg lautet der Status **NICHT VOLLSTÄNDIG BETRIEBSBEREIT**.
 
+## Original-Gesamtlauf vom 25.11.2026 – keine geschönte Dateifreigabe
+
+- [Realer Drei-Artikel-Gesamtlauf 45592178939](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45592178939): Originaleingang, eingefrorene Recherche einmal wiederverwendet, Originalmanuskripte, Autorenstation und echte Sprachprüfung **PASS**, Sprachfehler 0/0/0.
+- **Echte zusätzliche Korrektur am bestehenden Gesamtworkflow:** Der alte QA-Owner überschreibt eine später eingereichte vollständige Owner-Freigabe nicht mehr mit seinem Teilbericht. Ohne echte Freigabe wird die finale WordPress-Station nicht mehr unnötig aufgerufen; der offene Auftrag bleibt unter `kmulti_qa_owner_repairs/<batch>.json` gespeichert. Keine Doppelprüfung oder künstliche Bestätigung eingebaut.
+- **Ergebnis dieses Runs:** GitHub-Workflow `success` bedeutet hier **ordnungsgemäßer Wartezustand**, nicht freigegebene Texte. `Invoke EXISTING K-Multi final owner` wurde korrekt **übersprungen**. GitHub-Artefakte enthalten nur echte Zwischenergebnisse mit **KEIN-IMPORT**; es gibt **keine** verifizierte WordPress-Datei.
+- **Konkreter technischer Restblocker:** Der vorhandene native Hab-Prüfer liefert für jeden Artikel nur 57 von 110 erforderlichen HARD-Prüfbelegen. Für 53 HARD-Regeln ist kein tatsächliches Ergebnis vorhanden; die QA-Station schreibt ausdrücklich `NOT_EXECUTED`, nicht `PASS`. Zusätzlich fehlt eine tatsächliche fachliche Quellenfreigabe. Die Reparaturschleife kann inhaltliche Fehler an den zuständigen Autor zurückgeben, aber **nicht** fehlende Prüfresultate herbeizaubern. Weder vorhandene Testmuster noch bloße Regelbucheinträge sind tatsächliche Ausführung.
+- **Harte Konsequenz:** Ohne dass die **vorhandenen** Original-Prüfverantwortlichen ihre echten Belege liefern, lässt sich die abschließende WordPress-Datei nicht regelkonform herstellen. Keine Erfindung, keine Freigabe durch grüne Teiltests, kein falsches Importdokument.
+
 ## Verbindlicher Chatbefehl
 
 `K:multi`
