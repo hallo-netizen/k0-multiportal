@@ -591,6 +591,56 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
         selected_ids.issubset(source_ids),
         {"used":sorted(trace_ids),"approved_for_draft":sorted(selected_ids),
          "source_approval_not_asserted":True})
+
+    # Complete the original fact owner's cross-section decisions from the
+    # SAME already-bound official source rows. They are trace/identity checks,
+    # NOT a new semantic approval of every factual statement.
+    conclusion_html=conclusion.group(1) if conclusion else ""
+    conclusion_used=set(re.findall(r'data-fact-id="([^"]+)"',conclusion_html))
+    outside_conclusion=body.replace(conclusion.group(0),"",1) if conclusion else body
+    other_used=set(re.findall(r'data-fact-id="([^"]+)"',outside_conclusion))
+    conclusion_claims=[]
+    for p in re.findall(r'<p\b[^>]*>.*?</p>',conclusion_html,re.S|re.I):
+        visible=text_only(p)
+        if factual_cues.search(visible) or re.search(r'(?<!\w)\d+(?:[.,]\d+)?(?!\w)',visible):
+            cited=set(re.findall(r'data-fact-id="([^"]+)"',p))
+            if not cited or not cited.issubset(other_used):
+                conclusion_claims.append({"paragraph":visible[:90],
+                                          "referenced":sorted(cited)})
+    add_original("facts.conclusion_no_new_untraced_facts",
+        bool(conclusion) and not conclusion_claims and
+        conclusion_used.issubset(other_used|source_ids),
+        {"new_untraced_claims":conclusion_claims,
+         "conclusion_refs":sorted(conclusion_used),
+         "previously_traced_ids":sorted(other_used)})
+    # The SOURCE owner froze the exact type and fact association BEFORE
+    # writing. No editorial article-type or source decision is made here.
+    type_binding=(source_row.get("portal_rulebook_id_after_research")
+                  ==rulebook.get("typ_id") and
+                  source_row.get("original_five_fields")==
+                      article.get("original_five_fields"))
+    add_original("facts.referenced_fact_type_allowed",
+        type_binding and bool(source_ids) and
+        selected_ids.issubset(source_ids),
+        {"selected_original_type":valid_type,
+         "same_source_owner_book":type_binding,
+         "fact_ids":sorted(selected_ids)})
+    # No supplier/brand option citation is claimed by these official
+    # authority evidence rows. If a source ever asserts a product-option
+    # label, it must be separately bound by the SAME source owner.
+    labelled_options=re.findall(r'\bdata-source-option="([^"]+)"',body)
+    official_names=[
+        name for name in re.findall(r'data-source-title="([^"]+)"',body)
+        if name.strip()]
+    add_original("facts.source_label_option_match",
+        not labelled_options and bool(official_names) and
+        all(name in ("Polizeiliche Kriminalprävention",
+                     "Bayerisches Landesamt für Datenschutzaufsicht")
+            for name in official_names),
+        {"option_specific_source_labels":labelled_options,
+         "existing_source_titles":sorted(set(official_names)),
+         "source_options_not_claimed":not bool(labelled_options)})
+
     add_original("type.metadata_schema",not meta_find,
         {"issues":meta_find,"type":valid_type})
     add_original("structure.faq_direct_answer",
