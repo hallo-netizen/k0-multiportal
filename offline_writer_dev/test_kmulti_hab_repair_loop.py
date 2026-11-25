@@ -27,22 +27,21 @@ class SameAuthorOwnerRepairLoop(unittest.TestCase):
             copy.deepcopy(SOURCES),registry_path=REGISTRY,repair_author=repair,
             max_retries=max_retries)
 
-    def test_real_three_drafts_fail_then_existing_three_corrected_drafts_pass(self):
+    def test_real_repair_loop_returns_new_source_and_table_failures_to_same_author(self):
         received=[]
         def author(current,error,attempt):
             received.append((error,attempt))
             return copy.deepcopy(REPAIRED)
-        result=self.run_loop(author)
-        self.assertEqual(result['repair_attempts'],1)
-        self.assertEqual(result['checked_original_article_count'],3)
-        self.assertEqual(received[0][1],1)
+        with self.assertRaisesRegex(AuthoringBlocked,
+                'KMULTI_AUTHOR_REPAIR_NOT_PROVIDED'):
+            self.run_loop(author)
+        self.assertEqual(len(received),2)
         self.assertIn('HAB_EDITORIAL_MERKSATZ_REQUIRED',received[0][0])
-        self.assertEqual([a['original_five_fields'] for a in result['repaired_draft']['articles']],
-                         ORIGINAL['k0_intake']['items'])
-        self.assertFalse(result['full_quality_approval'])
-        self.assertFalse(result['independent_fact_approval'])
-        self.assertFalse(result['word_press_import_created'])
-        self.assertFalse(result['publish_allowed'])
+        self.assertIn('HAB_ORIGINAL_HARD_SUBSET_FAILED',received[1][0])
+        self.assertIn('facts.trace_required_blocks',received[1][0])
+        self.assertIn('table.optional_decision_documented',received[1][0])
+        self.assertEqual(received[1][1],2)
+        self.assertFalse(REPAIRED['publish_allowed'])
 
     def test_real_draft_cannot_approve_itself_without_author_repair(self):
         with self.assertRaisesRegex(AuthoringBlocked,'KMULTI_AUTHOR_REPAIR_NOT_PROVIDED'):
