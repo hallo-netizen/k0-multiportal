@@ -202,10 +202,13 @@ class HabOriginalTwoPhaseQualityContractTests(unittest.TestCase):
                      else "HAB_RATGEBER")
             catalog=self.book["books"][book_id][
                 "grundregeln_original_unveraendert"]["regelkatalog_vollkopie"]["rules"]
-            deferred={rule["id"] for rule in catalog if
+            original_wordpress={rule["id"] for rule in catalog if
                       rule["owner"]=="wordpress_verify_adapter" or
                       rule["check_stage"]=="WORDPRESS_VERIFY"}
-            self.assertEqual(len(deferred),5)
+            self.assertEqual(len(original_wordpress),5)
+            deferred=original_wordpress|{
+                "endstempel.signature","integrity.internal_marker_bound"}
+            self.assertEqual(len(deferred),7)
             digest=digest_bytes(raw["html"])
             items.append({
                 "article_id":raw["article_id"],
@@ -242,6 +245,8 @@ class HabOriginalTwoPhaseQualityContractTests(unittest.TestCase):
         self.assertEqual(receipt["status"],
            "PRE_WORDPRESS_QA_BOUND_POST_IMPORT_VERIFICATION_PENDING")
         self.assertEqual(len(receipt["deferred_wordpress_rule_ids"]),5)
+        self.assertEqual(set(receipt["deferred_original_finalization_rule_ids"]),{
+            "endstempel.signature","integrity.internal_marker_bound"})
         draft=release(self.source,self.draft,self.evidence,self.book,None,"")
         self.assertEqual(draft["contract"],IMPORT_CONTRACT)
         self.assertEqual(len(draft["articles"]),3)
@@ -264,6 +269,15 @@ class HabOriginalTwoPhaseQualityContractTests(unittest.TestCase):
         with self.assertRaisesRegex(KMultiBlocked,
                                     "ORIGINAL_QA_QUALITY_BINDING_HASH_OR_IDENTITY_INVALID"):
             quality_payload(self.source,self.draft,altered,self.book)
+
+    def test_draft_cannot_fake_original_end_signature(self):
+        fake=copy.deepcopy(self.evidence)
+        row=next(x for x in fake["items"][0]["rules"]["results"]
+                 if x["rule_id"]=="endstempel.signature")
+        row["status"]="PASS"
+        with self.assertRaisesRegex(KMultiBlocked,
+                                    "POST_WORDPRESS_CHECK_PREMATURELY_DECIDED"):
+            quality_payload(self.source,self.draft,fake,self.book)
 
     def test_all_non_wordpress_hard_rules_still_mandatory(self):
         broken=copy.deepcopy(self.evidence)
