@@ -135,7 +135,11 @@ jobs:
             git config user.name 'kmulti-original-author-handoff'
             git config user.email 'actions@users.noreply.github.com'
             git commit -m "K-Multi: persist original chat author tasks and research for current batch"
-            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+            if ! git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+                # Transport retry only; never repeat original QA.
+                git pull --rebase origin "${GITHUB_REF_NAME}"
+                git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+              fi
           fi
           echo "Original author handoff: kmulti_author_jobs/${SOURCE_HASH}.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Resume only when the ChatGPT manuscript for this batch exists
@@ -286,7 +290,11 @@ jobs:
               git config user.name 'kmulti-original-author'
               git config user.email 'actions@users.noreply.github.com'
               git commit -m "K-Multi: return same original author repair request"
-              git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+              if ! git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+                # Transport retry only; never repeat original QA.
+                git pull --rebase origin "${GITHUB_REF_NAME}"
+                git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+              fi
             fi
             echo "author_ready=false" >> "$GITHUB_OUTPUT"
             echo "WAITING_FOR_CHAT_AUTHOR_REVISION: kmulti_author_repairs/${SOURCE_HASH}.json" >> "$GITHUB_STEP_SUMMARY"
@@ -368,7 +376,11 @@ jobs:
               git config user.name 'kmulti-original-author'
               git config user.email 'actions@users.noreply.github.com'
               git commit -m "K-Multi: language correction returned to same chat author"
-              git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+              if ! git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+                # Transport retry only; never repeat original QA.
+                git pull --rebase origin "${GITHUB_REF_NAME}"
+                git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+              fi
             fi
             echo "language_ready=false" >> "$GITHUB_OUTPUT"
             echo "WAITING_FOR_CHAT_AUTHOR_LANGUAGE_REWRITE: kmulti_author_repairs/${SOURCE_HASH}.json" >> "$GITHUB_STEP_SUMMARY"
@@ -579,7 +591,11 @@ jobs:
               git config user.name 'kmulti-original-qa-owner'
               git config user.email 'actions@users.noreply.github.com'
               git commit -m "K-Multi: persist existing QA owner's repair handback"
-              git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+              if ! git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+                # Transport retry only; never repeat original QA.
+                git pull --rebase origin "${GITHUB_REF_NAME}"
+                git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+              fi
             fi
             echo "qa_ready=false" >> "$GITHUB_OUTPUT"
             echo "WAITING_FOR_ORIGINAL_QA_OWNER: kmulti_qa_owner_repairs/${SOURCE_HASH}.json; no false WordPress file." >> "$GITHUB_STEP_SUMMARY"
