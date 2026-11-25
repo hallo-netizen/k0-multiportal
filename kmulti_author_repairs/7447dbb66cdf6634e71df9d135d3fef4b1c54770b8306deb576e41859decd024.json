@@ -1,14 +1,21 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "7447dbb66cdf6634e71df9d135d3fef4b1c54770b8306deb576e41859decd024",
   "original_article_ids": [
     "article:986546ca9629376bbb59ecbd",
     "article:d8eb289e16d7ae816166fceb",
     "article:0b5e5ad0a9fd0fc544a7b374"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:d8eb289e16d7ae816166fceb\",\"plan_slot\":\"37319b8075c714e5a70952bfb5c0cee67ba05c7af6b7b9734852b5d6801d27e2\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:0b5e5ad0a9fd0fc544a7b374",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "hone verfügbar ist. Bei vernetzten Anlagen gehört außerdem eine verschlüsselte Datenübertragung zur Auswahl."
+    }
+  ],
   "publish_allowed": false
 }
