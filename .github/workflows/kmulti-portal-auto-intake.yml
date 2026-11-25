@@ -10,7 +10,7 @@ on:
       - 'kmulti_qa_certificates/*.json'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: kmulti-single-input-test
   cancel-in-progress: false
