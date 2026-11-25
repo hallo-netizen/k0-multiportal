@@ -183,7 +183,7 @@ class HabOriginalTwoPhaseQualityContractTests(unittest.TestCase):
         root=ROOT.parents[1]
         h="7447dbb66cdf6634e71df9d135d3fef4b1c54770b8306deb576e41859decd024"
         self.source=json.loads((root/"kmulti_inbox"/
-            "20261121-hab-3-current-original-upload-1940.json").read_text())
+            "20261124-hab-kameras-drei-aktuelle-wordpress-datei.json").read_text())
         self.book=json.loads((root/"kmulti_approved_rulebooks"/(h+".json")).read_text())
         originals=json.loads((root/"kmulti_author_drafts"/(h+".json")).read_text())
         linked=self.source["word_press_order_receipt"]["items"]
