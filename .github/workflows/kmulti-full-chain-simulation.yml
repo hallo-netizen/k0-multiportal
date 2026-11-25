@@ -159,13 +159,14 @@ jobs:
           fi
       - name: Existing Hab author accepts current-batch manuscript, never a fixed example
         if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
+        id: author_owner
         run: |
           set -euo pipefail
           python - <<'PY'
           import json,hashlib,re,sys,os
           from pathlib import Path
           sys.path.insert(0,'offline_writer_dev')
-          from kmulti_authoring_station import author_preflight_with_repair
+          from kmulti_authoring_station import author_preflight_with_repair, AuthoringBlocked
           root=Path('.')
           package=json.loads((root/os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
           receipt_path=root/'KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json'
@@ -243,18 +244,20 @@ jobs:
                   'attempt':attempt,'publish_allowed':False}
               (root/'KMULTI_SAME_AUTHOR_REWRITE_REQUEST_NOT_IMPORT.json').write_text(
                   json.dumps(request,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-              revised=root/'offline_writer_dev/portal_auto/hab_current/KMULTI_SAME_AUTHOR_REVISION.json'
-              if not revised.is_file():
-                  # The original author must actually submit a changed draft.
-                  # Never pretend an unchanged article was repaired by retrying it.
-                  return None
-              candidate=json.loads(revised.read_text(encoding='utf-8'))
-              # The one ORIGINAL writer repair owner checks identity on retry.
-              return candidate
-          cycle=author_preflight_with_repair(
-              package,draft,receipt,
-              registry_path=root/'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json',
-              repair_author=same_existing_author,max_retries=3)
+              # A real revision is supplied via the same original author draft
+              # on a subsequent owner submission, never from a static fixture.
+              return None
+          try:
+              cycle=author_preflight_with_repair(
+                  package,draft,receipt,
+                  registry_path=root/'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json',
+                  repair_author=same_existing_author,max_retries=3)
+          except AuthoringBlocked as problem:
+              if (str(problem) != 'KMULTI_AUTHOR_REPAIR_NOT_PROVIDED'
+                      or not (root/'KMULTI_SAME_AUTHOR_REWRITE_REQUEST_NOT_IMPORT.json').is_file()):
+                  raise
+              print('KMULTI_WAITING_FOR_SAME_CHAT_AUTHOR_REWRITE')
+              sys.exit(0)
           report=cycle['preflight']
           draft=cycle['repaired_draft']
           draft_path.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -269,13 +272,35 @@ jobs:
             'real_automated_writer_executed':False,
             'full_qa':False,'real_wp_import_created':False},ensure_ascii=False))
           PY
+          SOURCE_HASH=$(python - <<'PY'
+          import json,os
+          from pathlib import Path
+          print(json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))['k0_intake']['batch_sha256'])
+          PY
+          )
+          if [ -s KMULTI_SAME_AUTHOR_REWRITE_REQUEST_NOT_IMPORT.json ]; then
+            mkdir -p kmulti_author_repairs
+            cp KMULTI_SAME_AUTHOR_REWRITE_REQUEST_NOT_IMPORT.json "kmulti_author_repairs/${SOURCE_HASH}.json"
+            git add -- "kmulti_author_repairs/${SOURCE_HASH}.json"
+            if ! git diff --cached --quiet; then
+              git config user.name 'kmulti-original-author'
+              git config user.email 'actions@users.noreply.github.com'
+              git commit -m "K-Multi: return same original author repair request"
+              git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+            fi
+            echo "author_ready=false" >> "$GITHUB_OUTPUT"
+            echo "WAITING_FOR_CHAT_AUTHOR_REVISION: kmulti_author_repairs/${SOURCE_HASH}.json" >> "$GITHUB_STEP_SUMMARY"
+          else
+            test -s KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json
+            echo "author_ready=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-java@v4
-        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true' && steps.author_owner.outputs.author_ready == 'true'
         with:
           distribution: temurin
           java-version: '17'
       - name: Fetch verified original LanguageTool 6.8 for the three current camera manuscripts
-        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true' && steps.author_owner.outputs.author_ready == 'true'
         run: |
           set -euo pipefail
           mkdir -p /tmp/kmulti-camera-lt68
@@ -286,7 +311,8 @@ jobs:
           unzip -q /tmp/kmulti-camera-lt68/LanguageTool-6.8.zip -d /tmp/kmulti-camera-lt68
           echo '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8  /tmp/kmulti-camera-lt68/LanguageTool-6.8/languagetool-commandline.jar' | sha256sum -c -
       - name: Check genuine LanguageTool 6.8 on exact three current Hab camera HTML files
-        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true' && steps.author_owner.outputs.author_ready == 'true'
+        id: language_owner
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -326,10 +352,31 @@ jobs:
                   'findings':issues, 'publish_allowed':False}
               Path('KMULTI_SAME_AUTHOR_REWRITE_REQUEST_NOT_IMPORT.json').write_text(
                   json.dumps(rewrite,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-              raise SystemExit('CURRENT_HAB_CAMERA_LANGUAGE_FINDINGS_RETURNED_TO_ORIGINAL_AUTHOR')
+              print('CURRENT_HAB_CAMERA_LANGUAGE_FINDINGS_RETURNED_TO_ORIGINAL_AUTHOR')
           PY
+          if [ -s KMULTI_SAME_AUTHOR_REWRITE_REQUEST_NOT_IMPORT.json ]; then
+            SOURCE_HASH=$(python - <<'PY'
+          import json
+          from pathlib import Path
+          print(json.loads(Path('KMULTI_SAME_AUTHOR_REWRITE_REQUEST_NOT_IMPORT.json').read_text())['source_batch_sha256'])
+          PY
+            )
+            mkdir -p kmulti_author_repairs
+            cp KMULTI_SAME_AUTHOR_REWRITE_REQUEST_NOT_IMPORT.json "kmulti_author_repairs/${SOURCE_HASH}.json"
+            git add -- "kmulti_author_repairs/${SOURCE_HASH}.json"
+            if ! git diff --cached --quiet; then
+              git config user.name 'kmulti-original-author'
+              git config user.email 'actions@users.noreply.github.com'
+              git commit -m "K-Multi: language correction returned to same chat author"
+              git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+            fi
+            echo "language_ready=false" >> "$GITHUB_OUTPUT"
+            echo "WAITING_FOR_CHAT_AUTHOR_LANGUAGE_REWRITE: kmulti_author_repairs/${SOURCE_HASH}.json" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "language_ready=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Bind independent REAL LT68 result into ORIGINAL Hab 110-rule ledger, only once
-        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true' && steps.author_owner.outputs.author_ready == 'true' && steps.language_owner.outputs.language_ready == 'true'
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -352,7 +399,7 @@ jobs:
               'word_press_import_created':False},ensure_ascii=False))
           PY
       - name: Complete existing K-Multi QA-owner handoff from actual research, author and LT receipts
-        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true' && steps.author_owner.outputs.author_ready == 'true' && steps.language_owner.outputs.language_ready == 'true'
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -455,6 +502,9 @@ jobs:
              'legacy_k0_called':False}
           (root/'KMULTI_ORIGINAL_QA_OWNER_REPAIR_REQUEST_NOT_IMPORT.json').write_text(
               json.dumps(repair,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          dest=root/'kmulti_qa_owner_repairs'/(sha+'.json')
+          dest.parent.mkdir(exist_ok=True)
+          dest.write_text(json.dumps(repair,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(json.dumps({'status':'ORIGINAL_QA_HANDOFF_ATTACHED_NOT_RELEASED',
              'articles':len(rows),
              'checked_all_original_rule_ids_once':all(len(r['rules']['results'])==117 for r in rows),
@@ -462,6 +512,20 @@ jobs:
              'external_semantic_approval':False,'certificate_generated':False,
              'word_press_import_created':False},ensure_ascii=False))
           PY
+          SOURCE_HASH=$(python - <<'PY'
+          import json,os
+          from pathlib import Path
+          print(json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))['k0_intake']['batch_sha256'])
+          PY
+          )
+          git add -- "kmulti_qa_owner_repairs/${SOURCE_HASH}.json"
+          if ! git diff --cached --quiet; then
+            git config user.name 'kmulti-original-qa-owner'
+            git config user.email 'actions@users.noreply.github.com'
+            git commit -m "K-Multi: persist existing QA owner's repair handback"
+            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          fi
+          echo "Existing QA owner return saved: kmulti_qa_owner_repairs/${SOURCE_HASH}.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -494,7 +558,7 @@ jobs:
           retention-days: 7
 
       - name: Invoke EXISTING K-Multi final owner for the current WordPress batch
-        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true' && steps.author_owner.outputs.author_ready == 'true' && steps.language_owner.outputs.language_ready == 'true'
         run: |
           set -euo pipefail
           SOURCE_HASH=$(python - <<'PY'
@@ -513,7 +577,7 @@ jobs:
             --output KMULTI_WORDPRESS_IMPORT.json
           test -s KMULTI_WORDPRESS_IMPORT.json
       - uses: actions/upload-artifact@v4
-        if: success() && steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
+        if: success() && steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true' && steps.author_owner.outputs.author_ready == 'true' && steps.language_owner.outputs.language_ready == 'true'
         with:
           name: KMulti-VERIFIED-REAL-WordPress-ONEFILE
           path: KMULTI_WORDPRESS_IMPORT.json
