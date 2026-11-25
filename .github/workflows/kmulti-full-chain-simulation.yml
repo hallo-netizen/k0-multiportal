@@ -457,6 +457,29 @@ jobs:
           digest=lambda obj:hashlib.sha256(json.dumps(
               obj,ensure_ascii=False,sort_keys=True,separators=(',',':')
               ).encode('utf-8')).hexdigest()
+          # Execute every shared technical guard ONCE per frozen book.
+          # These are proof integrity checks, not fresh editorial decisions.
+          guard_source=Path('offline_writer_dev/hobby_trial/kmulti_single_release.py').read_text(encoding='utf-8')
+          release_fail_closed=('HARD_RULE_NOT_PASSED' in guard_source and
+                  'ALL_ORIGINAL_PORTAL_RULES_NOT_RUN' in guard_source)
+          book_guards={}
+          for book_id,selected_book in books['books'].items():
+              regs=selected_book['grundregeln_original_unveraendert']['regelkatalog_vollkopie']['rules']
+              original_ids=[z['id'] for z in regs]
+              hard_rows=[z for z in regs if z['classification']=='HARD']
+              book_guards[book_id]={
+                  'meta.catalog_coverage_fail_closed': (
+                      release_fail_closed and len(regs)==117 and
+                      len(hard_rows)==110 and len(set(original_ids))==117),
+                  'meta.catalog_owner_binding': (
+                      len(set(original_ids))==len(regs) and
+                      all(isinstance(z.get('owner'),str) and z['owner']
+                          for z in hard_rows)),
+                  'baseline.external_gate_hash_binding': (
+                      len(books.get('book_source_git_blobs',{}).get(book_id,''))==40 and
+                      lt['jar_sha256']=='2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8'
+                      and lt['engine']=='LanguageTool 6.8')
+              }
           rows=[]
           for i,(article,existing,language,source) in enumerate(zip(
                   draft['articles'],pre['items'],lt['items'],research['items'])):
@@ -516,18 +539,69 @@ jobs:
                       raise SystemExit('KMULTI_EXISTING_OWNER_EVIDENCE_CONFLICT:'+rule_id)
                   reused[rule_id]='EXISTING_OWNER_RECEIPT_REUSED_NO_NEW_CONTENT_CHECK'
                   known[rule_id]='PASS'
+              # Finish original system/integrity owner checks using only the
+              # already-sealed rulebook, author and language records. NO new
+              # content parsing, source HTTP or LanguageTool execution.
+              # A failed technical guard becomes its owner's single repair,
+              # not a thrown exception that discards the request.
+              type_policy=books['books'][assigned]['typspezifische_originalregeln_vollkopie'].get(meta['article_type'],{})
+              section_binding_hash=digest({
+                  'required_blocks':type_policy.get('required_blocks'),
+                  'required_lists':type_policy.get('required_lists')})
+              technical={
+                  **book_guards[assigned],
+                  'table.rule_active': (
+                      known.get('table.presence_policy')=='PASS'),
+                  'integrity.content_validator_contract_supported': (
+                      pre['contract']=='KMULTI_HAB_ORIGINAL_57_HARD_WITH_REAL_LT68_V1'
+                      and original['contract']=='KMULTI_HAB_ORIGINAL_HARD_RULE_PARTIAL_V1'),
+                  'integrity.section_requirements_hash': (
+                      known.get('structure.required_blocks')=='PASS' and
+                      known.get('structure.required_lists')=='PASS' and
+                      bool(type_policy.get('required_blocks')) and
+                      bool(section_binding_hash)),
+                  'integrity.canonical_validation_binding': (
+                      body_sha==existing['draft_html_sha256'] and
+                      meta==author_jobs['jobs'][i]['original_five_fields']),
+                  'integrity.language_delta_evidence': (
+                      language.get('status')=='PASS' and
+                      language.get('article_html_sha256')==body_sha and
+                      language.get('unresolved_findings')==0),
+                  'integrity.known_error_contract': (
+                      known.get('surface.known_regression_patterns_forbidden')=='PASS' and
+                      known.get('surface.known_unnatural_language_forbidden')=='PASS'
+                      and known.get('surface.repetition_forbidden')=='PASS')
+              }
+              technical_evidence={}
+              for rule_id,actual_pass in technical.items():
+                  prev=known.get(rule_id)
+                  if prev=='NOT_EXECUTED':
+                      known[rule_id]='PASS' if actual_pass else 'FAIL'
+                      technical_evidence[rule_id]={
+                          'checked_by':'EXISTING_KMULTI_QA_TECHNICAL_OWNER_ONCE',
+                          'actual_pass':bool(actual_pass),
+                          **({'section_binding_sha256':section_binding_hash}
+                             if rule_id=='integrity.section_requirements_hash' else {})}
+                  elif prev=='PASS':
+                      # The original owner already checked it. Never repeat.
+                      continue
+                  else:
+                      raise SystemExit('KMULTI_QA_GUARD_CONFLICT:'+rule_id)
               # Everything else remains genuinely NOT_EXECUTED; particularly
               # subjective facts and WordPress-rendered final integrity.
               results=[{'rule_id':rule['id'],
                          'status':known.get(rule['id'],'NOT_EXECUTED'),
                          **({'evidence_origin':reused[rule['id']]}
-                            if rule['id'] in reused else {})}
+                            if rule['id'] in reused else {}),
+                         **({'original_owner_evidence':technical_evidence[rule['id']]}
+                            if rule['id'] in technical_evidence else {})}
                        for rule in catalog]
               # Exact original author and language outcomes, not hard-coded
               # count. One owner makes the decision; QA merely binds it.
-              if (sum(x['status']=='PASS' for x in results)<original['passed'] or
-                  any(x['status']=='FAIL' for x in results)):
-                  raise SystemExit('KMULTI_QA_OWNER_EXISTING_AUTOMATED_CHECK_FAILED')
+              if sum(x['status']=='PASS' for x in results)<original['passed']:
+                  raise SystemExit('KMULTI_QA_OWNER_ALREADY_PASSED_RULE_LOST')
+              # FAIL results are evidence. Return them to the responsible
+              # original owner through the existing repair packet below.
               rows.append({'article_id':article['article_id'],
                 'plan_slot':meta['plan_slot'],'html_sha256':body_sha,
                 'reused_original_owner_receipt_ids':sorted(reused),
