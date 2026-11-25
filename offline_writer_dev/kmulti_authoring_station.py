@@ -97,7 +97,7 @@ def inspect_hab_editorial_style(article_html, *, require_merksatz=False):
 
 
 
-def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_blocks, required_lists):
+def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_blocks, required_lists, wp_category_readback):
     """Run precisely named, actually measurable Hab HARD rules in EXISTING author owner.
 
     Never treat the remaining unexecuted 110-catalog entries as PASS. Source
@@ -713,6 +713,58 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
         not placement_bad and len(links)==len(link_roles)==3,
         {"misplaced_roles":placement_bad,"actual_blocks":link_sections})
 
+
+    # Actual WordPress category *readback*, not a newly selected destination.
+    # The original writer owns exact link text, href and role binding ONCE.
+    # This is a snapshot check, not a claim that live WP HTTP was fetched now.
+    wp_terms={c["slug"]:c for c in wp_category_readback["categories"]}
+    parsed_links=[]
+    for link in links:
+        raw=link.group(0)
+        href_match=re.search(r'\bhref="([^"]+)"',raw)
+        role_match=re.search(r'\bdata-kmulti-link-role="([^"]+)"',raw)
+        target=re.fullmatch(r'/category/([^/]+)/',href_match.group(1)) if href_match else None
+        slug=target.group(1) if target else None
+        bound=wp_terms.get(slug)
+        label=htmllib.unescape(text_only(link.group(2)))
+        parsed_links.append({"role":role_match.group(1) if role_match else None,
+                             "slug":slug,"text":label,
+                             "wp_id":bound["term_id"] if bound else None,
+                             "canonical_label":bound["name"] if bound else None,
+                             "exact":bool(bound) and label==bound["name"]})
+    exact_pairs=(len(parsed_links)==3 and
+                  all(x["exact"] for x in parsed_links))
+    recorded_roles=set(wp_category_readback.get("roles",[
+        "parent_category","semantic_related","further_information"]))
+    roles_bound=(len(parsed_links)==3 and
+        {x["role"] for x in parsed_links}==recorded_roles and
+        all(x["wp_id"] is not None for x in parsed_links))
+    parent=[x for x in parsed_links if x["role"]=="parent_category"]
+    assignment_slug=article["original_five_fields"]["category"]
+    original_wp_category_bound=(len(parent)==1 and
+        parent[0]["slug"]==assignment_slug and
+        assignment_slug in wp_terms and
+        wp_terms[assignment_slug]["term_id"]>=1)
+    original_topic_mapping=(
+        wp_category_readback.get("article_type_not_decided_by_category") is True and
+        original_wp_category_bound)
+    add_original("links.bound_pairs_exact",exact_pairs,
+        {"original_wp_readback_categories":parsed_links,
+         "names_must_equal_original_wordpress_names":True})
+    add_original("links.registry_active",
+        roles_bound and all(x["slug"] in wp_terms for x in parsed_links),
+        {"frozen_original_snapshot_sha256":wp_category_readback["source_snapshot_sha256"],
+         "source_batch_id":wp_category_readback["source_batch_id"],
+         "historical_wp_term_ids":[x["wp_id"] for x in parsed_links],
+         "no_fresh_live_http_verified":True})
+    add_original("links.runtime_roles_bound",roles_bound,
+        {"original_roles":sorted(recorded_roles),
+         "observed_roles":sorted(x["role"] or "" for x in parsed_links)})
+    add_original("wordpress.semantic_category_binding",original_topic_mapping,
+        {"original_category_slug":assignment_slug,
+         "original_wordpress_term_id":wp_terms.get(assignment_slug,{}).get("term_id"),
+         "type_not_redecided":True})
+
     if not set(actual_hard).issubset({x["id"] for x in hard}):
         raise AuthoringBlocked("HAB_HARD_SUBSET_RULE_ID_NOT_IN_ORIGINAL_CATALOG")
     ledger = [{"id":r["id"], "owner":r["owner"],
@@ -1133,6 +1185,19 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
             if self.skip==0:self.words.append(v)
         def total(self):return len(' '.join(self.words).split())
 
+    # Original WordPress category readback is already frozen and approved
+    # upstream. Reuse it ONCE for the entire original author batch; never
+    # query WordPress again or make new category/type decisions.
+    readback=json.loads((BINDINGS/'HAB_FROZEN_WP_CATEGORY_READBACK.json').read_text(encoding='utf-8'))
+    if (readback.get('contract')!='KMULTI_HAB_FROZEN_WORDPRESS_CATEGORIES_V1'
+            or readback.get('source_snapshot_complete') is not True
+            or readback.get('read_only') is not True
+            or readback.get('live_http_reverified') is not False
+            or readback.get('source_snapshot_sha256')!='4495e32b8ca3d1c75f9f08adef51f4eae5162617654734dccde80f3daa272f4f'
+            or len(readback.get('categories',[]))!=3
+            or len(set(c['slug'] for c in readback['categories']))!=3
+            or len(set(c['term_id'] for c in readback['categories']))!=3):
+        raise AuthoringBlocked('HAB_FROZEN_WORDPRESS_CATEGORY_SOURCE_RECEIPT_INVALID')
     status=[]
     original_author_rule_repairs=[]
     for i,(row,worker,source_row) in enumerate(zip(rows,workers['workers'],original_receipts)):
@@ -1232,7 +1297,7 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
             raise AuthoringBlocked('HAB_HARD_RULEBOOK_ID_DRIFT:'+str(i))
         actual_hard=inspect_hab_original_hard_subset(
             row,source_row,rulebook=rulebook,required_blocks=required_blocks,
-            required_lists=required_lists)
+            required_lists=required_lists,wp_category_readback=readback)
         # The original author is the ONE repair owner. Accumulate ALL article
         # issues from the SAME content pass before requesting one correction.
         if enforce_hab_hard_subset and actual_hard['failed']>0:
