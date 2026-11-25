@@ -175,4 +175,96 @@ class IndependentOneFileReleaseTests(unittest.TestCase):
         e=copy.deepcopy(self.evidence);e['items'].pop()
         self.assert_block('QUALITY_ITEM_COUNT_MISMATCH',evidence=e)
 
+
+class HabOriginalTwoPhaseQualityContractTests(unittest.TestCase):
+    """HYPOTHETICAL receipts prove stage ordering; never certify real Hab text."""
+
+    def setUp(self):
+        root=ROOT.parents[1]
+        h="7447dbb66cdf6634e71df9d135d3fef4b1c54770b8306deb576e41859decd024"
+        self.source=json.loads((root/"kmulti_inbox"/
+            "20261121-hab-3-current-original-upload-1940.json").read_text())
+        self.book=json.loads((root/"kmulti_approved_rulebooks"/(h+".json")).read_text())
+        originals=json.loads((root/"kmulti_author_drafts"/(h+".json")).read_text())
+        linked=self.source["word_press_order_receipt"]["items"]
+        self.draft={"articles":[{
+            "article_id":receipt["article_id"],
+            "original_five_fields":raw["original_five_fields"],
+            "html":raw["html_template_with_source_trace_placeholders"]
+            } for raw,receipt in zip(originals["articles"],linked)]}
+        # An explicitly simulated FUTURE full source/editorial approval is
+        # needed to exercise only the original release contract; it does not
+        # exist for these articles in production.
+        items=[]
+        for original,raw in zip(self.source["k0_intake"]["items"],
+                                self.draft["articles"]):
+            book_id=("HAB_VERGLEICH" if original["article_type"]=="Vergleich"
+                     else "HAB_RATGEBER")
+            catalog=self.book["books"][book_id][
+                "grundregeln_original_unveraendert"]["regelkatalog_vollkopie"]["rules"]
+            deferred={rule["id"] for rule in catalog if
+                      rule["owner"]=="wordpress_verify_adapter" or
+                      rule["check_stage"]=="WORDPRESS_VERIFY"}
+            self.assertEqual(len(deferred),5)
+            digest=digest_bytes(raw["html"])
+            items.append({
+                "article_id":raw["article_id"],
+                "plan_slot":original["plan_slot"],
+                "html_sha256":digest,
+                "research":{"status":"PASS","sources_verified":True,
+                            "claims_traced":True,"article_html_sha256":digest},
+                "language":{"status":"PASS","engine":"LanguageTool 6.8",
+                            "jar_sha256":LT68_JAR_SHA,
+                            "unresolved_findings":0,"article_html_sha256":digest},
+                "rules":{
+                    "status":"READY_FOR_WORDPRESS_DRAFT_VERIFY",
+                    "article_html_sha256":digest,
+                    "results":[{"rule_id":rule["id"],"status":
+                          ("NOT_EXECUTED" if rule["id"] in deferred else "PASS")}
+                          for rule in catalog]},
+                "authoring_approved":True})
+        self.evidence={
+            "contract":"KMULTI_HAB_FULL_QA_EVIDENCE_V1",
+            "source_batch_sha256":self.source["k0_intake"]["batch_sha256"],
+            "rulebook_sha256":sha(self.book),"items":items}
+
+    def test_real_owner_contract_defers_only_five_post_wordpress_rules(self):
+        receipt=quality_payload(self.source,self.draft,self.evidence,self.book)
+        self.assertEqual(receipt["status"],
+           "PRE_WORDPRESS_QA_BOUND_POST_IMPORT_VERIFICATION_PENDING")
+        self.assertEqual(len(receipt["deferred_wordpress_rule_ids"]),5)
+        draft=release(self.source,self.draft,self.evidence,self.book,None,"")
+        self.assertEqual(draft["contract"],IMPORT_CONTRACT)
+        self.assertEqual(len(draft["articles"]),3)
+        self.assertFalse(draft["publish_allowed"])
+        for original,export in zip(self.source["k0_intake"]["items"],
+                                   draft["articles"]):
+            self.assertEqual(export["plan_slot"],original["plan_slot"])
+            self.assertEqual(export["category"],original["category"])
+
+    def test_all_non_wordpress_hard_rules_still_mandatory(self):
+        broken=copy.deepcopy(self.evidence)
+        entry=next(x for x in broken["items"][0]["rules"]["results"]
+                   if x["rule_id"]=="facts.trace_binding")
+        entry["status"]="NOT_EXECUTED"
+        with self.assertRaisesRegex(KMultiBlocked,
+                                    "HARD_PRE_WORDPRESS_RULE_NOT_PASSED"):
+            quality_payload(self.source,self.draft,broken,self.book)
+
+    def test_post_wordpress_verification_never_faked_pre_import(self):
+        broken=copy.deepcopy(self.evidence)
+        entry=next(x for x in broken["items"][0]["rules"]["results"]
+                   if x["rule_id"]=="wordpress.rendered_h1_integrity")
+        entry["status"]="PASS"
+        with self.assertRaisesRegex(KMultiBlocked,
+                                    "POST_WORDPRESS_CHECK_PREMATURELY_DECIDED"):
+            quality_payload(self.source,self.draft,broken,self.book)
+
+    def test_approving_post_wordpress_does_not_approve_missing_research(self):
+        broken=copy.deepcopy(self.evidence)
+        broken["items"][0]["research"]["status"]="UNAPPROVED"
+        with self.assertRaisesRegex(KMultiBlocked,
+                                    "EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED"):
+            quality_payload(self.source,self.draft,broken,self.book)
+
 if __name__=='__main__':unittest.main()
