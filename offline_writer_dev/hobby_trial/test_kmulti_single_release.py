@@ -223,6 +223,15 @@ class HabOriginalTwoPhaseQualityContractTests(unittest.TestCase):
                           ("NOT_EXECUTED" if rule["id"] in deferred else "PASS")}
                           for rule in catalog]},
                 "authoring_approved":True})
+            # This is deliberately simulated identity evidence ONLY, never
+            # a claim that the current articles have passed source QA.
+            quality={
+                "original_batch_sha256":self.source["k0_intake"]["batch_sha256"],
+                "article_id":raw["article_id"],
+                "original_five_fields":original,
+                "article_html_sha256":digest}
+            items[-1]["original_quality_binding"]=quality
+            items[-1]["original_quality_binding_sha256"]=sha(quality)
         self.evidence={
             "contract":"KMULTI_HAB_FULL_QA_EVIDENCE_V1",
             "source_batch_sha256":self.source["k0_intake"]["batch_sha256"],
@@ -241,6 +250,20 @@ class HabOriginalTwoPhaseQualityContractTests(unittest.TestCase):
                                    draft["articles"]):
             self.assertEqual(export["plan_slot"],original["plan_slot"])
             self.assertEqual(export["category"],original["category"])
+
+    def test_transport_rejects_tampered_original_quality_binding(self):
+        altered=copy.deepcopy(self.evidence)
+        altered["items"][0]["original_quality_binding"]["article_html_sha256"]="0"*64
+        with self.assertRaisesRegex(KMultiBlocked,
+                                    "ORIGINAL_QA_QUALITY_BINDING_HASH_OR_IDENTITY_INVALID"):
+            quality_payload(self.source,self.draft,altered,self.book)
+
+    def test_original_quality_binding_hash_required(self):
+        altered=copy.deepcopy(self.evidence)
+        altered["items"][0].pop("original_quality_binding_sha256")
+        with self.assertRaisesRegex(KMultiBlocked,
+                                    "ORIGINAL_QA_QUALITY_BINDING_HASH_OR_IDENTITY_INVALID"):
+            quality_payload(self.source,self.draft,altered,self.book)
 
     def test_all_non_wordpress_hard_rules_still_mandatory(self):
         broken=copy.deepcopy(self.evidence)
