@@ -233,6 +233,21 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
         byid={r['rule_id']:r.get('status') for r in results}
         if set(byid)!={r['id'] for r in rules}:
             deny('QA_RULE_IDS_NOT_CATALOG_IDENTICAL')
+        if is_hab:
+            # Original QA owner has already joined the identity proofs ONCE.
+            # Final output only checks its immutable binding hash, never
+            # re-examines article content or chooses categories again.
+            bound=qa.get('original_quality_binding')
+            bound_sha=qa.get('original_quality_binding_sha256')
+            if (not isinstance(bound,dict) or
+                not isinstance(bound_sha,str) or
+                not re.fullmatch('[0-9a-f]{64}',bound_sha) or
+                sha(bound)!=bound_sha or
+                bound.get('article_html_sha256')!=expected_html or
+                bound.get('article_id')!=expected_id or
+                bound.get('original_batch_sha256')!=batch['batch_sha256'] or
+                bound.get('original_five_fields')!=orig):
+                deny('ORIGINAL_QA_QUALITY_BINDING_HASH_OR_IDENTITY_INVALID')
         # Only HARD is a mandatory owner decision. TARGET and DESCRIPTIVE
         # belong to author guidance and may remain unexecuted or fail their
         # recommendation without blocking a verified WordPress export.
