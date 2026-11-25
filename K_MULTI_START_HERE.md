@@ -6,13 +6,13 @@
 - **ChatGPT im aktiven Chat recherchiert, schreibt und korrigiert. GitHub organisiert und prüft.** GitHub soll nicht eigenständig KI-Texte erzeugen und benötigt keinen Schreibmodell-API-Schlüssel. Der Original-K0 darf ausschließlich zum Verständnis gelesen werden: keine Kopie, kein Aufruf, keine Verbindung und keine Änderung.
 - **Eine Kette ohne Neustart des WordPress-Auftrags:** Originaldatei → dauerhaft gespeicherter Rechercheauftrag `kmulti_research_orders/<batch>.json` → Recherche des Chats unter `kmulti_research_requests/<batch>.json` → vorhandener Quellenbesitzer → dauerhaft gespeicherter Autorenauftrag `kmulti_author_jobs/<batch>.json` mit Originalbelegen → Manuskript/Korrektur durch Chat unter `kmulti_author_drafts/<batch>.json` → bestehende Autoren-/Sprach-/Gesamtprüf-/Freigabestation → exakt eine verifizierte WordPress-Datei im Chat.
 - Fehlende Chat-Eingaben sind **gespeicherte Arbeitsstände**, keine zu vertuschenden technischen Erfolgsbelege. Bereits getroffene Portal-/Titel-/Typ-/Kategorieentscheidungen bleiben unverändert; Originalartikel-IDs werden nicht neu entschieden. Fehler gehen ausschließlich an den vorhandenen zuständigen Bearbeiter zurück. Keine vorgetäuschten Reparaturen.
-- Die bestehende tatsächliche Abschlussfreigabe bleibt hart: **keine WordPress-Datei, solange vollständige QA und eine gültige vertrauenswürdige Freigabe fehlen**. Diese offenen Gesamtstations-Lücken dürfen nicht durch einzelne Regelkosmetik oder erfundene Prüfzertifikate überdeckt werden.
+- **K0-Gleichlauf ohne Doppelprüfung:** Nur die bestehenden tatsächlichen QA-Befunde aller zuständigen Stationen entscheiden, ob die WordPress-Datei geschrieben werden darf. Kein zusätzlicher Signierschlüssel, kein zusätzliches Zertifikat und kein zweiter Redaktionsprüfer. Fehlende oder negative Originalprüfergebnisse blockieren weiterhin. Reparaturen gehen an denselben Originalbearbeiter zurück.
 - **Abnahmekriterium ist ausschließlich der reale durchgehende Lauf mit echter WordPress-Datei** plus vollständigem Prüfbeleg. Bis dahin ehrlich `NICHT VOLLSTÄNDIG BETRIEBSBEREIT` melden, niemals nur eine grüne Einzelprüfung als Erfolg.
 
-**Echte Gesamtbelege vom 25.11.2026:**
+**Echte Gesamtbelege vom 25.11.2026 (vor Entfernung der zusätzlichen Signaturpflicht):**
 - [Echter Upload ohne Recherche: Auftrag dauerhaft gespeichert, Originalworkflow sauber `success` mit Forschungsrücklauf](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45586753412).
 - [Echter Forschungsrücklauf: vorhandene Recherche + Chat-Manuskripte angenommen, echte Sprachprüfung bestanden; Original-Endfreigabe verweigert mangels echtem QA-Zertifikat und Vertrauensschlüssel](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45586872768).
-- **Nicht erreicht:** vollständig ausgeführte eigene Hab-Gesamtqualitätsprüfung, echte unabhängige Signatur, verifizierte WordPress-Enddatei. Diese Restlücken sind nicht mit erledigtem Gesamtworkflow gleichzusetzen.
+- **Nicht erreicht:** vollständig ausgeführte eigene Hab-Gesamtqualitätsprüfung und verifizierte WordPress-Enddatei. Eine zusätzliche Signatur gehört nicht zum neuen Zielvertrag und wird nicht mehr verlangt. Die fehlenden echten Prüfergebnisse bleiben offen.
 
 ## Verbindlicher Chatbefehl
 
@@ -33,7 +33,7 @@ Nur EIN Befehl für Hab & Bewahr, Hobby Depot und Pferdeatelier. Die *angehängt
   - `hobby-depot.de` → `hobby_depot`
   - `pferde-atelier.de` → `pferdeatelier`
 - Alle fünf vorhandenen Auftragsfelder und alle ursprünglichen Artikelkennungen unverändert übergeben; beliebige positive Artikelanzahl.
-- Gemeinsame bestehende Faktenrecherche → **erst nach echtem Forschungsbeleg** das portaleigene Beitragsregelbuch → bestehende Schreib-/Reparaturstrecke → vollständige nachgewiesene Fach- und Sprachprüfung (LanguageTool 6.8) → geprüfte, signierte Abschlussfreigabe → genau **eine** WordPress-Entwurfs-JSON im Chat. Keine parallele Fachentscheidung, kein nachgelagerter Zweitprüfer.
+- Gemeinsame bestehende Faktenrecherche (einmalig, danach vorhandenen Beleg wiederverwenden) → **erst nach echtem Forschungsbeleg** das portaleigene Beitragsregelbuch → bestehende Schreib-/Reparaturstrecke → vollständige nachgewiesene Fach- und Sprachprüfung (LanguageTool 6.8) → reine Zusammenführung der vorhandenen erfolgreichen Prüfergebnisse durch die bestehende Abschlussstelle → genau **eine** WordPress-Entwurfs-JSON im Chat. Keine parallele Fachentscheidung, kein nachgelagerter Zweitprüfer.
 - Original-K0 niemals starten, beschreiben, verändern oder als Ersatz verwenden. Keine neuen WP-Plugins und keine automatischen Veröffentlichungen.
 
 ## Sichtbare Ausgabe — harte Grenze
