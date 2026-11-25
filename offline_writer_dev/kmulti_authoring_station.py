@@ -417,6 +417,194 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
         "heading.semantic_duplicate_forbidden":check(
             not similar_pairs,{"near_duplicate_pairs":similar_pairs}),
     }
+
+    # Complete the ALREADY-OWNED author-quality pass from the frozen Hab
+    # rulebook. Read manuscript/claim/section structure once; do not run any
+    # old engine or generate a second decision in the final WordPress owner.
+    # Rules needing live WordPress, independent source approval or final
+    # export evidence remain NOT_EXECUTED rather than receiving fake PASS.
+    type_rule=(rulebook["typspezifische_originalregeln_vollkopie"]
+               .get(valid_type) or {})
+    source_by_id={r["fact_id"]:r for r in claims}
+    trace_cfg=values["global"]["source_trace"]
+    trace_tags=list(re.finditer(
+        r'<span\b(?=[^>]*class="[^"]*ppm-source-trace\b)[^>]*>.*?</span>',
+        body,re.S|re.I))
+    trace_ids=set(refs)
+    source_ids=set(source_by_id)
+    invalid_ids=sorted(trace_ids-source_ids)
+    block_by_name=dict(section_rows)
+    if intro: block_by_name["intro"]=intro.group(1)
+    factual_blocks=type_rule.get("fact_trace_required_blocks",[])
+    missing_block_traces=[block for block in factual_blocks
+        if block not in block_by_name or
+        not re.search(r'<span\b[^>]*\bdata-fact-id="',block_by_name[block],re.I)]
+    expected_title={r["fact_id"]:r.get("source_url","") for r in claims}
+    all_sha=[r.get("retrieved_original_sha256","") for r in claims]
+    trace_real=(len(trace_tags)==len(claims) and not invalid_ids
+        and all(r.get("source_retrieval_confirmed") is True for r in claims)
+        and all(re.fullmatch(r"[0-9a-f]{64}",x) for x in all_sha)
+        and all(len(set(x))>4 for x in all_sha)
+        and not re.search(r'(?:dummy|placeholder|testquelle|beispielquelle)',
+            " ".join(re.findall(r'data-source-title="([^"]+)"',body)),re.I))
+    # Each prose unit supplies its own fact marker; a citation elsewhere in
+    # the article cannot certify a different sentence. An unverified marker
+    # is not an approved claim.
+    prose_units=[]
+    for m in re.finditer(r'<(?:p|li|td)\b[^>]*>.*?</(?:p|li|td)>',body,re.S|re.I):
+        chunk=m.group(0)
+        visible=text_only(chunk)
+        if visible and len(visible.split())>=5:
+            prose_units.append((chunk,visible,set(
+                re.findall(r'data-fact-id="([^"]+)"',chunk))))
+    unsupported_units=[txt[:75] for _,txt,u in prose_units if not u]
+    number_errors=[]
+    lexical_total=0
+    lexical_supported=0
+    for raw,visible,used in prose_units:
+        facts=[source_by_id[uid] for uid in used if uid in source_by_id]
+        if not facts:continue
+        article_terms=signature(visible)
+        source_terms=set().union(*(signature(
+            fact.get("statement","")+" "+fact.get("evidence_text",""))
+            for fact in facts))
+        lexical_total+=1
+        lexical_supported+=bool(article_terms & source_terms)
+        support=" ".join(fact.get("statement","")+" "+
+            fact.get("evidence_text","") for fact in facts)
+        for n in re.findall(r'(?<![A-Za-zÄÖÜäöüß])\d+(?:[.,]\d+)?(?![A-Za-zÄÖÜäöüß])',visible):
+            if n not in support:
+                number_errors.append({"number":n,"unit":visible[:65]})
+    selected_ids=set(article.get("source_fact_ids",[]))
+    pack_coverage=(len(selected_ids & trace_ids)/len(selected_ids)
+                   if selected_ids else 0.0)
+    lexical_ratio=(lexical_supported/lexical_total if lexical_total else 0.0)
+    # Title/heading checks share the existing original author's normalized
+    # headings and sentence signatures; no second editorial pass.
+    heading_filler={normalize_heading(x) for x in
+        settings["headings"]["generic_or_technical_headings"]}
+    content_heading_pairs=[(normalize_heading(re.search(
+        r'<h2\b[^>]*>(.*?)</h2>',chunk,re.S|re.I).group(1)),signature(
+        re.sub(r'<h2\b[^>]*>.*?</h2>'," ",chunk,flags=re.S|re.I)))
+        for kind,chunk in normal_rows
+        if re.search(r'<h2\b[^>]*>(.*?)</h2>',chunk,re.S|re.I)]
+    unrelated_headings=[head for head,terms in content_heading_pairs
+        if head in heading_filler or not (signature(head)&terms)]
+    intent_tokens=signature(article["original_five_fields"]["title"]+
+                            " "+article["original_five_fields"]["target_keyword"])
+    relevant_headings=[head for head,_ in content_heading_pairs
+        if signature(head)&intent_tokens]
+    # A non-FAQ article has no FAQ direct-answer requirement. This follows
+    # the already selected type, without changing the type or doing new SEO.
+    table_cfg=values["table"]
+    compact_data=[normalize_heading(x) for row in cells for x in row]
+    distinct_tokens=set(" ".join(compact_data).split())
+    table_token_ratio=(len(distinct_tokens)/sum(len(x.split()) for x in compact_data)
+                       if compact_data else 0.0)
+    observed_table_value=(
+        len(headings)>=settings["table"]["minimum_columns"] and
+        len(cells)>=settings["table"]["minimum_body_rows"] and
+        table_token_ratio>=table_cfg["minimum_unique_content_token_ratio"] and
+        all(len(row)==len(headings) for row in cells))
+    # One frozen author submission already contains a unique type metadata
+    # schema decision, validated by this author's transport entry.
+    meta=article.get("type_metadata") or {}
+    schema=type_rule.get("type_meta_schema",{})
+    required_meta=schema.get("required",[])
+    fields=schema.get("fields",{})
+    meta_find=[]
+    for name in required_meta:
+        if name not in meta:meta_find.append("missing:"+name)
+    for name,spec in fields.items():
+        if name not in meta:continue
+        val=meta[name]
+        if spec.get("type")=="list":
+            if (not isinstance(val,list) or
+                len(val)<spec.get("min_items",0) or
+                (spec.get("unique_items") and
+                 len(set(str(v) for v in val))!=len(val))):
+                meta_find.append("invalid:"+name)
+        elif spec.get("type")=="string":
+            if not isinstance(val,str) or len(val.strip())<spec.get("min_length",0):
+                meta_find.append("invalid:"+name)
+    def add_original(rule_id,passed,evidence):
+        if rule_id in actual_hard:
+            raise AuthoringBlocked("HAB_ORIGINAL_RULE_DUPLICATE_OWNER:"+rule_id)
+        actual_hard[rule_id]=check(passed,evidence)
+
+    # One pass over the factual units, selected headings, table and links.
+    # Failed checks are returned to the responsible ORIGINAL author; unknown
+    # external approval never becomes PASS.
+    add_original("facts.trace_required",
+        bool(claims) and len(refs)>=trace_cfg["minimum_count"] and
+        not invalid_ids,
+        {"markers":len(refs),"unknown_fact_ids":invalid_ids})
+    add_original("facts.trace_required_blocks",not missing_block_traces,
+        {"missing_blocks":missing_block_traces})
+    add_original("facts.real_source_trace",trace_real,
+        {"source_markers":len(trace_tags),"source_rows":len(claims),
+         "verified_source_bytes":all(bool(x) for x in all_sha)})
+    add_original("facts.visible_unit_fact_refs",not unsupported_units,
+        {"untraced_unit_samples":unsupported_units[:12],
+         "prose_units":len(prose_units)})
+    add_original("facts.numeric_claim_supported",not number_errors,
+        {"unsupported_numbers":number_errors[:12]})
+    add_original("facts.fact_pack_coverage",
+        pack_coverage>=float(settings["facts"]["required_selected_fact_coverage_ratio"]),
+        {"ratio":pack_coverage,"selected":len(selected_ids),"used":len(trace_ids)})
+    add_original("facts.trace_lexical_support",
+        lexical_ratio>=float(settings["facts"]["minimum_trace_lexical_support_ratio"]),
+        {"ratio":lexical_ratio,"scored_units":lexical_total})
+    add_original("facts.runtime_fact_allowlist",
+        bool(selected_ids) and trace_ids.issubset(selected_ids) and
+        selected_ids.issubset(source_ids),
+        {"used":sorted(trace_ids),"approved_for_draft":sorted(selected_ids),
+         "source_approval_not_asserted":True})
+    add_original("type.metadata_schema",not meta_find,
+        {"issues":meta_find,"type":valid_type})
+    add_original("structure.faq_direct_answer",
+        valid_type!="FAQ" or (intro is not None and
+        policy_words(intro.group(1))>=settings["faq"]["direct_answer_minimum_words"]),
+        {"selected_original_type":valid_type})
+    add_original("heading.natural_concrete_section_language",
+        not unrelated_headings,
+        {"headings_not_supported_by_section":unrelated_headings})
+    add_original("heading.intent_binding",bool(relevant_headings),
+        {"relevant_headings":relevant_headings,"title_tokens":sorted(intent_tokens)})
+    add_original("table.value_required_if_present",observed_table_value,
+        {"table_rows":len(cells),"table_columns":len(headings),
+         "distinct_word_ratio":table_token_ratio})
+    table_decision=article.get("table_decision")
+    # Comparison tables are always required; an optional table additionally
+    # needs the pre-writer's ORIGINAL explicit choice and rationale.
+    optional_documented=(valid_type=="Vergleich" or (
+        isinstance(table_decision,dict) and
+        table_decision.get("choice")==table_cfg["optional_decision"]["include_value"]
+        and isinstance(table_decision.get("rationale"),str)
+        and len(table_decision["rationale"])>=
+            table_cfg["optional_decision"]["rationale_minimum_chars"]))
+    add_original("table.optional_decision_documented",optional_documented,
+        {"table_required_by_type":valid_type=="Vergleich",
+         "optional_original_decision_present":isinstance(table_decision,dict)})
+    placement_bad=[]
+    for link,role,block in zip(links,link_roles,link_sections):
+        if block is None or (role=="further_information" and
+                            block!="further_information") or (
+                            role!="further_information" and
+                            block=="further_information"):
+            placement_bad.append(role)
+        # Real anchors must be within meaningful running paragraphs.
+        section=block_by_name.get(block,"")
+        if not any(link.group(0) in paragraph and
+                   policy_words(re.sub(r'<a\b[^>]*>.*?</a>'," ",paragraph,
+                                       flags=re.S|re.I))>=5
+                   for paragraph in re.findall(r'<p\b[^>]*>.*?</p>',section,
+                                               re.S|re.I)):
+            placement_bad.append("detached:"+role)
+    add_original("links.section_placement",
+        not placement_bad and len(links)==len(link_roles)==3,
+        {"misplaced_roles":placement_bad,"actual_blocks":link_sections})
+
     if not set(actual_hard).issubset({x["id"] for x in hard}):
         raise AuthoringBlocked("HAB_HARD_SUBSET_RULE_ID_NOT_IN_ORIGINAL_CATALOG")
     ledger = [{"id":r["id"], "owner":r["owner"],
