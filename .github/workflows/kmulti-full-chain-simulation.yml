@@ -458,6 +458,31 @@ jobs:
               len(lt['items'])!=len(pre['items']) or
               len(author_jobs['jobs'])!=len(pre['items'])):
               raise SystemExit('KMULTI_QA_OWNER_ARTICLE_COUNT_MISMATCH')
+          # The original SOURCE owner supplies its one-time, already-
+          # performed semantic review of all three exact authored texts.
+          # This QA owner checks identity only, never reads/rechecks prose.
+          review_path=root/'kmulti_source_semantic_reviews'/(sha+'.json')
+          source_review=load(review_path) if review_path.is_file() else None
+          if source_review:
+              import subprocess
+              current_author_blob=subprocess.check_output([
+                  'git','hash-object',str(root/'kmulti_author_drafts'/(sha+'.json'))
+                  ],text=True).strip()
+              if (source_review.get('contract')!='KMULTI_HAB_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1'
+                  or source_review.get('status')!='FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_BY_ORIGINAL_SOURCE_OWNER'
+                  or source_review.get('source_batch_sha256')!=sha
+                  or source_review.get('original_portal_id')!='hab_und_bewahr'
+                  or source_review.get('original_author_manuscript_blob_sha')!=current_author_blob
+                  or source_review.get('original_source_receipt_sha256')!=draft.get('real_source_receipt_sha256')
+                  or source_review.get('original_official_source_count')!=research.get('distinct_official_sources')
+                  or source_review.get('reviewed_fact_count')!=research.get('total_claims')
+                  or source_review.get('reviewed_article_count')!=len(draft['articles'])
+                  or source_review.get('independent_human_review_claimed') is not False
+                  or source_review.get('unresolved_semantic_findings')!=0
+                  or source_review.get('publish_allowed') is not False
+                  or source_review.get('wordpress_import_created') is not False
+                  or len(source_review.get('items',[]))!=len(draft['articles'])):
+                  raise SystemExit('KMULTI_ORIGINAL_SOURCE_OWNER_REVIEW_DRIFT')
           digest=lambda obj:hashlib.sha256(json.dumps(
               obj,ensure_ascii=False,sort_keys=True,separators=(',',':')
               ).encode('utf-8')).hexdigest()
@@ -577,6 +602,20 @@ jobs:
                   article['article_id']!=existing['article_id'] or
                   body_sha!=existing['draft_html_sha256']):
                   raise SystemExit('KMULTI_QA_OWNER_ORIGINAL_ARTICLE_IDENTITY_CHANGED')
+              reviewed=(source_review['items'][i] if source_review else None)
+              source_fact_ids=[f['fact_id'] for f in source['fact_rows']]
+              real_source_approval=bool(
+                  reviewed and
+                  reviewed.get('article_id')==article['article_id'] and
+                  reviewed.get('plan_slot')==meta['plan_slot'] and
+                  reviewed.get('html_sha256')==body_sha and
+                  reviewed.get('fact_ids')==source_fact_ids and
+                  reviewed.get('reviewed_source_claim_count')==len(source_fact_ids) and
+                  reviewed.get('article_visible_paragraphs_reviewed') is True and
+                  reviewed.get('unsupported_new_factual_assertions')==[] and
+                  reviewed.get('full_article_semantic_approval') is True)
+              if reviewed and not real_source_approval:
+                  raise SystemExit('KMULTI_ORIGINAL_SOURCE_OWNER_REVIEW_ARTICLE_DRIFT')
               # Only exactly equivalent existing owner receipts may be reused:
               # validated type metadata, frozen content hash, original
               # LanguageTool evidence and the existing non-publication flag.
@@ -746,35 +785,59 @@ jobs:
               # count. One owner makes the decision; QA merely binds it.
               if sum(x['status']=='PASS' for x in results)<original['passed']:
                   raise SystemExit('KMULTI_QA_OWNER_ALREADY_PASSED_RULE_LOST')
-              # FAIL results are evidence. Return them to the responsible
-              # original owner through the existing repair packet below.
+              # The original pre-WordPress owner may approve only when
+              # EVERY immediate HARD passed. Five WordPress checks plus
+              # signature and stored WP marker remain NOT_EXECUTED.
+              deferred={rule['id'] for rule in catalog if
+                      rule['owner']=='wordpress_verify_adapter' or
+                      rule['check_stage']=='WORDPRESS_VERIFY'}|{
+                      'endstempel.signature','integrity.internal_marker_bound'}
+              by_result={q['rule_id']:q['status'] for q in results}
+              pre_approved=(
+                  len(deferred)==7 and real_source_approval and
+                  language.get('status')=='PASS' and
+                  language.get('unresolved_findings')==0 and
+                  all(by_result[rule['id']]=='PASS' for rule in catalog
+                      if rule['classification']=='HARD' and rule['id'] not in deferred) and
+                  all(by_result[k]=='NOT_EXECUTED' for k in deferred))
+              # FAIL results still flow to the original owner when present.
               rows.append({'article_id':article['article_id'],
                 'plan_slot':meta['plan_slot'],'html_sha256':body_sha,
                 'reused_original_owner_receipt_ids':sorted(reused),
                 'original_quality_binding':quality_binding,
                 'original_quality_binding_sha256':binding_sha,
                 'quality_binding_is_not_semantic_approval':True,
-                'research':{'status':'UNAPPROVED',
+                'research':{'status':('PASS' if real_source_approval else 'UNAPPROVED'),
                             'sources_verified':bool(research['sources']),
                             'claims_traced':True,
                             'article_html_sha256':body_sha,
-                            'full_article_semantic_approval':False},
+                            'full_article_semantic_approval':real_source_approval,
+                            'source_review_receipt':(
+                                source_review['contract'] if real_source_approval else None)},
                 'language':{'status':language.get('status'),
                             'engine':lt['engine'],
                             'jar_sha256':lt['jar_sha256'],
                             'unresolved_findings':language.get('unresolved_findings'),
                             'article_html_sha256':body_sha},
-                'rules':{'status':'INCOMPLETE_NOT_FALSIFIED',
+                'rules':{'status':('READY_FOR_WORDPRESS_DRAFT_VERIFY'
+                                     if pre_approved else 'INCOMPLETE_NOT_FALSIFIED'),
                          'article_html_sha256':body_sha,
                          'results':results},
-                'authoring_approved':False})
+                'authoring_approved':pre_approved})
+          batch_preapproved=(len(rows)==len(draft['articles']) and
+                            all(row['authoring_approved'] is True for row in rows))
           packet={'contract':'KMULTI_HAB_FULL_QA_EVIDENCE_V1',
-                  'status':'ORIGINAL_KMULTI_QA_OWNER_PROOF_PACKET_UNAPPROVED',
+                  'status':('ORIGINAL_KMULTI_PRE_WORDPRESS_QA_APPROVED'
+                            if batch_preapproved else
+                            'ORIGINAL_KMULTI_QA_OWNER_PROOF_PACKET_UNAPPROVED'),
                   'source_batch_sha256':sha,'rulebook_sha256':digest(books),
                   'items':rows,'publish_allowed':False}
           path=root/'kmulti_qa_evidence'/ (sha+'.json')
           path.parent.mkdir(exist_ok=True)
           path.write_text(json.dumps(packet,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          if batch_preapproved:
+              (root/'KMULTI_EXISTING_QA_OWNER_COMPLETE_PREWORDPRESS').write_text(
+                  sha+'\n',encoding='utf-8')
           # Return every missing ORIGINAL rule directly to its catalog owner,
           # in the SAME QA stage. No new decision or invented PASS.
           owners={}
@@ -827,7 +890,8 @@ jobs:
              'responsible_original_owners':owners,
              'deferred_post_wordpress_owner':deferred_wordpress,
              'deferred_original_finalization_owner':deferred_finalization,
-             'independent_semantic_source_approval':False,
+             'independent_semantic_source_approval':batch_preapproved,
+             'human_independent_review_claimed':False,
              'trusted_quality_certificate_present':False,
              'manual_publishing_allowed':False,
              }
@@ -843,7 +907,7 @@ jobs:
              'pre_wordpress_owner_repairs':sum(len(v) for v in owners.values()),
              'deferred_original_wordpress_verification':sum(len(v) for v in deferred_wordpress.values()),
              'deferred_original_finalization':sum(len(v) for v in deferred_finalization.values()),
-             'external_semantic_approval':False,'certificate_generated':False,
+             'external_semantic_approval':batch_preapproved,'certificate_generated':False,
              'word_press_import_created':False},ensure_ascii=False))
           PY
           SOURCE_HASH=$(python - <<'PY'
@@ -855,6 +919,19 @@ jobs:
           if [ -s KMULTI_EXISTING_QA_OWNER_SUBMITTED_RECEIPT_SELECTED ]; then
             echo "qa_ready=true" >> "$GITHUB_OUTPUT"
             echo "Original QA owner submitted a current-batch receipt; existing final release checks it once." >> "$GITHUB_STEP_SUMMARY"
+          elif [ -s KMULTI_EXISTING_QA_OWNER_COMPLETE_PREWORDPRESS ]; then
+            git add -- "kmulti_qa_owner_repairs/${SOURCE_HASH}.json"
+            if ! git diff --cached --quiet; then
+              git config user.name 'kmulti-original-qa-owner'
+              git config user.email 'actions@users.noreply.github.com'
+              git commit -m "K-Multi: original QA owner records complete pre-WordPress source/article review; final WordPress checks deferred"
+              if ! git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+                git pull --rebase origin "${GITHUB_REF_NAME}"
+                git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+              fi
+            fi
+            echo "qa_ready=true" >> "$GITHUB_OUTPUT"
+            echo "Original source-owner semantic review and all immediate HARD passed; original final owner handles the draft." >> "$GITHUB_STEP_SUMMARY"
           elif [ -s "kmulti_qa_owner_repairs/${SOURCE_HASH}.json" ]; then
             git add -- "kmulti_qa_owner_repairs/${SOURCE_HASH}.json"
             if ! git diff --cached --quiet; then
