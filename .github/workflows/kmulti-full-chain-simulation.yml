@@ -574,6 +574,52 @@ jobs:
               section_binding_hash=digest({
                   'required_blocks':type_policy.get('required_blocks'),
                   'required_lists':type_policy.get('required_lists')})
+              # Original batch receipt -> ONE tamper-evident binding for
+              # the already-completed author, source and language owners.
+              # A binding proves identity and integrity, not semantic approval.
+              byoriginal={row['id']:row for row in original['rules']}
+              frozen_link_receipt=byoriginal.get('links.registry_active') or {}
+              link_details=frozen_link_receipt.get('evidence') or {}
+              frozen_wp_source_sha=link_details.get('frozen_original_snapshot_sha256','')
+              checked_frozen_registry=(known.get('links.registry_active')=='PASS'
+                    and known.get('links.bound_pairs_exact')=='PASS'
+                    and known.get('links.runtime_roles_bound')=='PASS'
+                    and isinstance(frozen_wp_source_sha,str)
+                    and len(frozen_wp_source_sha)==64)
+              manifest=package.get('word_press_order_receipt') or {}
+              existing_order=manifest.get('items') or []
+              identity_from_owner=(
+                  manifest.get('source')=='CENTRAL_WORDPRESS_ORDER_REGISTRY' and
+                  len(manifest.get('manifest_sha256',''))==64 and
+                  manifest.get('publish_allowed') is False and
+                  manifest.get('site_host')=='hab-und-bewahr.de' and
+                  len(existing_order)==len(author_jobs['jobs'])==len(draft['articles']) and
+                  all(receipt.get('article_id')==job.get('article_id')
+                      and receipt.get('metadata_binding')==job.get('original_five_fields')
+                      for receipt,job in zip(existing_order,author_jobs['jobs'])) and
+                  author_jobs.get('new_research_performed') is False and
+                  author_jobs.get('article_type_decided_again') is False)
+              quality_binding={
+                  'contract':'KMULTI_HAB_ORIGINAL_SOURCE_AUTHOR_LANGUAGE_BINDING_V1',
+                  'original_batch_sha256':sha,
+                  'article_id':article['article_id'],
+                  'original_five_fields':meta,
+                  'article_html_sha256':body_sha,
+                  'frozen_rulebook_git_blob':books.get('book_source_git_blobs',{}).get(assigned),
+                  'original_author_rules_sha256':digest(original),
+                  'original_language_receipt_sha256':digest(language),
+                  'original_source_fact_rows_sha256':digest(source['fact_rows']),
+                  'original_wp_manifest_sha256':manifest.get('manifest_sha256'),
+                  'original_link_registry_snapshot_sha256':frozen_wp_source_sha}
+              binding_sha=digest(quality_binding)
+              quality_binding_supported=(
+                  identity_from_owner and checked_frozen_registry and
+                  known.get('facts.trace_binding')=='PASS' and
+                  known.get('structure.required_blocks')=='PASS' and
+                  known.get('lt68.language_zero_unresolved')=='PASS' and
+                  bool(quality_binding['frozen_rulebook_git_blob']) and
+                  language.get('status')=='PASS' and
+                  language.get('article_html_sha256')==body_sha)
               technical={
                   **book_guards[assigned],
                   'table.rule_active': (
@@ -596,7 +642,21 @@ jobs:
                   'integrity.known_error_contract': (
                       known.get('surface.known_regression_patterns_forbidden')=='PASS' and
                       known.get('surface.known_unnatural_language_forbidden')=='PASS'
-                      and known.get('surface.repetition_forbidden')=='PASS')
+                      and known.get('surface.repetition_forbidden')=='PASS'),
+                  # One original SYSTEM/PACKAGE integrity owner. These
+                  # proofs only join already-decided identities and hashes.
+                  'pserc.final_integrity': identity_from_owner,
+                  'integrity.wave2_contract': (
+                      quality_binding_supported and
+                      quality_binding['contract']=='KMULTI_HAB_ORIGINAL_SOURCE_AUTHOR_LANGUAGE_BINDING_V1'),
+                  'integrity.quality_binding_present':quality_binding_supported,
+                  'integrity.quality_binding_hash':(
+                      quality_binding_supported and
+                      isinstance(binding_sha,str) and len(binding_sha)==64),
+                  'integrity.link_registry_hash':(
+                      checked_frozen_registry and
+                      quality_binding['original_link_registry_snapshot_sha256']==
+                          frozen_wp_source_sha)
               }
               technical_evidence={}
               for rule_id,actual_pass in technical.items():
@@ -607,7 +667,13 @@ jobs:
                           'checked_by':'EXISTING_KMULTI_QA_TECHNICAL_OWNER_ONCE',
                           'actual_pass':bool(actual_pass),
                           **({'section_binding_sha256':section_binding_hash}
-                             if rule_id=='integrity.section_requirements_hash' else {})}
+                             if rule_id=='integrity.section_requirements_hash' else {}),
+                          **({'original_binding_sha256':binding_sha}
+                             if rule_id in ('integrity.quality_binding_hash',
+                                            'integrity.quality_binding_present',
+                                            'integrity.wave2_contract') else {}),
+                          **({'original_registry_snapshot_sha256':frozen_wp_source_sha}
+                             if rule_id=='integrity.link_registry_hash' else {})}
                   elif prev=='PASS':
                       # The original owner already checked it. Never repeat.
                       continue
@@ -631,6 +697,9 @@ jobs:
               rows.append({'article_id':article['article_id'],
                 'plan_slot':meta['plan_slot'],'html_sha256':body_sha,
                 'reused_original_owner_receipt_ids':sorted(reused),
+                'original_quality_binding':quality_binding,
+                'original_quality_binding_sha256':binding_sha,
+                'quality_binding_is_not_semantic_approval':True,
                 'research':{'status':'UNAPPROVED',
                             'sources_verified':bool(research['sources']),
                             'claims_traced':True,
