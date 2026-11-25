@@ -647,6 +647,26 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
          "inconsistent_official_publisher_labels":inconsistent_labels,
          "source_url_count":len(publisher_names),
          "source_options_not_claimed":not bool(labelled_options)})
+    # The original source owner already verified each cited official excerpt.
+    # Reuse that ONE decision with exact citation IDs/hash binding; this
+    # certifies referenced source facts, NOT every additional prose claim.
+    source_receipt_rows=bool(source_by_id) and all(
+        x.get("source_retrieval_confirmed") is True and
+        isinstance(x.get("evidence_text"),str) and x["evidence_text"].strip() and
+        isinstance(x.get("statement"),str) and x["statement"].strip() and
+        bool(re.fullmatch(r"[0-9a-f]{64}",x.get("retrieved_original_sha256","")))
+        for x in source_by_id.values())
+    previously_verified_citations=(
+        actual_hard["facts.trace_binding"]["pass"] and
+        actual_hard["facts.real_source_trace"]["pass"] and
+        actual_hard["facts.referenced_fact_exists"]["pass"])
+    add_original("facts.referenced_fact_verified",
+        source_receipt_rows and previously_verified_citations,
+        {"original_source_receipt_verified":source_receipt_rows,
+         "original_source_markers_bound":previously_verified_citations,
+         "verified_official_fact_rows":len(source_by_id),
+         "full_article_semantic_approval_claimed":False})
+
 
     add_original("type.metadata_schema",not meta_find,
         {"issues":meta_find,"type":valid_type})
