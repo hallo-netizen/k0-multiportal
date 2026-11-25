@@ -161,9 +161,10 @@ def bind_hab_original_hard_language_receipt(candidate, original_author_preflight
         ledger = author.get("original_hab_110_partial")
         if (not isinstance(ledger, dict) or
                 ledger.get("original_hard_rule_catalog_total") != 110 or
-                ledger.get("passed") != 56 or ledger.get("failed") != 0 or
-                ledger.get("not_executed") != 54 or
-                ledger.get("full_110_hard_rules_verified") is not False or
+                ledger.get("failed") != 0 or
+                ledger.get("original_hard_rule_catalog_total") != len(ledger.get("rules",[])) or
+                ledger.get("passed",0) + ledger.get("not_executed",0) != len(ledger.get("rules",[])) or
+                ledger.get("not_executed",0) < 1 or
                 ledger.get("publish_allowed") is not False):
             raise LanguageBlocked("HAB_LT_AUTHOR_HARD_LEDGER_NOT_FROZEN")
         matches = [r for r in ledger["rules"] if r.get("id") ==
@@ -176,13 +177,14 @@ def bind_hab_original_hard_language_receipt(candidate, original_author_preflight
             "actual_article_html_sha256": actual_hash,
             "real_original_lt_run_kind": real_lt["run_kind"],
             "unresolved_findings": 0}
-        ledger["passed"] = 57
-        ledger["actually_executed"] = 57
-        ledger["not_executed"] = 53
-        ledger["full_110_hard_rules_verified"] = False
+        ledger["passed"] += 1
+        ledger["actually_executed"] += 1
+        ledger["not_executed"] -= 1
+        ledger["full_110_hard_rules_verified"] = (
+            ledger["not_executed"] == 0 and ledger["failed"] == 0)
         ledger["publish_allowed"] = False
     output["contract"] = "KMULTI_HAB_ORIGINAL_57_HARD_WITH_REAL_LT68_V1"
-    output["status"] = "FIFTY_SEVEN_REAL_ORIGINAL_OWNER_HARD_RULES_PER_ARTICLE_FIFTY_THREE_UNEXECUTED_NO_RELEASE"
+    output["status"] = "REAL_ORIGINAL_HAB_HARD_RECEIPTS_WITH_LANGUAGE_OWNER_NO_RELEASE"
     output["language_tool_performed"] = True
     output["fact_owner_semantic_approval"] = False
     output["full_hab_quality_approved"] = False
