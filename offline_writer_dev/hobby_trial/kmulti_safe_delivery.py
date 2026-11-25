@@ -105,7 +105,14 @@ def finalize_from_current_file(input_file, draft_file, evidence_file,
     finally:
         if tmp is not None and tmp.exists():
             tmp.unlink()
-    return {"status":"VERIFIED_SINGLE_WORDPRESS_FILE_CREATED",
+    # Status is already decided by the ORIGINAL QA owner. Reading its stage
+    # here is transport metadata, NOT another substantive quality check.
+    post_verification_pending=any(
+        x.get('rules',{}).get('status')=='READY_FOR_WORDPRESS_DRAFT_VERIFY'
+        for x in evidence.get('items',[]))
+    return {"status":("PRE_WORDPRESS_QUALITY_CHECKED_FILE_POST_IMPORT_VERIFY_PENDING"
+                      if post_verification_pending else
+                      "VERIFIED_SINGLE_WORDPRESS_FILE_CREATED"),
             "article_count":len(result["articles"]),
             "path":str(output),"sha256":hashlib.sha256(encoded).hexdigest(),
             "publish_allowed":False}
