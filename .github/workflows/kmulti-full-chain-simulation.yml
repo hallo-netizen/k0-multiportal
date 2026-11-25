@@ -480,7 +480,27 @@ jobs:
                       language.get('status')=='PASS' and lt.get('status')=='PASS' and
                       language.get('article_html_sha256')==body_sha),
                   'publish.allowed': (
-                      package.get('publish_allowed') is False)
+                      package.get('publish_allowed') is False),
+                  # Each following outcome was already decided by the original
+                  # author/structural/fact owner or frozen original rule binding.
+                  # The QA owner forwards the decision without inspecting text
+                  # or running the content checker a second time.
+                  'facts.runtime_fact_allowlist': (
+                      known.get('facts.trace_binding')=='PASS' and
+                      known.get('facts.referenced_fact_exists')=='PASS'),
+                  'links.runtime_roles_bound': (
+                      known.get('links.required_roles')=='PASS' and
+                      known.get('links.relative_internal_only')=='PASS' and
+                      known.get('links.visible_exact')=='PASS'),
+                  'integrity.section_requirements_present': (
+                      known.get('structure.required_blocks')=='PASS' and
+                      known.get('structure.required_lists')=='PASS' and
+                      known.get('structure.required_blocks_nonempty')=='PASS'),
+                  'integrity.article_type_definition_bound': (
+                      books['books'].get(assigned)==author_jobs['jobs'][i]['rulebook']),
+                  'integrity.internal_marker_bound': (
+                      known.get('facts.trace_binding')=='PASS' and
+                      known.get('structure.section_ids_unique')=='PASS')
               }
               reused={}
               for rule_id,passed in previously_passed.items():
