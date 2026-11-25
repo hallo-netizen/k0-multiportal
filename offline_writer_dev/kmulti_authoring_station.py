@@ -1199,7 +1199,8 @@ def author_preflight_with_repair(
             # Source/identity/authorisation errors belong to another owner;
             # an editorial callback may NOT replace or approve any source.
             if not reason.startswith(("HAB_EDITORIAL_", "HAB_AUTHOR_",
-                                     "AUTHOR_DRAFT_", "HAB_HARD_")):
+                                     "AUTHOR_DRAFT_", "HAB_HARD_",
+                                     "HAB_ORIGINAL_HARD_SUBSET_FAILED")):
                 raise
             if attempt == max_retries:
                 raise AuthoringBlocked(
