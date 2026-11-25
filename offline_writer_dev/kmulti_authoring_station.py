@@ -1033,6 +1033,7 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         def total(self):return len(' '.join(self.words).split())
 
     status=[]
+    original_author_rule_repairs=[]
     for i,(row,worker,source_row) in enumerate(zip(rows,workers['workers'],original_receipts)):
         if (not isinstance(row,dict) or row.get('article_id')!=worker['article_id'] or
             row.get('article_id')!=source_row.get('article_id') or
@@ -1131,10 +1132,14 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         actual_hard=inspect_hab_original_hard_subset(
             row,source_row,rulebook=rulebook,required_blocks=required_blocks,
             required_lists=required_lists)
+        # The original author is the ONE repair owner. Accumulate ALL article
+        # issues from the SAME content pass before requesting one correction.
         if enforce_hab_hard_subset and actual_hard['failed']>0:
-            raise AuthoringBlocked('HAB_ORIGINAL_HARD_SUBSET_FAILED:'+str(i)+':'+
-                                   ','.join(x['id'] for x in actual_hard['rules']
-                                            if x['status']=='FAIL'))
+            original_author_rule_repairs.append({
+                'article_id':row['article_id'],
+                'plan_slot':row['original_five_fields']['plan_slot'],
+                'rule_ids':[x['id'] for x in actual_hard['rules']
+                            if x['status']=='FAIL']})
         status.append({'article_id':row['article_id'],
             'original_article_type':row['original_five_fields']['article_type'],
             'word_count_excluding_tables_and_h2':s.total(),
@@ -1146,6 +1151,12 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
             'original_hab_110_partial':actual_hard,
             'language_tool_performed':False,'all_110_hab_hard_rules_performed':False,
             'wordpress_import_approved':False})
+    if original_author_rule_repairs:
+        # A single actionable owner handback for all articles; no re-run of
+        # already completed quality decisions and no partial silent approval.
+        raise AuthoringBlocked('HAB_ORIGINAL_HARD_SUBSET_FAILED:'+
+            json.dumps(original_author_rule_repairs,ensure_ascii=False,
+                       sort_keys=True,separators=(',',':')))
     return {'contract':'KMULTI_HAB_ORIGINAL_AUTHOR_DRAFT_PREFLIGHT_V1',
         'status':'THREE_REAL_TEXT_DRAFTS_AND_SOURCE_TRACES_PASS_NOT_FINAL_QA',
         'source_batch_sha256':route['source_batch_sha256'],
