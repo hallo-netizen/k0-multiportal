@@ -508,8 +508,12 @@ jobs:
               for rule_id,passed in previously_passed.items():
                   if not passed:
                       continue
+                  # A real author-owner decision takes precedence. Forward
+                  # that original PASS as-is: never make the same decision twice.
+                  if known.get(rule_id)=='PASS':
+                      continue
                   if known.get(rule_id)!='NOT_EXECUTED':
-                      raise SystemExit('KMULTI_EXISTING_OWNER_RECEIPT_ALREADY_DECIDED:'+rule_id)
+                      raise SystemExit('KMULTI_EXISTING_OWNER_EVIDENCE_CONFLICT:'+rule_id)
                   reused[rule_id]='EXISTING_OWNER_RECEIPT_REUSED_NO_NEW_CONTENT_CHECK'
                   known[rule_id]='PASS'
               # Everything else remains genuinely NOT_EXECUTED; particularly
