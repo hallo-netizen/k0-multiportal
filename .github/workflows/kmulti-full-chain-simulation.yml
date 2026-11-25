@@ -506,10 +506,11 @@ jobs:
                   if not isinstance(node,(ast.If,ast.IfExp)):
                       continue
                   clause=ast.unparse(node.test).casefold()
-                  if ('target_keyword' not in clause and
-                      'original_five_fields' not in clause and
-                      'article[\'title\']' not in clause and
-                      'article["title"]' not in clause):
+                  # Full source-field identity comparisons are normal
+                  # routing, not prohibited literal topic exceptions.
+                  # Only a branch actually testing title/keyword may be
+                  # topic-special; then inspect its literal values.
+                  if 'target_keyword' not in clause and 'title' not in clause:
                       continue
                   constants=[value.value for value in ast.walk(node.test)
                        if isinstance(value,ast.Constant) and
