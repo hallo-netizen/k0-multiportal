@@ -5,9 +5,6 @@ on:
       current_upload:
         type: string
         required: true
-    secrets:
-      KMULTI_TRUSTED_QA_PUBLIC_KEY_HEX:
-        required: false
 permissions:
   contents: write
 jobs:
@@ -35,6 +32,31 @@ jobs:
           PY
           )
           RESEARCH_REQUEST="kmulti_research_requests/${SOURCE_HASH}.json"
+          FROZEN_RECEIPT="kmulti_research_receipts/${SOURCE_HASH}.json"
+          if [ -s "$FROZEN_RECEIPT" ]; then
+            # A returning author or corrected owner submission must NEVER run
+            # the source research a second time. Reuse the original receipt.
+            python - "$CURRENT_UPLOAD" "$FROZEN_RECEIPT" <<'PY'
+          import json,sys
+          from pathlib import Path
+          original=json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          receipt=json.loads(Path(sys.argv[2]).read_text(encoding='utf-8'))
+          bound=original['word_press_order_receipt']['items']
+          src=original['k0_intake']['items']
+          if not (receipt.get('contract')=='KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1'
+                  and receipt.get('source_batch_sha256')==original['k0_intake']['batch_sha256']
+                  and receipt.get('item_count')==len(src)==len(bound)
+                  and [(x['article_id'],x['original_five_fields']) for x in receipt['items']]
+                      ==[(x['article_id'],row) for x,row in zip(bound,src)]
+                  and receipt.get('publish_allowed') is False):
+              raise SystemExit('KMULTI_FROZEN_SOURCE_RECEIPT_ORIGINAL_IDENTITY_MISMATCH')
+          print('KMULTI_EXISTING_RESEARCH_RECEIPT_REUSED_ONCE_NO_REPEAT_RESEARCH')
+          PY
+            cp "$FROZEN_RECEIPT" KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json
+            echo "source_ready=true" >> "$GITHUB_OUTPUT"
+            echo "Existing verified source receipt reused for original batch: NO second research." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [ ! -s "$RESEARCH_REQUEST" ]; then
             echo "source_ready=false" >> "$GITHUB_OUTPUT"
             echo "WAITING_FOR_CHAT_RESEARCH: submit the official-source evidence for this original batch to kmulti_research_requests/${SOURCE_HASH}.json; the original WordPress assignment and research task are already frozen in kmulti_research_orders/${SOURCE_HASH}.json. No false approval or WordPress file." >> "$GITHUB_STEP_SUMMARY"
@@ -473,8 +495,6 @@ jobs:
 
       - name: Invoke EXISTING K-Multi final owner for the current WordPress batch
         if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
-        env:
-          KMULTI_TRUSTED_QA_PUBLIC_KEY_HEX: ${{ secrets.KMULTI_TRUSTED_QA_PUBLIC_KEY_HEX }}
         run: |
           set -euo pipefail
           SOURCE_HASH=$(python - <<'PY'
