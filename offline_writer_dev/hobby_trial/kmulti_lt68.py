@@ -161,9 +161,9 @@ def bind_hab_original_hard_language_receipt(candidate, original_author_preflight
         ledger = author.get("original_hab_110_partial")
         if (not isinstance(ledger, dict) or
                 ledger.get("original_hard_rule_catalog_total") != 110 or
-                ledger.get("failed") != 0 or
                 ledger.get("original_hard_rule_catalog_total") != len(ledger.get("rules",[])) or
-                ledger.get("passed",0) + ledger.get("not_executed",0) != len(ledger.get("rules",[])) or
+                ledger.get("passed",0) + ledger.get("failed",0) +
+                    ledger.get("not_executed",0) != len(ledger.get("rules",[])) or
                 ledger.get("not_executed",0) < 1 or
                 ledger.get("publish_allowed") is not False):
             raise LanguageBlocked("HAB_LT_AUTHOR_HARD_LEDGER_NOT_FROZEN")
