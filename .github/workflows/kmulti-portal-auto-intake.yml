@@ -4,6 +4,7 @@ on:
     branches: [k0-offline-rule-bindings-20261027]
     paths:
       - 'kmulti_inbox/*.json'
+      - 'kmulti_research_requests/*.json'
       - 'kmulti_author_drafts/*.json'
       - 'kmulti_qa_evidence/*.json'
       - 'kmulti_approved_rulebooks/*.json'
@@ -28,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
           fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
@@ -112,6 +113,32 @@ jobs:
           PY
           )
           echo "portal_id=$PORTAL_ID" >> "$GITHUB_OUTPUT"
+      - name: Preserve the existing one-time research order for the ChatGPT researcher
+        if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hab_und_bewahr'
+        env:
+          CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
+        run: |
+          set -euo pipefail
+          SOURCE_HASH=$(python - <<'PY'
+          import json,os
+          from pathlib import Path
+          package=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          print(package['k0_intake']['batch_sha256'])
+          PY
+          )
+          mkdir -p kmulti_research_orders
+          RESEARCH_ORDER="kmulti_research_orders/${SOURCE_HASH}.json"
+          if [ ! -e "$RESEARCH_ORDER" ]; then
+            cp KMULTI_SHARED_RESEARCH_ORDER.json "$RESEARCH_ORDER"
+          fi
+          git add -- "$RESEARCH_ORDER"
+          if ! git diff --cached --quiet; then
+            git config user.name 'kmulti-original-research-handoff'
+            git config user.email 'actions@users.noreply.github.com'
+            git commit -m "K-Multi: persist original source-research order for current WordPress batch"
+            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          fi
+          echo "Original chat research order: ${RESEARCH_ORDER}" >> "$GITHUB_STEP_SUMMARY"
       - name: Connect the EXISTING Hobby research owner and drafted articles for this exact WP batch
         if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
         env:
