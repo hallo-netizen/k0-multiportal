@@ -219,7 +219,14 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
             deny('REAL_LANGUAGE_TOOL_6_8_QA_NOT_CERTIFIED')
         ruleqa=qa.get('rules') or {}
         results=ruleqa.get('results')
-        if (ruleqa.get('status')!='PASS' or ruleqa.get('article_html_sha256')!=expected_html
+        # The original output order has a pre-WordPress and a post-WordPress
+        # verification. The latter cannot run on a file that does not yet
+        # exist. Preserve all rules and their exact original owners.
+        pre_wordpress=(is_hab and
+                       ruleqa.get('status')=='READY_FOR_WORDPRESS_DRAFT_VERIFY')
+        if (ruleqa.get('status') not in (
+                ('PASS','READY_FOR_WORDPRESS_DRAFT_VERIFY') if is_hab else ('PASS',))
+            or ruleqa.get('article_html_sha256')!=expected_html
             or not isinstance(results,list) or len(results)!=len(rules)
             or len({r.get('rule_id') for r in results if isinstance(r,dict)})!=len(rules)):
             deny('ALL_ORIGINAL_PORTAL_RULES_NOT_RUN' if is_hab else 'ALL_121_RULES_NOT_RUN')
@@ -230,7 +237,20 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
         # belong to author guidance and may remain unexecuted or fail their
         # recommendation without blocking a verified WordPress export.
         # This matches the existing classification contract, not a new check.
-        if any(byid[k]!='PASS' for k in hard):
+        if pre_wordpress:
+            # The exact five original WordPress-owner rules are postponed,
+            # NOT waived or falsely stamped PASS. Every other HARD must have
+            # genuine prior PASS in the single original QA receipt.
+            later={r['id'] for r in rules if
+                   r['owner']=='wordpress_verify_adapter' or
+                   r['check_stage']=='WORDPRESS_VERIFY'}
+            if len(later)!=5 or not later.issubset(hard):
+                deny('WORDPRESS_STAGE_RULE_CATALOG_DRIFT')
+            if any(byid[k]!='PASS' for k in hard-later):
+                deny('HARD_PRE_WORDPRESS_RULE_NOT_PASSED')
+            if any(byid[k]!='NOT_EXECUTED' for k in later):
+                deny('POST_WORDPRESS_CHECK_PREMATURELY_DECIDED')
+        elif any(byid[k]!='PASS' for k in hard):
             deny('HARD_RULE_NOT_PASSED')
         if any(v not in ('PASS','FAIL','NOT_EXECUTED','NOT_APPLICABLE')
                for v in byid.values()):
@@ -238,7 +258,16 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
         if qa.get('authoring_approved') is not True:deny('INDEPENDENT_KMULTI_AUTHOR_NOT_APPROVED')
     payload={'source_batch_sha256':batch['batch_sha256'],'rulebook_sha256':sha(book),
        'draft_sha256':sha(draft),'quality_evidence_sha256':sha(evidence),
-       'article_count':len(items),'publish_allowed':False,'status':'RELEASE_QA_BOUND'}
+       'article_count':len(items),'publish_allowed':False,
+       'status':('PRE_WORDPRESS_QA_BOUND_POST_IMPORT_VERIFICATION_PENDING'
+                 if is_hab and any(
+                    q.get('rules',{}).get('status')=='READY_FOR_WORDPRESS_DRAFT_VERIFY'
+                    for q in items) else 'RELEASE_QA_BOUND')}
+    if is_hab and payload['status']=='PRE_WORDPRESS_QA_BOUND_POST_IMPORT_VERIFICATION_PENDING':
+        payload['deferred_wordpress_rule_ids']=sorted(
+            r['id'] for r in hab_catalogs[0]['rules']
+            if r['owner']=='wordpress_verify_adapter'
+            or r['check_stage']=='WORDPRESS_VERIFY')
     if is_five:
         payload['shared_catalog_sha256'] = book['shared_catalog_sha256']
     return payload,batch,receipt
