@@ -1,5 +1,19 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
+## HARD RULE – Gesamtworkflow, keine Einzelprüfungs-Baustellen (25.11.2026)
+
+- **AUSSCHLIESSLICH den vollständigen bestehenden Original-K-Multi-Ablauf bearbeiten und im echten GitHub-Gesamtlauf nachweisen.** Keine isolierten Fachregel-, LanguageTool- oder Einzelprüfungs-Patches, keine Ersatzworkflows, keine neuen Doppelentscheidungen und keine Freigabe nur wegen grüner Teilschritte.
+- **ChatGPT im aktiven Chat recherchiert, schreibt und korrigiert. GitHub organisiert und prüft.** GitHub soll nicht eigenständig KI-Texte erzeugen und benötigt keinen Schreibmodell-API-Schlüssel. Der Original-K0 darf ausschließlich zum Verständnis gelesen werden: keine Kopie, kein Aufruf, keine Verbindung und keine Änderung.
+- **Eine Kette ohne Neustart des WordPress-Auftrags:** Originaldatei → dauerhaft gespeicherter Rechercheauftrag `kmulti_research_orders/<batch>.json` → Recherche des Chats unter `kmulti_research_requests/<batch>.json` → vorhandener Quellenbesitzer → dauerhaft gespeicherter Autorenauftrag `kmulti_author_jobs/<batch>.json` mit Originalbelegen → Manuskript/Korrektur durch Chat unter `kmulti_author_drafts/<batch>.json` → bestehende Autoren-/Sprach-/Gesamtprüf-/Freigabestation → exakt eine verifizierte WordPress-Datei im Chat.
+- Fehlende Chat-Eingaben sind **gespeicherte Arbeitsstände**, keine zu vertuschenden technischen Erfolgsbelege. Bereits getroffene Portal-/Titel-/Typ-/Kategorieentscheidungen bleiben unverändert; Originalartikel-IDs werden nicht neu entschieden. Fehler gehen ausschließlich an den vorhandenen zuständigen Bearbeiter zurück. Keine vorgetäuschten Reparaturen.
+- Die bestehende tatsächliche Abschlussfreigabe bleibt hart: **keine WordPress-Datei, solange vollständige QA und eine gültige vertrauenswürdige Freigabe fehlen**. Diese offenen Gesamtstations-Lücken dürfen nicht durch einzelne Regelkosmetik oder erfundene Prüfzertifikate überdeckt werden.
+- **Abnahmekriterium ist ausschließlich der reale durchgehende Lauf mit echter WordPress-Datei** plus vollständigem Prüfbeleg. Bis dahin ehrlich `NICHT VOLLSTÄNDIG BETRIEBSBEREIT` melden, niemals nur eine grüne Einzelprüfung als Erfolg.
+
+**Echte Gesamtbelege vom 25.11.2026:**
+- [Echter Upload ohne Recherche: Auftrag dauerhaft gespeichert, Originalworkflow sauber `success` mit Forschungsrücklauf](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45586753412).
+- [Echter Forschungsrücklauf: vorhandene Recherche + Chat-Manuskripte angenommen, echte Sprachprüfung bestanden; Original-Endfreigabe verweigert mangels echtem QA-Zertifikat und Vertrauensschlüssel](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45586872768).
+- **Nicht erreicht:** vollständig ausgeführte eigene Hab-Gesamtqualitätsprüfung, echte unabhängige Signatur, verifizierte WordPress-Enddatei. Diese Restlücken sind nicht mit erledigtem Gesamtworkflow gleichzusetzen.
+
 ## Verbindlicher Chatbefehl
 
 `K:multi`
