@@ -467,7 +467,7 @@ jobs:
                                  for f in source.get('fact_rows',[]))
               previously_passed={
                   'type.metadata_schema': (
-                      pre['status']=='THREE_REAL_TEXT_DRAFTS_AND_SOURCE_TRACES_PASS_NOT_FINAL_QA'),
+                      pre['contract']=='KMULTI_HAB_ORIGINAL_57_HARD_WITH_REAL_LT68_V1'),
                   'links.section_placement': (
                       known.get('links.distributed_across_blocks')=='PASS' and
                       known.get('links.not_clustered_at_end')=='PASS'),
