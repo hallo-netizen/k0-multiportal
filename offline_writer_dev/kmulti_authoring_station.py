@@ -146,7 +146,9 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
     refs = re.findall(r'data-fact-id="([^"]+)"', body)
     hashes = re.findall(r'data-source-hash="([^"]+)"', body)
     expected = {x["fact_id"]:x["retrieved_original_sha256"] for x in claims}
-    actual = dict(zip(refs, hashes)) if len(refs) == len(hashes) else {}
+    # The authoritative source is checked once; it may be cited in multiple
+    # separate sections. Bind EVERY displayed citation to the same receipt.
+    actual = list(zip(refs, hashes)) if len(refs) == len(hashes) else []
     further_html = further.group(1) if further else ""
     # Numeric checks read their exact limits from the same selected Hab book.
     # Normal sections exclude table, conclusion and further-information.
@@ -315,8 +317,13 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
             len(re.findall(r'data-kmulti-link-role="further_information"',body))==1 and
             len(re.findall(r'data-kmulti-link-role="further_information"',further_html))==1,
             {"further_links":len(re.findall(r'data-kmulti-link-role="further_information"',further_html))}),
-        "facts.trace_binding":check(len(expected)==len(refs)==len(actual) and actual==expected,
-            {"source_trace_ids":len(refs),"original_receipt_claim_ids":len(expected)}),
+        "facts.trace_binding":check(bool(expected) and
+            len(refs)==len(actual) and set(refs)==set(expected) and
+            all(fid in expected and expected[fid]==sha for fid,sha in actual),
+            {"visible_citations":len(actual),
+             "unique_source_ids":len(set(refs)),
+             "original_receipt_claim_ids":len(expected),
+             "original_source_checked_once":True}),
         "facts.referenced_fact_exists":check(set(article.get("source_fact_ids",[]))==set(expected),
             {"fact_ids":len(expected)}),
         "words.hard_total_range":check(values['balance']['hard_total_words_min'] <=
@@ -441,7 +448,7 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
         not re.search(r'<span\b[^>]*\bdata-fact-id="',block_by_name[block],re.I)]
     expected_title={r["fact_id"]:r.get("source_url","") for r in claims}
     all_sha=[r.get("retrieved_original_sha256","") for r in claims]
-    trace_real=(len(trace_tags)==len(claims) and not invalid_ids
+    trace_real=(len(trace_tags)>=len(claims) and not invalid_ids
         and all(r.get("source_retrieval_confirmed") is True for r in claims)
         and all(re.fullmatch(r"[0-9a-f]{64}",x) for x in all_sha)
         and all(len(set(x))>4 for x in all_sha)
@@ -1099,9 +1106,10 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         traces={r['fact_id']:r['retrieved_original_sha256']
                 for r in source_row.get('fact_rows',[])}
         if (len(traces)!=len(source_row.get('fact_rows',[])) or
-            len(s.source_trace)!=len(traces) or
-            {(a,b) for a,b,c in s.source_trace}!={(a,b) for a,b in traces.items()} or
-            any(not c for a,b,c in s.source_trace)):
+            len(s.source_trace)<len(traces) or
+            {a for a,b,c in s.source_trace}!=set(traces) or
+            any(a not in traces or traces[a]!=b or not c
+                for a,b,c in s.source_trace)):
             raise AuthoringBlocked('AUTHOR_DRAFT_SOURCE_TRACE_BINDING_INVALID:'+str(i))
         if set(row.get('source_fact_ids',[]))!=set(traces):
             raise AuthoringBlocked('AUTHOR_DRAFT_FACT_IDS_DRIFT:'+str(i))
