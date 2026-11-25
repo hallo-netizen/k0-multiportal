@@ -3,55 +3,21 @@
   "status": "RETURN_MISSING_EVIDENCE_TO_ORIGINAL_QA_OWNERS",
   "source_batch_sha256": "7447dbb66cdf6634e71df9d135d3fef4b1c54770b8306deb576e41859decd024",
   "responsible_original_owners": {
-    "endstempel_adapter": [
-      {
-        "article_id": "article:986546ca9629376bbb59ecbd",
-        "rule_id": "endstempel.signature",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:d8eb289e16d7ae816166fceb",
-        "rule_id": "endstempel.signature",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:0b5e5ad0a9fd0fc544a7b374",
-        "rule_id": "endstempel.signature",
-        "actual_status": "NOT_EXECUTED"
-      }
-    ],
     "structural_checker": [
       {
         "article_id": "article:986546ca9629376bbb59ecbd",
         "rule_id": "structure.topic_specific_special_logic_forbidden",
-        "actual_status": "NOT_EXECUTED"
+        "actual_status": "FAIL"
       },
       {
         "article_id": "article:d8eb289e16d7ae816166fceb",
         "rule_id": "structure.topic_specific_special_logic_forbidden",
-        "actual_status": "NOT_EXECUTED"
+        "actual_status": "FAIL"
       },
       {
         "article_id": "article:0b5e5ad0a9fd0fc544a7b374",
         "rule_id": "structure.topic_specific_special_logic_forbidden",
-        "actual_status": "NOT_EXECUTED"
-      }
-    ],
-    "integrity_guard": [
-      {
-        "article_id": "article:986546ca9629376bbb59ecbd",
-        "rule_id": "integrity.internal_marker_bound",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:d8eb289e16d7ae816166fceb",
-        "rule_id": "integrity.internal_marker_bound",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:0b5e5ad0a9fd0fc544a7b374",
-        "rule_id": "integrity.internal_marker_bound",
-        "actual_status": "NOT_EXECUTED"
+        "actual_status": "FAIL"
       }
     ]
   },
@@ -130,6 +96,42 @@
       {
         "article_id": "article:0b5e5ad0a9fd0fc544a7b374",
         "rule_id": "integrity.rendered_evidence_class",
+        "actual_status": "NOT_EXECUTED"
+      }
+    ]
+  },
+  "deferred_original_finalization_owner": {
+    "endstempel_adapter": [
+      {
+        "article_id": "article:986546ca9629376bbb59ecbd",
+        "rule_id": "endstempel.signature",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:d8eb289e16d7ae816166fceb",
+        "rule_id": "endstempel.signature",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:0b5e5ad0a9fd0fc544a7b374",
+        "rule_id": "endstempel.signature",
+        "actual_status": "NOT_EXECUTED"
+      }
+    ],
+    "integrity_guard": [
+      {
+        "article_id": "article:986546ca9629376bbb59ecbd",
+        "rule_id": "integrity.internal_marker_bound",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:d8eb289e16d7ae816166fceb",
+        "rule_id": "integrity.internal_marker_bound",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:0b5e5ad0a9fd0fc544a7b374",
+        "rule_id": "integrity.internal_marker_bound",
         "actual_status": "NOT_EXECUTED"
       }
     ]
