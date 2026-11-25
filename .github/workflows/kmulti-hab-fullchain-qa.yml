@@ -142,7 +142,10 @@ jobs:
               'portal_auto/hab_current/hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json'
           ).read_text())
           upgraded=validate_current_hab_author_draft_preflight(
-              pkg,candidate,sources,registry_path=registry)
+              pkg,candidate,sources,registry_path=registry,
+              enforce_hab_hard_subset=False)
+          assert any(row['original_hab_110_partial']['failed']>0
+                     for row in upgraded['items']), 'New original QA must reject outdated prose'
           assert upgraded['article_count']==3
           assert [x['editorial_safety_style_format_only']['merksatz_count']
                   for x in upgraded['items']]==[1,1,1]
@@ -272,17 +275,23 @@ jobs:
           real_lt=json.loads((root/'KMULTI_HAB_EDITORIAL_3_REAL_LT68_NOT_RELEASED.json').read_text())
           merged=bind_hab_original_hard_language_receipt(candidates,author,real_lt)
           assert merged['article_count']==3
-          assert all((row['original_hab_110_partial']['passed'],
-                      row['original_hab_110_partial']['not_executed'],
-                      row['original_hab_110_partial']['failed'])==(57,53,0)
-                     for row in merged['items'])
+          for before,after in zip(author['items'],merged['items']):
+              previous=before['original_hab_110_partial']
+              current=after['original_hab_110_partial']
+              assert current['passed']==previous['passed']+1
+              assert current['not_executed']==previous['not_executed']-1
+              assert current['failed']==previous['failed']
+              assert (current['passed']+current['failed']+
+                      current['not_executed'])==110
+              assert current['failed']>0
+              assert not current['full_110_hard_rules_verified']
           assert not merged['full_hab_quality_approved']
           assert not merged['fact_owner_semantic_approval']
           assert not merged['word_press_import_file_created']
           assert not merged['publish_allowed']
           (root/'KMULTI_HAB_REAL_3_HARD_57_PLUS_REAL_LT68_NOT_IMPORT.json').write_text(
               json.dumps(merged,ensure_ascii=False,indent=2)+chr(10))
-          print('PASS: 57/110 real original KMulti HARD receipts per article, including one genuine pinned LT68 receipt, 53 UNEXECUTED, release BLOCKED')
+          print('PASS: independently executed pinned language receipt joined with real rule PASS/FAIL; all still-unexecuted rules and author repairs retained, release BLOCKED')
           PY
       - uses: actions/upload-artifact@v4
         with:
