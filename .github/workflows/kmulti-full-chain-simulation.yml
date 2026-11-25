@@ -24,6 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Existing Hab source owner reads ONLY this WordPress batch's research request
+        id: research_input
         run: |
           set -euo pipefail
           SOURCE_HASH=$(python - <<'PY'
@@ -35,9 +36,11 @@ jobs:
           )
           RESEARCH_REQUEST="kmulti_research_requests/${SOURCE_HASH}.json"
           if [ ! -s "$RESEARCH_REQUEST" ]; then
-            echo "KMULTI_EXISTING_SOURCE_REQUEST_FOR_CURRENT_BATCH_MISSING:$SOURCE_HASH" >&2
-            exit 2
+            echo "source_ready=false" >> "$GITHUB_OUTPUT"
+            echo "WAITING_FOR_CHAT_RESEARCH: submit the official-source evidence for this original batch to kmulti_research_requests/${SOURCE_HASH}.json; the original WordPress assignment and research task are already frozen in kmulti_research_orders/${SOURCE_HASH}.json. No false approval or WordPress file." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
+          echo "source_ready=true" >> "$GITHUB_OUTPUT"
           python offline_writer_dev/portal_auto/kmulti_hab_real_research.py \
             "$CURRENT_UPLOAD" \
             "$RESEARCH_REQUEST" \
@@ -56,6 +59,7 @@ jobs:
             'semantic_approval_not_invented':True,'K0_called':False},ensure_ascii=False))
           PY
       - name: Give existing Hab author its ORIGINAL jobs after real source capture
+        if: steps.research_input.outputs.source_ready == 'true'
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -83,6 +87,7 @@ jobs:
               'source_retrieval_matched':True,'publication_allowed':False},ensure_ascii=False))
           PY
       - name: Persist the existing ChatGPT author tasks from THIS original batch
+        if: steps.research_input.outputs.source_ready == 'true'
         run: |
           set -euo pipefail
           SOURCE_HASH=$(python - <<'PY'
@@ -112,6 +117,7 @@ jobs:
           fi
           echo "Original author handoff: kmulti_author_jobs/${SOURCE_HASH}.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Resume only when the ChatGPT manuscript for this batch exists
+        if: steps.research_input.outputs.source_ready == 'true'
         id: author_submission
         run: |
           set -euo pipefail
@@ -130,7 +136,7 @@ jobs:
             echo "WAITING_FOR_CHAT_AUTHOR: original research and author jobs durably stored; submit one matching manuscript under kmulti_author_drafts/${SOURCE_HASH}.json to resume. No WordPress file released." >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Existing Hab author accepts current-batch manuscript, never a fixed example
-        if: steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -242,12 +248,12 @@ jobs:
             'full_qa':False,'real_wp_import_created':False},ensure_ascii=False))
           PY
       - uses: actions/setup-java@v4
-        if: steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
         with:
           distribution: temurin
           java-version: '17'
       - name: Fetch verified original LanguageTool 6.8 for the three current camera manuscripts
-        if: steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
         run: |
           set -euo pipefail
           mkdir -p /tmp/kmulti-camera-lt68
@@ -258,7 +264,7 @@ jobs:
           unzip -q /tmp/kmulti-camera-lt68/LanguageTool-6.8.zip -d /tmp/kmulti-camera-lt68
           echo '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8  /tmp/kmulti-camera-lt68/LanguageTool-6.8/languagetool-commandline.jar' | sha256sum -c -
       - name: Check genuine LanguageTool 6.8 on exact three current Hab camera HTML files
-        if: steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -301,7 +307,7 @@ jobs:
               raise SystemExit('CURRENT_HAB_CAMERA_LANGUAGE_FINDINGS_RETURNED_TO_ORIGINAL_AUTHOR')
           PY
       - name: Bind independent REAL LT68 result into ORIGINAL Hab 110-rule ledger, only once
-        if: steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -324,7 +330,7 @@ jobs:
               'word_press_import_created':False},ensure_ascii=False))
           PY
       - name: Complete existing K-Multi QA-owner handoff from actual research, author and LT receipts
-        if: steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -466,7 +472,7 @@ jobs:
           retention-days: 7
 
       - name: Invoke EXISTING K-Multi final owner for the current WordPress batch
-        if: steps.author_submission.outputs.manuscript_present == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
         env:
           KMULTI_TRUSTED_QA_PUBLIC_KEY_HEX: ${{ secrets.KMULTI_TRUSTED_QA_PUBLIC_KEY_HEX }}
         run: |
@@ -487,7 +493,7 @@ jobs:
             --output KMULTI_WORDPRESS_IMPORT.json
           test -s KMULTI_WORDPRESS_IMPORT.json
       - uses: actions/upload-artifact@v4
-        if: success() && steps.author_submission.outputs.manuscript_present == 'true'
+        if: success() && steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
         with:
           name: KMulti-VERIFIED-REAL-WordPress-ONEFILE
           path: KMULTI_WORDPRESS_IMPORT.json
