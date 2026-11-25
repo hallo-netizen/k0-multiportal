@@ -725,6 +725,7 @@ jobs:
           # in the SAME QA stage. No new decision or invented PASS.
           owners={}
           deferred_wordpress={}
+          deferred_finalization={}
           for i,item in enumerate(packet['items']):
               article=draft['articles'][i]
               kind=author_jobs['jobs'][i]['rulebook_id']
@@ -748,6 +749,19 @@ jobs:
                       if statuses[rule['id']]!='NOT_EXECUTED':
                           raise SystemExit('KMULTI_WORDPRESS_VERIFIER_PREMATURE_RESULT')
                       continue
+                  # Original final signature and WordPress stored marker are
+                  # not knowable before generating/importing the draft.
+                  # The original release's strict post-draft owner retains
+                  # responsibility; never turn them into PASS here.
+                  if rule['id'] in (
+                      'endstempel.signature','integrity.internal_marker_bound'):
+                      if statuses[rule['id']]!='NOT_EXECUTED':
+                          raise SystemExit('KMULTI_FINAL_SIGNATURE_OR_MARKER_PREMATURE')
+                      deferred_finalization.setdefault(rule['owner'],[]).append({
+                          'article_id':article['article_id'],
+                          'rule_id':rule['id'],
+                          'actual_status':statuses[rule['id']]})
+                      continue
                   if statuses[rule['id']]!='PASS':
                       owner=rule['owner']
                       owners.setdefault(owner,[]).append({
@@ -758,6 +772,7 @@ jobs:
              'source_batch_sha256':sha,
              'responsible_original_owners':owners,
              'deferred_post_wordpress_owner':deferred_wordpress,
+             'deferred_original_finalization_owner':deferred_finalization,
              'independent_semantic_source_approval':False,
              'trusted_quality_certificate_present':False,
              'manual_publishing_allowed':False,
@@ -773,6 +788,7 @@ jobs:
              'original_hard_not_executed':[sum(x['status']=='NOT_EXECUTED' for x in r['rules']['results']) for r in rows],
              'pre_wordpress_owner_repairs':sum(len(v) for v in owners.values()),
              'deferred_original_wordpress_verification':sum(len(v) for v in deferred_wordpress.values()),
+             'deferred_original_finalization':sum(len(v) for v in deferred_finalization.values()),
              'external_semantic_approval':False,'certificate_generated':False,
              'word_press_import_created':False},ensure_ascii=False))
           PY
