@@ -459,21 +459,16 @@ jobs:
                   article['article_id']!=existing['article_id'] or
                   body_sha!=existing['draft_html_sha256']):
                   raise SystemExit('KMULTI_QA_OWNER_ORIGINAL_ARTICLE_IDENTITY_CHANGED')
-              # Reuse decisions that have ALREADY been made by their existing
-              # owner. This is only a name/receipt handoff, not a new checker:
-              # same validated metadata, links, original source trace, frozen
-              # content hash, published-draft flag and actual LT evidence.
-              source_present=all(f.get('source_retrieval_confirmed') is True
-                                 for f in source.get('fact_rows',[]))
+              # Only exactly equivalent existing owner receipts may be reused:
+              # validated type metadata, frozen content hash, original
+              # LanguageTool evidence and the existing non-publication flag.
+              # Section requirements and the already assigned type binding are
+              # also established by the author/route owner once. Other rules
+              # (e.g. real source title, runtime role registry, paragraph-level
+              # link placement) remain unexecuted, never proxy-approved.
               previously_passed={
                   'type.metadata_schema': (
                       pre['contract']=='KMULTI_HAB_ORIGINAL_57_HARD_WITH_REAL_LT68_V1'),
-                  'links.section_placement': (
-                      known.get('links.distributed_across_blocks')=='PASS' and
-                      known.get('links.not_clustered_at_end')=='PASS'),
-                  'facts.real_source_trace': (
-                      known.get('facts.trace_binding')=='PASS' and
-                      source_present),
                   'integrity.article_content_hash_bound': (
                       body_sha==existing['draft_html_sha256']),
                   'integrity.language_evidence': (
@@ -481,26 +476,15 @@ jobs:
                       language.get('article_html_sha256')==body_sha),
                   'publish.allowed': (
                       package.get('publish_allowed') is False),
-                  # Each following outcome was already decided by the original
-                  # author/structural/fact owner or frozen original rule binding.
+                  # Same original author/route owner, using its frozen receipt.
                   # The QA owner forwards the decision without inspecting text
                   # or running the content checker a second time.
-                  'facts.runtime_fact_allowlist': (
-                      known.get('facts.trace_binding')=='PASS' and
-                      known.get('facts.referenced_fact_exists')=='PASS'),
-                  'links.runtime_roles_bound': (
-                      known.get('links.required_roles')=='PASS' and
-                      known.get('links.relative_internal_only')=='PASS' and
-                      known.get('links.visible_exact')=='PASS'),
                   'integrity.section_requirements_present': (
                       known.get('structure.required_blocks')=='PASS' and
                       known.get('structure.required_lists')=='PASS' and
                       known.get('structure.required_blocks_nonempty')=='PASS'),
                   'integrity.article_type_definition_bound': (
-                      books['books'].get(assigned)==author_jobs['jobs'][i]['rulebook']),
-                  'integrity.internal_marker_bound': (
-                      known.get('facts.trace_binding')=='PASS' and
-                      known.get('structure.section_ids_unique')=='PASS')
+                      books['books'].get(assigned)==author_jobs['jobs'][i]['rulebook'])
               }
               reused={}
               for rule_id,passed in previously_passed.items():
