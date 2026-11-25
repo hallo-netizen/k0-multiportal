@@ -57,7 +57,12 @@ class OriginalHabFullChainTests(unittest.TestCase):
         self.assertEqual([x['result'] for x in r['stages'][:3]],
                          ['PASS','PASS','PASS_CREATED_NOT_RESEARCHED'])
         self.assertEqual(r['stages'][-1]['result'],'NOT_CREATED')
-        self.assertEqual(r['stages'][7]['executed_checks'],56)
+        self.assertGreaterEqual(r['stages'][7]['executed_checks'],71)
+        self.assertTrue(all(n>0 for n in
+                            r['stages'][7]['failed_checks_per_article']))
+        self.assertTrue(all(done+left==110 for done,left in zip(
+            r['stages'][7]['executed_checks_per_article'],
+            r['stages'][7]['remaining_checks_per_article'])))
 
     def test_actual_three_articles_and_twelve_claims_visible_without_false_release(self):
         r=audit(ORIGINAL)
@@ -70,7 +75,7 @@ class OriginalHabFullChainTests(unittest.TestCase):
         self.assertEqual(r['stages'][5]['result'],
                          'THREE_MANUAL_EDITORIAL_DRAFTS_PASS_PREFLIGHT_WRITER_RELEASE_BLOCKED')
         self.assertEqual(r['stages'][7]['result'],
-                         'PARTIAL_56_OF_110_PER_ARTICLE_54_NOT_EXECUTED')
+                         'REAL_ORIGINAL_HARD_RESULTS_WITH_AUTHOR_REPAIR_REQUESTS')
         self.assertFalse(r['full_hab_110_hard_rules_verified'])
         self.assertFalse(r['original_source_claim_context_review']['full_article_semantic_approval'])
         self.assertFalse(r['verified_wordpress_import_exists'])
