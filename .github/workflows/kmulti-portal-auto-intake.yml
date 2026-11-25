@@ -104,7 +104,7 @@ jobs:
           print(json.dumps({'status':handoff['status'],'portal_from_upload':handoff['portal_id'],
             'article_count':handoff['item_count'],'worker_rulebook_ids':[x['portal_rulebook_id_after_research'] for x in handoff['workers']],
             'shared_research':research['status'],
-            'text_rules_loaded':False,'writer_allowed':False,'old_k0_used':False},ensure_ascii=False))
+            'text_rules_loaded':False,'writer_allowed':False},ensure_ascii=False))
           PY
           PORTAL_ID=$(python - <<'PY'
           import json
@@ -265,7 +265,6 @@ jobs:
                       'hobby_full_114_hard_QA_executed':False,
                       'author_repair_loop_activated':False,
                       'wordpress_import_created':False,
-                      'K0_called':False
                   },ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
               Path('KMULTI_EXISTING_HOBBY_DRAFT_PREVIEW_NOT_IMPORT.json').write_text(
                   json.dumps(preview,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -293,8 +292,6 @@ jobs:
                       'original_existing_final_release_owner_called':True,
                       'real_final_release_owner_refusal':real_release_refusal,
                       'wordpress_import_created':False,
-                      'original_k0_repo_called':False,
-                      'original_k0_repo_changed':False}
           result_file.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(json.dumps(report,ensure_ascii=False))
           PY

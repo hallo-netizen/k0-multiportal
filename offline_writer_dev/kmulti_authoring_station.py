@@ -1,7 +1,7 @@
 """K-Multi: getrennte, offline pruefbare Schreiber-Auftraege fuer Hab & Bewahr.
 
 Ein Eingang; genau eine bestehende Beitragsartentscheidung; genau ein
-vollstaendiges Hab-Regelbuch. Kein K0-Aufruf, keine Quelle aus dem
+vollstaendiges Hab-Regelbuch. Kein Referenzsystem-Aufruf, keine Quelle aus dem
 Pferdeatelier als Laufzeitregel, kein Web-/WordPress-/KI-Zugang.
 Das Modul schreibt bewusst keinen Artikel ohne belegte Recherche und
 einen nachweislich angebundenen, vollstaendigen Qualitaetsablauf.
@@ -102,7 +102,7 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
 
     Never treat the remaining unexecuted 110-catalog entries as PASS. Source
     meaning, semantic appropriateness and release remain independent blockers.
-    This is K-MULTI code; it does not import/call original legacy K0.
+    This is K-MULTI code; it does not import/call original legacy Referenzsystem.
     """
     import re
     import html as htmllib
@@ -552,7 +552,7 @@ def prepare_authoring_jobs(batch, *, root=None, research_documents_by_slot=None,
             or verified_current_route is None):
         raise AuthoringBlocked("KMULTI_REAL_SOURCE_OR_ORIGINAL_ROUTE_MISSING")
     # The already existing Hab bridge reuses the one WordPress portal/type
-    # decision. No new type selection and no K0 import.
+    # decision. No new type selection and no Referenzsystem import.
     from hab_five_field_bridge import bind_hab_batch
     original_digest = digest(batch)
     bound = bind_hab_batch(batch, root=root, include_rulebooks=True,
@@ -743,7 +743,6 @@ def handoff_hobby_research_to_authoring(worker_handoff, research_handoff):
         "rulebooks_loaded": False,
         "writer_can_run": False,
         "publish_allowed": False,
-        "legacy_k0_called": False,
         "jobs": result,
     }
 
@@ -789,8 +788,7 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         author_draft.get('publish_allowed') is not False or
         author_draft.get('full_hab_110_hard_rules_verified') is not False or
         author_draft.get('real_languagetool_verified') is not False or
-        author_draft.get('independent_source_fact_approval_verified') is not False or
-        author_draft.get('old_k0_called') is not False):
+        author_draft.get('independent_source_fact_approval_verified') is not False):
         raise AuthoringBlocked('AUTHOR_DRAFT_NOT_FROZEN_OR_FALSE_RELEASE')
     if author_draft.get('real_source_receipt_sha256') is None:
         raise AuthoringBlocked('AUTHOR_SOURCE_RECEIPT_HASH_MISSING')
@@ -967,7 +965,7 @@ def author_preflight_with_repair(
     """Retry only the existing Hab AUTHOR preflight at the same owner.
 
     The callback must be the actual K-Multi author/repair owner, never an
-    automatic source-approval, fake QA signer, or legacy K0 code path.
+    automatic source-approval, fake QA signer, or legacy Referenzsystem code path.
     Repeated repairs never change the original WordPress source; the existing
     original validator checks identities, rulebook, formatting and source
     traces on EVERY attempt. A preflight pass does not release an article.

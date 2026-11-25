@@ -1,4 +1,4 @@
-"""K-Multi Hobby: one WordPress JSON release boundary, never the old K0.
+"""K-Multi Hobby: one WordPress JSON release boundary, never the old Referenzsystem.
 
 This is *not* an article writer, researcher or LanguageTool runner. A release
 needs independent trusted signed evidence from each actual K-Multi QA owner.
@@ -266,7 +266,7 @@ def release(package:dict,draft:dict,evidence:dict,approved_rulebook:dict,
     """One output JSON if, and only if, real trusted full K-Multi QA is proven."""
     payload,batch,receipt=_quality_payload_once(package,draft,evidence,approved_rulebook)
     # The single existing QA-owner evidence boundary above is the final
-    # quality authority, just as in K0. A separate signer is not a second
+    # quality authority, just as in Referenzsystem. A separate signer is not a second
     # editorial check and is not a requirement of the original workflow.
     # Historical explicitly signed calls remain supported unchanged.
     if certificate is not None or trusted_public_key_hex:

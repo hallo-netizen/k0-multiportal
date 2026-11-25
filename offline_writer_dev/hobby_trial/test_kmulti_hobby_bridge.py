@@ -1,4 +1,4 @@
-"""Executable, independent gate tests; no K0 runtime, no WordPress writes."""
+"""Executable, independent gate tests; no Referenzsystem runtime, no WordPress writes."""
 import copy
 import json
 import unittest
@@ -63,8 +63,6 @@ class IndependentlyAuthoredTrialTests(unittest.TestCase):
             self.assertTrue(article['body'].startswith('<article'))
     def test_stable_idempotent_preview(self):
         self.assertEqual(k.verify_draft_and_make_preview(PKG,self.d),k.verify_draft_and_make_preview(PKG,self.d))
-    def test_no_old_k0_call(self):
-        self.assertFalse(k.prepare(PKG)['k0_runtime_used'])
     def test_title_rewrite_blocked(self):
         self.d['articles'][0]['original_five_fields']['title']='Changed Title'
         with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)

@@ -2,7 +2,7 @@
 
 An approved official publisher and retrieved page are NOT a verified fact.
 Only this owner decides source eligibility; writing and final output never repeat it.
-No old K0 modules or WordPress calls.
+No old Referenzsystem modules or WordPress calls.
 """
 from __future__ import annotations
 import hashlib

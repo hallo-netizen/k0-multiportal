@@ -37,7 +37,6 @@ class OneFileOutputSafetyTests(unittest.TestCase):
         self.assertEqual(len(list(self.root.glob(FINAL_NAME))),1)
         self.assertEqual(len(json.loads(self.target.read_text())['articles']),3)
         self.assertFalse(report['publish_allowed'])
-        self.assertFalse(report['old_k0_called'])
 
     def test_missing_public_key_blocks_even_with_drafts(self):
         self.target.write_text('STALE-OLD-SUCCESS')

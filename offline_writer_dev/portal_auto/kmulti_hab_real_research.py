@@ -3,7 +3,7 @@
 This is an extension of the actual shared owner (kmulti_primary_source_capture),
 NOT a new fact authority and NOT an article writer. It binds current frozen
 WordPress articles to exact externally found source excerpts. Semantic approval,
-article writing, full QA and publication remain locked. No legacy K0 calls.
+article writing, full QA and publication remain locked. No legacy Referenzsystem calls.
 """
 from __future__ import annotations
 import argparse
@@ -110,7 +110,7 @@ def run(package:dict, request:dict, *, registry_path:Path,
         'distinct_official_sources':len(source_result),'sources':source_result,
         'items':facts_by_article,'original_3_article_metadata_unchanged':True,
         'semantic_fact_approval':False,'research_complete':False,
-        'old_k0_called':False,'no_provider_keyword_queries':True,
+        'no_provider_keyword_queries':True,
         'writer_allowed':False,'language_tool_performed':False,
         'full_qa_performed':False,'publish_allowed':False,
         'wordpress_import_created':False}
@@ -122,7 +122,7 @@ def bind_reviewed_claim_context(original_receipt: dict, contextual_review: dict)
 
     This proves the review dossier matches all original article/claim identity
     fields. It does NOT claim that all body assertions are checked, nor replace
-    full independent semantic QA. No second source lookup, no K0, no release.
+    full independent semantic QA. No second source lookup, no Referenzsystem, no release.
     """
     check(isinstance(original_receipt, dict) and
           original_receipt.get("contract") ==

@@ -1,7 +1,7 @@
 """Audit the *current* original K-Multi stages against a genuine Hab WordPress source.
 
 Runs existing original owners, never claims that a missing writer, real source QA,
-full-rule checks or LanguageTool have passed. No legacy K0, no production writes.
+full-rule checks or LanguageTool have passed. No legacy Referenzsystem, no production writes.
 Every unexecuted stage is explicitly BLOCKED, never silently counted as PASS.
 """
 from __future__ import annotations
@@ -218,7 +218,7 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
              'rule_execution_or_exclusion_approval_evidence':False},
         'portal_text_rules_loaded_in_production_order':False,
         'new_provider_queries':0,
-        'legacy_K0_invoked':False,
+        
         'verified_wordpress_import_exists':False,
         'next_required_original_owner':'SHARED_FACTS_OWNER_THEN_HAB_WRITER_AND_REAL_FULL_QA',
     }

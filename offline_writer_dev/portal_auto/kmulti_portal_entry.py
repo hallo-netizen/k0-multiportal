@@ -1,6 +1,6 @@
 """K-Multi ONE upload: derive the portal and worker routing from original WP receipt.
 
-This is an independent K-Multi component; it does NOT import or invoke K0.
+This is an independent K-Multi component; it does NOT import or invoke Referenzsystem.
 Portal and type hints are fixed ONCE on entry; actual editorial rulebooks are
 loaded only AFTER independently proven shared fact research.
 """
@@ -129,11 +129,11 @@ def verify_source(package, registry):
             'portal_rulebooks_loaded':False, 'research_complete':False,
             'writer_allowed':False, 'publish_allowed':False,
             'source_authentication_note':'SOURCE_HAS_UNKEYED_CHECKSUM_ONLY_NOT_ISSUER_SIGNATURE',
-            'legacy_k0_called':False}
+            }
 
 
 def main():
-    ap = argparse.ArgumentParser(description='K-Multi one-file portal-auto ingress, never calls K0')
+    ap = argparse.ArgumentParser(description='K-Multi one-file portal-auto ingress, never calls Referenzsystem')
     ap.add_argument('wordpress_file'); ap.add_argument('--registry',required=True)
     ap.add_argument('--output',required=True)
     args = ap.parse_args()
@@ -188,4 +188,4 @@ def build_worker_handoff(validated):
         'item_count':validated['original_item_count'],
         'workers':[_handoff_worker(x) for x in validated['items']],
         'research_confirmed':False,'writer_allowed':False,
-        'publish_allowed':False,'legacy_k0_called':False}
+        'publish_allowed':False,}

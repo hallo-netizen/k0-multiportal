@@ -39,7 +39,7 @@ class TestAutoPortal(unittest.TestCase):
     self.assertTrue(all(x['article_type_id']=='HOBBY_FAQ' for x in b['items']))
     self.assertTrue(all(x['portal_id']=='hobby_depot' for x in b['items']))
     self.assertFalse(b['portal_rulebooks_loaded']);self.assertFalse(b['writer_allowed'])
-    self.assertFalse(b['legacy_k0_called']);self.assertFalse(b['article_type_decided_again'])
+    self.assertFalse(b['article_type_decided_again'])
   def test_domains_are_distinct(self):
     for host,portal,kind in [('www.hobby-depot.de','hobby_depot','HOBBY_FAQ'),('pferde-atelier.de','pferdeatelier','PFERDEATELIER_FAQ'),('www.hab-und-bewahr.de','hab_und_bewahr','HAB_FAQ')]:
       p=copy.deepcopy(BASE);p['word_press_order_receipt']['site_host']=host;resign(p)

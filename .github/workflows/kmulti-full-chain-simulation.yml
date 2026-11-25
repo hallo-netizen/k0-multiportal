@@ -1,4 +1,4 @@
-name: K-Multi existing Hab production chain (original owners, no K0)
+name: K-Multi existing Hab production chain (original owners, no Referenzsystem)
 on:
   workflow_call:
     inputs:
@@ -78,7 +78,7 @@ jobs:
           print(json.dumps({'real_official_sources_retrieved':r['distinct_official_sources'],
             'actual_claim_excerpts_matched':r['total_claims'],
             'current_article_count':r['item_count'],
-            'semantic_approval_not_invented':True,'K0_called':False},ensure_ascii=False))
+            'semantic_approval_not_invented':True},ensure_ascii=False))
           PY
       - name: Give existing Hab author its ORIGINAL jobs after real source capture
         if: steps.research_input.outputs.source_ready == 'true'
@@ -180,7 +180,7 @@ jobs:
           out_articles=[]
           for original,source,record in zip(package['k0_intake']['items'],receipt['items'],templates['articles']):
               assert record['original_five_fields']==original and record['article_id']==source['article_id']
-              # K0-style original author handoff: accept an already written
+              # Referenzsystem-style original author handoff: accept an already written
               # HTML manuscript for THIS frozen WordPress source and keep
               # the existing author + source-trace owner as the only validator.
               # Historic author templates remain supported for old drafts.
@@ -229,11 +229,11 @@ jobs:
                  'full_hab_110_hard_rules_verified':False,
                  'real_languagetool_verified':False,
                  'independent_source_fact_approval_verified':False,
-                 'old_k0_called':False}
+                 }
           draft_path=root/'KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json'
           draft_path.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           def same_existing_author(current,problem,attempt):
-              # K0-style SAME-author return, no new checker or decision.
+              # Referenzsystem-style SAME-author return, no new checker or decision.
               # An explicitly revised original writer draft can be supplied
               # through this existing author handoff; never forge a revision.
               request={'contract':'KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1',
@@ -499,7 +499,7 @@ jobs:
              'independent_semantic_source_approval':False,
              'trusted_quality_certificate_present':False,
              'manual_publishing_allowed':False,
-             'legacy_k0_called':False}
+             }
           (root/'KMULTI_ORIGINAL_QA_OWNER_REPAIR_REQUEST_NOT_IMPORT.json').write_text(
               json.dumps(repair,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           dest=root/'kmulti_qa_owner_repairs'/(sha+'.json')

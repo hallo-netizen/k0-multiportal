@@ -1,5 +1,5 @@
 """Choose ONLY an actually newly added JSON from the current GitHub push.
-No old GitHub run, no fixture substitution, no default batch. No K0 call.
+No old GitHub run, no fixture substitution, no default batch. No Referenzsystem call.
 """
 from __future__ import annotations
 import re
@@ -41,7 +41,7 @@ def guard_git_diff(before, after):
 def select_author_submission_original(before, after, repo_root):
     """Existing single-file intake also resumes on ONE actual new writer draft.
 
-    Mirrors K0's *handoff*, not its code: the draft points to a verified
+    Mirrors Referenzsystem's *handoff*, not its code: the draft points to a verified
     immutable original WordPress batch. Never fall back to a different batch.
     The subsequent original portal routing and author owner still run.
     """

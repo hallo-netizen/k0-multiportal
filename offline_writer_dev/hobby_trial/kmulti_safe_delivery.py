@@ -1,7 +1,7 @@
-"""K-Multi final chat-download boundary, not a writer and NEVER K0.
+"""K-Multi final chat-download boundary, not a writer and NEVER Referenzsystem.
 
 Only already-completed QA-owner receipts for the exact current article may
-produce the single WordPress JSON, as in K0. A failed run cannot leave an old
+produce the single WordPress JSON, as in Referenzsystem. A failed run cannot leave an old
 file behind. Historical signed deliveries remain supported, not required.
 """
 from __future__ import annotations
@@ -44,7 +44,7 @@ def load_one(path):
 def finalize_from_current_file(input_file, draft_file, evidence_file,
                                approved_rulebook_file, certificate_file,
                                output_file, *, env=None):
-    """Atomic transport only. Never manufacture evidence, approve text or call K0."""
+    """Atomic transport only. Never manufacture evidence, approve text or call Referenzsystem."""
     output=clean_output_target(output_file)
     # Explicitly destroy a stale artifact before every attempt. A failed run
     # must not allow an older import file to be offered as this run's success.
@@ -52,9 +52,9 @@ def finalize_from_current_file(input_file, draft_file, evidence_file,
         output.unlink()
     env=os.environ if env is None else env
     trusted=str(env.get(TRUST_ENV) or "")
-    # K0 principle: the existing owner has already checked content. This
+    # Referenzsystem principle: the existing owner has already checked content. This
     # transport boundary consumes those exact receipts once, without asking
-    # for an extra independently signed approval that K0 does not require.
+    # for an extra independently signed approval that Referenzsystem does not require.
     # Legacy signed deliveries stay valid, but are never required by the
     # original K-Multi workflow when no signer was configured.
     certificate_path=Path(certificate_file)
@@ -108,11 +108,11 @@ def finalize_from_current_file(input_file, draft_file, evidence_file,
     return {"status":"VERIFIED_SINGLE_WORDPRESS_FILE_CREATED",
             "article_count":len(result["articles"]),
             "path":str(output),"sha256":hashlib.sha256(encoded).hexdigest(),
-            "publish_allowed":False,"old_k0_called":False}
+            "publish_allowed":False}
 
 
 def main():
-    p=argparse.ArgumentParser(description="K-Multi single verified WordPress file; never K0")
+    p=argparse.ArgumentParser(description="K-Multi single verified WordPress file; never Referenzsystem")
     p.add_argument("current_wordpress_upload")
     p.add_argument("author_drafts")
     p.add_argument("real_qa_evidence")

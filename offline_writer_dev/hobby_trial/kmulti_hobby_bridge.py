@@ -1,4 +1,4 @@
-"""Independent K-Multi Hobbydepot test entry/exit (NO legacy K0 calls).
+"""Independent K-Multi Hobbydepot test entry/exit (NO legacy Referenzsystem calls).
 
 The signed WordPress five-field decision remains its only authority.
 All outputs from this script remain OFFLINE_TEST_ONLY until the independent
@@ -39,7 +39,7 @@ def exact_object(v, names, code):
 
 
 def open_package(package):
-    """One actual WP K0-export envelope; *never* call the K0 writer/runtime."""
+    """One actual WP Referenzsystem-export envelope; *never* call the Referenzsystem writer/runtime."""
     if not isinstance(package, dict) or set(package) != {"contract", "publish_allowed", "k0_intake", "word_press_order_receipt"}:
         fail("PACKAGE_FIELDS_CHANGED")
     if package["contract"] != "WP_K0_UPLOAD_PACKAGE_V1" or package["publish_allowed"] is not False:
@@ -116,7 +116,7 @@ def prepare(package, *, rulebook_path=None):
              "research_status":"SOURCES_NOT_YET_AUTHORIZED","writer_status":"WAITING_FOR_VERIFIED_FACTS"})
     return {"contract":TRIAL_CONTRACT,"status":"KMULTI_RESEARCH_FIRST_OFFLINE_TEST_ONLY",
       "source_batch_sha256":batch["batch_sha256"],"portal_id":"hobby_depot","publish_allowed":False,
-      "writer_can_run":False,"k0_runtime_used":False,"original_metadata_changed":False,
+      "writer_can_run":False,"original_metadata_changed":False,
       "own_rulebook_verified":own_book,"items":items}
 
 
@@ -170,7 +170,7 @@ def verify_draft_and_make_preview(package, draft, *, rulebook_path=None):
           "slug":slug,"body":body,"sources":dr["sources"],"word_count":num,"h2_count":sections})
     return {"contract":"KMULTI_HOBBY_WORDPRESS_PREVIEW_V1", "source_intake_sha256":batch["batch_sha256"],
        "status":"STRUCTURAL_TRIAL_PASS_FULL_LT68_AND_RULEBOOK_QA_OPEN",
-       "authoring_system":"NEW_KMULTI_TRIAL_NOT_LEGACY_K0", "article_count":len(out),
+       "authoring_system":"KMULTI_INDEPENDENT_TRIAL", "article_count":len(out),
        "publish_allowed":False,"ready_for_wordpress_import":False,
        "own_rulebook_verified":own_book,
        "missing_full_quality_proof":["INDEPENDENT_KMULTI_FULL_121_RULE_QA","LANGUAGETOOL_6_8","SIGNED_AUTHORING_RESEARCH_RECEIPTS"],
@@ -178,7 +178,7 @@ def verify_draft_and_make_preview(package, draft, *, rulebook_path=None):
 
 
 def main():
-    ap=argparse.ArgumentParser(description="Independent K-Multi Hobby trial; NEVER touches K0")
+    ap=argparse.ArgumentParser(description="Independent K-Multi Hobby trial; NEVER touches Referenzsystem")
     ap.add_argument("mode",choices=("prepare","preview"))
     ap.add_argument("original_package")
     ap.add_argument("draft",nargs="?",help="K-Multi-authored article drafts, preview mode only")
