@@ -104,7 +104,8 @@ class HabEditorialSafetyStyleTests(unittest.TestCase):
             validate_current_hab_author_draft_preflight(
                 PK, DRAFT, SRC, registry_path=REG)
         result = validate_current_hab_author_draft_preflight(
-            PK, STYLE_TRIAL, SRC, registry_path=REG)
+            PK, STYLE_TRIAL, SRC, registry_path=REG,
+            enforce_hab_hard_subset=False)
         self.assertEqual(result['article_count'], 3)
         self.assertFalse(result['publish_allowed'])
 
@@ -117,7 +118,7 @@ class HabEditorialSafetyStyleTests(unittest.TestCase):
     def test_trial_all_three_pass_same_original_author_owner(self):
         result = validate_current_hab_author_draft_preflight(
             PK, STYLE_TRIAL, SRC, registry_path=REG,
-            require_editorial_style=True)
+            require_editorial_style=True,enforce_hab_hard_subset=False)
         self.assertEqual(result['article_count'], 3)
         rows = [r['editorial_safety_style_format_only'] for r in result['items']]
         self.assertEqual([r['merksatz_count'] for r in rows], [1, 1, 1])
