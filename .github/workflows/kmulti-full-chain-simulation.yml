@@ -196,7 +196,10 @@ jobs:
                       raise SystemExit('KMULTI_FULL_HTML_MUST_CONTAIN_REAL_SOURCE_TRACES')
               else:
                   html=record['html_template_with_source_trace_placeholders']
-                  assert html.count('{{TRACE')==len(source['fact_rows'])
+                  # One verified source may legitimately be cited in several
+                  # sections. Require every original fact, without restricting
+                  # the number of citations to the number of source rows.
+                  assert html.count('{{TRACE')>=len(source['fact_rows'])
                   for i,fact in enumerate(source['fact_rows']):
                       # Bind the publisher already established by the SAME
                       # existing source owner; never guess from an unrelated URL.
@@ -212,7 +215,7 @@ jobs:
                             +fact['retrieved_original_sha256']+'" data-source-title="'
                             +title+'"></span>')
                       token='{{TRACE'+str(i)+'}}'
-                      assert html.count(token)==1
+                      assert html.count(token)>=1
                       html=html.replace(token,span)
                   assert '{{TRACE' not in html
               out_articles.append({
