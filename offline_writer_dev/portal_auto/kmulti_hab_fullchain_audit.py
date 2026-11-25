@@ -117,13 +117,18 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
     candidate = json.loads((current_dir/'hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json').read_text(encoding='utf-8'))
     candidate_preflight = validate_current_hab_author_draft_preflight(
         incoming, candidate, source_receipt,
-        registry_path=root / 'offline_writer_dev' / 'portal_auto' / 'KMULTI_PORTAL_REGISTRY.json')
+        registry_path=root / 'offline_writer_dev' / 'portal_auto' / 'KMULTI_PORTAL_REGISTRY.json',
+        enforce_hab_hard_subset=False)
     hard_audits=[x['original_hab_110_partial'] for x in candidate_preflight['items']]
+    # The existing historical candidates now expose actual failed HARD rules.
+    # The audit must prove the repair gates rather than freeze a green count.
     if len(hard_audits)!=3 or any(a['original_hard_rule_catalog_total']!=110 or
-            a['failed']!=0 or a['actually_executed']!=56 or
-            a['not_executed']!=54 or a['full_110_hard_rules_verified'] is not False
+            a['actually_executed']<71 or a['failed']<1 or
+            a['actually_executed']+a['not_executed']!=110 or
+            a['passed']+a['failed']!=a['actually_executed'] or
+            a['full_110_hard_rules_verified'] is not False
             for a in hard_audits):
-        raise AuditBlocked('HAB_ACTUAL_ORIGINAL_110_PARTIAL_NOT_VERIFIED')
+        raise AuditBlocked('HAB_ACTUAL_ORIGINAL_110_OWNER_RESULTS_INVALID')
     if (source_review['reviewed_claim_contexts'] != 12 or
             source_review['sources_present_in_frozen_receipt'] != 5 or
             candidate_preflight['article_count'] != 3 or
@@ -185,8 +190,9 @@ def audit(source_file: Path, root: Path = REPO) -> dict:
              'books_integrity_audited_separately':True},
             {'stage':'06_hab_writer_and_repair','result':'THREE_MANUAL_EDITORIAL_DRAFTS_PASS_PREFLIGHT_WRITER_RELEASE_BLOCKED','original_guard':writer_gate,'drafts_present':3,'editorial_merksaetze':3,'full_qa_approved':False},
             {'stage':'07_real_language_tool_6_8','result':'NOT_RUN_IN_THIS_AUDIT_SEPARATE_ORIGINAL_LT68_GITHUB_JOB','fail_closed_guard':lt_gate},
-            {'stage':'08_all_hab_hard_rules','result':'PARTIAL_56_OF_110_PER_ARTICLE_54_NOT_EXECUTED',
-             'required_hard_checks_per_article':110,'executed_checks':56,
+            {'stage':'08_all_hab_hard_rules','result':'REAL_ORIGINAL_HARD_RESULTS_WITH_AUTHOR_REPAIR_REQUESTS',
+             'required_hard_checks_per_article':110,
+             'executed_checks':hard_audits[0]['actually_executed'],
              'executed_checks_per_article':[a['actually_executed'] for a in hard_audits],
              'passes_per_article':[a['passed'] for a in hard_audits],
              'remaining_checks_per_article':[a['not_executed'] for a in hard_audits],
