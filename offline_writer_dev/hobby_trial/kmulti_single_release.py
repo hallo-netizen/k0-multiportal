@@ -256,10 +256,16 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
             # The exact five original WordPress-owner rules are postponed,
             # NOT waived or falsely stamped PASS. Every other HARD must have
             # genuine prior PASS in the single original QA receipt.
-            later={r['id'] for r in rules if
-                   r['owner']=='wordpress_verify_adapter' or
-                   r['check_stage']=='WORDPRESS_VERIFY'}
-            if len(later)!=5 or not later.issubset(hard):
+            rendered={r['id'] for r in rules if
+                      r['owner']=='wordpress_verify_adapter' or
+                      r['check_stage']=='WORDPRESS_VERIFY'}
+            # Original WordPress draft import precedes final signing and
+            # creation of the stored WordPress meta marker. Both are checked
+            # by their EXISTING owners after the draft exists, never waived.
+            final_only={'endstempel.signature','integrity.internal_marker_bound'}
+            later=rendered|final_only
+            if (len(rendered)!=5 or len(later)!=7 or
+                    not later.issubset(hard)):
                 deny('WORDPRESS_STAGE_RULE_CATALOG_DRIFT')
             if any(byid[k]!='PASS' for k in hard-later):
                 deny('HARD_PRE_WORDPRESS_RULE_NOT_PASSED')
@@ -283,6 +289,8 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
             r['id'] for r in hab_catalogs[0]['rules']
             if r['owner']=='wordpress_verify_adapter'
             or r['check_stage']=='WORDPRESS_VERIFY')
+        payload['deferred_original_finalization_rule_ids']=[
+            'endstempel.signature','integrity.internal_marker_bound']
     if is_five:
         payload['shared_catalog_sha256'] = book['shared_catalog_sha256']
     return payload,batch,receipt
