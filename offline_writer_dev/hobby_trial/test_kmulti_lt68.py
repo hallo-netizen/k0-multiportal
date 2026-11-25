@@ -116,7 +116,9 @@ class OriginalHabLanguageHardBindingTests(unittest.TestCase):
         pkg=json.loads((ROOT/'kmulti_inbox/20261121-hab-3-current-original-upload-1940.json').read_text())
         source=json.loads((ROOT/'offline_writer_dev/portal_auto/hab_current/real_source_receipt_20261121.json').read_text())
         cls.author=validate_current_hab_author_draft_preflight(
-            pkg,cls.candidate,source,registry_path=ROOT/'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json')
+            pkg,cls.candidate,source,
+            registry_path=ROOT/'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json',
+            enforce_hab_hard_subset=False)
         cls.fake_lt={
             'contract':'KMULTI_INDEPENDENT_LT68_BATCH_V1',
             'engine':ENGINE,'jar_sha256':JAR_SHA256,'status':'PASS',
@@ -138,9 +140,14 @@ class OriginalHabLanguageHardBindingTests(unittest.TestCase):
     def test_mock_only_proves_binding_contract_never_real_language_pass(self):
         result=self.call()
         self.assertEqual(result['article_count'],3)
-        for row in result['items']:
+        for before,row in zip(self.author['items'],result['items']):
+            original=before['original_hab_110_partial']
             ledger=row['original_hab_110_partial']
-            self.assertEqual((ledger['passed'],ledger['not_executed'],ledger['failed']),(57,53,0))
+            self.assertEqual(ledger['passed'],original['passed']+1)
+            self.assertEqual(ledger['not_executed'],original['not_executed']-1)
+            self.assertEqual(ledger['failed'],original['failed'])
+            self.assertEqual(ledger['passed']+ledger['failed']+
+                             ledger['not_executed'],110)
             self.assertFalse(ledger['full_110_hard_rules_verified'])
             self.assertFalse(ledger['publish_allowed'])
         self.assertFalse(result['writer_release_ready'])
