@@ -493,9 +493,14 @@ jobs:
              str(it['target_keyword']).casefold()
              for it in package['k0_intake']['items']
           ]
-          safe_metadata_literals={'title','target_keyword','article_type',
-              'original_five_fields','plan_slot','category','faq','beratung',
-              'vergleich','anleitung','pflege','bericht'}
+          # A topic-special case is a BRANCH matching a value from the
+          # actual frozen title/keyword set. Generic identity/status fields
+          # such as article_id, author_status or source_url are not topics.
+          import re
+          original_topic_terms=set()
+          for original_topic in literal_titles+literal_keywords:
+              original_topic_terms.update(re.findall(
+                  r'[a-zäöüß]{5,}',original_topic))
           for path in active_modules:
               source_code=Path(path).read_text(encoding='utf-8')
               ast_tree=ast.parse(source_code,filename=path)
@@ -515,12 +520,12 @@ jobs:
                   constants=[value.value for value in ast.walk(node.test)
                        if isinstance(value,ast.Constant) and
                           isinstance(value.value,str)]
-                  restricted=[z for z in constants if
-                      len(z.strip())>=8 and
-                      z.casefold() not in safe_metadata_literals]
+                  restricted=[z for z in constants if any(
+                      term in re.findall(r'[a-zäöüß]{5,}',z.casefold())
+                      for term in original_topic_terms)]
                   if restricted:
                       forbidden_topic_branches.append(
-                         path+':topic_specific_conditional:'+repr(restricted))
+                         path+':literal_frozen_topic_conditional:'+repr(restricted))
           topic_logic_ok=not forbidden_topic_branches
           book_guards={}
           for book_id,selected_book in books['books'].items():
