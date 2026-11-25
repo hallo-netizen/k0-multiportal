@@ -1163,6 +1163,9 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
                 'article_id':row['article_id'],
                 'plan_slot':row['original_five_fields']['plan_slot'],
                 'rule_ids':[x['id'] for x in actual_hard['rules']
+                            if x['status']=='FAIL'],
+                'findings':[{'rule_id':x['id'],'evidence':x['evidence']}
+                            for x in actual_hard['rules']
                             if x['status']=='FAIL']})
         status.append({'article_id':row['article_id'],
             'original_article_type':row['original_five_fields']['article_type'],
