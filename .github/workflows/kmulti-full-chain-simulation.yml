@@ -399,6 +399,7 @@ jobs:
               'word_press_import_created':False},ensure_ascii=False))
           PY
       - name: Complete existing K-Multi QA-owner handoff from actual research, author and LT receipts
+        id: qa_owner
         if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true' && steps.author_owner.outputs.author_ready == 'true' && steps.language_owner.outputs.language_ready == 'true'
         run: |
           set -euo pipefail
@@ -409,6 +410,18 @@ jobs:
           load=lambda p:json.loads(Path(p).read_text(encoding='utf-8'))
           package=load(os.environ['CURRENT_UPLOAD'])
           sha=package['k0_intake']['batch_sha256']
+          # The exact original QA owner can resume with a submitted final
+          # evidence receipt. Do not overwrite it with this provisional report.
+          # The existing final release validates the full receipt once.
+          submitted=root/'kmulti_qa_evidence'/(sha+'.json')
+          if submitted.is_file():
+              evidence=load(submitted)
+              if (evidence.get('contract')!='KMULTI_HAB_FULL_QA_EVIDENCE_V1'
+                      or evidence.get('source_batch_sha256')!=sha
+                      or evidence.get('publish_allowed') is not False):
+                  raise SystemExit('KMULTI_SUBMITTED_ORIGINAL_QA_IDENTITY_INVALID')
+              print('KMULTI_EXISTING_QA_OWNER_RECEIPT_REUSED_NO_SECOND_QUALITY_DECISION')
+              raise SystemExit(0)
           draft=load('KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json')
           research=load('KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json')
           pre=load('KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json')
@@ -518,14 +531,21 @@ jobs:
           print(json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))['k0_intake']['batch_sha256'])
           PY
           )
-          git add -- "kmulti_qa_owner_repairs/${SOURCE_HASH}.json"
-          if ! git diff --cached --quiet; then
-            git config user.name 'kmulti-original-qa-owner'
-            git config user.email 'actions@users.noreply.github.com'
-            git commit -m "K-Multi: persist existing QA owner's repair handback"
-            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          if [ -s "kmulti_qa_owner_repairs/${SOURCE_HASH}.json" ]; then
+            git add -- "kmulti_qa_owner_repairs/${SOURCE_HASH}.json"
+            if ! git diff --cached --quiet; then
+              git config user.name 'kmulti-original-qa-owner'
+              git config user.email 'actions@users.noreply.github.com'
+              git commit -m "K-Multi: persist existing QA owner's repair handback"
+              git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+            fi
+            echo "qa_ready=false" >> "$GITHUB_OUTPUT"
+            echo "WAITING_FOR_ORIGINAL_QA_OWNER: kmulti_qa_owner_repairs/${SOURCE_HASH}.json; no false WordPress file." >> "$GITHUB_STEP_SUMMARY"
+          else
+            test -s "kmulti_qa_evidence/${SOURCE_HASH}.json"
+            echo "qa_ready=true" >> "$GITHUB_OUTPUT"
+            echo "Existing original owner QA submission received. Only original release determines readiness." >> "$GITHUB_STEP_SUMMARY"
           fi
-          echo "Existing QA owner return saved: kmulti_qa_owner_repairs/${SOURCE_HASH}.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -558,7 +578,7 @@ jobs:
           retention-days: 7
 
       - name: Invoke EXISTING K-Multi final owner for the current WordPress batch
-        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true' && steps.author_owner.outputs.author_ready == 'true' && steps.language_owner.outputs.language_ready == 'true'
+        if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true' && steps.author_owner.outputs.author_ready == 'true' && steps.language_owner.outputs.language_ready == 'true' && steps.qa_owner.outputs.qa_ready == 'true'
         run: |
           set -euo pipefail
           SOURCE_HASH=$(python - <<'PY'
@@ -577,7 +597,7 @@ jobs:
             --output KMULTI_WORDPRESS_IMPORT.json
           test -s KMULTI_WORDPRESS_IMPORT.json
       - uses: actions/upload-artifact@v4
-        if: success() && steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true' && steps.author_owner.outputs.author_ready == 'true' && steps.language_owner.outputs.language_ready == 'true'
+        if: success() && steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true' && steps.author_owner.outputs.author_ready == 'true' && steps.language_owner.outputs.language_ready == 'true' && steps.qa_owner.outputs.qa_ready == 'true'
         with:
           name: KMulti-VERIFIED-REAL-WordPress-ONEFILE
           path: KMULTI_WORDPRESS_IMPORT.json
