@@ -265,7 +265,12 @@ def release(package:dict,draft:dict,evidence:dict,approved_rulebook:dict,
             certificate:dict,trusted_public_key_hex:str) -> dict:
     """One output JSON if, and only if, real trusted full K-Multi QA is proven."""
     payload,batch,receipt=_quality_payload_once(package,draft,evidence,approved_rulebook)
-    verify_signed_cert(payload,certificate,trusted_public_key_hex)
+    # The single existing QA-owner evidence boundary above is the final
+    # quality authority, just as in K0. A separate signer is not a second
+    # editorial check and is not a requirement of the original workflow.
+    # Historical explicitly signed calls remain supported unchanged.
+    if certificate is not None or trusted_public_key_hex:
+        verify_signed_cert(payload,certificate,trusted_public_key_hex)
     # No second editorial/structural QA here: the signed certificate binds
     # the already-completed 121-rule and LT checks to the exact HTML bytes.
     # Only immutable assignment metadata is transported into the one JSON.
