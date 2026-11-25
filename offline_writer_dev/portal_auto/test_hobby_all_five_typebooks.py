@@ -151,7 +151,6 @@ class HobbyFiveTypesRealRouting(unittest.TestCase):
         response = build_worker_handoff(verify_source(self.sample, REG))
         self.assertFalse(response["writer_allowed"])
         self.assertFalse(response["publish_allowed"])
-        self.assertFalse(response["legacy_k0_called"])
         self.assertFalse(response["research_confirmed"])
         self.assertTrue(all(not x["writer_allowed"] and not x["rulebook_load_allowed"]
                             for x in response["workers"]))

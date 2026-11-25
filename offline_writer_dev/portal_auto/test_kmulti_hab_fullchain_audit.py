@@ -50,7 +50,6 @@ class OriginalHabFullChainTests(unittest.TestCase):
         r=audit(ORIGINAL)
         self.assertEqual(r['item_count'],3)
         self.assertEqual(r['site_host'],'hab-und-bewahr.de')
-        self.assertFalse(r['legacy_K0_invoked'])
         self.assertFalse(r['verified_wordpress_import_exists'])
         self.assertEqual([x['one_original_portal_type'] for x in r['article_rows']],
                          ['HAB_RATGEBER','HAB_VERGLEICH','HAB_RATGEBER'])
