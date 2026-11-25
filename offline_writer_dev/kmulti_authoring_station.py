@@ -629,16 +629,23 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
     # authority evidence rows. If a source ever asserts a product-option
     # label, it must be separately bound by the SAME source owner.
     labelled_options=re.findall(r'\bdata-source-option="([^"]+)"',body)
-    official_names=[
-        name for name in re.findall(r'data-source-title="([^"]+)"',body)
-        if name.strip()]
+    publisher_names={}
+    for span in trace_tags:
+        fid=re.search(r'data-fact-id="([^"]+)"',span.group(0))
+        label=re.search(r'data-source-title="([^"]+)"',span.group(0))
+        if not fid or not label or fid.group(1) not in source_by_id:
+            continue
+        url=source_by_id[fid.group(1)]["source_url"]
+        publisher_names.setdefault(url,set()).add(label.group(1))
+    inconsistent_labels={
+        url:sorted(names) for url,names in publisher_names.items()
+        if len(names)!=1 or not next(iter(names)).strip()}
     add_original("facts.source_label_option_match",
-        not labelled_options and bool(official_names) and
-        all(name in ("Polizeiliche Kriminalprävention",
-                     "Bayerisches Landesamt für Datenschutzaufsicht")
-            for name in official_names),
+        not labelled_options and bool(publisher_names) and
+        not inconsistent_labels,
         {"option_specific_source_labels":labelled_options,
-         "existing_source_titles":sorted(set(official_names)),
+         "inconsistent_official_publisher_labels":inconsistent_labels,
+         "source_url_count":len(publisher_names),
          "source_options_not_claimed":not bool(labelled_options)})
 
     add_original("type.metadata_schema",not meta_find,
