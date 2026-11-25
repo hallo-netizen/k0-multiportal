@@ -272,6 +272,20 @@ class HabOriginalHardSubsetTests(unittest.TestCase):
         self.assertFalse(report['full_hab_quality_approved'])
         self.assertFalse(report['word_press_import_file_created'])
 
+    def test_original_source_owner_excerpt_proofs_bound_without_claiming_semantics(self):
+        report=self.run_trial()
+        self.assertEqual(report['article_count'],3)
+        for row in report['items']:
+            ledger=row['original_hab_110_partial']
+            matched=[r for r in ledger['rules']
+                     if r['id']=='facts.referenced_fact_verified']
+            self.assertEqual(len(matched),1)
+            self.assertEqual(matched[0]['status'],'PASS')
+            self.assertTrue(matched[0]['evidence']['original_source_receipt_verified'])
+            self.assertFalse(matched[0]['evidence']['full_article_semantic_approval_claimed'])
+            self.assertFalse(ledger['full_110_hard_rules_verified'])
+        self.assertFalse(report['fact_owner_semantic_approval'])
+
     def blocked(self,change,rule_id):
         report=self.run_trial(change)
         rejected={row['id'] for item in report['items']
