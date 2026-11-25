@@ -464,7 +464,18 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
         if visible and len(visible.split())>=5:
             prose_units.append((chunk,visible,set(
                 re.findall(r'data-fact-id="([^"]+)"',chunk))))
-    unsupported_units=[txt[:75] for _,txt,u in prose_units if not u]
+    # Distinguish claims invoking public authorities or concrete legal,
+    # security and numeric facts from neutral instructions/formatting.
+    # A missing marker on real authority claims is an author repair.
+    # General semantic source adequacy stays with the original source owner.
+    factual_cues=re.compile(
+        r'\b(?:polizei|polizeiberatung|datenschutzaufsicht|'
+        r'datenschutzbehörde|gesetzlich|unzulässig|zulässig|'
+        r'behördlich|amtlich|grundsätzlich verboten|dürfen nicht|'
+        r'darf nicht|verlangt|vorschreibt)\b',re.I)
+    unsupported_units=[txt[:75] for _,txt,u in prose_units
+        if not u and (factual_cues.search(txt) or
+                      re.search(r'(?<!\w)\d+(?:[.,]\d+)?(?!\w)',txt))]
     number_errors=[]
     lexical_total=0
     lexical_supported=0
@@ -495,8 +506,21 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
         re.sub(r'<h2\b[^>]*>.*?</h2>'," ",chunk,flags=re.S|re.I)))
         for kind,chunk in normal_rows
         if re.search(r'<h2\b[^>]*>(.*?)</h2>',chunk,re.S|re.I)]
+    # German compounds and inflections must not create false repairs:
+    # Setarten/Set, prüfen/prüfe, Kameras/Kamera have matching stems.
+    def heading_matches_its_section(head,section_terms):
+        tokens=[t for t in normalize_heading(head).split()
+                if len(t)>=3 and t not in sig_stops]
+        expanded=[t for t in section_terms if len(t)>=3]
+        return any(h[:3]==word[:3] for h in tokens for word in expanded)
+    content_heading_pairs=[(normalize_heading(re.search(
+        r'<h2\b[^>]*>(.*?)</h2>',chunk,re.S|re.I).group(1)),
+        normalize_heading(re.sub(r'<h2\b[^>]*>.*?</h2>'," ",chunk,
+                                 flags=re.S|re.I)).split())
+        for kind,chunk in normal_rows
+        if re.search(r'<h2\b[^>]*>(.*?)</h2>',chunk,re.S|re.I)]
     unrelated_headings=[head for head,terms in content_heading_pairs
-        if head in heading_filler or not (signature(head)&terms)]
+        if head in heading_filler or not heading_matches_its_section(head,terms)]
     intent_tokens=signature(article["original_five_fields"]["title"]+
                             " "+article["original_five_fields"]["target_keyword"])
     relevant_headings=[head for head,_ in content_heading_pairs
