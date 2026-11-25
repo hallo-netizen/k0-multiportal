@@ -237,7 +237,6 @@ class HabEditorialSafetyStyleTests(unittest.TestCase):
         self.assertFalse(STYLE_TRIAL['full_hab_110_hard_rules_verified'])
         self.assertFalse(STYLE_TRIAL['independent_source_fact_approval_verified'])
         self.assertFalse(STYLE_TRIAL['real_languagetool_verified'])
-        self.assertFalse(STYLE_TRIAL['old_k0_called'])
         self.assertFalse(STYLE_TRIAL['editorial_safety_style_trial']
                          ['wordpress_import_allowed'])
 

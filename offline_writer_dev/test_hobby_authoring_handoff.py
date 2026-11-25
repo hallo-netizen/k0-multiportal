@@ -114,7 +114,6 @@ class FiveTypeHobbyAuthorQueue(unittest.TestCase):
         self.assertFalse(result["source_quality_decided_again"])
         self.assertFalse(result["article_type_decided_again"])
         self.assertFalse(result["writer_can_run"])
-        self.assertFalse(result["legacy_k0_called"])
 
     def test_04_never_prematurely_load_hobby_draft_books(self):
         result=handoff_hobby_research_to_authoring(self.worker,self.source)

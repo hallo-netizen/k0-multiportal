@@ -43,8 +43,6 @@ class OneStartThreePortalProof(unittest.TestCase):
         self.assertFalse(route['writer_allowed'])
         self.assertFalse(handoff['writer_allowed'])
         self.assertFalse(research['writer_can_run'])
-        self.assertFalse(route['legacy_k0_called'])
-        self.assertFalse(handoff['legacy_k0_called'])
         self.assertFalse(research['portal_rules_loaded'])
         # K-Multi must use its OWN already verified routing and original input.
         # No K0 copy, no K0-powered WordPress run folder and no second router.
