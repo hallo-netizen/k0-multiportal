@@ -513,7 +513,9 @@ jobs:
                          **({'evidence_origin':reused[rule['id']]}
                             if rule['id'] in reused else {})}
                        for rule in catalog]
-              if (sum(x['status']=='PASS' for x in results)<57 or
+              # Exact original author and language outcomes, not hard-coded
+              # count. One owner makes the decision; QA merely binds it.
+              if (sum(x['status']=='PASS' for x in results)<original['passed'] or
                   any(x['status']=='FAIL' for x in results)):
                   raise SystemExit('KMULTI_QA_OWNER_EXISTING_AUTOMATED_CHECK_FAILED')
               rows.append({'article_id':article['article_id'],
