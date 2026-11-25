@@ -477,6 +477,50 @@ jobs:
           isolation_suite.run(isolation_result)
           isolation_ok=(isolation_result.wasSuccessful() and
                         isolation_result.testsRun==3)
+          # The existing SYSTEM owner verifies the same K-Multi routing and
+          # writer code has no literal current-topic exception. AST prevents
+          # simplistic grep of fixture text or a duplicate article check.
+          import ast
+          active_modules=[
+             'offline_writer_dev/kmulti_authoring_station.py',
+             'offline_writer_dev/portal_auto/kmulti_portal_entry.py',
+             'offline_writer_dev/portal_auto/kmulti_hab_real_research.py']
+          forbidden_topic_branches=[]
+          literal_titles=[
+             str(it['title']).casefold() for it in package['k0_intake']['items']
+          ]
+          literal_keywords=[
+             str(it['target_keyword']).casefold()
+             for it in package['k0_intake']['items']
+          ]
+          safe_metadata_literals={'title','target_keyword','article_type',
+              'original_five_fields','plan_slot','category','faq','beratung',
+              'vergleich','anleitung','pflege','bericht'}
+          for path in active_modules:
+              source_code=Path(path).read_text(encoding='utf-8')
+              ast_tree=ast.parse(source_code,filename=path)
+              for title in literal_titles+literal_keywords:
+                  if len(title)>=8 and title in source_code.casefold():
+                      forbidden_topic_branches.append(path+':literal_topic:'+title)
+              for node in ast.walk(ast_tree):
+                  if not isinstance(node,(ast.If,ast.IfExp)):
+                      continue
+                  clause=ast.unparse(node.test).casefold()
+                  if ('target_keyword' not in clause and
+                      'original_five_fields' not in clause and
+                      'article[\'title\']' not in clause and
+                      'article["title"]' not in clause):
+                      continue
+                  constants=[value.value for value in ast.walk(node.test)
+                       if isinstance(value,ast.Constant) and
+                          isinstance(value.value,str)]
+                  restricted=[z for z in constants if
+                      len(z.strip())>=8 and
+                      z.casefold() not in safe_metadata_literals]
+                  if restricted:
+                      forbidden_topic_branches.append(
+                         path+':topic_specific_conditional:'+repr(restricted))
+          topic_logic_ok=not forbidden_topic_branches
           book_guards={}
           for book_id,selected_book in books['books'].items():
               regs=selected_book['grundregeln_original_unveraendert']['regelkatalog_vollkopie']['rules']
@@ -495,6 +539,7 @@ jobs:
                       lt['jar_sha256']=='2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8'
                       and lt['engine']=='LanguageTool 6.8'),
                   'isolation.no_legacy_runtime_dependency': isolation_ok,
+                  'structure.topic_specific_special_logic_forbidden':topic_logic_ok,
                   'meta.ppm104_parity': (
                       selected_book['grundregeln_original_unveraendert']
                           ['pruefmaschinenumfang_vollkopie']
@@ -673,7 +718,10 @@ jobs:
                                             'integrity.quality_binding_present',
                                             'integrity.wave2_contract') else {}),
                           **({'original_registry_snapshot_sha256':frozen_wp_source_sha}
-                             if rule_id=='integrity.link_registry_hash' else {})}
+                             if rule_id=='integrity.link_registry_hash' else {}),
+                          **({'active_modules_examined':active_modules,
+                              'topic_specific_branches_found':forbidden_topic_branches}
+                             if rule_id=='structure.topic_specific_special_logic_forbidden' else {})}
                   elif prev=='PASS':
                       # The original owner already checked it. Never repeat.
                       continue
