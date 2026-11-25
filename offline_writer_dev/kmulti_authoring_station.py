@@ -1178,6 +1178,52 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
             'original_hab_110_partial':actual_hard,
             'language_tool_performed':False,'all_110_hab_hard_rules_performed':False,
             'wordpress_import_approved':False})
+    # One original author decision for the WHOLE batch: reject recycled
+    # introductions across separate articles. The same existing content
+    # receipt is extended before its single consolidated repair handback.
+    intro_vocab=[]
+    for raw_article in rows:
+        match=re.search(r'<p\b[^>]*data-kmulti-block="intro"[^>]*>(.*?)</p>',
+                        raw_article['html'],re.S|re.I)
+        plain=re.sub(r'<[^>]+>', ' ',match.group(1) if match else '')
+        intro_vocab.append(set(re.findall(r'[a-zäöüß]{4,}',plain.casefold())))
+    maximum_intro_similarity=0.55
+    similarities=[]
+    for first in range(len(intro_vocab)):
+        for second in range(first+1,len(intro_vocab)):
+            x,y=intro_vocab[first],intro_vocab[second]
+            similarities.append({
+                'a':first,'b':second,
+                'ratio':len(x&y)/len(x|y) if x|y else 1.0})
+    for i,author_row in enumerate(status):
+        ledger=author_row['original_hab_110_partial']
+        matches=[rule for rule in ledger['rules']
+                 if rule['id']=='surface.intro_similarity']
+        if len(matches)!=1 or matches[0]['status']!='NOT_EXECUTED':
+            raise AuthoringBlocked('HAB_ORIGINAL_BATCH_INTRO_OWNER_DUPLICATED')
+        relevant=[pair for pair in similarities if pair['a']==i or pair['b']==i]
+        bad=[pair for pair in relevant
+             if pair['ratio']>maximum_intro_similarity]
+        matches[0]['status']='FAIL' if bad else 'PASS'
+        matches[0]['evidence']={
+            'checked_article_pairs':relevant,
+            'maximum_original_similarity':maximum_intro_similarity}
+        ledger['actually_executed']+=1
+        ledger['not_executed']-=1
+        ledger['failed' if bad else 'passed']+=1
+        if bad and enforce_hab_hard_subset:
+            entry=next((p for p in original_author_rule_repairs
+                        if p['article_id']==author_row['article_id']),None)
+            if entry is None:
+                entry={'article_id':author_row['article_id'],
+                       'plan_slot':rows[i]['original_five_fields']['plan_slot'],
+                       'rule_ids':[],'findings':[]}
+                original_author_rule_repairs.append(entry)
+            entry['rule_ids'].append('surface.intro_similarity')
+            entry['findings'].append({
+                'rule_id':'surface.intro_similarity',
+                'evidence':matches[0]['evidence']})
+
     if original_author_rule_repairs:
         # A single actionable owner handback for all articles; no re-run of
         # already completed quality decisions and no partial silent approval.
