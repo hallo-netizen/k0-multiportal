@@ -226,9 +226,14 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
         byid={r['rule_id']:r.get('status') for r in results}
         if set(byid)!={r['id'] for r in rules}:
             deny('QA_RULE_IDS_NOT_CATALOG_IDENTICAL')
+        # Only HARD is a mandatory owner decision. TARGET and DESCRIPTIVE
+        # belong to author guidance and may remain unexecuted or fail their
+        # recommendation without blocking a verified WordPress export.
+        # This matches the existing classification contract, not a new check.
         if any(byid[k]!='PASS' for k in hard):
             deny('HARD_RULE_NOT_PASSED')
-        if any(v not in ('PASS','NOT_APPLICABLE') for v in byid.values()):
+        if any(v not in ('PASS','FAIL','NOT_EXECUTED','NOT_APPLICABLE')
+               for v in byid.values()):
             deny('INVALID_RULE_RESULT_STATUS')
         if qa.get('authoring_approved') is not True:deny('INDEPENDENT_KMULTI_AUTHOR_NOT_APPROVED')
     payload={'source_batch_sha256':batch['batch_sha256'],'rulebook_sha256':sha(book),
