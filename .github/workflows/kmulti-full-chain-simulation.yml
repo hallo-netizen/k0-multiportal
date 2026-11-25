@@ -466,6 +466,17 @@ jobs:
           guard_source=Path('offline_writer_dev/hobby_trial/kmulti_single_release.py').read_text(encoding='utf-8')
           release_fail_closed=('HARD_RULE_NOT_PASSED' in guard_source and
                   'ALL_ORIGINAL_PORTAL_RULES_NOT_RUN' in guard_source)
+          # Existing isolation-owner tests execute ONCE for this original
+          # batch, not once per article. Their pre-existing implementation
+          # checks active workflow and Python imports for dependency leakage.
+          import unittest,sys
+          sys.path.insert(0,'offline_writer_dev/portal_auto')
+          from test_kmulti_no_k0_runtime import NoK0Runtime
+          isolation_suite=unittest.defaultTestLoader.loadTestsFromTestCase(NoK0Runtime)
+          isolation_result=unittest.TestResult()
+          isolation_suite.run(isolation_result)
+          isolation_ok=(isolation_result.wasSuccessful() and
+                        isolation_result.testsRun==3)
           book_guards={}
           for book_id,selected_book in books['books'].items():
               regs=selected_book['grundregeln_original_unveraendert']['regelkatalog_vollkopie']['rules']
@@ -482,7 +493,18 @@ jobs:
                   'baseline.external_gate_hash_binding': (
                       len(books.get('book_source_git_blobs',{}).get(book_id,''))==40 and
                       lt['jar_sha256']=='2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8'
-                      and lt['engine']=='LanguageTool 6.8')
+                      and lt['engine']=='LanguageTool 6.8'),
+                  'isolation.no_legacy_runtime_dependency': isolation_ok,
+                  'meta.ppm104_parity': (
+                      selected_book['grundregeln_original_unveraendert']
+                          ['pruefmaschinenumfang_vollkopie']
+                          ['groups']['PPM_6_7_9']['count']==104 and
+                      sum(z.get('source') in ('K9_RULE_FIELD_INVENTORY',
+                                               'PPM679_EXACT_104_PARITY')
+                          for z in regs)==104 and
+                      len(set(z['id'] for z in regs
+                              if z.get('source') in ('K9_RULE_FIELD_INVENTORY',
+                                                    'PPM679_EXACT_104_PARITY')))==104)
               }
           rows=[]
           for i,(article,existing,language,source) in enumerate(zip(
