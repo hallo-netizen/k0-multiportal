@@ -223,6 +223,9 @@ jobs:
                   'original_five_fields':original,
                   'html':html,
                   'type_metadata':record['type_metadata'],
+                  # Preserve the SAME author's already-made table choice;
+                  # the QA station reads it, never makes a second decision.
+                  'table_decision':record.get('table_decision'),
                   'source_fact_ids':[f['fact_id'] for f in source['fact_rows']],
                   'source_reference_urls':sorted({f['source_url'] for f in source['fact_rows']}),
                   'author_status':'MANUSCRIPT_PRESENT_REAL_SOURCE_TRACES_LANGUAGETOOL_AND_FULL_QA_OPEN'
