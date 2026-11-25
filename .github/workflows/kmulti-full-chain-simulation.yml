@@ -655,6 +655,7 @@ jobs:
           # Return every missing ORIGINAL rule directly to its catalog owner,
           # in the SAME QA stage. No new decision or invented PASS.
           owners={}
+          deferred_wordpress={}
           for i,item in enumerate(packet['items']):
               article=draft['articles'][i]
               kind=author_jobs['jobs'][i]['rulebook_id']
@@ -666,6 +667,18 @@ jobs:
                   # Only failed or unexecuted HARD owners receive repair tasks.
                   if rule['classification']!='HARD':
                       continue
+                  # These checks need the actual WordPress output. Keep
+                  # them explicitly NOT_EXECUTED until it exists; never
+                  # demand them as repairs before the import is generated.
+                  if (rule['owner']=='wordpress_verify_adapter'
+                          or rule['check_stage']=='WORDPRESS_VERIFY'):
+                      deferred_wordpress.setdefault(rule['owner'],[]).append({
+                          'article_id':article['article_id'],
+                          'rule_id':rule['id'],
+                          'actual_status':statuses[rule['id']]})
+                      if statuses[rule['id']]!='NOT_EXECUTED':
+                          raise SystemExit('KMULTI_WORDPRESS_VERIFIER_PREMATURE_RESULT')
+                      continue
                   if statuses[rule['id']]!='PASS':
                       owner=rule['owner']
                       owners.setdefault(owner,[]).append({
@@ -675,6 +688,7 @@ jobs:
              'status':'RETURN_MISSING_EVIDENCE_TO_ORIGINAL_QA_OWNERS',
              'source_batch_sha256':sha,
              'responsible_original_owners':owners,
+             'deferred_post_wordpress_owner':deferred_wordpress,
              'independent_semantic_source_approval':False,
              'trusted_quality_certificate_present':False,
              'manual_publishing_allowed':False,
@@ -688,6 +702,8 @@ jobs:
              'articles':len(rows),
              'all_original_rule_ids_listed_without_new_check':all(len(r['rules']['results'])==117 for r in rows),
              'original_hard_not_executed':[sum(x['status']=='NOT_EXECUTED' for x in r['rules']['results']) for r in rows],
+             'pre_wordpress_owner_repairs':sum(len(v) for v in owners.values()),
+             'deferred_original_wordpress_verification':sum(len(v) for v in deferred_wordpress.values()),
              'external_semantic_approval':False,'certificate_generated':False,
              'word_press_import_created':False},ensure_ascii=False))
           PY
