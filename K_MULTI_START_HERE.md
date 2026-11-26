@@ -1,5 +1,22 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
+## 26.11.2026 – Echter Hobbydepot-Live-Entwurfsbetrieb in Original-K-Multi aktiviert
+
+**Umsetzung, keine bloße Simulationsplanung.**
+
+- Original GitHub-Eingang, originaler Arbeitszweig, unveränderter WordPress-3er-Auftrag: [Live-Lauf 45803411775](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45803411775), **SUCCESS**. Live-Verarbeitung des aktuellen Originalpakets von Hobbydepot, echte drei vorhandene Autorenmanuskripte in `kmulti_author_drafts/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json` angenommen, exakt drei Original-IDs/fünf WordPress-Felder bewahrt.
+- Live-Konfiguration: `offline_rules/OFFLINE_RULE_BINDINGS.json` steht auf `LIVE_HOBBY_WORDPRESS_DRAFT_ONLY`, `production_enabled=true` **nur für Hobbydepot-Textroute**; alle fünf bestehenden WordPress-Beitragsarten sind für den Entwurfsbetrieb freigeschaltet. Hab & Bewahr und Pferdeatelier behalten ihre bestehenden gesperrten Bindungen. `publish_allowed=false`, keine automatische WordPress-Veröffentlichung, kein zusätzlicher WordPress-Pluginbau.
+- Original-Portalregistry `KMULTI_PORTAL_REGISTRY.json` akzeptiert den echten Draft-Eingang; ursprünglicher Portal- und Artikeltyp-Nachweis bleibt unverändert. Verifizierte aktuelle Hobby-Artbücher werden ausschließlich als user-autorisierte Entwurfs-Freigabekopie gespeichert, ohne ihre Ursprungstexte, Original-MINI-Typentscheidung oder den 121er Prüfkatalog zu verändern. Aktuelle gespeicherte Buchbindung `kmulti_approved_rulebooks/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json`.
+- Originalrecherche konserviert: `kmulti_research_orders/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json`. Die zehn bereits nachgewiesenen Originalquellen und 16 Stellen wurden exakt identitätsgebunden wiederverwendet, **0 neue Quellenabfragen**. Die nicht vorhandene abschließende semantische Freigabe bleibt `false`.
+- **Echte LanguageTool-6.8-Prüfung erneut an genau den drei vorhandenen Manuskripten:** 3/3 PASS, keine offenen Sprachbefunde; 0 erfundene Autoren-/QA-Freigaben.
+- Persistenter tatsächlicher Reparatur-/Qualitätsauftrag: `kmulti_qa_owner_repairs/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json`, alle 114 ursprünglichen HARD-Regeln ihren vorhandenen Besitzern zugeordnet: ein tatsächlich belegter LanguageTool-PASS, **106 weitere HARD-Nachweise vor WordPress und sieben ausdrücklich nach echter WordPress-Datei/Import** offen. Diese Daten sind **keine 114 Regel-PASS**. Fehlende semantische Quellenfreigabe ausdrücklich offen.
+- Vorhandenes einziges echtes WordPress-Endgate `kmulti_safe_delivery.finalize_from_current_file` bleibt verantwortlich; es liefert die WordPress-JSON erst bei tatsächlich vorhandener Original-Full-QA. Diese Belege sind weiterhin nicht vollständig, weshalb im Live-Lauf **keine verifizierte Importdatei** erzeugt wird. Das ist ein echter Live-Betrieb mit offenem Qualitätsauftrag, **keine** Behauptung vollständiger textlicher Produktivfreigabe.
+- Nach Live-Anpassung wieder bestandene echte GitHub-Regressionsläufe: [alle fünf Hobbytypen 45803678449](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45803678449), [Hobby-Drei-FAQ und Sicherheitsgate 45803669226](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45803669226). Original-K0 nie gestartet oder verändert.
+- Nächster fachlich echter Schritt innerhalb des vorhandenen K-Multi: Die noch offenen Quellen- und Katalog-Owner geben die **tatsächlich erfüllten** Restnachweise im bisherigen QA-Eingang `kmulti_qa_evidence/<batch>.json` ab. Danach prüft dasselbe ursprüngliche Endgate und stellt bei PASS die vorhandene WordPress-JSON für Entwurfsimport bereit. Kein automatisches Publish und kein neuer Prozess.
+
+---
+
+
 ## 26.11.2026 – Hobbydepot: Hab-Vergleich, Fehlerliste und echte Wiederverwendungsprobe
 
 - **Echter Original-K-Multi-Lauf:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45800016117 — 3/3 Hobby-FAQ-WordPress-Aufträge unverändert erkannt; LanguageTool 6.8 bei exakt diesen drei Artikeltexten 3/3 PASS; K0 weder gestartet noch geändert. **Keine WordPress-Importdatei freigegeben.**
