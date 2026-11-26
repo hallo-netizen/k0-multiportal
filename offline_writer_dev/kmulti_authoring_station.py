@@ -1193,10 +1193,10 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
             or readback.get('source_snapshot_complete') is not True
             or readback.get('read_only') is not True
             or readback.get('live_http_reverified') is not False
-            or readback.get('source_snapshot_sha256')!='4495e32b8ca3d1c75f9f08adef51f4eae5162617654734dccde80f3daa272f4f'
-            or len(readback.get('categories',[]))!=3
-            or len(set(c['slug'] for c in readback['categories']))!=3
-            or len(set(c['term_id'] for c in readback['categories']))!=3):
+            or readback.get('source_snapshot_sha256')!='9c10dc392ce2b09326ca54a815e569e8aa3bf3be6413dab9e686514f23743af8'
+            or len(readback.get('categories',[]))!=4
+            or len(set(c['slug'] for c in readback['categories']))!=4
+            or len(set(c['term_id'] for c in readback['categories']))!=4):
         raise AuthoringBlocked('HAB_FROZEN_WORDPRESS_CATEGORY_SOURCE_RECEIPT_INVALID')
     status=[]
     original_author_rule_repairs=[]
