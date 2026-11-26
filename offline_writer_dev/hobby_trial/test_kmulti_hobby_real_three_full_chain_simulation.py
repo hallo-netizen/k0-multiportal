@@ -264,6 +264,19 @@ def simulated_happy_path_transport_ONLY():
     confirm(pretend["SYNTHETIC_NOT_APPROVED"] is True,"NOT_TEST_BOOK")
     evidence=hypothetical_evidence(original,draft,pretend)
     confirm(evidence["SYNTHETIC_NOT_ACTUAL_QA"] is True,"NOT_TEST_QA")
+    # Only for a throwaway test: the seven ORIGINAL post-WordPress owners
+    # are NOT stamped PASS before the real WordPress import exists.
+    catalog=load(CATALOG)
+    after_import={r["id"] for r in catalog["rules"] if
+                  r["owner"]=="wordpress_verify_adapter" or
+                  r["check_stage"]=="WORDPRESS_VERIFY"} | {
+                     "endstempel.signature","integrity.internal_marker_bound"}
+    confirm(len(after_import)==7,"ORIGINAL_SEVEN_POST_WORDPRESS_RULES_CHANGED")
+    for row in evidence["items"]:
+        row["rules"]["status"]="READY_FOR_WORDPRESS_DRAFT_VERIFY"
+        for result in row["rules"]["results"]:
+            if result["rule_id"] in after_import:
+                result["status"]="NOT_EXECUTED"
     key=Ed25519PrivateKey.generate()
     pub=key.public_key().public_bytes(
         encoding=serialization.Encoding.Raw,
@@ -287,7 +300,7 @@ def simulated_happy_path_transport_ONLY():
         delivered=finalize_from_current_file(*inputs,target,
                                              env={TRUST_ENV:pub})
         serialized=load(target)
-        confirm(delivered["status"]=="VERIFIED_SINGLE_WORDPRESS_FILE_CREATED" and
+        confirm(delivered["status"]=="PRE_WORDPRESS_QUALITY_CHECKED_FILE_POST_IMPORT_VERIFY_PENDING" and
                 serialized["publish_allowed"] is False and
                 len(serialized["articles"])==3,
                 "EXISTING_SAFE_DELIVERY_SIMULATED_BYTES_FAILURE")
@@ -303,6 +316,7 @@ def simulated_happy_path_transport_ONLY():
             "status":"SIMULATED_E2E_FINAL_TRANSPORT_SUCCEEDED_TEST_DATA_ONLY",
             "disclaimer":"ARTIFICIAL_121_PASS_ARTIFICIAL_FACT_APPROVAL_ARTIFICIAL_AUTHOR_APPROVAL_ARTIFICIAL_SIGNING_KEY",
             "fake_rulebook":True,"fake_QA_evidence":True,
+            "original_seven_checks_deferred_not_falsely_passed":True,
             "fake_trusted_signing_key_ephemeral":True,
             "original_3_FAQ_HTML_and_five_fields_equal":True,
             "existing_safe_writer_used":True,
@@ -363,6 +377,7 @@ class OriginalThreeHobbyFullChainSimulation(unittest.TestCase):
         self.assertTrue(self.hypothetical["fake_QA_evidence"])
         self.assertTrue(self.hypothetical["fake_trusted_signing_key_ephemeral"])
         self.assertTrue(self.hypothetical["original_3_FAQ_HTML_and_five_fields_equal"])
+        self.assertTrue(self.hypothetical["original_seven_checks_deferred_not_falsely_passed"])
         self.assertFalse(self.hypothetical["real_wordpress_import_created"])
 
     def test_09_original_k0_never_called(self):
