@@ -1,0 +1,188 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "f7ab728791f79b35040baa257c964aa3ac5291e082e76b09be0db597b2f9917b",
+  "item_count": 3,
+  "total_claims": 12,
+  "distinct_official_sources": 5,
+  "sources": {
+    "https://de.wikipedia.org/wiki/Check24": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "b76b676e52dfffc2933bf98b87e994737538e7cbb20cff117bac898eb3447803",
+      "matched_claim_count": 1
+    },
+    "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm": {
+      "source_kind": "OFFICIAL_AUTHORITY",
+      "retrieved_original_sha256": "ee4bd50363ddaa0527b582976a137a3dbf298e167c8aa97bd10059886688d7d3",
+      "matched_claim_count": 3
+    },
+    "https://de.wikipedia.org/wiki/ADAC": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "c3c8c6c0e38100c9418d5ff4ecf0dfd7b8e197e2385ad6aa5b9cf24bb8c2cc20",
+      "matched_claim_count": 1
+    },
+    "https://de.wikipedia.org/wiki/Rechtsschutzversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa",
+      "matched_claim_count": 3
+    },
+    "https://de.wikipedia.org/wiki/Hausratversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa",
+      "matched_claim_count": 4
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:e4e1606ecbadb7c954b83d98",
+      "original_five_fields": {
+        "title": "Autoversicherung bei Check24 vergleichen",
+        "target_keyword": "check24 kfz versicherung",
+        "category": "vs-kfz-versicherung-tarife-vergleichen",
+        "article_type": "Vergleich",
+        "plan_slot": "901507c657bea1a86556f7592b6d8223f35f3f5ead05d5c3607f9caa35d0d03f"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "6dd3d7a11be5fcf3",
+          "statement": "Check24 ist eine Online-Vergleichsplattform und bietet unter anderem Vergleiche für Kfz-Versicherungen an; das ersetzt keinen eigenständigen Blick auf Vertragsbedingungen.",
+          "source_url": "https://de.wikipedia.org/wiki/Check24",
+          "evidence_text": "Vergleichsportal",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "b76b676e52dfffc2933bf98b87e994737538e7cbb20cff117bac898eb3447803"
+        },
+        {
+          "fact_id": "7f59617f94113bb9",
+          "statement": "Beim Zulassen eines Autos ist eine Haftpflichtversicherung erforderlich; sie ist vom freiwilligen Schutz des eigenen Fahrzeugs zu unterscheiden.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm",
+          "evidence_text": "you must insure it for third-party liability",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "ee4bd50363ddaa0527b582976a137a3dbf298e167c8aa97bd10059886688d7d3"
+        },
+        {
+          "fact_id": "a5c18a9ddd7bad85",
+          "statement": "Eine gesetzliche Kfz-Haftpflicht deckt grundsätzlich Schäden Dritter, nicht automatisch Reparaturen des eigenen Autos.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm",
+          "evidence_text": "the cost of repairs to your own vehicle",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "ee4bd50363ddaa0527b582976a137a3dbf298e167c8aa97bd10059886688d7d3"
+        },
+        {
+          "fact_id": "1f1eb474047447c5",
+          "statement": "Die Schadenhistorie kann die Versicherungsprämie beeinflussen; beim Tarifvergleich sind individuelle Angaben wichtig.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm",
+          "evidence_text": "your claims history can affect your insurance premiums",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "ee4bd50363ddaa0527b582976a137a3dbf298e167c8aa97bd10059886688d7d3"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:7d8fde9610a9434304fffeb4",
+      "original_five_fields": {
+        "title": "ADAC Rechtsschutzversicherung Leistungen und Kosten",
+        "target_keyword": "adac rechtsschutzversicherung",
+        "category": "vs-rechtsschutzversicherung-beratung",
+        "article_type": "Beratung",
+        "plan_slot": "7f607004fa1f6bf1fd9a89f66cdd2bdae669e50235a060cbd80e23985bbce422"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "fb34345ffb10d2fa",
+          "statement": "Der ADAC hat eine Versicherungsgesellschaft, die unter anderem Rechtsschutzversicherungen anbietet; eine Bewertung des aktuellen Tarifs folgt daraus nicht.",
+          "source_url": "https://de.wikipedia.org/wiki/ADAC",
+          "evidence_text": "ADAC Versicherung AG, München",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "c3c8c6c0e38100c9418d5ff4ecf0dfd7b8e197e2385ad6aa5b9cf24bb8c2cc20"
+        },
+        {
+          "fact_id": "dbc9c32ad0740c0d",
+          "statement": "Rechtsschutzbedingungen unterscheiden sich je nach vertraglich vereinbarten Leistungen; nicht jede Auseinandersetzung ist versichert.",
+          "source_url": "https://de.wikipedia.org/wiki/Rechtsschutzversicherung",
+          "evidence_text": "Basis der Rechtsschutzversicherung sind die Allgemeinen Rechtsschutzbedingungen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa"
+        },
+        {
+          "fact_id": "18bb0438b297f378",
+          "statement": "Bei Rechtsschutzversicherungen werden häufig Selbstbeteiligungen vereinbart, die bei den Kosten eines Rechtsstreits zu beachten sind.",
+          "source_url": "https://de.wikipedia.org/wiki/Rechtsschutzversicherung",
+          "evidence_text": "Überwiegend werden Selbstbeteiligungen vereinbart",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa"
+        },
+        {
+          "fact_id": "cc102db9ce834fc2",
+          "statement": "Bei Rechtsschutzversicherungen können Wartezeiten eine Rolle spielen; entscheidend sind die Bedingungen des konkreten Vertrags.",
+          "source_url": "https://de.wikipedia.org/wiki/Rechtsschutzversicherung",
+          "evidence_text": "Versicherungsgesellschaften fordern grundsätzlich auch eine Wartezeit",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:9fcf9e5fe241dd36eda1d484",
+      "original_five_fields": {
+        "title": "Was eine Hausratversicherung kostet",
+        "target_keyword": "hausratversicherung kosten",
+        "category": "vs-hausratversicherung-beitrage-und-selbstbeteiligung",
+        "article_type": "Beratung",
+        "plan_slot": "43dd26c42f7a926e133653e7f897ac83d1f91ab8612e2e1bbc4f2596ef8412eb"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "3365e9ff54b2ee4c",
+          "statement": "Die Kosten der Hausratversicherung hängen von Versicherungssumme, versicherten Risiken und Lage der Wohnung ab.",
+          "source_url": "https://de.wikipedia.org/wiki/Hausratversicherung",
+          "evidence_text": "Die Prämie der Hausratversicherung bemisst sich nach der Höhe der Versicherungssumme",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa"
+        },
+        {
+          "fact_id": "f78b6849dc587278",
+          "statement": "Viele Anbieter verwenden die Wohnfläche als Ansatz für die vereinbarte Versicherungssumme.",
+          "source_url": "https://de.wikipedia.org/wiki/Hausratversicherung",
+          "evidence_text": "durch eine Faustformel über die Wohnfläche errechnet",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa"
+        },
+        {
+          "fact_id": "1b730bd70a5e3105",
+          "statement": "Eine zu niedrig angesetzte Versicherungssumme kann im Schadenfall zu Unterversicherung führen.",
+          "source_url": "https://de.wikipedia.org/wiki/Hausratversicherung",
+          "evidence_text": "kommt es zu einer Unterversicherung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa"
+        },
+        {
+          "fact_id": "0c7695974de838ed",
+          "statement": "Der Umfang einer Hausratversicherung kann unter anderem Einbruchdiebstahl und Vandalismus betreffen; die konkrete Police ist ausschlaggebend.",
+          "source_url": "https://de.wikipedia.org/wiki/Hausratversicherung",
+          "evidence_text": "Einbruchdiebstahl, Raub und Vandalismus",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
