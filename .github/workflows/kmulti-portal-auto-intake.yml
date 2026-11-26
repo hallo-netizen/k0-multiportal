@@ -291,7 +291,7 @@ jobs:
                       'writer_repair_loop_activated':False,
                       'original_existing_final_release_owner_called':True,
                       'real_final_release_owner_refusal':real_release_refusal,
-                      'wordpress_import_created':False,
+                      'wordpress_import_created':False}
           result_file.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(json.dumps(report,ensure_ascii=False))
           PY
