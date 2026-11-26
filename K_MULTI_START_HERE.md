@@ -1,5 +1,17 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
+## 26.11.2026 – Einziger echter Autoren-Rücklauf für alle 3 Hobbydepot-FAQ angelegt
+
+**Originalstation benutzt, kein neuer Ablauf und keine Einzelpatches.** Die vorhandene ursprüngliche K-Multi-Reparaturbelegform `KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1` ist als **eine** Datei `kmulti_author_repairs/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json` mit dem tatsächlichen Original-Batch `c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de`, allen drei ursprünglichen Artikel-IDs und genau einem zuständigen Besitzer `KMULTI_HOBBY_AUTHOR` gespeichert. Inhalte wurden nicht umetikettiert. Der Original-WordPress-Export, fünf Metadatenfelder je Artikel, Kategorien, ursprüngliche Entwurfs-HTML, echte Quellenbelege und echte LanguageTool-Belege wurden nicht geändert.
+
+Die sechs grundsätzlichen in **einer** Autorenentscheidung zu korrigierenden Hauptursachen stehen in demselben Beleg: Original-750–900 Wörter (aktuelle 561/545/593), mindestens 4 H2 (aktuell je 3), mindestens 16 Absätze (aktuell je 10), genau 3 nachweisbar gültige interne Links (aktuell 0), ursprüngliche strukturierte Pflichtblöcke und belegte Faktmarkierungen (aktuell fehlend). Tabellenregel `REQUIRED_UNLESS_EXCEPTION` **nicht** eigenmächtig durch „Tabelle immer“ ersetzen: die echte bisherige Ausnahmezuständigkeit muss beim Originalbesitzer bleiben.
+
+**Wichtige technische Grenze nach direktem Originalcode-Lesen (kein Raten):** Die vorhandene Hobbydepot-Live-Ausführung ist auf den **alten unveränderten Originalautor-HTML-Hash** und die einmaligen 30-Absatz-Quellennachweise gebunden. Ein korrekt neu geschriebener Text macht die alten Fakten-/LanguageTool-Besitzerbelege automatisch ungültig; diese dürfen für neue HTML-Dateien nicht als `PASS` ausgegeben werden. Die originalen Besitzer müssen neues HTML erneut zuordnen; die 10 bereits archivierten Quellen können als bestehender Ursprung dienen, nicht als automatisch neuer Faktenbefund. Die existierende Hobby-Live-Strecke hat **keinen eigenständig laufenden Autorenagenten**, der den angelegten Reparaturbeleg automatisch in drei neue Manuskripte verwandelt. Der originale 121-Regel-Katalog mit 114 HARD ist weiterhin **keine tatsächlich ausführbare vollständige native Hobby-Regelprüfung**. Dieses Ausführungsglied fehlt; es ist nicht durch wiederholtes Starten reparierbar. Der echte Workflow kann unter dem Verbot von Neubau/Umbau/Entwicklung **nicht ehrlich als abgeschlossen gelten**. Keine Testunterschrift, kein künstlicher WP-Link, keine WordPress-Datei erzeugt.
+
+**Auftragsstand und Nachweis:** Ein echter Sammel-Reparaturbeleg statt sechs Einzelaufträge ist in `kmulti_author_repairs` hinterlegt, der gemeinsame Owner-Sammelstatus in `kmulti_qa_owner_repairs` aktualisiert. Die vier bisherigen GitHub-SUCCESS-Läufe und der byteidentische allgemeinverbindliche Regelwertestand bleiben unverändert. Dieser Eintrag ist eine dokumentierte Eigentümer-Übergabe, **kein vollendeter Autor-/QA-Lauf**.
+
+---
+
 ## 26.11.2026 – Reale Gesamt-Regression der unveränderten Grundregeln: bestanden
 
 Der **einzige gebündelte Code-/Daten-Commit** [6c0bac91738d735d48bb79978dc3754d22f15b91](https://github.com/hallo-netizen/k0-multiportal/commit/6c0bac91738d735d48bb79978dc3754d22f15b91) enthält alle 16 zusammengehörenden Dateien. Danach tatsächlich in GitHub auf exakt diesem Commit ausgeführt:
