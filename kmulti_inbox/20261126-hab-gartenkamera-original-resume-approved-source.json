@@ -1,0 +1,59 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 1,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Überwachungskamera für den Garten auswählen",
+                "target_keyword": "kamera für garten",
+                "category": "r3-grenzueberwachung-im-garten-e9b136c0",
+                "article_type": "Beratung",
+                "plan_slot": "cf70b2055b9dae14aebb07e621296a51fcb355079c6118a6b11f65a24afb5303"
+            }
+        ],
+        "batch_sha256": "bac6e555440e40ea39432faf721c8c99c59994c80c719632cb9a9e548125462f"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "hab-und-bewahr.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 1,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Überwachungskamera für den Garten auswählen",
+                    "target_keyword": "kamera für garten",
+                    "category": "r3-grenzueberwachung-im-garten-e9b136c0",
+                    "article_type": "Beratung",
+                    "plan_slot": "cf70b2055b9dae14aebb07e621296a51fcb355079c6118a6b11f65a24afb5303"
+                }
+            ],
+            "batch_sha256": "bac6e555440e40ea39432faf721c8c99c59994c80c719632cb9a9e548125462f"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Überwachungskamera für den Garten auswählen",
+                    "target_keyword": "kamera für garten",
+                    "category": "r3-grenzueberwachung-im-garten-e9b136c0",
+                    "article_type": "Beratung",
+                    "plan_slot": "cf70b2055b9dae14aebb07e621296a51fcb355079c6118a6b11f65a24afb5303"
+                },
+                "order_id": "TXE-0908d9abfa01467b4b6c1918eab6d3e7",
+                "article_id": "article:a862d3bdb85367ee56221e08",
+                "search_intent": "Eine wetterfeste Kamera zur Überwachung des privaten Gartens auswählen, mit Blick auf Erfassungsbereich, Nachtsicht, Stromversorgung und datenschutzkonforme Ausrichtung."
+            }
+        ],
+        "manifest_sha256": "69539731cb6edac99f265c177bd999fd47c0fa9a8da6af276e4ba37fdd3d7c9d"
+    }
+}
