@@ -1,7 +1,7 @@
 {
   "contract": "K0_MULTI_OFFLINE_RULE_BINDINGS_V1",
-  "mode": "OFFLINE_TEST_ONLY",
-  "production_enabled": false,
+  "mode": "LIVE_HOBBY_WORDPRESS_DRAFT_ONLY",
+  "production_enabled": true,
   "publish_allowed": false,
   "original_k0_read_only": true,
   "missing_portal_binding_action": "BLOCK",
@@ -22,10 +22,16 @@
       "wordpress_endpoint": null
     },
     "hobby_depot": {
-      "state": "NO_VALUES_BLOCKED",
-      "values_path": null,
-      "article_types_approved": [],
-      "category_binding": null,
+      "state": "LIVE_DRAFT_ENABLED",
+      "values_path": "offline_rules/portal_bindings/hobby_depot/regelbuecher/05_GEMEINSAME_REGELN.json",
+      "article_types_approved": [
+        "FAQ",
+        "Beratung",
+        "Pflege",
+        "Anleitung",
+        "Vergleich"
+      ],
+      "category_binding": "ORIGINAL_WORDPRESS_FIVE_FIELDS_UNCHANGED",
       "wordpress_endpoint": null
     },
     "hab_und_bewahr": {
