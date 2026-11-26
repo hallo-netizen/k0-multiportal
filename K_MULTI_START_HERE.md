@@ -1,5 +1,19 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
+## 26.11.2026 – Hobbydepot-Live: Original-K-Multi-Endprüfung in richtige Reihenfolge gebracht
+
+- **Tatsächliche Ursache:** Der bisherige Original-K-Multi-Freigabebesitzer `offline_writer_dev/hobby_trial/kmulti_single_release.py` erlaubte für Hab, aber noch nicht für Hobbydepot die originale Vor-WordPress-Prüfphase. Deshalb hätte selbst ein vollständig nachgewiesener Hobby-Artikel vor Erstellung der WordPress-Datei alle sieben erst danach möglichen Nachweise liefern müssen. Keine Qualitätsregel fehlte: Die **Ausführungsreihenfolge** war falsch.
+- **Minimaler bestehender Fix:** Derselbe bereits vorhandene Freigabebesitzer verwendet jetzt für Hobbydepot dieselbe richtige Phasenreihenfolge: **107 ursprüngliche HARD-Regeln müssen nachweislich vor WordPress PASS haben**; genau **fünf ursprüngliche WordPress-Prüfungen und zwei ursprüngliche Abschlussprüfungen** bleiben zwingend `NOT_EXECUTED`, bis ein echter WordPress-Entwurf existiert. Kein HARD ausgelassen und kein fremdes Portal, K0 oder K0-Code verändert.
+- **Echte GitHub-Actions-Negativ-/Positivtests:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45826021476 – **SUCCESS**, darunter vier zusätzliche strikt nur synthetische Sicherheitsfälle: korrekt zurückgestellte sieben Regeln, fehlender ursprünglicher Vor-WordPress-PASS sperrt, vorzeitiger WordPress-PASS sperrt, unvollständige 121 Ergebnisse sperren. Der Test-Writer verwendet ausschließlich vergängliche Testdaten, **keine** echte Freigabe.
+- **Originaler Hobbydepot-Dreiartikel-Paket-Endtest:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45826230249 – **SUCCESS**. Identische ursprüngliche fünf WordPress-Felder, ursprüngliche drei konkreten Artikeltexte; nur im bestehenden isolierten Test werden **künstliche** Qualitätsbelege verwendet, die sieben nachgeordneten Regeln bleiben ausdrücklich offen, der nur testweise erzeugte Import wird gelöscht. **Kein falsches Live-WordPress-JSON**.
+- **Fünf Typen und die Original-Routingstrecke erneut überprüft:** https://github.com/hallo-netizen/k0-multiportal/actions/runs/45826230196 – **SUCCESS**.
+- **Echte Dateiausgabe für den späteren Live-PASS vorbereitet:** Im bereits vorhandenen `.github/workflows/kmulti-portal-auto-intake.yml` wird bei tatsächlich freigegebener echter QA-Ausgabe **genau eine WordPress-JSON** als eigenes GitHub-Actions-Artefakt `KMulti-VERIFIED-REAL-WordPress-ONEFILE` gespeichert. Diagnose-Dateien werden getrennt ausgegeben; ohne echte JSON gibt es **kein** behauptetes Freigabe-Artefakt.
+- **Unverändert ehrlich OFFEN:** Der bereits gespeicherte aktuelle Hobbydepot-Auftrag enthält drei echte FAQ-Manuskripte, zehn einmal erhobene Quellen, 16 Quellenstellen und LanguageTool 6.8 PASS. Die semantische Quellenfreigabe und 106 weitere ursprüngliche Vor-WordPress-HARD-Owner-Nachweise fehlen; der eine bereits ausgeführte ursprüngliche LanguageTool-HARD-PASS zählt zu den 107 erforderlichen Vor-WordPress-Nachweisen. Noch keine endgültig geprüfte WordPress-Datei für Hobbydepot. **Keine zweite Recherche, keine doppelte Artikeltypentscheidung**.
+- **Nächster ursprünglicher Besitzer:** Die vorhandenen `kmulti_qa_owner_repairs/<batch>.json`-Aufträge an die dort genannten ursprünglichen Prüfbesitzer abarbeiten; für die bisherigen drei Manuskripte Faktenpass und die tatsächlichen ausstehenden Prüfnachweise belegen, nicht aus synthetischen Testprotokollen übernehmen. Original-K0 bleibt unangetastet.
+
+---
+
+
 ## 26.11.2026 – Echter Hobbydepot-Live-Entwurfsbetrieb in Original-K-Multi aktiviert
 
 **Umsetzung, keine bloße Simulationsplanung.**
