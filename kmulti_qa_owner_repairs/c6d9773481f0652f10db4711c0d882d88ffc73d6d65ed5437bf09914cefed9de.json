@@ -1,6 +1,6 @@
 {
   "contract": "KMULTI_ORIGINAL_HOBBY_QA_OWNER_REPAIR_REQUEST_V1",
-  "status": "SAME_ORIGINAL_HOBBY_AUTHOR_REVISION_SUBMITTED_REAL_LT_OWNER_PENDING_FULL_121_QA_OPEN",
+  "status": "AUTHOR_AND_FROZEN_SOURCE_SEMANTIC_AND_FRESH_REAL_LT68_PASSED_FULL_121_NATIVE_HARD_QA_MISSING",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
   "word_press_article_ids": [
@@ -11,20 +11,21 @@
   "original_source_review": {
     "source_count": 10,
     "excerpts": 16,
-    "paragraphs": 30,
+    "paragraphs": 51,
     "semantic_research_complete": false,
     "source_http_requeries": 0,
     "final_semantic_source_owner_review": {
       "existing_source_owner_receipt": "kmulti_source_semantic_reviews/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json",
-      "review_receipt_git_blob_sha": "965186f721398c5fb2c3e398f03c2a955ffce81a",
+      "review_receipt_git_blob_sha": "2fdcbf54df32f821b94ee37b0eb2a150c6003b80",
       "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
       "exact_articles": 3,
-      "existing_paragraphs_reviewed": 30,
+      "existing_paragraphs_reviewed": 51,
       "existing_matched_original_quotes": 16,
       "new_http_requests": 0,
       "original_research_capture_status_stays_unmodified": true,
       "external_freshness_or_new_rule_versions_not_reverified": true,
-      "real_signed_global_qa_not_claimed": true
+      "real_signed_global_qa_not_claimed": true,
+      "old_original_30_paragraph_reference_reused_no_fresh_retrieval": true
     }
   },
   "language_evidence": {
@@ -33,23 +34,28 @@
     "results": [
       {
         "article_id": "article:387ff7fd7e0dac85286fd337",
-        "article_html_sha256": "3cf2005d240326f4a5d42514d2729b6ee929443d130fde771126b6f452e20b8a",
+        "article_html_sha256": "b03141e2fb7ed53fa461f0c15ca889039310d364674edc3fcd6ef08206b86821",
         "status": "PASS",
         "unresolved_findings": 0
       },
       {
         "article_id": "article:3330932ffcc7b7476ce744bf",
-        "article_html_sha256": "060d558d27b1f8599295361fd5842503531b55c23f54831e32bb224c77f96fe0",
+        "article_html_sha256": "e8e05e65e89cea7e3a02188e20bcc60abb1182c8dd1d5a76c3eaa0c434f608f7",
         "status": "PASS",
         "unresolved_findings": 0
       },
       {
         "article_id": "article:ca53fa9bf64655ef03ff1b9e",
-        "article_html_sha256": "ea8bba5d1657265fac7cd33d52841f589d668ee5bb2d0444157d18c4b39d2560",
+        "article_html_sha256": "cbfa74f84ab7642425ec98a9170f851c24ef3e49052691287a8e3c0b0887c828",
         "status": "PASS",
         "unresolved_findings": 0
       }
-    ]
+    ],
+    "original_owner_run": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45845367980",
+    "original_owner_run_sha": "8fa2d257b263a640ea9853234753779d621f80d2",
+    "jar_sha256": "2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8",
+    "old_html_receipt_not_reused": true,
+    "new_exact_html_hashes_bound_and_original_LT68_confirmed_in_real_run": true
   },
   "original_rule_catalog": {
     "total": 121,
@@ -599,10 +605,35 @@
         3
       ],
       "original_all_links_internal_only_HARD_status": "NOT_PASSED_CURRENT_LINKS_EXTERNAL_SOURCE_URLS_NO_GUESSED_WORDPRESS_INTERNAL_TARGETS",
-      "fresh_language_proof": "REQUIRED_AFTER_SUBMISSION_NOT_REUSED",
-      "original_121_full_QA": "NOT_EXECUTED",
+      "fresh_language_proof": "REAL_PASS_3_OF_3_ZERO_UNRESOLVED_ON_REVISED_EXACT_HTML_RUN_45845367980",
+      "original_121_full_QA": "NOT_EXECUTED_106_PRE_WP_AND_7_POST_WP_RULE_ASSIGNMENTS_STILL_OPEN",
       "final_WordPress_import": "BLOCKED",
-      "no_K0_changes": true
+      "no_K0_changes": true,
+      "new_exact_language_SHA256": [
+        "b03141e2fb7ed53fa461f0c15ca889039310d364674edc3fcd6ef08206b86821",
+        "e8e05e65e89cea7e3a02188e20bcc60abb1182c8dd1d5a76c3eaa0c434f608f7",
+        "cbfa74f84ab7642425ec98a9170f851c24ef3e49052691287a8e3c0b0887c828"
+      ],
+      "revised_source_reviewer_paragraphs_exactly_bound": 51,
+      "original_research_HTTP_requests_this_revision": 0,
+      "original_release_run_status": "LIVE_WAITING_EXISTING_QA_OWNER_NO_IMPORT",
+      "live_run": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45845367980",
+      "regressions": [
+        {
+          "run": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45845368186",
+          "status": "SUCCESS",
+          "tests_executed": 129,
+          "full_qa_claimed": false
+        },
+        {
+          "run": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45845367947",
+          "status": "SUCCESS",
+          "tests_executed": 291,
+          "full_qa_claimed": false
+        }
+      ],
+      "no_executable_native_complete_Hobby_121_rule_owner_in_current_46_python_files_found": true,
+      "existing_original_hard_QA_gate_remains_closed": true
     }
   }
 }
