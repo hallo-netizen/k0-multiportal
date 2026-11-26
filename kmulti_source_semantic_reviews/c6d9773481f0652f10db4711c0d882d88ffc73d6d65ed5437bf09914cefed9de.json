@@ -3,7 +3,7 @@
   "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
   "original_portal_id": "hobby_depot",
   "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
-  "original_author_manuscript_blob_sha": "b7793860a4272d262b6a5f28da7d2f2e532b6ea7",
+  "original_author_manuscript_blob_sha": "85a20708903d58e84b2c71913f210a891dad7cdb",
   "original_paragraph_review_blob_sha": "8410e9c05d179ed263d81e05c10cc307b08cfc20",
   "original_source_audit_blob_sha": "6b596442ca52185206c881d7b1ce95aed596f026",
   "original_language_evidence_blob_sha": null,
@@ -25,7 +25,7 @@
     {
       "article_id": "article:387ff7fd7e0dac85286fd337",
       "original_plan_slot": "6e4213857b28e14048e214932f5933e38436013924e93dce91805ec69d9fbfac",
-      "html_sha256": "b03141e2fb7ed53fa461f0c15ca889039310d364674edc3fcd6ef08206b86821",
+      "html_sha256": "cad9ef8110db409e00872cc708e31846e2aa472e0bb36eed1dc9f62498a017be",
       "article_title": "Ist Bogenschießen ein teures Hobby?",
       "original_paragraphs_semantically_reviewed": 17,
       "paragraphs_with_archived_verified_source_excerpts": 6,
@@ -41,12 +41,87 @@
       "unsupported_new_official_rules_in_text": [],
       "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
       "additional_practical_paragraphs_reviewed": 7,
-      "current_article_language_approval": false
+      "current_article_language_approval": false,
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-ac85286fd337-p01",
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "paragraph_number": 1,
+          "original_url": "https://www.bsc-heidelberg.de/aktiv-beim-bsc/schnuppertraining-einsteigerkurse.html",
+          "original_capture_sha256": "8902abdd2273eaa03578c7b40a1503bb598b5acfa8a455ec93316e2af5dbd8e2",
+          "source_title_from_original_publisher": "BSC Heidelberg",
+          "original_source_excerpt": "Dies ist kostengünstig, flexibel und ermöglicht es, die Ausrüstung an die wachsende Kraft und Technik anzupassen.",
+          "source_quotation_anchor": "Der Einstieg kann vergleichsweise günstig sein",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-ac85286fd337-p02",
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "paragraph_number": 2,
+          "original_url": "https://www.bsc-heidelberg.de/aktiv-beim-bsc/schnuppertraining-einsteigerkurse.html",
+          "original_capture_sha256": "8902abdd2273eaa03578c7b40a1503bb598b5acfa8a455ec93316e2af5dbd8e2",
+          "source_title_from_original_publisher": "BSC Heidelberg",
+          "original_source_excerpt": "Bögen und das weitere notwendige Zubehör werden für das Schnuppertraining vom Verein gestellt.",
+          "source_quotation_anchor": "Beim BSC Heidelberg gehört eine gestellte Ausrüstung",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-ac85286fd337-p03",
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "paragraph_number": 3,
+          "original_url": "https://www.tsv-jahn-freising.de/abteilungen/bogenschiessen/fragen-und-antworten/",
+          "original_capture_sha256": "a5cf0fc2473d47454c83ccd631d13c8ed6dceb23a8e7427727c6ca5c6714058b",
+          "source_title_from_original_publisher": "TSV Jahn Freising",
+          "original_source_excerpt": "Die Kosten für den Anfängerkurs betragen für Jugendliche ab 9 Jahren 30,- Euro, für Studenten 50,- Euro und für Erwachsene 75,- Euro.",
+          "source_quotation_anchor": "Er nennt für einen Anfängerkurs unterschiedliche Beiträge",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-ac85286fd337-p04",
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "paragraph_number": 4,
+          "original_url": "https://www.bsc-karlsruhe.de/einsteiger-faq/",
+          "original_capture_sha256": "b781d6fab70cbcc4482f62b0ba1c8c05fbf17e2633e95adcc05c1479fa8b07be",
+          "source_title_from_original_publisher": "1. BSC Karlsruhe",
+          "original_source_excerpt": "Der Verein betreibt auch ein Leihprogramm",
+          "source_quotation_anchor": "Der 1. BSC Karlsruhe beschreibt ein Leihprogramm",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-ac85286fd337-p05",
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "paragraph_number": 5,
+          "original_url": "https://www.tsv-jahn-freising.de/abteilungen/bogenschiessen/fragen-und-antworten/",
+          "original_capture_sha256": "a5cf0fc2473d47454c83ccd631d13c8ed6dceb23a8e7427727c6ca5c6714058b",
+          "source_title_from_original_publisher": "TSV Jahn Freising",
+          "original_source_excerpt": "Die Teilnahme am Trainingsbetrieb ist im Vereinsbeitrag enthalten.",
+          "source_quotation_anchor": "Eine Vereinsmitgliedschaft kann Trainingsmöglichkeiten",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-ac85286fd337-p06",
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "paragraph_number": 6,
+          "original_url": "https://www.tsv-jahn-freising.de/abteilungen/bogenschiessen/fragen-und-antworten/",
+          "original_capture_sha256": "a5cf0fc2473d47454c83ccd631d13c8ed6dceb23a8e7427727c6ca5c6714058b",
+          "source_title_from_original_publisher": "TSV Jahn Freising",
+          "original_source_excerpt": "Pfeile verschleissen oder gehen verloren.",
+          "source_quotation_anchor": "Pfeile können verschleißen, beschädigt werden oder verloren gehen",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        }
+      ],
+      "fact_trace_binding_count": 6
     },
     {
       "article_id": "article:3330932ffcc7b7476ce744bf",
       "original_plan_slot": "8d8585074b8334512fbe7070a4f4c46aaf5fc61cc7b9ffb448a064b1205403a6",
-      "html_sha256": "e8e05e65e89cea7e3a02188e20bcc60abb1182c8dd1d5a76c3eaa0c434f608f7",
+      "html_sha256": "d1748a2fe68d73b0f215c57551732729536050fec9e3d2a84487b0aa8939b41f",
       "article_title": "Welche Regeln gelten beim 3D-Bogenschießen?",
       "original_paragraphs_semantically_reviewed": 17,
       "paragraphs_with_archived_verified_source_excerpts": 6,
@@ -64,12 +139,87 @@
       "unsupported_new_official_rules_in_text": [],
       "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
       "additional_practical_paragraphs_reviewed": 7,
-      "current_article_language_approval": false
+      "current_article_language_approval": false,
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-b7476ce744bf-p01",
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "paragraph_number": 1,
+          "original_url": "https://www.dsb.de/bogensport/news/artikel/news/dsb-themenwoche-die-entwicklung-der-zielscheiben-im-schiess-und-bogensport",
+          "original_capture_sha256": "779d2a34d8afbbef69c9590540fe2a7ff39e95fd0d51aa867dd34035cd242f9f",
+          "source_title_from_original_publisher": "Deutscher Schützenbund",
+          "original_source_excerpt": "3D-Schützen hingegen verwenden Tiernachbauten als Zielscheibe",
+          "source_quotation_anchor": "Grundsätzlich wird auf dreidimensionale Tierattrappen geschossen",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-b7476ce744bf-p02",
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "paragraph_number": 2,
+          "original_url": "https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d",
+          "original_capture_sha256": "d95363c460dbf0d2ca7e919768fca2894d393ec180f48e32037f23df0da4e9db",
+          "source_title_from_original_publisher": "Deutscher Schützenbund",
+          "original_source_excerpt": "4 verschiedene Größen (Gruppe 1, 2, 3, 4)",
+          "source_quotation_anchor": "Die Ziele können sich in Größe und Entfernung unterscheiden",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-b7476ce744bf-p03",
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "paragraph_number": 3,
+          "original_url": "https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d",
+          "original_capture_sha256": "d95363c460dbf0d2ca7e919768fca2894d393ec180f48e32037f23df0da4e9db",
+          "source_title_from_original_publisher": "Deutscher Schützenbund",
+          "original_source_excerpt": "Recurve-, Compound-, Blank-, Lang- und Instinktivbogen",
+          "source_quotation_anchor": "darunter Recurvebogen, Compoundbogen, Blankbogen, Langbogen und Instinktivbogen",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-b7476ce744bf-p04",
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "paragraph_number": 4,
+          "original_url": "https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d",
+          "original_capture_sha256": "d95363c460dbf0d2ca7e919768fca2894d393ec180f48e32037f23df0da4e9db",
+          "source_title_from_original_publisher": "Deutscher Schützenbund",
+          "original_source_excerpt": "vor jedem 3D Ziel steht eine Tafel, auf der die Wertungszonen dargestellt werden",
+          "source_quotation_anchor": "Häufig sind an 3D-Zielen besondere Wertungsbereiche markiert",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-b7476ce744bf-p05",
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "paragraph_number": 5,
+          "original_url": "https://dsb.de/fileadmin/dsb/sportordnung/16/",
+          "original_capture_sha256": "18547694d319871048657b8912c8cca5fa4b955ea99e5e38851218b3d07d6560",
+          "source_title_from_original_publisher": "Deutscher Schützenbund",
+          "original_source_excerpt": "Es darf nur geschossen werden, wenn sich deutlich erkennbar keine Personen in Schussrichtung im Gefahrenbereich vor oder hinter der Scheibe aufhalten.",
+          "source_quotation_anchor": "Schussbahn frei sein",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-b7476ce744bf-p08",
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "paragraph_number": 8,
+          "original_url": "https://www.dfbv.de/",
+          "original_capture_sha256": "f00d52c827e4dff2ade5b35adf75119e09c39c6d04838e29e24ea991dec533d5",
+          "source_title_from_original_publisher": "Deutscher Feldbogen Sportverband",
+          "original_source_excerpt": "rechtliche Entwicklung bezüglich unserer Sportordnung",
+          "source_quotation_anchor": "In Deutschland sind unter anderem der Deutsche Schützenbund und der Deutsche Feldbogen Sportverband",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        }
+      ],
+      "fact_trace_binding_count": 6
     },
     {
       "article_id": "article:ca53fa9bf64655ef03ff1b9e",
       "original_plan_slot": "c20d7d3014eeffabfc84a02b2cd2f69b708d226c9ea5aa8a4bad17b158506b05",
-      "html_sha256": "cbfa74f84ab7642425ec98a9170f851c24ef3e49052691287a8e3c0b0887c828",
+      "html_sha256": "3ed6b38c91ff923a646752f7ac77103522074d096f9f04e2b41258fc21a381ec",
       "article_title": "Wie finde ich einen 3D-Bogenschießen-Parcours?",
       "original_paragraphs_semantically_reviewed": 17,
       "paragraphs_with_archived_verified_source_excerpts": 4,
@@ -87,7 +237,58 @@
       "unsupported_new_official_rules_in_text": [],
       "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
       "additional_practical_paragraphs_reviewed": 7,
-      "current_article_language_approval": false
+      "current_article_language_approval": false,
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-55ef03ff1b9e-p02",
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "paragraph_number": 2,
+          "original_url": "https://www.dsb.de/der-verband/vereinssuche",
+          "original_capture_sha256": "83ad51deda7d1bb09d8a414de3fc584f1dee0715064123c5970dd5486da45715",
+          "source_title_from_original_publisher": "Deutscher Schützenbund",
+          "original_source_excerpt": "Sportangebote:",
+          "source_quotation_anchor": "Ein sinnvoller erster Einstieg ist die offizielle Vereinssuche",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-55ef03ff1b9e-p03",
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "paragraph_number": 3,
+          "original_url": "https://www.dfbv.de/2020/10/der-wettergott-muss-ein-bowhunter-sein/",
+          "original_capture_sha256": "2bd305e60497d64e6e83c2dda2815ba1f7cb0386faaf5010181d871cfd8f97d5",
+          "source_title_from_original_publisher": "Deutscher Feldbogen Sportverband",
+          "original_source_excerpt": "als lokaler Ausrichter",
+          "source_quotation_anchor": "Veranstaltungsberichte nennen zum Teil ausrichtende Vereine",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-55ef03ff1b9e-p05",
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "paragraph_number": 5,
+          "original_url": "https://www.bsc-karlsruhe.de/einsteiger-faq/",
+          "original_capture_sha256": "b781d6fab70cbcc4482f62b0ba1c8c05fbf17e2633e95adcc05c1479fa8b07be",
+          "source_title_from_original_publisher": "1. BSC Karlsruhe",
+          "original_source_excerpt": "Für den Zugang zu den Anlagen in Hagsfeld benötigt man einen Chipkey",
+          "source_quotation_anchor": "Beim 1. BSC Karlsruhe ist für bestimmte Anlagen beispielsweise ein Zugangsschlüssel nötig",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        },
+        {
+          "fact_id": "hobby-55ef03ff1b9e-p09",
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "paragraph_number": 9,
+          "original_url": "https://www.bsc-karlsruhe.de/einsteiger-faq/",
+          "original_capture_sha256": "b781d6fab70cbcc4482f62b0ba1c8c05fbf17e2633e95adcc05c1479fa8b07be",
+          "source_title_from_original_publisher": "1. BSC Karlsruhe",
+          "original_source_excerpt": "Ein erfahrenes Mitglied erklärt die Sicherheitsregeln",
+          "source_quotation_anchor": "Falls der gewünschte 3D-Parcours keine Einsteiger anbietet",
+          "proof_level": "ORIGINAL_SOURCE_20261121_MATCHED_EXCERPT_NOT_SIGNED_FULL_HARD_QA",
+          "no_new_HTTP": true
+        }
+      ],
+      "fact_trace_binding_count": 4
     }
   ],
   "original_source_audit_research_complete_left_unmodified": true,
@@ -97,6 +298,11 @@
   "no_external_human_review_claimed": true,
   "publish_allowed": false,
   "wordpress_import_created": false,
-  "current_language_evidence_owner_state": "REVISED_HTML_LT68_NOT_YET_RUN_OLD_SHA_CANNOT_BE_REUSED",
-  "revised_article_html_submitted_for_new_language_review": true
+  "current_language_evidence_owner_state": "TRACE_MARKUP_CHANGED_EXACT_HTML_HASH_REAL_LT68_RECHECK_REQUIRED",
+  "revised_article_html_submitted_for_new_language_review": true,
+  "verified_html_trace_bindings_pre_hard_QA_count": 16,
+  "original_verified_source_facts_reused": 16,
+  "fact_trace_reference_scope": "Only 16 previously retrieved matching source excerpts, not a signed fact pack or complete mandatory fact_trace_checker proof",
+  "generated_trace_ids_ARE_NOT_signed_fact_pack_proof": true,
+  "exact_original_visible_text_not_changed_by_empty_spans": true
 }
