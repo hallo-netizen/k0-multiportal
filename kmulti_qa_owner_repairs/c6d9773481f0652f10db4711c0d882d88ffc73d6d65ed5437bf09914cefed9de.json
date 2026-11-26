@@ -247,8 +247,8 @@
       },
       {
         "owner": "ORIGINAL_WORDPRESS_CATEGORY_OWNER",
-        "status": "TWO_ORIGINAL_SLUGS_PRESENT_TERM_ID_READBACK_NOT_PRESENT",
-        "evidence": "bogenschiessen-faq and 3d-bogenschiessen-faq are present in exact original WP upload; term_id/category snapshot for Hobby not proven; cannot take Hab IDs"
+        "status": "ORIGINAL_WP_CATEGORY_SLUG_TRANSPORT_ALREADY_PRESENT_NO_HAB_TERM_ID_IMPORT_REQUIRED",
+        "evidence": "Current user's original WordPress receipt + actual plugin diagnosis both contain exactly bogenschiessen-faq and 3d-bogenschiessen-faq; original K-Multi final transport passes category as that same slug. A new pre-import Hab-style term_id snapshot is not required by that transport. Original semantic category HARD QA is still NOT_EXECUTED, and post-import WP verification remains pending."
       },
       {
         "owner": "EXISTING_HOBBY_AUTHOR",
@@ -262,16 +262,16 @@
       },
       {
         "owner": "NATIVE_HOBBY_RULEBOOK_AND_GLOBAL_QA_OWNER",
-        "status": "HOBBY_EXISTING_ONE_PASS_EDITORIAL_PREFLIGHT_PASS_NATIVE_HARD_EXECUTION_MISSING",
-        "evidence": "Actual original GitHub live run 45830395658: own 5 typebooks + shared 12 rules attached, 3 FAQ targets/30 source-reviewed paragraphs/true LanguageTool evidence passed as ONE batch. The 121 executable hard owner still absent; 106 are not article-level defects."
+        "status": "ONE_GENUINE_NATIVE_HOBBY_EDITORIAL_PREFLIGHT_PASS_OLD_REFERENCE_CONFLICTS_AND_MISSING_GLOBAL_QA",
+        "evidence": "3/3 own FAQ format/holistic source owner/LT identity PASS. 6 concrete conflicts with old Horse values across all 3 articles plus one conditional table-policy mismatch; 3 own positive, 9 contradictory/mutated negatives blocked. No original Hobby fully executable 121-rule HARD owner; do not stamp its NOT_EXECUTED results PASS."
       },
       {
         "owner": "ORIGINAL_KMULTI_FINAL_RELEASE",
-        "status": "WAITING_REAL_SOURCE_AND_GLOBAL_QA_RECEIPTS",
-        "evidence": "Original signed release boundary remains; 7 actual after-WordPress checks must remain NOT_EXECUTED until draft WordPress import"
+        "status": "WAITING_NATIVE_GLOBAL_FULL_HARD_QA_ONLY_NOT_RESEARCH_OR_LANGUAGE",
+        "evidence": "Original source semantic owner, author drafts and real LT already ready. Original release cannot create authentic WordPress draft without full owner evidence. Seven post-WordPress checks intentionally remain future-only."
       }
     ],
-    "precise_causal_order": "Original source-owner semantic review now completed once against cached evidence. Next resolve the frozen WordPress category ID owner using the existing WP source, then EXECUTE the existing native Hobby 121-rule overall owner as ONE stage. Never process 106 unexecuted checks individually; original global QA owner not yet runnable in current GitHub branch.",
+    "precise_causal_order": "Concluded original WP category slugs already authority for transport (no extra Hab term_id snapshot), original semantic source and real LanguageTool are passed. 3 actual own FAQ pass, 9 negative group tests block; root cause grouped as ONE missing native executable full Hobby QA-owner with incompatible seven foreign hard-policy values. Do NOT turn this into 106 independent repairs or alter original K0. No QA release without actual owner receipt.",
     "no_new_code_or_owner": true,
     "no_research_repeat": true,
     "no_new_paid_provider_call": true,
@@ -352,6 +352,80 @@
         "files_written_only_to_isolated_temporary_test_directory": true
       },
       "local_combined_security_result": "2 ORIGINAL WP INTAKE POSITIVE / 14 NEGATIVE + 1 SYNTHETIC TRANSPORT POSITIVE / 6 NEGATIVE, 0 TEST FAILURES; ORIGINAL FULL HOBBY RULE QA STILL NOT PRESENT"
+    },
+    "actual_hobby_policy_compatibility_grouped_cause": {
+      "contract": "KMULTI_HOBBY_EXISTING_RULE_POLICY_COMPATIBILITY_CAUSAL_AUDIT",
+      "original_wordpress_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
+      "original_article_draft_git_blob": "055b97da162c03653aaf4d0e128967ea6c006937",
+      "hobby_faq_git_blob": "6db3ec8f55be470246213f7fb8e0a8be07cd450b",
+      "horse_comparison_read_only_git_blob": "ed5e058ffd76571b94c739dd1d85b482d24e4a65",
+      "original_release_file_git_blob": "f32d4ffc33d7c23b79d84514ec130237d6b76012",
+      "current_real_faq_article_count": 3,
+      "verified_hobby_own_targets": {
+        "words": [
+          500,
+          800
+        ],
+        "h2": [
+          2,
+          4
+        ],
+        "tables": "not required"
+      },
+      "legacy_values_are_not_hobby_authority": true,
+      "verified_original_article_metrics": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "words": 561,
+          "h2": 3,
+          "paragraphs": 10,
+          "links": 0,
+          "trace_tags": 0
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "words": 545,
+          "h2": 3,
+          "paragraphs": 10,
+          "links": 0,
+          "trace_tags": 0
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "words": 593,
+          "h2": 3,
+          "paragraphs": 10,
+          "links": 0,
+          "trace_tags": 0
+        }
+      ],
+      "old_reference_conflicts_shared_across_all_three": [
+        "words.hard_total_range",
+        "structure.h2_floor",
+        "structure.paragraph_floor",
+        "links.visible_exact",
+        "structure.required_blocks",
+        "facts.trace_required",
+        "table.presence_policy_POLICY_DIFFERENCE_ONLY_NOT_A_PROVEN_TABLE_FAILURE"
+      ],
+      "existing_QA_hobby_target_positive_pass": 3,
+      "source_based_negative_mutation_and_foreign_value_checks_blocked": 9,
+      "positive_or_negative_test_failed": 0,
+      "original_local_intake_retest": {
+        "positive": 2,
+        "negative_blocked": 14,
+        "original_python_module_unchanged": true
+      },
+      "original_local_final_transport_retest": {
+        "synthetic_positive": 1,
+        "negative_blocked": 6,
+        "real_QA_claimed": false
+      },
+      "root_cause": "Both missing native executable full HARD QA owner and 7 cross-portal rule-value collisions; do not repurpose legacy hard rule values. 106 NOT_EXECUTED are one upstream QA-owner failure, not 106 article repairs.",
+      "strict_no_new_development": true,
+      "original_content_and_k0_untouched": true,
+      "final_121_rule_QA_pass_claimed": false,
+      "wordpress_import_created": false
     }
   }
 }
