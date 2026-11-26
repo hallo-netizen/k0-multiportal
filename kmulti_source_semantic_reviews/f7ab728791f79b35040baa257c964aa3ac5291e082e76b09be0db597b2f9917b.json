@@ -1,0 +1,79 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1",
+  "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_BY_ORIGINAL_SOURCE_OWNER",
+  "original_portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "f7ab728791f79b35040baa257c964aa3ac5291e082e76b09be0db597b2f9917b",
+  "original_author_manuscript_blob_sha": "50a49ed8e52762334155ec1046705efce8644138",
+  "original_source_receipt_sha256": "8969e4c8101a6ae79442a0ac2a962c5427f1f27d7aabbfa0dd0f6eb48dedcfa3",
+  "reviewer": "ChatGPT acting as original K-Multi source owner for current authored insurance texts",
+  "independent_human_review_claimed": false,
+  "review_method": "Reviewed the three authored full articles and all twelve already exact-checked source claim rows once, including limits on brand-specific promises, compulsory liability versus optional Kasko, legal insurance waiting periods, and household sum insured. No new source fetch, no additional author or LanguageTool judgment.",
+  "original_official_source_count": 5,
+  "reviewed_article_count": 3,
+  "reviewed_fact_count": 12,
+  "unresolved_semantic_findings": 0,
+  "items": [
+    {
+      "article_id": "article:e4e1606ecbadb7c954b83d98",
+      "plan_slot": "901507c657bea1a86556f7592b6d8223f35f3f5ead05d5c3607f9caa35d0d03f",
+      "html_sha256": "ffc2269b411c14f9840ad430351979cb8618ead7d2311c3196503087f42bb684",
+      "fact_ids": [
+        "6dd3d7a11be5fcf3",
+        "7f59617f94113bb9",
+        "a5c18a9ddd7bad85",
+        "1f1eb474047447c5"
+      ],
+      "reviewed_source_claim_count": 4,
+      "scope_notes": [
+        "Check24 is presented as an online comparison service, not an endorsement, ranking or a guarantee of any tariff; the referenced encyclopedia entry establishes the platform context.",
+        "The EU official source distinguishes mandatory vehicle third-party liability from own-vehicle damage; the article consistently presents optional Kasko as additional protection, not as compulsory coverage.",
+        "Claims history is described as a possible premium factor only, without invented coefficients or universally cheaper insurers; real prices and contract clauses are not claimed verified."
+      ],
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true
+    },
+    {
+      "article_id": "article:7d8fde9610a9434304fffeb4",
+      "plan_slot": "7f607004fa1f6bf1fd9a89f66cdd2bdae669e50235a060cbd80e23985bbce422",
+      "html_sha256": "b20e3eab3c1264759669e9ec25bae5cda63530d32d7f665a949151ee63783496",
+      "fact_ids": [
+        "fb34345ffb10d2fa",
+        "dbc9c32ad0740c0d",
+        "18bb0438b297f378",
+        "cc102db9ce834fc2"
+      ],
+      "reviewed_source_claim_count": 4,
+      "scope_notes": [
+        "ADAC insurance company identity originates from the already confirmed encyclopedia excerpt; no current ADAC tariff, contract, specific premium or product ranking is claimed to have been independently confirmed.",
+        "General legal expense insurance concepts, including insurance conditions and deductibles, are explained from the previously verified encyclopedia excerpts with explicit case-by-case contract qualifications.",
+        "Waiting periods are identified as possible contractual features rather than universal guarantees, and the reader is directed to the current terms of the specifically selected ADAC product."
+      ],
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true
+    },
+    {
+      "article_id": "article:9fcf9e5fe241dd36eda1d484",
+      "plan_slot": "43dd26c42f7a926e133653e7f897ac83d1f91ab8612e2e1bbc4f2596ef8412eb",
+      "html_sha256": "3a17b22cd9f7975031f7c4fcb0dbd5858c88c9392c7b73f35c49e53f8403bd9d",
+      "fact_ids": [
+        "3365e9ff54b2ee4c",
+        "f78b6849dc587278",
+        "1b730bd70a5e3105",
+        "0c7695974de838ed"
+      ],
+      "reviewed_source_claim_count": 4,
+      "scope_notes": [
+        "Premiums are presented as depending on insured amount, covered risks and household-specific parameters; the article does not invent a monthly euro amount.",
+        "The amount insured and household floor area are distinguished; underinsurance is stated as a possible contract-dependent shortfall rather than an inevitable payout cut.",
+        "The insured risks including theft and vandalism are treated as examples subject to contract coverage, with additional flood or backwater cover not presumed by default."
+      ],
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true
+    }
+  ],
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
