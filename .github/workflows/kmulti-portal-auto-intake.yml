@@ -307,6 +307,53 @@ jobs:
                       status['semantic_research_approved']=True
                       status['source_owner_existing_review_bound']=True
                       status['source_freshness_not_rechecked']=True
+                  # EXISTING native Hobby owner: ONE whole-batch pass through
+                  # the real five Hobby books, three exact WordPress FAQ texts,
+                  # prior source paragraph receipts and exact LT68 results.
+                  # No Hab implementation or K0 rule values are applied here.
+                  if (current==existing and author==old_author and
+                      status['semantic_research_approved'] is True):
+                      native=produce()
+                      sample=native['original_three_FAQ_preflight']
+                      audit=native['actual_121_owner_readiness_audit']
+                      assert native['portal_id']=='hobby_depot'
+                      assert len(native['profiles'])==5 and native['shared_rule_count_once']==12
+                      assert sample['sample_count']==len(author['articles'])==3
+                      assert sample['earlier_evidenced_source_quotes']==16
+                      assert sample['source_list_unique_urls']==10
+                      assert sample['legacy_horse_values_never_imported_or_enforced'] is True
+                      assert sample['cross_portal_policy_conflicts_per_article']==7
+                      assert all(row['own_editorial_targets_match'] is True and
+                                 row['all_reviewed_paragraph_quotes_match_exact_current_html'] is True and
+                                 row['actual_language_owner_status']=='PASS_ON_CURRENT_EXACT_HTML'
+                                 for row in sample['rows'])
+                      assert audit['total_rules']==121 and audit['hard_rules']==114
+                      assert len(audit['seven_old_cross_portal_hard_value_conflicts'])==7
+                      assert audit['actual_complete_Hobby_121_rule_QA_executed'] is False
+                      report={'contract':'KMULTI_HOBBY_EXISTING_SINGLE_QA_OWNER_HANDOFF_V1',
+                              'portal_id':'hobby_depot',
+                              'source_batch_sha256':batch,
+                              'original_article_count':3,
+                              'status':'HOBBY_OWN_EDITORIAL_PREFLIGHT_PASS_GLOBAL_HARD_OWNER_PENDING',
+                              'one_native_five_type_book_mapping':'PASS',
+                              'one_native_shared_twelve_rules_mapping':'PASS',
+                              'three_original_faq_format_and_source_quote_check':'PASS',
+                              'original_source_owner_semantic_review':'PASS_ON_FROZEN_EVIDENCE',
+                              'original_language_tool_68':'PASS_REUSED_EXACT_HTML',
+                              'prior_source_http_requeries':0,
+                              'prior_language_java_rechecks':0,
+                              'old_portal_7_policy_conflicts_not_imported':True,
+                              'executed_real_original_121_hard_owner_checks':False,
+                              'genuine_hobby_wordpress_category_readback_pending':True,
+                              'wordpress_file_created':False,
+                              'automatic_publish':False,
+                              'one_original_pending_owner':'SINGLE_QUALITY_NATIVE_HOBBY_HARD_EXECUTION',
+                              'repair_policy':'ONE_EXISTING_OWNER_ONE_BATCH_REPAIR_NOT_106_SEPARATE_TASKS'}
+                      Path('KMULTI_HOBBY_SINGLE_QUALITY_OWNER_HANDOFF_NOT_IMPORT.json').write_text(
+                          json.dumps(report,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                      status['native_hobby_one_pass_preflight']='PASS'
+                      status['native_hobby_old_rule_collisions_excluded']=7
+                      status['native_hobby_actual_full_hard_qa']=False
                   status['status']='LIVE_WAITING_EXISTING_QA_OWNER'
                   status['next_owner_receipt']='kmulti_qa_evidence/'+batch+'.json'
                   if qa_file.is_file():
@@ -498,6 +545,7 @@ jobs:
             KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json
             KMULTI_EXISTING_SINGLE_QA_OWNER_BLOCK_NOT_IMPORT.json
             KMULTI_HOBBY_LIVE_STATUS.json
+            KMULTI_HOBBY_SINGLE_QUALITY_OWNER_HANDOFF_NOT_IMPORT.json
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@v4
