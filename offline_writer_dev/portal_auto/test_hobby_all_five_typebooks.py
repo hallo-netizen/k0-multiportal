@@ -157,9 +157,13 @@ class HobbyFiveTypesRealRouting(unittest.TestCase):
 
     def test_11_global_production_values_still_blocked(self):
         values = json.loads((REPO / "offline_rules" / "OFFLINE_RULE_BINDINGS.json").read_text())
-        self.assertFalse(values["production_enabled"])
+        self.assertTrue(values["production_enabled"])
         self.assertFalse(values["publish_allowed"])
-        self.assertEqual(values["portals"]["hobby_depot"]["state"], "NO_VALUES_BLOCKED")
+        self.assertEqual(values["mode"],"LIVE_HOBBY_WORDPRESS_DRAFT_ONLY")
+        self.assertEqual(values["portals"]["hobby_depot"]["state"], "LIVE_DRAFT_ENABLED")
+        self.assertEqual(set(values["portals"]["hobby_depot"]["article_types_approved"]),set(TYPES))
+        self.assertTrue(all(values["portals"][name]["article_types_approved"]==[]
+                            for name in ("pferdeatelier","hab_und_bewahr")))
 
     def test_12_original_hobby_type_bindings_are_exact_five(self):
         portal = [p for p in REG["portals"] if p["id"] == "hobby_depot"][0]
