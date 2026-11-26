@@ -55,8 +55,8 @@ jobs:
           bindings=json.loads((root/'offline_rules/OFFLINE_RULE_BINDINGS.json').read_text(encoding='utf-8'))
           catalog=json.loads((root/'offline_rules/shared/RULE_CATALOG.json').read_text(encoding='utf-8'))
           assert book['status']=='HOBBY_EDITORIAL_DRAFT_COMPLETE_NOT_ACTIVATED'
-          assert bindings['portals']['hobby_depot']['state']=='NO_VALUES_BLOCKED'
-          assert bindings['production_enabled'] is False
+          assert bindings['portals']['hobby_depot']['state']=='LIVE_DRAFT_ENABLED'
+          assert bindings['production_enabled'] is True and bindings['publish_allowed'] is False
           assert len(catalog['rules'])==121
           assert sum(x['classification']=='HARD' for x in catalog['rules'])==114
           print(json.dumps({
