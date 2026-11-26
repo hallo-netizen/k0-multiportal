@@ -1,5 +1,17 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
+## 26.11.2026 – Reale Gesamt-Regression der unveränderten Grundregeln: bestanden
+
+Der **einzige gebündelte Code-/Daten-Commit** [6c0bac91738d735d48bb79978dc3754d22f15b91](https://github.com/hallo-netizen/k0-multiportal/commit/6c0bac91738d735d48bb79978dc3754d22f15b91) enthält alle 16 zusammengehörenden Dateien. Danach tatsächlich in GitHub auf exakt diesem Commit ausgeführt:
+- [Hobbydepot 3 FAQ / Originalausgabe](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45839275255): **SUCCESS**, **129/129** technische Positiv-/Negativfälle in vier bereits bestehenden Testsuiten, darunter falscher Autor-/Sprachnachweis und fehlende finale Qualitätssignatur.
+- [Hobbydepot fünf eigene Typen / gemeinsame Textwerte / drei wirkliche FAQ](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45839275194): **SUCCESS**, **136/136** Prüfungen in fünf bestehenden Suiten; darunter **63/63** eigene Regelprofil-Prüfungen, fehlender/mutierter Original-Grundregel-Nachweis und untergeschobene Hobby-Wortbegrenzung korrekt blockiert.
+- [Echter vorhandener K-Multi-WordPress-Eingang](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45839275105): **SUCCESS**, aber fachlich ausdrücklich `LIVE_AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_TEXT_RULES`, **eine** gruppierte Autoren-Rückgabe für drei Originalartikel, nicht als erfolgreiche Artikelqualität missverstanden. 0 neue Rechercheabrufe, originales LanguageTool-Rezept exakt wiederverwendet, keine Importdatei.
+- [Hab & Bewahr Gesamt-Regression](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45839275197): **SUCCESS**, **291/291** Prüfungen in fünf bestehenden Suiten, echter LanguageTool-6.8-Lauf erfolgreich. Hab-Funktionen und Regelbücher nicht geändert. Diese Testsuites können bereits dieselben Prüfungen enthalten wie die Hobby-Läufe: Zahlen sind **Ausführungszahlen, nicht Anzahl einmaliger Testideen**.
+
+Die zwei Originalquellen `offline_rules/pferdeatelier/RULE_VALUES.json` und `offline_rules/shared/RULE_CATALOG.json` sind **byteidentisch** zum Stand vor dem Commit. Die neue einzige gemeinsame Wertedatei `offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json` hat **denselben Git-Blob wie die unveränderte ursprüngliche Regelwertdatei**; es ist kein K0-Programmlauf und keine neue allgemeine Textregel. Kein WordPress-/K0-Code, keine anderen Portalregeln, kein Original-Hobby-HTML verändert. Die vollständige 121-HARD-QA ist **nicht** bestanden oder vorgetäuscht; sie kann erst nach einer echten Überarbeitung durch den bestehenden Autor und ihren Originalbesitzer eine echte WordPress-Entwurfsdatei freigeben.
+
+---
+
 ## 26.11.2026 – Nutzerentscheidung: Allgemeine Textregeln bleiben byteidentisch; nur Hobby-Fachregeln
 
 **Verbindlich:** Keine eigenen Hobby-Wort-, H2-, Absatz-, Link-, Listen-, Tabellen- oder Fazitwerte. Originale allgemeinen Textregeln bleiben 1:1 identisch – die zentrale Ausgangsdatei `offline_rules/pferdeatelier/RULE_VALUES.json` mit Git-Blob `ed5e058ffd76571b94c739dd1d85b482d24e4a65` und der ursprüngliche 121-Regel-Katalog `offline_rules/shared/RULE_CATALOG.json` mit Blob `0c66a8589eac6081bbcb54bb0a1eb34e2de0d6ee` sind **nicht verändert**. Um K0 und fremde Portale nicht als Laufzeitabhängigkeit einzuführen, liegt die *byteidentische unveränderte Wertedatei* einmal unter `offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json` (gleicher Git-Blob wie die Originaldatei). Keine neue Textregel, keine neue Engine; nur eine gemeinsame Datenreferenz.

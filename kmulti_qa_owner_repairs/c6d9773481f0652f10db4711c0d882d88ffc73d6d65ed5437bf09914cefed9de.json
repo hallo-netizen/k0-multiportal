@@ -1,6 +1,6 @@
 {
   "contract": "KMULTI_ORIGINAL_HOBBY_QA_OWNER_REPAIR_REQUEST_V1",
-  "status": "WAITING_ONE_ORIGINAL_AUTHOR_REPAIR_THEN_FULL_QA_NOT_RELEASED",
+  "status": "REAL_ORIGINAL_GITHUB_TESTS_PASS_ONE_AUTHOR_REPAIR_THEN_FULL_QA_WAIT",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
   "word_press_article_ids": [
@@ -459,7 +459,39 @@
       "original_QA_certificate_created": false,
       "wordpress_import_created": false,
       "author_repair_grouping": "ONE_ORIGINAL_ARTICLE_AUTHOR_REPAIR_FOR_EXACT_THREE_ARTICLES; QA OWNER THEN ORIGINAL WORDPRESS RELEASE",
-      "technical_validation": "STAGED_AS_ONE_ATOMIC_COMMIT_PENDING_REAL_GITHUB_REGRESSION"
+      "technical_validation": "ACTUAL_GITHUB_ACTIONS_PROVEN_SUCCESS_FOR_SAME_SINGLE_ATOMIC_16_FILE_COMMIT",
+      "applied_commit": "6c0bac91738d735d48bb79978dc3754d22f15b91",
+      "actual_action_runs": [
+        {
+          "purpose": "Hobby 3 FAQ original production preflight and final gate",
+          "run": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45839275255",
+          "conclusion": "success",
+          "test_count": 129
+        },
+        {
+          "purpose": "Hobby five real types and full profile regression",
+          "run": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45839275194",
+          "conclusion": "success",
+          "test_count": 136
+        },
+        {
+          "purpose": "REAL original Hobby WordPress intake and one grouped repair",
+          "run": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45839275105",
+          "conclusion": "success",
+          "test_count": 0
+        },
+        {
+          "purpose": "Hab full-chain nonregression and original LanguageTool",
+          "run": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45839275197",
+          "conclusion": "success",
+          "test_count": 291
+        }
+      ],
+      "total_executed_test_cases_in_separate_workflows_including_overlapping_suites": 556,
+      "all_source_original_121_common_rule_files_byte_identical_after_commit": true,
+      "real_live_status": "LIVE_AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_TEXT_RULES",
+      "one_repair_group_count": 1,
+      "fake_or_auto_wordpress_release": false
     }
   }
 }
