@@ -146,16 +146,41 @@ jobs:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
         run: |
           set -euo pipefail
-          # Reuse the identical pinned REAL LanguageTool 6.8 distribution
-          # from the existing independent K-Multi LanguageTool workflow.
-          java -version
-          mkdir -p /tmp/kmulti-lt68
-          curl --fail --location --retry 3 --connect-timeout 25 --max-time 240 \
-            'https://github.com/jxmorris12/language_tool_python/releases/download/LanguageTool-6.8/LanguageTool-6.8.zip' \
-            -o /tmp/kmulti-lt68/LanguageTool-6.8.zip
-          echo '6a7f6b67b779ae9505f7579f0c41453ea8d1bd72ae750bdc2c55ba974281467d  /tmp/kmulti-lt68/LanguageTool-6.8.zip' | sha256sum -c -
-          unzip -q /tmp/kmulti-lt68/LanguageTool-6.8.zip -d /tmp/kmulti-lt68
-          echo '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8  /tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar' | sha256sum -c -
+          # Reuse the existing REAL LanguageTool result only for the exact
+          # unchanged original WordPress batch AND byte-identical manuscripts.
+          # Any difference falls back to the unchanged actual LT68 owner.
+          if python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          try:
+              current=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+              original=json.loads(Path('offline_writer_dev/hobby_trial/fixtures/original_wordpress_hobby_3.json').read_text(encoding='utf-8'))
+              draft=json.loads((Path('kmulti_author_drafts')/(current['k0_intake']['batch_sha256']+'.json')).read_text(encoding='utf-8'))
+              frozen=json.loads(Path('offline_writer_dev/hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json').read_text(encoding='utf-8'))
+              lt=json.loads(Path('offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_LT68_RESULT_20261121.json').read_text(encoding='utf-8'))
+              assert current==original and draft==frozen
+              assert lt['status']=='PASS' and lt['engine']=='LanguageTool 6.8' and lt['article_count']==len(draft['articles'])==3
+              assert lt['jar_sha256']=='2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8'
+              assert all(a['article_id']==p['article_id'] and p['status']=='PASS' and p['unresolved_findings']==0 and
+                         hashlib.sha256(a['html'].encode('utf-8')).hexdigest()==p['article_html_sha256']
+                         for a,p in zip(draft['articles'],lt['items']))
+          except (AssertionError,OSError,ValueError,KeyError,TypeError):
+              raise SystemExit(1)
+          PY
+          then
+            echo 'EXISTING original LanguageTool 6.8 PASS reused for exactly unchanged three HTML files; no redundant Java/download.'
+          else
+            # The EXISTING original real-language owner is unchanged for any
+            # new or different article; a missing proof can never become PASS.
+            java -version
+            mkdir -p /tmp/kmulti-lt68
+            curl --fail --location --retry 3 --connect-timeout 25 --max-time 240 \
+              'https://github.com/jxmorris12/language_tool_python/releases/download/LanguageTool-6.8/LanguageTool-6.8.zip' \
+              -o /tmp/kmulti-lt68/LanguageTool-6.8.zip
+            echo '6a7f6b67b779ae9505f7579f0c41453ea8d1bd72ae750bdc2c55ba974281467d  /tmp/kmulti-lt68/LanguageTool-6.8.zip' | sha256sum -c -
+            unzip -q /tmp/kmulti-lt68/LanguageTool-6.8.zip -d /tmp/kmulti-lt68
+            echo '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8  /tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar' | sha256sum -c -
+          fi
           python - <<'PY'
           import hashlib, json, os, sys
           from pathlib import Path
@@ -238,15 +263,50 @@ jobs:
                       assert {s['url'] for s in prev_source['sources']}=={u for a in author['articles'] for u in a['sources']}
                       status['frozen_sources_reused']=10
                       status['frozen_excerpts_reused']=16
-                  from hobby_trial.kmulti_lt68 import check_language
-                  lt=check_language('/tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar',author['articles'])
-                  assert lt['status']=='PASS' and lt['article_count']==len(author['articles'])
+                  old_author=json.loads(Path('offline_writer_dev/hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json').read_text(encoding='utf-8'))
+                  if current==existing and author==old_author:
+                      # Reuse the SAME earlier genuine LT68 owner proof; no
+                      # second language decision or second LT68 invocation.
+                      lt=json.loads(Path('offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_LT68_RESULT_20261121.json').read_text(encoding='utf-8'))
+                      status['original_language_owner_receipt_reused']=True
+                  else:
+                      from hobby_trial.kmulti_lt68 import check_language
+                      lt=check_language('/tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar',author['articles'])
+                      status['original_language_owner_receipt_reused']=False
+                  assert lt['status']=='PASS' and lt['engine']=='LanguageTool 6.8' and lt['article_count']==len(author['articles'])
+                  assert lt['jar_sha256']=='2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8'
                   for art,proof in zip(author['articles'],lt['items']):
                       assert art['article_id']==proof['article_id']
+                      assert proof['status']=='PASS' and proof['unresolved_findings']==0
                       assert hashlib.sha256(art['html'].encode('utf-8')).hexdigest()==proof['article_html_sha256']
                   Path('KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json').write_text(
                       json.dumps(lt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
                   status['original_language_owner']='PASS'
+                  # Consume the ORIGINAL source-owner's already completed
+                  # holistic semantic review. This is only a receipt identity
+                  # handoff, not a duplicate content review or new QA owner.
+                  existing_source_review=Path('kmulti_source_semantic_reviews')/(batch+'.json')
+                  if existing_source_review.is_file():
+                      source_owner=json.loads(existing_source_review.read_text(encoding='utf-8'))
+                      import subprocess
+                      def blob_hash(p):
+                          return subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
+                      assert source_owner['contract']=='KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1'
+                      assert source_owner['status']=='FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE'
+                      assert source_owner['source_batch_sha256']==batch and source_owner['original_portal_id']=='hobby_depot'
+                      assert source_owner['original_author_manuscript_blob_sha']==blob_hash(author_file)
+                      assert source_owner['original_source_audit_blob_sha']==blob_hash(Path('offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_ORIGINAL_SOURCE_AUDIT_20261121.json'))
+                      assert source_owner['reviewed_article_count']==len(author['articles'])
+                      assert source_owner['reviewed_paragraph_count']==30 and source_owner['reviewed_source_quote_count']==16
+                      assert source_owner['original_source_http_requests_this_review']==0
+                      assert source_owner['unresolved_semantic_findings_within_existing_evidence']==0
+                      assert source_owner['independent_human_review_claimed'] is False
+                      assert all(a['article_id']==p['article_id']==r['article_id'] and
+                                 p['article_html_sha256']==r['html_sha256']
+                                 for a,p,r in zip(author['articles'],lt['items'],source_owner['items']))
+                      status['semantic_research_approved']=True
+                      status['source_owner_existing_review_bound']=True
+                      status['source_freshness_not_rechecked']=True
                   status['status']='LIVE_WAITING_EXISTING_QA_OWNER'
                   status['next_owner_receipt']='kmulti_qa_evidence/'+batch+'.json'
                   if qa_file.is_file():
