@@ -352,9 +352,12 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
             "links.visible_exact":
               len(re.findall(r"<a\\b", html, re.I)) !=
               horse["global"]["visible_links_exact"],
-            "structure.required_blocks":
-              not all(('data-block="' + name + '"') in html
-                      for name in horse["types"]["FAQ"]["required_blocks"]),
+            # Rule ID is shared, but the block VALUES belong to Hobby FAQ.
+            "structure.required_blocks":{
+                "type_owner":"HOBBY_FAQ",
+                "hobby_type_structure_must_be_used":True,
+                "not_a_proven_original_general_rule_failure":True,
+            },
             "facts.trace_required":
               len(re.findall(r'class=["\\\']ppm-source-trace\\b', html, re.I)) <
               horse["global"]["source_trace"]["minimum_count"],
@@ -510,13 +513,15 @@ def qa_rule_owner_readiness(profile, *, legacy_engine_dir=None):
                 row["general_text_rules_author_repair_required"] is True,
                 "GENERAL_TEXT_AUTHOR_REPAIR_EVIDENCE_REQUIRED")
         actual={rid for rid,v in details.items() if isinstance(v,bool) and v is True}
-        require(len(actual)==6 and actual<=ids and
+        require(len(actual)==5 and actual<=ids and
+                details["structure.required_blocks"]["type_owner"]=="HOBBY_FAQ" and
+                details["structure.required_blocks"]["hobby_type_structure_must_be_used"] is True and
                 details["table.presence_policy"]["original_policy"]==
                     "REQUIRED_UNLESS_EXCEPTION",
                 "INHERITED_COMMON_RULES_NOT_CORRECTLY_BOUND")
         deviations.append(actual)
     deviation_set=set.intersection(*deviations)
-    require(len(deviation_set)==6,"COMMON_GENERAL_AUTHOR_REPAIR_SCOPE_CHANGED")
+    require(len(deviation_set)==5,"COMMON_GENERAL_AUTHOR_REPAIR_SCOPE_CHANGED")
     rows = []
     for rule in rules:
         rid = rule["id"]
@@ -527,6 +532,8 @@ def qa_rule_owner_readiness(profile, *, legacy_engine_dir=None):
                   rid == "lt68.language_zero_unresolved" else
             "AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_RULE_VALUES" if
                   rid in deviation_set else
+            "HOBBY_ARTICLE_TYPE_STRUCTURE_OWNER_NOT_EXECUTED" if
+                  rid == "structure.required_blocks" else
             "ORIGINAL_HOBBY_OWNER_CHECK_NOT_EXECUTED"
         )
         rows.append({
@@ -543,7 +550,7 @@ def qa_rule_owner_readiness(profile, *, legacy_engine_dir=None):
     require(len(rows) == 121 and
             len([r for r in rows if r["classification"] == "HARD"]) == 114 and
             len([r for r in rows if r["status"] ==
-                 "AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_RULE_VALUES"]) == 6,
+                 "AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_RULE_VALUES"]) == 5,
             "QUALITY_AUDIT_COVERAGE_MISMATCH")
     result = {
         "contract": "KMULTI_HOBBY_OWNER_COVERAGE_AUDIT_NO_WRITER_RELEASE_V1",
@@ -554,6 +561,8 @@ def qa_rule_owner_readiness(profile, *, legacy_engine_dir=None):
         "hard_rules": 114,
         "guidance_targets": 7,
         "inherited_general_formal_deviation_rule_ids": sorted(deviation_set),
+        "hobby_FAQ_structure_rule_waits_for_existing_type_owner":True,
+        "foreign_FAQ_required_blocks_never_inherited":True,
         "single_batch_author_repair_required": True,
         "all_general_rule_values_preserved": True,
         "actual_LanguageTool_6_8_three_original_articles_PASS": True,

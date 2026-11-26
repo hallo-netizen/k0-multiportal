@@ -355,7 +355,7 @@ class OriginalThreeHobbyFullChainSimulation(unittest.TestCase):
     def test_04_full_121_and_114_hard_is_not_claimed(self):
         self.assertEqual(self.real["actual_121_rule_catalog_count"],121)
         self.assertFalse(self.real["actual_114_hard_owner_QA_all_passed"])
-        self.assertEqual(len(self.real["inherited_general_rule_deviations"]),6)
+        self.assertEqual(len(self.real["inherited_general_rule_deviations"]),5)
 
     def test_05_actual_release_rulebook_not_approved(self):
         self.assertIn("HOBBY_FORMAL_RULEBOOK_NOT_APPROVED",

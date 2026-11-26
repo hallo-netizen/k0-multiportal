@@ -1,5 +1,13 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
+## 26.11.2026 – Original-Regelumfang exakt getrennt: 5 allgemeine Defizite, eigene Hobby-FAQ-Blöcke
+
+Beim Abgleich des **tatsächlichen ursprünglichen 121-Regel-Katalogs** nach Anlage des einzigen Sammel-Auftrags wurde die Quellenherkunft von `structure.required_blocks` erneut direkt geprüft: Das Katalogfeld lautet **`types.*.required_blocks`**, ist also eine **artikelartgebundene Vorgabe**, kein fester allgemeinportalübergreifender Pferdeatelier-FAQ-Baustein. Die vorherige Formulierung „sechs allgemeine Abweichungen“ zählte diesen Punkt fälschlich als gemeinsamen Textwert. Korrekt sind **fünf** direkt an den unveränderten allgemeinen Zahlen belegbare Abweichungen (Wortzahl, H2, Absatzzahl, Linkzahl, Faktenmarkierungen) **plus eine getrennte noch nicht ausgeführte Hobby-FAQ-Artikelartstruktur**. Die gesamte Originalregel-ID `structure.required_blocks` und ihr vorhandener Besitzer bleiben vollständig im unveränderten 121-Regel-Katalog erhalten. Sie wird *nicht* durch Pferdeatelier-FAQ-Pflichtbausteine ausgefüllt.
+
+**KISS:** Die bereits vorhandene Hobby-Profildiagnose und dieselbe bestehende Live-Übergabe ordnen den einen Punkt dem vorhandenen `HOBBY_FAQ`-Regelbuch zu, nicht einer neuen Regelmaschine. Gleiche originalen generischen Werte und identische fünf WordPress-Felder. Der eine ursprüngliche Autoren-Reparaturauftrag `kmulti_author_repairs/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json` wurde **nur in diesem Bezug präzisiert**; drei Originalartikel, genau ein Besitzer, keine zusätzlichen Einzelaufträge. Tabellen-Ausnahme bleibt beim originalen Tabellenbesitzer. Keine fertige Qualitätsprüfung oder WordPress-Datei behauptet. Die vorhandenen positiven/negativen Regressionen prüfen die Trennung; echte GitHub-Actions-Ergebnisse müssen nach dem Commit vorliegen, bevor sie als bestanden protokolliert werden.
+
+---
+
 ## 26.11.2026 – Einziger echter Autoren-Rücklauf für alle 3 Hobbydepot-FAQ angelegt
 
 **Originalstation benutzt, kein neuer Ablauf und keine Einzelpatches.** Die vorhandene ursprüngliche K-Multi-Reparaturbelegform `KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1` ist als **eine** Datei `kmulti_author_repairs/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json` mit dem tatsächlichen Original-Batch `c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de`, allen drei ursprünglichen Artikel-IDs und genau einem zuständigen Besitzer `KMULTI_HOBBY_AUTHOR` gespeichert. Inhalte wurden nicht umetikettiert. Der Original-WordPress-Export, fünf Metadatenfelder je Artikel, Kategorien, ursprüngliche Entwurfs-HTML, echte Quellenbelege und echte LanguageTool-Belege wurden nicht geändert.

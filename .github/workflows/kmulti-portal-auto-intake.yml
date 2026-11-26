@@ -328,7 +328,7 @@ jobs:
                                  row['actual_language_owner_status']=='PASS_ON_CURRENT_EXACT_HTML'
                                  for row in sample['rows'])
                       assert audit['total_rules']==121 and audit['hard_rules']==114
-                      assert len(audit['inherited_general_formal_deviation_rule_ids'])==6
+                      assert len(audit['inherited_general_formal_deviation_rule_ids'])==5
                       assert audit['actual_complete_Hobby_121_rule_QA_executed'] is False
                       report={'contract':'KMULTI_HOBBY_EXISTING_SINGLE_QA_OWNER_HANDOFF_V1',
                               'portal_id':'hobby_depot',
@@ -346,6 +346,7 @@ jobs:
                               'prior_source_http_requeries':0,
                               'prior_language_java_rechecks':0,
                               'hobby_formal_value_overrides_removed':True,
+                              'foreign_FAQ_type_blocks_not_imported':True,
                               'inherited_general_rule_deviations':audit['inherited_general_formal_deviation_rule_ids'],
                               'executed_real_original_121_hard_owner_checks':False,
                               'genuine_hobby_wordpress_category_readback_pending':True,

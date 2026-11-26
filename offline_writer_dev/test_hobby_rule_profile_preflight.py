@@ -245,11 +245,14 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
                 row["inherited_general_rule_deviations_REPAIR_OWNER_ONLY"][field]
                 for row in self.preview["rows"]))
 
-    def test_39_original_link_and_block_structure_inherited(self):
-        for field in ("links.visible_exact","structure.required_blocks"):
-            self.assertTrue(all(
-                row["inherited_general_rule_deviations_REPAIR_OWNER_ONLY"][field]
-                for row in self.preview["rows"]))
+    def test_39_original_link_count_inherited_hobby_block_type_stays_own(self):
+        self.assertTrue(all(
+            row["inherited_general_rule_deviations_REPAIR_OWNER_ONLY"]["links.visible_exact"]
+            for row in self.preview["rows"]))
+        for row in self.preview["rows"]:
+            typed=row["inherited_general_rule_deviations_REPAIR_OWNER_ONLY"]["structure.required_blocks"]
+            self.assertEqual(typed["type_owner"],"HOBBY_FAQ")
+            self.assertTrue(typed["not_a_proven_original_general_rule_failure"])
 
     def test_40_original_fact_trace_inherited_not_fake_QA(self):
         self.assertTrue(all(row[
@@ -263,7 +266,7 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
             self.assertEqual(v["original_policy"],"REQUIRED_UNLESS_EXCEPTION")
             self.assertTrue(v["not_a_proven_individual_article_failure"])
 
-    def test_42_six_common_gaps_are_one_grouped_author_repair(self):
+    def test_42_five_common_gaps_are_one_grouped_author_repair(self):
         self.assertTrue(self.preview["general_formal_deviations_not_individual_error_fixes"])
         self.assertTrue(self.preview["one_original_author_repair_required"])
         self.assertFalse(self.profile["approved_hobby_values"])
@@ -288,11 +291,11 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         self.assertTrue(all(not r["original_hobby_actual_121_qa_pass"]
                             for r in audit["rule_rows"]))
 
-    def test_45_six_original_general_requirements_one_author_repair(self):
+    def test_45_five_original_general_requirements_one_author_repair(self):
         audit=produce()["actual_121_owner_readiness_audit"]
         rows=[r for r in audit["rule_rows"] if
               r["status"]=="AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_RULE_VALUES"]
-        self.assertEqual(len(rows),6)
+        self.assertEqual(len(rows),5)
         self.assertEqual({r["rule_id"] for r in rows},
                          set(audit["inherited_general_formal_deviation_rule_ids"]))
         self.assertTrue(audit["single_batch_author_repair_required"])
@@ -441,6 +444,15 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         changed["HOBBY_FAQ.json"]["format_guidance"]["words"]=[500,800]
         with self.assertRaisesRegex(ProfileBlocked,"HOBBY_FORMAL_OVERRIDE_FORBIDDEN"):
             compile_candidate(books=changed)
+
+    def test_64_original_K0_FAQ_block_names_are_never_Hobby_type_values(self):
+        audit=produce()["actual_121_owner_readiness_audit"]
+        self.assertTrue(audit["foreign_FAQ_required_blocks_never_inherited"])
+        self.assertTrue(audit["hobby_FAQ_structure_rule_waits_for_existing_type_owner"])
+        row=next(x for x in audit["rule_rows"]
+                 if x["rule_id"]=="structure.required_blocks")
+        self.assertEqual(row["status"],"HOBBY_ARTICLE_TYPE_STRUCTURE_OWNER_NOT_EXECUTED")
+        self.assertFalse(row["original_hobby_actual_121_qa_pass"])
 
 if __name__=="__main__":
     unittest.main(verbosity=2)
