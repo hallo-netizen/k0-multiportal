@@ -137,9 +137,12 @@ class FiveTypeFinalGateSafety(unittest.TestCase):
         orig=json.loads((BOOK_DIR/"HOBBY_PFLEGE.json").read_text())
         self.assertEqual(orig["status"],"HOBBY_EDITORIAL_DRAFT_COMPLETE_NOT_ACTIVATED")
         current=json.loads(CURRENT_BINDINGS_PATH.read_text())
-        self.assertEqual(current["portals"]["hobby_depot"]["state"],"NO_VALUES_BLOCKED")
-        self.assertFalse(current["production_enabled"])
+        self.assertEqual(current["portals"]["hobby_depot"]["state"],"LIVE_DRAFT_ENABLED")
+        self.assertTrue(current["production_enabled"])
+        self.assertEqual(current["mode"],"LIVE_HOBBY_WORDPRESS_DRAFT_ONLY")
         self.assertFalse(current["publish_allowed"])
+        self.assertEqual(current["portals"]["hab_und_bewahr"]["article_types_approved"],[])
+        self.assertEqual(current["portals"]["pferdeatelier"]["article_types_approved"],[])
 
     def test_03_no_five_type_approval_means_no_release(self):
         book=copy.deepcopy(self.book)
