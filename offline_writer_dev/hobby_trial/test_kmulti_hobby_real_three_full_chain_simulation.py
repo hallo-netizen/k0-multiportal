@@ -146,9 +146,13 @@ def run_real_hobby_three_chain_simulation():
             not readiness["actual_complete_Hobby_121_rule_QA_executed"],
             "FORGED_121_HARD_QA_PASS")
     binding=load(VALUES)
-    confirm(binding["portals"]["hobby_depot"]["state"]=="NO_VALUES_BLOCKED" and
-            not binding["production_enabled"] and not binding["publish_allowed"],
-            "PRODUCTION_GATE_WAS_CHANGED")
+    confirm(binding["portals"]["hobby_depot"]["state"]=="LIVE_DRAFT_ENABLED" and
+            binding["production_enabled"] is True and
+            binding["mode"]=="LIVE_HOBBY_WORDPRESS_DRAFT_ONLY" and
+            not binding["publish_allowed"] and
+            all(binding["portals"][p]["article_types_approved"]==[]
+                for p in ("hab_und_bewahr","pferdeatelier")),
+            "LIVE_DRAFT_GATE_OR_OTHER_PORTAL_ISOLATION_INVALID")
     unapproved=actual_unapproved_bundle()
 
     # Deliberately invoke real final WordPress release with REAL inputs and
