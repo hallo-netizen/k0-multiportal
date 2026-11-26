@@ -150,11 +150,17 @@ def compile_candidate(*, root=ROOT, registry=None, catalog=None, books=None):
             "SHARED_TYPE_RULE_ID_DUPLICATION")
     active = load(ROOT / "offline_rules" / "OFFLINE_RULE_BINDINGS.json")
     hobby = active.get("portals", {}).get("hobby_depot", {})
-    require(active.get("production_enabled") is False and
-            active.get("publish_allowed") is False and
-            hobby.get("state") == "NO_VALUES_BLOCKED" and
-            hobby.get("values_path") is None and
-            hobby.get("article_types_approved") == [],
+    # The source profile is an editorial candidate even when genuine
+    # draft-only live intake is active. Neither mode is a final QA PASS.
+    offline=(active.get("production_enabled") is False and
+             hobby.get("state") == "NO_VALUES_BLOCKED" and
+             hobby.get("values_path") is None and
+             hobby.get("article_types_approved") == [])
+    live=(active.get("production_enabled") is True and
+          active.get("mode") == "LIVE_HOBBY_WORDPRESS_DRAFT_ONLY" and
+          hobby.get("state") == "LIVE_DRAFT_ENABLED" and
+          set(hobby.get("article_types_approved",[])) == set(TYPES))
+    require(active.get("publish_allowed") is False and (offline or live),
             "PRODUCTION_APPROVAL_UNEXPECTED")
     return {
         "contract": CANDIDATE_CONTRACT,
