@@ -140,6 +140,7 @@ jobs:
           fi
           echo "Original chat research order: ${RESEARCH_ORDER}" >> "$GITHUB_STEP_SUMMARY"
       - name: Connect the EXISTING Hobby research owner and drafted articles for this exact WP batch
+        id: hobby_live
         if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
         env:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
@@ -419,6 +420,11 @@ jobs:
               git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
             fi
           fi
+          if [ -s KMULTI_WORDPRESS_IMPORT.json ]; then
+            echo "release_ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "release_ready=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-artifact@v4
         if: steps.select.outputs.has_upload == 'true'
         with:
@@ -432,7 +438,13 @@ jobs:
             KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json
             KMULTI_EXISTING_SINGLE_QA_OWNER_BLOCK_NOT_IMPORT.json
             KMULTI_HOBBY_LIVE_STATUS.json
-            KMULTI_WORDPRESS_IMPORT.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: steps.hobby_live.outputs.release_ready == 'true'
+        with:
+          name: KMulti-VERIFIED-REAL-WordPress-ONEFILE
+          path: KMULTI_WORDPRESS_IMPORT.json
           if-no-files-found: error
           retention-days: 7
   run-existing-hab-original-owners:
