@@ -215,7 +215,10 @@ jobs:
           import json
           from pathlib import Path
           b=json.loads(Path("offline_rules/OFFLINE_RULE_BINDINGS.json").read_text())
-          assert not b["production_enabled"] and not b["publish_allowed"]
-          assert b["portals"]["hobby_depot"]["state"] == "NO_VALUES_BLOCKED"
-          print("PASS: all five types are attached, research/writer release still blocked")
+          assert b["production_enabled"] is True and b["publish_allowed"] is False
+          assert b["mode"]=="LIVE_HOBBY_WORDPRESS_DRAFT_ONLY"
+          assert b["portals"]["hobby_depot"]["state"] == "LIVE_DRAFT_ENABLED"
+          assert all(b["portals"][p]["article_types_approved"]==[]
+                     for p in ("hab_und_bewahr","pferdeatelier"))
+          print("PASS: real Hobby draft workflow active; QA and publishing remain protected")
           PY
