@@ -222,10 +222,10 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
         # The original output order has a pre-WordPress and a post-WordPress
         # verification. The latter cannot run on a file that does not yet
         # exist. Preserve all rules and their exact original owners.
-        pre_wordpress=(is_hab and
+        pre_wordpress=((is_hab or is_five) and
                        ruleqa.get('status')=='READY_FOR_WORDPRESS_DRAFT_VERIFY')
         if (ruleqa.get('status') not in (
-                ('PASS','READY_FOR_WORDPRESS_DRAFT_VERIFY') if is_hab else ('PASS',))
+                ('PASS','READY_FOR_WORDPRESS_DRAFT_VERIFY') if (is_hab or is_five) else ('PASS',))
             or ruleqa.get('article_html_sha256')!=expected_html
             or not isinstance(results,list) or len(results)!=len(rules)
             or len({r.get('rule_id') for r in results if isinstance(r,dict)})!=len(rules)):
@@ -281,12 +281,13 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
        'draft_sha256':sha(draft),'quality_evidence_sha256':sha(evidence),
        'article_count':len(items),'publish_allowed':False,
        'status':('PRE_WORDPRESS_QA_BOUND_POST_IMPORT_VERIFICATION_PENDING'
-                 if is_hab and any(
+                 if (is_hab or is_five) and any(
                     q.get('rules',{}).get('status')=='READY_FOR_WORDPRESS_DRAFT_VERIFY'
                     for q in items) else 'RELEASE_QA_BOUND')}
-    if is_hab and payload['status']=='PRE_WORDPRESS_QA_BOUND_POST_IMPORT_VERIFICATION_PENDING':
+    if (is_hab or is_five) and payload['status']=='PRE_WORDPRESS_QA_BOUND_POST_IMPORT_VERIFICATION_PENDING':
+        final_catalog = hab_catalogs[0]['rules'] if is_hab else catalog['rules']
         payload['deferred_wordpress_rule_ids']=sorted(
-            r['id'] for r in hab_catalogs[0]['rules']
+            r['id'] for r in final_catalog
             if r['owner']=='wordpress_verify_adapter'
             or r['check_stage']=='WORDPRESS_VERIFY')
         payload['deferred_original_finalization_rule_ids']=[
