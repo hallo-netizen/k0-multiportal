@@ -1,0 +1,111 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 3,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Autoversicherung bei Check24 vergleichen",
+                "target_keyword": "check24 kfz versicherung",
+                "category": "vs-kfz-versicherung-tarife-vergleichen",
+                "article_type": "Vergleich",
+                "plan_slot": "901507c657bea1a86556f7592b6d8223f35f3f5ead05d5c3607f9caa35d0d03f"
+            },
+            {
+                "title": "ADAC Rechtsschutzversicherung Leistungen und Kosten",
+                "target_keyword": "adac rechtsschutzversicherung",
+                "category": "vs-rechtsschutzversicherung-beratung",
+                "article_type": "Beratung",
+                "plan_slot": "7f607004fa1f6bf1fd9a89f66cdd2bdae669e50235a060cbd80e23985bbce422"
+            },
+            {
+                "title": "Was eine Hausratversicherung kostet",
+                "target_keyword": "hausratversicherung kosten",
+                "category": "vs-hausratversicherung-beitrage-und-selbstbeteiligung",
+                "article_type": "Beratung",
+                "plan_slot": "43dd26c42f7a926e133653e7f897ac83d1f91ab8612e2e1bbc4f2596ef8412eb"
+            }
+        ],
+        "batch_sha256": "f7ab728791f79b35040baa257c964aa3ac5291e082e76b09be0db597b2f9917b"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "hab-und-bewahr.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 3,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Autoversicherung bei Check24 vergleichen",
+                    "target_keyword": "check24 kfz versicherung",
+                    "category": "vs-kfz-versicherung-tarife-vergleichen",
+                    "article_type": "Vergleich",
+                    "plan_slot": "901507c657bea1a86556f7592b6d8223f35f3f5ead05d5c3607f9caa35d0d03f"
+                },
+                {
+                    "title": "ADAC Rechtsschutzversicherung Leistungen und Kosten",
+                    "target_keyword": "adac rechtsschutzversicherung",
+                    "category": "vs-rechtsschutzversicherung-beratung",
+                    "article_type": "Beratung",
+                    "plan_slot": "7f607004fa1f6bf1fd9a89f66cdd2bdae669e50235a060cbd80e23985bbce422"
+                },
+                {
+                    "title": "Was eine Hausratversicherung kostet",
+                    "target_keyword": "hausratversicherung kosten",
+                    "category": "vs-hausratversicherung-beitrage-und-selbstbeteiligung",
+                    "article_type": "Beratung",
+                    "plan_slot": "43dd26c42f7a926e133653e7f897ac83d1f91ab8612e2e1bbc4f2596ef8412eb"
+                }
+            ],
+            "batch_sha256": "f7ab728791f79b35040baa257c964aa3ac5291e082e76b09be0db597b2f9917b"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Autoversicherung bei Check24 vergleichen",
+                    "target_keyword": "check24 kfz versicherung",
+                    "category": "vs-kfz-versicherung-tarife-vergleichen",
+                    "article_type": "Vergleich",
+                    "plan_slot": "901507c657bea1a86556f7592b6d8223f35f3f5ead05d5c3607f9caa35d0d03f"
+                },
+                "order_id": "TXE-788257ab0b66504a8aeef822211a1887",
+                "article_id": "article:e4e1606ecbadb7c954b83d98",
+                "search_intent": "Kfz-Versicherung bei Check24 nach Leistungsumfang und Beiträgen vergleichen, besonders Haftpflicht und Kaskoschutz für das eigene Fahrzeug."
+            },
+            {
+                "metadata_binding": {
+                    "title": "ADAC Rechtsschutzversicherung Leistungen und Kosten",
+                    "target_keyword": "adac rechtsschutzversicherung",
+                    "category": "vs-rechtsschutzversicherung-beratung",
+                    "article_type": "Beratung",
+                    "plan_slot": "7f607004fa1f6bf1fd9a89f66cdd2bdae669e50235a060cbd80e23985bbce422"
+                },
+                "order_id": "TXE-74c5d202b50e19136452972de4a3259a",
+                "article_id": "article:7d8fde9610a9434304fffeb4",
+                "search_intent": "Leistungen, Kosten und Bedingungen der ADAC-Rechtsschutzversicherung für private Rechtsstreitigkeiten und Eigentumsangelegenheiten verstehen."
+            },
+            {
+                "metadata_binding": {
+                    "title": "Was eine Hausratversicherung kostet",
+                    "target_keyword": "hausratversicherung kosten",
+                    "category": "vs-hausratversicherung-beitrage-und-selbstbeteiligung",
+                    "article_type": "Beratung",
+                    "plan_slot": "43dd26c42f7a926e133653e7f897ac83d1f91ab8612e2e1bbc4f2596ef8412eb"
+                },
+                "order_id": "TXE-76eb4912769af85507f8040e5dd3f8e7",
+                "article_id": "article:9fcf9e5fe241dd36eda1d484",
+                "search_intent": "Kosten der Hausratversicherung sowie Einfluss von Versicherungssumme, Wohnfläche, Selbstbeteiligung und versicherten Risiken verstehen."
+            }
+        ],
+        "manifest_sha256": "d29bc35b4f5eb515d892e86775cb8ccb55bb3605799982864cfff60120292c6d"
+    }
+}
