@@ -1,12 +1,12 @@
 {
   "contract": "KMULTI_HAB_FROZEN_WORDPRESS_CATEGORIES_V1",
   "status": "READ_ONLY_EXISTING_WORDPRESS_CATEGORY_SNAPSHOT_NOT_LIVE_QUERY",
-  "source_document": "texterstellung-mini-gespeicherter-auftrag(2).json",
-  "source_batch_id": "mini-20261125140808-f21c2d1823d6",
-  "source_snapshot_sha256": "9c10dc392ce2b09326ca54a815e569e8aa3bf3be6413dab9e686514f23743af8",
+  "source_document": "texterstellung-mini-gesamtauftrag.json",
+  "source_batch_id": "mini-20261126120453-24a54ab83e88",
+  "source_snapshot_sha256": "f9334c01b73f7b523a2298190f6e875b1b328d47fec8b26a02330d1eca8d470a",
   "category_structure_sha256": "03e78e98d5adc7894c8a0992dd3da5f81f6588b1cc23d09ccfc93ba2a7acfbf8",
   "source_snapshot_complete": true,
-  "crosschecked_independently_with": "Original WordPress MINI export source on 2026-11-26: categories term_id 1750,184,1422 unchanged, new term_id 531",
+  "crosschecked_independently_with": "Original saved WordPress MINI full export, 2199 available categories, 7 existing original metadata category rows retained, including 3 insurance categories with IDs 2302, 2183, 2279; no live WordPress HTTP check",
   "read_only": true,
   "live_http_reverified": false,
   "article_type_not_decided_by_category": true,
@@ -38,6 +38,27 @@
       "name": "Grenzüberwachung im Garten",
       "parent_page_id": 289,
       "parent_page_slug": "r3-grundstuecksgrenzen-wege-da5ffcf9"
+    },
+    {
+      "term_id": 2302,
+      "name": "Kfz-Versicherung: Tarife vergleichen",
+      "slug": "vs-kfz-versicherung-tarife-vergleichen",
+      "parent_page_id": 773,
+      "parent_page_slug": "kfz-versicherung"
+    },
+    {
+      "term_id": 2183,
+      "name": "Rechtsschutzversicherung: Beratung",
+      "slug": "vs-rechtsschutzversicherung-beratung",
+      "parent_page_id": 782,
+      "parent_page_slug": "rechtsschutzversicherung"
+    },
+    {
+      "term_id": 2279,
+      "name": "Hausratversicherung: Beiträge & Selbstbeteiligung",
+      "slug": "vs-hausratversicherung-beitrage-und-selbstbeteiligung",
+      "parent_page_id": 768,
+      "parent_page_slug": "hausratversicherung"
     }
   ]
 }
