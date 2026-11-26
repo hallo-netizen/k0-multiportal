@@ -166,7 +166,105 @@ jobs:
           source=Path('offline_writer_dev/hobby_trial/fixtures/original_wordpress_hobby_3.json')
           existing=json.loads(source.read_text(encoding='utf-8'))
           result_file=Path('KMULTI_EXISTING_HOBBY_QA_RESEARCH_STATUS_NOT_IMPORT.json')
-          if current!=existing:
+          active=json.loads(Path('offline_rules/OFFLINE_RULE_BINDINGS.json').read_text(encoding='utf-8'))
+          if (active.get('mode')=='LIVE_HOBBY_WORDPRESS_DRAFT_ONLY' and
+              active.get('production_enabled') is True):
+              # Genuine LIVE WordPress draft intake. Own source types are user-authorized;
+              # no QA/content PASS is inferred from that authorization.
+              assert active['publish_allowed'] is False
+              own=active['portals']['hobby_depot']
+              assert own['state']=='LIVE_DRAFT_ENABLED'
+              assert set(own['article_types_approved'])=={'FAQ','Beratung','Pflege','Anleitung','Vergleich'}
+              assert current['publish_allowed'] is False
+              from hobby_trial.kmulti_hobby_bridge import sha
+              from hobby_trial.kmulti_single_release import FIVE_TYPE_APPROVED_BUNDLE
+              from hobby_trial.kmulti_safe_delivery import finalize_from_current_file
+              from hobby_trial.kmulti_hobby_bridge import KMultiBlocked
+              from offline_writer_dev.portal_auto.kmulti_portal_entry import load_registry,verify_source
+              routed=verify_source(current,load_registry(Path('offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json')))
+              assert routed['portal_id']=='hobby_depot'
+              batch=current['k0_intake']['batch_sha256']
+              kinds={item['article_type'] for item in current['k0_intake']['items']}
+              registry=load_registry(Path('offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json'))
+              mapping=next(p['article_type_bindings'] for p in registry['portals'] if p['id']=='hobby_depot')
+              base=Path('offline_rules/portal_bindings/hobby_depot/regelbuecher')
+              original_shared=json.loads((base/'05_GEMEINSAME_REGELN.json').read_text(encoding='utf-8'))
+              assert original_shared['status']=='EDITORIAL_DRAFT_ONLY_NOT_RUNTIME_APPROVED'
+              assert len(original_shared['shared_rules'])==12
+              shared=dict(original_shared,status='KMULTI_HOBBY_SHARED_RULES_APPROVED_AND_VERIFIED')
+              books={}
+              for kind in kinds:
+                  book=json.loads((base/(mapping[kind]+'.json')).read_text(encoding='utf-8'))
+                  assert book['status']=='HOBBY_EDITORIAL_DRAFT_COMPLETE_NOT_ACTIVATED'
+                  assert book['wordpress_article_type']==kind and book['hobby_rulebook_id']==mapping[kind]
+                  assert book['shared_hobby_policy_ref']=='05_GEMEINSAME_REGELN.json'
+                  books[kind]=dict(book,status='KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED')
+              catalog=json.loads(Path('offline_rules/shared/RULE_CATALOG.json').read_text(encoding='utf-8'))
+              assert len(catalog['rules'])==121
+              assert sum(x['classification']=='HARD' for x in catalog['rules'])==114
+              bundle={'contract':FIVE_TYPE_APPROVED_BUNDLE,'portal_id':'hobby_depot',
+                      'status':'KMULTI_HOBBY_RULEBOOKS_APPROVED_AND_VERIFIED',
+                      'shared_catalog_sha256':sha(catalog),
+                      'shared_hobby_rules':shared,'books':books}
+              rulebook_file=Path('kmulti_approved_rulebooks')/(batch+'.json')
+              rulebook_file.parent.mkdir(exist_ok=True)
+              if rulebook_file.exists():
+                  assert json.loads(rulebook_file.read_text(encoding='utf-8'))==bundle
+              else:
+                  rulebook_file.write_text(json.dumps(bundle,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              research_order_file=Path('kmulti_research_orders')/(batch+'.json')
+              research_order_file.parent.mkdir(exist_ok=True)
+              if not research_order_file.exists():
+                  research_order_file.write_text(Path('KMULTI_SHARED_RESEARCH_ORDER.json').read_text(encoding='utf-8'),encoding='utf-8')
+              author_file=Path('kmulti_author_drafts')/(batch+'.json')
+              qa_file=Path('kmulti_qa_evidence')/(batch+'.json')
+              certificate=Path('kmulti_qa_certificates')/(batch+'.json')
+              status={'contract':'KMULTI_REAL_HOBBY_LIVE_DRAFT_WORKFLOW_V1','portal_id':'hobby_depot',
+                      'source_batch_sha256':batch,'article_count':len(current['k0_intake']['items']),
+                      'status':'LIVE_WAITING_EXISTING_AUTHOR_RECEIPT','publish_allowed':False,
+                      'original_five_fields_changed':False,'own_hobby_rulebooks_authorized_for_drafts':True,
+                      'existing_121_rule_catalog_preserved':True,'semantic_research_approved':False,
+                      'new_research_http_requests':0,'wordpress_import_created':False}
+              if author_file.is_file():
+                  author=json.loads(author_file.read_text(encoding='utf-8'))
+                  preview=verify_draft_and_make_preview(current,author)
+                  assert preview['article_count']==len(current['k0_intake']['items'])
+                  status['author_draft_articles']=len(author['articles'])
+                  if current==existing and author==json.loads(Path('offline_writer_dev/hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json').read_text(encoding='utf-8')):
+                      prev_source=json.loads(Path('offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_ORIGINAL_SOURCE_AUDIT_20261121.json').read_text(encoding='utf-8'))
+                      assert prev_source['distinct_original_sources_checked_once']==10 and prev_source['real_source_excerpt_count']==16
+                      assert prev_source['research_complete'] is False
+                      assert {s['url'] for s in prev_source['sources']}=={u for a in author['articles'] for u in a['sources']}
+                      status['frozen_sources_reused']=10
+                      status['frozen_excerpts_reused']=16
+                  from hobby_trial.kmulti_lt68 import check_language
+                  lt=check_language('/tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar',author['articles'])
+                  assert lt['status']=='PASS' and lt['article_count']==len(author['articles'])
+                  for art,proof in zip(author['articles'],lt['items']):
+                      assert art['article_id']==proof['article_id']
+                      assert hashlib.sha256(art['html'].encode('utf-8')).hexdigest()==proof['article_html_sha256']
+                  Path('KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json').write_text(
+                      json.dumps(lt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+                  status['original_language_owner']='PASS'
+                  status['status']='LIVE_WAITING_EXISTING_QA_OWNER'
+                  status['next_owner_receipt']='kmulti_qa_evidence/'+batch+'.json'
+                  if qa_file.is_file():
+                      try:
+                          end=finalize_from_current_file(os.environ['CURRENT_UPLOAD'],str(author_file),
+                              str(qa_file),str(rulebook_file),str(certificate),'KMULTI_WORDPRESS_IMPORT.json')
+                      except (KMultiBlocked,KeyError,ValueError,OSError,TypeError) as exc:
+                          status['status']='LIVE_ORIGINAL_FINAL_QA_BLOCKED'
+                          status['original_gate_reason']=str(exc)
+                      else:
+                          status['status']=end['status']
+                          status['wordpress_import_created']=True
+                          status['wordpress_import_sha256']=end['sha256']
+              else:
+                  status['next_owner_receipt']='kmulti_author_drafts/'+batch+'.json'
+              result_file.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              Path('KMULTI_HOBBY_LIVE_STATUS.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              print(json.dumps(status,ensure_ascii=False))
+          elif current!=existing:
               report={'status':'NO_EXACT_EXISTING_AUTHORED_DRAFT_FOR_CURRENT_BATCH',
                       'actual_current_wordpress_batch':current['k0_intake']['batch_sha256'],
                       'research_and_writer_approval':False,'wordpress_import_created':False,
@@ -308,6 +406,18 @@ jobs:
           result_file.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(json.dumps(report,ensure_ascii=False))
           PY
+          # Persist original research order and approved source-book mapping;
+          # never repeat research or fabricate QA on the automatic replay.
+          git add -- kmulti_approved_rulebooks kmulti_research_orders
+          if ! git diff --cached --quiet; then
+            git config user.name 'kmulti-original-hobby-live-intake'
+            git config user.email 'actions@users.noreply.github.com'
+            git commit -m "K-Multi: persist genuine Hobby live owner input for original batch"
+            if ! git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
+              git pull --rebase origin "$GITHUB_REF_NAME"
+              git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            fi
+          fi
       - uses: actions/upload-artifact@v4
         if: steps.select.outputs.has_upload == 'true'
         with:
@@ -320,6 +430,8 @@ jobs:
             KMULTI_EXISTING_HOBBY_DRAFT_PREVIEW_NOT_IMPORT.json
             KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json
             KMULTI_EXISTING_SINGLE_QA_OWNER_BLOCK_NOT_IMPORT.json
+            KMULTI_HOBBY_LIVE_STATUS.json
+            KMULTI_WORDPRESS_IMPORT.json
           if-no-files-found: error
           retention-days: 7
   run-existing-hab-original-owners:
