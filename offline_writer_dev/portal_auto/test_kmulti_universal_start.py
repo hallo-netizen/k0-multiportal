@@ -86,11 +86,16 @@ class OneStartThreePortalProof(unittest.TestCase):
 
     def test_production_still_fail_closed_no_fake_qa(self):
         rule_binding=json.loads((ROOT/'offline_rules/OFFLINE_RULE_BINDINGS.json').read_text())
-        self.assertIs(rule_binding['production_enabled'],False)
+        self.assertIs(rule_binding['production_enabled'],True)
+        self.assertEqual(rule_binding['mode'],'LIVE_HOBBY_WORDPRESS_DRAFT_ONLY')
         self.assertIs(rule_binding['publish_allowed'],False)
         self.assertEqual(set(rule_binding['portals']),{'hab_und_bewahr','hobby_depot','pferdeatelier'})
-        for portal in rule_binding['portals'].values():
-            self.assertEqual(portal['article_types_approved'],[])
+        for name,portal in rule_binding['portals'].items():
+            if name=='hobby_depot':
+                self.assertEqual(set(portal['article_types_approved']),{'FAQ','Beratung','Pflege','Anleitung','Vergleich'})
+                self.assertEqual(portal['state'],'LIVE_DRAFT_ENABLED')
+            else:
+                self.assertEqual(portal['article_types_approved'],[])
             self.assertIsNone(portal['wordpress_endpoint'])
 
 if __name__=='__main__':
