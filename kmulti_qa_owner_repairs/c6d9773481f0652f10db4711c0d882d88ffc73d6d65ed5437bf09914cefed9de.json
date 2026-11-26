@@ -1,0 +1,204 @@
+{
+  "contract": "KMULTI_ORIGINAL_HOBBY_QA_OWNER_REPAIR_REQUEST_V1",
+  "status": "WAITING_ORIGINAL_OWNER_QA_NO_FALSE_PASS",
+  "portal_id": "hobby_depot",
+  "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
+  "word_press_article_ids": [
+    "article:387ff7fd7e0dac85286fd337",
+    "article:3330932ffcc7b7476ce744bf",
+    "article:ca53fa9bf64655ef03ff1b9e"
+  ],
+  "original_source_review": {
+    "source_count": 10,
+    "excerpts": 16,
+    "paragraphs": 30,
+    "semantic_research_complete": false,
+    "source_http_requeries": 0
+  },
+  "language_evidence": {
+    "engine": "LanguageTool 6.8",
+    "article_count": 3,
+    "results": [
+      {
+        "article_id": "article:387ff7fd7e0dac85286fd337",
+        "article_html_sha256": "3cf2005d240326f4a5d42514d2729b6ee929443d130fde771126b6f452e20b8a",
+        "status": "PASS",
+        "unresolved_findings": 0
+      },
+      {
+        "article_id": "article:3330932ffcc7b7476ce744bf",
+        "article_html_sha256": "060d558d27b1f8599295361fd5842503531b55c23f54831e32bb224c77f96fe0",
+        "status": "PASS",
+        "unresolved_findings": 0
+      },
+      {
+        "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+        "article_html_sha256": "ea8bba5d1657265fac7cd33d52841f589d668ee5bb2d0444157d18c4b39d2560",
+        "status": "PASS",
+        "unresolved_findings": 0
+      }
+    ]
+  },
+  "original_rule_catalog": {
+    "total": 121,
+    "hard": 114,
+    "target": 7
+  },
+  "already_proven_hard_rule_ids": [
+    "lt68.language_zero_unresolved"
+  ],
+  "original_qa_owner_work_remaining": {
+    "balance_checker": [
+      "conclusion.hard_limits",
+      "conclusion.type_minimum_ratio",
+      "words.further_information_maximum",
+      "words.hard_total_range",
+      "words.main_text_minimum_ratio",
+      "words.section_balance_ratio",
+      "words.section_range",
+      "conclusion.minimum_paragraphs"
+    ],
+    "fact_trace_checker": [
+      "facts.conclusion_no_new_untraced_facts",
+      "facts.trace_binding",
+      "facts.trace_required",
+      "facts.trace_required_blocks",
+      "facts.real_source_trace",
+      "facts.source_label_option_match",
+      "facts.visible_unit_fact_refs",
+      "facts.referenced_fact_exists",
+      "facts.referenced_fact_verified",
+      "facts.referenced_fact_type_allowed",
+      "facts.numeric_claim_supported",
+      "facts.fact_pack_coverage",
+      "facts.trace_lexical_support",
+      "facts.runtime_fact_allowlist"
+    ],
+    "editorial_checker": [
+      "heading.duplicate_normalized_forbidden",
+      "heading.grammatical_variety",
+      "heading.hard_length",
+      "heading.keyword_staccato_forbidden",
+      "heading.natural_concrete_section_language",
+      "heading.phrase_family_repetition_forbidden",
+      "heading.target_phrase_control",
+      "surface.non_template_language",
+      "surface.repetition_forbidden",
+      "heading.intent_binding",
+      "heading.semantic_duplicate_forbidden",
+      "surface.known_regression_patterns_forbidden",
+      "surface.known_unnatural_language_forbidden",
+      "surface.duplicate_sentence_ratio",
+      "surface.intro_similarity",
+      "intro.orientation_sentence"
+    ],
+    "structural_checker": [
+      "links.required_roles",
+      "links.visible_exact",
+      "structure.duplicate_block_names_forbidden",
+      "structure.required_blocks",
+      "structure.required_lists",
+      "title.colon_forbidden",
+      "title.keyword_required",
+      "type.metadata_schema",
+      "type.question_mark_policy",
+      "structure.topic_specific_special_logic_forbidden",
+      "structure.body_h1_forbidden",
+      "structure.title_not_repeated_in_body",
+      "structure.visible_test_marker_forbidden",
+      "structure.machine_status_word_forbidden",
+      "structure.paragraph_floor",
+      "structure.h2_floor",
+      "structure.required_blocks_nonempty",
+      "structure.section_ids_unique",
+      "structure.section_order",
+      "structure.section_h2_exact_one",
+      "structure.section_paragraph_required",
+      "structure.list_minimum_items",
+      "structure.intro_first",
+      "structure.intro_structure",
+      "structure.adjacent_headings_forbidden",
+      "structure.faq_direct_answer",
+      "structure.text_between_headings_minimum",
+      "structure.html_balanced",
+      "links.bound_pairs_exact",
+      "links.registry_active",
+      "links.section_placement",
+      "links.relative_internal_only",
+      "links.further_information_position",
+      "links.distributed_across_blocks",
+      "links.runtime_roles_bound",
+      "links.not_clustered_at_end",
+      "wordpress.semantic_category_binding"
+    ],
+    "table_checker": [
+      "table.canonical_classes",
+      "table.compact_cells",
+      "table.compact_labels",
+      "table.post_summary_policy",
+      "table.required_for_comparison",
+      "table.value_required_if_present",
+      "table.presence_policy",
+      "table.minimum_rows",
+      "table.structure",
+      "table.optional_decision_documented"
+    ],
+    "pserc_adapter": [
+      "pserc.final_integrity"
+    ],
+    "safety_checker": [
+      "publish.allowed"
+    ],
+    "baseline_guard": [
+      "baseline.external_gate_hash_binding"
+    ],
+    "catalog_guard": [
+      "meta.catalog_coverage_fail_closed",
+      "meta.catalog_owner_binding",
+      "table.rule_active",
+      "meta.ppm104_parity"
+    ],
+    "isolation_guard": [
+      "isolation.no_legacy_runtime_dependency"
+    ],
+    "integrity_guard": [
+      "integrity.content_validator_contract_supported",
+      "integrity.article_type_definition_bound",
+      "integrity.article_content_hash_bound",
+      "integrity.section_requirements_present",
+      "integrity.section_requirements_hash",
+      "integrity.canonical_validation_binding",
+      "integrity.wave2_contract",
+      "integrity.quality_binding_present",
+      "integrity.quality_binding_hash",
+      "integrity.link_registry_hash",
+      "integrity.language_delta_evidence",
+      "integrity.known_error_contract"
+    ],
+    "lt68_adapter": [
+      "integrity.language_evidence"
+    ]
+  },
+  "deferred_original_wordpress_owner_checks": {
+    "endstempel_adapter": [
+      "endstempel.signature"
+    ],
+    "wordpress_verify_adapter": [
+      "wordpress.final_verify",
+      "wordpress.rendered_h1_integrity",
+      "wordpress.rendered_duplicate_heading_integrity",
+      "wordpress.rendered_adjacent_heading_integrity",
+      "integrity.rendered_evidence_class"
+    ],
+    "integrity_guard": [
+      "integrity.internal_marker_bound"
+    ]
+  },
+  "remaining_hard_rule_assignments_before_wordpress": 106,
+  "remaining_hard_rule_assignments_after_wordpress": 7,
+  "approved_typebook_from_user_live_instruction": true,
+  "real_full_qa_completed": false,
+  "automatic_publication_allowed": false,
+  "wordpress_import_created": false,
+  "no_legacy_k0_called": true
+}
