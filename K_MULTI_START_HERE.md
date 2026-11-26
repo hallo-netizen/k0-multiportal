@@ -1,5 +1,29 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
+## 26.11.2026 – HAB-FEHLERKETTE ALS URSACHENPRÜFUNG FÜR HOBBYDEPOT (KEINE 106 EINZELFIXES)
+
+**Originale Hab-Fehlerläufe gelesen, nicht aus Erinnerung geraten:**
+
+1. [Hab-Quellenbesitzer blockiert 45820456080](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45820456080): fehlender/abweichender tatsächlicher Original-Quellennachweis verhindert bereits die Autorenübergabe. Ursprünglichen unveränderten Batch verwenden; Quellenowner einmal abschließen, keine neue Recherche bestellen.
+2. [Hab-Gesamtregression 45821155629](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45821155629): **eine** fehlerhafte eingefrorene WordPress-Kategorienquelle `HAB_FROZEN_WORDPRESS_CATEGORY_SOURCE_RECEIPT_INVALID` führte zu **20 fehlgeschlagenen Tests und 12 Testfehlern** an abhängigen Stellen, darunter Autor/QA. Ursächliche Korrektur war der echte bestehende WP-Kategoriennachweis, nicht 32 Einzelreparaturen. Nicht die fremden Hab-Kategorien übernehmen.
+3. [Hab-Echtlauf 45824529754](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45824529754): derselbe ursprüngliche Quellen-/Autorenauftrag mit Quellenfreigabe, Autor, LanguageTool und einmal gebündeltem Original-QA-Owner führte erfolgreich zum echten Entwurfs-WordPress-Import. Die WordPress-Nachprüfungen bleiben danach offen; kein vorzeitiger PASS.
+4. **Frühere WordPress-Plugin-Fehlerliste geprüft:** `HAB_04319_HOBBY_GESAMTFEHLERLISTE_PFERDEATELIER_ORIGINALTEST_20261120.md` dokumentiert Sandbox-Nullbestand, PAA/Taskstatus und MINI-Import. Das sind **andere vorgelagerte WordPress-Plugin-Stationen**. Hobbydepot besaß dort die maßgeblichen eigenen Korrekturen; **kein** K-Multi-Fix durch erneutes Kopieren der Hobby-/Hab-/Pferd-WordPress-Plugins.
+
+**Exakter heutiger Hobbydepot-Kettenbefund für den einen unveränderten Bogenschießen-3er-Auftrag:**
+
+- Original-WordPress-Quelle/Portal/Artikelarten/3 Autorenmanuskripte: **vorhanden**. Zwei Original-Kategorieslugs `bogenschiessen-faq` und `3d-bogenschiessen-faq` sind gebunden, jedoch ist für Hobbydepot in diesem K-Multi-Projekt **keine eigene nachgewiesene WordPress-Kategorien-ID-Quelle** hinterlegt. Keine Kategorie erfinden; ausdrücklich keine Hab-Kategorie zuordnen.
+- Zehn Quellen, sechzehn verifizierte Quellenstellen und dreißig Vorababsatzbewertungen: **bereits vorhanden**, bei identischen Texten **nicht erneut recherchieren**. Die bereits dokumentierte abschließende fachliche Quellenentscheidung ist noch **nicht** vorgelegt.
+- Echte LanguageTool-6.8-Ergebnisse 3/3: **vorhanden**, als unveränderte Originalartikel-HTML-Prüfsummen bereits gebunden. Wiederholte identische Sprachentscheidungen sind kein Ersatz für den nächsten Original-Owner.
+- **Ein entscheidender Arbeitsablauffehler:** Der bestehende GitHub-Live-Eingang ruft für Hobby nur Portalzuordnung, Quellen-/Textbelege und LanguageTool auf, nicht den **ausführenden ursprünglichen Hobby-121-Regel-Gesamtprüfbesitzer**. Das alte `hobby_rule_profile_preflight.py` gibt selbst `actual_complete_Hobby_121_rule_QA_executed=false` an. Die **106 fehlenden Prüfbelege sind keine 106 bewiesenen Artikeldefekte**; hier fehlt der abgeschlossene Original-Gesamtprüf-Lauf als eine Station. Sieben dokumentierte Unterschiede der alten Fremdportal-HARD-Werte zu den Hobby-FAQ-Zielen dürfen nicht durch fremde Werte repariert werden.
+- Freigabereihenfolge `107 vor WordPress / sieben erst danach` ist **bereits korrigiert und getestet**. Keine erneute Änderung an dieser Stelle.
+
+**Bestehender ursprünglicher Reparaturauftrag (in GitHub unverändert unter derselben Batch-ID) um eine Ursachenübersicht ergänzt:** `kmulti_qa_owner_repairs/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json`. Die bisherigen 121/114 Prüfregeln, ihre Originalbesitzer und die 106/7 Statuszählung sind vollständig erhalten, nur als **ein zusammenhängender Arbeitsauftrag statt 106 Einzelbaustellen** eingeordnet. Kein neuer Entwickler, keine neue QA-Stelle, kein K0-Aufruf, keine bezahlte Zweitrecherche, keine künstliche PASS-Freigabe und **kein zusätzlicher GitHub-Neustart auf denselben unveränderten Dateien**.
+
+**Wichtige Grenze:** Die aktuelle vorhandene Hobby-Strecke besitzt keine tatsächlich ausgeführte native Hobby-Gesamt-QA. Der Hab-Code ist portalspezifisch und darf nicht kopiert oder als Hobby-Prüfnachweis ausgegeben werden. Unter dem geltenden Verbot von Neubau/Umbau/Neuentwicklung wird deshalb kein vorgetäuschter WordPress-Gesamterfolg oder neuer Prüfer erzeugt. Die offenen ursprünglichen Quellen-/Kategorie-Owner-Eingaben bleiben als konkrete Voraussetzungen erhalten.
+
+---
+
+
 ## 26.11.2026 – Hobbydepot-Live: Original-K-Multi-Endprüfung in richtige Reihenfolge gebracht
 
 - **Tatsächliche Ursache:** Der bisherige Original-K-Multi-Freigabebesitzer `offline_writer_dev/hobby_trial/kmulti_single_release.py` erlaubte für Hab, aber noch nicht für Hobbydepot die originale Vor-WordPress-Prüfphase. Deshalb hätte selbst ein vollständig nachgewiesener Hobby-Artikel vor Erstellung der WordPress-Datei alle sieben erst danach möglichen Nachweise liefern müssen. Keine Qualitätsregel fehlte: Die **Ausführungsreihenfolge** war falsch.
