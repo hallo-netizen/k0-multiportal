@@ -262,8 +262,8 @@
       },
       {
         "owner": "NATIVE_HOBBY_RULEBOOK_AND_GLOBAL_QA_OWNER",
-        "status": "ORIGINAL_HOBBY_121_RULE_QA_OWNER_NOT_INVOKED",
-        "evidence": "Existing Hobby workflow only routes and language checks; original 121-rule readiness report explicitly says actual_complete_Hobby_121_rule_QA_executed=false. Seven original cross-portal hard-policy collisions documented; never import Horse or Hab values"
+        "status": "HOBBY_EXISTING_ONE_PASS_EDITORIAL_PREFLIGHT_PASS_NATIVE_HARD_EXECUTION_MISSING",
+        "evidence": "Actual original GitHub live run 45830395658: own 5 typebooks + shared 12 rules attached, 3 FAQ targets/30 source-reviewed paragraphs/true LanguageTool evidence passed as ONE batch. The 121 executable hard owner still absent; 106 are not article-level defects."
       },
       {
         "owner": "ORIGINAL_KMULTI_FINAL_RELEASE",
@@ -291,6 +291,23 @@
       "original_total_121_rule_QA_executed": false,
       "original_wp_import_created": false,
       "automatic_publication_allowed": false
+    },
+    "native_hobby_own_rule_handoff": {
+      "real_original_live_run": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45830395658",
+      "actual_run_status": "SUCCESS",
+      "original_article_count": 3,
+      "own_hobby_rulebook_count": 5,
+      "shared_hobby_rules": 12,
+      "existing_hobby_editorial_preflight": "PASS_THREE_CURRENT_FAQ",
+      "existing_source_review": "PASS_REUSED",
+      "original_LanguageTool68": "PASS_REUSED",
+      "original_K0_or_Hab_policy_values_imported": false,
+      "known_legacy_policy_collisions_not_imported": 7,
+      "separate_HARD_rule_repair_loops_created": 0,
+      "actual_total_original_121_rule_QA_executed": false,
+      "next_original_owner": "ONE_NATIVE_HOBBY_SINGLE_QUALITY_HARD_EXECUTION",
+      "wordpress_file_available": false,
+      "verdict": "Existing native Hobby editorial preflight connected and truly passed in live workflow; original 121-rule executable full QA is missing, so full WordPress release not certified."
     }
   }
 }
