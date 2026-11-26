@@ -42,7 +42,9 @@ def exact_dict(x, fields, code):
 def load_registry(path: Path):
     data = json.loads(path.read_text(encoding='utf-8'))
     require(data.get('contract') == 'KMULTI_PORTAL_REGISTRY_V1' and
-      data.get('status') == 'OFFLINE_ONLY_NO_PRODUCTION_RELEASE', 'PORTAL_REGISTRY_INVALID')
+      data.get('status') in ('OFFLINE_ONLY_NO_PRODUCTION_RELEASE',
+          'LIVE_WORDPRESS_DRAFT_INTAKE_NO_PUBLICATION') and
+       data.get('publication_allowed') is False, 'PORTAL_REGISTRY_INVALID')
     seen = set()
     for portal in data['portals']:
         require(isinstance(portal.get('id'), str) and portal['id'], 'PORTAL_ID_INVALID')
