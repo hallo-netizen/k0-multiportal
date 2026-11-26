@@ -3,13 +3,13 @@
   "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
   "original_portal_id": "hobby_depot",
   "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
-  "original_author_manuscript_blob_sha": "055b97da162c03653aaf4d0e128967ea6c006937",
-  "original_paragraph_review_blob_sha": "0318327c55e990693f872511a4e117499df66f2c",
+  "original_author_manuscript_blob_sha": "b7793860a4272d262b6a5f28da7d2f2e532b6ea7",
+  "original_paragraph_review_blob_sha": "8410e9c05d179ed263d81e05c10cc307b08cfc20",
   "original_source_audit_blob_sha": "6b596442ca52185206c881d7b1ce95aed596f026",
-  "original_language_evidence_blob_sha": "dadd46d11c7157393585e5868a04d9c1425b5d39",
+  "original_language_evidence_blob_sha": null,
   "reviewer": "ChatGPT acting as original K-Multi source-review owner",
   "independent_human_review_claimed": false,
-  "review_method": "One holistic reading of 3 exact frozen original manuscript texts against 30 existing annotated paragraph reviews and 16 previously source-matched quotations; original-source retrieval NOT repeated; no language, writer, category or 121-rule QA repeated",
+  "review_method": "Original independent K-Multi source owner reviewed three revised exact HTMLs, 51 paragraphs, comparing every paragraph with original prior 30 notes plus 21 additional guidance/reference paragraphs; previously retrieved 16 source excerpts from 10 original sources reused without a second HTTP research request; this is NOT full 121-rule QA or language approval.",
   "original_official_or_club_source_capture_count": 10,
   "referenced_source_urls_actually_used_as_fact_support": 9,
   "unused_reference_only_source_urls": [
@@ -17,19 +17,19 @@
   ],
   "original_source_http_requests_this_review": 0,
   "reviewed_article_count": 3,
-  "reviewed_paragraph_count": 30,
+  "reviewed_paragraph_count": 51,
   "reviewed_source_quote_count": 16,
   "unresolved_semantic_findings_within_existing_evidence": 0,
-  "scope_and_freshness_caveat": "The source capture is dated 21.11.2026 and is reused unchanged. This semantic decision does NOT recheck present-day URL reachability, price/opening status or newer rules. The zero-excerpt reference-only DSB page is not used as evidence for any article claim.",
+  "scope_and_freshness_caveat": "Original capture 21 Nov 2026 only. All newly added practical advice is explicitly conditional, without new numbers or binding official rules. New hyperlinks reproduce only already recorded original source URLs. Current destination availability and WordPress-internal link requirements are NOT verified. This source review is independent of language and full quality checks.",
   "items": [
     {
       "article_id": "article:387ff7fd7e0dac85286fd337",
       "original_plan_slot": "6e4213857b28e14048e214932f5933e38436013924e93dce91805ec69d9fbfac",
-      "html_sha256": "3cf2005d240326f4a5d42514d2729b6ee929443d130fde771126b6f452e20b8a",
+      "html_sha256": "b03141e2fb7ed53fa461f0c15ca889039310d364674edc3fcd6ef08206b86821",
       "article_title": "Ist Bogenschießen ein teures Hobby?",
-      "original_paragraphs_semantically_reviewed": 10,
+      "original_paragraphs_semantically_reviewed": 17,
       "paragraphs_with_archived_verified_source_excerpts": 6,
-      "paragraphs_practical_guidance_with_no_statistic_claimed": 3,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 10,
       "conclusions_restate_reviewed_claims": 1,
       "source_urls": [
         "https://www.bsc-heidelberg.de/aktiv-beim-bsc/schnuppertraining-einsteigerkurse.html",
@@ -39,16 +39,18 @@
       "claim_scope_assessment": "Vereinsbeispiele und Kosten nur als orts- und zeitabhängige Beispiele beschrieben; keine pauschalen Kurs- oder Ausrüstungspreise",
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE"
+      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "additional_practical_paragraphs_reviewed": 7,
+      "current_article_language_approval": false
     },
     {
       "article_id": "article:3330932ffcc7b7476ce744bf",
       "original_plan_slot": "8d8585074b8334512fbe7070a4f4c46aaf5fc61cc7b9ffb448a064b1205403a6",
-      "html_sha256": "060d558d27b1f8599295361fd5842503531b55c23f54831e32bb224c77f96fe0",
+      "html_sha256": "e8e05e65e89cea7e3a02188e20bcc60abb1182c8dd1d5a76c3eaa0c434f608f7",
       "article_title": "Welche Regeln gelten beim 3D-Bogenschießen?",
-      "original_paragraphs_semantically_reviewed": 10,
+      "original_paragraphs_semantically_reviewed": 17,
       "paragraphs_with_archived_verified_source_excerpts": 6,
-      "paragraphs_practical_guidance_with_no_statistic_claimed": 3,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 10,
       "conclusions_restate_reviewed_claims": 1,
       "source_urls": [
         "https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d",
@@ -60,16 +62,18 @@
       "claim_scope_assessment": "Wettkampfordnungen und Freizeitparcours ausdrücklich unterschieden; Sicherheitsbehauptung an bereits belegte DSB-Regel und Betreiberanweisungen gebunden",
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE"
+      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "additional_practical_paragraphs_reviewed": 7,
+      "current_article_language_approval": false
     },
     {
       "article_id": "article:ca53fa9bf64655ef03ff1b9e",
       "original_plan_slot": "c20d7d3014eeffabfc84a02b2cd2f69b708d226c9ea5aa8a4bad17b158506b05",
-      "html_sha256": "ea8bba5d1657265fac7cd33d52841f589d668ee5bb2d0444157d18c4b39d2560",
+      "html_sha256": "cbfa74f84ab7642425ec98a9170f851c24ef3e49052691287a8e3c0b0887c828",
       "article_title": "Wie finde ich einen 3D-Bogenschießen-Parcours?",
-      "original_paragraphs_semantically_reviewed": 10,
+      "original_paragraphs_semantically_reviewed": 17,
       "paragraphs_with_archived_verified_source_excerpts": 4,
-      "paragraphs_practical_guidance_with_no_statistic_claimed": 5,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 12,
       "conclusions_restate_reviewed_claims": 1,
       "source_urls": [
         "https://www.dsb.de/der-verband/vereinssuche",
@@ -81,14 +85,18 @@
       "claim_scope_assessment": "DSB-Vereinssuche ausdrücklich kein 3D-Parcoursverzeichnis; Zugang und Preis nur beim lokalen Betreiber erfragen",
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE"
+      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "additional_practical_paragraphs_reviewed": 7,
+      "current_article_language_approval": false
     }
   ],
   "original_source_audit_research_complete_left_unmodified": true,
   "evidence_is_not_signed_121_rule_QA": true,
   "no_new_external_source_research": true,
-  "no_existing_article_html_changed": true,
+  "no_existing_article_html_changed": false,
   "no_external_human_review_claimed": true,
   "publish_allowed": false,
-  "wordpress_import_created": false
+  "wordpress_import_created": false,
+  "current_language_evidence_owner_state": "REVISED_HTML_LT68_NOT_YET_RUN_OLD_SHA_CANNOT_BE_REUSED",
+  "revised_article_html_submitted_for_new_language_review": true
 }

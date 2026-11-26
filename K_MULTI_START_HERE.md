@@ -1,5 +1,17 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
+## 26.11.2026 – Der vorhandene Hobby-Autor hat 3 Original-FAQ zusammen überarbeitet (echte Manuskripte, noch kein Import)
+
+Alle drei *bereits im Originalauftrag* vorhandenen Manuskripte in `kmulti_author_drafts/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json` wurden durch **denselben** Autor gebündelt überarbeitet: **824/798/846 Wörter, je sechs H2, je 17 Absätze, `Fazit` und `Weiterführende Informationen` als Überschriften**. Die fünf WordPress-Felder je Artikel, drei ursprünglichen WordPress-Artikel-IDs, Kategorien, Beitragsarten und die drei alten Quellenlisten bleiben exakt gleich. Keine fiktiven Preise, Normabstände oder neuen regionalen Angebote. Die drei eingefügten Hyperlinks je Text verweisen **nur auf zuvor im Original recherchierte Verbands-/Vereinsquellen**. Die ursprüngliche allgemeine Regel `links.relative_internal_only` + drei vorgegebene WordPress-Internrollen wird dadurch **noch nicht erfüllt**: keine unbekannte interne URL erfinden, keine falsche `PASS`-Behauptung.
+
+Die ursprüngliche Quellenstation hat genau **51 aktuelle Absätze** an die vorhandenen 30 alten Anmerkungen und 21 neue Absätze gebunden. Insgesamt sind **16 Original-Quellenzitate mit bestehenden Originalstellen verknüpft, 32 praktische Hinweise und 3 Fazitabsätze**. Prüfbeleg `offline_writer_dev/hobby_trial/HOBBY_3_FACT_REVIEW_REVISED_20261126.json`, neue aktuelle Quellenbesitzer-Übergabe unter dem **identischen bestehenden Pfad** `kmulti_source_semantic_reviews/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json`. Die unveränderte Original-Quellenstanddatei vom 21.11. wurde nicht ersetzt. Quellenstand und heutige URL-Erreichbarkeit wurden nicht neu behauptet oder recherchiert; semantische Eignung nur **im damaligen geprüften Umfang** bewertet. Keine unabhängige menschliche Begutachtung behauptet.
+
+Die ursprüngliche LanguageTool-6.8-Stelle bekommt das **exakt geänderte HTML**. Die bisherigen alten Sprachbelege werden **nicht** wiederverwendet. Der einzige vorhandene K-Multi-Live-Ablauf bindet künftig die aktuellen 51 Absatzbelege bytegenau statt eine veraltete feste `30`-Zahl abzugleichen. Das ist dieselbe vorhandene Quellen- und Sprachbesitzerstelle; **keine** neue Qualitätsentscheidung und **kein** neuer Checker. Die echte Sprachprüfung und unverändert vollständige original-QA müssen danach zuerst bestehen, erst dann dürfte eine WordPress-Importdatei erzeugt werden. Original-121/114-HARD-Regelkatalog unverändert und dessen vollständige Ausführung weiterhin offen.
+
+**Vorläufig:** Diese Daten-/Anschlusskorrektur ist noch zu einem **einzigen GitHub-Commit** zusammenzuführen und anschließend anhand realer GitHub-Action-Logs zu prüfen. Ein Test-/Code-Commit allein stellt keine Qualitätsfreigabe dar.
+
+---
+
 ## 26.11.2026 – Echte Regres­sions­prüfung nach der präzisen Typ-/Allgemein-Trennung: PASS
 
 Auf GitHub **exakt für Commit [cdc129ab3b873cff60b5df111d42f354eff5f329](https://github.com/hallo-netizen/k0-multiportal/commit/cdc129ab3b873cff60b5df111d42f354eff5f329)** ausgeführt, **alle drei originalen GitHub Actions erfolgreich**:

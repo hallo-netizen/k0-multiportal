@@ -182,7 +182,7 @@ jobs:
             echo '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8  /tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar' | sha256sum -c -
           fi
           python - <<'PY'
-          import hashlib, json, os, sys
+          import hashlib, json, os, sys, re
           from pathlib import Path
           sys.path.insert(0,'offline_writer_dev')
           sys.path.insert(0,'offline_writer_dev/hobby_trial')
@@ -273,14 +273,21 @@ jobs:
                       from hobby_trial.kmulti_lt68 import check_language
                       lt=check_language('/tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar',author['articles'])
                       status['original_language_owner_receipt_reused']=False
-                  assert lt['status']=='PASS' and lt['engine']=='LanguageTool 6.8' and lt['article_count']==len(author['articles'])
+                  # Preserve actual LanguageTool findings on a rewritten manuscript
+                  # before any hard fail; no stale PASS may replace this output.
+                  Path('KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json').write_text(
+                      json.dumps(lt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+                  if lt['status']!='PASS':
+                      print('ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED='+json.dumps(
+                          [{'article_id':x['article_id'],'findings':x['findings']}
+                           for x in lt.get('items',[]) if x.get('status')!='PASS'],ensure_ascii=False))
+                      raise SystemExit('ORIGINAL_HOBBY_LANGUAGE_REPAIR_REQUIRED_NOT_WORDPRESS_RELEASE')
+                  assert lt['engine']=='LanguageTool 6.8' and lt['article_count']==len(author['articles'])
                   assert lt['jar_sha256']=='2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8'
                   for art,proof in zip(author['articles'],lt['items']):
                       assert art['article_id']==proof['article_id']
                       assert proof['status']=='PASS' and proof['unresolved_findings']==0
                       assert hashlib.sha256(art['html'].encode('utf-8')).hexdigest()==proof['article_html_sha256']
-                  Path('KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json').write_text(
-                      json.dumps(lt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
                   status['original_language_owner']='PASS'
                   # Consume the ORIGINAL source-owner's already completed
                   # holistic semantic review. This is only a receipt identity
@@ -296,8 +303,28 @@ jobs:
                       assert source_owner['source_batch_sha256']==batch and source_owner['original_portal_id']=='hobby_depot'
                       assert source_owner['original_author_manuscript_blob_sha']==blob_hash(author_file)
                       assert source_owner['original_source_audit_blob_sha']==blob_hash(Path('offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_ORIGINAL_SOURCE_AUDIT_20261121.json'))
+                      # Same original source owner, but bind its new paragraph
+                      # review to the CURRENT revised HTML. No research re-fetch.
+                      paragraph_review_file=Path('offline_writer_dev/hobby_trial')/(
+                          'HOBBY_3_FACT_REVIEW_20261121.json' if author==old_author
+                          else 'HOBBY_3_FACT_REVIEW_REVISED_20261126.json')
+                      assert source_owner['original_paragraph_review_blob_sha']==blob_hash(paragraph_review_file)
+                      paragraph_review=json.loads(paragraph_review_file.read_text(encoding='utf-8'))
+                      assert paragraph_review['research_complete'] is False
+                      assert paragraph_review['writer_allowed'] is False
+                      assert len(paragraph_review['articles'])==len(author['articles'])
+                      count=0
+                      for art,pr in zip(author['articles'],paragraph_review['articles']):
+                          paras=re.findall(r'<p(?:\s[^>]*)?>(.*?)</p>',art['html'],re.I|re.S)
+                          assert pr['article_id']==art['article_id'] and len(pr['paragraphs'])==len(paras)
+                          for pos,(p,evidence) in enumerate(zip(paras,pr['paragraphs']),1):
+                              plain=' '.join(re.sub(r'<[^>]*>','',p).split())
+                              assert evidence['paragraph_number']==pos and evidence['article_quote'] in plain
+                              if evidence['kind']=='SOURCE_CONTEXT_REVIEWED':
+                                  assert evidence['source_url'] in art['sources']
+                          count+=len(paras)
                       assert source_owner['reviewed_article_count']==len(author['articles'])
-                      assert source_owner['reviewed_paragraph_count']==30 and source_owner['reviewed_source_quote_count']==16
+                      assert source_owner['reviewed_paragraph_count']==count and source_owner['reviewed_source_quote_count']==16
                       assert source_owner['original_source_http_requests_this_review']==0
                       assert source_owner['unresolved_semantic_findings_within_existing_evidence']==0
                       assert source_owner['independent_human_review_claimed'] is False
@@ -307,6 +334,10 @@ jobs:
                       status['semantic_research_approved']=True
                       status['source_owner_existing_review_bound']=True
                       status['source_freshness_not_rechecked']=True
+                      status['frozen_sources_reused']=source_owner['original_official_or_club_source_capture_count']
+                      status['frozen_excerpts_reused']=source_owner['reviewed_source_quote_count']
+                      status['paragraphs_reviewed_same_original_source_owner']=count
+                      status['language_rechecked_for_revised_HTML']=author!=old_author
                   # EXISTING native Hobby owner: ONE whole-batch pass through
                   # the real five Hobby books, three exact WordPress FAQ texts,
                   # prior source paragraph receipts and exact LT68 results.
