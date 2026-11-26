@@ -265,5 +265,60 @@ class FiveTypeFinalGateSafety(unittest.TestCase):
         self.blocked("ORIGINAL_KMULTI_PORTAL_INPUT_NOT_VERIFIED",original=orig)
 
 
+    def hobby_pre_wordpress_fixture(self):
+        """SYNTHETIC-only: verify original final gate stage ordering, not real article QA."""
+        evidence=copy.deepcopy(self.evidence)
+        catalog=json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+        rules=catalog["rules"]
+        later={r["id"] for r in rules if
+               r["owner"]=="wordpress_verify_adapter" or
+               r["check_stage"]=="WORDPRESS_VERIFY"} | {
+                   "endstempel.signature","integrity.internal_marker_bound"}
+        self.assertEqual(len(later),7)
+        self.assertEqual(sum(r["classification"]=="HARD" for r in rules),114)
+        for row in evidence["items"]:
+            row["rules"]["status"]="READY_FOR_WORDPRESS_DRAFT_VERIFY"
+            for proof in row["rules"]["results"]:
+                if proof["rule_id"] in later:
+                    proof["status"]="NOT_EXECUTED"
+        return evidence,later
+
+    def test_27_hobby_original_five_wordpress_and_two_final_checks_deferred_not_waived(self):
+        """Test-only positive transport: 107 hypothetical pre-pass and 7 unexecuted."""
+        evidence,later=self.hobby_pre_wordpress_fixture()
+        proof=quality_payload(self.original,self.draft,evidence,self.book)
+        self.assertEqual(proof["status"],"PRE_WORDPRESS_QA_BOUND_POST_IMPORT_VERIFICATION_PENDING")
+        self.assertEqual(set(proof["deferred_wordpress_rule_ids"]),later-{
+            "endstempel.signature","integrity.internal_marker_bound"})
+        self.assertEqual(len(proof["deferred_original_finalization_rule_ids"]),2)
+        out=release(self.original,self.draft,evidence,self.book,None,"")
+        self.assertEqual(len(out["articles"]),5)
+        self.assertFalse(out["publish_allowed"])
+
+    def test_28_hobby_pre_wordpress_missing_real_hard_qa_still_blocks(self):
+        evidence,later=self.hobby_pre_wordpress_fixture()
+        for row in evidence["items"]:
+            for proof in row["rules"]["results"]:
+                if proof["rule_id"] not in later:
+                    proof["status"]="NOT_EXECUTED"
+                    break
+            break
+        self.blocked("HARD_PRE_WORDPRESS_RULE_NOT_PASSED",evidence=evidence)
+
+    def test_29_hobby_premature_wordpress_pass_is_rejected(self):
+        evidence,later=self.hobby_pre_wordpress_fixture()
+        wordpress_id=next(x for x in later if x.startswith("wordpress."))
+        for proof in evidence["items"][0]["rules"]["results"]:
+            if proof["rule_id"]==wordpress_id:
+                proof["status"]="PASS"
+                break
+        self.blocked("POST_WORDPRESS_CHECK_PREMATURELY_DECIDED",evidence=evidence)
+
+    def test_30_hobby_missing_all_121_owner_results_still_blocks_in_draft_mode(self):
+        evidence,later=self.hobby_pre_wordpress_fixture()
+        evidence["items"][0]["rules"]["results"].pop()
+        self.blocked("ALL_121_RULES_NOT_RUN",evidence=evidence)
+
+
 if __name__=="__main__":
     unittest.main(verbosity=2)
