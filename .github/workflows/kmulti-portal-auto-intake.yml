@@ -161,7 +161,6 @@ jobs:
           sys.path.insert(0,'offline_writer_dev')
           sys.path.insert(0,'offline_writer_dev/hobby_trial')
           from hobby_trial.kmulti_hobby_bridge import verify_draft_and_make_preview
-          from hobby_trial.kmulti_fact_review import audit
           from hobby_rule_profile_preflight import produce
           current=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
           source=Path('offline_writer_dev/hobby_trial/fixtures/original_wordpress_hobby_3.json')
@@ -174,11 +173,23 @@ jobs:
                       'reason':'No fallback to three other FAQ articles; a separate real original writer receipt is required'}
           else:
               drafts=json.loads(Path('offline_writer_dev/hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json').read_text(encoding='utf-8'))
-              review=json.loads(Path('offline_writer_dev/hobby_trial/HOBBY_3_FACT_REVIEW_20261121.json').read_text(encoding='utf-8'))
-              fact_report=audit(drafts,review)
+              # Reuse the EXISTING source owner's 21 Nov capture: no second HTTP
+              # fetch. This remains an incomplete research receipt, NOT approval.
+              fact_report=json.loads(Path('offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_ORIGINAL_SOURCE_AUDIT_20261121.json').read_text(encoding='utf-8'))
+              original_lt=json.loads(Path('offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_LT68_RESULT_20261121.json').read_text(encoding='utf-8'))
+              assert fact_report['contract']=='KMULTI_HOBBY_SOURCE_EVIDENCE_PARAGRAPH_AUDIT_V1'
+              assert fact_report['status']=='THIRTY_PARAGRAPHS_REVIEWED_ORIGINAL_QUOTES_MATCHED_NO_FINAL_RESEARCH_SIGNOFF'
               assert fact_report['articles']==3 and fact_report['paragraphs_reviewed']==30
               assert fact_report['distinct_original_sources_checked_once']==10
               assert fact_report['real_source_excerpt_count']==16
+              assert len(fact_report['sources'])==10
+              assert sum(s['excerpt_count'] for s in fact_report['sources'])==16
+              assert {s['url'] for s in fact_report['sources']}=={
+                  url for a in drafts['articles'] for url in a['sources']}
+              assert len(original_lt['items'])==len(drafts['articles'])==3
+              assert all(article['article_id']==proof['article_id']
+                         and hashlib.sha256(article['html'].encode('utf-8')).hexdigest()==proof['article_html_sha256']
+                         for article,proof in zip(drafts['articles'],original_lt['items']))
               assert fact_report['research_complete'] is False
               preview=verify_draft_and_make_preview(current,drafts)
               assert preview['article_count']==3 and preview['ready_for_wordpress_import'] is False
@@ -273,6 +284,8 @@ jobs:
                       'existing_draft_article_count':3,
                       'source_review':fact_report['status'],
                       'original_sources_retrieved_once':10,
+                      'original_sources_frozen_evidence_reused':True,
+                      'new_source_http_requests_this_run':0,
                       'original_quotes_verified':16,
                       'reviewed_paragraphs':30,
                       'actual_this_run_real_LT68_one_java_process_three_pass':True,
