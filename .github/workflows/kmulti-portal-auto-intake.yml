@@ -263,6 +263,7 @@ jobs:
                   status['next_owner_receipt']='kmulti_author_drafts/'+batch+'.json'
               result_file.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
               Path('KMULTI_HOBBY_LIVE_STATUS.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              report=status
               print(json.dumps(status,ensure_ascii=False))
           elif current!=existing:
               report={'status':'NO_EXACT_EXISTING_AUTHORED_DRAFT_FOR_CURRENT_BATCH',
