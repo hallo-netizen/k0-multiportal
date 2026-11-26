@@ -321,28 +321,32 @@ jobs:
                       assert sample['sample_count']==len(author['articles'])==3
                       assert sample['earlier_evidenced_source_quotes']==16
                       assert sample['source_list_unique_urls']==10
-                      assert sample['legacy_horse_values_never_imported_or_enforced'] is True
-                      assert sample['cross_portal_policy_conflicts_per_article']==7
-                      assert all(row['own_editorial_targets_match'] is True and
+                      assert sample['general_text_rules_inherited_unchanged'] is True
+                      assert sample['one_original_author_repair_required'] is True
+                      assert all(row['general_text_rules_author_repair_required'] is True and
                                  row['all_reviewed_paragraph_quotes_match_exact_current_html'] is True and
                                  row['actual_language_owner_status']=='PASS_ON_CURRENT_EXACT_HTML'
                                  for row in sample['rows'])
                       assert audit['total_rules']==121 and audit['hard_rules']==114
-                      assert len(audit['seven_old_cross_portal_hard_value_conflicts'])==7
+                      assert len(audit['inherited_general_formal_deviation_rule_ids'])==6
                       assert audit['actual_complete_Hobby_121_rule_QA_executed'] is False
                       report={'contract':'KMULTI_HOBBY_EXISTING_SINGLE_QA_OWNER_HANDOFF_V1',
                               'portal_id':'hobby_depot',
                               'source_batch_sha256':batch,
                               'original_article_count':3,
-                              'status':'HOBBY_OWN_EDITORIAL_PREFLIGHT_PASS_GLOBAL_HARD_OWNER_PENDING',
+                              'status':'HOBBY_AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_TEXT_RULES',
                               'one_native_five_type_book_mapping':'PASS',
                               'one_native_shared_twelve_rules_mapping':'PASS',
-                              'three_original_faq_format_and_source_quote_check':'PASS',
+                              'three_original_faq_format_and_source_quote_check':'AUTHOR_REPAIR_REQUIRED',
+                              'unchanged_common_general_text_rules_git_blob':'ed5e058ffd76571b94c739dd1d85b482d24e4a65',
+                              'common_general_text_rules_modified':False,
+                              'original_wordpress_metadata_and_sources_preserved':True,
                               'original_source_owner_semantic_review':'PASS_ON_FROZEN_EVIDENCE',
                               'original_language_tool_68':'PASS_REUSED_EXACT_HTML',
                               'prior_source_http_requeries':0,
                               'prior_language_java_rechecks':0,
-                              'old_portal_7_policy_conflicts_not_imported':True,
+                              'hobby_formal_value_overrides_removed':True,
+                              'inherited_general_rule_deviations':audit['inherited_general_formal_deviation_rule_ids'],
                               'executed_real_original_121_hard_owner_checks':False,
                               'genuine_hobby_wordpress_category_readback_pending':True,
                               'wordpress_file_created':False,
@@ -351,12 +355,18 @@ jobs:
                               'repair_policy':'ONE_EXISTING_OWNER_ONE_BATCH_REPAIR_NOT_106_SEPARATE_TASKS'}
                       Path('KMULTI_HOBBY_SINGLE_QUALITY_OWNER_HANDOFF_NOT_IMPORT.json').write_text(
                           json.dumps(report,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
-                      status['native_hobby_one_pass_preflight']='PASS'
-                      status['native_hobby_old_rule_collisions_excluded']=7
+                      status['native_hobby_one_pass_preflight']='AUTHOR_REPAIR_REQUIRED'
+                      status['native_hobby_general_rule_inheritance']='ORIGINAL_VALUES_UNCHANGED'
+                      status['general_text_author_repair_required']=True
+                      status['one_original_author_repair_group_count']=1
                       status['native_hobby_actual_full_hard_qa']=False
-                  status['status']='LIVE_WAITING_EXISTING_QA_OWNER'
-                  status['next_owner_receipt']='kmulti_qa_evidence/'+batch+'.json'
-                  if qa_file.is_file():
+                  status['status']=('LIVE_AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_TEXT_RULES'
+                      if status.get('general_text_author_repair_required')
+                      else 'LIVE_WAITING_EXISTING_QA_OWNER')
+                  status['next_owner_receipt']=('kmulti_author_drafts/'+batch+'.json'
+                      if status.get('general_text_author_repair_required')
+                      else 'kmulti_qa_evidence/'+batch+'.json')
+                  if qa_file.is_file() and not status.get('general_text_author_repair_required'):
                       try:
                           end=finalize_from_current_file(os.environ['CURRENT_UPLOAD'],str(author_file),
                               str(qa_file),str(rulebook_file),str(certificate),'KMULTI_WORDPRESS_IMPORT.json')
@@ -497,7 +507,8 @@ jobs:
                       'reviewed_paragraphs':30,
                       'actual_this_run_real_LT68_one_java_process_three_pass':True,
                       'actual_real_LT68_batch_report':'KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json',
-                      'article_preview_structural_pass':True,
+                      'article_preview_metadata_only':True,
+                      'general_text_rules_author_repair_required':True,
                       'hobby_catalog_rules':121,
                       'actual_existing_hobby_FAQ_rule_sources_attached':3,
                       'shared_hobby_rulebook_attached_once':True,

@@ -41,7 +41,7 @@
     {
       "id": "V05_VERGLEICHSTABELLE",
       "owner": "ARTICLE_AUTHOR",
-      "rule": "Tabelle nur wenn zwei oder mehr Varianten mit belastbaren vergleichbaren Merkmalen vorliegen; danach kurze Einordnung."
+      "rule": "Vergleichbare reale Merkmale tabellarisch nachvollziehbar gegenüberstellen. Die allgemeinen verbindlichen Tabellenregeln einschließlich ihrer bestehenden Ausnahmen bleiben unverändert."
     },
     {
       "id": "V06_KURZER_PRAXISCHECK",
@@ -55,21 +55,9 @@
     }
   ],
   "format_guidance": {
-    "words": [
-      850,
-      1100
-    ],
-    "h2": [
-      3,
-      5
-    ],
-    "conclusion": "H2 'Fazit' mit bedingter Entscheidungshilfe.",
-    "tables": "Eine sinnvolle Tabelle empfohlen, aber nicht bei fehlender Vergleichbarkeit erzwingen.",
-    "lists": "Vorteile/Nachteile nur wenn tatsächlich aussagekräftig.",
-    "links": "Keine pauschale Linkquote.",
-    "values_are": "HOBBY_EDITORIAL_TARGETS_NOT_AUTOMATIC_RUNTIME_HARD_LIMITS",
-    "words_basis": "Sichtbarer sinnvoller Fließtext ohne Tabellen, Navigation, Quellenliste und reine Fülltexte",
-    "h2_basis": "Natürliche echte Zwischenüberschriften; kein Zwang zu Leerabschnitten"
+    "values_are": "SHARED_GENERAL_HARD_TEXT_RULES_INHERITED_UNCHANGED",
+    "general_text_rule_inheritance": "05_GEMEINSAME_REGELN.json#general_text_rule_inheritance",
+    "no_hobby_word_heading_link_list_table_or_conclusion_override": true
   },
   "examples_from_hobby_topics": [
     "Filament- und Harzdruck für Hobbyprojekte vergleichen",

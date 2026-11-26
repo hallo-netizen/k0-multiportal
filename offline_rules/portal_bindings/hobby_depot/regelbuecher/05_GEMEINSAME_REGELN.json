@@ -51,7 +51,7 @@
     {
       "id": "H08_LINKS_EXISTIEREND",
       "owner": "ARTICLE_AUTHOR",
-      "rule": "Interne Links nur auf wirklich existierende, thematisch passende WordPress-Ziele mit korrektem sichtbarem Titel; keine künstliche Linkanzahl."
+      "rule": "Interne Links nur auf wirklich existierende, thematisch passende WordPress-Ziele mit korrektem sichtbarem Titel; keine erfundenen Linkziele. Die unveränderten allgemeinen Link- und Strukturregeln gelten vollständig."
     },
     {
       "id": "H09_WERBUNG_GETRENNT",
@@ -113,5 +113,15 @@
       "old_design_plugin_not_modified": true,
       "does_not_activate_wordpress_publication": true
     }
+  },
+  "general_text_rule_inheritance": {
+    "contract": "KMULTI_UNCHANGED_GENERAL_TEXT_RULES_INHERIT_V1",
+    "values_path": "offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json",
+    "values_git_blob_sha": "ed5e058ffd76571b94c739dd1d85b482d24e4a65",
+    "catalog_path": "offline_rules/shared/RULE_CATALOG.json",
+    "catalog_git_blob_sha": "0c66a8589eac6081bbcb54bb0a1eb34e2de0d6ee",
+    "scope": "COMMON_TEXT_FORMAT_AND_QUALITY_VALUES_NOT_FOREIGN_PORTAL_FACHREGELN",
+    "k0_runtime_called": false,
+    "portal_specific_format_override_allowed": false
   }
 }

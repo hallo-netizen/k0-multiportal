@@ -233,7 +233,7 @@ def run_real_hobby_three_chain_simulation():
         "actual_LT68_passed_count":3,
         "actual_121_rule_catalog_count":121,
         "actual_114_hard_owner_QA_all_passed":False,
-        "seven_legacy_hard_policy_conflicts":readiness["seven_old_cross_portal_hard_value_conflicts"],
+        "inherited_general_rule_deviations":readiness["inherited_general_formal_deviation_rule_ids"],
         "missing_research_owner_semantic_approval":True,
         "missing_final_author_121_QA_and_signer":True,
         "actual_release_rejection":release_block,
@@ -355,7 +355,7 @@ class OriginalThreeHobbyFullChainSimulation(unittest.TestCase):
     def test_04_full_121_and_114_hard_is_not_claimed(self):
         self.assertEqual(self.real["actual_121_rule_catalog_count"],121)
         self.assertFalse(self.real["actual_114_hard_owner_QA_all_passed"])
-        self.assertEqual(len(self.real["seven_legacy_hard_policy_conflicts"]),7)
+        self.assertEqual(len(self.real["inherited_general_rule_deviations"]),6)
 
     def test_05_actual_release_rulebook_not_approved(self):
         self.assertIn("HOBBY_FORMAL_RULEBOOK_NOT_APPROVED",

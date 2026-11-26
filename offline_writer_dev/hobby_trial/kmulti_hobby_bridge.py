@@ -154,11 +154,12 @@ def verify_draft_and_make_preview(package, draft, *, rulebook_path=None):
         body=dr["html"]
         if not isinstance(body,str) or not body.startswith("<article") or "<script" in body.lower() or "<iframe" in body.lower():
             fail("WRITTEN_BODY_INVALID")
+        # This trial preview may record counts, but cannot make a SECOND
+        # general text-length/heading/paragraph decision. The existing ONE
+        # Hobby quality owner inherits the unchanged shared rules and
+        # returns one collective author-repair report for the original batch.
         num=text_word_count(body)
-        if not 500<=num<=800:fail("FAQ_HOBBY_DRAFT_WORD_COUNT_OUTSIDE_PROPOSED_RANGE")
-        sections=len(re.findall(r"<h2(?:\s[^>]*)?>",body,re.I))
-        if not 2<=sections<=4:fail("FAQ_HOBBY_DRAFT_H2_COUNT_OUTSIDE_PROPOSED_RANGE")
-        if len(re.findall(r"<p(?:\s[^>]*)?>",body,re.I))<5:fail("FAQ_HOBBY_DRAFT_TOO_FEW_PARAGRAPHS")
+        sections=len(re.findall(r"<h2(?:\\s[^>]*)?>",body,re.I))
         if not isinstance(dr["sources"],list) or len(dr["sources"])<2 or not all(_valid_official_url(s) for s in dr["sources"]):
             fail("DRAFT_SOURCES_MISSING_OR_UNAPPROVED_DOMAINS")
         if len(set(dr["sources"]))!=len(dr["sources"]):fail("DRAFT_SOURCES_DUPLICATE")
@@ -169,7 +170,7 @@ def verify_draft_and_make_preview(package, draft, *, rulebook_path=None):
           "target_keyword":row["target_keyword"],"category":row["category"],"article_type":row["article_type"],
           "slug":slug,"body":body,"sources":dr["sources"],"word_count":num,"h2_count":sections})
     return {"contract":"KMULTI_HOBBY_WORDPRESS_PREVIEW_V1", "source_intake_sha256":batch["batch_sha256"],
-       "status":"STRUCTURAL_TRIAL_PASS_FULL_LT68_AND_RULEBOOK_QA_OPEN",
+       "status":"STRUCTURAL_TRIAL_METADATA_ONLY_GENERAL_FORMAL_OWNER_PENDING",
        "authoring_system":"KMULTI_INDEPENDENT_TRIAL", "article_count":len(out),
        "publish_allowed":False,"ready_for_wordpress_import":False,
        "own_rulebook_verified":own_book,

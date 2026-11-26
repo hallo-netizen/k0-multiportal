@@ -35,7 +35,7 @@ SOURCE_AUDIT_BYTES_SHA256 = "301cac754dc9c510c1eed29b5ad995752e46ad1f60d582143aa
 SOURCE_AUDIT_RUN = "https://github.com/hallo-netizen/k0-multiportal/actions/runs/44931906892"
 
 LT_RUN = "https://github.com/hallo-netizen/k0-multiportal/actions/runs/44931783156"
-LEGACY_HORSE_REFERENCE_ONLY = ROOT / "offline_rules" / "pferdeatelier" / "RULE_VALUES.json"
+SHARED_GENERAL_TEXT_VALUES = ROOT / "offline_rules" / "shared" / "GENERAL_TEXT_RULE_VALUES.json"
 TYPES = ("Beratung", "FAQ", "Pflege", "Vergleich", "Anleitung")
 TYPE_IDS = (
     "HOBBY_RATGEBER_WISSEN", "HOBBY_FAQ", "HOBBY_PFLEGE",
@@ -105,6 +105,27 @@ def compile_candidate(*, root=ROOT, registry=None, catalog=None, books=None):
             "TWELVE_SHARED_RULES_ONE_OWNER")
     require(all(r.get("owner") and r.get("rule") for r in shared_rules),
             "SHARED_OWNER_REQUIRED")
+    inheritance=shared.get("general_text_rule_inheritance")
+    require(isinstance(inheritance,dict) and inheritance == {
+        "contract":"KMULTI_UNCHANGED_GENERAL_TEXT_RULES_INHERIT_V1",
+        "values_path":"offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json",
+        "values_git_blob_sha":"ed5e058ffd76571b94c739dd1d85b482d24e4a65",
+        "catalog_path":"offline_rules/shared/RULE_CATALOG.json",
+        "catalog_git_blob_sha":"0c66a8589eac6081bbcb54bb0a1eb34e2de0d6ee",
+        "scope":"COMMON_TEXT_FORMAT_AND_QUALITY_VALUES_NOT_FOREIGN_PORTAL_FACHREGELN",
+        "k0_runtime_called":False,
+        "portal_specific_format_override_allowed":False,
+    }, "UNCHANGED_GENERAL_TEXT_RULE_INHERITANCE_REQUIRED")
+    raw=SHARED_GENERAL_TEXT_VALUES.read_bytes()
+    orig_sha=hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+bytes([0])+raw).hexdigest()
+    require(orig_sha==inheritance["values_git_blob_sha"],
+            "ORIGINAL_GENERAL_TEXT_VALUES_CHANGED")
+    general=json.loads(raw)
+    require(general.get("contract")=="K10_RULE_VALUES_V1" and
+            isinstance(general.get("balance"),dict) and
+            isinstance(general.get("ppm_parity"),dict) and
+            isinstance(general.get("table"),dict),
+            "COMPLETE_GENERAL_TEXT_RULE_VALUES_REQUIRED")
     profiles = []
     own_ids = []
     for typ, rule_id in zip(TYPES, TYPE_IDS):
@@ -126,20 +147,18 @@ def compile_candidate(*, root=ROOT, registry=None, catalog=None, books=None):
             for r in own), "TYPE_SPECIFIC_RULES_MISSING:" + typ)
         own_ids.extend(r["id"] for r in own)
         fm = book.get("format_guidance")
-        require(isinstance(fm, dict) and
-                fm.get("values_are") ==
-                   "HOBBY_EDITORIAL_TARGETS_NOT_AUTOMATIC_RUNTIME_HARD_LIMITS" and
-                all(isinstance(fm.get(k), list) and len(fm[k]) == 2 and
-                    all(type(x) is int for x in fm[k]) and
-                    0 < fm[k][0] < fm[k][1] for k in ("words", "h2")),
-                "UNAPPROVED_HARD_VALUES_OR_INVALID_TARGETS:" + typ)
+        require(fm == {
+            "values_are":"SHARED_GENERAL_HARD_TEXT_RULES_INHERITED_UNCHANGED",
+            "general_text_rule_inheritance":"05_GEMEINSAME_REGELN.json#general_text_rule_inheritance",
+            "no_hobby_word_heading_link_list_table_or_conclusion_override":True,
+        }, "HOBBY_FORMAL_OVERRIDE_FORBIDDEN:" + typ)
         profiles.append({
             "original_wordpress_type": typ,
             "original_kmulti_rulebook_id": rule_id,
             "source_file": "offline_rules/portal_bindings/hobby_depot/regelbuecher/" + file_name,
             "source_sha256": digest(book),
             "shared_rulebook_file": "offline_rules/portal_bindings/hobby_depot/regelbuecher/" + COMMON,
-            "editorial_targets_ONLY": copy.deepcopy(fm),
+            "general_text_rule_reference": copy.deepcopy(fm),
             "own_type_rule_ids": [r["id"] for r in own],
             "source_book_status": book["status"],
             "profile_state": "CANDIDATE_UNAPPROVED_NO_121_RULE_EXECUTION",
@@ -181,6 +200,9 @@ def compile_candidate(*, root=ROOT, registry=None, catalog=None, books=None):
         "shared_rule_count_once": 12,
         "type_specific_rule_count_total": 31,
         "shared_hobby_rulebook_sha256": digest(shared),
+        "general_text_values_source": "offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json",
+        "general_text_values_git_blob_sha": inheritance["values_git_blob_sha"],
+        "unmodified_general_text_rule_values": general,
         "profiles": profiles,
         "approved_hobby_values": False,
         "real_facts_owner_approved": False,
@@ -270,14 +292,14 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
             "ONLY_CURRENT_3_REAL_FAQ_SAMPLE_SUPPORTED")
     require(review.get("research_complete") is False,
             "ORIGINAL_RESEARCH_APPROVAL_STATUS_MUST_NOT_BE_FORGED")
-    faq = next(x for x in candidate["profiles"]
-               if x["original_wordpress_type"] == "FAQ")
-    words_min, words_max = faq["editorial_targets_ONLY"]["words"]
-    h2_min, h2_max = faq["editorial_targets_ONLY"]["h2"]
-    horse = load(LEGACY_HORSE_REFERENCE_ONLY)
+    # Keep the general original quality values; do not accept Hobby overrides.
+    horse = candidate["unmodified_general_text_rule_values"]
     require(horse.get("contract") == "K10_RULE_VALUES_V1" and
             horse.get("types", {}).get("FAQ") is not None,
-            "ORIGINAL_REFERENCE_CONTEXT_CHANGED")
+            "UNCHANGED_GENERAL_SOURCE_INVALID")
+    words_min = horse["balance"]["hard_total_words_min"]
+    words_max = horse["balance"]["hard_total_words_max"]
+    h2_min = horse["ppm_parity"]["content"]["minimum_h2"]
     rows = []
     all_sources = set()
     all_referenced_quotes = 0
@@ -317,10 +339,8 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
         word_count = len(re.findall(r"\b[\wÄÖÜäöüß-]+\b", plain))
         h2_count = len(re.findall(r"<h2\b", html, re.I))
         paragraphs = re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", html, re.I | re.S)
-        targets_match = words_min <= word_count <= words_max and h2_min <= h2_count <= h2_max
-        require(targets_match, "ORIGINAL_FAQ_EDITORIAL_TARGET_DRIFT:" + str(i))
-        # Read-only DIAGNOSTIC: these are HORSE K0 fields. They must never
-        # silently become Hobby decisions or a second content quality gate.
+        targets_match = words_min <= word_count <= words_max and h2_count >= h2_min
+        # Identify one grouped original author repair, never weaken general values.
         horse_legacy = horse["ppm_parity"]["content"]
         roles = {
             "words.hard_total_range":
@@ -339,19 +359,15 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
               len(re.findall(r'class=["\\\']ppm-source-trace\\b', html, re.I)) <
               horse["global"]["source_trace"]["minimum_count"],
         }
-        # A conditional old "REQUIRED_UNLESS_EXCEPTION" table versus Hobby
-        # "Keine Pflichttabelle" is a policy collision, NOT a proof the
-        # particular FAQ needs a table.
-        horse_table_policy = horse["table"]["presence_policy"]["FAQ"]
-        hobby_table_policy = faq["editorial_targets_ONLY"]["tables"]
-        require(horse_table_policy == "REQUIRED_UNLESS_EXCEPTION" and
-                hobby_table_policy == "Keine Pflichttabelle.",
-                "BASELINE_VS_HOBBY_POLICY_UNEXPECTED")
-        roles["table.presence_policy"] = {
-            "collision": True,
-            "not_a_current_article_failure": True,
-            "horse_only": horse_table_policy,
-            "hobby_only": hobby_table_policy,
+        # Conditional original table rule requires the existing table owner;
+        # no table in a draft alone does NOT establish a failed exception.
+        original_table_policy=horse["table"]["presence_policy"]["FAQ"]
+        require(original_table_policy=="REQUIRED_UNLESS_EXCEPTION",
+                "ORIGINAL_GENERAL_TABLE_POLICY_DRIFT")
+        roles["table.presence_policy"]={
+            "original_policy":original_table_policy,
+            "not_a_proven_individual_article_failure":True,
+            "requires_original_exception_or_table_evidence":True,
         }
 
         for j,(actual_paragraph,review_paragraph) in enumerate(zip(
@@ -403,8 +419,10 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
             "visible_word_count": word_count,
             "h2_count": h2_count,
             "paragraph_count": len(paragraphs),
-            "own_editorial_targets_match": True,
-            "read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA": roles,
+            "own_editorial_targets_match": targets_match,
+            "general_text_rules_author_repair_required": not targets_match or
+                any(v for v in roles.values() if isinstance(v,bool)),
+            "inherited_general_rule_deviations_REPAIR_OWNER_ONLY": roles,
             "source_excerpts_cited_in_existing_review": len(counted),
             "all_reviewed_paragraph_quotes_match_exact_current_html": True,
             "source_owner_receipt_real_original_sites_referenced": True,
@@ -424,7 +442,7 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
             "REAL_OWNER_PARAGRAPH_TYPES_DIFFER_FROM_ARTICLE_REVIEW")
 
     return {
-        "status": "3_REAL_FAQ_METADATA_AND_EDITORIAL_TARGETS_CHECKED_NOT_APPROVED",
+        "status": "3_REAL_FAQ_METADATA_AND_SOURCES_PASS_GENERAL_TEXT_AUTHOR_REPAIR_REQUIRED",
         "sample_count": 3,
         "source_list_unique_urls": len(all_sources),
         "earlier_evidenced_source_quotes": all_referenced_quotes,
@@ -441,10 +459,11 @@ def three_original_faq_preflight(candidate, *, original=None, draft=None, review
             "source_semantics_approved": False,
             "receipt_not_a_research_signoff": True,
         },
-        "legacy_horse_values_never_imported_or_enforced": True,
-        "legacy_horse_reference_only": "offline_rules/pferdeatelier/RULE_VALUES.json",
-        "cross_portal_policy_conflicts_per_article": 7,
-        "legacy_diagnostics_approve_no_hobby_rule": True,
+        "general_text_rules_inherited_unchanged": True,
+        "general_text_source": "offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json",
+        "general_formal_deviations_not_individual_error_fixes": True,
+        "one_original_author_repair_required": True,
+        "general_rules_no_hobby_override": True,
         "previous_actual_LT68_owner_evidence": {
             "verified_unchanged_byte_copy": True,
             "file_sha256": LT_ORIGINAL_BYTES_SHA256,
@@ -484,18 +503,20 @@ def qa_rule_owner_readiness(profile, *, legacy_engine_dir=None):
             prior.get("research_complete") is False and
             prior["previous_actual_LT68_owner_evidence"]["zero_open_findings"] is True,
             "REAL_PRIOR_LANGUAGE_RECEIPT_REQUIRED")
-    conflicts = []
+    deviations=[]
     for row in prior["rows"]:
-        details = row["read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA"]
-        require(isinstance(details, dict) and len(details) == 7,
-                "SEVEN_PROVEN_LEGACY_COLLISIONS_REQUIRED")
-        require(all((bool(value) if isinstance(value, bool)
-                     else value.get("collision") is True)
-                    for value in details.values()), "LEGACY_CONFLICT_NOT_PROVEN_FOR_EACH_ARTICLE")
-        conflicts.append(set(details))
-    collision_set = set.intersection(*conflicts)
-    require(len(collision_set) == 7 and collision_set <= ids,
-            "SEVEN_CATALOG_CONFLICTS_INVALID")
+        details=row["inherited_general_rule_deviations_REPAIR_OWNER_ONLY"]
+        require(isinstance(details,dict) and len(details)==7 and
+                row["general_text_rules_author_repair_required"] is True,
+                "GENERAL_TEXT_AUTHOR_REPAIR_EVIDENCE_REQUIRED")
+        actual={rid for rid,v in details.items() if isinstance(v,bool) and v is True}
+        require(len(actual)==6 and actual<=ids and
+                details["table.presence_policy"]["original_policy"]==
+                    "REQUIRED_UNLESS_EXCEPTION",
+                "INHERITED_COMMON_RULES_NOT_CORRECTLY_BOUND")
+        deviations.append(actual)
+    deviation_set=set.intersection(*deviations)
+    require(len(deviation_set)==6,"COMMON_GENERAL_AUTHOR_REPAIR_SCOPE_CHANGED")
     rows = []
     for rule in rules:
         rid = rule["id"]
@@ -504,8 +525,8 @@ def qa_rule_owner_readiness(profile, *, legacy_engine_dir=None):
             "TARGET_GUIDANCE_NOT_A_PASS" if not hard else
             "CURRENT_REAL_LANGUAGE_EVIDENCE_ONLY_NOT_FINAL_QA" if
                   rid == "lt68.language_zero_unresolved" else
-            "HOBBY_SPECIFIC_HARD_POLICY_VALUES_NOT_APPROVED" if
-                  rid in collision_set else
+            "AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_RULE_VALUES" if
+                  rid in deviation_set else
             "ORIGINAL_HOBBY_OWNER_CHECK_NOT_EXECUTED"
         )
         rows.append({
@@ -522,7 +543,7 @@ def qa_rule_owner_readiness(profile, *, legacy_engine_dir=None):
     require(len(rows) == 121 and
             len([r for r in rows if r["classification"] == "HARD"]) == 114 and
             len([r for r in rows if r["status"] ==
-                 "HOBBY_SPECIFIC_HARD_POLICY_VALUES_NOT_APPROVED"]) == 7,
+                 "AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_RULE_VALUES"]) == 6,
             "QUALITY_AUDIT_COVERAGE_MISMATCH")
     result = {
         "contract": "KMULTI_HOBBY_OWNER_COVERAGE_AUDIT_NO_WRITER_RELEASE_V1",
@@ -532,7 +553,9 @@ def qa_rule_owner_readiness(profile, *, legacy_engine_dir=None):
         "total_rules": 121,
         "hard_rules": 114,
         "guidance_targets": 7,
-        "seven_old_cross_portal_hard_value_conflicts": sorted(collision_set),
+        "inherited_general_formal_deviation_rule_ids": sorted(deviation_set),
+        "single_batch_author_repair_required": True,
+        "all_general_rule_values_preserved": True,
         "actual_LanguageTool_6_8_three_original_articles_PASS": True,
         "actual_LanguageTool_is_not_signed_full_QA": True,
         "legacy_K0_Python_files_read_only": files_scanned,

@@ -55,11 +55,12 @@ class IndependentlyAuthoredTrialTests(unittest.TestCase):
     def test_all_three_true_authored_texts(self):
         result=k.verify_draft_and_make_preview(PKG,self.d)
         self.assertEqual(result['article_count'],3)
-        self.assertEqual(result['status'],'STRUCTURAL_TRIAL_PASS_FULL_LT68_AND_RULEBOOK_QA_OPEN')
+        self.assertEqual(result['status'],'STRUCTURAL_TRIAL_METADATA_ONLY_GENERAL_FORMAL_OWNER_PENDING')
         self.assertFalse(result['ready_for_wordpress_import'])
         for article in result['articles']:
-            self.assertTrue(500<=article['word_count']<=800)
-            self.assertTrue(2<=article['h2_count']<=4)
+            self.assertGreater(article['word_count'],0)
+            self.assertGreater(article['h2_count'],0)
+            self.assertFalse(result['ready_for_wordpress_import'])
             self.assertTrue(article['body'].startswith('<article'))
     def test_stable_idempotent_preview(self):
         self.assertEqual(k.verify_draft_and_make_preview(PKG,self.d),k.verify_draft_and_make_preview(PKG,self.d))
@@ -84,12 +85,16 @@ class IndependentlyAuthoredTrialTests(unittest.TestCase):
     def test_no_iframe(self):
         self.d['articles'][0]['html']+='<iframe src="...">'
         with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
-    def test_min_words(self):
+    def test_min_words_are_checked_only_by_single_general_quality_owner(self):
         self.d['articles'][0]['html']='<article><p>Zu kurz.</p></article>'
-        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
-    def test_h2_limits(self):
+        result=k.verify_draft_and_make_preview(PKG,self.d)
+        self.assertFalse(result["ready_for_wordpress_import"])
+        self.assertEqual(result["status"],"STRUCTURAL_TRIAL_METADATA_ONLY_GENERAL_FORMAL_OWNER_PENDING")
+    def test_h2_limits_are_checked_only_by_single_general_quality_owner(self):
         self.d['articles'][0]['html']=self.d['articles'][0]['html'].replace('<h2>','<h3>')
-        with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)
+        result=k.verify_draft_and_make_preview(PKG,self.d)
+        self.assertFalse(result["ready_for_wordpress_import"])
+        self.assertEqual(result["articles"][0]["h2_count"],0)
     def test_missing_sources(self):
         self.d['articles'][0]['sources']=[]
         with self.assertRaises(k.KMultiBlocked):k.verify_draft_and_make_preview(PKG,self.d)

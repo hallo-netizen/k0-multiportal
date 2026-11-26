@@ -65,31 +65,45 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         self.assertEqual(self.profile["type_specific_rule_count_total"],31)
         self.assertEqual(len(set(sum([p["own_type_rule_ids"] for p in self.profile["profiles"]],[]))),31)
 
-    def test_11_exact_five_word_targets(self):
-        self.assertEqual([p["editorial_targets_ONLY"]["words"] for p in self.profile["profiles"]],
-                         [[800,1100],[500,800],[650,950],[850,1100],[700,1100]])
+    def test_11_all_five_inherit_one_unchanged_general_text_source(self):
+        self.assertEqual(self.profile["general_text_values_source"],
+                         "offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json")
+        self.assertEqual(self.profile["general_text_values_git_blob_sha"],
+                         "ed5e058ffd76571b94c739dd1d85b482d24e4a65")
+        self.assertEqual(len({p["general_text_rule_reference"]["general_text_rule_inheritance"]
+                              for p in self.profile["profiles"]}),1)
 
-    def test_12_exact_five_h2_targets(self):
-        self.assertEqual([p["editorial_targets_ONLY"]["h2"] for p in self.profile["profiles"]],
-                         [[3,5],[2,4],[3,5],[3,5],[3,6]])
+    def test_12_original_common_words_h2_paragraphs_unchanged(self):
+        v=self.profile["unmodified_general_text_rule_values"]
+        self.assertEqual((v["balance"]["hard_total_words_min"],
+                          v["balance"]["hard_total_words_max"]),(750,900))
+        self.assertEqual(v["ppm_parity"]["content"]["minimum_h2"],4)
+        self.assertEqual(v["ppm_parity"]["content"]["minimum_paragraphs"],16)
 
-    def test_13_no_external_horse_hard_word_750_as_FAQ_override(self):
-        faq=self.profile["profiles"][1]
-        self.assertEqual(faq["editorial_targets_ONLY"]["words"],[500,800])
-        self.assertNotIn("hard_total_words_min",faq["editorial_targets_ONLY"])
+    def test_13_no_per_portal_formal_value_overrides(self):
+        for book in self.profile["profiles"]:
+            self.assertEqual(set(book["general_text_rule_reference"]),
+                             {"values_are","general_text_rule_inheritance",
+                              "no_hobby_word_heading_link_list_table_or_conclusion_override"})
+            self.assertTrue(book["general_text_rule_reference"][
+                             "no_hobby_word_heading_link_list_table_or_conclusion_override"])
 
-    def test_14_no_forced_three_internal_links_for_FAQ(self):
-        self.assertIn("kein Linkfüllstoff",self.profile["profiles"][1]["editorial_targets_ONLY"]["links"])
+    def test_14_original_common_internal_links_unchanged(self):
+        self.assertEqual(self.profile["unmodified_general_text_rule_values"][
+                         "global"]["visible_links_exact"],3)
 
-    def test_15_faq_table_is_not_mandatory(self):
-        self.assertEqual(self.profile["profiles"][1]["editorial_targets_ONLY"]["tables"],"Keine Pflichttabelle.")
+    def test_15_original_common_conditional_table_rule_unchanged(self):
+        self.assertEqual(self.profile["unmodified_general_text_rule_values"][
+                         "table"]["presence_policy"]["FAQ"],"REQUIRED_UNLESS_EXCEPTION")
 
     def test_16_real_three_faq_metadata_match(self):
         self.assertEqual(self.preview["sample_count"],3)
         self.assertTrue(all(p["original_type"]=="FAQ" for p in self.preview["rows"]))
 
-    def test_17_current_three_FAQ_meet_only_editorial_targets(self):
-        self.assertTrue(all(p["own_editorial_targets_match"] for p in self.preview["rows"]))
+    def test_17_current_three_FAQ_one_author_repair_original_general_values(self):
+        self.assertTrue(all(not p["own_editorial_targets_match"] for p in self.preview["rows"]))
+        self.assertTrue(all(p["general_text_rules_author_repair_required"] for p in self.preview["rows"]))
+        self.assertTrue(self.preview["one_original_author_repair_required"])
 
     def test_18_existing_source_review_is_not_re_signed(self):
         self.assertEqual(self.preview["source_list_unique_urls"],10)
@@ -155,7 +169,7 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
     def test_28_hard_value_injected_into_editorial_target_blocks(self):
         x=copy.deepcopy(self.books)
         x["HOBBY_FAQ.json"]["format_guidance"]["values_are"]="APPROVED_HARD_LIMITS"
-        with self.assertRaisesRegex(ProfileBlocked,"UNAPPROVED_HARD_VALUES_OR_INVALID_TARGETS"):
+        with self.assertRaisesRegex(ProfileBlocked,"HOBBY_FORMAL_OVERRIDE_FORBIDDEN"):
             compile_candidate(books=x)
 
     def test_29_source_owner_review_cannot_falsely_self_approve(self):
@@ -219,44 +233,41 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
             three_original_faq_preflight(self.profile,language_report=altered)
 
 
-    def test_37_foreign_750_word_floor_is_incompatible_with_real_three_FAQ(self):
-        field="words.hard_total_range"
+    def test_37_original_word_floor_is_inherited_not_weakened(self):
         self.assertTrue(all(
-            row["read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA"][field]
+            row["inherited_general_rule_deviations_REPAIR_OWNER_ONLY"]["words.hard_total_range"]
             for row in self.preview["rows"]))
-        self.assertTrue(self.preview["legacy_horse_values_never_imported_or_enforced"])
+        self.assertTrue(self.preview["general_text_rules_inherited_unchanged"])
 
-    def test_38_foreign_h2_and_paragraph_floors_not_inherited(self):
+    def test_38_original_h2_and_paragraph_floors_inherited(self):
         for field in ("structure.h2_floor","structure.paragraph_floor"):
             self.assertTrue(all(
-                row["read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA"][field]
+                row["inherited_general_rule_deviations_REPAIR_OWNER_ONLY"][field]
                 for row in self.preview["rows"]))
 
-    def test_39_foreign_exact_3_links_and_old_blocks_not_inherited(self):
+    def test_39_original_link_and_block_structure_inherited(self):
         for field in ("links.visible_exact","structure.required_blocks"):
             self.assertTrue(all(
-                row["read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA"][field]
+                row["inherited_general_rule_deviations_REPAIR_OWNER_ONLY"][field]
                 for row in self.preview["rows"]))
 
-    def test_40_foreign_inline_trace_marker_not_treated_as_signed_research(self):
+    def test_40_original_fact_trace_inherited_not_fake_QA(self):
         self.assertTrue(all(row[
-            "read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA"
+            "inherited_general_rule_deviations_REPAIR_OWNER_ONLY"
         ]["facts.trace_required"] for row in self.preview["rows"]))
         self.assertFalse(self.profile["real_facts_owner_approved"])
 
-    def test_41_hobby_FAQ_no_compulsory_table_vs_horse_conditional(self):
+    def test_41_original_table_exception_not_automatically_failed(self):
         for row in self.preview["rows"]:
-            v=row["read_only_horse_K0_mismatch_diagnostic_NOT_HOBBY_QA"]["table.presence_policy"]
-            self.assertTrue(v["collision"])
-            self.assertTrue(v["not_a_current_article_failure"])
-            self.assertEqual(v["hobby_only"],"Keine Pflichttabelle.")
+            v=row["inherited_general_rule_deviations_REPAIR_OWNER_ONLY"]["table.presence_policy"]
+            self.assertEqual(v["original_policy"],"REQUIRED_UNLESS_EXCEPTION")
+            self.assertTrue(v["not_a_proven_individual_article_failure"])
 
-    def test_42_no_horse_rule_can_be_promoted_to_approved_hobby_hard_rule(self):
-        self.assertTrue(self.preview["legacy_diagnostics_approve_no_hobby_rule"])
-        self.assertEqual(self.preview["cross_portal_policy_conflicts_per_article"],7)
+    def test_42_six_common_gaps_are_one_grouped_author_repair(self):
+        self.assertTrue(self.preview["general_formal_deviations_not_individual_error_fixes"])
+        self.assertTrue(self.preview["one_original_author_repair_required"])
         self.assertFalse(self.profile["approved_hobby_values"])
         self.assertEqual(self.profile["hard_qa_passes_claimed"],0)
-
 
     def test_43_all_121_original_owner_ids_audited_exactly_once(self):
         from hobby_rule_profile_preflight import qa_rule_owner_readiness
@@ -277,13 +288,14 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         self.assertTrue(all(not r["original_hobby_actual_121_qa_pass"]
                             for r in audit["rule_rows"]))
 
-    def test_45_seven_old_foreign_hard_limits_are_explicitly_unapproved(self):
+    def test_45_six_original_general_requirements_one_author_repair(self):
         audit=produce()["actual_121_owner_readiness_audit"]
         rows=[r for r in audit["rule_rows"] if
-              r["status"]=="HOBBY_SPECIFIC_HARD_POLICY_VALUES_NOT_APPROVED"]
-        self.assertEqual(len(rows),7)
+              r["status"]=="AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_RULE_VALUES"]
+        self.assertEqual(len(rows),6)
         self.assertEqual({r["rule_id"] for r in rows},
-                         set(audit["seven_old_cross_portal_hard_value_conflicts"]))
+                         set(audit["inherited_general_formal_deviation_rule_ids"]))
+        self.assertTrue(audit["single_batch_author_repair_required"])
         self.assertTrue(all(r["classification"]=="HARD" for r in rows))
 
     def test_46_language_tool_owner_receipt_is_not_full_QA(self):
@@ -413,10 +425,22 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         self.assertEqual(self.preview["sample_count"],3)
         self.assertEqual([r["original_type"] for r in self.preview["rows"]],
                          ["FAQ"]*3)
-        self.assertTrue(all(r["own_editorial_targets_match"] for r in
+        self.assertTrue(all(not r["own_editorial_targets_match"] for r in
                             self.preview["rows"]))
         self.assertFalse(self.preview["research_complete"])
         self.assertEqual(self.preview["hard_rules_executed_as_121_QA"],0)
+
+    def test_62_changed_shared_original_general_values_binding_blocks(self):
+        changed=copy.deepcopy(self.books)
+        changed[COMMON]["general_text_rule_inheritance"]["values_git_blob_sha"]="0"*40
+        with self.assertRaisesRegex(ProfileBlocked,"UNCHANGED_GENERAL_TEXT_RULE_INHERITANCE_REQUIRED"):
+            compile_candidate(books=changed)
+
+    def test_63_added_hobby_word_override_is_forbidden(self):
+        changed=copy.deepcopy(self.books)
+        changed["HOBBY_FAQ.json"]["format_guidance"]["words"]=[500,800]
+        with self.assertRaisesRegex(ProfileBlocked,"HOBBY_FORMAL_OVERRIDE_FORBIDDEN"):
+            compile_candidate(books=changed)
 
 if __name__=="__main__":
     unittest.main(verbosity=2)

@@ -12,7 +12,7 @@
     "Direkte Antwort bereits im ersten Absatz.",
     "Nur notwendige Gründe, Bedingungen, Verbands-/Ortsunterschiede und passende Praxisbeispiele.",
     "Bei einer zentralen, leicht missverständlichen Antwort optional ein kurzer Merksatz nach H05; keine künstlichen Kästen und keine zweite Sammlung 'Häufige Fragen'.",
-    "Kurzer Abschluss mit praktischer Handlung; H2 'Fazit' nur wenn es für die Länge tatsächlich eine eigenständige Schlusssektion ist."
+    "Die unveränderten allgemeinen Fazit- und Gliederungspflichten erfüllen; im Fazit eine kurze praktische Handlung nennen."
   ],
   "additional_type_rules": [
     {
@@ -38,25 +38,13 @@
     {
       "id": "F05_KURZE_HANDLUNG",
       "owner": "ARTICLE_AUTHOR",
-      "rule": "Wo sinnvoll, eine unmittelbar hilfreiche nächste Handlung statt einer künstlichen Zusammenfassung. Wenn dafür mehrere konkrete Schritte wirklich erforderlich sind, als sehr kurze Checkliste; ansonsten ein Satz, keine künstliche Liste. Ein weiterer FAQ-Block mit neuen lose verwandten Fragen ist hier ausdrücklich nicht vorgesehen."
+      "rule": "Wo sinnvoll, eine unmittelbar hilfreiche nächste Handlung geben. Mehrere notwendige Schritte als sinnvolle Checkliste; die allgemeinen Listen-, Abschnitts- und Fazitpflichten bleiben unverändert. Kein zweiter lose verwandter FAQ-Fragenblock."
     }
   ],
   "format_guidance": {
-    "words": [
-      500,
-      800
-    ],
-    "h2": [
-      2,
-      4
-    ],
-    "conclusion": "Kurzer Abschluss; H2 'Fazit' nur bei echtem Informationsmehrwert.",
-    "tables": "Keine Pflichttabelle.",
-    "lists": "Nur bei mehreren konkreten Antwortpunkten.",
-    "links": "Nur passende, existierende Ziele, kein Linkfüllstoff.",
-    "values_are": "HOBBY_EDITORIAL_TARGETS_NOT_AUTOMATIC_RUNTIME_HARD_LIMITS",
-    "words_basis": "Sichtbarer sinnvoller Fließtext ohne Tabellen, Navigation, Quellenliste und reine Fülltexte",
-    "h2_basis": "Natürliche echte Zwischenüberschriften; kein Zwang zu Leerabschnitten"
+    "values_are": "SHARED_GENERAL_HARD_TEXT_RULES_INHERITED_UNCHANGED",
+    "general_text_rule_inheritance": "05_GEMEINSAME_REGELN.json#general_text_rule_inheritance",
+    "no_hobby_word_heading_link_list_table_or_conclusion_override": true
   },
   "examples_from_hobby_topics": [
     "Welche Regeln gelten beim 3D-Bogenschießen?",
