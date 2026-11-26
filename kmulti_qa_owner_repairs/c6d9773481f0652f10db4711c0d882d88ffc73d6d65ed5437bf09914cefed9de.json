@@ -13,7 +13,19 @@
     "excerpts": 16,
     "paragraphs": 30,
     "semantic_research_complete": false,
-    "source_http_requeries": 0
+    "source_http_requeries": 0,
+    "final_semantic_source_owner_review": {
+      "existing_source_owner_receipt": "kmulti_source_semantic_reviews/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json",
+      "review_receipt_git_blob_sha": "965186f721398c5fb2c3e398f03c2a955ffce81a",
+      "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
+      "exact_articles": 3,
+      "existing_paragraphs_reviewed": 30,
+      "existing_matched_original_quotes": 16,
+      "new_http_requests": 0,
+      "original_research_capture_status_stays_unmodified": true,
+      "external_freshness_or_new_rule_versions_not_reverified": true,
+      "real_signed_global_qa_not_claimed": true
+    }
   },
   "language_evidence": {
     "engine": "LanguageTool 6.8",
@@ -230,8 +242,8 @@
       },
       {
         "owner": "ONE_SHARED_RESEARCH_SOURCE_OWNER",
-        "status": "SOURCE_EVIDENCE_REUSED_SEMANTIC_SIGNOFF_NOT_YET_PRESENT",
-        "evidence": "Existing 10 source captures, 16 excerpts and 30 paragraph review notes are frozen; do not fetch again"
+        "status": "ORIGINAL_SOURCE_OWNER_SEMANTIC_REVIEW_COMPLETE_EXISTING_CAPTURE_UNCHANGED",
+        "evidence": "Exact 3 stored original HTML reviewed holistically against previous 30 annotated paragraphs and 16 verified excerpt receipts; no retrieval; separate source-owner receipt stored. Original 121 QA not run."
       },
       {
         "owner": "ORIGINAL_WORDPRESS_CATEGORY_OWNER",
@@ -259,7 +271,7 @@
         "evidence": "Original signed release boundary remains; 7 actual after-WordPress checks must remain NOT_EXECUTED until draft WordPress import"
       }
     ],
-    "precise_causal_order": "Resolve one original source-owner final proof and one existing WordPress-category-owner identity proof, then execute the EXISTING Hobby overall QA owner once for exact current source+draft; only return material errors to their ORIGINAL owner. No 106-item independent to-do cycle.",
+    "precise_causal_order": "Original source-owner semantic review now completed once against cached evidence. Next resolve the frozen WordPress category ID owner using the existing WP source, then EXECUTE the existing native Hobby 121-rule overall owner as ONE stage. Never process 106 unexecuted checks individually; original global QA owner not yet runnable in current GitHub branch.",
     "no_new_code_or_owner": true,
     "no_research_repeat": true,
     "no_new_paid_provider_call": true,
