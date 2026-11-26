@@ -1,0 +1,95 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "bac6e555440e40ea39432faf721c8c99c59994c80c719632cb9a9e548125462f",
+  "item_count": 1,
+  "total_claims": 6,
+  "distinct_official_sources": 2,
+  "sources": {
+    "https://www.lda.bayern.de/de/thema_videoueberwachung.html": {
+      "source_kind": "VERIFIED_OFFICIAL_BAVARIAN_DATA_PROTECTION_AUTHORITY",
+      "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b",
+      "matched_claim_count": 3
+    },
+    "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8",
+      "matched_claim_count": 3
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:a862d3bdb85367ee56221e08",
+      "original_five_fields": {
+        "title": "Überwachungskamera für den Garten auswählen",
+        "target_keyword": "kamera für garten",
+        "category": "r3-grenzueberwachung-im-garten-e9b136c0",
+        "article_type": "Beratung",
+        "plan_slot": "cf70b2055b9dae14aebb07e621296a51fcb355079c6118a6b11f65a24afb5303"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "83a9cc6e693aa178",
+          "statement": "Eine private Gartenkamera unterliegt Datenschutzgrenzen, sobald der Aufnahmebereich über die persönliche Sphäre hinausreicht.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "für privat betriebene Videoüberwachungsanlagen gelten",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "2eb62076e6caf219",
+          "statement": "Die Kamera im Garten darf öffentliche Gehwege und fremde Grundstücke nicht ohne Weiteres überwachen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "479086b0b9f0fbda",
+          "statement": "Bei vernetzten Gartenkameras empfiehlt die Polizei, voreingestellte Passwörter durch sichere eigene zu ersetzen.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "894a943ed12338e1",
+          "statement": "Für WLAN-Gartenkameras empfiehlt die Polizei, vernetzte Geräte nach Möglichkeit über einen getrennten Gastzugang einzubinden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "einen Gastzugang auf dem heimischen Router",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "26c718bf23010442",
+          "statement": "Bei App-gebundenen Gartenkameras ist eine verschlüsselte Datenübertragung als Sicherheitsmaßnahme zu beachten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Aktivieren Sie die Verschlüsselung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "286df5e07915e46a",
+          "statement": "Aufnahmen einer Gartenkamera sind zu löschen, sobald sie für den ursprünglichen Zweck nicht mehr erforderlich sind.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "unverzüglich zu löschen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
