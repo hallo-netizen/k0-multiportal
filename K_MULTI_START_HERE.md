@@ -1,5 +1,26 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
+## 27.11.2026 – EIN echter Drei-Artikel-Gesamttest mit vorhandener K-Multi-Endausgabe
+
+**Die komplette Simulation war zuvor bereits vorhanden**, testete den positiven Endausgang aber nur mit den **alten eingefrorenen Beispielmanuskripten** und **ausdrücklich erfundenen Test-QA-Belegen**. Das war **kein** Nachweis, dass die drei aktuellen Texte die echte vollständige Qualitätsprüfung bestanden hatten. Statt Regel für Regel neu anzubinden, wurde diese **ursprüngliche, bestehende Gesamtsimulation** jetzt in **einem Code-/Workflow-Commit** auf die echten drei aktuellen FAQ-Manuskripte erweitert. Keine neue Prüfarchitektur, keine zusätzliche WordPress-Ausgabe, keine Änderung an den allgemeinen Pflichtwerten oder den 121 Katalogregeln.
+
+**Ausgeführt und bewiesen (echte Github Actions):** [Gesamttest 45969281685](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45969281685), GitHub-Commit [2425c138c15a77fdfd5d5af9729f9d49b756c1b3](https://github.com/hallo-netizen/k0-multiportal/commit/2425c138c15a77fdfd5d5af9729f9d49b756c1b3), **137/137 Regressionstests erfolgreich**; realer aktueller Original-WordPress-Auftrag mit 3 Originalartikel-IDs, unveränderten 5 Feldern, denselben 3 echten Texten, 10 zuvor geprüften Quellenseiten, 51 Absätzen und 16 beleggebundenen Quellenaussagen durch die vorhandenen Routings und Originalbesitzer verbunden. Der letzte *echte* LanguageTool-6.8-Nachweis für **genau diese HTML-Prüfsummen** wird anhand des schon erfolgreichen Live-Laufs [45966914047](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45966914047) übernommen; LanguageTool wurde im **Simulationsjob selbst nicht nochmal ausgeführt**. Recherche wurde nicht dupliziert.
+
+Die **wirkliche** Endausgabe wurde mit demselben echten Artikelbestand geprüft und verweigerte korrekt die Freigabe, weil `kmulti_qa_evidence/<batch>.json` noch nicht vorhanden und die 114 HARD-Besitzer **nicht insgesamt durchlaufen** sind. Außerdem wurde tatsächlich überprüft, dass eine alte WordPress-Datei bei diesem fehlgeschlagenen Freigabeversuch gelöscht wird.
+
+**Danach eine streng getrennte positive Transport-Simulation:** ausschließlich innerhalb eines automatisch gelöschten Testordners wurden künstliche, eindeutig als `SYNTHETIC_NOT_ACTUAL_QA` markierte 121er-QA-Testfreigaben und ein vergänglicher Testschlüssel eingesetzt, um **denselben existierenden WordPress-Einzeldatei-Schreiber** mit den **drei echten aktuellen Artikel-HTMLs und Original-WordPress-Feldern** komplett durchlaufen zu lassen. Ergebnis: **eine** korrekt formatierte WordPress-Entwurfsimportdatei in der Simulation, zu 100 % originalidentische Texte und Metadaten, anschließend die Testdatei samt Testschlüssel gelöscht. **KEIN** realer WordPress-Import, **KEINE** falsche echte QA-Zertifizierung und **KEINE** Veröffentlichung.
+
+**Unabhängige Vergleichsprüfungen desselben Commits:** [Hobby 3-FAQ 129/129 PASS](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45969281689), [Hab & Bewahr 291/291 PASS](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45969281713). Der alte K0-Code, andere Portalregeln und die ursprüngliche HARD-Ausgabesperre wurden nicht geändert. Die vorhandene GitHub-Simulations-Action testet bei Änderung der originalen K-Multi-Autoren-/Quellenbelege nun automatisch dieselbe Gesamtkette.
+
+**Eindeutiges Ergebnis:**
+- **TECHNISCHE SIMULATION DER GESAMTEN AUSGABEKETTE: PASS (mit ausdrücklich künstlicher QA nur im letzten positiven Test).**
+- **ECHTE DREI ARTIKEL BIS EINSCHLIESSLICH SOURCE OWNER + LANGUAGE TOOL: PASS aus echten Vorläufen.**
+- **ECHTER AUTOMATISCHER LAUF BIS ZUM IMPORT: NOCH NICHT LAUFFÄHIG.** Ursache ist genau **eine zentrale offene Station**, nämlich die vollständige, wirklich ausgeführte ursprüngliche HARD-Qualitätsprüfung mit ihren Besitzerbelegen und den darin vorgeschriebenen internen Links; nicht die WordPress-Dateiausgabe. Dies darf keinesfalls durch 114 pauschale PASS-Einträge ersetzt werden.
+
+Für den nächsten Serien-Test gilt: Ein Original-Start soll Autoren-/Faktenkorrektur, LanguageTool, vollständige Qualitätsentscheidung und eine WordPress-Importdatei **ohne weitere Chatbefehle** durchlaufen. Dieser noch nicht implementierte automatische Qualitäts-/Autoren-Nachlauf bleibt eine **offene Aufgabe**, keine bloße Dokumentation, die technisch etwas bewirkt.
+
+---
+
 ## 27.11.2026 – Die 3 fertiggeschriebenen Hobbydepot-FAQ auf Original-GitHub geprüft, LanguageTool PASS
 
 Nach dem **einzigen gemeinsamen Autoren-Commit [bcc0e35dc0279ccb88da9c46b9f34dc54d1607d0](https://github.com/hallo-netizen/k0-multiportal/commit/bcc0e35dc0279ccb88da9c46b9f34dc54d1607d0)** lief die **vorhandene, unveränderte K-Multi-WordPress-Auto-Intake-Action [45966914047](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45966914047) tatsächlich erfolgreich**. Die drei Artikel sind 894/880/891 Wörter lang, je 17 Absätze, 6 H2, balancierte Hauptabschnitte, Fazit und weiterführende Informationen. Derselbe Quellenbesitzer hat **51 neue Textabsätze**, die **16 ursprünglichen Quellenbelege** und die ursprünglichen **10 Quellen** nach gleicher Originalbelegidentität gebunden, **0 neue Quellenabrufe**.
