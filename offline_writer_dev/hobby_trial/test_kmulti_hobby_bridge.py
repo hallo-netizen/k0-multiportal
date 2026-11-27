@@ -426,9 +426,17 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
             git('add','kmulti_author_drafts')
             git('commit','-qm','same-original-author-repair')
             after=git('rev-parse','HEAD')
-            self.assertEqual(
-                select_author_submission_original(before,after,p),
-                'kmulti_inbox/original-wordpress.json')
+            # The ORIGINAL selector executes git in the current checkout.
+            # Change only the test working directory; NEVER edit shared
+            # Hab/K-Multi selector code just to accommodate a test harness.
+            import os
+            old_cwd=Path.cwd()
+            try:
+                os.chdir(p)
+                resumed=select_author_submission_original(before,after,p)
+            finally:
+                os.chdir(old_cwd)
+            self.assertEqual(resumed,'kmulti_inbox/original-wordpress.json')
             accepted=k.verify_draft_and_make_preview(original,revised)
             self.assertEqual(accepted['article_count'],3)
             self.assertFalse(accepted['ready_for_wordpress_import'])
