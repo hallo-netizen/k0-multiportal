@@ -426,6 +426,30 @@ jobs:
                       json.dumps(repair,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
                   status['hobby_qa_repair_handoff']=repair['status']
                   status['original_hobby_repair_groups']=len(repair['groups'])
+                  # Keep ONE durable original-batch repair handback in the
+                  # existing owner-repair folder. This is not a quality PASS.
+                  if actual_hobby_qa is not None:
+                      repair_entry=Path('kmulti_qa_owner_repairs')/(batch+'-live-hobby-quality.json')
+                      repair_entry.parent.mkdir(exist_ok=True)
+                      repair_entry.write_text(json.dumps({
+                          'contract':'KMULTI_HOBBY_NATIVE_QA_OWNER_REPAIR_HANDOFF_V1',
+                          'portal_id':'hobby_depot',
+                          'source_batch_sha256':batch,
+                          'status':repair['status'],
+                          'current_article_ids':[x['article_id'] for x in author['articles']],
+                          'actual_html_sha256':[x['html_sha256'] for x in actual_hobby_qa['items']],
+                          'actual_checks_executed_per_article':[
+                              x['actual_checks_executed_here'] for x in actual_hobby_qa['items']],
+                          'actual_failed_rule_ids_per_article':[
+                              x['failed_rule_ids'] for x in actual_hobby_qa['items']],
+                          'owner_repair_groups':repair['groups'],
+                          'remaining_hard_rule_ids_without_verifiable_qa':[
+                              x['pending_hard_rule_ids'] for x in actual_hobby_qa['items']],
+                          'one_original_owner_callback_grouped':True,
+                          'quality_approved':False,
+                          'wordpress_import_created':False,
+                          'publish_allowed':False
+                      },ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
                   if repair['groups']:
                       status['status']='LIVE_HOBBY_RETURN_TO_EXISTING_REPAIR_OWNERS'
                       status['next_owner_receipt']='kmulti_author_drafts/'+batch+'.json'
@@ -591,7 +615,7 @@ jobs:
           PY
           # Persist original research order and approved source-book mapping;
           # never repeat research or fabricate QA on the automatic replay.
-          git add -- kmulti_approved_rulebooks kmulti_research_orders
+          git add -- kmulti_approved_rulebooks kmulti_research_orders kmulti_qa_owner_repairs/*-live-hobby-quality.json
           if ! git diff --cached --quiet; then
             git config user.name 'kmulti-original-hobby-live-intake'
             git config user.email 'actions@users.noreply.github.com'
