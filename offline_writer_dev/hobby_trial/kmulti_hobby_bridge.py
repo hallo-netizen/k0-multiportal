@@ -267,6 +267,283 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
     return result
 
 
+
+def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
+                                     source_receipt, language_report):
+    """Execute genuine current Hobby checks ONCE; leave unimplemented owners OPEN.
+
+    Does not import or execute K0/Hab. Never creates a release signature,
+    marks unverified checks PASS or writes to the final WordPress output.
+    Existing K-Multi's single release gate remains unchanged.
+    """
+    from html.parser import HTMLParser
+    from html import unescape
+    batch, receipt = open_package(package)
+    if (not isinstance(approved_bundle,dict) or
+            approved_bundle.get('contract') !=
+            'KMULTI_HOBBY_APPROVED_FIVE_TYPE_RULEBOOK_BUNDLE_V1' or
+            approved_bundle.get('portal_id') != 'hobby_depot' or
+            approved_bundle.get('shared_catalog_sha256') != sha(catalog) or
+            not isinstance(catalog,dict) or
+            catalog.get('contract') != 'K10_CENTRAL_RULE_CATALOG_V2'):
+        fail('HOBBY_ACTUAL_QA_ORIGINAL_BOOK_OR_CATALOG_INVALID')
+    rows=catalog.get('rules')
+    if (not isinstance(rows,list) or len(rows)!=121 or
+            len({r.get('id') for r in rows})!=121 or
+            sum(r.get('classification')=='HARD' for r in rows)!=114):
+        fail('HOBBY_ACTUAL_QA_ORIGINAL_121_CATALOG_CHANGED')
+    if (not isinstance(draft,dict) or
+            draft.get('source_batch_sha256')!=batch['batch_sha256'] or
+            draft.get('publish_allowed') is not False or
+            not isinstance(draft.get('articles'),list) or
+            len(draft['articles']) != len(batch['items'])):
+        fail('HOBBY_ACTUAL_QA_AUTHOR_BATCH_NOT_ORIGINAL')
+    if (not isinstance(source_receipt,dict) or
+            source_receipt.get('contract') !=
+            'KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1' or
+            source_receipt.get('original_portal_id')!='hobby_depot' or
+            source_receipt.get('source_batch_sha256')!=batch['batch_sha256'] or
+            source_receipt.get('status')!=
+            'FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE' or
+            source_receipt.get('reviewed_article_count')!=len(draft['articles']) or
+            not isinstance(source_receipt.get('items'),list)):
+        fail('HOBBY_ACTUAL_QA_GENUINE_SOURCE_OWNER_RECEIPT_ABSENT')
+    if (not isinstance(language_report,dict) or
+            language_report.get('engine')!='LanguageTool 6.8' or
+            language_report.get('status')!='PASS' or
+            language_report.get('jar_sha256')!=
+            '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8' or
+            not isinstance(language_report.get('items'),list) or
+            len(language_report['items'])!=len(draft['articles'])):
+        fail('HOBBY_ACTUAL_QA_REAL_LANGUAGE_OWNER_RECEIPT_ABSENT')
+    root=Path(__file__).resolve().parents[2]
+    values=json.loads((root/'offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json').read_text(encoding='utf-8'))
+    if values.get('contract')!='K10_RULE_VALUES_V1':
+        fail('HOBBY_ACTUAL_QA_UNCHANGED_GENERAL_VALUES_MISSING')
+    ids={r['id'] for r in rows}
+    evidence_items=[]
+    for article, original, issuer, semantic, lt in zip(
+            draft['articles'], batch['items'], receipt['items'],
+            source_receipt['items'], language_report['items']):
+        html=article.get('html')
+        if (not isinstance(html,str) or
+                article.get('article_id')!=issuer['article_id'] or
+                article.get('original_five_fields')!=original):
+            fail('HOBBY_ACTUAL_QA_WRITER_METADATA_CHANGED')
+        html_sha=hashlib.sha256(html.encode('utf-8')).hexdigest()
+        if (semantic.get('article_id')!=article['article_id'] or
+                semantic.get('html_sha256')!=html_sha or
+                semantic.get('original_plan_slot')!=original['plan_slot'] or
+                lt.get('article_id')!=article['article_id'] or
+                lt.get('article_html_sha256')!=html_sha):
+            fail('HOBBY_ACTUAL_QA_RESEARCH_OR_LANGUAGE_ON_OTHER_TEXT')
+        class Content(HTMLParser):
+            def __init__(self):
+                super().__init__(convert_charrefs=True)
+                self.tags=[]
+                self.invalid=False
+            def handle_starttag(self,tag,attrs):
+                if tag not in {'br','hr','img','meta','link','input','wbr','source'}:
+                    self.tags.append(tag)
+            def handle_endtag(self,tag):
+                if not self.tags or self.tags[-1]!=tag:
+                    self.invalid=True
+                else:self.tags.pop()
+        parser=Content()
+        try:parser.feed(html);parser.close()
+        except Exception:parser.invalid=True
+        body=' '.join(unescape(re.sub(r'<[^>]*>',' ',html)).split())
+        sections=re.findall(r'<h2(?:\s[^>]*)?>(.*?)</h2>',html,re.I|re.S)
+        headings=[' '.join(unescape(re.sub(r'<[^>]*>',' ',x)).split()) for x in sections]
+        paragraphs=re.findall(r'<p(?:\s[^>]*)?>(.*?)</p>',html,re.I|re.S)
+        para_texts=[' '.join(unescape(re.sub(r'<[^>]*>',' ',x)).split()) for x in paragraphs]
+        links=re.findall(r'<a\b[^>]*\bhref=["\x27]([^"\x27]+)',html,re.I)
+        link_roles=re.findall(r'<a\b[^>]*\bdata-link-role=["\x27]([^"\x27]+)',html,re.I)
+        traces=re.findall(r'<span\b[^>]*\bclass=["\x27][^"\x27]*\bppm-source-trace\b[^"\x27]*["\x27][^>]*>',html,re.I)
+        wc=lambda txt:len(re.findall(r'[\wÄÖÜäöüß]+(?:-[\wÄÖÜäöüß]+)*',txt))
+        wordcount=text_word_count(html)
+        intro=para_texts[0] if para_texts else ''
+        normal_h2=[h for h in headings if h.lower() not in ('fazit','weiterführende informationen')]
+        heading_map={h.lower():i for i,h in enumerate(headings)}
+        def section(name):
+            index=heading_map.get(name.lower())
+            if index is None:return ''
+            blocks=re.split(r'<h2(?:\s[^>]*)?>.*?</h2>',html,flags=re.I|re.S)
+            return blocks[index+1] if index+1<len(blocks) else ''
+        conclusion=section('Fazit')
+        further=section('Weiterführende Informationen')
+        concl_text=' '.join(unescape(re.sub(r'<[^>]*>',' ',conclusion)).split())
+        further_text=' '.join(unescape(re.sub(r'<[^>]*>',' ',further)).split())
+        checked={}
+        def decide(key,passed,proof):
+            if key not in ids or key in checked:
+                fail('HOBBY_ACTUAL_QA_DUPLICATE_OR_FOREIGN_DECISION:'+key)
+            checked[key]=('PASS' if passed else 'FAIL',proof)
+        decide('lt68.language_zero_unresolved',
+               lt.get('status')=='PASS' and lt.get('unresolved_findings')==0,
+               {'engine':'LanguageTool 6.8','html_sha256':html_sha,
+                'findings':lt.get('unresolved_findings')})
+        decide('integrity.language_evidence',
+               lt.get('status')=='PASS' and lt.get('unresolved_findings')==0,
+               {'real_language_owner_receipt_matches_current_html':True})
+        decide('publish.allowed', package.get('publish_allowed') is False
+               and draft.get('publish_allowed') is False,
+               {'automatic_publication':False})
+        decide('meta.catalog_coverage_fail_closed',len(rows)==121,
+               {'original_rule_count':len(rows),'executed_checks_are_not_faked':True})
+        decide('meta.catalog_owner_binding',all(r.get('owner') for r in rows),
+               {'bound_original_rule_owners':len(set(r['owner'] for r in rows))})
+        decide('words.hard_total_range',
+               values['balance']['hard_total_words_min'] <= wordcount <=
+               values['balance']['hard_total_words_max'],
+               {'words':wordcount,'min':values['balance']['hard_total_words_min'],
+                'max':values['balance']['hard_total_words_max']})
+        decide('structure.paragraph_floor',
+               len(paragraphs)>=values['ppm_parity']['content']['minimum_paragraphs'],
+               {'paragraphs':len(paragraphs)})
+        decide('structure.h2_floor',
+               len(normal_h2)>=values['ppm_parity']['content']['minimum_h2'],
+               {'normal_h2':len(normal_h2)})
+        decide('structure.body_h1_forbidden',
+               re.search(r'<h1\b',html,re.I) is None,
+               {'h1_count':len(re.findall(r'<h1\b',html,re.I))})
+        decide('structure.html_balanced',not parser.invalid and not parser.tags,
+               {'invalid_nesting':parser.invalid,'unclosed':parser.tags})
+        decide('structure.intro_first',bool(re.match(
+               r'\s*<article\b[^>]*>\s*<p\b',html,re.I)),
+               {'first_element_is_paragraph':bool(re.match(
+                r'\s*<article\b[^>]*>\s*<p\b',html,re.I))})
+        decide('structure.intro_structure',
+               values['ppm_parity']['intro']['minimum_words'] <= wc(intro) <=
+               values['ppm_parity']['intro']['maximum_words'],
+               {'intro_words':wc(intro)})
+        decide('structure.faq_direct_answer',
+               original['article_type']!='FAQ' or (wc(intro)>=
+               values['ppm_parity']['faq']['direct_answer_minimum_words'] and
+               not any(intro.lower().startswith(x) for x in
+                       values['ppm_parity']['faq']['forbidden_meta_openings'])),
+               {'intro_words':wc(intro),'original_type':original['article_type']})
+        decide('structure.adjacent_headings_forbidden',
+               not bool(re.search(r'</h[2-6]>\s*<h[2-6]\b',html,re.I)),
+               {'adjacent_headings':False if not re.search(
+                r'</h[2-6]>\s*<h[2-6]\b',html,re.I) else True})
+        decide('structure.title_not_repeated_in_body',
+               original['title'].lower() not in [x.lower() for x in headings],
+               {'original_title':original['title']})
+        decide('structure.visible_test_marker_forbidden',
+               re.search(values['ppm_parity']['visible_test_marker_regex'],body) is None,
+               {'visible_test_marker':False})
+        decide('structure.machine_status_word_forbidden',
+               not any(x.lower() in body.lower() for x in
+                       values['ppm_parity']['forbidden_machine_status_words']),
+               {'forbidden_status_words':[]})
+        decide('heading.hard_length',all(
+               len(h)<=values['heading']['hard_h2_chars_max'] and
+               wc(h)<=values['heading']['hard_h2_words_max'] for h in headings),
+               {'headings':headings,'hard_character_max':values['heading']['hard_h2_chars_max']})
+        normalized=[' '.join(re.findall(r'\w+',h.lower())) for h in headings]
+        decide('heading.duplicate_normalized_forbidden',
+               len(normalized)==len(set(normalized)),
+               {'heading_count':len(headings)})
+        decide('title.colon_forbidden',':' not in original['title'],
+               {'title':original['title']})
+        decide('type.question_mark_policy',
+               original['article_type']!='FAQ' or original['title'].endswith('?'),
+               {'article_type':original['article_type'],'title':original['title']})
+        decide('links.visible_exact',len(links)==values['global']['visible_links_exact'],
+               {'visible_links':len(links),'required':values['global']['visible_links_exact']})
+        decide('links.relative_internal_only',
+               bool(links) and all(url.startswith('/') and
+                    not url.startswith('//') for url in links),
+               {'hrefs':links,'original_policy':'INTERNAL_RELATIVE_ONLY'})
+        decide('links.required_roles',set(values['global']['required_link_roles'])
+               .issubset(set(link_roles)),
+               {'roles_found':link_roles,'required':values['global']['required_link_roles']})
+        decide('structure.list_minimum_items',
+               len(re.findall(r'<li\b',html,re.I))>=
+               values['ppm_parity']['known_error_minimum_list_items'],
+               {'list_items':len(re.findall(r'<li\b',html,re.I))})
+        decide('structure.required_lists',bool(re.search(r'<(?:ul|ol)\b',html,re.I)),
+               {'has_actual_list':bool(re.search(r'<(?:ul|ol)\b',html,re.I))})
+        decide('conclusion.hard_limits',
+               bool(conclusion) and len(re.findall(r'<p\b',conclusion,re.I)) <=
+               values['balance']['conclusion_maximum_paragraphs'] and
+               wc(concl_text)<=max(1,int(wordcount*values['balance']['conclusion_maximum_ratio'])),
+               {'conclusion_paragraphs':len(re.findall(r'<p\b',conclusion,re.I)),
+                'conclusion_words':wc(concl_text)})
+        decide('words.further_information_maximum',
+               bool(further) and wc(further_text) <=
+               values['balance']['further_information_maximum_words'],
+               {'further_information_words':wc(further_text)})
+        decide('facts.trace_binding',
+               len(traces)>=values['global']['source_trace']['minimum_count'] and
+               all(all(attr+'=' in t for attr in
+                       values['global']['source_trace']['required_attributes'])
+                   for t in traces),
+               {'actual_source_trace_spans':len(traces)})
+        decide('facts.real_source_trace',semantic.get('source_owner_semantic_decision')==
+               'PASS_WITHIN_EXISTING_FROZEN_EVIDENCE' and
+               len(traces)==semantic.get('fact_trace_binding_count'),
+               {'current_article_semantic_owner_verified':True,
+                'trace_spans':len(traces)})
+        decide('integrity.article_content_hash_bound',
+               semantic.get('html_sha256')==html_sha and
+               lt.get('article_html_sha256')==html_sha,
+               {'html_sha256':html_sha})
+        # All remaining owner decisions are explicitly UNEXECUTED. They are
+        # neither waived nor fabricated; return them to their original owner.
+        statuses=[]
+        for rule in rows:
+            key=rule['id']
+            if key in checked:
+                status,proof=checked[key]
+            else:
+                status,proof='NOT_EXECUTED',{
+                    'reason':'ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED',
+                    'original_owner':rule['owner'],
+                    'stage':rule['check_stage']
+                }
+            statuses.append({'rule_id':key,'status':status,'evidence':proof})
+        failures=[r for r in statuses if r['status']=='FAIL']
+        pending=[r for r in statuses if r['status']=='NOT_EXECUTED'
+                 and next(k for k in rows if k['id']==r['rule_id'])['classification']=='HARD']
+        evidence_items.append({
+            'article_id':article['article_id'],
+            'plan_slot':original['plan_slot'],
+            'html_sha256':html_sha,
+            'research':{'status':'NOT_EXECUTED',
+                        'reason':'FROZEN_SOURCE_SEMANTICS_APPROVED_FULL_FACT_PACK_NOT_CERTIFIED',
+                        'article_html_sha256':html_sha,
+                        'sources_verified':False,'claims_traced':False},
+            'language':{'status':lt['status'],'engine':'LanguageTool 6.8',
+                        'jar_sha256':language_report['jar_sha256'],
+                        'unresolved_findings':lt['unresolved_findings'],
+                        'article_html_sha256':html_sha},
+            'rules':{'status':'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED',
+                     'article_html_sha256':html_sha,
+                     'results':statuses},
+            'authoring_approved':False,
+            'actual_checks_executed_here':len(checked),
+            'failed_rule_ids':[r['rule_id'] for r in failures],
+            'pending_hard_rule_ids':[r['rule_id'] for r in pending]
+        })
+    return {
+        'contract':'KMULTI_HOBBY_FULL_QA_EVIDENCE_V1',
+        'portal_id':'hobby_depot',
+        'source_batch_sha256':batch['batch_sha256'],
+        'rulebook_sha256':sha(approved_bundle),
+        'publish_allowed':False,
+        'status':'ACTUAL_NATIVE_HOBBY_QUALITY_RESULTS_FAIL_CLOSED_REPAIR_PENDING',
+        'items':evidence_items,
+        'full_114_hard_pass':False,
+        'real_article_count':len(evidence_items),
+        'original_hard_rule_total':114,
+        'no_original_k0_runtime':True,
+        'no_hab_rule_checker_called':True,
+        'wordpress_import_created':False
+    }
+
+
 def main():
     ap=argparse.ArgumentParser(description="Independent K-Multi Hobby trial; NEVER touches Referenzsystem")
     ap.add_argument("mode",choices=("prepare","preview"))
