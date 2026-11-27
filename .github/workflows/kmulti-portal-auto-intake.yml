@@ -367,6 +367,23 @@ jobs:
                           len(i['failed_rule_ids']) for i in actual_hobby_qa['items']]
                       status['hobby_pending_hard_per_article']=[
                           len(i['pending_hard_rule_ids']) for i in actual_hobby_qa['items']]
+                      # ONE original Hobby QA owner is the full authority. As
+                      # with the original Hab chain, persist the actual full
+                      # evidence for the final owner ONLY after every pre-WP
+                      # HARD is genuinely PASS and the original source owner
+                      # has certified the complete fact pack. Never invent it.
+                      if actual_hobby_qa['all_107_pre_wordpress_hard_pass'] is True:
+                          assert all(i['authoring_approved'] is True and
+                              i['research']['status']=='PASS' and
+                              i['rules']['status']=='READY_FOR_WORDPRESS_DRAFT_VERIFY'
+                              for i in actual_hobby_qa['items'])
+                          qa_file.parent.mkdir(exist_ok=True)
+                          qa_file.write_text(json.dumps(actual_hobby_qa,
+                              ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+                          assert json.loads(qa_file.read_text(encoding='utf-8'))==actual_hobby_qa
+                          status['original_pre_wordpress_qa_approved']=True
+                      else:
+                          status['original_pre_wordpress_qa_approved']=False
                   repair=handoff_existing_hobby_qa_repairs(
                       current,author,owner_receipt,catalog)
                   Path('KMULTI_HOBBY_REPAIR_HANDOFF_NOT_IMPORT.json').write_text(
@@ -475,6 +492,8 @@ jobs:
                       on_disk=json.loads(Path('KMULTI_HOBBY_ACTUAL_QA_NOT_IMPORT.json').read_text(encoding='utf-8'))
                       assert on_disk['source_batch_sha256']==batch
                       assert on_disk['status']==actual_hobby_qa['status']
+                  if (actual_hobby_qa is not None and
+                      actual_hobby_qa['all_107_pre_wordpress_hard_pass'] is not True):
                       # REAL END-TO-END NEGATIVE PROOF: the original final
                       # WordPress owner receives the exact current three HTMLs,
                       # unchanged approved books and actual (failed) QA owner
