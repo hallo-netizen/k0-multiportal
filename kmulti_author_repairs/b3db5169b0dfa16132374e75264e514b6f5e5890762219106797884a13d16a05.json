@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "b3db5169b0dfa16132374e75264e514b6f5e5890762219106797884a13d16a05",
   "original_article_ids": [
     "article:9001e2264dd803dad3622c9a",
@@ -9,8 +10,116 @@
     "article:e51d830078c166645fe6e259",
     "article:756a69521160b278c26ead45"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:0cd3dd33378a996ea9a91fa6\",\"findings\":[{\"evidence\":{\"names_must_equal_original_wordpress_names\":true,\"original_wp_readback_categories\":[{\"canonical_label\":null,\"exact\":false,\"role\":\"parent_category\",\"slug\":\"vs-kfz-versicherung-beratung\",\"text\":\"Kfz-Versicherung: Beratung\",\"wp_id\":null},{\"canonical_label\":\"Kfz-Versicherung: Haftpflicht & Kasko\",\"exact\":true,\"role\":\"semantic_related\",\"slug\":\"vs-kfz-versicherung-haftpflicht-und-kasko\",\"text\":\"Kfz-Versicherung: Haftpflicht & Kasko\",\"wp_id\":2157},{\"canonical_label\":\"Kfz-Versicherung: Schadenfreiheitsklasse & Rückstufung\",\"exact\":true,\"role\":\"further_information\",\"slug\":\"vs-kfz-versicherung-schadenfreiheitsklasse-und-ruckstufung\",\"text\":\"Kfz-Versicherung: Schadenfreiheitsklasse & Rückstufung\",\"wp_id\":2299}]},\"rule_id\":\"links.bound_pairs_exact\"},{\"evidence\":{\"frozen_original_snapshot_sha256\":\"f9334c01b73f7b523a2298190f6e875b1b328d47fec8b26a02330d1eca8d470a\",\"historical_wp_term_ids\":[null,2157,2299],\"no_fresh_live_http_verified\":true,\"source_batch_id\":\"mini-20261126120453-24a54ab83e88\"},\"rule_id\":\"links.registry_active\"},{\"evidence\":{\"observed_roles\":[\"further_information\",\"parent_category\",\"semantic_related\"],\"original_roles\":[\"further_information\",\"parent_category\",\"semantic_related\"]},\"rule_id\":\"links.runtime_roles_bound\"},{\"evidence\":{\"original_category_slug\":\"vs-kfz-versicherung-beratung\",\"original_wordpress_term_id\":null,\"type_not_redecided\":true},\"rule_id\":\"wordpress.semantic_category_binding\"}],\"plan_slot\":\"099743339e0ce8a78b8f8294df9f4d0f178d221cad99cc6d93469929c9aad041\",\"rule_ids\":[\"links.bound_pairs_exact\",\"links.registry_active\",\"links.runtime_roles_bound\",\"wordpress.semantic_category_binding\"]},{\"article_id\":\"article:536e0a40681ae3b2993af71e\",\"findings\":[{\"evidence\":{\"names_must_equal_original_wordpress_names\":true,\"original_wp_readback_categories\":[{\"canonical_label\":null,\"exact\":false,\"role\":\"parent_category\",\"slug\":\"vs-motorradversicherung-tarife-vergleichen\",\"text\":\"Motorradversicherung: Tarife vergleichen\",\"wp_id\":null},{\"canonical_label\":null,\"exact\":false,\"role\":\"semantic_related\",\"slug\":\"vs-motorradversicherung-saisonkennzeichen-und-beitrage\",\"text\":\"Motorradversicherung: Saisonkennzeichen & Beiträge\",\"wp_id\":null},{\"canonical_label\":null,\"exact\":false,\"role\":\"further_information\",\"slug\":\"vs-motorradversicherung-kasko-und-haftung\",\"text\":\"Motorradversicherung: Kasko & Haftung\",\"wp_id\":null}]},\"rule_id\":\"links.bound_pairs_exact\"},{\"evidence\":{\"frozen_original_snapshot_sha256\":\"f9334c01b73f7b523a2298190f6e875b1b328d47fec8b26a02330d1eca8d470a\",\"historical_wp_term_ids\":[null,null,null],\"no_fresh_live_http_verified\":true,\"source_batch_id\":\"mini-20261126120453-24a54ab83e88\"},\"rule_id\":\"links.registry_active\"},{\"evidence\":{\"observed_roles\":[\"further_information\",\"parent_category\",\"semantic_related\"],\"original_roles\":[\"further_information\",\"parent_category\",\"semantic_related\"]},\"rule_id\":\"links.runtime_roles_bound\"},{\"evidence\":{\"original_category_slug\":\"vs-motorradversicherung-tarife-vergleichen\",\"original_wordpress_term_id\":null,\"type_not_redecided\":true},\"rule_id\":\"wordpress.semantic_category_binding\"}],\"plan_slot\":\"f5e14168085ea5206b214ecef5eee7221cc61309e2f8fe2106292f9d2660ab3d\",\"rule_ids\":[\"links.bound_pairs_exact\",\"links.registry_active\",\"links.runtime_roles_bound\",\"wordpress.semantic_category_binding\"]},{\"article_id\":\"article:756a69521160b278c26ead45\",\"findings\":[{\"evidence\":{\"names_must_equal_original_wordpress_names\":true,\"original_wp_readback_categories\":[{\"canonical_label\":null,\"exact\":false,\"role\":\"parent_category\",\"slug\":\"vs-wohnmobilversicherung-tarife-vergleichen\",\"text\":\"Wohnmobilversicherung: Tarife vergleichen\",\"wp_id\":null},{\"canonical_label\":null,\"exact\":false,\"role\":\"semantic_related\",\"slug\":\"vs-wohnmobilversicherung-kasko-und-standplatz\",\"text\":\"Wohnmobilversicherung: Kasko & Standplatz\",\"wp_id\":null},{\"canonical_label\":null,\"exact\":false,\"role\":\"further_information\",\"slug\":\"vs-wohnmobilversicherung-wohnmobil-inhalt-und-zubehor\",\"text\":\"Wohnmobilversicherung: Wohnmobil-Inhalt & Zubehör\",\"wp_id\":null}]},\"rule_id\":\"links.bound_pairs_exact\"},{\"evidence\":{\"frozen_original_snapshot_sha256\":\"f9334c01b73f7b523a2298190f6e875b1b328d47fec8b26a02330d1eca8d470a\",\"historical_wp_term_ids\":[null,null,null],\"no_fresh_live_http_verified\":true,\"source_batch_id\":\"mini-20261126120453-24a54ab83e88\"},\"rule_id\":\"links.registry_active\"},{\"evidence\":{\"observed_roles\":[\"further_information\",\"parent_category\",\"semantic_related\"],\"original_roles\":[\"further_information\",\"parent_category\",\"semantic_related\"]},\"rule_id\":\"links.runtime_roles_bound\"},{\"evidence\":{\"original_category_slug\":\"vs-wohnmobilversicherung-tarife-vergleichen\",\"original_wordpress_term_id\":null,\"type_not_redecided\":true},\"rule_id\":\"wordpress.semantic_category_binding\"}],\"plan_slot\":\"0efb0e79deac8734533a354bac99010830f289b236259360f5758b3031121e77\",\"rule_ids\":[\"links.bound_pairs_exact\",\"links.registry_active\",\"links.runtime_roles_bound\",\"wordpress.semantic_category_binding\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:9001e2264dd803dad3622c9a",
+      "rule": "DE_AGREEMENT",
+      "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+      "excerpt": "Ein Autoversicherung Vergleich lohnt sich nicht nur wegen des Preises. Haftpflic"
+    },
+    {
+      "article_id": "article:9001e2264dd803dad3622c9a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "s ein Tarifvorteil ableiten lässt. Die gewünschte Kaskoart muss ebenfalls übereinstimmen. Gerade bei Selbstb"
+    },
+    {
+      "article_id": "article:9001e2264dd803dad3622c9a",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "lte mit den Bedingungen abgeglichen werden. Frage außerdem, wie ein Schaden gemeldet wird und ob du einen fe"
+    },
+    {
+      "article_id": "article:0cd3dd33378a996ea9a91fa6",
+      "rule": "DE_AGREEMENT",
+      "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+      "excerpt": "Wer die ADAC Autoversicherung prüft, sollte zuerst zwischen verpflichtender Haf"
+    },
+    {
+      "article_id": "article:0cd3dd33378a996ea9a91fa6",
+      "rule": "DE_AGREEMENT",
+      "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+      "excerpt": " ist dabei vom Eigenschutz zu unterscheiden.\n\nFür die ADAC Autoversicherung sind die persönlichen Vertragsdaten und Bedingung"
+    },
+    {
+      "article_id": "article:0cd3dd33378a996ea9a91fa6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "bgesichert. Für eigene Schäden kommen zusätzliche Kaskobausteine infrage. Zwischen Teilkasko und Vollkasko bestehe"
+    },
+    {
+      "article_id": "article:0cd3dd33378a996ea9a91fa6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rzeugs passen.\n\nHaftpflichtschutz nachvollziehen\n\nKaskoart passend auswählen\n\nEigenanteil konkret berechnen\n"
+    },
+    {
+      "article_id": "article:0cd3dd33378a996ea9a91fa6",
+      "rule": "DE_AGREEMENT",
+      "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+      "excerpt": "olltest du die Angaben wieder überprüfen.\n\nFazit\n\nDie ADAC Autoversicherung lässt sich sinnvoll beurteilen, wenn du die eigen"
+    },
+    {
+      "article_id": "article:536e0a40681ae3b2993af71e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ob dieselbe Haftpflichtdeckung und die gewünschte Kaskoart eingestellt sind. Eine abweichende Selbstbeteilig"
+    },
+    {
+      "article_id": "article:536e0a40681ae3b2993af71e",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "bei der Auswahl berücksichtigen. Entscheidend ist außerdem, welche Bedingungen der Vertrag für Zeiten außerh"
+    },
+    {
+      "article_id": "article:e51d830078c166645fe6e259",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "fe deshalb besonders, welche Grenzen für einzelne Gegenstandsarten gelten und welche Aufbewahrung verlangt wird. Das"
+    },
+    {
+      "article_id": "article:e51d830078c166645fe6e259",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eitungswasser oder Sturm sind typische Themen der Hausratabsicherung. Entscheidend sind aber die konkret vereinbarten "
+    },
+    {
+      "article_id": "article:e51d830078c166645fe6e259",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en\n\nNur Monatsbeitrag berücksichtigen\n\nFazit\n\nEin Hausratvergleich über das genannte Portal ist dann hilfreich, wenn"
+    },
+    {
+      "article_id": "article:756a69521160b278c26ead45",
+      "rule": "DE_AGREEMENT",
+      "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+      "excerpt": "Ein Wohnmobilversicherung Vergleich sollte mehr zeigen als eine Zahl pro Jahr. Wohnmo"
+    },
+    {
+      "article_id": "article:756a69521160b278c26ead45",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "t betrifft Ansprüche Dritter, während freiwillige Kaskobausteine Risiken am eigenen Fahrzeug betreffen können. Wer"
+    },
+    {
+      "article_id": "article:756a69521160b278c26ead45",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "ihren Wert möglichst nachvollziehbar fest.\n\nAchte außerdem auf die Frage, ob der Vertrag bestimmte Gegenstän"
+    },
+    {
+      "article_id": "article:756a69521160b278c26ead45",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "igung muss gleich sein, wenn du Beiträge sinnvoll nebeneinanderhalten möchtest. Prüfe, ob die Berechnung private Nutzun"
+    },
+    {
+      "article_id": "article:756a69521160b278c26ead45",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "en. Prüfe deshalb die vollständigen Jahresbeiträge einschließlich weiterer vereinbarter Bausteine.\n\nDie Fragen zu W"
+    }
+  ],
   "publish_allowed": false
 }
