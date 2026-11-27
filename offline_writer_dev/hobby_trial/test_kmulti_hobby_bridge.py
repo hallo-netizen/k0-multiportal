@@ -214,6 +214,8 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
         self.assertEqual(grouped['status'],'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
         self.assertTrue(any(g['original_rule_owner']=='structural_checker'
                             for g in grouped['groups']))
+        self.assertGreater(len(grouped['pending_quality_owner_groups']),3)
+        self.assertTrue(all(g['original_rule_owner'] for g in grouped['pending_quality_owner_groups']))
         self.assertEqual(grouped['rules_executed_here'],0)
 
     def test_wrong_original_article_html_cannot_use_frozen_source_receipt(self):
