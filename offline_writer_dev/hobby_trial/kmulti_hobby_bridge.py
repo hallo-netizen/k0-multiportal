@@ -800,10 +800,10 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         keyword_tokens=meaningful_tokens(original['target_keyword'])
         heading_token_count=sum(
             bool(keyword_tokens&meaningful_tokens(h)) for h in normal_h2)
-        heading_staccato=all(
+        heading_staccato=(all(
             wc(h)>2 for h in normal_h2) and
             heading_token_count<=values['heading'].get(
-                'significant_target_keyword_token_h2_occurrences_max',999)
+                'significant_target_keyword_token_h2_occurrences_max',999))
         target_phrase=original['target_keyword'].casefold()
         target_occurrences=sum(target_phrase in h.casefold() for h in normal_h2)
         allowed_target=values['heading']['exact_target_phrase_occurrences_max']
@@ -833,9 +833,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                 'facts.trace_required':(traces_exact and bool(block_tags),
                     'actual_source_spans_and_original_blocks'),
                 'facts.trace_required_blocks':(traces_exact and
-                    all(section_with_trace(x) for x in
-                        typ.get('fact_trace_required_blocks',[])
-                        if x in section_contents),'source_traces_in_factual_blocks'),
+                    all(x in section_contents and section_with_trace(x)
+                        for x in typ.get('fact_trace_required_blocks',[]),'source_traces_in_factual_blocks'),
                 'facts.visible_unit_fact_refs':(traces_exact,
                     'all_visible_trace_ids_exactly_bound'),
                 'facts.referenced_fact_verified':(source_pack_certified,
