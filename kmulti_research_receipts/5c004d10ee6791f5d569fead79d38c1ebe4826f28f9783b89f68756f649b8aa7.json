@@ -1,0 +1,457 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "5c004d10ee6791f5d569fead79d38c1ebe4826f28f9783b89f68756f649b8aa7",
+  "item_count": 10,
+  "total_claims": 30,
+  "distinct_official_sources": 9,
+  "sources": {
+    "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_de.htm": {
+      "source_kind": "OFFICIAL_AUTHORITY",
+      "retrieved_original_sha256": "bb7df2b0d056c1e5d20769d414aee23335c99369d0152263222fdfc995678c23",
+      "matched_claim_count": 3
+    },
+    "https://de.wikipedia.org/wiki/Kaskoversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "d04d5027200aac687aa1c142d795e004d61aba462bfc83875ea0663330f2fb08",
+      "matched_claim_count": 2
+    },
+    "https://de.wikipedia.org/wiki/Hausratversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa",
+      "matched_claim_count": 3
+    },
+    "https://de.wikipedia.org/wiki/HUK-Coburg": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "99e82d8b68283de773638deb6e3861c5174e0c3b6686ae38ce61af08dfafcdc0",
+      "matched_claim_count": 2
+    },
+    "https://de.wikipedia.org/wiki/Privathaftpflichtversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "a38108e81798db1f9a1d8797257d4dd142e27d7d193f8f04c7847224c8ff787b",
+      "matched_claim_count": 5
+    },
+    "https://de.wikipedia.org/wiki/Rechtsschutzversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa",
+      "matched_claim_count": 8
+    },
+    "https://de.wikipedia.org/wiki/HUK-Coburg-Rechtsschutzversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "1ff232ffccbb7ac64444eb63f12e6e96872a6e75bab037d08a788724fda290fd",
+      "matched_claim_count": 1
+    },
+    "https://de.wikipedia.org/wiki/Betriebshaftpflichtversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "4518d3428358fb376336db979d359eddd61456016ae545f2ad5f00e6e3937f37",
+      "matched_claim_count": 3
+    },
+    "https://de.wikipedia.org/wiki/Wohngeb%C3%A4udeversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "ff71b0888343358bd196507e9dc4bb063e76804f736ed732e433ac7642c9ab20",
+      "matched_claim_count": 3
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:746ec126f6a6f2eed67090da",
+      "original_five_fields": {
+        "title": "Motorradversicherungen nach Leistungen und Beitrag vergleichen",
+        "target_keyword": "motorrad versicherung vergleich",
+        "category": "vs-motorradversicherung-tarife-vergleichen",
+        "article_type": "Vergleich",
+        "plan_slot": "36bee32017436222cb332232f6203ea37bd452f68284e94b604d8dd07c8d4b0d"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "fb855a6f72bc022b",
+          "statement": "Die EU-Angaben zur Pflichtversicherung gelten auch für Motorräder als Kraftfahrzeuge.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_de.htm",
+          "evidence_text": "Die Informationen auf dieser Seite gelten für alle Arten von Kraftfahrzeugen.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "bb7df2b0d056c1e5d20769d414aee23335c99369d0152263222fdfc995678c23"
+        },
+        {
+          "fact_id": "b15c742a6cc51593",
+          "statement": "Eine freiwillige Kaskoversicherung kann weitere Schäden am Fahrzeug abdecken.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_de.htm",
+          "evidence_text": "eine freiwillige Zusatzversicherung, eine sogenannte Kaskoversicherung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "bb7df2b0d056c1e5d20769d414aee23335c99369d0152263222fdfc995678c23"
+        },
+        {
+          "fact_id": "f57c823b959a655a",
+          "statement": "In der Teilkasko gibt es keinen Schadenfreiheitsrabatt.",
+          "source_url": "https://de.wikipedia.org/wiki/Kaskoversicherung",
+          "evidence_text": "kein Schadensfreiheitsrabatt berücksichtigt",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "d04d5027200aac687aa1c142d795e004d61aba462bfc83875ea0663330f2fb08"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:78bb227c7116793d49766e82",
+      "original_five_fields": {
+        "title": "Hausratversicherungen nach Schutz und Beitrag vergleichen",
+        "target_keyword": "hausratversicherung vergleich",
+        "category": "vs-hausratversicherung-tarife-vergleichen",
+        "article_type": "Vergleich",
+        "plan_slot": "65b832b1b6b85a837e4158a6b69370c3c35d6de6060cac2a49c4a7ec9f8670e8"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "db9411e6168a6f96",
+          "statement": "Hausratversicherungen schützen das bewegliche Inventar eines privaten Haushalts.",
+          "source_url": "https://de.wikipedia.org/wiki/Hausratversicherung",
+          "evidence_text": "Versicherungsschutz bietet sie für das Inventar",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa"
+        },
+        {
+          "fact_id": "c708f3da0292c4a8",
+          "statement": "Zusatzbausteine können etwa Fahrraddiebstahl oder Elementargefahren betreffen.",
+          "source_url": "https://de.wikipedia.org/wiki/Hausratversicherung",
+          "evidence_text": "Zusätzlich sind weitere Einschlüsse möglich",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa"
+        },
+        {
+          "fact_id": "5573c1658d7459ca",
+          "statement": "Bei Hausratversicherungen ist der Wiederbeschaffungswert üblich.",
+          "source_url": "https://de.wikipedia.org/wiki/Hausratversicherung",
+          "evidence_text": "Üblich ist die Versicherung des Hausrats zum Wiederbeschaffungswert",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:69bfc010f4a6c9747ee17c3a",
+      "original_five_fields": {
+        "title": "HUK Haftpflichtversicherung Leistungen und Kosten",
+        "target_keyword": "huk haftpflichtversicherung",
+        "category": "vs-privathaftpflichtversicherung-beratung",
+        "article_type": "Beratung",
+        "plan_slot": "b79ce50a2967f60cb358a1b3581832c55d89fb82657f1d09cb35e4be92fd5691"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "2d0ae71fec342fa6",
+          "statement": "Die HUK-Coburg führt Haftpflichtversicherungen in ihrer Produktauswahl.",
+          "source_url": "https://de.wikipedia.org/wiki/HUK-Coburg",
+          "evidence_text": "Haftpflichtversicherung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "99e82d8b68283de773638deb6e3861c5174e0c3b6686ae38ce61af08dfafcdc0"
+        },
+        {
+          "fact_id": "69a9957cd0ff08b5",
+          "statement": "Beim Privathaftpflichtschutz können Mietsachschäden mitversichert werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Privathaftpflichtversicherung",
+          "evidence_text": "Mietsachschäden sind in der Regel",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a38108e81798db1f9a1d8797257d4dd142e27d7d193f8f04c7847224c8ff787b"
+        },
+        {
+          "fact_id": "86dde3becd1abbd2",
+          "statement": "Beim Vergleich der Haftpflichtleistungen zählen unterschiedliche Deckungssummen für Personen- und Sachschäden.",
+          "source_url": "https://de.wikipedia.org/wiki/Privathaftpflichtversicherung",
+          "evidence_text": "Die Absicherung von Personen- und Sachschäden werden mit unterschiedlichen Deckungssummen am Markt angeboten",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a38108e81798db1f9a1d8797257d4dd142e27d7d193f8f04c7847224c8ff787b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:eadfea75ec77802b8264da39",
+      "original_five_fields": {
+        "title": "Rechtsschutzversicherungen nach Leistung und Beitrag vergleichen",
+        "target_keyword": "rechtsschutzversicherung vergleich",
+        "category": "vs-rechtsschutzversicherung-tarife-vergleichen",
+        "article_type": "Vergleich",
+        "plan_slot": "dafdde84220be10a7e2e27750405a48f15f5c15fac8e03a1a36d61f71bb8f8e9"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "d5aff9457db5a85b",
+          "statement": "Rechtsschutzbedingungen unterscheiden sich je nach vertraglich vereinbarten Leistungen; nicht jede Auseinandersetzung ist versichert.",
+          "source_url": "https://de.wikipedia.org/wiki/Rechtsschutzversicherung",
+          "evidence_text": "Basis der Rechtsschutzversicherung sind die Allgemeinen Rechtsschutzbedingungen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa"
+        },
+        {
+          "fact_id": "eab64c634d280013",
+          "statement": "Bei Rechtsschutzversicherungen werden häufig Selbstbeteiligungen vereinbart, die bei den Kosten eines Rechtsstreits zu beachten sind.",
+          "source_url": "https://de.wikipedia.org/wiki/Rechtsschutzversicherung",
+          "evidence_text": "Überwiegend werden Selbstbeteiligungen vereinbart",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa"
+        },
+        {
+          "fact_id": "3a7290bae661983e",
+          "statement": "Bei Rechtsschutzversicherungen können Wartezeiten eine Rolle spielen; entscheidend sind die Bedingungen des konkreten Vertrags.",
+          "source_url": "https://de.wikipedia.org/wiki/Rechtsschutzversicherung",
+          "evidence_text": "Versicherungsgesellschaften fordern grundsätzlich auch eine Wartezeit",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:852068adccfbd6a05441c6a3",
+      "original_five_fields": {
+        "title": "HUK Coburg Autoversicherung Leistungen und Beiträge",
+        "target_keyword": "huk coburg autoversicherung",
+        "category": "vs-kfz-versicherung-beratung",
+        "article_type": "Beratung",
+        "plan_slot": "2d38bbee108628c20690cf794c4844bee12e6159f82e67cb5057536acd7e3378"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "0655c193c83d386b",
+          "statement": "Zum Produktspektrum der HUK-Coburg zählt die Kraftfahrtversicherung.",
+          "source_url": "https://de.wikipedia.org/wiki/HUK-Coburg",
+          "evidence_text": "Kraftfahrtversicherung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "99e82d8b68283de773638deb6e3861c5174e0c3b6686ae38ce61af08dfafcdc0"
+        },
+        {
+          "fact_id": "c4e9a0445b62e723",
+          "statement": "Eine Kfz-Haftpflichtversicherung ist bei der Zulassung eines Autos Pflicht.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_de.htm",
+          "evidence_text": "bei der Zulassung eines Autos eine Kfz-Haftpflichtversicherung nachweisen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "bb7df2b0d056c1e5d20769d414aee23335c99369d0152263222fdfc995678c23"
+        },
+        {
+          "fact_id": "c4788945b7ebe74d",
+          "statement": "Bei Autoversicherungen unterscheidet man Teilkasko und Vollkasko.",
+          "source_url": "https://de.wikipedia.org/wiki/Kaskoversicherung",
+          "evidence_text": "die Vollkasko- oder Teilkaskoversicherung von Kraftfahrzeugen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "d04d5027200aac687aa1c142d795e004d61aba462bfc83875ea0663330f2fb08"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:69984d589a04ea190943392c",
+      "original_five_fields": {
+        "title": "Kosten einer Rechtsschutzversicherung und ihre Einflussfaktoren",
+        "target_keyword": "rechtsschutzversicherung kosten",
+        "category": "vs-rechtsschutzversicherung-beratung",
+        "article_type": "Beratung",
+        "plan_slot": "cc0479c54c0491bd3d8c06c284737ef0cd34a7dadcd709961edee2b68c559089"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "4341eab480cc1742",
+          "statement": "Bei Rechtsschutzversicherungen können Wartezeiten eine Rolle spielen; entscheidend sind die Bedingungen des konkreten Vertrags.",
+          "source_url": "https://de.wikipedia.org/wiki/Rechtsschutzversicherung",
+          "evidence_text": "Versicherungsgesellschaften fordern grundsätzlich auch eine Wartezeit",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa"
+        },
+        {
+          "fact_id": "b7c23691625300f2",
+          "statement": "Rechtsschutzbedingungen unterscheiden sich je nach vertraglich vereinbarten Leistungen; nicht jede Auseinandersetzung ist versichert.",
+          "source_url": "https://de.wikipedia.org/wiki/Rechtsschutzversicherung",
+          "evidence_text": "Basis der Rechtsschutzversicherung sind die Allgemeinen Rechtsschutzbedingungen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa"
+        },
+        {
+          "fact_id": "943cb04380544dcf",
+          "statement": "Bei Rechtsschutzversicherungen werden häufig Selbstbeteiligungen vereinbart, die bei den Kosten eines Rechtsstreits zu beachten sind.",
+          "source_url": "https://de.wikipedia.org/wiki/Rechtsschutzversicherung",
+          "evidence_text": "Überwiegend werden Selbstbeteiligungen vereinbart",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:4e98475d0c4f77239b570ac8",
+      "original_five_fields": {
+        "title": "HUK Coburg Rechtsschutzversicherung Leistungen und Kosten",
+        "target_keyword": "huk coburg rechtsschutzversicherung",
+        "category": "vs-rechtsschutzversicherung-beratung",
+        "article_type": "Beratung",
+        "plan_slot": "ae3682ac6ac30adf588429cc55e33b88441234f4cd8a1116a8982fef87460ffc"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "6e0570d043a66201",
+          "statement": "Die HUK-Coburg-Rechtsschutzversicherung bietet Schutz in verschiedenen Lebensbereichen an.",
+          "source_url": "https://de.wikipedia.org/wiki/HUK-Coburg-Rechtsschutzversicherung",
+          "evidence_text": "Das Angebot umfasst Rechtsschutzversicherungen im Bereich Verkehr, Beruf und Privatangelegenheiten",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "1ff232ffccbb7ac64444eb63f12e6e96872a6e75bab037d08a788724fda290fd"
+        },
+        {
+          "fact_id": "da7d4e3d35acea1c",
+          "statement": "Rechtsschutzbedingungen unterscheiden sich je nach vertraglich vereinbarten Leistungen; nicht jede Auseinandersetzung ist versichert.",
+          "source_url": "https://de.wikipedia.org/wiki/Rechtsschutzversicherung",
+          "evidence_text": "Basis der Rechtsschutzversicherung sind die Allgemeinen Rechtsschutzbedingungen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa"
+        },
+        {
+          "fact_id": "f9355fa8a436b738",
+          "statement": "Bei Rechtsschutzversicherungen werden häufig Selbstbeteiligungen vereinbart, die bei den Kosten eines Rechtsstreits zu beachten sind.",
+          "source_url": "https://de.wikipedia.org/wiki/Rechtsschutzversicherung",
+          "evidence_text": "Überwiegend werden Selbstbeteiligungen vereinbart",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "70e7a887f393a333083796aadb614ec91b14740a83dcb96e1ad2169bf21668fa"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:f54c287adcd0e0e34ac40b02",
+      "original_five_fields": {
+        "title": "Betriebshaftpflichtversicherungen nach Schutz und Preis vergleichen",
+        "target_keyword": "betriebshaftpflichtversicherung vergleich",
+        "category": "vs-betriebshaftpflichtversicherung-tarife-vergleichen",
+        "article_type": "Vergleich",
+        "plan_slot": "ddecab0022de3971c45ea98135cd8aab2c5d61e6484afd9cdc518dec04290ead"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "c14e8edf2fba9441",
+          "statement": "Eine Betriebshaftpflicht muss nach der Tätigkeit des Betriebes und dessen Risiko gewählt werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Betriebshaftpflichtversicherung",
+          "evidence_text": "jeder Betrieb einen individuellen Bedarf an Absicherung hat",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "4518d3428358fb376336db979d359eddd61456016ae545f2ad5f00e6e3937f37"
+        },
+        {
+          "fact_id": "062b9d9e7e1e2213",
+          "statement": "Betriebshaftpflicht schützt im vereinbarten Bereich vor betrieblichen Personen- und Sachschäden.",
+          "source_url": "https://de.wikipedia.org/wiki/Betriebshaftpflichtversicherung",
+          "evidence_text": "mitversicherten Personen- und Sachschäden abgesichert",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "4518d3428358fb376336db979d359eddd61456016ae545f2ad5f00e6e3937f37"
+        },
+        {
+          "fact_id": "995ae659a6677241",
+          "statement": "Schäden aus Verletzungen fremder Schutzrechte erfordern einen besonderen Versicherungsschutz.",
+          "source_url": "https://de.wikipedia.org/wiki/Betriebshaftpflichtversicherung",
+          "evidence_text": "Verletzung fremder Schutzrechte",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "4518d3428358fb376336db979d359eddd61456016ae545f2ad5f00e6e3937f37"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:e957ba4efbc023b2aafb5bd8",
+      "original_five_fields": {
+        "title": "Private Haftpflichtversicherungen im Tarifvergleich",
+        "target_keyword": "haftpflichtversicherung vergleich",
+        "category": "vs-privathaftpflichtversicherung-tarife-vergleichen",
+        "article_type": "Vergleich",
+        "plan_slot": "f4e1a5a2568ade33fca25097333b2de6d45df51a1bdaa6a002856cd8693291e7"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "48883ea52c6e296d",
+          "statement": "Bei Privathaftpflichtverträgen unterscheiden sich die Versicherungssummen für Personen- und Sachschäden.",
+          "source_url": "https://de.wikipedia.org/wiki/Privathaftpflichtversicherung",
+          "evidence_text": "Die Absicherung von Personen- und Sachschäden werden mit unterschiedlichen Deckungssummen am Markt angeboten",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a38108e81798db1f9a1d8797257d4dd142e27d7d193f8f04c7847224c8ff787b"
+        },
+        {
+          "fact_id": "e55ef63e171d90ac",
+          "statement": "Mietsachschäden sind häufig mit Höchstbeträgen enthalten und sollten verglichen werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Privathaftpflichtversicherung",
+          "evidence_text": "Mietsachschäden sind in der Regel",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a38108e81798db1f9a1d8797257d4dd142e27d7d193f8f04c7847224c8ff787b"
+        },
+        {
+          "fact_id": "5c19703a7cf97b19",
+          "statement": "Für den tatsächlichen Schutz sind die Vertragsbedingungen des Versicherers entscheidend.",
+          "source_url": "https://de.wikipedia.org/wiki/Privathaftpflichtversicherung",
+          "evidence_text": "Maßgebliche Versicherungsbedingungen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a38108e81798db1f9a1d8797257d4dd142e27d7d193f8f04c7847224c8ff787b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:7d20f2e737073a3b41d6cbc0",
+      "original_five_fields": {
+        "title": "Wohngebäudeversicherungen nach Schutz und Kosten vergleichen",
+        "target_keyword": "wohngebäudeversicherung vergleich",
+        "category": "vs-wohngebaudeversicherung-tarife-vergleichen",
+        "article_type": "Vergleich",
+        "plan_slot": "410b708802443aa3cb1f5578ddc643f59118d5c0397065cbe4ec8cbe861a70f2"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "bbb066c79594d9fc",
+          "statement": "Wohngebäudeversicherungen sichern typische Risiken wie Feuer und Leitungswasser sowie Sturm und Hagel.",
+          "source_url": "https://de.wikipedia.org/wiki/Wohngeb%C3%A4udeversicherung",
+          "evidence_text": "Schäden durch Feuer, Leitungswasser, Sturm und Hagel abdeckt",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "ff71b0888343358bd196507e9dc4bb063e76804f736ed732e433ac7642c9ab20"
+        },
+        {
+          "fact_id": "db7e2c51b4daca1c",
+          "statement": "Elementargefahren wie Überschwemmungen können einen erweiterten Versicherungsschutz erfordern.",
+          "source_url": "https://de.wikipedia.org/wiki/Wohngeb%C3%A4udeversicherung",
+          "evidence_text": "erweiterten Versicherungsschutz gegen beispielsweise erweiterte Elementargefahren",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "ff71b0888343358bd196507e9dc4bb063e76804f736ed732e433ac7642c9ab20"
+        },
+        {
+          "fact_id": "74e3d23fbec5e6d8",
+          "statement": "Eine verbundene Wohngebäudeversicherung fasst einzelne Gefahrensparten in einem Vertrag zusammen.",
+          "source_url": "https://de.wikipedia.org/wiki/Wohngeb%C3%A4udeversicherung",
+          "evidence_text": "die Feuer-, die Leitungswasser- sowie die Sturmversicherung inklusive Hagel",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "ff71b0888343358bd196507e9dc4bb063e76804f736ed732e433ac7642c9ab20"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
