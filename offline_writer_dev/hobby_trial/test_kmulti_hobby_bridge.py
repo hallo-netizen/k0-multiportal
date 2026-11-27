@@ -113,6 +113,21 @@ class IndependentlyAuthoredTrialTests(unittest.TestCase):
     def test_rulebook_required_profile_when_given(self):
         with self.assertRaises(FileNotFoundError):
             k.prepare(PKG,rulebook_path='/nonexistent/KMULTI_HOBBY_FAQ.json')
+    def test_original_hobby_type_metadata_is_allowed_but_never_qa_approved(self):
+        draft=copy.deepcopy(DRAFT)
+        draft['articles'][0]['type_meta']={
+            'primary_question':draft['articles'][0]['original_five_fields']['title']}
+        draft['articles'][0]['original_table_decision']={
+            'decision':'OMIT_NO_ADDED_VALUE','exception_code':'NUANCE_LOSS',
+            'rationale':'Die Antwort lässt sich als lineare Liste genauer darstellen.'}
+        preview=k.verify_draft_and_make_preview(PKG,draft)
+        self.assertEqual(preview['article_count'],3)
+        self.assertFalse(preview['ready_for_wordpress_import'])
+        draft['articles'][0]['verified_wp_link_registry']={
+            'verified':True,'site_host':'www.hobby-depot.de'}
+        with self.assertRaisesRegex(k.KMultiBlocked,'AUTHOR_RECORD_FIELDS_INVALID'):
+            k.verify_draft_and_make_preview(PKG,draft)
+
     def test_no_claim_full_qa(self):
         res=k.verify_draft_and_make_preview(PKG,self.d)
         self.assertIn('LANGUAGETOOL_6_8',res['missing_full_quality_proof'])
