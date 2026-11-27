@@ -178,6 +178,95 @@ def verify_draft_and_make_preview(package, draft, *, rulebook_path=None):
        "articles":out}
 
 
+
+def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
+    """Forward ONLY findings from the existing original Hobby QA owner.
+
+    This is a handoff, not one of the 121 rule checkers. It cannot mark a
+    rule PASS, approve facts or release a WordPress file. The unchanged
+    original final gate remains the sole quality/output authority.
+    """
+    batch, receipt = open_package(package)
+    if (not isinstance(draft, dict) or
+            draft.get("source_batch_sha256") != batch["batch_sha256"] or
+            draft.get("publish_allowed") is not False or
+            not isinstance(draft.get("articles"), list) or
+            len(draft["articles"]) != len(batch["items"])):
+        fail("HOBBY_REPAIR_ORIGINAL_AUTHOR_IDENTITY_INVALID")
+    for authored, original, reference in zip(
+            draft["articles"], batch["items"], receipt["items"]):
+        if (authored.get("article_id") != reference["article_id"] or
+                authored.get("original_five_fields") != original or
+                not isinstance(authored.get("html"), str)):
+            fail("HOBBY_REPAIR_AUTHOR_IDENTITY_CHANGED")
+
+    result = {
+        "contract": "KMULTI_HOBBY_EXISTING_REPAIR_HANDOFF_V1",
+        "portal_id": "hobby_depot",
+        "source_batch_sha256": batch["batch_sha256"],
+        "status": "WAITING_ORIGINAL_HOBBY_QUALITY_OWNER",
+        "groups": [],
+        "same_original_author_batch": True,
+        "rules_executed_here": 0,
+        "quality_approved_here": False,
+        "publish_allowed": False,
+        "wordpress_import_created": False,
+    }
+    if qa_receipt is None:
+        return result
+    if (not isinstance(qa_receipt, dict) or
+            qa_receipt.get("contract") != "KMULTI_HOBBY_FULL_QA_EVIDENCE_V1" or
+            qa_receipt.get("source_batch_sha256") != batch["batch_sha256"] or
+            qa_receipt.get("publish_allowed") is not False or
+            not isinstance(qa_receipt.get("items"), list) or
+            len(qa_receipt["items"]) != len(draft["articles"])):
+        fail("HOBBY_REPAIR_QA_OWNER_RECEIPT_INVALID")
+    if (not isinstance(catalog, dict) or
+            catalog.get("contract") != "K10_CENTRAL_RULE_CATALOG_V2" or
+            not isinstance(catalog.get("rules"), list) or
+            len(catalog["rules"]) != 121):
+        fail("HOBBY_REPAIR_ORIGINAL_CATALOG_NOT_BOUND")
+    by_id = {r.get("id"): r.get("owner") for r in catalog["rules"]}
+    if len(by_id) != 121 or not all(isinstance(owner, str) and owner for owner in by_id.values()):
+        fail("HOBBY_REPAIR_ORIGINAL_OWNER_MAPPING_INVALID")
+    grouped = {}
+    for proof, authored, reference, original in zip(
+            qa_receipt["items"], draft["articles"], receipt["items"], batch["items"]):
+        if (not isinstance(proof, dict) or
+                proof.get("article_id") != reference["article_id"] or
+                proof.get("plan_slot") != original["plan_slot"] or
+                proof.get("html_sha256") != hashlib.sha256(
+                    authored["html"].encode("utf-8")).hexdigest()):
+            fail("HOBBY_REPAIR_QA_TEXT_OR_ARTICLE_NOT_CURRENT")
+        rules = (proof.get("rules") or {}).get("results")
+        if not isinstance(rules, list):
+            fail("HOBBY_REPAIR_ORIGINAL_RULE_OWNER_RESULTS_MISSING")
+        seen = set()
+        for finding in rules:
+            if not isinstance(finding, dict):
+                fail("HOBBY_REPAIR_INVALID_OWNER_FINDING")
+            rule_id = finding.get("rule_id")
+            state = finding.get("status")
+            if rule_id not in by_id or rule_id in seen or state not in (
+                    "PASS", "FAIL", "NOT_EXECUTED", "NOT_APPLICABLE"):
+                fail("HOBBY_REPAIR_RULE_RESULT_NOT_ORIGINAL")
+            seen.add(rule_id)
+            if state == "FAIL":
+                owner = by_id[rule_id]
+                grouped.setdefault(owner, []).append({
+                    "article_id": authored["article_id"],
+                    "rule_id": rule_id,
+                    "evidence": finding.get("evidence"),
+                })
+    result["groups"] = [
+        {"original_rule_owner": owner, "findings": findings}
+        for owner, findings in grouped.items()
+    ]
+    result["status"] = ("RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS"
+                        if grouped else "QA_RECEIVED_WAITING_UNCHANGED_FINAL_GATE")
+    return result
+
+
 def main():
     ap=argparse.ArgumentParser(description="Independent K-Multi Hobby trial; NEVER touches Referenzsystem")
     ap.add_argument("mode",choices=("prepare","preview"))
