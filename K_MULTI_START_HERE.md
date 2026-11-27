@@ -1,5 +1,22 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
+## 27.11.2026 – K0-Referenzabgleich / keine heimliche Qualitätsprüfer-Neuentwicklung
+
+**Auftrag:** Bestehende K-Multi-Gesamtqualitätsprüfung mit Original-Reparatur an die laufende Hobbydepot-Dreiercharge anschließen, **ohne Neubau, Umbau, Neuentwicklung oder K0-Laufzeitfallback**, anschließend mit echten Artikeln simulieren.
+
+**Tatsächlicher geprüfter K-Multi-Quellcode:**
+- Die aktive Funktion `offline_writer_dev/hobby_rule_profile_preflight.py::qa_rule_owner_readiness` liest zwar die unveränderten 121 Regelkennungen (114 HARD) und gruppiert sie nach den Originalzuständigkeiten, führt aber absichtlich **keine komplette HARD-Inhaltsprüfung** durch. `actual_complete_Hobby_121_rule_QA_executed:false`.
+- Die vorhandene `offline_writer_dev/kmulti_authoring_station.py::author_preflight_with_repair` ist ausdrücklich **nur für Hab & Bewahr** konstruiert und ruft `validate_current_hab_author_draft_preflight` auf. Sie ist **keine** nachgewiesene Hobbydepot-Reparaturschleife.
+- `offline_writer_dev/hobby_trial/kmulti_single_release.py::_quality_payload_once` und `kmulti_safe_delivery.py` **haben die QA-Eingabe bereits korrekt angebunden** und verweigern die endgültige Datei, wenn `kmulti_qa_evidence/<original-batch>.json` mit den tatsächlichen, an die aktuellen HTML-Prüfsummen gebundenen **114 HARD-Ergebnissen** fehlt. Der letzte Writer ist nicht das Problem.
+- Im separaten Original-K0-Repo existiert `isolated_system4/production_checks.py` + `production_checks_engine.py` samt eigenem PPM/LT und Reparaturbesitzer; eine **direkte Ausführung dieser K0-Module in K-Multi** würde die vorhandene K-Multi-Isolierung und den Auftrag *ausschließlich K-Multi, kein Umbau* verletzen. K0 wurde **nur gelesen** und ist nicht ausgeführt/importiert/kopiert worden.
+- Damit ist die fehlende **ausführbare vollständige K-Multi-Hobby-QA samt eigener Reparaturschleife** kein bloß falsch verdrahteter vorhandener Baustein. Unter den ausdrücklich gesetzten Bedingungen **keine Neuentwicklung/kein Umbau** gibt es **keine technisch redliche Möglichkeit**, diesen fehlenden Baustein als bestanden zu melden. **Keine** pauschalen 114 `PASS` und keine unkontrollierte WordPress-Ausgabe.
+
+**Echter erneuter vollständiger Einmal-Simulationslauf** ohne Quellcodeänderung: vorhandene GitHub-Action [45969281685 – erneut ausgeführter Job](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45969281685), neuer Job `140431755304`, **137/137** Tests bestanden. Die 3 aktuellen echten Artikel gingen durch den tatsächlichen Originaleingang, Routing, gemeinsame Recherche-/Quellenübergabe (10 Quellen, 51 Absätze, 16 Quellenmarkierungen), bestehenden realen LT68-Nachweis und vorhandene Final-Dateiausgabe. Die QA-Eingangssperre **hat bewusst blockiert** (`FULL_QA_EVIDENCE_ABSENT`), alte Ausgabedatei verworfen. Eine positive WordPress-Datei wurde **nur mit ausdrücklich gefälschten Test-QA-Belegen im temporären Testordner** erstellt und anschließend gelöscht. **Kein** echter vollständiger QA-PASS, **kein** echtes WordPress-JSON.
+
+**Nächste zwingende sachliche Entscheidung:** Entweder beim *no-development*-Vertrag bleiben, dann darf die bestehende Schutzsperre nicht aufgehoben werden und K-Multi bleibt für Hobbydepot **NO GO**; oder **gezielte, einmalige echte Aktivierung/Entwicklung** des fehlenden Hobby-QA-Besitzers einschließlich echter Autorenreparatur ausdrücklich genehmigen. Dieses Defizit nicht mit weiteren falschen „Anbindung fertig“-Meldungen oder Test-QA-PASS kaschieren.
+
+---
+
 ## 27.11.2026 – EIN echter Drei-Artikel-Gesamttest mit vorhandener K-Multi-Endausgabe
 
 **Die komplette Simulation war zuvor bereits vorhanden**, testete den positiven Endausgang aber nur mit den **alten eingefrorenen Beispielmanuskripten** und **ausdrücklich erfundenen Test-QA-Belegen**. Das war **kein** Nachweis, dass die drei aktuellen Texte die echte vollständige Qualitätsprüfung bestanden hatten. Statt Regel für Regel neu anzubinden, wurde diese **ursprüngliche, bestehende Gesamtsimulation** jetzt in **einem Code-/Workflow-Commit** auf die echten drei aktuellen FAQ-Manuskripte erweitert. Keine neue Prüfarchitektur, keine zusätzliche WordPress-Ausgabe, keine Änderung an den allgemeinen Pflichtwerten oder den 121 Katalogregeln.
