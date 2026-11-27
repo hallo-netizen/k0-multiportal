@@ -1,52 +1,3464 @@
 {
-  "contract": "KMULTI_HOBBY_NATIVE_QA_OWNER_REPAIR_HANDOFF_V1",
+  "contract": "KMULTI_HOBBY_LATE_NATIVE_QA_REPAIR_V1",
+  "status": "RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
-  "status": "RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS",
-  "current_article_ids": [
-    "article:387ff7fd7e0dac85286fd337",
-    "article:3330932ffcc7b7476ce744bf",
-    "article:ca53fa9bf64655ef03ff1b9e"
-  ],
-  "actual_html_sha256": [
-    "5a854890389a9bc4abfc3db2d941a6c91f08e4e4cba26b00170a9b06845ff2be",
-    "0f005fdaea5e7ca7e8f8926d8382337281d52c8e5ddaaa6382030b42ada9568c",
-    "0549f35bec9fc89d27d5d5fe2c7422fffc009155b460d6db1666022f77ce8c42"
-  ],
-  "actual_checks_executed_per_article": [
-    55,
-    55,
-    55
-  ],
-  "actual_failed_rule_ids_per_article": [
-    [
-      "links.required_roles",
-      "structure.required_lists",
-      "structure.list_minimum_items",
-      "links.section_placement",
-      "links.relative_internal_only",
-      "links.runtime_roles_bound",
-      "intro.orientation_sentence"
+  "native_owner_receipt": {
+    "contract": "KMULTI_HOBBY_FULL_QA_EVIDENCE_V1",
+    "portal_id": "hobby_depot",
+    "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
+    "rulebook_sha256": "52c9fb607dbef8c75b63f282307abc7b52c20c700ef2a2996aec9b180b894e61",
+    "publish_allowed": false,
+    "status": "ACTUAL_NATIVE_HOBBY_QUALITY_RESULTS_FAIL_CLOSED_REPAIR_PENDING",
+    "items": [
+      {
+        "article_id": "article:387ff7fd7e0dac85286fd337",
+        "plan_slot": "6e4213857b28e14048e214932f5933e38436013924e93dce91805ec69d9fbfac",
+        "html_sha256": "5a854890389a9bc4abfc3db2d941a6c91f08e4e4cba26b00170a9b06845ff2be",
+        "research": {
+          "status": "NOT_EXECUTED",
+          "reason": "FROZEN_SOURCE_SEMANTICS_APPROVED_FULL_FACT_PACK_NOT_CERTIFIED",
+          "article_html_sha256": "5a854890389a9bc4abfc3db2d941a6c91f08e4e4cba26b00170a9b06845ff2be",
+          "sources_verified": false,
+          "claims_traced": false
+        },
+        "language": {
+          "status": "PASS",
+          "engine": "LanguageTool 6.8",
+          "jar_sha256": "2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8",
+          "unresolved_findings": 0,
+          "article_html_sha256": "5a854890389a9bc4abfc3db2d941a6c91f08e4e4cba26b00170a9b06845ff2be"
+        },
+        "rules": {
+          "status": "FAIL_CLOSED_OWNER_REPAIRS_REQUIRED",
+          "article_html_sha256": "5a854890389a9bc4abfc3db2d941a6c91f08e4e4cba26b00170a9b06845ff2be",
+          "results": [
+            {
+              "rule_id": "lt68.language_zero_unresolved",
+              "status": "PASS",
+              "evidence": {
+                "engine": "LanguageTool 6.8",
+                "html_sha256": "5a854890389a9bc4abfc3db2d941a6c91f08e4e4cba26b00170a9b06845ff2be",
+                "findings": 0
+              }
+            },
+            {
+              "rule_id": "conclusion.hard_limits",
+              "status": "PASS",
+              "evidence": {
+                "conclusion_paragraphs": 1,
+                "conclusion_words": 77
+              }
+            },
+            {
+              "rule_id": "conclusion.type_minimum_ratio",
+              "status": "PASS",
+              "evidence": {
+                "actual_ratio": 0.0861,
+                "original_type_minimum": 0.08
+              }
+            },
+            {
+              "rule_id": "facts.conclusion_no_new_untraced_facts",
+              "status": "PASS",
+              "evidence": {
+                "same_original_source_owner_reviewed_conclusion": true
+              }
+            },
+            {
+              "rule_id": "facts.trace_binding",
+              "status": "PASS",
+              "evidence": {
+                "actual_source_trace_spans": 6
+              }
+            },
+            {
+              "rule_id": "facts.trace_required",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.trace_required_blocks",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.duplicate_normalized_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "heading_count": 6
+              }
+            },
+            {
+              "rule_id": "heading.grammatical_variety",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.hard_length",
+              "status": "PASS",
+              "evidence": {
+                "headings": [
+                  "Was kostet der Einstieg in das Bogenschießen?",
+                  "Welche laufenden Kosten kommen hinzu?",
+                  "Wie hältst du dein Hobby bezahlbar?",
+                  "Was solltest du vor dem ersten eigenen Kauf klären?",
+                  "Fazit",
+                  "Weiterführende Informationen"
+                ],
+                "hard_character_max": 65
+              }
+            },
+            {
+              "rule_id": "heading.keyword_staccato_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.natural_concrete_section_language",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.phrase_family_repetition_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "heading_first_words": [
+                  "was",
+                  "welche",
+                  "wie",
+                  "was"
+                ]
+              }
+            },
+            {
+              "rule_id": "heading.target_phrase_control",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.required_roles",
+              "status": "FAIL",
+              "evidence": {
+                "roles_found": [],
+                "required": [
+                  "parent_category",
+                  "semantic_related",
+                  "further_information"
+                ]
+              }
+            },
+            {
+              "rule_id": "links.visible_exact",
+              "status": "PASS",
+              "evidence": {
+                "visible_links": 3,
+                "required": 3
+              }
+            },
+            {
+              "rule_id": "structure.duplicate_block_names_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.required_blocks",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.required_lists",
+              "status": "FAIL",
+              "evidence": {
+                "has_actual_list": false
+              }
+            },
+            {
+              "rule_id": "surface.non_template_language",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "surface.repetition_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.canonical_classes",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.compact_cells",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.compact_labels",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.post_summary_policy",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.required_for_comparison",
+              "status": "PASS",
+              "evidence": {
+                "original_type": "FAQ",
+                "table_count": 0
+              }
+            },
+            {
+              "rule_id": "table.value_required_if_present",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "title.colon_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "title": "Ist Bogenschießen ein teures Hobby?"
+              }
+            },
+            {
+              "rule_id": "title.keyword_required",
+              "status": "PASS",
+              "evidence": {
+                "original_target_keyword": "Ist Bogenschießen ein teures Hobby?",
+                "significant_target_tokens_in_original_title": [
+                  "bogenschießen",
+                  "hobby",
+                  "teures"
+                ]
+              }
+            },
+            {
+              "rule_id": "type.metadata_schema",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "type.question_mark_policy",
+              "status": "PASS",
+              "evidence": {
+                "article_type": "FAQ",
+                "title": "Ist Bogenschießen ein teures Hobby?"
+              }
+            },
+            {
+              "rule_id": "words.further_information_maximum",
+              "status": "PASS",
+              "evidence": {
+                "further_information_words": 25
+              }
+            },
+            {
+              "rule_id": "words.hard_total_range",
+              "status": "PASS",
+              "evidence": {
+                "words": 894,
+                "min": 750,
+                "max": 900
+              }
+            },
+            {
+              "rule_id": "words.main_text_minimum_ratio",
+              "status": "PASS",
+              "evidence": {
+                "normal_sections_total_words": 703,
+                "article_words": 894
+              }
+            },
+            {
+              "rule_id": "words.section_balance_ratio",
+              "status": "PASS",
+              "evidence": {
+                "normal_section_words": [
+                  171,
+                  164,
+                  155,
+                  213
+                ],
+                "max_ratio": 1.5
+              }
+            },
+            {
+              "rule_id": "words.section_range",
+              "status": "PASS",
+              "evidence": {
+                "normal_section_words": [
+                  171,
+                  164,
+                  155,
+                  213
+                ],
+                "min": 100,
+                "max": 220
+              }
+            },
+            {
+              "rule_id": "words.word_budget_exclusions",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "conclusion.target_ratio",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "heading.preferred_words",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "words.preferred_total_range",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "writer.safety_targets",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "endstempel.signature",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "endstempel_adapter",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "pserc.final_integrity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "pserc_adapter",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "wordpress.final_verify",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "publish.allowed",
+              "status": "PASS",
+              "evidence": {
+                "automatic_publication": false
+              }
+            },
+            {
+              "rule_id": "baseline.external_gate_hash_binding",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "baseline_guard",
+                "stage": "BASELINE_BOOTSTRAP"
+              }
+            },
+            {
+              "rule_id": "meta.catalog_coverage_fail_closed",
+              "status": "PASS",
+              "evidence": {
+                "original_rule_count": 121,
+                "executed_checks_are_not_faked": true
+              }
+            },
+            {
+              "rule_id": "meta.catalog_owner_binding",
+              "status": "PASS",
+              "evidence": {
+                "bound_original_rule_owners": 15
+              }
+            },
+            {
+              "rule_id": "table.rule_active",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "catalog_guard",
+                "stage": "CATALOG_BOOTSTRAP"
+              }
+            },
+            {
+              "rule_id": "isolation.no_legacy_runtime_dependency",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "isolation_guard",
+                "stage": "ISOLATION_BOOTSTRAP"
+              }
+            },
+            {
+              "rule_id": "structure.topic_specific_special_logic_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.body_h1_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "h1_count": 0
+              }
+            },
+            {
+              "rule_id": "structure.title_not_repeated_in_body",
+              "status": "PASS",
+              "evidence": {
+                "original_title": "Ist Bogenschießen ein teures Hobby?"
+              }
+            },
+            {
+              "rule_id": "structure.visible_test_marker_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "visible_test_marker": false
+              }
+            },
+            {
+              "rule_id": "structure.machine_status_word_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "forbidden_status_words": []
+              }
+            },
+            {
+              "rule_id": "structure.paragraph_floor",
+              "status": "PASS",
+              "evidence": {
+                "paragraphs": 17
+              }
+            },
+            {
+              "rule_id": "structure.h2_floor",
+              "status": "PASS",
+              "evidence": {
+                "normal_h2": 4
+              }
+            },
+            {
+              "rule_id": "structure.required_blocks_nonempty",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.section_ids_unique",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.section_order",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.section_h2_exact_one",
+              "status": "PASS",
+              "evidence": {
+                "h2_count": 6
+              }
+            },
+            {
+              "rule_id": "structure.section_paragraph_required",
+              "status": "PASS",
+              "evidence": {
+                "h2_count": 6
+              }
+            },
+            {
+              "rule_id": "structure.list_minimum_items",
+              "status": "FAIL",
+              "evidence": {
+                "list_items": 0
+              }
+            },
+            {
+              "rule_id": "structure.intro_first",
+              "status": "PASS",
+              "evidence": {
+                "first_element_is_paragraph": true
+              }
+            },
+            {
+              "rule_id": "structure.intro_structure",
+              "status": "PASS",
+              "evidence": {
+                "intro_words": 59
+              }
+            },
+            {
+              "rule_id": "structure.adjacent_headings_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "adjacent_headings": false
+              }
+            },
+            {
+              "rule_id": "structure.faq_direct_answer",
+              "status": "PASS",
+              "evidence": {
+                "intro_words": 59,
+                "original_type": "FAQ"
+              }
+            },
+            {
+              "rule_id": "structure.text_between_headings_minimum",
+              "status": "PASS",
+              "evidence": {
+                "normal_section_words": [
+                  171,
+                  164,
+                  155,
+                  213
+                ]
+              }
+            },
+            {
+              "rule_id": "structure.html_balanced",
+              "status": "PASS",
+              "evidence": {
+                "invalid_nesting": false,
+                "unclosed": []
+              }
+            },
+            {
+              "rule_id": "heading.intent_binding",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.semantic_duplicate_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "surface.known_regression_patterns_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "regression_phrase_count": 0
+              }
+            },
+            {
+              "rule_id": "surface.known_unnatural_language_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "unnatural_phrase_count": 0
+              }
+            },
+            {
+              "rule_id": "surface.duplicate_sentence_ratio",
+              "status": "PASS",
+              "evidence": {
+                "sentences": 73,
+                "exact_duplicates": 0
+              }
+            },
+            {
+              "rule_id": "surface.intro_similarity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.real_source_trace",
+              "status": "PASS",
+              "evidence": {
+                "current_article_semantic_owner_verified": true,
+                "trace_spans": 6
+              }
+            },
+            {
+              "rule_id": "facts.source_label_option_match",
+              "status": "PASS",
+              "evidence": {
+                "source_owner_labels_verified_against_current_HTML": true
+              }
+            },
+            {
+              "rule_id": "facts.visible_unit_fact_refs",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.referenced_fact_exists",
+              "status": "PASS",
+              "evidence": {
+                "source_owner_fact_count": 6,
+                "actual_span_fact_count": 6
+              }
+            },
+            {
+              "rule_id": "facts.referenced_fact_verified",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.referenced_fact_type_allowed",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.numeric_claim_supported",
+              "status": "PASS",
+              "evidence": {
+                "same_original_semantic_source_review": true,
+                "scope": "FROZEN_SOURCE_EVIDENCE_NOT_NEW_FRESHNESS"
+              }
+            },
+            {
+              "rule_id": "facts.fact_pack_coverage",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.trace_lexical_support",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.runtime_fact_allowlist",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.bound_pairs_exact",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.registry_active",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.section_placement",
+              "status": "FAIL",
+              "evidence": {
+                "further_information_role_link_in_section": false
+              }
+            },
+            {
+              "rule_id": "links.relative_internal_only",
+              "status": "FAIL",
+              "evidence": {
+                "hrefs": [
+                  "https://www.bsc-heidelberg.de/aktiv-beim-bsc/schnuppertraining-einsteigerkurse.html",
+                  "https://www.tsv-jahn-freising.de/abteilungen/bogenschiessen/fragen-und-antworten/",
+                  "https://www.bsc-karlsruhe.de/einsteiger-faq/"
+                ],
+                "original_policy": "INTERNAL_RELATIVE_ONLY"
+              }
+            },
+            {
+              "rule_id": "links.further_information_position",
+              "status": "PASS",
+              "evidence": {
+                "further_information_has_visible_link": true
+              }
+            },
+            {
+              "rule_id": "links.distributed_across_blocks",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.runtime_roles_bound",
+              "status": "FAIL",
+              "evidence": {
+                "assigned_link_roles": []
+              }
+            },
+            {
+              "rule_id": "links.not_clustered_at_end",
+              "status": "PASS",
+              "evidence": {
+                "actual_sections_with_links": [
+                  1,
+                  6
+                ]
+              }
+            },
+            {
+              "rule_id": "table.presence_policy",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.minimum_rows",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.structure",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "conclusion.minimum_paragraphs",
+              "status": "PASS",
+              "evidence": {
+                "actual_paragraphs": 1
+              }
+            },
+            {
+              "rule_id": "wordpress.semantic_category_binding",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "wordpress.rendered_h1_integrity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "WORDPRESS_VERIFY"
+              }
+            },
+            {
+              "rule_id": "wordpress.rendered_duplicate_heading_integrity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "WORDPRESS_VERIFY"
+              }
+            },
+            {
+              "rule_id": "wordpress.rendered_adjacent_heading_integrity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "WORDPRESS_VERIFY"
+              }
+            },
+            {
+              "rule_id": "integrity.content_validator_contract_supported",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.article_type_definition_bound",
+              "status": "PASS",
+              "evidence": {
+                "original_type": "FAQ",
+                "exact_hobby_type_book_authorized": true
+              }
+            },
+            {
+              "rule_id": "integrity.article_content_hash_bound",
+              "status": "PASS",
+              "evidence": {
+                "html_sha256": "5a854890389a9bc4abfc3db2d941a6c91f08e4e4cba26b00170a9b06845ff2be"
+              }
+            },
+            {
+              "rule_id": "integrity.section_requirements_present",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.section_requirements_hash",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.canonical_validation_binding",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.wave2_contract",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.quality_binding_present",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.quality_binding_hash",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.internal_marker_bound",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.link_registry_hash",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.language_delta_evidence",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.language_evidence",
+              "status": "PASS",
+              "evidence": {
+                "real_language_owner_receipt_matches_current_html": true
+              }
+            },
+            {
+              "rule_id": "integrity.known_error_contract",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.rendered_evidence_class",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "WORDPRESS_VERIFY"
+              }
+            },
+            {
+              "rule_id": "meta.ppm104_parity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "catalog_guard",
+                "stage": "SYSTEM_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "intro.orientation_sentence",
+              "status": "FAIL",
+              "evidence": {
+                "first_sentence_word_count": 5,
+                "original_title_subject_overlap": [
+                  "bogenschießen"
+                ]
+              }
+            },
+            {
+              "rule_id": "table.optional_decision_documented",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "intro.preferred_total_words",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "conclusion.no_padding_target",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            }
+          ]
+        },
+        "authoring_approved": false,
+        "actual_checks_executed_here": 55,
+        "failed_rule_ids": [
+          "links.required_roles",
+          "structure.required_lists",
+          "structure.list_minimum_items",
+          "links.section_placement",
+          "links.relative_internal_only",
+          "links.runtime_roles_bound",
+          "intro.orientation_sentence"
+        ],
+        "pending_hard_rule_ids": [
+          "facts.trace_required",
+          "facts.trace_required_blocks",
+          "heading.grammatical_variety",
+          "heading.keyword_staccato_forbidden",
+          "heading.natural_concrete_section_language",
+          "heading.target_phrase_control",
+          "structure.duplicate_block_names_forbidden",
+          "structure.required_blocks",
+          "surface.non_template_language",
+          "surface.repetition_forbidden",
+          "table.canonical_classes",
+          "table.compact_cells",
+          "table.compact_labels",
+          "table.post_summary_policy",
+          "table.value_required_if_present",
+          "type.metadata_schema",
+          "endstempel.signature",
+          "pserc.final_integrity",
+          "wordpress.final_verify",
+          "baseline.external_gate_hash_binding",
+          "table.rule_active",
+          "isolation.no_legacy_runtime_dependency",
+          "structure.topic_specific_special_logic_forbidden",
+          "structure.required_blocks_nonempty",
+          "structure.section_ids_unique",
+          "structure.section_order",
+          "heading.intent_binding",
+          "heading.semantic_duplicate_forbidden",
+          "surface.intro_similarity",
+          "facts.visible_unit_fact_refs",
+          "facts.referenced_fact_verified",
+          "facts.referenced_fact_type_allowed",
+          "facts.fact_pack_coverage",
+          "facts.trace_lexical_support",
+          "facts.runtime_fact_allowlist",
+          "links.bound_pairs_exact",
+          "links.registry_active",
+          "links.distributed_across_blocks",
+          "table.presence_policy",
+          "table.minimum_rows",
+          "table.structure",
+          "wordpress.semantic_category_binding",
+          "wordpress.rendered_h1_integrity",
+          "wordpress.rendered_duplicate_heading_integrity",
+          "wordpress.rendered_adjacent_heading_integrity",
+          "integrity.content_validator_contract_supported",
+          "integrity.section_requirements_present",
+          "integrity.section_requirements_hash",
+          "integrity.canonical_validation_binding",
+          "integrity.wave2_contract",
+          "integrity.quality_binding_present",
+          "integrity.quality_binding_hash",
+          "integrity.internal_marker_bound",
+          "integrity.link_registry_hash",
+          "integrity.language_delta_evidence",
+          "integrity.known_error_contract",
+          "integrity.rendered_evidence_class",
+          "meta.ppm104_parity",
+          "table.optional_decision_documented"
+        ]
+      },
+      {
+        "article_id": "article:3330932ffcc7b7476ce744bf",
+        "plan_slot": "8d8585074b8334512fbe7070a4f4c46aaf5fc61cc7b9ffb448a064b1205403a6",
+        "html_sha256": "0f005fdaea5e7ca7e8f8926d8382337281d52c8e5ddaaa6382030b42ada9568c",
+        "research": {
+          "status": "NOT_EXECUTED",
+          "reason": "FROZEN_SOURCE_SEMANTICS_APPROVED_FULL_FACT_PACK_NOT_CERTIFIED",
+          "article_html_sha256": "0f005fdaea5e7ca7e8f8926d8382337281d52c8e5ddaaa6382030b42ada9568c",
+          "sources_verified": false,
+          "claims_traced": false
+        },
+        "language": {
+          "status": "PASS",
+          "engine": "LanguageTool 6.8",
+          "jar_sha256": "2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8",
+          "unresolved_findings": 0,
+          "article_html_sha256": "0f005fdaea5e7ca7e8f8926d8382337281d52c8e5ddaaa6382030b42ada9568c"
+        },
+        "rules": {
+          "status": "FAIL_CLOSED_OWNER_REPAIRS_REQUIRED",
+          "article_html_sha256": "0f005fdaea5e7ca7e8f8926d8382337281d52c8e5ddaaa6382030b42ada9568c",
+          "results": [
+            {
+              "rule_id": "lt68.language_zero_unresolved",
+              "status": "PASS",
+              "evidence": {
+                "engine": "LanguageTool 6.8",
+                "html_sha256": "0f005fdaea5e7ca7e8f8926d8382337281d52c8e5ddaaa6382030b42ada9568c",
+                "findings": 0
+              }
+            },
+            {
+              "rule_id": "conclusion.hard_limits",
+              "status": "PASS",
+              "evidence": {
+                "conclusion_paragraphs": 1,
+                "conclusion_words": 79
+              }
+            },
+            {
+              "rule_id": "conclusion.type_minimum_ratio",
+              "status": "PASS",
+              "evidence": {
+                "actual_ratio": 0.0898,
+                "original_type_minimum": 0.08
+              }
+            },
+            {
+              "rule_id": "facts.conclusion_no_new_untraced_facts",
+              "status": "PASS",
+              "evidence": {
+                "same_original_source_owner_reviewed_conclusion": true
+              }
+            },
+            {
+              "rule_id": "facts.trace_binding",
+              "status": "PASS",
+              "evidence": {
+                "actual_source_trace_spans": 6
+              }
+            },
+            {
+              "rule_id": "facts.trace_required",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.trace_required_blocks",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.duplicate_normalized_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "heading_count": 6
+              }
+            },
+            {
+              "rule_id": "heading.grammatical_variety",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.hard_length",
+              "status": "PASS",
+              "evidence": {
+                "headings": [
+                  "Wie läuft eine 3D-Bogenrunde ab?",
+                  "Welche Sicherheitsregeln sind besonders wichtig?",
+                  "Woran erkennst du gültige Turnierregeln?",
+                  "Was solltest du vor deiner ersten 3D-Runde klären?",
+                  "Fazit",
+                  "Weiterführende Informationen"
+                ],
+                "hard_character_max": 65
+              }
+            },
+            {
+              "rule_id": "heading.keyword_staccato_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.natural_concrete_section_language",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.phrase_family_repetition_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "heading_first_words": [
+                  "wie",
+                  "welche",
+                  "woran",
+                  "was"
+                ]
+              }
+            },
+            {
+              "rule_id": "heading.target_phrase_control",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.required_roles",
+              "status": "FAIL",
+              "evidence": {
+                "roles_found": [],
+                "required": [
+                  "parent_category",
+                  "semantic_related",
+                  "further_information"
+                ]
+              }
+            },
+            {
+              "rule_id": "links.visible_exact",
+              "status": "PASS",
+              "evidence": {
+                "visible_links": 3,
+                "required": 3
+              }
+            },
+            {
+              "rule_id": "structure.duplicate_block_names_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.required_blocks",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.required_lists",
+              "status": "FAIL",
+              "evidence": {
+                "has_actual_list": false
+              }
+            },
+            {
+              "rule_id": "surface.non_template_language",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "surface.repetition_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.canonical_classes",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.compact_cells",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.compact_labels",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.post_summary_policy",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.required_for_comparison",
+              "status": "PASS",
+              "evidence": {
+                "original_type": "FAQ",
+                "table_count": 0
+              }
+            },
+            {
+              "rule_id": "table.value_required_if_present",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "title.colon_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "title": "Welche Regeln gelten beim 3D-Bogenschießen?"
+              }
+            },
+            {
+              "rule_id": "title.keyword_required",
+              "status": "PASS",
+              "evidence": {
+                "original_target_keyword": "3d bogenschießen regeln",
+                "significant_target_tokens_in_original_title": [
+                  "3d",
+                  "bogenschießen",
+                  "regeln"
+                ]
+              }
+            },
+            {
+              "rule_id": "type.metadata_schema",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "type.question_mark_policy",
+              "status": "PASS",
+              "evidence": {
+                "article_type": "FAQ",
+                "title": "Welche Regeln gelten beim 3D-Bogenschießen?"
+              }
+            },
+            {
+              "rule_id": "words.further_information_maximum",
+              "status": "PASS",
+              "evidence": {
+                "further_information_words": 20
+              }
+            },
+            {
+              "rule_id": "words.hard_total_range",
+              "status": "PASS",
+              "evidence": {
+                "words": 880,
+                "min": 750,
+                "max": 900
+              }
+            },
+            {
+              "rule_id": "words.main_text_minimum_ratio",
+              "status": "PASS",
+              "evidence": {
+                "normal_sections_total_words": 699,
+                "article_words": 880
+              }
+            },
+            {
+              "rule_id": "words.section_balance_ratio",
+              "status": "PASS",
+              "evidence": {
+                "normal_section_words": [
+                  159,
+                  174,
+                  148,
+                  218
+                ],
+                "max_ratio": 1.5
+              }
+            },
+            {
+              "rule_id": "words.section_range",
+              "status": "PASS",
+              "evidence": {
+                "normal_section_words": [
+                  159,
+                  174,
+                  148,
+                  218
+                ],
+                "min": 100,
+                "max": 220
+              }
+            },
+            {
+              "rule_id": "words.word_budget_exclusions",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "conclusion.target_ratio",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "heading.preferred_words",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "words.preferred_total_range",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "writer.safety_targets",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "endstempel.signature",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "endstempel_adapter",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "pserc.final_integrity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "pserc_adapter",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "wordpress.final_verify",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "publish.allowed",
+              "status": "PASS",
+              "evidence": {
+                "automatic_publication": false
+              }
+            },
+            {
+              "rule_id": "baseline.external_gate_hash_binding",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "baseline_guard",
+                "stage": "BASELINE_BOOTSTRAP"
+              }
+            },
+            {
+              "rule_id": "meta.catalog_coverage_fail_closed",
+              "status": "PASS",
+              "evidence": {
+                "original_rule_count": 121,
+                "executed_checks_are_not_faked": true
+              }
+            },
+            {
+              "rule_id": "meta.catalog_owner_binding",
+              "status": "PASS",
+              "evidence": {
+                "bound_original_rule_owners": 15
+              }
+            },
+            {
+              "rule_id": "table.rule_active",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "catalog_guard",
+                "stage": "CATALOG_BOOTSTRAP"
+              }
+            },
+            {
+              "rule_id": "isolation.no_legacy_runtime_dependency",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "isolation_guard",
+                "stage": "ISOLATION_BOOTSTRAP"
+              }
+            },
+            {
+              "rule_id": "structure.topic_specific_special_logic_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.body_h1_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "h1_count": 0
+              }
+            },
+            {
+              "rule_id": "structure.title_not_repeated_in_body",
+              "status": "PASS",
+              "evidence": {
+                "original_title": "Welche Regeln gelten beim 3D-Bogenschießen?"
+              }
+            },
+            {
+              "rule_id": "structure.visible_test_marker_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "visible_test_marker": false
+              }
+            },
+            {
+              "rule_id": "structure.machine_status_word_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "forbidden_status_words": []
+              }
+            },
+            {
+              "rule_id": "structure.paragraph_floor",
+              "status": "PASS",
+              "evidence": {
+                "paragraphs": 17
+              }
+            },
+            {
+              "rule_id": "structure.h2_floor",
+              "status": "PASS",
+              "evidence": {
+                "normal_h2": 4
+              }
+            },
+            {
+              "rule_id": "structure.required_blocks_nonempty",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.section_ids_unique",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.section_order",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.section_h2_exact_one",
+              "status": "PASS",
+              "evidence": {
+                "h2_count": 6
+              }
+            },
+            {
+              "rule_id": "structure.section_paragraph_required",
+              "status": "PASS",
+              "evidence": {
+                "h2_count": 6
+              }
+            },
+            {
+              "rule_id": "structure.list_minimum_items",
+              "status": "FAIL",
+              "evidence": {
+                "list_items": 0
+              }
+            },
+            {
+              "rule_id": "structure.intro_first",
+              "status": "PASS",
+              "evidence": {
+                "first_element_is_paragraph": true
+              }
+            },
+            {
+              "rule_id": "structure.intro_structure",
+              "status": "PASS",
+              "evidence": {
+                "intro_words": 56
+              }
+            },
+            {
+              "rule_id": "structure.adjacent_headings_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "adjacent_headings": false
+              }
+            },
+            {
+              "rule_id": "structure.faq_direct_answer",
+              "status": "PASS",
+              "evidence": {
+                "intro_words": 56,
+                "original_type": "FAQ"
+              }
+            },
+            {
+              "rule_id": "structure.text_between_headings_minimum",
+              "status": "PASS",
+              "evidence": {
+                "normal_section_words": [
+                  159,
+                  174,
+                  148,
+                  218
+                ]
+              }
+            },
+            {
+              "rule_id": "structure.html_balanced",
+              "status": "PASS",
+              "evidence": {
+                "invalid_nesting": false,
+                "unclosed": []
+              }
+            },
+            {
+              "rule_id": "heading.intent_binding",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.semantic_duplicate_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "surface.known_regression_patterns_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "regression_phrase_count": 0
+              }
+            },
+            {
+              "rule_id": "surface.known_unnatural_language_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "unnatural_phrase_count": 0
+              }
+            },
+            {
+              "rule_id": "surface.duplicate_sentence_ratio",
+              "status": "PASS",
+              "evidence": {
+                "sentences": 73,
+                "exact_duplicates": 0
+              }
+            },
+            {
+              "rule_id": "surface.intro_similarity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.real_source_trace",
+              "status": "PASS",
+              "evidence": {
+                "current_article_semantic_owner_verified": true,
+                "trace_spans": 6
+              }
+            },
+            {
+              "rule_id": "facts.source_label_option_match",
+              "status": "PASS",
+              "evidence": {
+                "source_owner_labels_verified_against_current_HTML": true
+              }
+            },
+            {
+              "rule_id": "facts.visible_unit_fact_refs",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.referenced_fact_exists",
+              "status": "PASS",
+              "evidence": {
+                "source_owner_fact_count": 6,
+                "actual_span_fact_count": 6
+              }
+            },
+            {
+              "rule_id": "facts.referenced_fact_verified",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.referenced_fact_type_allowed",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.numeric_claim_supported",
+              "status": "PASS",
+              "evidence": {
+                "same_original_semantic_source_review": true,
+                "scope": "FROZEN_SOURCE_EVIDENCE_NOT_NEW_FRESHNESS"
+              }
+            },
+            {
+              "rule_id": "facts.fact_pack_coverage",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.trace_lexical_support",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.runtime_fact_allowlist",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.bound_pairs_exact",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.registry_active",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.section_placement",
+              "status": "FAIL",
+              "evidence": {
+                "further_information_role_link_in_section": false
+              }
+            },
+            {
+              "rule_id": "links.relative_internal_only",
+              "status": "FAIL",
+              "evidence": {
+                "hrefs": [
+                  "https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d",
+                  "https://www.dfbv.de/",
+                  "https://www.dsb.de/der-verband/ueber-uns/statuten/sportordnung-national/tk-bogen"
+                ],
+                "original_policy": "INTERNAL_RELATIVE_ONLY"
+              }
+            },
+            {
+              "rule_id": "links.further_information_position",
+              "status": "PASS",
+              "evidence": {
+                "further_information_has_visible_link": true
+              }
+            },
+            {
+              "rule_id": "links.distributed_across_blocks",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.runtime_roles_bound",
+              "status": "FAIL",
+              "evidence": {
+                "assigned_link_roles": []
+              }
+            },
+            {
+              "rule_id": "links.not_clustered_at_end",
+              "status": "PASS",
+              "evidence": {
+                "actual_sections_with_links": [
+                  1,
+                  3,
+                  6
+                ]
+              }
+            },
+            {
+              "rule_id": "table.presence_policy",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.minimum_rows",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.structure",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "conclusion.minimum_paragraphs",
+              "status": "PASS",
+              "evidence": {
+                "actual_paragraphs": 1
+              }
+            },
+            {
+              "rule_id": "wordpress.semantic_category_binding",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "wordpress.rendered_h1_integrity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "WORDPRESS_VERIFY"
+              }
+            },
+            {
+              "rule_id": "wordpress.rendered_duplicate_heading_integrity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "WORDPRESS_VERIFY"
+              }
+            },
+            {
+              "rule_id": "wordpress.rendered_adjacent_heading_integrity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "WORDPRESS_VERIFY"
+              }
+            },
+            {
+              "rule_id": "integrity.content_validator_contract_supported",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.article_type_definition_bound",
+              "status": "PASS",
+              "evidence": {
+                "original_type": "FAQ",
+                "exact_hobby_type_book_authorized": true
+              }
+            },
+            {
+              "rule_id": "integrity.article_content_hash_bound",
+              "status": "PASS",
+              "evidence": {
+                "html_sha256": "0f005fdaea5e7ca7e8f8926d8382337281d52c8e5ddaaa6382030b42ada9568c"
+              }
+            },
+            {
+              "rule_id": "integrity.section_requirements_present",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.section_requirements_hash",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.canonical_validation_binding",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.wave2_contract",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.quality_binding_present",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.quality_binding_hash",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.internal_marker_bound",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.link_registry_hash",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.language_delta_evidence",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.language_evidence",
+              "status": "PASS",
+              "evidence": {
+                "real_language_owner_receipt_matches_current_html": true
+              }
+            },
+            {
+              "rule_id": "integrity.known_error_contract",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.rendered_evidence_class",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "WORDPRESS_VERIFY"
+              }
+            },
+            {
+              "rule_id": "meta.ppm104_parity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "catalog_guard",
+                "stage": "SYSTEM_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "intro.orientation_sentence",
+              "status": "PASS",
+              "evidence": {
+                "first_sentence_word_count": 9,
+                "original_title_subject_overlap": [
+                  "3d",
+                  "beim",
+                  "bogenschießen",
+                  "gelten"
+                ]
+              }
+            },
+            {
+              "rule_id": "table.optional_decision_documented",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "intro.preferred_total_words",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "conclusion.no_padding_target",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            }
+          ]
+        },
+        "authoring_approved": false,
+        "actual_checks_executed_here": 55,
+        "failed_rule_ids": [
+          "links.required_roles",
+          "structure.required_lists",
+          "structure.list_minimum_items",
+          "links.section_placement",
+          "links.relative_internal_only",
+          "links.runtime_roles_bound"
+        ],
+        "pending_hard_rule_ids": [
+          "facts.trace_required",
+          "facts.trace_required_blocks",
+          "heading.grammatical_variety",
+          "heading.keyword_staccato_forbidden",
+          "heading.natural_concrete_section_language",
+          "heading.target_phrase_control",
+          "structure.duplicate_block_names_forbidden",
+          "structure.required_blocks",
+          "surface.non_template_language",
+          "surface.repetition_forbidden",
+          "table.canonical_classes",
+          "table.compact_cells",
+          "table.compact_labels",
+          "table.post_summary_policy",
+          "table.value_required_if_present",
+          "type.metadata_schema",
+          "endstempel.signature",
+          "pserc.final_integrity",
+          "wordpress.final_verify",
+          "baseline.external_gate_hash_binding",
+          "table.rule_active",
+          "isolation.no_legacy_runtime_dependency",
+          "structure.topic_specific_special_logic_forbidden",
+          "structure.required_blocks_nonempty",
+          "structure.section_ids_unique",
+          "structure.section_order",
+          "heading.intent_binding",
+          "heading.semantic_duplicate_forbidden",
+          "surface.intro_similarity",
+          "facts.visible_unit_fact_refs",
+          "facts.referenced_fact_verified",
+          "facts.referenced_fact_type_allowed",
+          "facts.fact_pack_coverage",
+          "facts.trace_lexical_support",
+          "facts.runtime_fact_allowlist",
+          "links.bound_pairs_exact",
+          "links.registry_active",
+          "links.distributed_across_blocks",
+          "table.presence_policy",
+          "table.minimum_rows",
+          "table.structure",
+          "wordpress.semantic_category_binding",
+          "wordpress.rendered_h1_integrity",
+          "wordpress.rendered_duplicate_heading_integrity",
+          "wordpress.rendered_adjacent_heading_integrity",
+          "integrity.content_validator_contract_supported",
+          "integrity.section_requirements_present",
+          "integrity.section_requirements_hash",
+          "integrity.canonical_validation_binding",
+          "integrity.wave2_contract",
+          "integrity.quality_binding_present",
+          "integrity.quality_binding_hash",
+          "integrity.internal_marker_bound",
+          "integrity.link_registry_hash",
+          "integrity.language_delta_evidence",
+          "integrity.known_error_contract",
+          "integrity.rendered_evidence_class",
+          "meta.ppm104_parity",
+          "table.optional_decision_documented"
+        ]
+      },
+      {
+        "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+        "plan_slot": "c20d7d3014eeffabfc84a02b2cd2f69b708d226c9ea5aa8a4bad17b158506b05",
+        "html_sha256": "0549f35bec9fc89d27d5d5fe2c7422fffc009155b460d6db1666022f77ce8c42",
+        "research": {
+          "status": "NOT_EXECUTED",
+          "reason": "FROZEN_SOURCE_SEMANTICS_APPROVED_FULL_FACT_PACK_NOT_CERTIFIED",
+          "article_html_sha256": "0549f35bec9fc89d27d5d5fe2c7422fffc009155b460d6db1666022f77ce8c42",
+          "sources_verified": false,
+          "claims_traced": false
+        },
+        "language": {
+          "status": "PASS",
+          "engine": "LanguageTool 6.8",
+          "jar_sha256": "2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8",
+          "unresolved_findings": 0,
+          "article_html_sha256": "0549f35bec9fc89d27d5d5fe2c7422fffc009155b460d6db1666022f77ce8c42"
+        },
+        "rules": {
+          "status": "FAIL_CLOSED_OWNER_REPAIRS_REQUIRED",
+          "article_html_sha256": "0549f35bec9fc89d27d5d5fe2c7422fffc009155b460d6db1666022f77ce8c42",
+          "results": [
+            {
+              "rule_id": "lt68.language_zero_unresolved",
+              "status": "PASS",
+              "evidence": {
+                "engine": "LanguageTool 6.8",
+                "html_sha256": "0549f35bec9fc89d27d5d5fe2c7422fffc009155b460d6db1666022f77ce8c42",
+                "findings": 0
+              }
+            },
+            {
+              "rule_id": "conclusion.hard_limits",
+              "status": "PASS",
+              "evidence": {
+                "conclusion_paragraphs": 1,
+                "conclusion_words": 76
+              }
+            },
+            {
+              "rule_id": "conclusion.type_minimum_ratio",
+              "status": "PASS",
+              "evidence": {
+                "actual_ratio": 0.0853,
+                "original_type_minimum": 0.08
+              }
+            },
+            {
+              "rule_id": "facts.conclusion_no_new_untraced_facts",
+              "status": "PASS",
+              "evidence": {
+                "same_original_source_owner_reviewed_conclusion": true
+              }
+            },
+            {
+              "rule_id": "facts.trace_binding",
+              "status": "PASS",
+              "evidence": {
+                "actual_source_trace_spans": 4
+              }
+            },
+            {
+              "rule_id": "facts.trace_required",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.trace_required_blocks",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.duplicate_normalized_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "heading_count": 6
+              }
+            },
+            {
+              "rule_id": "heading.grammatical_variety",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.hard_length",
+              "status": "PASS",
+              "evidence": {
+                "headings": [
+                  "Wo kannst du nach einem 3D-Parcours suchen?",
+                  "Welche Fragen solltest du vor dem Besuch klären?",
+                  "Wie bereitest du deine erste Runde vor?",
+                  "Wie vergleichst du mehrere mögliche Parcours?",
+                  "Fazit",
+                  "Weiterführende Informationen"
+                ],
+                "hard_character_max": 65
+              }
+            },
+            {
+              "rule_id": "heading.keyword_staccato_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.natural_concrete_section_language",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.phrase_family_repetition_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "heading_first_words": [
+                  "wo",
+                  "welche",
+                  "wie",
+                  "wie"
+                ]
+              }
+            },
+            {
+              "rule_id": "heading.target_phrase_control",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.required_roles",
+              "status": "FAIL",
+              "evidence": {
+                "roles_found": [],
+                "required": [
+                  "parent_category",
+                  "semantic_related",
+                  "further_information"
+                ]
+              }
+            },
+            {
+              "rule_id": "links.visible_exact",
+              "status": "PASS",
+              "evidence": {
+                "visible_links": 3,
+                "required": 3
+              }
+            },
+            {
+              "rule_id": "structure.duplicate_block_names_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.required_blocks",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.required_lists",
+              "status": "FAIL",
+              "evidence": {
+                "has_actual_list": false
+              }
+            },
+            {
+              "rule_id": "surface.non_template_language",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "surface.repetition_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.canonical_classes",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.compact_cells",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.compact_labels",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.post_summary_policy",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.required_for_comparison",
+              "status": "PASS",
+              "evidence": {
+                "original_type": "FAQ",
+                "table_count": 0
+              }
+            },
+            {
+              "rule_id": "table.value_required_if_present",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "title.colon_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "title": "Wie finde ich einen 3D-Bogenschießen-Parcours?"
+              }
+            },
+            {
+              "rule_id": "title.keyword_required",
+              "status": "PASS",
+              "evidence": {
+                "original_target_keyword": "3d-bogenschießen parcours",
+                "significant_target_tokens_in_original_title": [
+                  "3d",
+                  "bogenschießen",
+                  "parcours"
+                ]
+              }
+            },
+            {
+              "rule_id": "type.metadata_schema",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "type.question_mark_policy",
+              "status": "PASS",
+              "evidence": {
+                "article_type": "FAQ",
+                "title": "Wie finde ich einen 3D-Bogenschießen-Parcours?"
+              }
+            },
+            {
+              "rule_id": "words.further_information_maximum",
+              "status": "PASS",
+              "evidence": {
+                "further_information_words": 22
+              }
+            },
+            {
+              "rule_id": "words.hard_total_range",
+              "status": "PASS",
+              "evidence": {
+                "words": 891,
+                "min": 750,
+                "max": 900
+              }
+            },
+            {
+              "rule_id": "words.main_text_minimum_ratio",
+              "status": "PASS",
+              "evidence": {
+                "normal_sections_total_words": 703,
+                "article_words": 891
+              }
+            },
+            {
+              "rule_id": "words.section_balance_ratio",
+              "status": "PASS",
+              "evidence": {
+                "normal_section_words": [
+                  167,
+                  178,
+                  153,
+                  205
+                ],
+                "max_ratio": 1.5
+              }
+            },
+            {
+              "rule_id": "words.section_range",
+              "status": "PASS",
+              "evidence": {
+                "normal_section_words": [
+                  167,
+                  178,
+                  153,
+                  205
+                ],
+                "min": 100,
+                "max": 220
+              }
+            },
+            {
+              "rule_id": "words.word_budget_exclusions",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "conclusion.target_ratio",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "heading.preferred_words",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "words.preferred_total_range",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "writer.safety_targets",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "endstempel.signature",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "endstempel_adapter",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "pserc.final_integrity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "pserc_adapter",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "wordpress.final_verify",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "publish.allowed",
+              "status": "PASS",
+              "evidence": {
+                "automatic_publication": false
+              }
+            },
+            {
+              "rule_id": "baseline.external_gate_hash_binding",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "baseline_guard",
+                "stage": "BASELINE_BOOTSTRAP"
+              }
+            },
+            {
+              "rule_id": "meta.catalog_coverage_fail_closed",
+              "status": "PASS",
+              "evidence": {
+                "original_rule_count": 121,
+                "executed_checks_are_not_faked": true
+              }
+            },
+            {
+              "rule_id": "meta.catalog_owner_binding",
+              "status": "PASS",
+              "evidence": {
+                "bound_original_rule_owners": 15
+              }
+            },
+            {
+              "rule_id": "table.rule_active",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "catalog_guard",
+                "stage": "CATALOG_BOOTSTRAP"
+              }
+            },
+            {
+              "rule_id": "isolation.no_legacy_runtime_dependency",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "isolation_guard",
+                "stage": "ISOLATION_BOOTSTRAP"
+              }
+            },
+            {
+              "rule_id": "structure.topic_specific_special_logic_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.body_h1_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "h1_count": 0
+              }
+            },
+            {
+              "rule_id": "structure.title_not_repeated_in_body",
+              "status": "PASS",
+              "evidence": {
+                "original_title": "Wie finde ich einen 3D-Bogenschießen-Parcours?"
+              }
+            },
+            {
+              "rule_id": "structure.visible_test_marker_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "visible_test_marker": false
+              }
+            },
+            {
+              "rule_id": "structure.machine_status_word_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "forbidden_status_words": []
+              }
+            },
+            {
+              "rule_id": "structure.paragraph_floor",
+              "status": "PASS",
+              "evidence": {
+                "paragraphs": 17
+              }
+            },
+            {
+              "rule_id": "structure.h2_floor",
+              "status": "PASS",
+              "evidence": {
+                "normal_h2": 4
+              }
+            },
+            {
+              "rule_id": "structure.required_blocks_nonempty",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.section_ids_unique",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.section_order",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "structure.section_h2_exact_one",
+              "status": "PASS",
+              "evidence": {
+                "h2_count": 6
+              }
+            },
+            {
+              "rule_id": "structure.section_paragraph_required",
+              "status": "PASS",
+              "evidence": {
+                "h2_count": 6
+              }
+            },
+            {
+              "rule_id": "structure.list_minimum_items",
+              "status": "FAIL",
+              "evidence": {
+                "list_items": 0
+              }
+            },
+            {
+              "rule_id": "structure.intro_first",
+              "status": "PASS",
+              "evidence": {
+                "first_element_is_paragraph": true
+              }
+            },
+            {
+              "rule_id": "structure.intro_structure",
+              "status": "PASS",
+              "evidence": {
+                "intro_words": 59
+              }
+            },
+            {
+              "rule_id": "structure.adjacent_headings_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "adjacent_headings": false
+              }
+            },
+            {
+              "rule_id": "structure.faq_direct_answer",
+              "status": "PASS",
+              "evidence": {
+                "intro_words": 59,
+                "original_type": "FAQ"
+              }
+            },
+            {
+              "rule_id": "structure.text_between_headings_minimum",
+              "status": "PASS",
+              "evidence": {
+                "normal_section_words": [
+                  167,
+                  178,
+                  153,
+                  205
+                ]
+              }
+            },
+            {
+              "rule_id": "structure.html_balanced",
+              "status": "PASS",
+              "evidence": {
+                "invalid_nesting": false,
+                "unclosed": []
+              }
+            },
+            {
+              "rule_id": "heading.intent_binding",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "heading.semantic_duplicate_forbidden",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "surface.known_regression_patterns_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "regression_phrase_count": 0
+              }
+            },
+            {
+              "rule_id": "surface.known_unnatural_language_forbidden",
+              "status": "PASS",
+              "evidence": {
+                "unnatural_phrase_count": 0
+              }
+            },
+            {
+              "rule_id": "surface.duplicate_sentence_ratio",
+              "status": "PASS",
+              "evidence": {
+                "sentences": 72,
+                "exact_duplicates": 0
+              }
+            },
+            {
+              "rule_id": "surface.intro_similarity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "editorial_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.real_source_trace",
+              "status": "PASS",
+              "evidence": {
+                "current_article_semantic_owner_verified": true,
+                "trace_spans": 4
+              }
+            },
+            {
+              "rule_id": "facts.source_label_option_match",
+              "status": "PASS",
+              "evidence": {
+                "source_owner_labels_verified_against_current_HTML": true
+              }
+            },
+            {
+              "rule_id": "facts.visible_unit_fact_refs",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.referenced_fact_exists",
+              "status": "PASS",
+              "evidence": {
+                "source_owner_fact_count": 4,
+                "actual_span_fact_count": 4
+              }
+            },
+            {
+              "rule_id": "facts.referenced_fact_verified",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.referenced_fact_type_allowed",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.numeric_claim_supported",
+              "status": "PASS",
+              "evidence": {
+                "same_original_semantic_source_review": true,
+                "scope": "FROZEN_SOURCE_EVIDENCE_NOT_NEW_FRESHNESS"
+              }
+            },
+            {
+              "rule_id": "facts.fact_pack_coverage",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.trace_lexical_support",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "facts.runtime_fact_allowlist",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "fact_trace_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.bound_pairs_exact",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.registry_active",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.section_placement",
+              "status": "FAIL",
+              "evidence": {
+                "further_information_role_link_in_section": false
+              }
+            },
+            {
+              "rule_id": "links.relative_internal_only",
+              "status": "FAIL",
+              "evidence": {
+                "hrefs": [
+                  "https://www.dsb.de/der-verband/vereinssuche",
+                  "https://www.dfbv.de/",
+                  "https://www.bsc-karlsruhe.de/einsteiger-faq/"
+                ],
+                "original_policy": "INTERNAL_RELATIVE_ONLY"
+              }
+            },
+            {
+              "rule_id": "links.further_information_position",
+              "status": "PASS",
+              "evidence": {
+                "further_information_has_visible_link": true
+              }
+            },
+            {
+              "rule_id": "links.distributed_across_blocks",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "links.runtime_roles_bound",
+              "status": "FAIL",
+              "evidence": {
+                "assigned_link_roles": []
+              }
+            },
+            {
+              "rule_id": "links.not_clustered_at_end",
+              "status": "PASS",
+              "evidence": {
+                "actual_sections_with_links": [
+                  1,
+                  6
+                ]
+              }
+            },
+            {
+              "rule_id": "table.presence_policy",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.minimum_rows",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "table.structure",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "conclusion.minimum_paragraphs",
+              "status": "PASS",
+              "evidence": {
+                "actual_paragraphs": 1
+              }
+            },
+            {
+              "rule_id": "wordpress.semantic_category_binding",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "structural_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "wordpress.rendered_h1_integrity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "WORDPRESS_VERIFY"
+              }
+            },
+            {
+              "rule_id": "wordpress.rendered_duplicate_heading_integrity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "WORDPRESS_VERIFY"
+              }
+            },
+            {
+              "rule_id": "wordpress.rendered_adjacent_heading_integrity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "WORDPRESS_VERIFY"
+              }
+            },
+            {
+              "rule_id": "integrity.content_validator_contract_supported",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.article_type_definition_bound",
+              "status": "PASS",
+              "evidence": {
+                "original_type": "FAQ",
+                "exact_hobby_type_book_authorized": true
+              }
+            },
+            {
+              "rule_id": "integrity.article_content_hash_bound",
+              "status": "PASS",
+              "evidence": {
+                "html_sha256": "0549f35bec9fc89d27d5d5fe2c7422fffc009155b460d6db1666022f77ce8c42"
+              }
+            },
+            {
+              "rule_id": "integrity.section_requirements_present",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.section_requirements_hash",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.canonical_validation_binding",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.wave2_contract",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.quality_binding_present",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.quality_binding_hash",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.internal_marker_bound",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.link_registry_hash",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.language_delta_evidence",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.language_evidence",
+              "status": "PASS",
+              "evidence": {
+                "real_language_owner_receipt_matches_current_html": true
+              }
+            },
+            {
+              "rule_id": "integrity.known_error_contract",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "integrity_guard",
+                "stage": "FINAL_INTEGRITY"
+              }
+            },
+            {
+              "rule_id": "integrity.rendered_evidence_class",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "wordpress_verify_adapter",
+                "stage": "WORDPRESS_VERIFY"
+              }
+            },
+            {
+              "rule_id": "meta.ppm104_parity",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "catalog_guard",
+                "stage": "SYSTEM_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "intro.orientation_sentence",
+              "status": "FAIL",
+              "evidence": {
+                "first_sentence_word_count": 14,
+                "original_title_subject_overlap": []
+              }
+            },
+            {
+              "rule_id": "table.optional_decision_documented",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "table_checker",
+                "stage": "WRITE_PREFLIGHT"
+              }
+            },
+            {
+              "rule_id": "intro.preferred_total_words",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            },
+            {
+              "rule_id": "conclusion.no_padding_target",
+              "status": "NOT_EXECUTED",
+              "evidence": {
+                "reason": "ORIGINAL_HOBBY_OWNER_CHECK_OR_LIVE_WP_READBACK_NOT_YET_EVIDENCED",
+                "original_owner": "writer_guidance",
+                "stage": "WRITE_GUIDANCE"
+              }
+            }
+          ]
+        },
+        "authoring_approved": false,
+        "actual_checks_executed_here": 55,
+        "failed_rule_ids": [
+          "links.required_roles",
+          "structure.required_lists",
+          "structure.list_minimum_items",
+          "links.section_placement",
+          "links.relative_internal_only",
+          "links.runtime_roles_bound",
+          "intro.orientation_sentence"
+        ],
+        "pending_hard_rule_ids": [
+          "facts.trace_required",
+          "facts.trace_required_blocks",
+          "heading.grammatical_variety",
+          "heading.keyword_staccato_forbidden",
+          "heading.natural_concrete_section_language",
+          "heading.target_phrase_control",
+          "structure.duplicate_block_names_forbidden",
+          "structure.required_blocks",
+          "surface.non_template_language",
+          "surface.repetition_forbidden",
+          "table.canonical_classes",
+          "table.compact_cells",
+          "table.compact_labels",
+          "table.post_summary_policy",
+          "table.value_required_if_present",
+          "type.metadata_schema",
+          "endstempel.signature",
+          "pserc.final_integrity",
+          "wordpress.final_verify",
+          "baseline.external_gate_hash_binding",
+          "table.rule_active",
+          "isolation.no_legacy_runtime_dependency",
+          "structure.topic_specific_special_logic_forbidden",
+          "structure.required_blocks_nonempty",
+          "structure.section_ids_unique",
+          "structure.section_order",
+          "heading.intent_binding",
+          "heading.semantic_duplicate_forbidden",
+          "surface.intro_similarity",
+          "facts.visible_unit_fact_refs",
+          "facts.referenced_fact_verified",
+          "facts.referenced_fact_type_allowed",
+          "facts.fact_pack_coverage",
+          "facts.trace_lexical_support",
+          "facts.runtime_fact_allowlist",
+          "links.bound_pairs_exact",
+          "links.registry_active",
+          "links.distributed_across_blocks",
+          "table.presence_policy",
+          "table.minimum_rows",
+          "table.structure",
+          "wordpress.semantic_category_binding",
+          "wordpress.rendered_h1_integrity",
+          "wordpress.rendered_duplicate_heading_integrity",
+          "wordpress.rendered_adjacent_heading_integrity",
+          "integrity.content_validator_contract_supported",
+          "integrity.section_requirements_present",
+          "integrity.section_requirements_hash",
+          "integrity.canonical_validation_binding",
+          "integrity.wave2_contract",
+          "integrity.quality_binding_present",
+          "integrity.quality_binding_hash",
+          "integrity.internal_marker_bound",
+          "integrity.link_registry_hash",
+          "integrity.language_delta_evidence",
+          "integrity.known_error_contract",
+          "integrity.rendered_evidence_class",
+          "meta.ppm104_parity",
+          "table.optional_decision_documented"
+        ]
+      }
     ],
-    [
-      "links.required_roles",
-      "structure.required_lists",
-      "structure.list_minimum_items",
-      "links.section_placement",
-      "links.relative_internal_only",
-      "links.runtime_roles_bound"
-    ],
-    [
-      "links.required_roles",
-      "structure.required_lists",
-      "structure.list_minimum_items",
-      "links.section_placement",
-      "links.relative_internal_only",
-      "links.runtime_roles_bound",
-      "intro.orientation_sentence"
-    ]
-  ],
-  "owner_repair_groups": [
+    "full_114_hard_pass": false,
+    "real_article_count": 3,
+    "original_hard_rule_total": 114,
+    "no_original_k0_runtime": true,
+    "no_hab_rule_checker_called": true,
+    "wordpress_import_created": false
+  },
+  "grouped_author_repairs": [
     {
       "original_rule_owner": "structural_checker",
       "findings": [
@@ -232,7 +3644,7 @@
       ]
     }
   ],
-  "original_missing_quality_owner_groups": [
+  "grouped_pending_quality_owners": [
     {
       "original_rule_owner": "fact_trace_checker",
       "missing_proofs": [
@@ -997,193 +4409,7 @@
       ]
     }
   ],
-  "remaining_hard_rule_ids_without_verifiable_qa": [
-    [
-      "facts.trace_required",
-      "facts.trace_required_blocks",
-      "heading.grammatical_variety",
-      "heading.keyword_staccato_forbidden",
-      "heading.natural_concrete_section_language",
-      "heading.target_phrase_control",
-      "structure.duplicate_block_names_forbidden",
-      "structure.required_blocks",
-      "surface.non_template_language",
-      "surface.repetition_forbidden",
-      "table.canonical_classes",
-      "table.compact_cells",
-      "table.compact_labels",
-      "table.post_summary_policy",
-      "table.value_required_if_present",
-      "type.metadata_schema",
-      "endstempel.signature",
-      "pserc.final_integrity",
-      "wordpress.final_verify",
-      "baseline.external_gate_hash_binding",
-      "table.rule_active",
-      "isolation.no_legacy_runtime_dependency",
-      "structure.topic_specific_special_logic_forbidden",
-      "structure.required_blocks_nonempty",
-      "structure.section_ids_unique",
-      "structure.section_order",
-      "heading.intent_binding",
-      "heading.semantic_duplicate_forbidden",
-      "surface.intro_similarity",
-      "facts.visible_unit_fact_refs",
-      "facts.referenced_fact_verified",
-      "facts.referenced_fact_type_allowed",
-      "facts.fact_pack_coverage",
-      "facts.trace_lexical_support",
-      "facts.runtime_fact_allowlist",
-      "links.bound_pairs_exact",
-      "links.registry_active",
-      "links.distributed_across_blocks",
-      "table.presence_policy",
-      "table.minimum_rows",
-      "table.structure",
-      "wordpress.semantic_category_binding",
-      "wordpress.rendered_h1_integrity",
-      "wordpress.rendered_duplicate_heading_integrity",
-      "wordpress.rendered_adjacent_heading_integrity",
-      "integrity.content_validator_contract_supported",
-      "integrity.section_requirements_present",
-      "integrity.section_requirements_hash",
-      "integrity.canonical_validation_binding",
-      "integrity.wave2_contract",
-      "integrity.quality_binding_present",
-      "integrity.quality_binding_hash",
-      "integrity.internal_marker_bound",
-      "integrity.link_registry_hash",
-      "integrity.language_delta_evidence",
-      "integrity.known_error_contract",
-      "integrity.rendered_evidence_class",
-      "meta.ppm104_parity",
-      "table.optional_decision_documented"
-    ],
-    [
-      "facts.trace_required",
-      "facts.trace_required_blocks",
-      "heading.grammatical_variety",
-      "heading.keyword_staccato_forbidden",
-      "heading.natural_concrete_section_language",
-      "heading.target_phrase_control",
-      "structure.duplicate_block_names_forbidden",
-      "structure.required_blocks",
-      "surface.non_template_language",
-      "surface.repetition_forbidden",
-      "table.canonical_classes",
-      "table.compact_cells",
-      "table.compact_labels",
-      "table.post_summary_policy",
-      "table.value_required_if_present",
-      "type.metadata_schema",
-      "endstempel.signature",
-      "pserc.final_integrity",
-      "wordpress.final_verify",
-      "baseline.external_gate_hash_binding",
-      "table.rule_active",
-      "isolation.no_legacy_runtime_dependency",
-      "structure.topic_specific_special_logic_forbidden",
-      "structure.required_blocks_nonempty",
-      "structure.section_ids_unique",
-      "structure.section_order",
-      "heading.intent_binding",
-      "heading.semantic_duplicate_forbidden",
-      "surface.intro_similarity",
-      "facts.visible_unit_fact_refs",
-      "facts.referenced_fact_verified",
-      "facts.referenced_fact_type_allowed",
-      "facts.fact_pack_coverage",
-      "facts.trace_lexical_support",
-      "facts.runtime_fact_allowlist",
-      "links.bound_pairs_exact",
-      "links.registry_active",
-      "links.distributed_across_blocks",
-      "table.presence_policy",
-      "table.minimum_rows",
-      "table.structure",
-      "wordpress.semantic_category_binding",
-      "wordpress.rendered_h1_integrity",
-      "wordpress.rendered_duplicate_heading_integrity",
-      "wordpress.rendered_adjacent_heading_integrity",
-      "integrity.content_validator_contract_supported",
-      "integrity.section_requirements_present",
-      "integrity.section_requirements_hash",
-      "integrity.canonical_validation_binding",
-      "integrity.wave2_contract",
-      "integrity.quality_binding_present",
-      "integrity.quality_binding_hash",
-      "integrity.internal_marker_bound",
-      "integrity.link_registry_hash",
-      "integrity.language_delta_evidence",
-      "integrity.known_error_contract",
-      "integrity.rendered_evidence_class",
-      "meta.ppm104_parity",
-      "table.optional_decision_documented"
-    ],
-    [
-      "facts.trace_required",
-      "facts.trace_required_blocks",
-      "heading.grammatical_variety",
-      "heading.keyword_staccato_forbidden",
-      "heading.natural_concrete_section_language",
-      "heading.target_phrase_control",
-      "structure.duplicate_block_names_forbidden",
-      "structure.required_blocks",
-      "surface.non_template_language",
-      "surface.repetition_forbidden",
-      "table.canonical_classes",
-      "table.compact_cells",
-      "table.compact_labels",
-      "table.post_summary_policy",
-      "table.value_required_if_present",
-      "type.metadata_schema",
-      "endstempel.signature",
-      "pserc.final_integrity",
-      "wordpress.final_verify",
-      "baseline.external_gate_hash_binding",
-      "table.rule_active",
-      "isolation.no_legacy_runtime_dependency",
-      "structure.topic_specific_special_logic_forbidden",
-      "structure.required_blocks_nonempty",
-      "structure.section_ids_unique",
-      "structure.section_order",
-      "heading.intent_binding",
-      "heading.semantic_duplicate_forbidden",
-      "surface.intro_similarity",
-      "facts.visible_unit_fact_refs",
-      "facts.referenced_fact_verified",
-      "facts.referenced_fact_type_allowed",
-      "facts.fact_pack_coverage",
-      "facts.trace_lexical_support",
-      "facts.runtime_fact_allowlist",
-      "links.bound_pairs_exact",
-      "links.registry_active",
-      "links.distributed_across_blocks",
-      "table.presence_policy",
-      "table.minimum_rows",
-      "table.structure",
-      "wordpress.semantic_category_binding",
-      "wordpress.rendered_h1_integrity",
-      "wordpress.rendered_duplicate_heading_integrity",
-      "wordpress.rendered_adjacent_heading_integrity",
-      "integrity.content_validator_contract_supported",
-      "integrity.section_requirements_present",
-      "integrity.section_requirements_hash",
-      "integrity.canonical_validation_binding",
-      "integrity.wave2_contract",
-      "integrity.quality_binding_present",
-      "integrity.quality_binding_hash",
-      "integrity.internal_marker_bound",
-      "integrity.link_registry_hash",
-      "integrity.language_delta_evidence",
-      "integrity.known_error_contract",
-      "integrity.rendered_evidence_class",
-      "meta.ppm104_parity",
-      "table.optional_decision_documented"
-    ]
-  ],
-  "one_original_owner_callback_grouped": true,
-  "quality_approved": false,
-  "wordpress_import_created": false,
+  "one_quality_owner_invocation": true,
+  "word_press_import_created": false,
   "publish_allowed": false
-}
+}\n

@@ -2,7 +2,7 @@
   "contract": "KMULTI_HOBBY_ORIGINAL_QUALITY_HANDOFF_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
-  "status": "LIVE_HOBBY_WAITING_ORIGINAL_QA_OWNER",
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
   "original_wordpress_articles": [
     {
       "article_id": "article:387ff7fd7e0dac85286fd337",
@@ -44,7 +44,771 @@
   "source_owner_evidence_verified": true,
   "original_full_quality_receipt": "kmulti_qa_evidence/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json",
   "existing_repair_author_receipt": "kmulti_author_repairs/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json",
-  "pending_existing_quality_owners": [],
+  "pending_existing_quality_owners": [
+    {
+      "original_rule_owner": "fact_trace_checker",
+      "missing_proofs": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "facts.trace_required"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "facts.trace_required_blocks"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "facts.visible_unit_fact_refs"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "facts.referenced_fact_verified"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "facts.referenced_fact_type_allowed"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "facts.fact_pack_coverage"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "facts.trace_lexical_support"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "facts.runtime_fact_allowlist"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "facts.trace_required"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "facts.trace_required_blocks"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "facts.visible_unit_fact_refs"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "facts.referenced_fact_verified"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "facts.referenced_fact_type_allowed"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "facts.fact_pack_coverage"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "facts.trace_lexical_support"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "facts.runtime_fact_allowlist"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "facts.trace_required"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "facts.trace_required_blocks"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "facts.visible_unit_fact_refs"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "facts.referenced_fact_verified"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "facts.referenced_fact_type_allowed"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "facts.fact_pack_coverage"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "facts.trace_lexical_support"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "facts.runtime_fact_allowlist"
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "missing_proofs": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "heading.grammatical_variety"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "heading.keyword_staccato_forbidden"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "heading.natural_concrete_section_language"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "heading.target_phrase_control"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "surface.non_template_language"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "surface.repetition_forbidden"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "heading.intent_binding"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "heading.semantic_duplicate_forbidden"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "surface.intro_similarity"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "heading.grammatical_variety"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "heading.keyword_staccato_forbidden"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "heading.natural_concrete_section_language"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "heading.target_phrase_control"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "surface.non_template_language"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "surface.repetition_forbidden"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "heading.intent_binding"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "heading.semantic_duplicate_forbidden"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "surface.intro_similarity"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "heading.grammatical_variety"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "heading.keyword_staccato_forbidden"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "heading.natural_concrete_section_language"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "heading.target_phrase_control"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "surface.non_template_language"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "surface.repetition_forbidden"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "heading.intent_binding"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "heading.semantic_duplicate_forbidden"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "surface.intro_similarity"
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "structural_checker",
+      "missing_proofs": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "structure.duplicate_block_names_forbidden"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "structure.required_blocks"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "type.metadata_schema"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "structure.topic_specific_special_logic_forbidden"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "structure.required_blocks_nonempty"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "structure.section_ids_unique"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "structure.section_order"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "links.bound_pairs_exact"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "links.registry_active"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "links.distributed_across_blocks"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "wordpress.semantic_category_binding"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "structure.duplicate_block_names_forbidden"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "structure.required_blocks"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "type.metadata_schema"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "structure.topic_specific_special_logic_forbidden"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "structure.required_blocks_nonempty"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "structure.section_ids_unique"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "structure.section_order"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "links.bound_pairs_exact"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "links.registry_active"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "links.distributed_across_blocks"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "wordpress.semantic_category_binding"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "structure.duplicate_block_names_forbidden"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "structure.required_blocks"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "type.metadata_schema"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "structure.topic_specific_special_logic_forbidden"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "structure.required_blocks_nonempty"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "structure.section_ids_unique"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "structure.section_order"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "links.bound_pairs_exact"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "links.registry_active"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "links.distributed_across_blocks"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "wordpress.semantic_category_binding"
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "table_checker",
+      "missing_proofs": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "table.canonical_classes"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "table.compact_cells"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "table.compact_labels"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "table.post_summary_policy"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "table.value_required_if_present"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "table.presence_policy"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "table.minimum_rows"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "table.structure"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "table.optional_decision_documented"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "table.canonical_classes"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "table.compact_cells"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "table.compact_labels"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "table.post_summary_policy"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "table.value_required_if_present"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "table.presence_policy"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "table.minimum_rows"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "table.structure"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "table.optional_decision_documented"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "table.canonical_classes"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "table.compact_cells"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "table.compact_labels"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "table.post_summary_policy"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "table.value_required_if_present"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "table.presence_policy"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "table.minimum_rows"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "table.structure"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "table.optional_decision_documented"
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "endstempel_adapter",
+      "missing_proofs": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "endstempel.signature"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "endstempel.signature"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "endstempel.signature"
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "pserc_adapter",
+      "missing_proofs": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "pserc.final_integrity"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "pserc.final_integrity"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "pserc.final_integrity"
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "wordpress_verify_adapter",
+      "missing_proofs": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "wordpress.final_verify"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "wordpress.rendered_h1_integrity"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "wordpress.rendered_duplicate_heading_integrity"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "wordpress.rendered_adjacent_heading_integrity"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.rendered_evidence_class"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "wordpress.final_verify"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "wordpress.rendered_h1_integrity"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "wordpress.rendered_duplicate_heading_integrity"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "wordpress.rendered_adjacent_heading_integrity"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.rendered_evidence_class"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "wordpress.final_verify"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "wordpress.rendered_h1_integrity"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "wordpress.rendered_duplicate_heading_integrity"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "wordpress.rendered_adjacent_heading_integrity"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.rendered_evidence_class"
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "baseline_guard",
+      "missing_proofs": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "baseline.external_gate_hash_binding"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "baseline.external_gate_hash_binding"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "baseline.external_gate_hash_binding"
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "catalog_guard",
+      "missing_proofs": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "table.rule_active"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "meta.ppm104_parity"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "table.rule_active"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "meta.ppm104_parity"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "table.rule_active"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "meta.ppm104_parity"
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "isolation_guard",
+      "missing_proofs": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "isolation.no_legacy_runtime_dependency"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "isolation.no_legacy_runtime_dependency"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "isolation.no_legacy_runtime_dependency"
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "integrity_guard",
+      "missing_proofs": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.content_validator_contract_supported"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.section_requirements_present"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.section_requirements_hash"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.canonical_validation_binding"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.wave2_contract"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.quality_binding_present"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.quality_binding_hash"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.internal_marker_bound"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.link_registry_hash"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.language_delta_evidence"
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.known_error_contract"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.content_validator_contract_supported"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.section_requirements_present"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.section_requirements_hash"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.canonical_validation_binding"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.wave2_contract"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.quality_binding_present"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.quality_binding_hash"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.internal_marker_bound"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.link_registry_hash"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.language_delta_evidence"
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.known_error_contract"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.content_validator_contract_supported"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.section_requirements_present"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.section_requirements_hash"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.canonical_validation_binding"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.wave2_contract"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.quality_binding_present"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.quality_binding_hash"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.internal_marker_bound"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.link_registry_hash"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.language_delta_evidence"
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.known_error_contract"
+        }
+      ]
+    }
+  ],
   "original_final_release_owner_unchanged": true,
   "reentry_on_original_author_or_qa_file_change": true,
   "duplicate_content_decision": false,
