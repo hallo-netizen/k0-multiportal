@@ -100,6 +100,47 @@ class LanguageAdapterTests(unittest.TestCase):
         self.assertEqual(result['status'],'REPAIR_REQUIRED')
 
 
+    def test_frozen_wp_category_title_only_one_exact_case_false_positive(self):
+        canonical = 'Privathaftpflichtversicherung: Familien &amp; Mitversicherte'
+        self.articles[0]['html'] = (
+            '<p>Weitere Hinweise im Bereich „<a data-kmulti-link-role="further_information" '
+            'href="/category/vs-privathaftpflichtversicherung-familien-und-mitversicherte/">'
+            + canonical + '</a>“ helfen beim Vergleich.</p>')
+        off = visible_text(self.articles[0]['html']).index('Mitversicherte')
+        match = {'offset':off,'length':len('Mitversicherte'),'rule':{'id':'DE_CASE'}}
+        with patch('kmulti_lt68.sha_bytes',side_effect=lambda x: JAR_SHA256 if x==b'not an actual jar' else __import__('hashlib').sha256(x).hexdigest()):
+          with patch('kmulti_lt68.subprocess.run',return_value=self.mock_call(json.dumps({'matches':[match]}))):
+            result = check_language(self.jar,self.articles)
+        self.assertEqual(result['status'],'PASS')
+        self.assertEqual(result['items'][0]['unresolved_findings'],0)
+        recognized = result['items'][0]['recognized_official_terms']
+        self.assertEqual(len(recognized),1)
+        self.assertEqual(recognized[0]['recognized_rule'],'DE_CASE')
+        self.assertEqual(recognized[0]['category_slug'],
+                         'vs-privathaftpflichtversicherung-familien-und-mitversicherte')
+
+    def test_frozen_wp_category_title_exception_never_covers_prose_or_other_rules(self):
+        base = ('<p>Weitere Hinweise im Bereich „<a data-kmulti-link-role="further_information" '
+                'href="/category/vs-privathaftpflichtversicherung-familien-und-mitversicherte/">'
+                'Privathaftpflichtversicherung: Familien &amp; Mitversicherte</a>“ helfen.</p>')
+        variants = [
+            (base.replace('vs-privathaftpflichtversicherung-familien-und-mitversicherte',
+                          'vs-eine-nicht-existente-kategorie'),'DE_CASE'),
+            ('<p>Andere Mitversicherte werden in diesem Text erwähnt.</p>','DE_CASE'),
+            (base,'GERMAN_SPELLER_RULE'),
+        ]
+        for html_value,rule in variants:
+            with self.subTest(rule=rule,html=html_value[:60]):
+                self.articles[0]['html']=html_value
+                offset=visible_text(html_value).index('Mitversicherte')
+                finding={'offset':offset,'length':len('Mitversicherte'),'rule':{'id':rule}}
+                with patch('kmulti_lt68.sha_bytes',side_effect=lambda x: JAR_SHA256 if x==b'not an actual jar' else __import__('hashlib').sha256(x).hexdigest()):
+                  with patch('kmulti_lt68.subprocess.run',return_value=self.mock_call(json.dumps({'matches':[finding]}))):
+                    out=check_language(self.jar,self.articles)
+                self.assertEqual(out['status'],'REPAIR_REQUIRED')
+                self.assertEqual(out['items'][0]['unresolved_findings'],1)
+
+
 # Contract-only negative tests. These fixture reports are NOT real LanguageTool
 # runs. The real separate owner must supply a pinned JAR result in GitHub Actions.
 from copy import deepcopy
