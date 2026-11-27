@@ -281,6 +281,6 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         self.assertIn('reentry_on_original_author_or_qa_file_change',hobby)
         self.assertNotIn('run_existing_hobby_quality_owner(',hobby)
         self.assertIn('finalize_from_current_file(',hobby)
-        self.assertIn('not repair[\\'pending_quality_owner_groups\\']',hobby)
+        self.assertIn("not repair['pending_quality_owner_groups']",hobby)
 
 if __name__=='__main__':unittest.main(verbosity=2)
