@@ -359,7 +359,7 @@ jobs:
                           current,author,catalog,bundle,source_owner,lt)
                       owner_receipt=actual_hobby_qa
                       Path('KMULTI_HOBBY_ACTUAL_QA_NOT_IMPORT.json').write_text(
-                          json.dumps(actual_hobby_qa,ensure_ascii=False,indent=2)+'\\n',
+                          json.dumps(actual_hobby_qa,ensure_ascii=False,indent=2)+'\n',
                           encoding='utf-8')
                       status['hobby_quality_owner_source']='ONE_REAL_NATIVE_LATE_QA_PASS'
                       status['hobby_actual_checks_per_article']=[
@@ -464,7 +464,18 @@ jobs:
                               'one_quality_owner_invocation':True,
                               'word_press_import_created':False,
                               'publish_allowed':False
-                          },ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                          },ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+                  if actual_hobby_qa is not None:
+                      # Check the bytes of the genuinely persisted owner and
+                      # batch handoff now; a green job with invalid JSON is a FAIL.
+                      persisted=json.loads(Path('kmulti_qa_owner_repairs',
+                          batch+'-live-hobby-quality.json').read_text(encoding='utf-8'))
+                      assert persisted['source_batch_sha256']==batch
+                      assert persisted['one_quality_owner_invocation'] is True
+                      assert len(persisted['native_owner_receipt']['items'])==len(author['articles'])
+                      on_disk=json.loads(Path('KMULTI_HOBBY_ACTUAL_QA_NOT_IMPORT.json').read_text(encoding='utf-8'))
+                      assert on_disk['source_batch_sha256']==batch
+                      assert on_disk['status']==actual_hobby_qa['status']
                   Path('KMULTI_HOBBY_OWNER_CYCLE_NOT_IMPORT.json').write_text(
                       json.dumps(quality_task,ensure_ascii=False,indent=2)+'\n',
                       encoding='utf-8')
