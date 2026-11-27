@@ -1,6 +1,6 @@
 {
   "contract": "KMULTI_ORIGINAL_HOBBY_QA_OWNER_REPAIR_REQUEST_V1",
-  "status": "EDITORIAL_THREE_FAQ_READY_FOR_REAL_RECHECK_AND_ORIGINAL_121_HARD_QA_NOT_RELEASED",
+  "status": "ALL_THREE_FINAL_EDITORIAL_MANUSCRIPTS_AND_FROZEN_RESEARCH_AND_REAL_LT68_PASS_FULL_121_QUALITY_GATE_OPEN",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
   "word_press_article_ids": [
@@ -35,27 +35,29 @@
       {
         "article_id": "article:387ff7fd7e0dac85286fd337",
         "article_html_sha256": "5a854890389a9bc4abfc3db2d941a6c91f08e4e4cba26b00170a9b06845ff2be",
-        "status": "PENDING_NEW_REAL_LANGUAGETOOL_68_FOR_EXACT_HTML",
-        "unresolved_findings": null
+        "status": "PASS",
+        "unresolved_findings": 0
       },
       {
         "article_id": "article:3330932ffcc7b7476ce744bf",
         "article_html_sha256": "0f005fdaea5e7ca7e8f8926d8382337281d52c8e5ddaaa6382030b42ada9568c",
-        "status": "PENDING_NEW_REAL_LANGUAGETOOL_68_FOR_EXACT_HTML",
-        "unresolved_findings": null
+        "status": "PASS",
+        "unresolved_findings": 0
       },
       {
         "article_id": "article:ca53fa9bf64655ef03ff1b9e",
         "article_html_sha256": "0549f35bec9fc89d27d5d5fe2c7422fffc009155b460d6db1666022f77ce8c42",
-        "status": "PENDING_NEW_REAL_LANGUAGETOOL_68_FOR_EXACT_HTML",
-        "unresolved_findings": null
+        "status": "PASS",
+        "unresolved_findings": 0
       }
     ],
     "original_owner_run": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45852206407",
     "original_owner_run_sha": "68421a80cca33a31f32db85586070b6ce3ef9b8a",
     "jar_sha256": "2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8",
     "old_html_receipt_not_reused": true,
-    "new_exact_html_hashes_bound_and_original_LT68_confirmed_in_real_run": true
+    "new_exact_html_hashes_bound_and_original_LT68_confirmed_in_real_run": true,
+    "latest_actual_original_GitHub_run": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45966914047",
+    "latest_actual_commit_sha": "bcc0e35dc0279ccb88da9c46b9f34dc54d1607d0"
   },
   "original_rule_catalog": {
     "total": 121,
@@ -677,11 +679,14 @@
       "conclusion_ratio_at_least_0_08": true,
       "original_article_metadata_and_10_source_urls_unchanged": true,
       "original_source_trace_refs_preserved": 16,
-      "language_refresh_pending": true,
+      "language_refresh_pending": false,
       "complete_121_QA_pending": true,
       "internal_wordpress_links_pending": true,
       "WordPress_file_not_released": true,
-      "user_later_single_run_contract": "ONE_SINGLE_UNINTERRUPTED_ORIGINAL_KMULTI_RUN_FROM_ONE_UPLOAD_TO_VERIFIED_WORDPRESS_DRAFT_JSON"
+      "user_later_single_run_contract": "ONE_SINGLE_UNINTERRUPTED_ORIGINAL_KMULTI_RUN_FROM_ONE_UPLOAD_TO_VERIFIED_WORDPRESS_DRAFT_JSON",
+      "real_3_of_3_language_tool_68_pass": true,
+      "original_run_url": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45966914047",
+      "full_121_hard_qa_still_missing": true
     }
   }
 }

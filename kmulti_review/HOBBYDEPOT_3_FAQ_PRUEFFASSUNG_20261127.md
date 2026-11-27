@@ -14,7 +14,7 @@
 
 **Gemeinsame unveränderte Textregeln vorgeprüft:** 750–900 Wörter, mindestens 4 H2, mindestens 16 Absätze; normale Hauptabschnitte 100–220 Wörter und ausgewogene Abschnittslängen; vollständige Schlussüberschrift und Weiterführende Informationen. Dies ist keine vollständige 121-Regel-Qualitätsprüfung.
 
-**Noch zur Originalprüfung offen:** Bestehende drei Verweise je Artikel führen auf belegte externe Fachquellen, nicht auf nachgewiesene interne WordPress-Ziele mit ihren drei Rollen. Die ausführbare vollständige 121-Regel-Prüfung und echte Endfreigabe fehlen weiterhin. Die Quelleinordnung beruht auf dem bereits archivierten Quellenabruf; heutige URL-Erreichbarkeit wurde nicht als bestätigt ausgegeben. Die endgültige neue LanguageTool-Prüfung muss auf genau dieser Fassung laufen. Keine Schein-Freigabe.
+**Noch zur Originalprüfung offen:** Bestehende drei Verweise je Artikel führen auf belegte externe Fachquellen, nicht auf nachgewiesene interne WordPress-Ziele mit ihren drei Rollen. Die ausführbare vollständige 121-Regel-Prüfung und echte Endfreigabe fehlen weiterhin. Die Quelleinordnung beruht auf dem bereits archivierten Quellenabruf; heutige URL-Erreichbarkeit wurde nicht als bestätigt ausgegeben. LanguageTool 6.8 hat **genau diese Fassung** im [echten GitHub-Lauf 45966914047](https://github.com/hallo-netizen/k0-multiportal/actions/runs/45966914047) erneut geprüft und mit **3/3 PASS** abgeschlossen; die alten Sprachbelege wurden nicht übernommen. Keine Schein-Freigabe.
 
 ---
 
