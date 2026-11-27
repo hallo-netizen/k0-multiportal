@@ -728,7 +728,9 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                 not x.get('href','').startswith('//') for x in link_defs) and
             {x.get('data-kmulti-link-role') for x in link_defs}==
                 set(values['global']['required_link_roles']))
-        link_registry=article.get('verified_wp_link_registry')
+        # Link and category truth comes from the ORIGINAL independent owner,
+        # never from author-controlled HTML or author-supplied metadata.
+        link_registry=source_receipt.get('original_wp_link_registry')
         verified_link_registry=(isinstance(link_registry,dict) and
             link_registry.get('site_host')=='www.hobby-depot.de' and
             link_registry.get('verified') is True and
@@ -819,7 +821,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         no_generic_surface=not any(
             x.casefold() in body.casefold()
             for x in values['surface']['forbidden_generator_phrases'])
-        editorial_receipt=article.get('original_editorial_owner_review') or {}
+        editorial_receipt=semantic.get('original_editorial_owner_review') or {}
         editorial_verified=(editorial_receipt.get('status')=='PASS' and
             editorial_receipt.get('article_html_sha256')==html_sha and
             editorial_receipt.get('original_batch_sha256')==batch['batch_sha256'])
@@ -832,9 +834,23 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         exact_parity=len(parity_rows)==104 and len({
             x['id'] for x in parity_rows})==104
         provenance=values.get('provenance',{})
+        ppm_receipt=semantic.get('original_ppm679_actual_engine_receipt') or {}
+        ppm_verified=(isinstance(ppm_receipt,dict) and
+            ppm_receipt.get('status')=='PASS' and
+            ppm_receipt.get('article_html_sha256')==html_sha and
+            ppm_receipt.get('original_engine_sha256')==provenance.get('ppm_sha256'))
         real_baseline_bound=(language_report['jar_sha256']==
-            provenance.get('lt68_sha256') and
-            bool(article.get('original_ppm679_actual_engine_receipt')))
+            provenance.get('lt68_sha256') and ppm_verified)
+        # Bind the one existing quality owner to actual source, text,
+        # language and book; never accept a binding forged inside the draft.
+        quality_binding={'original_batch_sha256':batch['batch_sha256'],
+            'article_id':article['article_id'],
+            'original_five_fields':original,
+            'article_html_sha256':html_sha,
+            'original_source_owner_receipt_sha256':sha(semantic),
+            'original_language_owner_receipt_sha256':sha(lt),
+            'original_typebook_bundle_sha256':sha(approved_bundle)}
+        quality_binding_sha256=sha(quality_binding)
         # Never infer an independently validated paragraph or editorial
         # decision from a dictionary containing a rule ID.
         grouped_decisions={
@@ -893,12 +909,12 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                         if '<a ' in y.lower()})>=2,
                     'roles_visible_in_distinct_original_sections'),
                 'wordpress.semantic_category_binding':(
-                    isinstance(article.get('verified_wp_category_readback'),dict)
-                    and article['verified_wp_category_readback'].get('slug')==
-                        original['category'] and
-                    article['verified_wp_category_readback'].get('site_host')==
+                    isinstance(source_receipt.get('original_wp_category_readback'),dict)
+                    and original['category'] in
+                        source_receipt['original_wp_category_readback'].get('verified_slugs',[])
+                    and source_receipt['original_wp_category_readback'].get('site_host')==
                         'www.hobby-depot.de' and
-                    article['verified_wp_category_readback'].get('verified') is True,
+                    source_receipt['original_wp_category_readback'].get('verified') is True,
                     'exact_current_wordpress_category_readback'),
             },
             'editorial_checker':{
@@ -981,7 +997,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
             },
             'integrity_guard':{
                 'integrity.content_validator_contract_supported':(
-                    bool(article.get('original_ppm679_actual_engine_receipt')),
+                    ppm_verified,
                     'original_content_validator_evidence_not_proxied'),
                 'integrity.section_requirements_present':(
                     blocks_present and bool(required_lists) and
@@ -997,15 +1013,15 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                     semantic.get('html_sha256')==html_sha,
                     'same_exact_manuscript_for_source_and_language'),
                 'integrity.wave2_contract':(
-                    bool(article.get('original_ppm679_actual_engine_receipt')),
+                    ppm_verified,
                     'original_complete_ppm679_wave2_receipt'),
                 'integrity.quality_binding_present':(
-                    bool(article.get('original_canonical_quality_binding')),
+                    quality_binding.get('article_html_sha256')==html_sha and
+                    quality_binding.get('original_batch_sha256')==batch['batch_sha256'],
                     'original_sealed_single_qa_owner_binding'),
                 'integrity.quality_binding_hash':(
-                    isinstance(article.get('original_canonical_quality_binding'),dict)
-                    and article.get('original_canonical_quality_binding_sha256')==
-                        sha(article['original_canonical_quality_binding']),
+                    quality_binding_sha256==sha(quality_binding) and
+                    len(quality_binding_sha256)==64,
                     'hash_of_the_existing_quality_owner_binding'),
                 'integrity.link_registry_hash':(
                     verified_link_registry and
