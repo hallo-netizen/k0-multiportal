@@ -207,16 +207,46 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
                              {r['id'] for r in self.catalog['rules']})
             self.assertIn('links.relative_internal_only',item['failed_rule_ids'])
             self.assertIn('links.required_roles',item['failed_rule_ids'])
-            self.assertGreater(len(item['pending_hard_rule_ids']),0)
+            # ONE actual all-owner QA pass: the entire original pre-WP
+            # requirement has a PASS/FAIL result, never a fabricated PASS.
+            hard={r['id'] for r in self.catalog['rules']
+                  if r['classification']=='HARD'}
+            later={r['id'] for r in self.catalog['rules'] if
+                   r['owner']=='wordpress_verify_adapter' or
+                   r['check_stage']=='WORDPRESS_VERIFY'}|{
+                   'endstempel.signature','integrity.internal_marker_bound'}
+            decisions={r['rule_id']:r['status'] for r in results}
+            self.assertEqual(len(hard),114)
+            self.assertEqual(len(later),7)
+            self.assertEqual(set(item['pending_hard_rule_ids']),later)
+            self.assertEqual({decisions[i] for i in hard-later}
+                             <= {'PASS','FAIL'},True)
+            self.assertEqual(item['actual_checks_executed_here'],107)
+            self.assertIn('structure.required_blocks',item['failed_rule_ids'])
+            self.assertIn('links.registry_active',item['failed_rule_ids'])
+            self.assertIn('facts.referenced_fact_verified',item['failed_rule_ids'])
             self.assertEqual(item['authoring_approved'],False)
         grouped=k.handoff_existing_hobby_qa_repairs(
             self.package,self.author,result,self.catalog)
         self.assertEqual(grouped['status'],'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
         self.assertTrue(any(g['original_rule_owner']=='structural_checker'
                             for g in grouped['groups']))
-        self.assertGreater(len(grouped['pending_quality_owner_groups']),3)
+        self.assertGreaterEqual(len(grouped['pending_quality_owner_groups']),1)
         self.assertTrue(all(g['original_rule_owner'] for g in grouped['pending_quality_owner_groups']))
         self.assertEqual(grouped['rules_executed_here'],0)
+
+    def test_no_unknown_hard_owner_can_be_silently_claimed_done(self):
+        result=k.run_existing_hobby_quality_owner(
+            self.package,self.author,self.catalog,self.book,
+            self.semantic,self.synthetic_language_test_only)
+        for item in result['items']:
+            self.assertEqual(len(item['rules']['results']),121)
+            self.assertEqual(set(item['failed_rule_ids']) &
+                set(item['pending_hard_rule_ids']),set())
+            self.assertFalse(item['research']['sources_verified'])
+            self.assertFalse(item['research']['claims_traced'])
+            self.assertEqual(item['rules']['status'],
+                             'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
 
     def test_one_original_full_batch_owner_then_unchanged_final_gate_denies_unsupported_approval(self):
         from kmulti_single_release import quality_payload
