@@ -50,6 +50,48 @@ def visible_text(article_html):
 
 def sha_bytes(x):return hashlib.sha256(x).hexdigest()
 
+def _frozen_wp_title_de_case(article_html, rendered, relative_offset, length, rule_id):
+    """Recognize one LT case false positive INSIDE an exact immutable WP category title.
+
+    Other words, changed category labels, other rules and ordinary article prose
+    remain real LanguageTool findings. No source/category decision is repeated.
+    """
+    if rule_id != 'DE_CASE':
+        return None
+    import re
+    snapshot = (Path(__file__).resolve().parents[2] / 'offline_rules' /
+                'portal_bindings' / 'hab_und_bewahr' /
+                'HAB_FROZEN_WP_CATEGORY_READBACK.json')
+    try:
+        frozen = json.loads(snapshot.read_text(encoding='utf-8'))
+    except (OSError, ValueError, UnicodeError):
+        return None
+    if (frozen.get('contract') != 'KMULTI_HAB_FROZEN_WORDPRESS_CATEGORIES_V1'
+            or frozen.get('read_only') is not True):
+        return None
+    names = {c.get('slug'): c.get('name') for c in frozen.get('categories',[])
+             if isinstance(c,dict)}
+    for anchor in re.finditer(r'<a\\b([^>]*)>([^<]*)</a>', article_html):
+        attrs, caption_html = anchor.groups()
+        if 'data-kmulti-link-role="further_information"' not in attrs:
+            continue
+        url = re.search(r'\\bhref="/category/([^/]+)/"', attrs)
+        if not url:
+            continue
+        caption = html.unescape(caption_html)
+        if names.get(url.group(1)) != caption or rendered.count(caption) != 1:
+            continue
+        # Only capitalization of the EXACT final word of the frozen WP
+        # category title is recognized; no other error can be suppressed.
+        last = caption.rsplit(' ',1)[-1]
+        start = rendered.find(caption) + len(caption)-len(last)
+        if (relative_offset == start and length == len(last)
+                and rendered[start:start+length] == last):
+            return {'term':last, 'source':'FROZEN_ORIGINAL_WORDPRESS_CATEGORY_TITLE',
+                    'category_slug':url.group(1),'offset':relative_offset,
+                    'recognized_rule':'DE_CASE'}
+    return None
+
 def check_language(jar,articles):
     """Real call if a pinned jar is supplied. Otherwise BLOCKED, never PASS."""
     path=Path(jar)
@@ -98,6 +140,12 @@ def check_language(jar,articles):
                 and not before.isalpha() and not after.isalpha()):
             recognized[owner].append({'term':token,'source':OFFICIAL_SPECIALIST_TERMS[token],
                 'offset':off-blocks[owner]['start']})
+            continue
+        fixed_title = _frozen_wp_title_de_case(
+            articles[owner]['html'],blocks[owner]['text'],
+            off-blocks[owner]['start'],n,rule_id)
+        if fixed_title is not None:
+            recognized[owner].append(fixed_title)
             continue
         buckets[owner].append({'rule_id':rule_id,
              'message':str(match.get('message') or ''),'offset':off-blocks[owner]['start'],'length':n})
