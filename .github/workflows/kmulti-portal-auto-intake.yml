@@ -338,79 +338,48 @@ jobs:
                       status['frozen_excerpts_reused']=source_owner['reviewed_source_quote_count']
                       status['paragraphs_reviewed_same_original_source_owner']=count
                       status['language_rechecked_for_revised_HTML']=author!=old_author
-                  # EXISTING native Hobby owner: ONE whole-batch pass through
-                  # the real five Hobby books, three exact WordPress FAQ texts,
-                  # prior source paragraph receipts and exact LT68 results.
-                  # No Hab implementation or K0 rule values are applied here.
-                  if (current==existing and author==old_author and
-                      status['semantic_research_approved'] is True):
-                      native=produce()
-                      sample=native['original_three_FAQ_preflight']
-                      audit=native['actual_121_owner_readiness_audit']
-                      assert native['portal_id']=='hobby_depot'
-                      assert len(native['profiles'])==5 and native['shared_rule_count_once']==12
-                      assert sample['sample_count']==len(author['articles'])==3
-                      assert sample['earlier_evidenced_source_quotes']==16
-                      assert sample['source_list_unique_urls']==10
-                      assert sample['general_text_rules_inherited_unchanged'] is True
-                      assert sample['one_original_author_repair_required'] is True
-                      assert all(row['general_text_rules_author_repair_required'] is True and
-                                 row['all_reviewed_paragraph_quotes_match_exact_current_html'] is True and
-                                 row['actual_language_owner_status']=='PASS_ON_CURRENT_EXACT_HTML'
-                                 for row in sample['rows'])
-                      assert audit['total_rules']==121 and audit['hard_rules']==114
-                      assert len(audit['inherited_general_formal_deviation_rule_ids'])==5
-                      assert audit['actual_complete_Hobby_121_rule_QA_executed'] is False
-                      report={'contract':'KMULTI_HOBBY_EXISTING_SINGLE_QA_OWNER_HANDOFF_V1',
-                              'portal_id':'hobby_depot',
-                              'source_batch_sha256':batch,
-                              'original_article_count':3,
-                              'status':'HOBBY_AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_TEXT_RULES',
-                              'one_native_five_type_book_mapping':'PASS',
-                              'one_native_shared_twelve_rules_mapping':'PASS',
-                              'three_original_faq_format_and_source_quote_check':'AUTHOR_REPAIR_REQUIRED',
-                              'unchanged_common_general_text_rules_git_blob':'ed5e058ffd76571b94c739dd1d85b482d24e4a65',
-                              'common_general_text_rules_modified':False,
-                              'original_wordpress_metadata_and_sources_preserved':True,
-                              'original_source_owner_semantic_review':'PASS_ON_FROZEN_EVIDENCE',
-                              'original_language_tool_68':'PASS_REUSED_EXACT_HTML',
-                              'prior_source_http_requeries':0,
-                              'prior_language_java_rechecks':0,
-                              'hobby_formal_value_overrides_removed':True,
-                              'foreign_FAQ_type_blocks_not_imported':True,
-                              'inherited_general_rule_deviations':audit['inherited_general_formal_deviation_rule_ids'],
-                              'executed_real_original_121_hard_owner_checks':False,
-                              'genuine_hobby_wordpress_category_readback_pending':True,
-                              'wordpress_file_created':False,
-                              'automatic_publish':False,
-                              'one_original_pending_owner':'SINGLE_QUALITY_NATIVE_HOBBY_HARD_EXECUTION',
-                              'repair_policy':'ONE_EXISTING_OWNER_ONE_BATCH_REPAIR_NOT_106_SEPARATE_TASKS'}
-                      Path('KMULTI_HOBBY_SINGLE_QUALITY_OWNER_HANDOFF_NOT_IMPORT.json').write_text(
-                          json.dumps(report,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
-                      status['native_hobby_one_pass_preflight']='AUTHOR_REPAIR_REQUIRED'
-                      status['native_hobby_general_rule_inheritance']='ORIGINAL_VALUES_UNCHANGED'
-                      status['general_text_author_repair_required']=True
-                      status['one_original_author_repair_group_count']=1
-                      status['native_hobby_actual_full_hard_qa']=False
-                  status['status']=('LIVE_AUTHOR_REPAIR_REQUIRED_UNCHANGED_GENERAL_TEXT_RULES'
-                      if status.get('general_text_author_repair_required')
-                      else 'LIVE_WAITING_EXISTING_QA_OWNER')
-                  status['next_owner_receipt']=('kmulti_author_drafts/'+batch+'.json'
-                      if status.get('general_text_author_repair_required')
-                      else 'kmulti_qa_evidence/'+batch+'.json')
-                  # ORIGINAL K-MULTI: quality is a LATER, single owner stage.
-                  # This connection only transports the true owner receipt;
-                  # do not run 31/55 ad-hoc rules during workflow assembly.
-                  from hobby_trial.kmulti_hobby_bridge import handoff_existing_hobby_qa_repairs
-                  owner_receipt=(json.loads(qa_file.read_text(encoding='utf-8'))
-                                 if qa_file.is_file() else None)
-                  repair=handoff_existing_hobby_qa_repairs(current,author,owner_receipt,catalog)
+                  # Original K-Multi runs only ONE later Hobby quality owner.
+                  # Do not run the old three-FAQ sample preflight as a second
+                  # author/content decision. Verified source and LT come first.
+                  status['next_owner_receipt']='kmulti_qa_evidence/'+batch+'.json'
+                  # LATER ORIGINAL OWNER: source, manuscript and real LT68
+                  # have already been bound. Run one native Hobby QA receipt
+                  # for this complete batch, then group the real repairs.
+                  # A submitted complete original QA receipt is reused, never
+                  # overwritten or subjected to a duplicate content decision.
+                  from hobby_trial.kmulti_hobby_bridge import (
+                      handoff_existing_hobby_qa_repairs,run_existing_hobby_quality_owner)
+                  actual_hobby_qa=None
+                  owner_receipt=None
+                  if qa_file.is_file():
+                      owner_receipt=json.loads(qa_file.read_text(encoding='utf-8'))
+                      status['hobby_quality_owner_source']='EXISTING_SUBMITTED_FULL_QA'
+                  elif status.get('semantic_research_approved') is True:
+                      actual_hobby_qa=run_existing_hobby_quality_owner(
+                          current,author,catalog,bundle,source_owner,lt)
+                      owner_receipt=actual_hobby_qa
+                      Path('KMULTI_HOBBY_ACTUAL_QA_NOT_IMPORT.json').write_text(
+                          json.dumps(actual_hobby_qa,ensure_ascii=False,indent=2)+'\\n',
+                          encoding='utf-8')
+                      status['hobby_quality_owner_source']='ONE_REAL_NATIVE_LATE_QA_PASS'
+                      status['hobby_actual_checks_per_article']=[
+                          i['actual_checks_executed_here'] for i in actual_hobby_qa['items']]
+                      status['hobby_actual_failures_per_article']=[
+                          len(i['failed_rule_ids']) for i in actual_hobby_qa['items']]
+                      status['hobby_pending_hard_per_article']=[
+                          len(i['pending_hard_rule_ids']) for i in actual_hobby_qa['items']]
+                  repair=handoff_existing_hobby_qa_repairs(
+                      current,author,owner_receipt,catalog)
                   Path('KMULTI_HOBBY_REPAIR_HANDOFF_NOT_IMPORT.json').write_text(
                       json.dumps(repair,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
                   status['hobby_qa_repair_handoff']=repair['status']
                   status['original_hobby_repair_groups']=len(repair['groups'])
                   status['original_hobby_pending_quality_owner_groups']=len(repair['pending_quality_owner_groups'])
-                  status['hobby_extra_single_rule_checks_executed']=0
+                  status['hobby_quality_owner_invocations_in_this_run']=(
+                      1 if actual_hobby_qa is not None else 0)
+                  # The original QA reader evaluated the whole batch once;
+                  # this transport handoff makes no second content decision.
+                  status['hobby_repair_handoff_content_checks']=0
                   # Persist exactly ONE active handoff per original batch.
                   # The ChatGPT author edits the EXISTING manuscript file;
                   # GitHub's existing author-submit trigger resumes the SAME
@@ -480,6 +449,22 @@ jobs:
                   Path('kmulti_qa_owner_repairs',batch+'-hobby-workflow.json').write_text(
                       json.dumps(quality_task,ensure_ascii=False,indent=2)+'\n',
                       encoding='utf-8')
+                  if actual_hobby_qa is not None:
+                      # Store the single existing owner receipt as a repair
+                      # record, never as a falsely released full-QA evidence.
+                      Path('kmulti_qa_owner_repairs',batch+'-live-hobby-quality.json').write_text(
+                          json.dumps({
+                              'contract':'KMULTI_HOBBY_LATE_NATIVE_QA_REPAIR_V1',
+                              'status':repair['status'],
+                              'portal_id':'hobby_depot',
+                              'source_batch_sha256':batch,
+                              'native_owner_receipt':actual_hobby_qa,
+                              'grouped_author_repairs':repair['groups'],
+                              'grouped_pending_quality_owners':repair['pending_quality_owner_groups'],
+                              'one_quality_owner_invocation':True,
+                              'word_press_import_created':False,
+                              'publish_allowed':False
+                          },ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
                   Path('KMULTI_HOBBY_OWNER_CYCLE_NOT_IMPORT.json').write_text(
                       json.dumps(quality_task,ensure_ascii=False,indent=2)+'\n',
                       encoding='utf-8')
@@ -647,7 +632,7 @@ jobs:
           PY
           # Persist original research order and approved source-book mapping;
           # never repeat research or fabricate QA on the automatic replay.
-          git add -- kmulti_approved_rulebooks kmulti_research_orders kmulti_qa_owner_repairs/*-hobby-workflow.json kmulti_author_repairs/*.json
+          git add -- kmulti_approved_rulebooks kmulti_research_orders kmulti_qa_owner_repairs/*-hobby-workflow.json kmulti_qa_owner_repairs/*-live-hobby-quality.json kmulti_author_repairs/*.json
           if ! git diff --cached --quiet; then
             git config user.name 'kmulti-original-hobby-live-intake'
             git config user.email 'actions@users.noreply.github.com'
