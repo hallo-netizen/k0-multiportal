@@ -3,8 +3,8 @@
   "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
   "original_portal_id": "hobby_depot",
   "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
-  "original_author_manuscript_blob_sha": "923292096a82e718660ad6f290558a56d42474f4",
-  "original_paragraph_review_blob_sha": "8410e9c05d179ed263d81e05c10cc307b08cfc20",
+  "original_author_manuscript_blob_sha": "21007292b557f1d283cd66138417b22f8879a242",
+  "original_paragraph_review_blob_sha": "e1834ad8b52006b535a56b180ccb952dd2737b5c",
   "original_source_audit_blob_sha": "6b596442ca52185206c881d7b1ce95aed596f026",
   "original_language_evidence_blob_sha": null,
   "reviewer": "ChatGPT acting as original K-Multi source-review owner",
@@ -20,12 +20,12 @@
   "reviewed_paragraph_count": 51,
   "reviewed_source_quote_count": 16,
   "unresolved_semantic_findings_within_existing_evidence": 0,
-  "scope_and_freshness_caveat": "Original capture 21 Nov 2026 only. All newly added practical advice is explicitly conditional, without new numbers or binding official rules. New hyperlinks reproduce only already recorded original source URLs. Current destination availability and WordPress-internal link requirements are NOT verified. This source review is independent of language and full quality checks.",
+  "scope_and_freshness_caveat": "Original capture 21 Nov 2026 only. All newly added practical advice is explicitly conditional, without new numbers or binding official rules. New hyperlinks reproduce only already recorded original source URLs. Current destination availability and WordPress-internal link requirements are NOT verified. This source review is independent of language and full quality checks. Revised formatting and short practical lists are based on existing prose only; no external HTTP fresh-source revalidation or verified internal WP links. Full original fact-pack certification remains absent.",
   "items": [
     {
       "article_id": "article:387ff7fd7e0dac85286fd337",
       "original_plan_slot": "6e4213857b28e14048e214932f5933e38436013924e93dce91805ec69d9fbfac",
-      "html_sha256": "5a854890389a9bc4abfc3db2d941a6c91f08e4e4cba26b00170a9b06845ff2be",
+      "html_sha256": "154bda231f4732c3994faca2f91393f60e44de19c3efb533604be61246317c3d",
       "article_title": "Ist Bogenschießen ein teures Hobby?",
       "original_paragraphs_semantically_reviewed": 17,
       "paragraphs_with_archived_verified_source_excerpts": 6,
@@ -116,12 +116,14 @@
           "no_new_HTTP": true
         }
       ],
-      "fact_trace_binding_count": 6
+      "fact_trace_binding_count": 6,
+      "original_reviewed_visible_paragraphs_preserved": 17,
+      "original_visible_checklist_added": 3
     },
     {
       "article_id": "article:3330932ffcc7b7476ce744bf",
       "original_plan_slot": "8d8585074b8334512fbe7070a4f4c46aaf5fc61cc7b9ffb448a064b1205403a6",
-      "html_sha256": "0f005fdaea5e7ca7e8f8926d8382337281d52c8e5ddaaa6382030b42ada9568c",
+      "html_sha256": "202490700202f8b27b4aeec817a5a56a79ae6b09b0becb489d6cbfbecb797f3a",
       "article_title": "Welche Regeln gelten beim 3D-Bogenschießen?",
       "original_paragraphs_semantically_reviewed": 17,
       "paragraphs_with_archived_verified_source_excerpts": 6,
@@ -214,12 +216,14 @@
           "no_new_HTTP": true
         }
       ],
-      "fact_trace_binding_count": 6
+      "fact_trace_binding_count": 6,
+      "original_reviewed_visible_paragraphs_preserved": 17,
+      "original_visible_checklist_added": 3
     },
     {
       "article_id": "article:ca53fa9bf64655ef03ff1b9e",
       "original_plan_slot": "c20d7d3014eeffabfc84a02b2cd2f69b708d226c9ea5aa8a4bad17b158506b05",
-      "html_sha256": "0549f35bec9fc89d27d5d5fe2c7422fffc009155b460d6db1666022f77ce8c42",
+      "html_sha256": "6dbfd3efbd714b9ef8c34c78bfb5722a23d95694b4a2869e8e9b1d97bc592cbf",
       "article_title": "Wie finde ich einen 3D-Bogenschießen-Parcours?",
       "original_paragraphs_semantically_reviewed": 17,
       "paragraphs_with_archived_verified_source_excerpts": 4,
@@ -288,7 +292,9 @@
           "no_new_HTTP": true
         }
       ],
-      "fact_trace_binding_count": 4
+      "fact_trace_binding_count": 4,
+      "original_reviewed_visible_paragraphs_preserved": 17,
+      "original_visible_checklist_added": 3
     }
   ],
   "original_source_audit_research_complete_left_unmodified": true,
@@ -298,12 +304,14 @@
   "no_external_human_review_claimed": true,
   "publish_allowed": false,
   "wordpress_import_created": false,
-  "current_language_evidence_owner_state": "REVISED_FINAL_HTML_REQUIRES_NEW_GENUINE_LANGUAGETOOL_6_8_RUN",
+  "current_language_evidence_owner_state": "RECHECK_REQUIRED_FOR_UPDATED_EXACT_HTML",
   "revised_article_html_submitted_for_new_language_review": true,
   "verified_html_trace_bindings_pre_hard_QA_count": 16,
   "original_verified_source_facts_reused": 16,
   "fact_trace_reference_scope": "Only 16 previously retrieved matching source excerpts, not a signed fact pack or complete mandatory fact_trace_checker proof",
   "generated_trace_ids_ARE_NOT_signed_fact_pack_proof": true,
-  "exact_original_visible_text_not_changed_by_empty_spans": true,
-  "new_manuscript_edit_scope": "Only readability, 100-220-word section balance, direct opening answer and practical instruction; all source URLs and original WordPress five fields remain untouched."
+  "exact_original_visible_text_not_changed_by_empty_spans": false,
+  "new_manuscript_edit_scope": "Three original FAQ files: 51 originally reviewed paragraphs (verbatim), 16 cited traces and 10 frozen source URLs unchanged; seven named structural sections and three author practical list items per article added. Existing source-owner review reused without fresh external source certification.",
+  "actual_full_fact_pack_approved": false,
+  "reviewer_source_claims_not_upgraded": true
 }
