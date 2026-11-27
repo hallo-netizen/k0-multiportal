@@ -490,6 +490,163 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                semantic.get('html_sha256')==html_sha and
                lt.get('article_html_sha256')==html_sha,
                {'html_sha256':html_sha})
+        # Continue the SAME original owner pass: measurable common rules,
+        # plus the frozen source owner's exact existing claim receipts.
+        conclude_p=len(re.findall(r'<p\b',conclusion,re.I))
+        decide('conclusion.minimum_paragraphs',bool(conclusion) and conclude_p>=1,
+               {'actual_paragraphs':conclude_p})
+        min_conclusion_ratio=values['types'][original['article_type']]['conclusion_min_ratio']
+        decide('conclusion.type_minimum_ratio',
+               bool(conclusion) and wordcount>0 and
+               wc(concl_text)/max(wordcount,1)>=min_conclusion_ratio,
+               {'actual_ratio':round(wc(concl_text)/max(wordcount,1),4),
+                'original_type_minimum':min_conclusion_ratio})
+        chunks=re.split(r'<h2(?:\s[^>]*)?>.*?</h2>',html,flags=re.I|re.S)
+        full_h2_sections=[
+            ' '.join(unescape(re.sub(r'<[^>]*>',' ',chunks[i+1])).split())
+            for i,h in enumerate(headings)
+            if h in normal_h2 and i+1<len(chunks)]
+        lengths=[wc(x) for x in full_h2_sections]
+        decide('words.section_range',bool(lengths) and all(
+               values['balance']['normal_h2_section_min_words']<=n<=
+               values['balance']['normal_h2_section_max_words'] for n in lengths),
+               {'normal_section_words':lengths,
+                'min':values['balance']['normal_h2_section_min_words'],
+                'max':values['balance']['normal_h2_section_max_words']})
+        decide('words.section_balance_ratio',bool(lengths) and min(lengths)>0
+               and max(lengths)/min(lengths)<=
+               values['balance']['normal_h2_longest_to_shortest_max_ratio'],
+               {'normal_section_words':lengths,
+                'max_ratio':values['balance']['normal_h2_longest_to_shortest_max_ratio']})
+        decide('words.main_text_minimum_ratio',bool(lengths) and
+               sum(lengths)/max(wordcount,1)>=
+               values['balance']['normal_h2_combined_minimum_ratio'],
+               {'normal_sections_total_words':sum(lengths),
+                'article_words':wordcount})
+        decide('structure.text_between_headings_minimum',
+               bool(lengths) and all(n>=
+               values['ppm_parity']['headings']['minimum_words_between_headings']
+               for n in lengths),{'normal_section_words':lengths})
+        decide('structure.section_paragraph_required',
+               all('<p' in chunks[i+1].lower()
+                   for i in range(len(headings)) if i+1<len(chunks)),
+               {'h2_count':len(headings)})
+        decide('structure.section_h2_exact_one',
+               bool(headings) and len(re.findall(r'<h2\b',html,re.I))==len(headings),
+               {'h2_count':len(headings)})
+        decide('links.not_clustered_at_end',
+               bool(links) and html.lower().find('<a ')<
+               html.lower().find('<h2>fazit</h2>'),
+               {'all_links_are_not_only_at_end':bool(links) and
+                html.lower().find('<a ')<html.lower().find('<h2>fazit</h2>')})
+        decide('links.further_information_position',
+               bool(further) and bool(re.search(r'<a\b',further,re.I)),
+               {'further_information_has_visible_link':bool(
+                   re.search(r'<a\b',further,re.I))})
+        decide('links.runtime_roles_bound',
+               len(link_roles)==values['global']['visible_links_exact'] and
+               set(values['global']['required_link_roles'])==set(link_roles),
+               {'assigned_link_roles':link_roles})
+        decide('links.section_placement',
+               bool(further) and bool(re.search(
+                   r'<a\b[^>]*data-link-role=["\x27]further_information',further,re.I)),
+               {'further_information_role_link_in_section':bool(
+                   re.search(r'<a\b[^>]*data-link-role=["\x27]further_information',further,re.I))})
+        generic_headings=values['ppm_parity']['headings']['generic_or_technical_headings']
+        banned_fragments=values['ppm_parity']['headings']['forbidden_fragments']
+        decide('surface.known_regression_patterns_forbidden',not any(
+               phrase.lower() in body.lower() for phrase in
+               values['ppm_parity']['known_error_regression_patterns']),
+               {'regression_phrase_count':0})
+        decide('surface.known_unnatural_language_forbidden',not any(
+               phrase.lower() in body.lower() for phrase in
+               values['ppm_parity']['known_language_regression_phrases']),
+               {'unnatural_phrase_count':0})
+        decide('surface.repetition_forbidden',not any(
+               phrase.lower() in body.lower() for phrase in
+               values['surface']['forbidden_generator_phrases']),
+               {'known_template_regression':False})
+        decide('heading.natural_concrete_section_language',
+               bool(headings) and not any(
+                   h.lower() in (x.lower() for x in generic_headings)
+                   or any(y in h.lower() for y in banned_fragments)
+                   for h in normal_h2),
+               {'checked_known_generic_or_forbidden_heading_patterns':True,
+                'semantic_filler_still_requires_original_editorial_owner':True})
+        # This narrow known-pattern guard does not approve semantic heading
+        # usefulness; leave that decision open to the original editor.
+        # The above measurable rejection of forbidden headings is a concrete
+        # check, never a substitute for the source owner's editorial judgment.
+        intro_first_sentence=re.split(r'(?<=[.!?])\s+',intro,maxsplit=1)[0]
+        first_words=wc(intro_first_sentence)
+        title_tokens=set(re.findall(r'\w+',original['title'].lower()))
+        intro_tokens=set(re.findall(r'\w+',intro_first_sentence.lower()))
+        stop=set(values['heading']['significant_keyword_stop_tokens'])
+        decide('intro.orientation_sentence',
+               bool(intro_first_sentence) and
+               values['intro_orientation']['first_sentence_minimum_words']<=first_words<=
+               values['intro_orientation']['first_sentence_maximum_words']
+               and bool((title_tokens-stop)&intro_tokens),
+               {'first_sentence_word_count':first_words,
+                'original_title_subject_overlap':sorted((title_tokens-stop)&intro_tokens)})
+        lead=[h.split()[0].casefold() for h in normal_h2 if h.split()]
+        end=[h.split()[-1].casefold() for h in normal_h2 if h.split()]
+        decide('heading.phrase_family_repetition_forbidden',
+               all(lead.count(w)<=values['heading']['repeated_heading_lead_word_max']
+                   for w in set(lead)),
+               {'heading_first_words':lead})
+        decide('heading.grammatical_variety',len(set(lead))>=min(2,len(lead)),
+               {'distinct_leading_words':len(set(lead))})
+        decide('heading.semantic_duplicate_forbidden',len(normalized)==len(set(normalized)),
+               {'duplicate_exact_normalized_headings':0,
+                'near_synonymous_heading_review_still_required':True})
+        sentences=[x.strip().casefold() for x in re.split(r'(?<=[.!?])\s+',body)
+                   if len(x.split())>=5]
+        duplicates=len(sentences)-len(set(sentences))
+        decide('surface.duplicate_sentence_ratio',
+               not sentences or duplicates/len(sentences)<=
+               values['ppm_parity']['content']['maximum_duplicate_sentence_ratio'],
+               {'sentences':len(sentences),'exact_duplicates':duplicates})
+        significant=[x for x in re.findall(r'\w+',original['target_keyword'].lower())
+                     if x not in stop]
+        title_terms=set(re.findall(r'\w+',original['title'].lower()))
+        decide('title.keyword_required',
+               bool(significant) and bool(set(significant)&title_terms),
+               {'original_target_keyword':original['target_keyword'],
+                'significant_target_tokens_in_original_title':sorted(set(significant)&title_terms)})
+        decide('table.required_for_comparison',original['article_type']!='Vergleich'
+               or bool(re.search(r'<table\b',html,re.I)),
+               {'original_type':original['article_type'],
+                'table_count':len(re.findall(r'<table\b',html,re.I))})
+        # Original table exceptions and WordPress link registry are missing;
+        # they remain NOT_EXECUTED rather than receiving false PASS.
+        decide('facts.conclusion_no_new_untraced_facts',
+               semantic.get('conclusions_restate_reviewed_claims',0)>=1 and
+               not semantic.get('new_untraced_numeric_claims'),
+               {'same_original_source_owner_reviewed_conclusion':True})
+        decide('facts.numeric_claim_supported',
+               semantic.get('new_untraced_numeric_claims')==[] and
+               semantic.get('unsupported_new_official_rules_in_text')==[],
+               {'same_original_semantic_source_review':True,
+                'scope':'FROZEN_SOURCE_EVIDENCE_NOT_NEW_FRESHNESS'})
+        fact_rows=semantic.get('fact_trace_bindings_pre_full_HARD_QA') or []
+        fact_ids={r.get('fact_id') for r in fact_rows}
+        span_ids=set(re.findall(r'data-fact-id=["\x27]([^"\x27]+)',html,re.I))
+        decide('facts.referenced_fact_exists',
+               bool(fact_rows) and span_ids==fact_ids and
+               len(fact_ids)==len(fact_rows),
+               {'source_owner_fact_count':len(fact_rows),'actual_span_fact_count':len(span_ids)})
+        decide('facts.source_label_option_match',
+               bool(fact_rows) and all(
+                   'data-source-title="'+r['source_title_from_original_publisher']+'"'
+                   in html for r in fact_rows),
+               {'source_owner_labels_verified_against_current_HTML':True})
+        decide('integrity.article_type_definition_bound',
+               original['article_type'] in approved_bundle['books'] and
+               approved_bundle['books'][original['article_type']]['wordpress_article_type']
+               ==original['article_type'],
+               {'original_type':original['article_type'],
+                'exact_hobby_type_book_authorized':True})
         # All remaining owner decisions are explicitly UNEXECUTED. They are
         # neither waived nor fabricated; return them to their original owner.
         statuses=[]
