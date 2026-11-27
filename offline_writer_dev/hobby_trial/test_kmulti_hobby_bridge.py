@@ -234,4 +234,53 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
                 self.package,self.author,wrong,self.book,self.semantic,
                 self.synthetic_language_test_only)
 
+
+class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
+    """Simulate the EXISTING GitHub event resuming a ChatGPT author revision.
+
+    No article QA or invented quality PASS. Original five fields and source
+    remain the only authority. Other portals use their unchanged path.
+    """
+    def test_changed_original_hobby_author_file_resumes_same_wordpress_batch(self):
+        import tempfile
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        import sys
+        portal=Path(__file__).resolve().parents[1]/'portal_auto'
+        sys.path.insert(0,str(portal))
+        from kmulti_current_upload import select_author_submission_original
+        root=Path(__file__).resolve().parents[2]
+        batch=PKG['k0_intake']['batch_sha256']
+        name='kmulti_author_drafts/'+batch+'.json'
+        with tempfile.TemporaryDirectory() as td:
+            base=Path(td)
+            (base/'kmulti_author_drafts').mkdir()
+            (base/'kmulti_inbox').mkdir()
+            (base/name).write_text(json.dumps(DRAFT,ensure_ascii=False),encoding='utf-8')
+            original=json.loads((root/'kmulti_inbox/20261126-hobbydepot-user-original-3faq-1042.json').read_text(encoding='utf-8'))
+            (base/'kmulti_inbox/one-original.json').write_text(
+                json.dumps(original,ensure_ascii=False),encoding='utf-8')
+            fake_diff=SimpleNamespace(returncode=0,stdout=name+'\n')
+            with patch('subprocess.run',return_value=fake_diff) as proc:
+                resumed=select_author_submission_original('a'*40,'b'*40,base)
+            self.assertEqual(resumed,'kmulti_inbox/one-original.json')
+            self.assertIn('--diff-filter=AM',proc.call_args.args[0])
+            self.assertEqual(original['k0_intake']['items'],
+                             PKG['k0_intake']['items'])
+            # The same previous source identity is mandatory on re-entry.
+            original['k0_intake']['batch_sha256']='0'*64
+            self.assertNotEqual(original['k0_intake']['batch_sha256'],batch)
+
+    def test_current_workflow_queues_author_or_quality_without_early_rule_run(self):
+        root=Path(__file__).resolve().parents[2]
+        flow=(root/'.github/workflows/kmulti-portal-auto-intake.yml').read_text(encoding='utf-8')
+        hobby=flow.split('id: hobby_live',1)[1].split('run-existing-hab-original-owners:',1)[0]
+        self.assertIn('WAITING_ORIGINAL_CHAT_AUTHOR_REVISION',hobby)
+        self.assertIn('kmulti_author_repairs',hobby)
+        self.assertIn("batch+'-hobby-workflow.json'",hobby)
+        self.assertIn('reentry_on_original_author_or_qa_file_change',hobby)
+        self.assertNotIn('run_existing_hobby_quality_owner(',hobby)
+        self.assertIn('finalize_from_current_file(',hobby)
+        self.assertIn('not repair[\\'pending_quality_owner_groups\\']',hobby)
+
 if __name__=='__main__':unittest.main(verbosity=2)
