@@ -218,6 +218,23 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
         self.assertTrue(all(g['original_rule_owner'] for g in grouped['pending_quality_owner_groups']))
         self.assertEqual(grouped['rules_executed_here'],0)
 
+    def test_one_original_full_batch_owner_then_unchanged_final_gate_denies_unsupported_approval(self):
+        from kmulti_single_release import quality_payload
+        result=k.run_existing_hobby_quality_owner(
+            self.package,self.author,self.catalog,self.book,
+            self.semantic,self.synthetic_language_test_only)
+        routed=k.handoff_existing_hobby_qa_repairs(
+            self.package,self.author,result,self.catalog)
+        self.assertEqual(len(result['items']),3)
+        self.assertGreater(len(routed['groups']),0)
+        self.assertGreater(len(routed['pending_quality_owner_groups']),0)
+        self.assertEqual(routed['rules_executed_here'],0)
+        # This is a REAL negative final-owner test with a TEST-ONLY LT
+        # fixture; no fabricated full-QA PASS or importer output.
+        with self.assertRaisesRegex(k.KMultiBlocked,
+                                    'EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED'):
+            quality_payload(self.package,self.author,result,self.book)
+
     def test_wrong_original_article_html_cannot_use_frozen_source_receipt(self):
         mutated=copy.deepcopy(self.author)
         mutated['articles'][0]['html'] += 'AUFTRAG_GEAENDERT'
@@ -279,7 +296,19 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         self.assertIn('kmulti_author_repairs',hobby)
         self.assertIn("batch+'-hobby-workflow.json'",hobby)
         self.assertIn('reentry_on_original_author_or_qa_file_change',hobby)
-        self.assertNotIn('run_existing_hobby_quality_owner(',hobby)
+        # Exactly one ORIGINAL Hobby QA owner, AFTER source and LT68, never
+        # an earlier sample preflight or a separate per-rule workflow.
+        self.assertIn('run_existing_hobby_quality_owner(',hobby)
+        self.assertEqual(hobby.count('run_existing_hobby_quality_owner(\n'),1)
+        self.assertLess(hobby.index("status['original_language_owner']='PASS'"),
+                        hobby.index('run_existing_hobby_quality_owner('))
+        self.assertLess(hobby.index("status['semantic_research_approved']=True"),
+                        hobby.index('run_existing_hobby_quality_owner('))
+        self.assertNotIn('native=produce()',hobby)
+        self.assertIn("status['hobby_quality_owner_invocations_in_this_run']",hobby)
+        self.assertIn("batch+'-live-hobby-quality.json'",hobby)
+        self.assertIn("owner_receipt=json.loads(qa_file.read_text",hobby)
+        self.assertIn('actual_qa_owner_failure_groups',hobby)
         self.assertIn('finalize_from_current_file(',hobby)
         self.assertIn("not repair['pending_quality_owner_groups']",hobby)
 
