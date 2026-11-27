@@ -353,4 +353,71 @@ class HabOriginalHardSubsetTests(unittest.TestCase):
         self.blocked(change,'heading.hard_length')
 
 
+class CompleteExistingHabWpCategoryEvidence(unittest.TestCase):
+    """Regression for original complete WordPress taxonomies, no new K-Multi station."""
+    batch='b3db5169b0dfa16132374e75264e514b6f5e5890762219106797884a13d16a05'
+
+    @classmethod
+    def setUpClass(cls):
+        cls.wp=json.loads((ROOT/'kmulti_inbox/20261127-hab-5-versicherungen-user-original-wordpress.json').read_text())
+        cls.source=json.loads((ROOT/'kmulti_research_receipts'/(cls.batch+'.json')).read_text())
+        cls.draft=json.loads((ROOT/'kmulti_author_drafts'/(cls.batch+'.json')).read_text())
+        cls.snapshot=json.loads((ROOT/'offline_rules/portal_bindings/hab_und_bewahr/HAB_FROZEN_WP_CATEGORY_READBACK.json').read_text())
+
+    def run_author_owner(self):
+        return validate_current_hab_author_draft_preflight(
+            self.wp,self.draft,self.source,registry_path=REG)
+
+    def test_original_five_articles_and_all_category_links_pass_same_owner(self):
+        r=self.run_author_owner()
+        self.assertEqual(r['article_count'],5)
+        self.assertEqual(self.snapshot['source_category_count'],len(self.snapshot['categories']))
+        terms={c['slug']:c for c in self.snapshot['categories']}
+        self.assertEqual(len(terms),2199)
+        self.assertTrue(all(x['category'] in terms for x in self.wp['k0_intake']['items']))
+        self.assertTrue(all(item['original_hab_110_partial']['failed']==0 for item in r['items']))
+        self.assertFalse(r['word_press_import_file_created'])
+        self.assertFalse(r['full_hab_quality_approved'])
+        self.assertFalse(r['language_tool_performed'])
+
+    def test_incomplete_or_tampered_readback_still_refused(self):
+        from unittest.mock import patch
+        import hashlib
+        original_read=Path.read_text
+        def with_modified_snapshot(change):
+            bad=copy.deepcopy(self.snapshot)
+            change(bad)
+            def intercept(path,*args,**kwargs):
+                if path.name=='HAB_FROZEN_WP_CATEGORY_READBACK.json':
+                    return json.dumps(bad,ensure_ascii=False)
+                return original_read(path,*args,**kwargs)
+            with patch.object(Path,'read_text',intercept):
+                with self.assertRaisesRegex(AuthoringBlocked,
+                        'HAB_FROZEN_WORDPRESS_CATEGORY_SOURCE_RECEIPT_INVALID'):
+                    self.run_author_owner()
+        with_modified_snapshot(lambda d:d['categories'].pop())
+        with_modified_snapshot(lambda d:d['categories'][0].update(term_id=d['categories'][1]['term_id']))
+        with_modified_snapshot(lambda d:d['categories'][0].update(name='Manipulierter Kategoriename'))
+        with_modified_snapshot(lambda d:d.update(source_snapshot_complete=False))
+        with_modified_snapshot(lambda d:d.update(category_tree_complete=False))
+
+    def test_wrong_real_category_and_link_never_become_valid(self):
+        from kmulti_authoring_station import inspect_hab_original_hard_subset
+        from portal_auto.kmulti_portal_entry import load_registry,verify_source
+        jobs=json.loads((ROOT/'kmulti_author_jobs'/(self.batch+'.json')).read_text())
+        bad=copy.deepcopy(self.snapshot)
+        for c in bad['categories']:
+            if c['slug']=='vs-motorradversicherung-tarife-vergleichen':
+                c['name']='Falsche Kategorie'
+        art=self.draft['articles'][2]
+        actual=inspect_hab_original_hard_subset(art,self.source['items'][2],
+            rulebook=jobs['jobs'][2]['rulebook'],
+            required_blocks={'intro','conclusion','further_information','table','options','comparison'},
+            required_lists={'advantages','disadvantages'},wp_category_readback=bad)
+        checks={x['id']:x['status'] for x in actual['rules']}
+        self.assertEqual(checks['links.bound_pairs_exact'],'FAIL')
+        self.assertEqual(checks['wordpress.semantic_category_binding'],'PASS')
+        self.assertFalse(actual['full_110_hard_rules_verified'])
+
+
 if __name__=='__main__':unittest.main()

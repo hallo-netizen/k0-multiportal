@@ -1110,6 +1110,7 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
     real LT68 or full 110-HARD Hab checks. Those stay separate original owners.
     """
     from html.parser import HTMLParser
+    import html as htmllib
     from pathlib import Path
     import re
     import hashlib
@@ -1189,14 +1190,34 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
     # upstream. Reuse it ONCE for the entire original author batch; never
     # query WordPress again or make new category/type decisions.
     readback=json.loads((BINDINGS/'HAB_FROZEN_WP_CATEGORY_READBACK.json').read_text(encoding='utf-8'))
+    # Use ALL unchanged existing WordPress categories from ONE frozen original
+    # export. The former fixed 13-item selection rejected valid old categories.
+    # Validate the source and actual rows, not a magic number of selected terms.
+    categories=readback.get('categories')
     if (readback.get('contract')!='KMULTI_HAB_FROZEN_WORDPRESS_CATEGORIES_V1'
             or readback.get('source_snapshot_complete') is not True
+            or readback.get('category_tree_complete') is not True
             or readback.get('read_only') is not True
             or readback.get('live_http_reverified') is not False
-            or readback.get('source_snapshot_sha256')!='f9334c01b73f7b523a2298190f6e875b1b328d47fec8b26a02330d1eca8d470a'
-            or len(readback.get('categories',[]))!=13
-            or len(set(c['slug'] for c in readback['categories']))!=13
-            or len(set(c['term_id'] for c in readback['categories']))!=13):
+            or not isinstance(categories,list) or not categories
+            or readback.get('source_category_count')!=len(categories)
+            or not isinstance(readback.get('source_snapshot_sha256'),str)
+            or re.fullmatch(r'[a-f0-9]{64}',readback['source_snapshot_sha256']) is None
+            or not isinstance(readback.get('category_structure_sha256'),str)
+            or re.fullmatch(r'[a-f0-9]{64}',readback['category_structure_sha256']) is None
+            or not isinstance(readback.get('source_file_sha256'),str)
+            or re.fullmatch(r'[a-f0-9]{64}',readback['source_file_sha256']) is None
+            or not all(isinstance(c,dict) and
+                isinstance(c.get('slug'),str) and c['slug'] and
+                isinstance(c.get('name'),str) and c['name'] and
+                htmllib.unescape(c['name'])==c['name'] and
+                type(c.get('term_id')) is int and c['term_id']>=1
+                for c in categories)
+            or len({c['slug'] for c in categories})!=len(categories)
+            or len({c['term_id'] for c in categories})!=len(categories)
+            or readback.get('category_rows_sha256')!=hashlib.sha256(
+                json.dumps(categories,sort_keys=True,ensure_ascii=False,
+                separators=(',',':')).encode('utf-8')).hexdigest()):
         raise AuthoringBlocked('HAB_FROZEN_WORDPRESS_CATEGORY_SOURCE_RECEIPT_INVALID')
     status=[]
     original_author_rule_repairs=[]
