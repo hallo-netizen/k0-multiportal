@@ -476,6 +476,29 @@ jobs:
                       on_disk=json.loads(Path('KMULTI_HOBBY_ACTUAL_QA_NOT_IMPORT.json').read_text(encoding='utf-8'))
                       assert on_disk['source_batch_sha256']==batch
                       assert on_disk['status']==actual_hobby_qa['status']
+                      # REAL END-TO-END NEGATIVE PROOF: the original final
+                      # WordPress owner receives the exact current three HTMLs,
+                      # unchanged approved books and actual (failed) QA owner
+                      # receipt. No synthetic PASS, no additional checker,
+                      # no WordPress file, no mutation of other portal paths.
+                      import tempfile
+                      with tempfile.TemporaryDirectory(prefix='kmulti-hobby-real-final-owner-') as tmp:
+                          negative_out=Path(tmp)/'KMULTI_WORDPRESS_IMPORT.json'
+                          try:
+                              finalize_from_current_file(
+                                  os.environ['CURRENT_UPLOAD'],str(author_file),
+                                  'KMULTI_HOBBY_ACTUAL_QA_NOT_IMPORT.json',
+                                  str(rulebook_file),str(Path(tmp)/'no-certificate.json'),
+                                  str(negative_out),env={})
+                          except KMultiBlocked as exc:
+                              actual_denial=str(exc)
+                              assert actual_denial.startswith('EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED')
+                              assert not negative_out.exists(), 'FAILED_QA_CREATED_A_WORDPRESS_FILE'
+                              status['real_original_final_owner_called_after_native_QA']=True
+                              status['real_original_final_owner_correctly_denied']=actual_denial
+                              status['real_original_final_owner_synthetic_pass_used']=False
+                          else:
+                              raise SystemExit('UNAPPROVED_HOBBY_QA_REACHED_WORDPRESS_RELEASE')
                   Path('KMULTI_HOBBY_OWNER_CYCLE_NOT_IMPORT.json').write_text(
                       json.dumps(quality_task,ensure_ascii=False,indent=2)+'\n',
                       encoding='utf-8')
