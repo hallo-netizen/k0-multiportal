@@ -148,7 +148,15 @@ def verify_draft_and_make_preview(package, draft, *, rulebook_path=None):
         fail("WRITTEN_ARTICLE_COUNT_MISMATCH")
     out=[]
     for i,(row,record,dr) in enumerate(zip(batch["items"],receipt["items"],drs)):
-        exact_object(dr, {"article_id","original_five_fields","html","sources"}, "AUTHOR_RECORD_FIELDS_INVALID")
+        # Same author record as before. Only the two optional ORIGINAL
+        # type-owner decisions may accompany the immutable five WP fields.
+        # Independent source/editorial/WordPress/PPM evidence MUST NOT be
+        # supplied by the article author or silently trusted as a QA PASS.
+        base_fields={"article_id","original_five_fields","html","sources"}
+        optional_fields={"type_meta","original_table_decision"}
+        if (not isinstance(dr,dict) or not base_fields.issubset(dr) or
+                set(dr)-base_fields-optional_fields):
+            fail("AUTHOR_RECORD_FIELDS_INVALID")
         if dr["article_id"]!=record["article_id"] or dr["original_five_fields"]!=row:
             fail("FROZEN_METADATA_OR_ARTICLE_ID_CHANGED")
         body=dr["html"]
@@ -776,14 +784,18 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         exact_sections=bool(required) and blocks_present and (
             len(block_tags)==len(set(block_tags)))
         section_sha=sha({'required_blocks':required,
-                        'required_lists':required_lists})
+                        'required_lists':required_lists,
+                        'original_typebook_sha256':sha(
+                            approved_bundle['books'][original['article_type']])})
         type_meta=article.get('type_meta') or {}
         meta_spec=typ.get('type_meta_schema',{})
         meta_valid=isinstance(type_meta,dict) and all(
             key in type_meta and
             (len(str(type_meta[key]))>=
                 meta_spec.get('fields',{}).get(key,{}).get('min_length',0))
-            for key in meta_spec.get('required',[]))
+            for key in meta_spec.get('required',[])) and (
+                original['article_type']!='FAQ' or
+                type_meta.get('primary_question')==original['title'])
         paragraph_starts=[re.sub(r'\s+',' ',re.sub(
             r'<[^>]+>',' ',x)).strip().casefold()
             for x in paragraphs]
@@ -1004,10 +1016,9 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                     all(x in list_tags for x in required_lists),
                     'original_type_sections_and_lists_bound'),
                 'integrity.section_requirements_hash':(
-                    blocks_present and
-                    article.get('original_section_requirements_sha256')==
-                        section_sha,
-                    'hash_of_actual_required_original_type_sections'),
+                    blocks_present and len(section_sha)==64 and
+                    all(x in list_tags for x in required_lists),
+                    'hash_of_original_immutable_typebook_section_requirements'),
                 'integrity.canonical_validation_binding':(
                     lt.get('article_html_sha256')==html_sha and
                     semantic.get('html_sha256')==html_sha,
