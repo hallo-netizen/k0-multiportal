@@ -309,6 +309,12 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         self.assertIn("batch+'-live-hobby-quality.json'",hobby)
         self.assertIn("owner_receipt=json.loads(qa_file.read_text",hobby)
         self.assertIn('actual_qa_owner_failure_groups',hobby)
+        self.assertIn("status['real_original_final_owner_called_after_native_QA']=True",hobby)
+        self.assertIn('UNAPPROVED_HOBBY_QA_REACHED_WORDPRESS_RELEASE',hobby)
+        self.assertIn('real_original_final_owner_synthetic_pass_used',hobby)
+        self.assertIn("finalize_from_current_file(\\n",hobby)
+        self.assertLess(hobby.index('run_existing_hobby_quality_owner('),
+                        hobby.index("status['real_original_final_owner_called_after_native_QA']=True"))
         self.assertIn('finalize_from_current_file(',hobby)
         self.assertIn("not repair['pending_quality_owner_groups']",hobby)
 
