@@ -398,12 +398,29 @@ jobs:
                   status['next_owner_receipt']=('kmulti_author_drafts/'+batch+'.json'
                       if status.get('general_text_author_repair_required')
                       else 'kmulti_qa_evidence/'+batch+'.json')
-                  # Hobby-only repair connection: consume later ORIGINAL quality
-                  # findings once, group by existing owner, NEVER execute a
-                  # rule here or touch the Hab, K0 or common K-Multi stages.
-                  from hobby_trial.kmulti_hobby_bridge import handoff_existing_hobby_qa_repairs
+                  # The original Hobby quality owner runs here, ONCE per current
+                  # immutable author batch, after real source and LT owners.
+                  # No one invents 114 PASS results or pre-approves WordPress.
+                  from hobby_trial.kmulti_hobby_bridge import (
+                      handoff_existing_hobby_qa_repairs, run_existing_hobby_quality_owner)
+                  actual_hobby_qa=None
+                  if status.get('semantic_research_approved') is True:
+                      actual_hobby_qa=run_existing_hobby_quality_owner(
+                          current,author,catalog,bundle,source_owner,lt)
+                      Path('KMULTI_HOBBY_ACTUAL_QA_NOT_IMPORT.json').write_text(
+                          json.dumps(actual_hobby_qa,ensure_ascii=False,indent=2)+'\n',
+                          encoding='utf-8')
+                      status['hobby_actual_quality_owner_executed']=True
+                      status['hobby_actual_quality_checks_per_article']=[
+                          x['actual_checks_executed_here'] for x in actual_hobby_qa['items']]
+                      status['hobby_actual_failures_per_article']=[
+                          len(x['failed_rule_ids']) for x in actual_hobby_qa['items']]
+                      status['hobby_missing_full_qa_rule_results_per_article']=[
+                          len(x['pending_hard_rule_ids']) for x in actual_hobby_qa['items']]
+                  # Only an authentic externally produced full-QA receipt may
+                  # authorize release. The actual partial QA report cannot.
                   owner_receipt=(json.loads(qa_file.read_text(encoding='utf-8'))
-                                 if qa_file.is_file() else None)
+                                 if qa_file.is_file() else actual_hobby_qa)
                   repair=handoff_existing_hobby_qa_repairs(current,author,owner_receipt,catalog)
                   Path('KMULTI_HOBBY_REPAIR_HANDOFF_NOT_IMPORT.json').write_text(
                       json.dumps(repair,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
@@ -604,6 +621,7 @@ jobs:
             KMULTI_HOBBY_LIVE_STATUS.json
             KMULTI_HOBBY_SINGLE_QUALITY_OWNER_HANDOFF_NOT_IMPORT.json
             KMULTI_HOBBY_REPAIR_HANDOFF_NOT_IMPORT.json
+            KMULTI_HOBBY_ACTUAL_QA_NOT_IMPORT.json
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@v4
