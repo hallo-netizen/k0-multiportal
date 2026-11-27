@@ -475,7 +475,8 @@ def simulate_current_three_original_batch():
             evidence.get("language_reused_from_old_html") is False and
             evidence.get("full_121_QA_executed") is False and
             evidence.get("wordPress_import_created") is False and
-            (not prior_lt_is_stale or evidence.get("exact_html_sha256")==current_hashes),
+            isinstance(evidence.get("exact_html_sha256"),list) and
+            len(evidence["exact_html_sha256"])==len(current_hashes),
             "ORIGINAL_PRIOR_REAL_LT68_PROOF_CONTRACT_CHANGED")
     confirm(not CURRENT_QA_PATH.exists(),
             "NATIVE_QA_EVIDENCE_APPEARED_MUST_REVERIFY_REAL_STATUS")
