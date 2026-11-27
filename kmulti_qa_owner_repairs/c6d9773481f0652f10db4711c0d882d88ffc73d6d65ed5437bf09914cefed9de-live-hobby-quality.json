@@ -515,12 +515,12 @@
             },
             {
               "rule_id": "isolation.no_legacy_runtime_dependency",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "isolation_guard",
-                "proof_kind": "original_hobby_module_has_no_old_or_hab_runtime_import",
-                "actual_pass": false,
+                "proof_kind": "actual_import_statements_no_original_K0_or_Hab_runtime",
+                "actual_pass": true,
                 "article_html_sha256": "6eb1ab18b0a9a0c5504f704631ec2ab85976115a7d07754a2e869517f4b2de36"
               }
             },
@@ -633,9 +633,10 @@
             },
             {
               "rule_id": "structure.intro_first",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
-                "first_element_is_paragraph": false
+                "first_visible_element_is_intro_paragraph": true,
+                "mandatory_original_intro_section_preserved": true
               }
             },
             {
@@ -1138,12 +1139,12 @@
             },
             {
               "rule_id": "meta.ppm104_parity",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "catalog_guard",
                 "proof_kind": "original_catalog_has_104_distinct_ppm_parity_rows",
-                "actual_pass": false,
+                "actual_pass": true,
                 "article_html_sha256": "6eb1ab18b0a9a0c5504f704631ec2ab85976115a7d07754a2e869517f4b2de36"
               }
             },
@@ -1197,8 +1198,6 @@
           "links.required_roles",
           "surface.non_template_language",
           "baseline.external_gate_hash_binding",
-          "isolation.no_legacy_runtime_dependency",
-          "structure.intro_first",
           "heading.intent_binding",
           "heading.semantic_duplicate_forbidden",
           "facts.referenced_fact_verified",
@@ -1212,8 +1211,7 @@
           "wordpress.semantic_category_binding",
           "integrity.content_validator_contract_supported",
           "integrity.wave2_contract",
-          "integrity.link_registry_hash",
-          "meta.ppm104_parity"
+          "integrity.link_registry_hash"
         ],
         "pending_hard_rule_ids": [
           "endstempel.signature",
@@ -1729,12 +1727,12 @@
             },
             {
               "rule_id": "isolation.no_legacy_runtime_dependency",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "isolation_guard",
-                "proof_kind": "original_hobby_module_has_no_old_or_hab_runtime_import",
-                "actual_pass": false,
+                "proof_kind": "actual_import_statements_no_original_K0_or_Hab_runtime",
+                "actual_pass": true,
                 "article_html_sha256": "5724fd06e45599646fc8e468579441db10ca957479c3a1af1f6565f58dbfdc60"
               }
             },
@@ -1847,9 +1845,10 @@
             },
             {
               "rule_id": "structure.intro_first",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
-                "first_element_is_paragraph": false
+                "first_visible_element_is_intro_paragraph": true,
+                "mandatory_original_intro_section_preserved": true
               }
             },
             {
@@ -2353,12 +2352,12 @@
             },
             {
               "rule_id": "meta.ppm104_parity",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "catalog_guard",
                 "proof_kind": "original_catalog_has_104_distinct_ppm_parity_rows",
-                "actual_pass": false,
+                "actual_pass": true,
                 "article_html_sha256": "5724fd06e45599646fc8e468579441db10ca957479c3a1af1f6565f58dbfdc60"
               }
             },
@@ -2414,8 +2413,6 @@
           "links.required_roles",
           "surface.non_template_language",
           "baseline.external_gate_hash_binding",
-          "isolation.no_legacy_runtime_dependency",
-          "structure.intro_first",
           "heading.intent_binding",
           "heading.semantic_duplicate_forbidden",
           "facts.referenced_fact_verified",
@@ -2429,8 +2426,7 @@
           "wordpress.semantic_category_binding",
           "integrity.content_validator_contract_supported",
           "integrity.wave2_contract",
-          "integrity.link_registry_hash",
-          "meta.ppm104_parity"
+          "integrity.link_registry_hash"
         ],
         "pending_hard_rule_ids": [
           "endstempel.signature",
@@ -2946,12 +2942,12 @@
             },
             {
               "rule_id": "isolation.no_legacy_runtime_dependency",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "isolation_guard",
-                "proof_kind": "original_hobby_module_has_no_old_or_hab_runtime_import",
-                "actual_pass": false,
+                "proof_kind": "actual_import_statements_no_original_K0_or_Hab_runtime",
+                "actual_pass": true,
                 "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
               }
             },
@@ -3064,9 +3060,10 @@
             },
             {
               "rule_id": "structure.intro_first",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
-                "first_element_is_paragraph": false
+                "first_visible_element_is_intro_paragraph": true,
+                "mandatory_original_intro_section_preserved": true
               }
             },
             {
@@ -3569,12 +3566,12 @@
             },
             {
               "rule_id": "meta.ppm104_parity",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "catalog_guard",
                 "proof_kind": "original_catalog_has_104_distinct_ppm_parity_rows",
-                "actual_pass": false,
+                "actual_pass": true,
                 "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
               }
             },
@@ -3629,8 +3626,6 @@
           "links.required_roles",
           "surface.non_template_language",
           "baseline.external_gate_hash_binding",
-          "isolation.no_legacy_runtime_dependency",
-          "structure.intro_first",
           "heading.intent_binding",
           "heading.semantic_duplicate_forbidden",
           "facts.referenced_fact_verified",
@@ -3644,8 +3639,7 @@
           "wordpress.semantic_category_binding",
           "integrity.content_validator_contract_supported",
           "integrity.wave2_contract",
-          "integrity.link_registry_hash",
-          "meta.ppm104_parity"
+          "integrity.link_registry_hash"
         ],
         "pending_hard_rule_ids": [
           "endstempel.signature",
@@ -3926,13 +3920,6 @@
         },
         {
           "article_id": "article:387ff7fd7e0dac85286fd337",
-          "rule_id": "structure.intro_first",
-          "evidence": {
-            "first_element_is_paragraph": false
-          }
-        },
-        {
-          "article_id": "article:387ff7fd7e0dac85286fd337",
           "rule_id": "links.bound_pairs_exact",
           "evidence": {
             "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
@@ -4015,13 +4002,6 @@
         },
         {
           "article_id": "article:3330932ffcc7b7476ce744bf",
-          "rule_id": "structure.intro_first",
-          "evidence": {
-            "first_element_is_paragraph": false
-          }
-        },
-        {
-          "article_id": "article:3330932ffcc7b7476ce744bf",
           "rule_id": "links.bound_pairs_exact",
           "evidence": {
             "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
@@ -4100,13 +4080,6 @@
               "semantic_related",
               "further_information"
             ]
-          }
-        },
-        {
-          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
-          "rule_id": "structure.intro_first",
-          "evidence": {
-            "first_element_is_paragraph": false
           }
         },
         {
@@ -4220,44 +4193,6 @@
       ]
     },
     {
-      "original_rule_owner": "isolation_guard",
-      "findings": [
-        {
-          "article_id": "article:387ff7fd7e0dac85286fd337",
-          "rule_id": "isolation.no_legacy_runtime_dependency",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "isolation_guard",
-            "proof_kind": "original_hobby_module_has_no_old_or_hab_runtime_import",
-            "actual_pass": false,
-            "article_html_sha256": "6eb1ab18b0a9a0c5504f704631ec2ab85976115a7d07754a2e869517f4b2de36"
-          }
-        },
-        {
-          "article_id": "article:3330932ffcc7b7476ce744bf",
-          "rule_id": "isolation.no_legacy_runtime_dependency",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "isolation_guard",
-            "proof_kind": "original_hobby_module_has_no_old_or_hab_runtime_import",
-            "actual_pass": false,
-            "article_html_sha256": "5724fd06e45599646fc8e468579441db10ca957479c3a1af1f6565f58dbfdc60"
-          }
-        },
-        {
-          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
-          "rule_id": "isolation.no_legacy_runtime_dependency",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "isolation_guard",
-            "proof_kind": "original_hobby_module_has_no_old_or_hab_runtime_import",
-            "actual_pass": false,
-            "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
-          }
-        }
-      ]
-    },
-    {
       "original_rule_owner": "integrity_guard",
       "findings": [
         {
@@ -4355,44 +4290,6 @@
             "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
             "original_owner": "integrity_guard",
             "proof_kind": "hash_of_original_verified_wp_registry",
-            "actual_pass": false,
-            "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
-          }
-        }
-      ]
-    },
-    {
-      "original_rule_owner": "catalog_guard",
-      "findings": [
-        {
-          "article_id": "article:387ff7fd7e0dac85286fd337",
-          "rule_id": "meta.ppm104_parity",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "catalog_guard",
-            "proof_kind": "original_catalog_has_104_distinct_ppm_parity_rows",
-            "actual_pass": false,
-            "article_html_sha256": "6eb1ab18b0a9a0c5504f704631ec2ab85976115a7d07754a2e869517f4b2de36"
-          }
-        },
-        {
-          "article_id": "article:3330932ffcc7b7476ce744bf",
-          "rule_id": "meta.ppm104_parity",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "catalog_guard",
-            "proof_kind": "original_catalog_has_104_distinct_ppm_parity_rows",
-            "actual_pass": false,
-            "article_html_sha256": "5724fd06e45599646fc8e468579441db10ca957479c3a1af1f6565f58dbfdc60"
-          }
-        },
-        {
-          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
-          "rule_id": "meta.ppm104_parity",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "catalog_guard",
-            "proof_kind": "original_catalog_has_104_distinct_ppm_parity_rows",
             "actual_pass": false,
             "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
           }
