@@ -237,7 +237,16 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertEqual({decisions[i] for i in hard-later}
                              <= {'PASS','FAIL'},True)
             self.assertEqual(item['actual_checks_executed_here'],107)
-            self.assertIn('structure.required_blocks',item['failed_rule_ids'])
+            # THIS test reads the CURRENT real authors, not 21 Nov fixtures.
+            # Required structures and the three previously self-contradictory
+            # owner controls must pass; unavailable independent proof must fail.
+            for proven in ('structure.required_blocks',
+                           'structure.intro_first',
+                           'meta.ppm104_parity',
+                           'isolation.no_legacy_runtime_dependency'):
+                self.assertEqual(decisions[proven],'PASS',proven)
+            self.assertEqual(decisions['facts.referenced_fact_verified'],'FAIL')
+            self.assertEqual(decisions['links.registry_active'],'FAIL')
             self.assertIn('links.registry_active',item['failed_rule_ids'])
             self.assertIn('facts.referenced_fact_verified',item['failed_rule_ids'])
             self.assertEqual(item['authoring_approved'],False)
@@ -251,6 +260,22 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
         self.assertEqual(len(grouped['deferred_post_wordpress_rule_ids']),7)
         self.assertTrue(all(g['original_rule_owner'] for g in grouped['pending_quality_owner_groups']))
         self.assertEqual(grouped['rules_executed_here'],0)
+
+    def test_negative_hobby_system_contract_fails_if_original_catalog_is_modified(self):
+        original=k.run_existing_hobby_quality_owner(
+            self.package,self.author,self.catalog,self.book,
+            self.semantic,self.synthetic_language_test_only)
+        self.assertEqual([x['actual_checks_executed_here']
+                          for x in original['items']],[107,107,107])
+        # Fail closed if the frozen original 121/114 authority changes;
+        # this is a negative QA guard, not a new checking stage.
+        damaged=copy.deepcopy(self.catalog)
+        damaged['rules'].pop()
+        with self.assertRaisesRegex(
+                k.KMultiBlocked,'HOBBY_ACTUAL_QA_ORIGINAL_BOOK_OR_CATALOG_INVALID|HOBBY_ACTUAL_QA_ORIGINAL_121_CATALOG_CHANGED'):
+            k.run_existing_hobby_quality_owner(
+                self.package,self.author,damaged,self.book,
+                self.semantic,self.synthetic_language_test_only)
 
     def test_hobby_whole_quality_reports_explicit_real_source_block_not_fake_release(self):
         result=k.run_existing_hobby_quality_owner(
