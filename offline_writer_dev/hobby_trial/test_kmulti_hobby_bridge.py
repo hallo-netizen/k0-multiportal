@@ -440,12 +440,42 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
             accepted=k.verify_draft_and_make_preview(original,revised)
             self.assertEqual(accepted['article_count'],3)
             self.assertFalse(accepted['ready_for_wordpress_import'])
-            # A text revision invalidates the old original research/LT
-            # receipts; the next original owner MUST rerun. No fake PASS.
+            # A text revision invalidates old original research/LT;
+            # the next original owner MUST rerun. No stale approval.
             with self.assertRaises(k.KMultiBlocked):
                 k.run_existing_hobby_quality_owner(
                     original,revised,native.catalog,native.book,
                     native.semantic,native.synthetic_language_test_only)
+            # POSITIVE repair-cycle simulation: explicit TEST-ONLY current
+            # source/LT receipt binding (never an actual LT rerun or a
+            # signed fact approval). The SAME native QA owner must now
+            # really rerun all 107 pre-WP controls on the revised text and
+            # hand the remaining real failures to the SAME author.
+            import hashlib
+            new_html_sha=hashlib.sha256(
+                revised['articles'][0]['html'].encode('utf-8')).hexdigest()
+            simulated_source=copy.deepcopy(native.semantic)
+            simulated_language=copy.deepcopy(native.synthetic_language_test_only)
+            simulated_source['items'][0]['html_sha256']=new_html_sha
+            simulated_language['items'][0]['article_html_sha256']=new_html_sha
+            rerun=k.run_existing_hobby_quality_owner(
+                original,revised,native.catalog,native.book,
+                simulated_source,simulated_language)
+            self.assertEqual(rerun['items'][0]['html_sha256'],new_html_sha)
+            self.assertEqual(
+                [x['actual_checks_executed_here'] for x in rerun['items']],
+                [107,107,107])
+            self.assertEqual(
+                [len(x['pending_hard_rule_ids']) for x in rerun['items']],
+                [7,7,7])
+            self.assertFalse(rerun['all_107_pre_wordpress_hard_pass'])
+            routed=k.handoff_existing_hobby_qa_repairs(
+                original,revised,rerun,native.catalog)
+            self.assertEqual(routed['status'],
+                             'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
+            self.assertEqual(routed['pending_quality_owner_groups'],[])
+            self.assertGreater(len(routed['groups']),0)
+            self.assertFalse(routed['wordpress_import_created'])
 
     def test_positive_test_only_complete_quality_handoff_reaches_original_final_gate(self):
         """Transport-only positive at same existing owner; original gate safe."""
