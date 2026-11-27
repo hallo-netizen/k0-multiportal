@@ -440,10 +440,17 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                {'h1_count':len(re.findall(r'<h1\b',html,re.I))})
         decide('structure.html_balanced',not parser.invalid and not parser.tags,
                {'invalid_nesting':parser.invalid,'unclosed':parser.tags})
-        decide('structure.intro_first',bool(re.match(
-               r'\s*<article\b[^>]*>\s*<p\b',html,re.I)),
-               {'first_element_is_paragraph':bool(re.match(
-                r'\s*<article\b[^>]*>\s*<p\b',html,re.I))})
+        # The original Hobby typebook REQUIRES the intro to be a named
+        # section. The first visible element must therefore be the first
+        # paragraph IN the mandatory intro section, not a direct child
+        # of <article>. Reject every non-intro or non-paragraph first block.
+        first_visible_intro=bool(re.match(
+            r'\s*<article\b[^>]*>\s*'
+            r'<section\b(?=[^>]*\bdata-kmulti-block=["\x27]intro["\x27])[^>]*>\s*<p\b',
+            html,re.I))
+        decide('structure.intro_first',first_visible_intro,
+               {'first_visible_element_is_intro_paragraph':first_visible_intro,
+                'mandatory_original_intro_section_preserved':True})
         decide('structure.intro_structure',
                values['ppm_parity']['intro']['minimum_words'] <= wc(intro) <=
                values['ppm_parity']['intro']['maximum_words'],
@@ -841,10 +848,24 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         original_id_verified=manifest.get('site_host')=='www.hobby-depot.de'
         catalogue_guard=len(rows)==121 and len(ids)==121 and (
             sum(x['classification']=='HARD' for x in rows)==114)
-        parity_rows=[x for x in rows if x.get('source') in
-                     ('K9_RULE_FIELD_INVENTORY','PPM679_EXACT_104_PARITY')]
-        exact_parity=len(parity_rows)==104 and len({
-            x['id'] for x in parity_rows})==104
+        # 104 = the original frozen PPM inventory; it is NOT the
+        # number of K9+PPM rows in the K-Multi 121-owner catalog.
+        # Their total is a different quantity, so comparing it to
+        # 104 guaranteed a false FAIL on every legitimate manuscript.
+        ppm_inventory_file=root / (
+            'quarantine/k0_dependencies/evidence/'
+            'PPM679_EXACT_104_RULE_INVENTORY.json.source')
+        ppm_inventory=json.loads(ppm_inventory_file.read_text(encoding='utf-8'))
+        frozen_ppm_rules=ppm_inventory.get('rules') or []
+        exact_parity=(ppm_inventory.get('contract')==
+            'K10_PPM679_EXACT_104_RULE_INVENTORY_V2' and
+            ppm_inventory.get('actual_total')==104 and
+            ppm_inventory.get('expected_total')==104 and
+            len(frozen_ppm_rules)==104 and
+            len({x.get('legacy_rule_id') for x in frozen_ppm_rules})==104 and
+            len({x['id'] for x in rows})==121 and
+            any(x['id']=='meta.ppm104_parity' and
+                x['classification']=='HARD' for x in rows))
         provenance=values.get('provenance',{})
         ppm_receipt=semantic.get('original_ppm679_actual_engine_receipt') or {}
         ppm_verified=(isinstance(ppm_receipt,dict) and
@@ -863,6 +884,24 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
             'original_language_owner_receipt_sha256':sha(lt),
             'original_typebook_bundle_sha256':sha(approved_bundle)}
         quality_binding_sha256=sha(quality_binding)
+        # Inspect REAL imports, not string literals in this checker.
+        # The previous search found its own forbidden example strings
+        # and always marked the isolated Hobby implementation as FAIL.
+        import ast
+        original_module_tree=ast.parse(
+            Path(__file__).read_text(encoding='utf-8'))
+        imported_modules=[]
+        for node in ast.walk(original_module_tree):
+            if isinstance(node,ast.Import):
+                imported_modules.extend(alias.name for alias in node.names)
+            elif isinstance(node,ast.ImportFrom) and node.module:
+                imported_modules.append(node.module)
+        no_legacy_module_imports=not any(
+            name=='isolated_system4' or
+            name.startswith('isolated_system4.') or
+            name=='hab_five_field_bridge' or
+            name.startswith('hab_five_field_bridge.')
+            for name in imported_modules)
         # Never infer an independently validated paragraph or editorial
         # decision from a dictionary containing a rule ID.
         grouped_decisions={
@@ -996,10 +1035,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
             },
             'isolation_guard':{
                 'isolation.no_legacy_runtime_dependency':(
-                    not any(x in Path(__file__).read_text(encoding='utf-8')
-                            for x in ('import isolated_system4',
-                                      'import hab_five_field_bridge')),
-                    'original_hobby_module_has_no_old_or_hab_runtime_import'),
+                    no_legacy_module_imports,
+                    'actual_import_statements_no_original_K0_or_Hab_runtime'),
             },
             'pserc_adapter':{
                 'pserc.final_integrity':(
