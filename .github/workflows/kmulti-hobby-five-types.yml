@@ -10,6 +10,9 @@ on:
       - 'offline_writer_dev/hobby_rule_profile_preflight.py'
       - 'offline_writer_dev/test_hobby_rule_profile_preflight.py'
       - 'offline_writer_dev/hobby_trial/test_kmulti_hobby_real_three_full_chain_simulation.py'
+      - 'kmulti_author_drafts/*.json'
+      - 'kmulti_source_semantic_reviews/*.json'
+      - 'kmulti_review/HOBBYDEPOT_3_FAQ_PRUEFBERICHT_20261127.json'
       - 'offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_LT68_RESULT_20261121.json'
       - 'offline_rules/shared/RULE_CATALOG.json'
       - 'offline_writer_dev/test_hobby_authoring_handoff.py'
@@ -198,11 +201,28 @@ jobs:
           path: offline_writer_dev/HOBBY_RULE_PROFILE_121_PENDING_NOT_APPROVED.json
           if-no-files-found: error
           retention-days: 7
-      - name: Run ONE original WordPress three-FAQ to signed-WordPress-output rehearsal
+      - name: Run ONE original WordPress three-FAQ whole-chain simulation with CURRENT real articles and isolated fake-QA transport
         run: |
           python -m pip install --quiet 'cryptography>=42,<46'
           cd offline_writer_dev/hobby_trial
           python test_kmulti_hobby_real_three_full_chain_simulation.py --report KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path('KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          current=data['current_three_real_wordpress_articles_full_chain_simulation']
+          assert current['exact_real_original_articles']==3
+          assert current['current_fact_source_trace_count']==16
+          assert current['current_source_review_paragraphs']==51
+          assert current['current_existing_onefile_positive_transport_SIMULATED_ONLY']['draft_wordpress_article_count_in_temp']==3
+          assert current['real_HARD_owner_quality_pass'] is False
+          assert current['real_import_file_created'] is False
+          assert data['real_wordpress_output_file'] is None
+          print(json.dumps({'whole_run_real_source_and_3_html':'PASS',
+             'one_existing_wordpress_file_writer_simulated':'PASS_TEST_ONLY',
+             'real_full_HARD_QA':'BLOCKED_NOT_EXECUTED',
+             'real_wordpress_import_created':False},ensure_ascii=False))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: KMULTI-HOBBY-ORIGINAL-THREE-FAQ-ONE-FULL-CHAIN-REHEARSAL-NOT-IMPORT
