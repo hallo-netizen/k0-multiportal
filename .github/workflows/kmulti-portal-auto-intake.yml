@@ -398,7 +398,21 @@ jobs:
                   status['next_owner_receipt']=('kmulti_author_drafts/'+batch+'.json'
                       if status.get('general_text_author_repair_required')
                       else 'kmulti_qa_evidence/'+batch+'.json')
-                  if qa_file.is_file() and not status.get('general_text_author_repair_required'):
+                  # Hobby-only repair connection: consume later ORIGINAL quality
+                  # findings once, group by existing owner, NEVER execute a
+                  # rule here or touch the Hab, K0 or common K-Multi stages.
+                  from hobby_trial.kmulti_hobby_bridge import handoff_existing_hobby_qa_repairs
+                  owner_receipt=(json.loads(qa_file.read_text(encoding='utf-8'))
+                                 if qa_file.is_file() else None)
+                  repair=handoff_existing_hobby_qa_repairs(current,author,owner_receipt,catalog)
+                  Path('KMULTI_HOBBY_REPAIR_HANDOFF_NOT_IMPORT.json').write_text(
+                      json.dumps(repair,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                  status['hobby_qa_repair_handoff']=repair['status']
+                  status['original_hobby_repair_groups']=len(repair['groups'])
+                  if repair['groups']:
+                      status['status']='LIVE_HOBBY_RETURN_TO_EXISTING_REPAIR_OWNERS'
+                      status['next_owner_receipt']='kmulti_author_drafts/'+batch+'.json'
+                  if qa_file.is_file() and not status.get('general_text_author_repair_required') and not repair['groups']:
                       try:
                           end=finalize_from_current_file(os.environ['CURRENT_UPLOAD'],str(author_file),
                               str(qa_file),str(rulebook_file),str(certificate),'KMULTI_WORDPRESS_IMPORT.json')
@@ -589,6 +603,7 @@ jobs:
             KMULTI_EXISTING_SINGLE_QA_OWNER_BLOCK_NOT_IMPORT.json
             KMULTI_HOBBY_LIVE_STATUS.json
             KMULTI_HOBBY_SINGLE_QUALITY_OWNER_HANDOFF_NOT_IMPORT.json
+            KMULTI_HOBBY_REPAIR_HANDOFF_NOT_IMPORT.json
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@v4
