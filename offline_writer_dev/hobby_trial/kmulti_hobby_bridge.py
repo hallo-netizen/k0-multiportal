@@ -662,6 +662,390 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                ==original['article_type'],
                {'original_type':original['article_type'],
                 'exact_hobby_type_book_authorized':True})
+        # ONE EXISTING QUALITY OWNER, one grouped pass over the complete
+        # PRE-WORDPRESS part of the unchanged 121-rule catalog.  Like the
+        # original Hab chain, a rendered-WordPress decision is later, not
+        # improperly demanded before the draft exists.  An unavailable
+        # substantive proof is a genuine FAIL, never an invented PASS.
+        #
+        # The checker is still invoked ONCE for the whole authored batch;
+        # no new worker, K0 runtime, Hab evaluator, or rulebook is called.
+        typ=values['types'].get(original['article_type'],{})
+        block_tags=re.findall(
+            r'<(?:section|p)\b[^>]*\bdata-kmulti-block=["\x27]([^"\x27]+)',html,re.I)
+        list_tags=re.findall(
+            r'<(?:ul|ol)\b[^>]*\bdata-kmulti-list=["\x27]([^"\x27]+)',html,re.I)
+        section_ids=re.findall(
+            r'<section\b[^>]*\bid=["\x27]([^"\x27]+)',html,re.I)
+        structured_sections=re.findall(
+            r'<section\b([^>]*)>(.*?)</section>',html,re.I|re.S)
+        section_contents={}
+        for props,content in structured_sections:
+            label=re.search(r'\bdata-kmulti-block=["\x27]([^"\x27]+)',props,re.I)
+            if label:section_contents[label.group(1)]=content
+        required=typ.get('required_blocks',[])
+        required_lists=typ.get('required_lists',[])
+        blocks_present=bool(block_tags) and all(x in block_tags for x in required)
+        block_order=[block_tags.index(x) for x in required if x in block_tags]
+        content_nonempty=bool(structured_sections) and all(
+            re.sub(r'<[^>]+>',' ',x).strip() for _,x in structured_sections)
+        source_rows=semantic.get('fact_trace_bindings_pre_full_HARD_QA') or []
+        source_by_id={x.get('fact_id'):x for x in source_rows}
+        trace_tags=re.findall(r'<span\b[^>]*\bppm-source-trace\b[^>]*>',html,re.I)
+        trace_pairs=[]
+        for tag in trace_tags:
+            attrs=dict(re.findall(
+                r'([\w-]+)=["\x27]([^"\x27]+)',tag,re.I))
+            trace_pairs.append(attrs)
+        traces_exact=bool(source_rows) and len(trace_pairs)==len(source_rows) and all(
+            x.get('data-fact-id') in source_by_id and
+            x.get('data-source-hash')==
+                source_by_id[x['data-fact-id']].get('original_capture_sha256') and
+            x.get('data-source-title')==
+                source_by_id[x['data-fact-id']].get('source_title_from_original_publisher')
+            for x in trace_pairs)
+        source_pack_certified=(semantic.get('source_owner_semantic_decision')==
+            'FULL_VERIFIED_FACT_PACK_CERTIFIED' and
+            bool(source_rows) and
+            all(x.get('proof_level')=='SIGNED_ORIGINAL_FACT_PACK_VERIFIED'
+                for x in source_rows))
+        link_tags=re.findall(r'<a\b[^>]*>',html,re.I)
+        link_defs=[]
+        for tag in link_tags:
+            attrs=dict(re.findall(r'([\w-]+)=["\x27]([^"\x27]+)',tag,re.I))
+            link_defs.append(attrs)
+        valid_links=(len(link_defs)==values['global']['visible_links_exact'] and
+            all(x.get('href','').startswith('/') and
+                not x.get('href','').startswith('//') for x in link_defs) and
+            {x.get('data-kmulti-link-role') for x in link_defs}==
+                set(values['global']['required_link_roles']))
+        link_registry=article.get('verified_wp_link_registry')
+        verified_link_registry=(isinstance(link_registry,dict) and
+            link_registry.get('site_host')=='www.hobby-depot.de' and
+            link_registry.get('verified') is True and
+            link_registry.get('source_batch_sha256')==batch['batch_sha256'] and
+            len(link_registry.get('pairs') or [])==len(link_defs) and
+            all(x.get('href')==y.get('href') and
+                x.get('data-kmulti-link-role')==y.get('role')
+                for x,y in zip(link_defs,link_registry['pairs'])))
+        table_tags=re.findall(r'<table\b[^>]*>',html,re.I)
+        table_bodies=re.findall(r'<table\b[^>]*>(.*?)</table>',html,re.I|re.S)
+        rows_in_table=[len(re.findall(r'<tr\b',b,re.I)) for b in table_bodies]
+        heading_cells=re.findall(r'<th\b[^>]*>(.*?)</th>',html,re.I|re.S)
+        data_cells=re.findall(r'<td\b[^>]*>(.*?)</td>',html,re.I|re.S)
+        cell_text=lambda x:' '.join(unescape(re.sub(r'<[^>]*>',' ',x)).split())
+        table_decision=article.get('original_table_decision') or {}
+        omitted_correctly=(not table_tags and
+            table_decision.get('decision')=='OMIT_NO_ADDED_VALUE' and
+            table_decision.get('exception_code') in
+                values['table']['omission_exception']['allowed_codes'] and
+            len(str(table_decision.get('rationale',''))) >=
+                values['table']['omission_exception']['rationale_minimum_chars'])
+        table_policy_ok=bool(table_tags) or omitted_correctly
+        table_markup_ok=all(
+            any(cls in tag for cls in values['global']['canonical_table_classes'])
+            for tag in table_tags)
+        table_structure_ok=bool(table_bodies) and all(
+            re.search(r'<thead\b',b,re.I) and re.search(r'<tbody\b',b,re.I)
+            and len(re.findall(r'<tr\b',b,re.I))>=5 for b in table_bodies)
+        short_cells=all(wc(cell_text(x))<=
+            values['table']['other_cells_hard_maximum_words'] and
+            not re.search(r'[.!?](?:\s|$)',cell_text(x))
+            for x in data_cells)
+        short_labels=all(wc(cell_text(x))<=
+            values['table']['header_maximum_words'] for x in heading_cells)
+        section_with_trace=lambda block:any(
+            x.get('data-fact-id') in source_by_id and
+            x.get('data-fact-id','') in section_contents.get(block,'')
+            for x in trace_pairs)
+        # A source marker may be inserted as HTML inside a section, but a
+        # real reference must be checked against its frozen publisher row.
+        source_labels_ok=traces_exact and all(
+            x.get('source_quotation_anchor','') in body for x in source_rows)
+        exact_sections=bool(required) and blocks_present and (
+            len(block_tags)==len(set(block_tags)))
+        section_sha=sha({'required_blocks':required,
+                        'required_lists':required_lists})
+        type_meta=article.get('type_meta') or {}
+        meta_spec=typ.get('type_meta_schema',{})
+        meta_valid=isinstance(type_meta,dict) and all(
+            key in type_meta and
+            (len(str(type_meta[key]))>=
+                meta_spec.get('fields',{}).get(key,{}).get('min_length',0))
+            for key in meta_spec.get('required',[]))
+        paragraph_starts=[re.sub(r'\s+',' ',re.sub(
+            r'<[^>]+>',' ',x)).strip().casefold()
+            for x in paragraphs]
+        intro_openings=[]
+        for batch_article in draft['articles']:
+            m=re.search(r'<p(?:\s[^>]*)?>(.*?)</p>',
+                        batch_article['html'],re.I|re.S)
+            intro_openings.append(' '.join(re.sub(
+                r'<[^>]*>',' ',m.group(1) if m else '').split()).casefold()[:160])
+        intro_variety=(len(intro_openings)==len(set(intro_openings)))
+        content_heading_pairs=[
+            (heading,cell_text(chunks[i+1]))
+            for i,heading in enumerate(headings) if i+1<len(chunks)]
+        stopwords=set(values['heading']['significant_keyword_stop_tokens'])
+        def meaningful_tokens(x):
+            return {z for z in re.findall(r'[\wäöüß]+',x.casefold())
+                    if len(z)>3 and z not in stopwords}
+        intent_bound=all(
+            bool(meaningful_tokens(h)&meaningful_tokens(txt))
+            for h,txt in content_heading_pairs if h.lower() not in
+                ('fazit','weiterführende informationen'))
+        common_h2_prefixes=[h.split()[0].casefold() for h in normal_h2 if h.split()]
+        distinct_h2=(len(common_h2_prefixes)==0 or
+                     len(set(common_h2_prefixes))>1)
+        keyword_tokens=meaningful_tokens(original['target_keyword'])
+        heading_token_count=sum(
+            bool(keyword_tokens&meaningful_tokens(h)) for h in normal_h2)
+        heading_staccato=all(
+            wc(h)>2 for h in normal_h2) and
+            heading_token_count<=values['heading'].get(
+                'significant_target_keyword_token_h2_occurrences_max',999)
+        target_phrase=original['target_keyword'].casefold()
+        target_occurrences=sum(target_phrase in h.casefold() for h in normal_h2)
+        allowed_target=values['heading']['exact_target_phrase_occurrences_max']
+        no_generic_surface=not any(
+            x.casefold() in body.casefold()
+            for x in values['surface']['forbidden_generator_phrases'])
+        editorial_receipt=article.get('original_editorial_owner_review') or {}
+        editorial_verified=(editorial_receipt.get('status')=='PASS' and
+            editorial_receipt.get('article_html_sha256')==html_sha and
+            editorial_receipt.get('original_batch_sha256')==batch['batch_sha256'])
+        manifest=package.get('word_press_order_receipt') or {}
+        original_id_verified=manifest.get('site_host')=='www.hobby-depot.de'
+        catalogue_guard=len(rows)==121 and len(ids)==121 and (
+            sum(x['classification']=='HARD' for x in rows)==114)
+        parity_rows=[x for x in rows if x.get('source') in
+                     ('K9_RULE_FIELD_INVENTORY','PPM679_EXACT_104_PARITY')]
+        exact_parity=len(parity_rows)==104 and len({
+            x['id'] for x in parity_rows})==104
+        provenance=values.get('provenance',{})
+        real_baseline_bound=(language_report['jar_sha256']==
+            provenance.get('lt68_sha256') and
+            bool(article.get('original_ppm679_actual_engine_receipt')))
+        # Never infer an independently validated paragraph or editorial
+        # decision from a dictionary containing a rule ID.
+        grouped_decisions={
+            'fact_trace_checker':{
+                'facts.trace_required':(traces_exact and bool(block_tags),
+                    'actual_source_spans_and_original_blocks'),
+                'facts.trace_required_blocks':(traces_exact and
+                    all(section_with_trace(x) for x in
+                        typ.get('fact_trace_required_blocks',[])
+                        if x in section_contents),'source_traces_in_factual_blocks'),
+                'facts.visible_unit_fact_refs':(traces_exact,
+                    'all_visible_trace_ids_exactly_bound'),
+                'facts.referenced_fact_verified':(source_pack_certified,
+                    'independent_original_fact_pack_certified'),
+                'facts.referenced_fact_type_allowed':(bool(source_rows) and
+                    all(x.get('original_url','').startswith('https://')
+                        and x.get('source_title_from_original_publisher')
+                        for x in source_rows),'actual_original_publisher_rows'),
+                'facts.fact_pack_coverage':(source_pack_certified,
+                    'original_fact_pack_has_required_certification'),
+                'facts.trace_lexical_support':(source_labels_ok,
+                    'original_source_quotation_anchors_occurring_in_manuscript'),
+                'facts.runtime_fact_allowlist':(traces_exact and
+                    len(source_by_id)==len(source_rows),
+                    'no_unbound_fact_ids_in_manuscript'),
+            },
+            'structural_checker':{
+                'structure.duplicate_block_names_forbidden':(
+                    bool(block_tags) and len(block_tags)==len(set(block_tags)),
+                    'original_section_marker_names_unique'),
+                'structure.required_blocks':(blocks_present,
+                    'original_type_required_sections_present'),
+                'structure.required_blocks_nonempty':(
+                    blocks_present and content_nonempty,
+                    'required_section_content_nonempty'),
+                'structure.section_ids_unique':(
+                    bool(section_ids) and len(section_ids)==len(set(section_ids)),
+                    'unique_original_section_ids'),
+                'structure.section_order':(
+                    blocks_present and block_order==sorted(block_order),
+                    'required_original_sections_in_authorized_order'),
+                'type.metadata_schema':(meta_valid,'actual_original_type_metadata_schema'),
+                'structure.topic_specific_special_logic_forbidden':(
+                    bool(original_id_verified) and
+                    original['title'].casefold() not in
+                    Path(__file__).read_text(encoding='utf-8').casefold(),
+                    'no_exact_topic_branch_in_original_hobby_checker'),
+                'links.bound_pairs_exact':(
+                    valid_links and verified_link_registry,
+                    'three_exact_real_wordpress_registry_role_href_pairs'),
+                'links.registry_active':(
+                    verified_link_registry,'original_wp_link_registry_verified'),
+                'links.distributed_across_blocks':(
+                    valid_links and len({
+                        x for x,y in section_contents.items()
+                        if '<a ' in y.lower()})>=2,
+                    'roles_visible_in_distinct_original_sections'),
+                'wordpress.semantic_category_binding':(
+                    isinstance(article.get('verified_wp_category_readback'),dict)
+                    and article['verified_wp_category_readback'].get('slug')==
+                        original['category'] and
+                    article['verified_wp_category_readback'].get('site_host')==
+                        'www.hobby-depot.de' and
+                    article['verified_wp_category_readback'].get('verified') is True,
+                    'exact_current_wordpress_category_readback'),
+            },
+            'editorial_checker':{
+                'heading.grammatical_variety':(distinct_h2,
+                    'multiple_distinct_heading_openings'),
+                'heading.keyword_staccato_forbidden':(heading_staccato,
+                    'no_keyword_only_heading_staccato'),
+                'heading.natural_concrete_section_language':(editorial_verified,
+                    'independent_exact_html_editorial_approval_required'),
+                'heading.target_phrase_control':(
+                    target_occurrences<=allowed_target,
+                    'original_keyword_phrase_heading_limit'),
+                'surface.non_template_language':(
+                    no_generic_surface and editorial_verified,
+                    'current_html_editorial_approval_and_forbidden_phrases'),
+                'surface.repetition_forbidden':(
+                    len(paragraph_starts)==len(set(paragraph_starts))
+                    and no_generic_surface,
+                    'no_exact_repeated_paragraph_or_forbidden_generator_text'),
+                'heading.intent_binding':(intent_bound and editorial_verified,
+                    'heading_content_lexical_match_plus_editorial_signoff'),
+                'heading.semantic_duplicate_forbidden':(
+                    editorial_verified and len(normalized)==len(set(normalized)),
+                    'original_editorial_owner_semantic_heading_review'),
+                'surface.intro_similarity':(intro_variety,
+                    'three_original_article_introductions_not_identical'),
+            },
+            'table_checker':{
+                'table.canonical_classes':(table_markup_ok,
+                    'every_present_table_uses_original_canonical_class'),
+                'table.compact_cells':(short_cells,
+                    'every_present_table_cell_compact'),
+                'table.compact_labels':(short_labels,
+                    'every_present_header_compact'),
+                'table.post_summary_policy':(
+                    not table_bodies or bool(re.search(
+                        r'</table>\s*<p\b',html,re.I)),
+                    'post_table_summary_after_any_present_table'),
+                'table.value_required_if_present':(
+                    not table_bodies or all(
+                        any(cell_text(c) for c in re.findall(
+                            r'<td\b[^>]*>(.*?)</td>',tb,re.I|re.S))
+                        for tb in table_bodies),
+                    'present_table_has_real_cell_values'),
+                'table.presence_policy':(table_policy_ok,
+                    'table_present_or_documented_original_faq_exception'),
+                'table.minimum_rows':(
+                    not table_bodies or all(n>=5 for n in rows_in_table),
+                    'original_four_content_rows_plus_header_if_present'),
+                'table.structure':(not table_bodies or table_structure_ok,
+                    'original_thead_and_tbody_when_table_present'),
+                'table.optional_decision_documented':(
+                    bool(table_tags) or omitted_correctly,
+                    'explicit_table_omit_exception_with_reason'),
+            },
+            'catalog_guard':{
+                'table.rule_active':(
+                    bool(values['table']['presence_policy']) and
+                    bool(values['global']['canonical_table_classes']),
+                    'unchanged_table_rule_authority_is_present'),
+                'meta.ppm104_parity':(exact_parity,
+                    'original_catalog_has_104_distinct_ppm_parity_rows'),
+            },
+            'baseline_guard':{
+                'baseline.external_gate_hash_binding':(real_baseline_bound,
+                    'actual_original_ppm_engine_receipt_and_lt_hash'),
+            },
+            'isolation_guard':{
+                'isolation.no_legacy_runtime_dependency':(
+                    not any(x in Path(__file__).read_text(encoding='utf-8')
+                            for x in ('import isolated_system4',
+                                      'import hab_five_field_bridge')),
+                    'original_hobby_module_has_no_old_or_hab_runtime_import'),
+            },
+            'pserc_adapter':{
+                'pserc.final_integrity':(
+                    original_id_verified and issuer['article_id']==article['article_id']
+                    and semantic['html_sha256']==html_sha,
+                    'original_wp_manifest_and_exact_html_identity'),
+            },
+            'integrity_guard':{
+                'integrity.content_validator_contract_supported':(
+                    bool(article.get('original_ppm679_actual_engine_receipt')),
+                    'original_content_validator_evidence_not_proxied'),
+                'integrity.section_requirements_present':(
+                    blocks_present and bool(required_lists) and
+                    all(x in list_tags for x in required_lists),
+                    'original_type_sections_and_lists_bound'),
+                'integrity.section_requirements_hash':(
+                    blocks_present and
+                    article.get('original_section_requirements_sha256')==
+                        section_sha,
+                    'hash_of_actual_required_original_type_sections'),
+                'integrity.canonical_validation_binding':(
+                    lt.get('article_html_sha256')==html_sha and
+                    semantic.get('html_sha256')==html_sha,
+                    'same_exact_manuscript_for_source_and_language'),
+                'integrity.wave2_contract':(
+                    bool(article.get('original_ppm679_actual_engine_receipt')),
+                    'original_complete_ppm679_wave2_receipt'),
+                'integrity.quality_binding_present':(
+                    bool(article.get('original_canonical_quality_binding')),
+                    'original_sealed_single_qa_owner_binding'),
+                'integrity.quality_binding_hash':(
+                    isinstance(article.get('original_canonical_quality_binding'),dict)
+                    and article.get('original_canonical_quality_binding_sha256')==
+                        sha(article['original_canonical_quality_binding']),
+                    'hash_of_the_existing_quality_owner_binding'),
+                'integrity.link_registry_hash':(
+                    verified_link_registry and
+                    link_registry.get('registry_sha256')==
+                        sha(link_registry.get('pairs')),
+                    'hash_of_original_verified_wp_registry'),
+                'integrity.language_delta_evidence':(
+                    lt.get('status')=='PASS' and
+                    lt.get('article_html_sha256')==html_sha,
+                    'genuine_language_owner_exact_html_identity'),
+                'integrity.known_error_contract':(
+                    all(checked.get(x,('FAIL',))[0]=='PASS' for x in (
+                        'surface.known_regression_patterns_forbidden',
+                        'surface.known_unnatural_language_forbidden')) and
+                    no_generic_surface,'original_known_error_checks_pass'),
+            }
+        }
+        # Iterate ORIGINAL OWNERS, not an invented list of 114 separate
+        # workflows. All remaining pre-WordPress HARD owners must return a
+        # genuine PASS or FAIL in this SAME quality invocation.
+        original_owners={r['owner'] for r in rows}
+        for owner,decisions in grouped_decisions.items():
+            if owner not in original_owners:
+                fail('HOBBY_ORIGINAL_QUALITY_OWNER_UNKNOWN:'+owner)
+            for rule_id,(actual_pass,proof_kind) in decisions.items():
+                if rule_id not in checked:
+                    decide(rule_id,actual_pass,{
+                        'checked_by':'ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER',
+                        'original_owner':owner,'proof_kind':proof_kind,
+                        'actual_pass':bool(actual_pass),
+                        'article_html_sha256':html_sha})
+        # The original seven AFTER-WordPress checks stay unexecuted until
+        # that artifact exists. None is waived and no publication is allowed.
+        post_wordpress={r['id'] for r in rows if (
+            r['owner']=='wordpress_verify_adapter' or
+            r['check_stage']=='WORDPRESS_VERIFY')}|{
+            'endstempel.signature','integrity.internal_marker_bound'}
+        if len(post_wordpress)!=7:
+            fail('HOBBY_ORIGINAL_SEVEN_POST_WORDPRESS_OWNER_CONTRACT_DRIFT')
+        pre_hard={r['id'] for r in rows
+                  if r['classification']=='HARD' and
+                  r['id'] not in post_wordpress}
+        unfinished=pre_hard-set(checked)
+        if unfinished:
+            fail('HOBBY_PRE_WORDPRESS_OWNER_GROUP_COVERAGE_MISSING:'+
+                 ','.join(sorted(unfinished)))
+        # The original batch is not automatically approved just because its
+        # original owners have been invoked. Negative findings and missing
+        # source/editorial proofs are returned together to the same author.
         # All remaining owner decisions are explicitly UNEXECUTED. They are
         # neither waived nor fabricated; return them to their original owner.
         statuses=[]
