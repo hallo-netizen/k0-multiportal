@@ -118,4 +118,55 @@ class IndependentlyAuthoredTrialTests(unittest.TestCase):
         self.assertIn('LANGUAGETOOL_6_8',res['missing_full_quality_proof'])
         self.assertFalse(res['ready_for_wordpress_import'])
 
+
+class HobbyOriginalOwnerRepairHandoffTests(unittest.TestCase):
+    """Test ONLY the existing owner's return path; no 114-rule QA execution."""
+    def setUp(self):
+        self.catalog=json.loads((Path(__file__).resolve().parents[2] /
+            'offline_rules/shared/RULE_CATALOG.json').read_text(encoding='utf-8'))
+        self.draft=copy.deepcopy(DRAFT)
+        self.qa={
+            'contract':'KMULTI_HOBBY_FULL_QA_EVIDENCE_V1',
+            'source_batch_sha256':PKG['k0_intake']['batch_sha256'],
+            'publish_allowed':False,
+            'items':[{
+                'article_id':x['article_id'],
+                'plan_slot':x['original_five_fields']['plan_slot'],
+                'html_sha256':__import__('hashlib').sha256(x['html'].encode('utf-8')).hexdigest(),
+                'rules':{'results':[]},
+            } for x in self.draft['articles']]
+        }
+
+    def test_no_QA_receipt_stays_waiting_not_approved(self):
+        handoff=k.handoff_existing_hobby_qa_repairs(PKG,self.draft,None,self.catalog)
+        self.assertEqual(handoff['status'],'WAITING_ORIGINAL_HOBBY_QUALITY_OWNER')
+        self.assertEqual(handoff['rules_executed_here'],0)
+        self.assertFalse(handoff['quality_approved_here'])
+        self.assertFalse(handoff['wordpress_import_created'])
+
+    def test_two_existing_failed_owner_results_return_in_one_group(self):
+        ids=[r['id'] for r in self.catalog['rules']
+             if r.get('classification')=='HARD' and r.get('owner')=='balance_checker']
+        self.assertGreaterEqual(len(ids),2)
+        self.qa['items'][0]['rules']['results']=[
+            {'rule_id':ids[0],'status':'FAIL','evidence':'TEST_ONLY_OWNER_FINDING'},
+            {'rule_id':ids[1],'status':'FAIL','evidence':'TEST_ONLY_OWNER_FINDING'}]
+        handoff=k.handoff_existing_hobby_qa_repairs(PKG,self.draft,self.qa,self.catalog)
+        self.assertEqual(handoff['status'],'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
+        self.assertEqual(len(handoff['groups']),1)
+        self.assertEqual(handoff['groups'][0]['original_rule_owner'],'balance_checker')
+        self.assertEqual(len(handoff['groups'][0]['findings']),2)
+        self.assertEqual(handoff['rules_executed_here'],0)
+        self.assertFalse(handoff['publish_allowed'])
+
+    def test_stale_or_wrong_portal_QA_cannot_trigger_repair(self):
+        wrong=copy.deepcopy(self.qa)
+        wrong['source_batch_sha256']='0'*64
+        with self.assertRaises(k.KMultiBlocked):
+            k.handoff_existing_hobby_qa_repairs(PKG,self.draft,wrong,self.catalog)
+        wrong=copy.deepcopy(self.qa)
+        wrong['items'][0]['html_sha256']='0'*64
+        with self.assertRaises(k.KMultiBlocked):
+            k.handoff_existing_hobby_qa_repairs(PKG,self.draft,wrong,self.catalog)
+
 if __name__=='__main__':unittest.main(verbosity=2)
