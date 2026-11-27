@@ -1,6 +1,6 @@
 {
   "contract": "KMULTI_ORIGINAL_HOBBY_QA_OWNER_REPAIR_REQUEST_V1",
-  "status": "REVISED_REAL_LT68_PASS_16_SOURCE_TRACE_MARKERS_DRAFT_BOUND_FULL_121_HARD_QA_AND_INTERNAL_LINKS_OPEN",
+  "status": "EDITORIAL_THREE_FAQ_READY_FOR_REAL_RECHECK_AND_ORIGINAL_121_HARD_QA_NOT_RELEASED",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
   "word_press_article_ids": [
@@ -34,21 +34,21 @@
     "results": [
       {
         "article_id": "article:387ff7fd7e0dac85286fd337",
-        "article_html_sha256": "cad9ef8110db409e00872cc708e31846e2aa472e0bb36eed1dc9f62498a017be",
-        "status": "PASS",
-        "unresolved_findings": 0
+        "article_html_sha256": "5a854890389a9bc4abfc3db2d941a6c91f08e4e4cba26b00170a9b06845ff2be",
+        "status": "PENDING_NEW_REAL_LANGUAGETOOL_68_FOR_EXACT_HTML",
+        "unresolved_findings": null
       },
       {
         "article_id": "article:3330932ffcc7b7476ce744bf",
-        "article_html_sha256": "d1748a2fe68d73b0f215c57551732729536050fec9e3d2a84487b0aa8939b41f",
-        "status": "PASS",
-        "unresolved_findings": 0
+        "article_html_sha256": "0f005fdaea5e7ca7e8f8926d8382337281d52c8e5ddaaa6382030b42ada9568c",
+        "status": "PENDING_NEW_REAL_LANGUAGETOOL_68_FOR_EXACT_HTML",
+        "unresolved_findings": null
       },
       {
         "article_id": "article:ca53fa9bf64655ef03ff1b9e",
-        "article_html_sha256": "3ed6b38c91ff923a646752f7ac77103522074d096f9f04e2b41258fc21a381ec",
-        "status": "PASS",
-        "unresolved_findings": 0
+        "article_html_sha256": "0549f35bec9fc89d27d5d5fe2c7422fffc009155b460d6db1666022f77ce8c42",
+        "status": "PENDING_NEW_REAL_LANGUAGETOOL_68_FOR_EXACT_HTML",
+        "unresolved_findings": null
       }
     ],
     "original_owner_run": "https://github.com/hallo-netizen/k0-multiportal/actions/runs/45852206407",
@@ -659,6 +659,29 @@
       "genuine_121_rule_QA_completed": false,
       "original_inner_wordpress_link_required_roles_verified": false,
       "wordpress_import_created": false
+    },
+    "final_three_FAQ_review_handoff_20261127": {
+      "exact_author_file": "kmulti_author_drafts/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json",
+      "exact_git_blob_sha": "923292096a82e718660ad6f290558a56d42474f4",
+      "source_review_file": "kmulti_source_semantic_reviews/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json",
+      "source_review_git_blob_sha": "860bbf1ce6db17c4a95d4f7cdd6ae1479758940e",
+      "review_document": "kmulti_review/HOBBYDEPOT_3_FAQ_PRUEFFASSUNG_20261127.md",
+      "review_report": "kmulti_review/HOBBYDEPOT_3_FAQ_PRUEFBERICHT_20261127.json",
+      "three_original_articles_written_as_one_batch": true,
+      "word_counts": [
+        894,
+        880,
+        891
+      ],
+      "rebalanced_sections_100_to_220": true,
+      "conclusion_ratio_at_least_0_08": true,
+      "original_article_metadata_and_10_source_urls_unchanged": true,
+      "original_source_trace_refs_preserved": 16,
+      "language_refresh_pending": true,
+      "complete_121_QA_pending": true,
+      "internal_wordpress_links_pending": true,
+      "WordPress_file_not_released": true,
+      "user_later_single_run_contract": "ONE_SINGLE_UNINTERRUPTED_ORIGINAL_KMULTI_RUN_FROM_ONE_UPLOAD_TO_VERIFIED_WORDPRESS_DRAFT_JSON"
     }
   }
 }
