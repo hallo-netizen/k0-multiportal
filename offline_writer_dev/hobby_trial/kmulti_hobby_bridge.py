@@ -534,11 +534,11 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         decide('structure.section_h2_exact_one',
                bool(headings) and len(re.findall(r'<h2\b',html,re.I))==len(headings),
                {'h2_count':len(headings)})
+        link_sections=[i for i,part in enumerate(chunks)
+                       if re.search(r'<a\b',part,re.I)]
         decide('links.not_clustered_at_end',
-               bool(links) and html.lower().find('<a ')<
-               html.lower().find('<h2>fazit</h2>'),
-               {'all_links_are_not_only_at_end':bool(links) and
-                html.lower().find('<a ')<html.lower().find('<h2>fazit</h2>')})
+               len(link_sections)>=2 and any(i<len(chunks)-2 for i in link_sections),
+               {'actual_sections_with_links':link_sections})
         decide('links.further_information_position',
                bool(further) and bool(re.search(r'<a\b',further,re.I)),
                {'further_information_has_visible_link':bool(
@@ -562,17 +562,16 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                phrase.lower() in body.lower() for phrase in
                values['ppm_parity']['known_language_regression_phrases']),
                {'unnatural_phrase_count':0})
-        decide('surface.repetition_forbidden',not any(
-               phrase.lower() in body.lower() for phrase in
-               values['surface']['forbidden_generator_phrases']),
-               {'known_template_regression':False})
-        decide('heading.natural_concrete_section_language',
-               bool(headings) and not any(
-                   h.lower() in (x.lower() for x in generic_headings)
-                   or any(y in h.lower() for y in banned_fragments)
-                   for h in normal_h2),
-               {'checked_known_generic_or_forbidden_heading_patterns':True,
-                'semantic_filler_still_requires_original_editorial_owner':True})
+        if any(phrase.lower() in body.lower() for phrase in
+               values['surface']['forbidden_generator_phrases']):
+            decide('surface.repetition_forbidden',False,
+                   {'known_generator_phrase_present':True,
+                    'repetition_elsewhere_not_approved':True})
+        if any(h.lower() in (x.lower() for x in generic_headings)
+               or any(y in h.lower() for y in banned_fragments)
+               for h in normal_h2):
+            decide('heading.natural_concrete_section_language',False,
+                   {'forbidden_generic_heading_found':True})
         # This narrow known-pattern guard does not approve semantic heading
         # usefulness; leave that decision open to the original editor.
         # The above measurable rejection of forbidden headings is a concrete
@@ -595,11 +594,12 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                all(lead.count(w)<=values['heading']['repeated_heading_lead_word_max']
                    for w in set(lead)),
                {'heading_first_words':lead})
-        decide('heading.grammatical_variety',len(set(lead))>=min(2,len(lead)),
-               {'distinct_leading_words':len(set(lead))})
-        decide('heading.semantic_duplicate_forbidden',len(normalized)==len(set(normalized)),
-               {'duplicate_exact_normalized_headings':0,
-                'near_synonymous_heading_review_still_required':True})
+        if len(lead)>=2 and len(set(lead))<2:
+            decide('heading.grammatical_variety',False,
+                   {'all_headings_start_identically':True})
+        if len(normalized)!=len(set(normalized)):
+            decide('heading.semantic_duplicate_forbidden',False,
+                   {'duplicate_exact_normalized_headings':True})
         sentences=[x.strip().casefold() for x in re.split(r'(?<=[.!?])\s+',body)
                    if len(x.split())>=5]
         duplicates=len(sentences)-len(set(sentences))
@@ -611,7 +611,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                      if x not in stop]
         title_terms=set(re.findall(r'\w+',original['title'].lower()))
         decide('title.keyword_required',
-               bool(significant) and bool(set(significant)&title_terms),
+               bool(significant) and set(significant).issubset(title_terms),
                {'original_target_keyword':original['target_keyword'],
                 'significant_target_tokens_in_original_title':sorted(set(significant)&title_terms)})
         decide('table.required_for_comparison',original['article_type']!='Vergleich'
