@@ -55,6 +55,20 @@ jobs:
           else:
               raise RuntimeError('Missing real language engine improperly accepted')
           PY
+      - name: Simulate ONE complete original Hobby K-Multi run with real three texts and isolated test-only final transport
+        run: |
+          python test_kmulti_hobby_real_three_full_chain_simulation.py --report KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          p=a['current_three_real_wordpress_articles_full_chain_simulation']
+          assert p['exact_real_original_articles']==3
+          assert p['current_source_review_paragraphs']==51
+          assert p['current_existing_onefile_positive_transport_SIMULATED_ONLY']['draft_wordpress_article_count_in_temp']==3
+          assert p['real_import_file_created'] is False and p['real_HARD_owner_quality_pass'] is False
+          print('PASS: full original K-Multi chain simulated once; positive final WordPress transport test-only, never real QA')
+          PY
       - name: Verify no false WordPress file or stale output with independent security gate
         run: |
           python -m unittest -v test_kmulti_safe_delivery.py
@@ -106,4 +120,5 @@ jobs:
           path: |
             offline_writer_dev/hobby_trial/KMULTI_HOBBY_3_FAQ_TESTAUFTRAEGE.json
             offline_writer_dev/hobby_trial/KMULTI_HOBBY_3_FAQ_PREVIEW.json
+            offline_writer_dev/hobby_trial/KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json
           retention-days: 7
