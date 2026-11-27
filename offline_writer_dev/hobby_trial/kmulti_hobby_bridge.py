@@ -200,6 +200,12 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
                 not isinstance(authored.get("html"), str)):
             fail("HOBBY_REPAIR_AUTHOR_IDENTITY_CHANGED")
 
+    deferred_post_wordpress={r['id'] for r in catalog.get('rules',[])
+        if r.get('owner')=='wordpress_verify_adapter' or
+           r.get('check_stage')=='WORDPRESS_VERIFY'}|{
+        'endstempel.signature','integrity.internal_marker_bound'}
+    if len(deferred_post_wordpress)!=7:
+        fail('HOBBY_ORIGINAL_POST_WORDPRESS_OWNER_COVERAGE_CHANGED')
     result = {
         "contract": "KMULTI_HOBBY_EXISTING_REPAIR_HANDOFF_V1",
         "portal_id": "hobby_depot",
@@ -207,6 +213,7 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
         "status": "WAITING_ORIGINAL_HOBBY_QUALITY_OWNER",
         "groups": [],
         "pending_quality_owner_groups": [],
+        "deferred_post_wordpress_rule_ids": sorted(deferred_post_wordpress),
         "same_original_author_batch": True,
         "rules_executed_here": 0,
         "quality_approved_here": False,
@@ -254,15 +261,16 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
                     "PASS", "FAIL", "NOT_EXECUTED", "NOT_APPLICABLE"):
                 fail("HOBBY_REPAIR_RULE_RESULT_NOT_ORIGINAL")
             seen.add(rule_id)
-            if state == "FAIL":
+            if state == "FAIL" and rule_id in original_hard:
                 owner = by_id[rule_id]
                 grouped.setdefault(owner, []).append({
                     "article_id": authored["article_id"],
                     "rule_id": rule_id,
                     "evidence": finding.get("evidence"),
                 })
-            elif state == "NOT_EXECUTED" and rule_id in original_hard:
-                # A missing native QA proof belongs to its ORIGINAL QA owner,
+            elif (state == "NOT_EXECUTED" and rule_id in original_hard
+                  and rule_id not in deferred_post_wordpress):
+                # A missing pre-WordPress proof belongs to its ORIGINAL owner,
                 # not to the article author. Group all pending rules by owner.
                 waiting_owner.setdefault(by_id[rule_id], []).append({
                     "article_id": authored["article_id"],
@@ -704,7 +712,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
             x.get('data-source-title')==
                 source_by_id[x['data-fact-id']].get('source_title_from_original_publisher')
             for x in trace_pairs)
-        source_pack_certified=(semantic.get('source_owner_semantic_decision')==
+        source_pack_certified=(source_receipt.get('actual_full_fact_pack_approved') is True
+            and semantic.get('source_owner_semantic_decision')==
             'FULL_VERIFIED_FACT_PACK_CERTIFIED' and
             bool(source_rows) and
             all(x.get('proof_level')=='SIGNED_ORIGINAL_FACT_PACK_VERIFIED'
@@ -1060,6 +1069,11 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                     'stage':rule['check_stage']
                 }
             statuses.append({'rule_id':key,'status':status,'evidence':proof})
+        # The original rule catalog, not a second checker, establishes the
+        # pre-/post-WordPress gate. Never mark deferred render checks PASS.
+        pre_passed=(source_pack_certified and
+            all(r['status']=='PASS' for r in statuses if
+                r['rule_id'] in pre_hard))
         failures=[r for r in statuses if r['status']=='FAIL']
         pending=[r for r in statuses if r['status']=='NOT_EXECUTED'
                  and next(k for k in rows if k['id']==r['rule_id'])['classification']=='HARD']
@@ -1067,31 +1081,40 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
             'article_id':article['article_id'],
             'plan_slot':original['plan_slot'],
             'html_sha256':html_sha,
-            'research':{'status':'NOT_EXECUTED',
-                        'reason':'FROZEN_SOURCE_SEMANTICS_APPROVED_FULL_FACT_PACK_NOT_CERTIFIED',
+            'research':{'status':('PASS' if source_pack_certified else 'NOT_EXECUTED'),
+                        'reason':('FULL_VERIFIED_ORIGINAL_FACT_PACK' if source_pack_certified else
+                                  'FROZEN_SOURCE_SEMANTICS_APPROVED_FULL_FACT_PACK_NOT_CERTIFIED'),
                         'article_html_sha256':html_sha,
-                        'sources_verified':False,'claims_traced':False},
+                        'sources_verified':source_pack_certified,
+                        'claims_traced':source_pack_certified},
             'language':{'status':lt['status'],'engine':'LanguageTool 6.8',
                         'jar_sha256':language_report['jar_sha256'],
                         'unresolved_findings':lt['unresolved_findings'],
                         'article_html_sha256':html_sha},
-            'rules':{'status':'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED',
+            'rules':{'status':('READY_FOR_WORDPRESS_DRAFT_VERIFY' if pre_passed else
+                                'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED'),
                      'article_html_sha256':html_sha,
                      'results':statuses},
-            'authoring_approved':False,
+            'authoring_approved':pre_passed,
             'actual_checks_executed_here':len(checked),
             'failed_rule_ids':[r['rule_id'] for r in failures],
             'pending_hard_rule_ids':[r['rule_id'] for r in pending]
         })
+    batch_preapproved=(len(evidence_items)==len(draft['articles']) and
+        all(x['authoring_approved'] for x in evidence_items))
     return {
         'contract':'KMULTI_HOBBY_FULL_QA_EVIDENCE_V1',
         'portal_id':'hobby_depot',
         'source_batch_sha256':batch['batch_sha256'],
         'rulebook_sha256':sha(approved_bundle),
         'publish_allowed':False,
-        'status':'ACTUAL_NATIVE_HOBBY_QUALITY_RESULTS_FAIL_CLOSED_REPAIR_PENDING',
+        'status':('ORIGINAL_KMULTI_PRE_WORDPRESS_QA_APPROVED'
+                  if batch_preapproved else
+                  'ACTUAL_NATIVE_HOBBY_QUALITY_RESULTS_FAIL_CLOSED_REPAIR_PENDING'),
         'items':evidence_items,
         'full_114_hard_pass':False,
+        'all_107_pre_wordpress_hard_pass':batch_preapproved,
+        'seven_original_post_wordpress_hard_deferred':True,
         'real_article_count':len(evidence_items),
         'original_hard_rule_total':114,
         'no_original_k0_runtime':True,
