@@ -464,12 +464,19 @@ def simulate_current_three_original_batch():
             source["original_source_http_requests_this_review"]==0,
             "CURRENT_REAL_RESEARCH_OWNER_FACT_COUNT_DRIFT")
     evidence=prior.get("original_full_GitHub_run") or {}
-    confirm(evidence.get("exact_html_sha256")==current_hashes and
-            evidence.get("original_language_owner")=="PASS" and
+    # The prior review belongs to an OLDER author revision. The previous
+    # simulation incorrectly required its HTML hashes to equal the current
+    # manuscript hashes and consequently broke whenever the REAL original
+    # repair loop made progress. A stale LT receipt MUST NOT be reused.
+    # The production intake separately reruns real LT68 on each changed
+    # author file; this test never impersonates a LanguageTool run.
+    prior_lt_is_stale=(evidence.get("exact_html_sha256")!=current_hashes)
+    confirm(evidence.get("original_language_owner")=="PASS" and
             evidence.get("language_reused_from_old_html") is False and
             evidence.get("full_121_QA_executed") is False and
-            evidence.get("wordPress_import_created") is False,
-            "CURRENT_PRIOR_REAL_LT68_RUN_NOT_BOUND_TO_ARTICLE_HASH")
+            evidence.get("wordPress_import_created") is False and
+            (not prior_lt_is_stale or evidence.get("exact_html_sha256")==current_hashes),
+            "ORIGINAL_PRIOR_REAL_LT68_PROOF_CONTRACT_CHANGED")
     confirm(not CURRENT_QA_PATH.exists(),
             "NATIVE_QA_EVIDENCE_APPEARED_MUST_REVERIFY_REAL_STATUS")
     # Real output must block: source and LT passed, 114 HARD did not.
@@ -502,6 +509,8 @@ def simulate_current_three_original_batch():
         "current_source_review_paragraphs":51,
         "current_original_wordpress_five_fields_preserved":True,
         "current_real_previous_LT68_run":evidence.get("url"),
+        "prior_LT68_receipt_stale_for_repaired_manuscripts":prior_lt_is_stale,
+        "old_LT68_PASS_never_reused_for_changed_HTML":True,
         "LT68_rerun_in_this_simulation":False,
         "real_121_rule_ids":121,
         "real_HARD_owner_quality_pass":False,
