@@ -169,4 +169,67 @@ class HobbyOriginalOwnerRepairHandoffTests(unittest.TestCase):
         with self.assertRaises(k.KMultiBlocked):
             k.handoff_existing_hobby_qa_repairs(PKG,self.draft,wrong,self.catalog)
 
+
+class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
+    """REAL article checks; synthetic LT receipt here is TEST ONLY, not a release."""
+    @classmethod
+    def setUpClass(cls):
+        root=Path(__file__).resolve().parents[2]
+        batch='c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de'
+        cls.package=json.loads((root/'kmulti_inbox/20261126-hobbydepot-user-original-3faq-1042.json').read_text(encoding='utf-8'))
+        cls.author=json.loads((root/'kmulti_author_drafts'/(batch+'.json')).read_text(encoding='utf-8'))
+        cls.catalog=json.loads((root/'offline_rules/shared/RULE_CATALOG.json').read_text(encoding='utf-8'))
+        cls.book=json.loads((root/'kmulti_approved_rulebooks'/(batch+'.json')).read_text(encoding='utf-8'))
+        cls.semantic=json.loads((root/'kmulti_source_semantic_reviews'/(batch+'.json')).read_text(encoding='utf-8'))
+        cls.synthetic_language_test_only={
+            'status':'PASS','engine':'LanguageTool 6.8',
+            'jar_sha256':'2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8',
+            'items':[{
+                'article_id':a['article_id'],
+                'article_html_sha256':__import__('hashlib').sha256(
+                    a['html'].encode('utf-8')).hexdigest(),
+                'status':'PASS','unresolved_findings':0,
+            } for a in cls.author['articles']]
+        }
+
+    def test_current_three_hobby_articles_get_actual_evidence_and_real_failures(self):
+        result=k.run_existing_hobby_quality_owner(
+            self.package,self.author,self.catalog,self.book,
+            self.semantic,self.synthetic_language_test_only)
+        self.assertEqual(result['real_article_count'],3)
+        self.assertFalse(result['full_114_hard_pass'])
+        self.assertFalse(result['wordpress_import_created'])
+        for item in result['items']:
+            self.assertGreater(item['actual_checks_executed_here'],15)
+            results=item['rules']['results']
+            self.assertEqual(len(results),121)
+            self.assertEqual({r['rule_id'] for r in results},
+                             {r['id'] for r in self.catalog['rules']})
+            self.assertIn('links.relative_internal_only',item['failed_rule_ids'])
+            self.assertIn('links.required_roles',item['failed_rule_ids'])
+            self.assertGreater(len(item['pending_hard_rule_ids']),0)
+            self.assertEqual(item['authoring_approved'],False)
+        grouped=k.handoff_existing_hobby_qa_repairs(
+            self.package,self.author,result,self.catalog)
+        self.assertEqual(grouped['status'],'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
+        self.assertTrue(any(g['original_rule_owner']=='structural_checker'
+                            for g in grouped['groups']))
+        self.assertEqual(grouped['rules_executed_here'],0)
+
+    def test_wrong_original_article_html_cannot_use_frozen_source_receipt(self):
+        mutated=copy.deepcopy(self.author)
+        mutated['articles'][0]['html'] += 'AUFTRAG_GEAENDERT'
+        with self.assertRaises(k.KMultiBlocked):
+            k.run_existing_hobby_quality_owner(
+                self.package,mutated,self.catalog,self.book,self.semantic,
+                self.synthetic_language_test_only)
+
+    def test_false_full_QA_catalog_is_blocked(self):
+        wrong=copy.deepcopy(self.catalog)
+        wrong['rules'].pop()
+        with self.assertRaises(k.KMultiBlocked):
+            k.run_existing_hobby_quality_owner(
+                self.package,self.author,wrong,self.book,self.semantic,
+                self.synthetic_language_test_only)
+
 if __name__=='__main__':unittest.main(verbosity=2)
