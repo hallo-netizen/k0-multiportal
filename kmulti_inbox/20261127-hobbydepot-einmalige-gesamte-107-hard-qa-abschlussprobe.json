@@ -1,0 +1,111 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 3,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Ist Bogenschießen ein teures Hobby?",
+                "target_keyword": "Ist Bogenschießen ein teures Hobby?",
+                "category": "bogenschiessen-faq",
+                "article_type": "FAQ",
+                "plan_slot": "6e4213857b28e14048e214932f5933e38436013924e93dce91805ec69d9fbfac"
+            },
+            {
+                "title": "Welche Regeln gelten beim 3D-Bogenschießen?",
+                "target_keyword": "3d bogenschießen regeln",
+                "category": "3d-bogenschiessen-faq",
+                "article_type": "FAQ",
+                "plan_slot": "8d8585074b8334512fbe7070a4f4c46aaf5fc61cc7b9ffb448a064b1205403a6"
+            },
+            {
+                "title": "Wie finde ich einen 3D-Bogenschießen-Parcours?",
+                "target_keyword": "3d-bogenschießen parcours",
+                "category": "3d-bogenschiessen-faq",
+                "article_type": "FAQ",
+                "plan_slot": "c20d7d3014eeffabfc84a02b2cd2f69b708d226c9ea5aa8a4bad17b158506b05"
+            }
+        ],
+        "batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "www.hobby-depot.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 3,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Ist Bogenschießen ein teures Hobby?",
+                    "target_keyword": "Ist Bogenschießen ein teures Hobby?",
+                    "category": "bogenschiessen-faq",
+                    "article_type": "FAQ",
+                    "plan_slot": "6e4213857b28e14048e214932f5933e38436013924e93dce91805ec69d9fbfac"
+                },
+                {
+                    "title": "Welche Regeln gelten beim 3D-Bogenschießen?",
+                    "target_keyword": "3d bogenschießen regeln",
+                    "category": "3d-bogenschiessen-faq",
+                    "article_type": "FAQ",
+                    "plan_slot": "8d8585074b8334512fbe7070a4f4c46aaf5fc61cc7b9ffb448a064b1205403a6"
+                },
+                {
+                    "title": "Wie finde ich einen 3D-Bogenschießen-Parcours?",
+                    "target_keyword": "3d-bogenschießen parcours",
+                    "category": "3d-bogenschiessen-faq",
+                    "article_type": "FAQ",
+                    "plan_slot": "c20d7d3014eeffabfc84a02b2cd2f69b708d226c9ea5aa8a4bad17b158506b05"
+                }
+            ],
+            "batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Ist Bogenschießen ein teures Hobby?",
+                    "target_keyword": "Ist Bogenschießen ein teures Hobby?",
+                    "category": "bogenschiessen-faq",
+                    "article_type": "FAQ",
+                    "plan_slot": "6e4213857b28e14048e214932f5933e38436013924e93dce91805ec69d9fbfac"
+                },
+                "order_id": "TXE-abb89b9e508899cd8a1b828c41dc44ef",
+                "article_id": "article:387ff7fd7e0dac85286fd337",
+                "search_intent": "Welche Anschaffungs- und laufenden Kosten verursacht Bogenschießen als Hobby?"
+            },
+            {
+                "metadata_binding": {
+                    "title": "Welche Regeln gelten beim 3D-Bogenschießen?",
+                    "target_keyword": "3d bogenschießen regeln",
+                    "category": "3d-bogenschiessen-faq",
+                    "article_type": "FAQ",
+                    "plan_slot": "8d8585074b8334512fbe7070a4f4c46aaf5fc61cc7b9ffb448a064b1205403a6"
+                },
+                "order_id": "TXE-e3e62e725b16eed0e03fab1c51d96ada",
+                "article_id": "article:3330932ffcc7b7476ce744bf",
+                "search_intent": "Welche Regeln gelten beim 3D-Bogenschießen?"
+            },
+            {
+                "metadata_binding": {
+                    "title": "Wie finde ich einen 3D-Bogenschießen-Parcours?",
+                    "target_keyword": "3d-bogenschießen parcours",
+                    "category": "3d-bogenschiessen-faq",
+                    "article_type": "FAQ",
+                    "plan_slot": "c20d7d3014eeffabfc84a02b2cd2f69b708d226c9ea5aa8a4bad17b158506b05"
+                },
+                "order_id": "TXE-b245e5267a54f8dd17895d6df4a95d30",
+                "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+                "search_intent": "Wie findet man einen geeigneten Parcours für 3D-Bogenschießen?"
+            }
+        ],
+        "manifest_sha256": "208dbf523da3c71f489b67808b3848d1c5ddc1a9860199796b5ef44d5a9a84e2"
+    }
+}
