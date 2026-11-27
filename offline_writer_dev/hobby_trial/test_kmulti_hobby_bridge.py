@@ -226,14 +226,28 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertIn('links.registry_active',item['failed_rule_ids'])
             self.assertIn('facts.referenced_fact_verified',item['failed_rule_ids'])
             self.assertEqual(item['authoring_approved'],False)
+            self.assertEqual(item['rules']['status'],'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
         grouped=k.handoff_existing_hobby_qa_repairs(
             self.package,self.author,result,self.catalog)
         self.assertEqual(grouped['status'],'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
         self.assertTrue(any(g['original_rule_owner']=='structural_checker'
                             for g in grouped['groups']))
-        self.assertGreaterEqual(len(grouped['pending_quality_owner_groups']),1)
+        self.assertEqual(len(grouped['pending_quality_owner_groups']),0)
+        self.assertEqual(len(grouped['deferred_post_wordpress_rule_ids']),7)
         self.assertTrue(all(g['original_rule_owner'] for g in grouped['pending_quality_owner_groups']))
         self.assertEqual(grouped['rules_executed_here'],0)
+
+    def test_hobby_whole_quality_reports_explicit_real_source_block_not_fake_release(self):
+        result=k.run_existing_hobby_quality_owner(
+            self.package,self.author,self.catalog,self.book,
+            self.semantic,self.synthetic_language_test_only)
+        self.assertFalse(result['all_107_pre_wordpress_hard_pass'])
+        self.assertTrue(result['seven_original_post_wordpress_hard_deferred'])
+        self.assertFalse(result['full_114_hard_pass'])
+        for item in result['items']:
+            self.assertFalse(item['research']['sources_verified'])
+            self.assertEqual(item['research']['status'],'NOT_EXECUTED')
+            self.assertFalse(item['authoring_approved'])
 
     def test_no_unknown_hard_owner_can_be_silently_claimed_done(self):
         result=k.run_existing_hobby_quality_owner(
@@ -257,7 +271,8 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.package,self.author,result,self.catalog)
         self.assertEqual(len(result['items']),3)
         self.assertGreater(len(routed['groups']),0)
-        self.assertGreater(len(routed['pending_quality_owner_groups']),0)
+        self.assertEqual(len(routed['pending_quality_owner_groups']),0)
+        self.assertEqual(len(routed['deferred_post_wordpress_rule_ids']),7)
         self.assertEqual(routed['rules_executed_here'],0)
         # This is a REAL negative final-owner test with a TEST-ONLY LT
         # fixture; no fabricated full-QA PASS or importer output.
