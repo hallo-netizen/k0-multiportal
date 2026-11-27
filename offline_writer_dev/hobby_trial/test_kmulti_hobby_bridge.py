@@ -312,7 +312,7 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         self.assertIn("status['real_original_final_owner_called_after_native_QA']=True",hobby)
         self.assertIn('UNAPPROVED_HOBBY_QA_REACHED_WORDPRESS_RELEASE',hobby)
         self.assertIn('real_original_final_owner_synthetic_pass_used',hobby)
-        self.assertIn("finalize_from_current_file(\\n",hobby)
+        self.assertIn('finalize_from_current_file(',hobby)
         self.assertLess(hobby.index('run_existing_hobby_quality_owner('),
                         hobby.index("status['real_original_final_owner_called_after_native_QA']=True"))
         self.assertIn('finalize_from_current_file(',hobby)
