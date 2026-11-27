@@ -348,6 +348,130 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
             original['k0_intake']['batch_sha256']='0'*64
             self.assertNotEqual(original['k0_intake']['batch_sha256'],batch)
 
+    def test_negative_whole_chain_real_owner_groups_one_original_author_return(self):
+        """Real 3-FAQ, actual owner errors -> ONE author handoff, no WordPress."""
+        from kmulti_single_release import quality_payload
+        data=HobbyNativeQualityOwnerLiveTests
+        data.setUpClass()
+        actual=k.run_existing_hobby_quality_owner(
+            data.package,data.author,data.catalog,data.book,
+            data.semantic,data.synthetic_language_test_only)
+        grouped=k.handoff_existing_hobby_qa_repairs(
+            data.package,data.author,actual,data.catalog)
+        self.assertEqual(actual['real_article_count'],3)
+        self.assertEqual(
+            [x['actual_checks_executed_here'] for x in actual['items']],
+            [107,107,107])
+        self.assertEqual(
+            [len(x['pending_hard_rule_ids']) for x in actual['items']],
+            [7,7,7])
+        self.assertGreater(sum(len(g['findings']) for g in grouped['groups']),0)
+        self.assertEqual(grouped['pending_quality_owner_groups'],[])
+        self.assertEqual(grouped['status'],
+                         'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
+        self.assertEqual(grouped['rules_executed_here'],0)
+        self.assertFalse(grouped['wordpress_import_created'])
+        # Actual final gate must deny the actual failed source-owner proof,
+        # not treat a positive GitHub job status as a release.
+        with self.assertRaisesRegex(
+                k.KMultiBlocked,'EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED'):
+            quality_payload(data.package,data.author,actual,data.book)
+
+    def test_positive_actual_git_author_revision_resumes_original_batch_and_no_stale_qa(self):
+        """Real local Git commits: negative QA -> edited SAME author -> reentry.
+
+        'positive' is the successful original EVENT/re-entry. It is NOT a
+        simulated full quality pass or automatic AI article revision.
+        """
+        import subprocess
+        import tempfile
+        import sys
+        portal=Path(__file__).resolve().parents[1]/'portal_auto'
+        sys.path.insert(0,str(portal))
+        from kmulti_current_upload import select_author_submission_original
+        root=Path(__file__).resolve().parents[2]
+        original=json.loads((root/'kmulti_inbox/20261126-hobbydepot-user-original-3faq-1042.json').read_text(encoding='utf-8'))
+        native=HobbyNativeQualityOwnerLiveTests
+        native.setUpClass()
+        batch=original['k0_intake']['batch_sha256']
+        name='kmulti_author_drafts/'+batch+'.json'
+        with tempfile.TemporaryDirectory(prefix='kmulti-hobby-real-git-repair-') as tmp:
+            p=Path(tmp)
+            (p/'kmulti_inbox').mkdir()
+            (p/'kmulti_author_drafts').mkdir()
+            (p/'kmulti_inbox'/'original-wordpress.json').write_text(
+                json.dumps(original,ensure_ascii=False),encoding='utf-8')
+            (p/name).write_text(
+                json.dumps(native.author,ensure_ascii=False),encoding='utf-8')
+            def git(*args):
+                return subprocess.run(
+                    ['git',*args],cwd=p,text=True,check=True,
+                    capture_output=True).stdout.strip()
+            git('init','-q')
+            git('config','user.name','KMulti-Routing-Test')
+            git('config','user.email','kmulti-test@example.invalid')
+            git('add','kmulti_inbox','kmulti_author_drafts')
+            git('commit','-qm','original-author-submitted')
+            before=git('rev-parse','HEAD')
+            revised=copy.deepcopy(native.author)
+            revised['articles'][0]['html']=revised['articles'][0]['html'].replace(
+                '<h2>Fazit</h2>','<h2>Fazit</h2>\n',1)
+            self.assertNotEqual(
+                revised['articles'][0]['html'],native.author['articles'][0]['html'])
+            self.assertEqual(
+                [x['original_five_fields'] for x in revised['articles']],
+                [x['original_five_fields'] for x in native.author['articles']])
+            (p/name).write_text(
+                json.dumps(revised,ensure_ascii=False),encoding='utf-8')
+            git('add','kmulti_author_drafts')
+            git('commit','-qm','same-original-author-repair')
+            after=git('rev-parse','HEAD')
+            self.assertEqual(
+                select_author_submission_original(before,after,p),
+                'kmulti_inbox/original-wordpress.json')
+            accepted=k.verify_draft_and_make_preview(original,revised)
+            self.assertEqual(accepted['article_count'],3)
+            self.assertFalse(accepted['ready_for_wordpress_import'])
+            # A text revision invalidates the old original research/LT
+            # receipts; the next original owner MUST rerun. No fake PASS.
+            with self.assertRaises(k.KMultiBlocked):
+                k.run_existing_hobby_quality_owner(
+                    original,revised,native.catalog,native.book,
+                    native.semantic,native.synthetic_language_test_only)
+
+    def test_positive_test_only_complete_quality_handoff_reaches_original_final_gate(self):
+        """Transport-only positive at same existing owner; original gate safe."""
+        from kmulti_single_release import quality_payload
+        native=HobbyNativeQualityOwnerLiveTests
+        native.setUpClass()
+        failed=k.run_existing_hobby_quality_owner(
+            native.package,native.author,native.catalog,native.book,
+            native.semantic,native.synthetic_language_test_only)
+        test_only=copy.deepcopy(failed)
+        post={r['id'] for r in native.catalog['rules']
+              if r['owner']=='wordpress_verify_adapter' or
+                 r['check_stage']=='WORDPRESS_VERIFY'}|{
+                 'endstempel.signature','integrity.internal_marker_bound'}
+        # Explicitly imaginary test data, never saved or used to claim
+        # any actual HARD check has passed.
+        for item in test_only['items']:
+            for proof in item['rules']['results']:
+                proof['status']=('NOT_EXECUTED'
+                                 if proof['rule_id'] in post else 'PASS')
+        routed=k.handoff_existing_hobby_qa_repairs(
+            native.package,native.author,test_only,native.catalog)
+        self.assertEqual(routed['groups'],[])
+        self.assertEqual(routed['pending_quality_owner_groups'],[])
+        self.assertEqual(routed['status'],
+                         'QA_RECEIVED_WAITING_UNCHANGED_FINAL_GATE')
+        self.assertEqual(len(routed['deferred_post_wordpress_rule_ids']),7)
+        self.assertFalse(routed['quality_approved_here'])
+        # The original final station must still reject this fabricated
+        # positive because actual independent research was NOT approved.
+        with self.assertRaisesRegex(k.KMultiBlocked,
+                                    'EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED'):
+            quality_payload(native.package,native.author,test_only,native.book)
+
     def test_current_workflow_queues_author_or_quality_without_early_rule_run(self):
         root=Path(__file__).resolve().parents[2]
         flow=(root/'.github/workflows/kmulti-portal-auto-intake.yml').read_text(encoding='utf-8')
