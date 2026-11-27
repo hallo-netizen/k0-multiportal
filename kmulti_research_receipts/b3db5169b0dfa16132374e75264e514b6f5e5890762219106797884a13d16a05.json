@@ -1,0 +1,232 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "b3db5169b0dfa16132374e75264e514b6f5e5890762219106797884a13d16a05",
+  "item_count": 5,
+  "total_claims": 15,
+  "distinct_official_sources": 3,
+  "sources": {
+    "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_de.htm": {
+      "source_kind": "OFFICIAL_AUTHORITY",
+      "retrieved_original_sha256": "bb7df2b0d056c1e5d20769d414aee23335c99369d0152263222fdfc995678c23",
+      "matched_claim_count": 7
+    },
+    "https://de.wikipedia.org/wiki/Kaskoversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "d04d5027200aac687aa1c142d795e004d61aba462bfc83875ea0663330f2fb08",
+      "matched_claim_count": 5
+    },
+    "https://de.wikipedia.org/wiki/Hausratversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa",
+      "matched_claim_count": 3
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:9001e2264dd803dad3622c9a",
+      "original_five_fields": {
+        "title": "Autoversicherungen nach Leistungen und Beiträgen vergleichen",
+        "target_keyword": "autoversicherung vergleich",
+        "category": "vs-kfz-versicherung-tarife-vergleichen",
+        "article_type": "Vergleich",
+        "plan_slot": "9e1eb40ccd435045dc27d1927173c6ba75694a47bbbde779b2035fdf1366725d"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "c53cb3ff3996d80c",
+          "statement": "Eine Kfz-Haftpflichtversicherung ist bei der Zulassung eines Autos Pflicht.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_de.htm",
+          "evidence_text": "bei der Zulassung eines Autos eine Kfz-Haftpflichtversicherung nachweisen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "bb7df2b0d056c1e5d20769d414aee23335c99369d0152263222fdfc995678c23"
+        },
+        {
+          "fact_id": "f5f453663ceeda12",
+          "statement": "Die Kfz-Pflichtversicherung ist in den EU-Ländern gültig.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_de.htm",
+          "evidence_text": "Diese Pflichtversicherung ist in allen EU-Ländern gültig.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "bb7df2b0d056c1e5d20769d414aee23335c99369d0152263222fdfc995678c23"
+        },
+        {
+          "fact_id": "3e24f121faa84fa0",
+          "statement": "Kasko kann das eigene Fahrzeug freiwillig zusätzlich absichern.",
+          "source_url": "https://de.wikipedia.org/wiki/Kaskoversicherung",
+          "evidence_text": "eine freiwillige Zusatzversicherung, die Schäden am eigenen Fahrzeug abdeckt",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "d04d5027200aac687aa1c142d795e004d61aba462bfc83875ea0663330f2fb08"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:0cd3dd33378a996ea9a91fa6",
+      "original_five_fields": {
+        "title": "ADAC Autoversicherung Leistungen und Kosten im Überblick",
+        "target_keyword": "adac autoversicherung",
+        "category": "vs-kfz-versicherung-beratung",
+        "article_type": "Beratung",
+        "plan_slot": "099743339e0ce8a78b8f8294df9f4d0f178d221cad99cc6d93469929c9aad041"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "ff8a968a1f4406fd",
+          "statement": "Die gesetzlich vorgeschriebene Kfz-Haftpflicht deckt nicht die Reparatur des eigenen Autos.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_de.htm",
+          "evidence_text": "Kosten von Reparaturen an Ihrem eigenen Fahrzeug",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "bb7df2b0d056c1e5d20769d414aee23335c99369d0152263222fdfc995678c23"
+        },
+        {
+          "fact_id": "9b61b10d2d1630ac",
+          "statement": "Bei Autoversicherungen unterscheidet man Teilkasko und Vollkasko.",
+          "source_url": "https://de.wikipedia.org/wiki/Kaskoversicherung",
+          "evidence_text": "die Vollkasko- oder Teilkaskoversicherung von Kraftfahrzeugen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "d04d5027200aac687aa1c142d795e004d61aba462bfc83875ea0663330f2fb08"
+        },
+        {
+          "fact_id": "26f50d6f0560a99f",
+          "statement": "Eine Selbstbeteiligung kann den Versicherungsbeitrag reduzieren.",
+          "source_url": "https://de.wikipedia.org/wiki/Kaskoversicherung",
+          "evidence_text": "Durch die Vereinbarung einer Selbstbeteiligung reduziert sich die Versicherungsprämie",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "d04d5027200aac687aa1c142d795e004d61aba462bfc83875ea0663330f2fb08"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:536e0a40681ae3b2993af71e",
+      "original_five_fields": {
+        "title": "Motorradversicherungen bei Check24 vergleichen",
+        "target_keyword": "check24 motorrad versicherung",
+        "category": "vs-motorradversicherung-tarife-vergleichen",
+        "article_type": "Vergleich",
+        "plan_slot": "f5e14168085ea5206b214ecef5eee7221cc61309e2f8fe2106292f9d2660ab3d"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "7edcaae42ae50a64",
+          "statement": "Die EU-Angaben zur Pflichtversicherung gelten auch für Motorräder als Kraftfahrzeuge.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_de.htm",
+          "evidence_text": "Die Informationen auf dieser Seite gelten für alle Arten von Kraftfahrzeugen.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "bb7df2b0d056c1e5d20769d414aee23335c99369d0152263222fdfc995678c23"
+        },
+        {
+          "fact_id": "6a1efd9263a7bc41",
+          "statement": "Eine freiwillige Kaskoversicherung kann weitere Schäden am Fahrzeug abdecken.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_de.htm",
+          "evidence_text": "eine freiwillige Zusatzversicherung, eine sogenannte Kaskoversicherung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "bb7df2b0d056c1e5d20769d414aee23335c99369d0152263222fdfc995678c23"
+        },
+        {
+          "fact_id": "6b9ce544fda2ffcf",
+          "statement": "In der Teilkasko gibt es keinen Schadenfreiheitsrabatt.",
+          "source_url": "https://de.wikipedia.org/wiki/Kaskoversicherung",
+          "evidence_text": "kein Schadensfreiheitsrabatt berücksichtigt",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "d04d5027200aac687aa1c142d795e004d61aba462bfc83875ea0663330f2fb08"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:e51d830078c166645fe6e259",
+      "original_five_fields": {
+        "title": "Hausratversicherungen bei Check24 vergleichen",
+        "target_keyword": "check24 hausratversicherung",
+        "category": "vs-hausratversicherung-tarife-vergleichen",
+        "article_type": "Vergleich",
+        "plan_slot": "eb4b788c8753892c704fd7d0cf9c6030c1d01fac194d112be15d452676a6836c"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "03497fc8be21a804",
+          "statement": "Hausratversicherungen schützen das bewegliche Inventar eines privaten Haushalts.",
+          "source_url": "https://de.wikipedia.org/wiki/Hausratversicherung",
+          "evidence_text": "Versicherungsschutz bietet sie für das Inventar",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa"
+        },
+        {
+          "fact_id": "5f2adc276fc15dc2",
+          "statement": "Zusatzbausteine können etwa Fahrraddiebstahl oder Elementargefahren betreffen.",
+          "source_url": "https://de.wikipedia.org/wiki/Hausratversicherung",
+          "evidence_text": "Zusätzlich sind weitere Einschlüsse möglich",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa"
+        },
+        {
+          "fact_id": "394b4c319f17f79a",
+          "statement": "Bei Hausratversicherungen ist der Wiederbeschaffungswert üblich.",
+          "source_url": "https://de.wikipedia.org/wiki/Hausratversicherung",
+          "evidence_text": "Üblich ist die Versicherung des Hausrats zum Wiederbeschaffungswert",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:756a69521160b278c26ead45",
+      "original_five_fields": {
+        "title": "Wohnmobilversicherungen nach Schutz und Beitrag vergleichen",
+        "target_keyword": "wohnmobilversicherung vergleich",
+        "category": "vs-wohnmobilversicherung-tarife-vergleichen",
+        "article_type": "Vergleich",
+        "plan_slot": "0efb0e79deac8734533a354bac99010830f289b236259360f5758b3031121e77"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "ea00282ab912f01c",
+          "statement": "Auch Wohnmobile benötigen im Straßenverkehr eine Kfz-Haftpflichtversicherung.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_de.htm",
+          "evidence_text": "Die Informationen auf dieser Seite gelten für alle Arten von Kraftfahrzeugen.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "bb7df2b0d056c1e5d20769d414aee23335c99369d0152263222fdfc995678c23"
+        },
+        {
+          "fact_id": "fe179b2c739c2e55",
+          "statement": "Die verpflichtende Kfz-Haftpflicht kann durch freiwillige Kasko ergänzt werden.",
+          "source_url": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_de.htm",
+          "evidence_text": "Zur Deckung weiterer Risiken können Sie eine freiwillige Zusatzversicherung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "bb7df2b0d056c1e5d20769d414aee23335c99369d0152263222fdfc995678c23"
+        },
+        {
+          "fact_id": "484b1a0ea173d233",
+          "statement": "Bei der Vollkasko lässt sich die Selbstbeteiligung gestalten.",
+          "source_url": "https://de.wikipedia.org/wiki/Kaskoversicherung",
+          "evidence_text": "unterschiedliche Selbstbeteiligungen für die Vollkasko- und Teilkaskoversicherung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "d04d5027200aac687aa1c142d795e004d61aba462bfc83875ea0663330f2fb08"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
