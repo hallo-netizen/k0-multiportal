@@ -206,6 +206,7 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
         "source_batch_sha256": batch["batch_sha256"],
         "status": "WAITING_ORIGINAL_HOBBY_QUALITY_OWNER",
         "groups": [],
+        "pending_quality_owner_groups": [],
         "same_original_author_batch": True,
         "rules_executed_here": 0,
         "quality_approved_here": False,
@@ -230,6 +231,8 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
     if len(by_id) != 121 or not all(isinstance(owner, str) and owner for owner in by_id.values()):
         fail("HOBBY_REPAIR_ORIGINAL_OWNER_MAPPING_INVALID")
     grouped = {}
+    waiting_owner = {}
+    original_hard={r['id'] for r in catalog['rules'] if r.get('classification')=='HARD'}
     for proof, authored, reference, original in zip(
             qa_receipt["items"], draft["articles"], receipt["items"], batch["items"]):
         if (not isinstance(proof, dict) or
@@ -258,12 +261,24 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
                     "rule_id": rule_id,
                     "evidence": finding.get("evidence"),
                 })
+            elif state == "NOT_EXECUTED" and rule_id in original_hard:
+                # A missing native QA proof belongs to its ORIGINAL QA owner,
+                # not to the article author. Group all pending rules by owner.
+                waiting_owner.setdefault(by_id[rule_id], []).append({
+                    "article_id": authored["article_id"],
+                    "rule_id": rule_id,
+                })
     result["groups"] = [
         {"original_rule_owner": owner, "findings": findings}
         for owner, findings in grouped.items()
     ]
+    result["pending_quality_owner_groups"] = [
+        {"original_rule_owner": owner, "missing_proofs": findings}
+        for owner, findings in waiting_owner.items()
+    ]
     result["status"] = ("RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS"
-                        if grouped else "QA_RECEIVED_WAITING_UNCHANGED_FINAL_GATE")
+                        if grouped else "WAITING_ORIGINAL_HOBBY_QUALITY_OWNERS"
+                        if waiting_owner else "QA_RECEIVED_WAITING_UNCHANGED_FINAL_GATE")
     return result
 
 
