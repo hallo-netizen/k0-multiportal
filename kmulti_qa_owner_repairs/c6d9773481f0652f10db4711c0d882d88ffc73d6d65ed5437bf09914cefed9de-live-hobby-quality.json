@@ -14,28 +14,36 @@
     "0549f35bec9fc89d27d5d5fe2c7422fffc009155b460d6db1666022f77ce8c42"
   ],
   "actual_checks_executed_per_article": [
-    31,
-    31,
-    31
+    55,
+    55,
+    55
   ],
   "actual_failed_rule_ids_per_article": [
     [
       "links.required_roles",
       "structure.required_lists",
       "structure.list_minimum_items",
-      "links.relative_internal_only"
+      "links.section_placement",
+      "links.relative_internal_only",
+      "links.runtime_roles_bound",
+      "intro.orientation_sentence"
     ],
     [
       "links.required_roles",
       "structure.required_lists",
       "structure.list_minimum_items",
-      "links.relative_internal_only"
+      "links.section_placement",
+      "links.relative_internal_only",
+      "links.runtime_roles_bound"
     ],
     [
       "links.required_roles",
       "structure.required_lists",
       "structure.list_minimum_items",
-      "links.relative_internal_only"
+      "links.section_placement",
+      "links.relative_internal_only",
+      "links.runtime_roles_bound",
+      "intro.orientation_sentence"
     ]
   ],
   "owner_repair_groups": [
@@ -70,6 +78,13 @@
         },
         {
           "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "links.section_placement",
+          "evidence": {
+            "further_information_role_link_in_section": false
+          }
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
           "rule_id": "links.relative_internal_only",
           "evidence": {
             "hrefs": [
@@ -78,6 +93,13 @@
               "https://www.bsc-karlsruhe.de/einsteiger-faq/"
             ],
             "original_policy": "INTERNAL_RELATIVE_ONLY"
+          }
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "links.runtime_roles_bound",
+          "evidence": {
+            "assigned_link_roles": []
           }
         },
         {
@@ -104,6 +126,13 @@
           "rule_id": "structure.list_minimum_items",
           "evidence": {
             "list_items": 0
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "links.section_placement",
+          "evidence": {
+            "further_information_role_link_in_section": false
           }
         },
         {
@@ -119,6 +148,13 @@
           }
         },
         {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "links.runtime_roles_bound",
+          "evidence": {
+            "assigned_link_roles": []
+          }
+        },
+        {
           "article_id": "article:ca53fa9bf64655ef03ff1b9e",
           "rule_id": "links.required_roles",
           "evidence": {
@@ -146,6 +182,13 @@
         },
         {
           "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "links.section_placement",
+          "evidence": {
+            "further_information_role_link_in_section": false
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
           "rule_id": "links.relative_internal_only",
           "evidence": {
             "hrefs": [
@@ -155,20 +198,47 @@
             ],
             "original_policy": "INTERNAL_RELATIVE_ONLY"
           }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "links.runtime_roles_bound",
+          "evidence": {
+            "assigned_link_roles": []
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 5,
+            "original_title_subject_overlap": [
+              "bogenschießen"
+            ]
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 14,
+            "original_title_subject_overlap": []
+          }
         }
       ]
     }
   ],
   "remaining_hard_rule_ids_without_verifiable_qa": [
     [
-      "conclusion.type_minimum_ratio",
-      "facts.conclusion_no_new_untraced_facts",
       "facts.trace_required",
       "facts.trace_required_blocks",
       "heading.grammatical_variety",
       "heading.keyword_staccato_forbidden",
       "heading.natural_concrete_section_language",
-      "heading.phrase_family_repetition_forbidden",
       "heading.target_phrase_control",
       "structure.duplicate_block_names_forbidden",
       "structure.required_blocks",
@@ -178,13 +248,8 @@
       "table.compact_cells",
       "table.compact_labels",
       "table.post_summary_policy",
-      "table.required_for_comparison",
       "table.value_required_if_present",
-      "title.keyword_required",
       "type.metadata_schema",
-      "words.main_text_minimum_ratio",
-      "words.section_balance_ratio",
-      "words.section_range",
       "endstempel.signature",
       "pserc.final_integrity",
       "wordpress.final_verify",
@@ -195,41 +260,26 @@
       "structure.required_blocks_nonempty",
       "structure.section_ids_unique",
       "structure.section_order",
-      "structure.section_h2_exact_one",
-      "structure.section_paragraph_required",
-      "structure.text_between_headings_minimum",
       "heading.intent_binding",
       "heading.semantic_duplicate_forbidden",
-      "surface.known_regression_patterns_forbidden",
-      "surface.known_unnatural_language_forbidden",
-      "surface.duplicate_sentence_ratio",
       "surface.intro_similarity",
-      "facts.source_label_option_match",
       "facts.visible_unit_fact_refs",
-      "facts.referenced_fact_exists",
       "facts.referenced_fact_verified",
       "facts.referenced_fact_type_allowed",
-      "facts.numeric_claim_supported",
       "facts.fact_pack_coverage",
       "facts.trace_lexical_support",
       "facts.runtime_fact_allowlist",
       "links.bound_pairs_exact",
       "links.registry_active",
-      "links.section_placement",
-      "links.further_information_position",
       "links.distributed_across_blocks",
-      "links.runtime_roles_bound",
-      "links.not_clustered_at_end",
       "table.presence_policy",
       "table.minimum_rows",
       "table.structure",
-      "conclusion.minimum_paragraphs",
       "wordpress.semantic_category_binding",
       "wordpress.rendered_h1_integrity",
       "wordpress.rendered_duplicate_heading_integrity",
       "wordpress.rendered_adjacent_heading_integrity",
       "integrity.content_validator_contract_supported",
-      "integrity.article_type_definition_bound",
       "integrity.section_requirements_present",
       "integrity.section_requirements_hash",
       "integrity.canonical_validation_binding",
@@ -242,18 +292,14 @@
       "integrity.known_error_contract",
       "integrity.rendered_evidence_class",
       "meta.ppm104_parity",
-      "intro.orientation_sentence",
       "table.optional_decision_documented"
     ],
     [
-      "conclusion.type_minimum_ratio",
-      "facts.conclusion_no_new_untraced_facts",
       "facts.trace_required",
       "facts.trace_required_blocks",
       "heading.grammatical_variety",
       "heading.keyword_staccato_forbidden",
       "heading.natural_concrete_section_language",
-      "heading.phrase_family_repetition_forbidden",
       "heading.target_phrase_control",
       "structure.duplicate_block_names_forbidden",
       "structure.required_blocks",
@@ -263,13 +309,8 @@
       "table.compact_cells",
       "table.compact_labels",
       "table.post_summary_policy",
-      "table.required_for_comparison",
       "table.value_required_if_present",
-      "title.keyword_required",
       "type.metadata_schema",
-      "words.main_text_minimum_ratio",
-      "words.section_balance_ratio",
-      "words.section_range",
       "endstempel.signature",
       "pserc.final_integrity",
       "wordpress.final_verify",
@@ -280,41 +321,26 @@
       "structure.required_blocks_nonempty",
       "structure.section_ids_unique",
       "structure.section_order",
-      "structure.section_h2_exact_one",
-      "structure.section_paragraph_required",
-      "structure.text_between_headings_minimum",
       "heading.intent_binding",
       "heading.semantic_duplicate_forbidden",
-      "surface.known_regression_patterns_forbidden",
-      "surface.known_unnatural_language_forbidden",
-      "surface.duplicate_sentence_ratio",
       "surface.intro_similarity",
-      "facts.source_label_option_match",
       "facts.visible_unit_fact_refs",
-      "facts.referenced_fact_exists",
       "facts.referenced_fact_verified",
       "facts.referenced_fact_type_allowed",
-      "facts.numeric_claim_supported",
       "facts.fact_pack_coverage",
       "facts.trace_lexical_support",
       "facts.runtime_fact_allowlist",
       "links.bound_pairs_exact",
       "links.registry_active",
-      "links.section_placement",
-      "links.further_information_position",
       "links.distributed_across_blocks",
-      "links.runtime_roles_bound",
-      "links.not_clustered_at_end",
       "table.presence_policy",
       "table.minimum_rows",
       "table.structure",
-      "conclusion.minimum_paragraphs",
       "wordpress.semantic_category_binding",
       "wordpress.rendered_h1_integrity",
       "wordpress.rendered_duplicate_heading_integrity",
       "wordpress.rendered_adjacent_heading_integrity",
       "integrity.content_validator_contract_supported",
-      "integrity.article_type_definition_bound",
       "integrity.section_requirements_present",
       "integrity.section_requirements_hash",
       "integrity.canonical_validation_binding",
@@ -327,18 +353,14 @@
       "integrity.known_error_contract",
       "integrity.rendered_evidence_class",
       "meta.ppm104_parity",
-      "intro.orientation_sentence",
       "table.optional_decision_documented"
     ],
     [
-      "conclusion.type_minimum_ratio",
-      "facts.conclusion_no_new_untraced_facts",
       "facts.trace_required",
       "facts.trace_required_blocks",
       "heading.grammatical_variety",
       "heading.keyword_staccato_forbidden",
       "heading.natural_concrete_section_language",
-      "heading.phrase_family_repetition_forbidden",
       "heading.target_phrase_control",
       "structure.duplicate_block_names_forbidden",
       "structure.required_blocks",
@@ -348,13 +370,8 @@
       "table.compact_cells",
       "table.compact_labels",
       "table.post_summary_policy",
-      "table.required_for_comparison",
       "table.value_required_if_present",
-      "title.keyword_required",
       "type.metadata_schema",
-      "words.main_text_minimum_ratio",
-      "words.section_balance_ratio",
-      "words.section_range",
       "endstempel.signature",
       "pserc.final_integrity",
       "wordpress.final_verify",
@@ -365,41 +382,26 @@
       "structure.required_blocks_nonempty",
       "structure.section_ids_unique",
       "structure.section_order",
-      "structure.section_h2_exact_one",
-      "structure.section_paragraph_required",
-      "structure.text_between_headings_minimum",
       "heading.intent_binding",
       "heading.semantic_duplicate_forbidden",
-      "surface.known_regression_patterns_forbidden",
-      "surface.known_unnatural_language_forbidden",
-      "surface.duplicate_sentence_ratio",
       "surface.intro_similarity",
-      "facts.source_label_option_match",
       "facts.visible_unit_fact_refs",
-      "facts.referenced_fact_exists",
       "facts.referenced_fact_verified",
       "facts.referenced_fact_type_allowed",
-      "facts.numeric_claim_supported",
       "facts.fact_pack_coverage",
       "facts.trace_lexical_support",
       "facts.runtime_fact_allowlist",
       "links.bound_pairs_exact",
       "links.registry_active",
-      "links.section_placement",
-      "links.further_information_position",
       "links.distributed_across_blocks",
-      "links.runtime_roles_bound",
-      "links.not_clustered_at_end",
       "table.presence_policy",
       "table.minimum_rows",
       "table.structure",
-      "conclusion.minimum_paragraphs",
       "wordpress.semantic_category_binding",
       "wordpress.rendered_h1_integrity",
       "wordpress.rendered_duplicate_heading_integrity",
       "wordpress.rendered_adjacent_heading_integrity",
       "integrity.content_validator_contract_supported",
-      "integrity.article_type_definition_bound",
       "integrity.section_requirements_present",
       "integrity.section_requirements_hash",
       "integrity.canonical_validation_binding",
@@ -412,7 +414,6 @@
       "integrity.known_error_contract",
       "integrity.rendered_evidence_class",
       "meta.ppm104_parity",
-      "intro.orientation_sentence",
       "table.optional_decision_documented"
     ]
   ],
