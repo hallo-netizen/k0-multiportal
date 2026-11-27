@@ -71,11 +71,11 @@ def _frozen_wp_title_de_case(article_html, rendered, relative_offset, length, ru
         return None
     names = {c.get('slug'): c.get('name') for c in frozen.get('categories',[])
              if isinstance(c,dict)}
-    for anchor in re.finditer(r'<a\\b([^>]*)>([^<]*)</a>', article_html):
+    for anchor in re.finditer(r'<a\b([^>]*)>([^<]*)</a>', article_html):
         attrs, caption_html = anchor.groups()
         if 'data-kmulti-link-role="further_information"' not in attrs:
             continue
-        url = re.search(r'\\bhref="/category/([^/]+)/"', attrs)
+        url = re.search(r'\bhref="/category/([^/]+)/"', attrs)
         if not url:
             continue
         caption = html.unescape(caption_html)
