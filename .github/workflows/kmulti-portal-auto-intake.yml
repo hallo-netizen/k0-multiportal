@@ -204,8 +204,7 @@ jobs:
               assert current['publish_allowed'] is False
               from hobby_trial.kmulti_hobby_bridge import sha
               from hobby_trial.kmulti_single_release import FIVE_TYPE_APPROVED_BUNDLE
-              from hobby_trial.kmulti_safe_delivery import finalize_from_current_file
-              from hobby_trial.kmulti_hobby_bridge import KMultiBlocked
+              from hobby_trial.kmulti_safe_delivery import finalize_from_current_file, KMultiBlocked
               from offline_writer_dev.portal_auto.kmulti_portal_entry import load_registry,verify_source
               routed=verify_source(current,load_registry(Path('offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json')))
               assert routed['portal_id']=='hobby_depot'
