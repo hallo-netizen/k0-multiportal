@@ -402,6 +402,119 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
                 k.KMultiBlocked,'EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED'):
             quality_payload(data.package,data.author,actual,data.book)
 
+    def test_original_hobby_source_owner_repair_resumes_same_batch_with_real_git_commit(self):
+        """Positive: changed real source owner resumes SAME WP batch.
+
+        Negative: a forged/wrong-portal or wrong-source receipt is denied;
+        original uncertified facts remain FAIL, never a fake QA PASS.
+        """
+        import subprocess
+        import tempfile
+        import os
+        import sys
+        from kmulti_hobby_bridge import run_existing_hobby_quality_owner
+        data=HobbyNativeQualityOwnerLiveTests
+        data.setUpClass()
+        actual=run_existing_hobby_quality_owner(
+            data.package,data.author,data.catalog,data.book,
+            data.semantic,data.synthetic_language_test_only)
+        routed=k.handoff_existing_hobby_qa_repairs(
+            data.package,data.author,actual,data.catalog)
+        batch=data.package['k0_intake']['batch_sha256']
+        name='kmulti_source_semantic_reviews/'+batch+'.json'
+        self.assertEqual(routed['next_original_owner'],
+                         'KMULTI_HOBBY_SOURCE_OWNER')
+        self.assertEqual(routed['next_original_owner_receipt'],name)
+        self.assertEqual([x['actual_checks_executed_here']
+                          for x in actual['items']],[107,107,107])
+        self.assertFalse(actual['all_107_pre_wordpress_hard_pass'])
+        portal=Path(__file__).resolve().parents[1]/'portal_auto'
+        sys.path.insert(0,str(portal))
+        from kmulti_current_upload import (
+            select_author_submission_original,UploadBlocked)
+        with tempfile.TemporaryDirectory(prefix='kmulti-source-original-resume-') as td:
+            root=Path(td)
+            (root/'kmulti_inbox').mkdir()
+            (root/'kmulti_source_semantic_reviews').mkdir()
+            (root/'kmulti_inbox'/'original.json').write_text(
+                json.dumps(data.package,ensure_ascii=False),encoding='utf-8')
+            source_path=root/name
+            source_path.write_text(
+                json.dumps(data.semantic,ensure_ascii=False),encoding='utf-8')
+            def git(*args):
+                return subprocess.run(
+                    ['git',*args],cwd=root,check=True,capture_output=True,
+                    text=True).stdout.strip()
+            git('init','-q')
+            git('config','user.name','KMulti-Source-Test')
+            git('config','user.email','kmulti-test@example.invalid')
+            git('add','kmulti_inbox','kmulti_source_semantic_reviews')
+            git('commit','-qm','real-original-source-receipt')
+            before=git('rev-parse','HEAD')
+            changed=copy.deepcopy(data.semantic)
+            changed['scope_and_freshness_caveat'] += (
+                ' Rechecked original source owner handoff, still NOT certified.')
+            self.assertIs(changed['actual_full_fact_pack_approved'],False)
+            source_path.write_text(
+                json.dumps(changed,ensure_ascii=False),encoding='utf-8')
+            git('add','kmulti_source_semantic_reviews')
+            git('commit','-qm','real-same-source-owner-review-return')
+            after=git('rev-parse','HEAD')
+            cwd=Path.cwd()
+            try:
+                os.chdir(root)
+                found=select_author_submission_original(before,after,root)
+                self.assertEqual(found,'kmulti_inbox/original.json')
+                # Same exact on-disk return. Corrupting the portal makes
+                # this submission invalid; no broader Hab/K0 owner accepted.
+                invalid=copy.deepcopy(changed)
+                invalid['original_portal_id']='hab_und_bewahr'
+                source_path.write_text(
+                    json.dumps(invalid,ensure_ascii=False),encoding='utf-8')
+                with self.assertRaisesRegex(
+                        UploadBlocked,
+                        'CURRENT_HOBBY_ORIGINAL_SOURCE_OWNER_IDENTITY_INVALID'):
+                    select_author_submission_original(before,after,root)
+            finally:
+                os.chdir(cwd)
+
+    def test_source_then_original_author_then_final_gate_are_original_owners(self):
+        """No loop may assign independent source certification to author."""
+        data=HobbyNativeQualityOwnerLiveTests
+        data.setUpClass()
+        native=k.run_existing_hobby_quality_owner(
+            data.package,data.author,data.catalog,data.book,
+            data.semantic,data.synthetic_language_test_only)
+        source=k.handoff_existing_hobby_qa_repairs(
+            data.package,data.author,native,data.catalog)
+        self.assertEqual(source['next_original_owner'],
+                         'KMULTI_HOBBY_SOURCE_OWNER')
+        # POSITIVE structural owner routing, TEST-ONLY evidence: after
+        # actual independent source proofs exist, the exact same grouped
+        # finding is assigned to the original author, not another checker.
+        simulated=copy.deepcopy(native)
+        for item in simulated['items']:
+            item['research']['status']='PASS'
+        author=k.handoff_existing_hobby_qa_repairs(
+            data.package,data.author,simulated,data.catalog)
+        self.assertEqual(author['next_original_owner'],
+                         'KMULTI_HOBBY_AUTHOR')
+        self.assertEqual(author['next_original_owner_receipt'],
+            'kmulti_author_drafts/'+data.package['k0_intake']['batch_sha256']+'.json')
+        # With no PRE-WP negative findings, the original final release gate
+        # is next. No fake PASS/WordPress output is created by this handoff.
+        clean=copy.deepcopy(simulated)
+        for item in clean['items']:
+            for result in item['rules']['results']:
+                if result['status']=='FAIL':
+                    result['status']='PASS'  # test-only routing model
+        end=k.handoff_existing_hobby_qa_repairs(
+            data.package,data.author,clean,data.catalog)
+        self.assertEqual(end['next_original_owner'],
+                         'ORIGINAL_UNCHANGED_FINAL_GATE')
+        self.assertFalse(end['quality_approved_here'])
+        self.assertFalse(end['wordpress_import_created'])
+
     def test_positive_actual_git_author_revision_resumes_original_batch_and_no_stale_qa(self):
         """Real local Git commits: negative QA -> edited SAME author -> reentry.
 
@@ -543,6 +656,10 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         self.assertIn('kmulti_author_repairs',hobby)
         self.assertIn("batch+'-hobby-workflow.json'",hobby)
         self.assertIn('reentry_on_original_author_or_qa_file_change',hobby)
+        self.assertIn("'kmulti_source_semantic_reviews/*.json'",flow)
+        self.assertIn("next_owner=repair['next_original_owner']",hobby)
+        self.assertIn("next_path=repair['next_original_owner_receipt']",hobby)
+        self.assertIn("task_status='WAITING_EXISTING_ORIGINAL_HOBBY_SOURCE_OWNER'",hobby)
         # Exactly one ORIGINAL Hobby QA owner, AFTER source and LT68, never
         # an earlier sample preflight or a separate per-rule workflow.
         self.assertIn('run_existing_hobby_quality_owner(',hobby)
