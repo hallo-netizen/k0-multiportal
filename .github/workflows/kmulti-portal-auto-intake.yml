@@ -581,10 +581,10 @@ jobs:
                       # The author writes ONLY the existing manuscript. No
                       # category, rulebook, source/quality receipt or K0 edits.
                       author_file.write_text(
-                          json.dumps(updated_author,ensure_ascii=False,indent=2)+'\\n',
+                          json.dumps(updated_author,ensure_ascii=False,indent=2)+'\n',
                           encoding='utf-8')
                       Path('KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json').write_text(
-                          json.dumps(verified_lt,ensure_ascii=False,indent=2)+'\\n',
+                          json.dumps(verified_lt,ensure_ascii=False,indent=2)+'\n',
                           encoding='utf-8')
                       Path('KMULTI_HOBBY_AUTHOR_ACTUAL_REPAIR_NOT_IMPORT.json').write_text(
                           json.dumps({k:v for k,v in author_repair.items()
@@ -592,7 +592,7 @@ jobs:
                                      {'real_original_lt_recheck':verified_lt['status'],
                                       'remaining_language_findings':sum(
                                           x['unresolved_findings'] for x in verified_lt['items'])},
-                                     ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                                     ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
                       status['original_author_repair_executed']=True
                       status['original_author_text_changes']=len(author_repair['actual_text_edits'])
                       status['original_language_rechecked_after_actual_revision']=True
@@ -606,10 +606,10 @@ jobs:
                           status['status']='LIVE_HOBBY_EXISTING_AUTHOR_REPAIR_EXECUTED_LT68_PASS'
                           status['original_language_owner']='PASS'
                           status['source_owner_must_rebind_updated_text']=True
-                          result_file.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\\n',
+                          result_file.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',
                                                  encoding='utf-8')
                           Path('KMULTI_HOBBY_LIVE_STATUS.json').write_text(
-                              json.dumps(status,ensure_ascii=False,indent=2)+'\\n',
+                              json.dumps(status,ensure_ascii=False,indent=2)+'\n',
                               encoding='utf-8')
                       sys.exit(0)
                   assert lt['engine']=='LanguageTool 6.8' and lt['article_count']==len(author['articles'])
