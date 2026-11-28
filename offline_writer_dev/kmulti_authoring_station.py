@@ -25,6 +25,104 @@ class AuthoringBlocked(ValueError):
     pass
 
 
+def repair_hobby_author_from_existing_language_owner(draft, language_receipt):
+    """Execute a real, conservative text repair at the EXISTING shared author.
+
+    Accept only ONE genuine LT68 suggestion for a unique visible word inside
+    an existing paragraph. Never change WordPress fields, facts, links, source
+    receipts, quality verdicts, or editorial rules. Unclear edits go back to
+    the same author, not to a new worker. The revised draft MUST be checked by
+    the original LanguageTool owner again before it can proceed.
+    """
+    from copy import deepcopy
+    import re
+    from hobby_trial.kmulti_lt68 import JAR_SHA256, visible_text
+
+    articles = draft.get("articles") if isinstance(draft, dict) else None
+    proofs = language_receipt.get("items") if isinstance(language_receipt, dict) else None
+    if (not isinstance(draft, dict) or draft.get("publish_allowed") is not False
+            or not isinstance(draft.get("source_batch_sha256"), str)
+            or not isinstance(articles, list) or not articles
+            or not isinstance(language_receipt, dict)
+            or language_receipt.get("contract") != "KMULTI_INDEPENDENT_LT68_BATCH_V1"
+            or language_receipt.get("engine") != "LanguageTool 6.8"
+            or language_receipt.get("jar_sha256") != JAR_SHA256
+            or language_receipt.get("status") != "REPAIR_REQUIRED"
+            or language_receipt.get("java_process_count") != 1
+            or language_receipt.get("article_count") != len(articles)
+            or not isinstance(proofs, list) or len(proofs) != len(articles)):
+        raise AuthoringBlocked("HOBBY_AUTHOR_REPAIR_ORIGINAL_LT_OWNER_REQUIRED")
+
+    result = deepcopy(draft)
+    changes = []
+    word = re.compile(r"[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*\\Z")
+    for article, proof, target in zip(articles, proofs, result["articles"]):
+        html = article.get("html")
+        if (not isinstance(html, str) or not isinstance(article.get("article_id"), str)
+                or not isinstance(article.get("original_five_fields"), dict)
+                or proof.get("article_id") != article["article_id"]
+                or proof.get("article_html_sha256") !=
+                    hashlib.sha256(html.encode("utf-8")).hexdigest()
+                or proof.get("status") not in ("PASS", "REPAIR_REQUIRED")
+                or not isinstance(proof.get("findings"), list)
+                or proof.get("unresolved_findings") != len(proof["findings"])):
+            raise AuthoringBlocked("HOBBY_AUTHOR_REPAIR_STALE_OR_FOREIGN_TEXT")
+        visible = visible_text(html)
+        edits = []
+        for finding in proof["findings"]:
+            if not isinstance(finding, dict):
+                raise AuthoringBlocked("HOBBY_AUTHOR_REPAIR_INVALID_LANGUAGE_FINDING")
+            offset, length = finding.get("offset"), finding.get("length")
+            proposals = finding.get("replacements")
+            # Multiple proposed rewrites are an editorial decision: do not guess.
+            if (not isinstance(offset, int) or not isinstance(length, int)
+                    or offset < 0 or length < 1 or offset + length > len(visible)
+                    or not isinstance(proposals, list) or len(proposals) != 1
+                    or not isinstance(proposals[0], str)):
+                continue
+            original, replacement = visible[offset:offset + length], proposals[0]
+            if (not word.fullmatch(original) or not word.fullmatch(replacement)
+                    or original == replacement or len(replacement) > 70
+                    or html.count(original) != 1):
+                continue
+            pos = html.find(original)
+            # Never rewrite attributes, URLs, headings, evidence markers or
+            # frozen WP metadata. Only a literal text-node word in <p>.
+            if (html.rfind("<", 0, pos) > html.rfind(">", 0, pos)
+                    or html.rfind("<p", 0, pos) <= html.rfind("</p", 0, pos)
+                    or (html.find("<", pos) != -1
+                        and pos + len(original) > html.find("<", pos))):
+                continue
+            edits.append((pos, original, replacement, finding.get("rule_id")))
+        previous = len(html) + 1
+        for pos, old, new, rule_id in sorted(edits, reverse=True):
+            if pos + len(old) > previous:
+                continue
+            html = html[:pos] + new + html[pos + len(old):]
+            previous = pos
+            changes.append({"article_id": article["article_id"],
+                            "rule_id": rule_id, "old_word": old, "new_word": new})
+        target["html"] = html
+    if not changes:
+        raise AuthoringBlocked("HOBBY_ORIGINAL_AUTHOR_NO_UNAMBIGUOUS_CORRECTION")
+    if any({k: v for k, v in original.items() if k != "html"} !=
+           {k: v for k, v in revised.items() if k != "html"}
+           for original, revised in zip(articles, result["articles"])):
+        raise AuthoringBlocked("HOBBY_AUTHOR_CHANGED_ORIGINAL_IDENTITY")
+    return {
+        "contract": "KMULTI_EXISTING_AUTHOR_REPAIR_EXECUTED_V1",
+        "status": "EXISTING_AUTHOR_REVISED_REAL_HTML_LANGUAGE_RECHECK_REQUIRED",
+        "owner": "KMULTI_HOBBY_AUTHOR",
+        "source_batch_sha256": draft["source_batch_sha256"],
+        "repaired_draft": result,
+        "actual_text_edits": changes,
+        "original_language_owner_must_recheck": True,
+        "original_source_owner_receipt_must_rebind_after_html_change": True,
+        "quality_approved": False,
+        "publish_allowed": False,
+    }
+
+
 
 def inspect_hab_editorial_style(article_html, *, require_merksatz=False):
     """Hab editorial structure within existing K-Multi author-owner, not fact QA."""
