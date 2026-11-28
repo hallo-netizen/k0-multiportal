@@ -124,6 +124,91 @@ def repair_hobby_author_from_existing_language_owner(draft, language_receipt):
 
 
 
+
+def repair_hobby_author_from_original_quality_owner(draft, handoff):
+    """Same shared author repairs proven, unambiguous QA formatting findings.
+
+    The ORIGINAL one quality owner has already decided failures. Do not run
+    a second checker, select another owner, or approve any rule here.
+    """
+    from copy import deepcopy
+    import re
+    if (not isinstance(draft, dict) or draft.get("publish_allowed") is not False
+            or not isinstance(draft.get("articles"), list) or not draft["articles"]
+            or not isinstance(handoff, dict)
+            or handoff.get("contract") != "KMULTI_HOBBY_EXISTING_REPAIR_HANDOFF_V1"
+            or handoff.get("source_batch_sha256") != draft.get("source_batch_sha256")
+            or handoff.get("next_original_owner") != "KMULTI_HOBBY_AUTHOR"
+            or handoff.get("same_original_author_batch") is not True
+            or not isinstance(handoff.get("groups"), list)):
+        raise AuthoringBlocked("HOBBY_AUTHOR_REPAIR_ORIGINAL_QA_HANDOFF_REQUIRED")
+    path = (Path(__file__).resolve().parents[1] /
+            "offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json")
+    values = json.loads(path.read_text(encoding="utf-8"))
+    classes = values["global"]["canonical_table_classes"]
+    if not isinstance(classes, list) or not classes or not all(
+            isinstance(c, str) and re.fullmatch(r"[a-z0-9-]+", c)
+            for c in classes):
+        raise AuthoringBlocked("HOBBY_AUTHOR_ORIGINAL_TABLE_CLASSES_MISSING")
+    original_rows = draft["articles"]
+    revised = deepcopy(draft)
+    by_id = {a.get("article_id"): a for a in revised["articles"]
+             if isinstance(a, dict)}
+    if len(by_id) != len(original_rows):
+        raise AuthoringBlocked("HOBBY_AUTHOR_ORIGINAL_ARTICLE_IDS_INVALID")
+    edits = []
+    for group in handoff["groups"]:
+        if (not isinstance(group, dict)
+                or not isinstance(group.get("findings"), list)):
+            raise AuthoringBlocked("HOBBY_AUTHOR_ORIGINAL_QA_FINDINGS_INVALID")
+        if group.get("original_rule_owner") != "table_checker":
+            continue
+        for finding in group["findings"]:
+            if not isinstance(finding, dict):
+                raise AuthoringBlocked("HOBBY_AUTHOR_ORIGINAL_QA_FINDINGS_INVALID")
+            if finding.get("rule_id") != "table.canonical_classes":
+                continue
+            article_id = finding.get("article_id")
+            if article_id not in by_id:
+                raise AuthoringBlocked("HOBBY_AUTHOR_ORIGINAL_QA_ARTICLE_MISMATCH")
+            article = by_id[article_id]
+            html = article.get("html")
+            if not isinstance(html, str):
+                raise AuthoringBlocked("HOBBY_AUTHOR_ORIGINAL_HTML_MISSING")
+            def apply_original_table_class(match):
+                tag = match.group()
+                cls = re.search(r'\\bclass="([^"]*)"', tag, re.I)
+                if cls:
+                    if any(c in cls.group(1).split() for c in classes):
+                        return tag
+                    return (tag[:cls.start(1)] +
+                            " ".join((cls.group(1), classes[0])).strip() +
+                            tag[cls.end(1):])
+                return tag[:-1] + ' class="' + classes[0] + '">'
+            fixed = re.sub(r"<table\\b[^>]*>", apply_original_table_class,
+                           html, flags=re.I)
+            if fixed != html:
+                article["html"] = fixed
+                edits.append({"article_id": article_id,
+                              "rule_id": "table.canonical_classes",
+                              "original_owner": "table_checker",
+                              "actual_html_changed": True})
+    if not edits:
+        raise AuthoringBlocked("HOBBY_AUTHOR_NO_SAFE_ORIGINAL_QA_TEXT_REPAIR")
+    if any({k:v for k,v in old.items() if k != "html"} !=
+           {k:v for k,v in new.items() if k != "html"}
+           for old, new in zip(original_rows, revised["articles"])):
+        raise AuthoringBlocked("HOBBY_AUTHOR_CHANGED_FROZEN_WORDPRESS_FIELDS")
+    return {"contract":"KMULTI_EXISTING_AUTHOR_REPAIR_EXECUTED_V1",
+            "status":"EXISTING_AUTHOR_REPAIRED_ORIGINAL_QA_FORMATTING",
+            "owner":"KMULTI_HOBBY_AUTHOR",
+            "source_batch_sha256":draft["source_batch_sha256"],
+            "repaired_draft":revised,"actual_text_edits":edits,
+            "original_language_owner_must_recheck":True,
+            "original_source_owner_receipt_must_rebind_after_html_change":True,
+            "quality_approved":False,"publish_allowed":False}
+
+
 def inspect_hab_editorial_style(article_html, *, require_merksatz=False):
     """Hab editorial structure within existing K-Multi author-owner, not fact QA."""
     import html as html_library
