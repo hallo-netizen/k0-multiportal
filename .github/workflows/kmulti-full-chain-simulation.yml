@@ -660,7 +660,12 @@ jobs:
               # content parsing, source HTTP or LanguageTool execution.
               # A failed technical guard becomes its owner's single repair,
               # not a thrown exception that discards the request.
-              type_policy=books['books'][assigned]['typspezifische_originalregeln_vollkopie'].get(meta['article_type'],{})
+              # Anleitung carries the unchanged original type rules one level
+              # under "rules"; Beratung/Vergleich store them directly.
+              # Read the already selected original book; no new type decision.
+              original_type_policy=books['books'][assigned]['typspezifische_originalregeln_vollkopie'].get(meta['article_type'],{})
+              type_policy=(original_type_policy.get('rules',original_type_policy)
+                           if isinstance(original_type_policy,dict) else {})
               section_binding_hash=digest({
                   'required_blocks':type_policy.get('required_blocks'),
                   'required_lists':type_policy.get('required_lists')})
