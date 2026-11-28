@@ -1133,6 +1133,19 @@ jobs:
           path: KMULTI_WORDPRESS_IMPORT.json
           if-no-files-found: error
           retention-days: 7
+      - name: HARD RESULT Hobbydepot - finish only with genuine WordPress import
+        if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
+        env:
+          HOBBY_RELEASE_READY: ${{ steps.hobby_live.outputs.release_ready }}
+        run: |
+          set -euo pipefail
+          if [ "$HOBBY_RELEASE_READY" != "true" ] || [ ! -s KMULTI_WORDPRESS_IMPORT.json ]; then
+            echo "::error::KMULTI_HOBBY_ZIELVERTRAG_NICHT_ERFUELLT - Kein echter freigegebener WordPress-Import. Reparaturauftrag im bestehenden kmulti_author_repairs, keine abgeschlossene Autorenreparatur."
+            echo '### HOBBYDEPOT: ZIELVERTRAG NICHT ERFUELLT' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Kein freigegebener WordPress-Import. Der laufende K-Multi-Auftrag bleibt offen; die vorherigen grünen Einzelprüfungen sind kein Abschluss.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo '### HOBBYDEPOT: ZIELVERTRAG ERFUELLT - echte WordPress-Importdatei vorhanden' >> "$GITHUB_STEP_SUMMARY"
   run-existing-hab-original-owners:
     needs: validate-original-wordpress-file
     if: needs.validate-original-wordpress-file.outputs.has_upload == 'true' && needs.validate-original-wordpress-file.outputs.portal_id == 'hab_und_bewahr'
