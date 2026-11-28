@@ -932,10 +932,58 @@ class OriginalCommonAuthorRealTextRepairTests(unittest.TestCase):
         with self.assertRaisesRegex(self.block,'NO_UNAMBIGUOUS_CORRECTION'):
             self.repair(self.mutated,self.report())
 
+    def test_original_quality_owner_actual_table_repair_returns_changed_html(self):
+        from kmulti_authoring_station import repair_hobby_author_from_original_quality_owner
+        draft=copy.deepcopy(self.original)
+        art=draft['articles'][0]
+        html=art['html']
+        self.assertNotIn('<table',html)
+        table=('<table class="custom-table"><thead><tr><th>Frage</th><th>Antwort</th>'
+               '</tr></thead><tbody><tr><td>Verein</td><td>Fragen</td></tr>'
+               '</tbody></table>')
+        art['html']=html.replace('</article>',table+'</article>')
+        handoff={'contract':'KMULTI_HOBBY_EXISTING_REPAIR_HANDOFF_V1',
+                 'source_batch_sha256':draft['source_batch_sha256'],
+                 'same_original_author_batch':True,
+                 'next_original_owner':'KMULTI_HOBBY_AUTHOR',
+                 'groups':[{'original_rule_owner':'table_checker',
+                            'findings':[{'article_id':art['article_id'],
+                                         'rule_id':'table.canonical_classes',
+                                         'evidence':'noncanonical original table'}]}]}
+        before=copy.deepcopy(draft)
+        corrected=repair_hobby_author_from_original_quality_owner(draft,handoff)
+        new=corrected['repaired_draft']
+        self.assertIn('class="custom-table system-129-table"',new['articles'][0]['html'])
+        self.assertEqual(draft,before,'No hidden mutation of author input')
+        self.assertEqual(corrected['owner'],'KMULTI_HOBBY_AUTHOR')
+        self.assertEqual(corrected['actual_text_edits'][0]['rule_id'],'table.canonical_classes')
+        self.assertEqual([a['original_five_fields'] for a in new['articles']],
+                         [a['original_five_fields'] for a in draft['articles']])
+        self.assertFalse(corrected['quality_approved'])
+        with self.assertRaisesRegex(self.block,'NO_SAFE_ORIGINAL_QA_TEXT_REPAIR'):
+            repair_hobby_author_from_original_quality_owner(new,handoff)
+        bad=copy.deepcopy(handoff)
+        bad['next_original_owner']='KMULTI_HOBBY_SOURCE_OWNER'
+        with self.assertRaisesRegex(self.block,'ORIGINAL_QA_HANDOFF_REQUIRED'):
+            repair_hobby_author_from_original_quality_owner(draft,bad)
+
+    def test_original_quality_repair_without_real_table_remains_blocked(self):
+        from kmulti_authoring_station import repair_hobby_author_from_original_quality_owner
+        handoff={'contract':'KMULTI_HOBBY_EXISTING_REPAIR_HANDOFF_V1',
+                 'source_batch_sha256':self.original['source_batch_sha256'],
+                 'same_original_author_batch':True,
+                 'next_original_owner':'KMULTI_HOBBY_AUTHOR',
+                 'groups':[{'original_rule_owner':'table_checker',
+                            'findings':[{'article_id':self.original['articles'][0]['article_id'],
+                                         'rule_id':'table.canonical_classes'}]}]}
+        with self.assertRaisesRegex(self.block,'NO_SAFE_ORIGINAL_QA_TEXT_REPAIR'):
+            repair_hobby_author_from_original_quality_owner(self.original,handoff)
+
     def test_original_hobby_workflow_runs_and_persists_actual_author_repair(self):
         root=Path(__file__).resolve().parents[2]
         code=(root/'.github/workflows/kmulti-portal-auto-intake.yml').read_text(encoding='utf-8')
         self.assertIn('repair_hobby_author_from_existing_language_owner(author,lt)',code)
+        self.assertIn('repair_hobby_author_from_original_quality_owner(',code)
         self.assertIn("verified_lt=check_language(",code)
         self.assertIn("author_file.write_text(",code)
         self.assertIn('"kmulti_author_drafts/${CURRENT_HOBBY_BATCH}.json"',code)
