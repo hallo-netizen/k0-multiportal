@@ -251,6 +251,36 @@ jobs:
                       'original_five_fields_changed':False,'own_hobby_rulebooks_authorized_for_drafts':True,
                       'existing_121_rule_catalog_preserved':True,'semantic_research_approved':False,
                       'new_research_http_requests':0,'wordpress_import_created':False}
+              # Same original owner return, no separate rule or QA runner.
+              def return_to_original_hobby_owner(owner,receipt_path,reason,findings=None):
+                  states={'KMULTI_HOBBY_AUTHOR':'LIVE_HOBBY_AUTHOR_REPAIR_QUEUED',
+                          'KMULTI_HOBBY_SOURCE_OWNER':'LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER',
+                          'KMULTI_HOBBY_QUALITY_OWNER':'LIVE_HOBBY_WAITING_ORIGINAL_QA_OWNER'}
+                  if owner not in states:
+                      raise SystemExit('HOBBY_REPAIR_OWNER_UNRECOGNIZED')
+                  status['status']=states[owner]
+                  status['original_repair_next_owner']=owner
+                  status['next_owner_receipt']=str(receipt_path)
+                  status['original_repair_reason']=reason
+                  status['wordpress_import_created']=False
+                  task={'contract':'KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1',
+                        'portal_id':'hobby_depot','source_batch_sha256':batch,
+                        'owner':owner,'status':status['status'],'reason':reason,
+                        'actual_qa_owner_failure_groups':findings or [],
+                        'next_submission_same_existing_file':str(receipt_path),
+                        'return_to_existing_kmulti_intake_on_file_update':True,
+                        'rewrite_original_five_fields_allowed':False,
+                        'quality_approved':False,'publish_allowed':False}
+                  output=Path('kmulti_author_repairs')/(batch+'.json')
+                  output.parent.mkdir(exist_ok=True)
+                  output.write_text(json.dumps(task,ensure_ascii=False,indent=2)+'\n',
+                                    encoding='utf-8')
+                  result_file.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',
+                                         encoding='utf-8')
+                  Path('KMULTI_HOBBY_LIVE_STATUS.json').write_text(
+                      json.dumps(status,ensure_ascii=False,indent=2)+'\n',
+                      encoding='utf-8')
+                  print(json.dumps(status,ensure_ascii=False))
               if author_file.is_file():
                   author=json.loads(author_file.read_text(encoding='utf-8'))
                   preview=verify_draft_and_make_preview(current,author)
