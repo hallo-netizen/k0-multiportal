@@ -304,8 +304,9 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertEqual(len(results),121)
             self.assertEqual({r['rule_id'] for r in results},
                              {r['id'] for r in self.catalog['rules']})
-            self.assertIn('links.relative_internal_only',item['failed_rule_ids'])
-            self.assertIn('links.required_roles',item['failed_rule_ids'])
+            self.assertNotIn('links.relative_internal_only',item['failed_rule_ids'])
+            self.assertNotIn('links.required_roles',item['failed_rule_ids'])
+            self.assertIn('links.registry_active',item['failed_rule_ids'])
             # ONE actual all-owner QA pass: the entire original pre-WP
             # requirement has a PASS/FAIL result, never a fabricated PASS.
             hard={r['id'] for r in self.catalog['rules']
@@ -599,15 +600,16 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
             data.package,data.author,native,data.catalog)
         self.assertEqual(source['next_original_owner'],
                          'KMULTI_HOBBY_SOURCE_OWNER')
-        # Native QA must send missing independent WordPress link proof to
-        # the ORIGINAL source/binding owner before asking the author to edit.
+        # An already approved source with author-text failures returns the
+        # WHOLE report to the ChatGPT author first. No link owner PASS is
+        # manufactured; link-only findings still belong to source owner.
         simulated=copy.deepcopy(native)
         for item in simulated['items']:
             item['research']['status']='PASS'
         missing_links=k.handoff_existing_hobby_qa_repairs(
             data.package,data.author,simulated,data.catalog)
         self.assertEqual(missing_links['next_original_owner'],
-                         'KMULTI_HOBBY_SOURCE_OWNER')
+                         'KMULTI_HOBBY_AUTHOR')
         # TEST-ONLY: when only the original verified link proof is supplied,
         # remaining genuine author-owned content issues route back to author.
         for item in simulated['items']:
