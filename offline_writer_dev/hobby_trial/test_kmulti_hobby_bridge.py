@@ -515,12 +515,22 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
             data.package,data.author,native,data.catalog)
         self.assertEqual(source['next_original_owner'],
                          'KMULTI_HOBBY_SOURCE_OWNER')
-        # POSITIVE structural owner routing, TEST-ONLY evidence: after
-        # actual independent source proofs exist, the exact same grouped
-        # finding is assigned to the original author, not another checker.
+        # Native QA must send missing independent WordPress link proof to
+        # the ORIGINAL source/binding owner before asking the author to edit.
         simulated=copy.deepcopy(native)
         for item in simulated['items']:
             item['research']['status']='PASS'
+        missing_links=k.handoff_existing_hobby_qa_repairs(
+            data.package,data.author,simulated,data.catalog)
+        self.assertEqual(missing_links['next_original_owner'],
+                         'KMULTI_HOBBY_SOURCE_OWNER')
+        # TEST-ONLY: when only the original verified link proof is supplied,
+        # remaining genuine author-owned content issues route back to author.
+        for item in simulated['items']:
+            for finding in item['rules']['results']:
+                if finding['rule_id'] in ('links.registry_active',
+                        'links.bound_pairs_exact','integrity.link_registry_hash'):
+                    finding['status']='PASS'
         author=k.handoff_existing_hobby_qa_repairs(
             data.package,data.author,simulated,data.catalog)
         self.assertEqual(author['next_original_owner'],
