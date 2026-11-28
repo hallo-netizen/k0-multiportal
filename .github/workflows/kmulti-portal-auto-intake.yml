@@ -303,11 +303,46 @@ jobs:
                   table.get('exception_code') not in
                   values['table']['omission_exception']['allowed_codes'])):
                   raise SystemExit('ORIGINAL_HOBBY_TABLE_EXCEPTION_NOT_APPROVED')
+              # The original Hobby article itself determines link roles
+              # and their real containing sections. Never force the K0
+              # assumption that parent_category must be in the introduction.
+              original_link_registry=semantic.get('original_wp_link_registry') or {}
+              source_pairs=original_link_registry.get('pairs') or []
+              source_pairs_by_role={x['role']:x['href'] for x in source_pairs}
+              if (original_link_registry.get('verified') is not True or
+                  original_link_registry.get('site_host')!='www.hobby-depot.de' or
+                  len(source_pairs)!=3 or len(source_pairs_by_role)!=3):
+                  raise SystemExit('ORIGINAL_HOBBY_REAL_LINK_OWNER_NOT_VERIFIED')
+              role_sections={}
+              actual_links=[]
+              for section_match in __import__('re').finditer(
+                      r'<section\\b[^>]*data-kmulti-block="([^"]+)"[^>]*>(.*?)</section>',
+                      html,__import__('re').I|__import__('re').S):
+                  section_name=section_match.group(1)
+                  for link_match in __import__('re').finditer(
+                          r'<a\\b([^>]*)>(.*?)</a>',section_match.group(2),
+                          __import__('re').I|__import__('re').S):
+                      attrs=dict(__import__('re').findall(
+                          r'([\\w-]+)="([^"]+)"',link_match.group(1)))
+                      role=attrs.get('data-kmulti-link-role')
+                      href=attrs.get('href')
+                      if (not role or source_pairs_by_role.get(role)!=href or
+                          role in role_sections):
+                          raise SystemExit('ORIGINAL_HOBBY_LINK_NOT_BOUND_TO_GENUINE_SOURCE')
+                      role_sections[role]=section_name
+                      anchor=' '.join(__import__('re').sub(
+                          r'<[^>]+>',' ',link_match.group(2)).split())
+                      actual_links.append({'role':role,'href':href,
+                          'anchor':anchor,'reason':'Genuine original WordPress category',
+                          'section_id':section_name,'active':True})
+              if (len(actual_links)!=3 or len(role_sections)!=3 or
+                  set(role_sections)!={'parent_category','semantic_related',
+                                      'further_information'}):
+                  raise SystemExit('ORIGINAL_HOBBY_EXACT_LINK_ROLE_BINDING_INCOMPLETE')
               sections=[]
               for order,section_id in enumerate(section_ids,1):
-                  roles=['parent_category'] if section_id=='intro' else (
-                      ['semantic_related'] if section_id in ('details','criteria','steps') else
-                      ['further_information'] if section_id=='further_information' else [])
+                  roles=[role for role,real_section in role_sections.items()
+                         if real_section==section_id]
                   sections.append({'section_id':section_id,'order':order,
                       'required_concepts':[],'content_obligations':{
                           'heading_required':section_id!='intro',
@@ -321,10 +356,28 @@ jobs:
                   'original_specific_rule_ids':[x['id'] for x in book['additional_type_rules']],
                   'original_shared_rulebook_sha256':digest(bundle['shared_hobby_rules']),
                   'sections':sections}
-              # The WordPress assignment comes once from its original
-              # immutable five-field receipt. No link-target evidence is invented.
+              # Transport the existing real WordPress category and link
+              # receipts to the immutable original PPM validator. Missing
+              # fields remain missing; no unexecuted language proof gets PASS.
+              actual_category_ids=original_link_registry.get('word_press_category_ids') or {}
+              actual_category_names=original_link_registry.get('word_press_category_names') or {}
+              category={'slug':row['category']}
+              if (isinstance(actual_category_ids.get(row['category']),int) and
+                  actual_category_ids[row['category']]>0):
+                  category['id']=actual_category_ids[row['category']]
+              if actual_category_names.get(row['category']):
+                  category['name']=actual_category_names[row['category']]
+              registry={'contract':'portal_link_registry_snapshot_v2',
+                  'snapshot_source_sha256':digest(original_link_registry),
+                  'entries':actual_links}
               quality={'contract':'content_structure_language_binding_v2',
-                       'wordpress_category':{'slug':row['category']}}
+                  'internal_test_marker':'LT'+row['plan_slot'][:12].upper(),
+                  'intent_terms':[row['title'],row['target_keyword']],
+                  'wordpress_category':category,
+                  'link_bindings':actual_links,
+                  'portal_link_registry':registry,
+                  'portal_link_registry_hash':digest(registry),
+                  'language_evidence':{}}
               plan={'article_type':kind,'topic':row['title'],
                     'target_keyword':row['target_keyword'],
                     'category_binding':{'slug':row['category']},
@@ -332,7 +385,8 @@ jobs:
                     'source_snapshot_id':snapshot_id,
                     'gold_core_binding':article['article_id'],
                     'quality_binding':quality,'quality_binding_hash':digest(quality),
-                    'runtime_order':{'allowed_fact_ids':[q['fact_id'] for q in facts]},
+                    'runtime_order':{'allowed_fact_ids':[q['fact_id'] for q in facts],
+                                     'links':actual_links},
                     'validation_contract_version':'SECTION_REQUIREMENTS_V1',
                     'section_requirements':req,
                     'canonical_article':{'title':row['title'],'body_html':html,
