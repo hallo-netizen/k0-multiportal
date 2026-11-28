@@ -518,9 +518,10 @@ jobs:
                   output.write_text(payload,encoding='utf-8')
                   # The SAME existing ChatGPT author queue receives the
                   # original-owner repair task. No alternate writer/QA station.
-                  shared_author_job=Path('kmulti_author_jobs')/(batch+'.json')
-                  shared_author_job.parent.mkdir(exist_ok=True)
-                  shared_author_job.write_text(payload,encoding='utf-8')
+                  if owner=='KMULTI_HOBBY_AUTHOR':
+                      shared_author_job=Path('kmulti_author_jobs')/(batch+'.json')
+                      shared_author_job.parent.mkdir(exist_ok=True)
+                      shared_author_job.write_text(payload,encoding='utf-8')
                   result_file.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',
                                          encoding='utf-8')
                   Path('KMULTI_HOBBY_LIVE_STATUS.json').write_text(
@@ -817,9 +818,10 @@ jobs:
                       Path('kmulti_author_repairs').mkdir(exist_ok=True)
                       Path('kmulti_author_repairs',batch+'.json').write_text(
                           original_task_bytes,encoding='utf-8')
-                      Path('kmulti_author_jobs').mkdir(exist_ok=True)
-                      Path('kmulti_author_jobs',batch+'.json').write_text(
-                          original_task_bytes,encoding='utf-8')
+                      if next_owner=='KMULTI_HOBBY_AUTHOR':
+                          Path('kmulti_author_jobs').mkdir(exist_ok=True)
+                          Path('kmulti_author_jobs',batch+'.json').write_text(
+                              original_task_bytes,encoding='utf-8')
                   elif status.get('semantic_research_approved') is not True:
                       status['status']='LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER'
                       status['next_owner_receipt']=source_path
