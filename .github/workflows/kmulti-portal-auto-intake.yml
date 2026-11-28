@@ -646,6 +646,32 @@ jobs:
                           'quality_approved':False,
                           'publish_allowed':False
                       }
+                      # Deliver ACTUAL unmodified original PPM owner findings
+                      # to this same original repair receipt. No extra checker,
+                      # no second text decision, and never a synthetic PASS.
+                      ppm_report=Path('KMULTI_ORIGINAL_PPM679_ACTUAL_NOT_IMPORT.json')
+                      if ppm_report.is_file():
+                          diagnostics=json.loads(ppm_report.read_text(encoding='utf-8'))
+                          if (diagnostics.get('original_engine_sha256')==
+                                  'acbda93bd1c4292de7aaf88db2195631103991ff508b36c88cb694714818abd1'
+                                  and diagnostics.get('current_article_count')==len(author['articles'])
+                                  and [x.get('article_id') for x in diagnostics['items']]==
+                                      [x['article_id'] for x in author['articles']]):
+                              author_task['original_ppm679_real_owner_diagnostics']={
+                                  'engine_sha256':diagnostics['original_engine_sha256'],
+                                  'genuine_original_article_validator_invocations':len(diagnostics['items']),
+                                  'actual_results':[{
+                                      'article_id':x['article_id'],
+                                      'status':x['status'],
+                                      'technical_status':x['original_ppm679_response'].get('technical_status'),
+                                      'content_quality_status':x['original_ppm679_response'].get('content_quality_status'),
+                                      'original_error_codes':list(dict.fromkeys(
+                                          e.get('error_code') for e in
+                                          (x['original_ppm679_response'].get('errors') or [])
+                                          if isinstance(e,dict) and e.get('error_code')))
+                                  } for x in diagnostics['items']],
+                                  'independent_full_ppm_pass_claimed':False,
+                                  'word_press_import_allowed':False}
                       Path('kmulti_author_repairs').mkdir(exist_ok=True)
                       Path('kmulti_author_repairs',batch+'.json').write_text(
                           json.dumps(author_task,ensure_ascii=False,indent=2)+'\n',
