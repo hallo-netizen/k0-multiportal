@@ -52,7 +52,7 @@ def select_author_submission_original(before, after, repo_root):
         raise UploadBlocked("CURRENT_AUTHOR_GIT_BOUNDARY_INVALID")
     run = subprocess.run(
         ["git", "diff", "--name-only", "--diff-filter=AM", before, after,
-         "--", "kmulti_research_requests/*.json", "kmulti_author_drafts/*.json", "kmulti_qa_evidence/*.json",
+         "--", "kmulti_research_requests/*.json", "kmulti_author_drafts/*.json", "kmulti_qa_evidence/*.json", "kmulti_source_semantic_reviews/*.json",
          "kmulti_approved_rulebooks/*.json", "kmulti_qa_certificates/*.json"],
         check=False, capture_output=True, text=True, timeout=15)
     if run.returncode:
@@ -63,7 +63,7 @@ def select_author_submission_original(before, after, repo_root):
     if len(changed) != 1:
         raise UploadBlocked("EXACTLY_ONE_CURRENT_AUTHOR_SUBMISSION_REQUIRED")
     draft_name = changed[0]
-    m = re.fullmatch(r"(kmulti_research_requests|kmulti_author_drafts|kmulti_qa_evidence|kmulti_approved_rulebooks|kmulti_qa_certificates)/([0-9a-f]{64})\.json", draft_name)
+    m = re.fullmatch(r"(kmulti_research_requests|kmulti_author_drafts|kmulti_qa_evidence|kmulti_source_semantic_reviews|kmulti_approved_rulebooks|kmulti_qa_certificates)/([0-9a-f]{64})\.json", draft_name)
     if not m:
         raise UploadBlocked("AUTHOR_SUBMISSION_FILENAME_INVALID")
     target = Path(repo_root) / draft_name
@@ -83,6 +83,18 @@ def select_author_submission_original(before, after, repo_root):
                 not isinstance(draft.get("articles"), list) or
                 not draft["articles"]):
             raise UploadBlocked("CURRENT_AUTHOR_SUBMISSION_IDENTITY_INVALID")
+    elif owner_kind == "kmulti_source_semantic_reviews":
+        # Existing Hobby SOURCE owner revision, not a guessed new article
+        # or a K0/Hab source path. This is an identity/routing check only;
+        # the genuine fact proof is still checked by the one original QA.
+        if (draft.get("contract") !=
+                "KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1"
+                or draft.get("original_portal_id") != "hobby_depot"
+                or draft.get("source_batch_sha256") != source_hash
+                or draft.get("publish_allowed") is not False
+                or not isinstance(draft.get("items"),list)
+                or not draft["items"]):
+            raise UploadBlocked("CURRENT_HOBBY_ORIGINAL_SOURCE_OWNER_IDENTITY_INVALID")
     elif owner_kind == "kmulti_research_requests":
         if (draft.get("contract") != "KMULTI_HAB_REAL_SOURCE_EVIDENCE_REQUEST_V1"
                 or draft.get("source_batch_sha256") != source_hash
