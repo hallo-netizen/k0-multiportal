@@ -73,6 +73,35 @@ class OriginalIntakeTests(unittest.TestCase):
 class IndependentlyAuthoredTrialTests(unittest.TestCase):
     def setUp(self):
         self.d=copy.deepcopy(DRAFT)
+    def test_one_live_preview_for_all_five_types_defers_domain_approval_to_existing_source_owner(self):
+        # Five synthetic metadata rows only. This does NOT certify source facts
+        # or simulate a real author/QA PASS.
+        import sys
+        shared=Path(__file__).resolve().parents[1]/'portal_auto'
+        if str(shared) not in sys.path:
+            sys.path.insert(0,str(shared))
+        from test_hobby_all_five_typebooks import build_five_synthetic_orders
+        original=build_five_synthetic_orders()
+        articles=[]
+        for row,receipt in zip(original['k0_intake']['items'],original['word_press_order_receipt']['items']):
+            a=copy.deepcopy(DRAFT['articles'][0])
+            a['article_id']=receipt['article_id']
+            a['original_five_fields']=copy.deepcopy(row)
+            a['sources']=['https://www.example.org/synthetic-one','https://www.example.org/synthetic-two']
+            articles.append(a)
+        draft={'contract':DRAFT['contract'],
+               'source_batch_sha256':original['k0_intake']['batch_sha256'],
+               'publish_allowed':False,'articles':articles}
+        result=k.verify_draft_and_make_preview(
+            original,draft,source_owner_verification_pending=True)
+        self.assertEqual(result['article_count'],5)
+        self.assertFalse(result['ready_for_wordpress_import'])
+        self.assertFalse(result['publish_allowed'])
+        draft['articles'][0]['sources'][0]='http://unsafe.example.org'
+        with self.assertRaisesRegex(k.KMultiBlocked,'DRAFT_SOURCES_MISSING'):
+            k.verify_draft_and_make_preview(
+                original,draft,source_owner_verification_pending=True)
+
     def test_all_three_true_authored_texts(self):
         result=k.verify_draft_and_make_preview(PKG,self.d)
         self.assertEqual(result['article_count'],3)
