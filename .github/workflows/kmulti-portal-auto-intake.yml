@@ -308,10 +308,12 @@ jobs:
                   Path('KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json').write_text(
                       json.dumps(lt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
                   if lt['status']!='PASS':
-                      print('ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED='+json.dumps(
+                      return_to_original_hobby_owner(
+                          'KMULTI_HOBBY_AUTHOR',author_file,
+                          'ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED',
                           [{'article_id':x['article_id'],'findings':x['findings']}
-                           for x in lt.get('items',[]) if x.get('status')!='PASS'],ensure_ascii=False))
-                      raise SystemExit('ORIGINAL_HOBBY_LANGUAGE_REPAIR_REQUIRED_NOT_WORDPRESS_RELEASE')
+                           for x in lt.get('items',[]) if x.get('status')!='PASS'])
+                      sys.exit(0)
                   assert lt['engine']=='LanguageTool 6.8' and lt['article_count']==len(author['articles'])
                   assert lt['jar_sha256']=='2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8'
                   for art,proof in zip(author['articles'],lt['items']):
@@ -323,6 +325,11 @@ jobs:
                   # holistic semantic review. This is only a receipt identity
                   # handoff, not a duplicate content review or new QA owner.
                   existing_source_review=Path('kmulti_source_semantic_reviews')/(batch+'.json')
+                  if not existing_source_review.is_file():
+                      return_to_original_hobby_owner(
+                          'KMULTI_HOBBY_SOURCE_OWNER',existing_source_review,
+                          'ORIGINAL_SOURCE_OWNER_RECEIPT_NOT_SUBMITTED')
+                      sys.exit(0)
                   if existing_source_review.is_file():
                       source_owner=json.loads(existing_source_review.read_text(encoding='utf-8'))
                       import subprocess
@@ -331,14 +338,23 @@ jobs:
                       assert source_owner['contract']=='KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1'
                       assert source_owner['status']=='FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE'
                       assert source_owner['source_batch_sha256']==batch and source_owner['original_portal_id']=='hobby_depot'
-                      assert source_owner['original_author_manuscript_blob_sha']==blob_hash(author_file)
+                      if source_owner['original_author_manuscript_blob_sha']!=blob_hash(author_file):
+                          return_to_original_hobby_owner(
+                              'KMULTI_HOBBY_SOURCE_OWNER',existing_source_review,
+                              'REVISED_AUTHOR_HTML_REQUIRES_ORIGINAL_SOURCE_OWNER_REBIND')
+                          sys.exit(0)
                       assert source_owner['original_source_audit_blob_sha']==blob_hash(Path('offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_ORIGINAL_SOURCE_AUDIT_20261121.json'))
                       # Same original source owner, but bind its new paragraph
                       # review to the CURRENT revised HTML. No research re-fetch.
                       paragraph_review_file=Path('offline_writer_dev/hobby_trial')/(
                           'HOBBY_3_FACT_REVIEW_20261121.json' if author==old_author
                           else 'HOBBY_3_FACT_REVIEW_REVISED_20261126.json')
-                      assert source_owner['original_paragraph_review_blob_sha']==blob_hash(paragraph_review_file)
+                      if (not paragraph_review_file.is_file() or
+                          source_owner.get('original_paragraph_review_blob_sha')!=blob_hash(paragraph_review_file)):
+                          return_to_original_hobby_owner(
+                              'KMULTI_HOBBY_SOURCE_OWNER',existing_source_review,
+                              'ORIGINAL_PARAGRAPH_REVIEW_NOT_BOUND_TO_CURRENT_AUTHOR')
+                          sys.exit(0)
                       paragraph_review=json.loads(paragraph_review_file.read_text(encoding='utf-8'))
                       assert paragraph_review['research_complete'] is False
                       assert paragraph_review['writer_allowed'] is False
