@@ -765,6 +765,7 @@ jobs:
           PY
           python /tmp/kmulti-original-hobby-cycle.py
           OWNER_REPAIR_AGENT_CALLS=0
+          OWNER_REPAIR_RESULT='NO_OWNER_EDIT_REQUIRED'
           SOURCE_HASH=$(python - <<'PYSOURCE'
           import json,os
           from pathlib import Path
@@ -799,12 +800,17 @@ jobs:
           PYTARGET
               )
               if [ -z "$TARGET" ]; then
+                OWNER_REPAIR_RESULT='NO_EDITABLE_ORIGINAL_OWNER_RECEIPT'
                 echo 'No editable original author/source owner receipt: keep original fail-closed QA.' >> "$GITHUB_STEP_SUMMARY"
                 break
               fi
               cp "$TARGET" /tmp/kmulti-owner-before.json
               if [ "$INSTALLED_COPILOT" = false ]; then
-                npm install --global @github/copilot
+                if ! npm install --global @github/copilot; then
+                  OWNER_REPAIR_RESULT='COPILOT_RUNTIME_UNAVAILABLE'
+                  echo 'Copilot CLI unavailable: original owner stays waiting; no false QA.' >> "$GITHUB_STEP_SUMMARY"
+                  break
+                fi
                 INSTALLED_COPILOT=true
               fi
               echo "Original K-Multi owner correction cycle $REPAIR_PASS for $SOURCE_HASH"
@@ -812,11 +818,12 @@ jobs:
               # no rulebooks, no other portal or safety-gate alteration.
               OWNER_REPAIR_AGENT_CALLS=$((OWNER_REPAIR_AGENT_CALLS+1))
               if ! timeout 180s copilot -p "Original K-Multi Hobbydepot repair. Read @kmulti_author_repairs/$SOURCE_HASH.json and @$TARGET and the original frozen source audit. Work on the complete batch, not isolated rules. Edit ONLY @$TARGET to correct this assigned owner's genuinely repairable findings. Preserve the five signed WordPress fields, original article IDs, original source list, original rulebooks, K0, and Hab und Bewahr. Never invent independent human review, PPM/LanguageTool execution, live WordPress readback, source checks, or signed fact certification. If the owner lacks real evidence, leave the file unchanged, state precisely why, and exit. Do not touch repository code or other files. The EXISTING original owner will revalidate the edited receipt immediately in the same run." --no-ask-user --allow-tool=read --allow-tool="write($TARGET)" --deny-tool=shell --deny-tool=url --max-ai-credits=3; then
+                OWNER_REPAIR_RESULT='COPILOT_OR_ACCOUNT_ACCESS_UNAVAILABLE'
                 echo 'Original Copilot repair invocation unavailable or failed; existing owner quality gates remain closed.' >> "$GITHUB_STEP_SUMMARY"
                 cp /tmp/kmulti-owner-before.json "$TARGET"
                 break
               fi
-              python - "$TARGET" /tmp/kmulti-owner-before.json "$SOURCE_HASH" <<'PYGUARD'
+              if ! python - "$TARGET" /tmp/kmulti-owner-before.json "$SOURCE_HASH" <<'PYGUARD'
           import json,sys
           from pathlib import Path
           target,before,batch=sys.argv[1:]
@@ -842,14 +849,29 @@ jobs:
               assert cur.get('original_source_http_requests_this_review')==old.get('original_source_http_requests_this_review')==0
               assert cur.get('publish_allowed') is old.get('publish_allowed') is False
           PYGUARD
+              then
+                OWNER_REPAIR_RESULT='REJECTED_UNVERIFIED_OWNER_EDIT'
+                cp /tmp/kmulti-owner-before.json "$TARGET"
+                echo 'Original safety guard rejected proposed owner edit. No unapproved change persisted.' >> "$GITHUB_STEP_SUMMARY"
+                break
+              fi
               if cmp -s /tmp/kmulti-owner-before.json "$TARGET"; then
+                OWNER_REPAIR_RESULT='NO_VERIFIABLE_CORRECTION_FROM_ORIGINAL_OWNER'
                 echo 'The original owner has no verifiable additional correction: keep fail-closed result.' >> "$GITHUB_STEP_SUMMARY"
                 break
               fi
               # Re-enter EXACT same original source / LanguageTool / QA /
               # repair / WordPress owners, not a synthetic PASS or a new engine.
-              python /tmp/kmulti-original-hobby-cycle.py
+              if ! python /tmp/kmulti-original-hobby-cycle.py; then
+                OWNER_REPAIR_RESULT='REJECTED_BY_ORIGINAL_NATIVE_OWNER'
+                cp /tmp/kmulti-owner-before.json "$TARGET"
+                python /tmp/kmulti-original-hobby-cycle.py
+                echo 'Original native owner rejected the repair; restored prior receipt.' >> "$GITHUB_STEP_SUMMARY"
+                break
+              fi
+              OWNER_REPAIR_RESULT='CORRECTION_REENTERED_ORIGINAL_QA'
               if [ -s KMULTI_WORDPRESS_IMPORT.json ]; then
+                OWNER_REPAIR_RESULT='ORIGINAL_OWNER_VERIFIED_WORDPRESS_DRAFT'
                 echo 'Genuine original WordPress import created after repeated original owner QA.' >> "$GITHUB_STEP_SUMMARY"
                 break
               fi
@@ -857,10 +879,10 @@ jobs:
           fi
           # Evidence is written INTO the existing original repair receipt,
           # never a second approval, new table or invented WordPress artifact.
-          python - "$SOURCE_HASH" "$OWNER_REPAIR_AGENT_CALLS" <<'PYREPAIR_EVIDENCE'
+          python - "$SOURCE_HASH" "$OWNER_REPAIR_AGENT_CALLS" "$OWNER_REPAIR_RESULT" <<'PYREPAIR_EVIDENCE'
           import json,os,sys
           from pathlib import Path
-          b,attempts=sys.argv[1:]
+          b,attempts,outcome=sys.argv[1:]
           p=Path('kmulti_author_repairs')/(b+'.json')
           if p.exists():
               r=json.loads(p.read_text(encoding='utf-8'))
@@ -870,6 +892,7 @@ jobs:
                   'github_run_id':os.environ.get('GITHUB_RUN_ID',''),
                   'same_original_source_batch_sha256':b,
                   'actual_model_repair_invocations':int(attempts),
+                  'outcome':outcome,
                   'original_owner':r.get('owner'),
                   'final_import_file_on_disk':Path('KMULTI_WORDPRESS_IMPORT.json').is_file(),
                   'no_waived_quality_or_external_evidence':True,
