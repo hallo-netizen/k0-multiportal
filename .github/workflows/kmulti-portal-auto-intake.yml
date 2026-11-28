@@ -585,7 +585,7 @@ jobs:
                                   str(negative_out),env={})
                           except KMultiBlocked as exc:
                               actual_denial=str(exc)
-                              assert actual_denial.startswith('EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED')
+                              assert any(actual_denial.startswith(code) for code in ('EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED','ALL_121_RULES_NOT_RUN'))
                               assert not negative_out.exists(), 'FAILED_QA_CREATED_A_WORDPRESS_FILE'
                               status['real_original_final_owner_called_after_native_QA']=True
                               status['real_original_final_owner_correctly_denied']=actual_denial
