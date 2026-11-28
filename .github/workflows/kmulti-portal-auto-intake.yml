@@ -191,6 +191,18 @@ jobs:
           echo 'acbda93bd1c4292de7aaf88db2195631103991ff508b36c88cb694714818abd1  /tmp/kmulti-original-ppm/original-ppm679.zip' | sha256sum -c -
           unzip -q /tmp/kmulti-original-ppm/original-ppm679.zip -d /tmp/kmulti-original-ppm
           php -r 'require "/tmp/kmulti-original-ppm/portal-production-machine/tests/bootstrap-test.php"; if (!class_exists("PPM679_Content_Validator")) exit(2); echo "ORIGINAL_PPM679_ENGINE_BOUND\\n";'
+          # Inspect ORIGINAL existing PHP validator contracts before passing
+          # portal-specific rulebooks. Read only; never change PPM or K0.
+          php -r '
+          require "/tmp/kmulti-original-ppm/portal-production-machine/tests/bootstrap-test.php";
+          $cls=new ReflectionClass("PPM679_Content_Validator");
+          echo "ORIGINAL_PPM679_CLASS_FILE:",$cls->getFileName(),"\n";
+          foreach($cls->getMethods() as $m){
+            $name=$m->getName();
+            if(preg_match("/(quality_check|section|wave|check|table|type)/i",$name))
+              echo "ORIGINAL_PPM679_METHOD:",$name,":",$m->getStartLine(),":",$m->getEndLine(),"\n";
+          }'
+          grep -Rn -m 7 -E 'BLOCKED_CONTENT_TABLE_COUNT|BLOCKED_CONTENT_REQUIRED_BLOCK_MISSING|SECTION_REQUIREMENTS_V1|quality_check_v5' /tmp/kmulti-original-ppm/portal-production-machine/includes/ 2>/dev/null | head -25 || true
           # The same original PHP validator receives the actual current
           # three article bodies and original WordPress five-field metadata.
           # Capture its REAL findings; no substitute QA and no invented PASS.
