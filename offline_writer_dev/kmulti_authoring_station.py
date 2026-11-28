@@ -177,7 +177,7 @@ def repair_hobby_author_from_original_quality_owner(draft, handoff):
                 raise AuthoringBlocked("HOBBY_AUTHOR_ORIGINAL_HTML_MISSING")
             def apply_original_table_class(match):
                 tag = match.group()
-                cls = re.search(r'\\bclass="([^"]*)"', tag, re.I)
+                cls = re.search(r'\bclass="([^"]*)"', tag, re.I)
                 if cls:
                     if any(c in cls.group(1).split() for c in classes):
                         return tag
@@ -185,7 +185,7 @@ def repair_hobby_author_from_original_quality_owner(draft, handoff):
                             " ".join((cls.group(1), classes[0])).strip() +
                             tag[cls.end(1):])
                 return tag[:-1] + ' class="' + classes[0] + '">'
-            fixed = re.sub(r"<table\\b[^>]*>", apply_original_table_class,
+            fixed = re.sub(r"<table\b[^>]*>", apply_original_table_class,
                            html, flags=re.I)
             if fixed != html:
                 article["html"] = fixed
