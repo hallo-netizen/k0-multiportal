@@ -56,6 +56,15 @@ def repair_hobby_author_from_existing_language_owner(draft, language_receipt):
     result = deepcopy(draft)
     changes = []
     word = re.compile(r"[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*\Z")
+    def spelling_distance(a,b):
+        previous=list(range(len(b)+1))
+        for i,ca in enumerate(a,1):
+            current=[i]
+            for j,cb in enumerate(b,1):
+                current.append(min(previous[j]+1,current[-1]+1,
+                                   previous[j-1]+(ca!=cb)))
+            previous=current
+        return previous[-1]
     for article, proof, target in zip(articles, proofs, result["articles"]):
         html = article.get("html")
         if (not isinstance(html, str) or not isinstance(article.get("article_id"), str)
@@ -77,13 +86,28 @@ def repair_hobby_author_from_existing_language_owner(draft, language_receipt):
             # Multiple proposed rewrites are an editorial decision: do not guess.
             if (not isinstance(offset, int) or not isinstance(length, int)
                     or offset < 0 or length < 1 or offset + length > len(visible)
-                    or not isinstance(proposals, list) or len(proposals) != 1
-                    or not isinstance(proposals[0], str)):
+                    or not isinstance(proposals, list) or not 1 <= len(proposals) <= 12
+                    or any(not isinstance(x,str) or len(x)>70 or
+                           not word.fullmatch(x) for x in proposals)):
                 continue
-            original, replacement = visible[offset:offset + length], proposals[0]
-            if (not word.fullmatch(original) or not word.fullmatch(replacement)
-                    or original == replacement or len(replacement) > 70
-                    or html.count(original) != 1):
+            original = visible[offset:offset + length]
+            if not word.fullmatch(original):
+                continue
+            if len(proposals)==1:
+                replacement=proposals[0]
+            else:
+                # Genuine LT68 suggestions are ranked, but never choose a
+                # merely first-ranked guess. Exactly ONE edit-distance winner
+                # with at most two character edits is permitted.
+                if finding.get("rule_id")!="GERMAN_SPELLER_RULE":
+                    continue
+                ordered=sorted((spelling_distance(original,x),x)
+                               for x in set(proposals))
+                if (len(ordered)<2 or ordered[0][0]>2 or
+                        ordered[0][0]==ordered[1][0]):
+                    continue
+                replacement=ordered[0][1]
+            if (original == replacement or html.count(original) != 1):
                 continue
             pos = html.find(original)
             # Never rewrite attributes, URLs, headings, evidence markers or
