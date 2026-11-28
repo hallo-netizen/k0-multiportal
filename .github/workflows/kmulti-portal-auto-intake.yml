@@ -316,14 +316,14 @@ jobs:
               role_sections={}
               actual_links=[]
               for section_match in __import__('re').finditer(
-                      r'<section\\b[^>]*data-kmulti-block="([^"]+)"[^>]*>(.*?)</section>',
+                      r'<section\b[^>]*data-kmulti-block="([^"]+)"[^>]*>(.*?)</section>',
                       html,__import__('re').I|__import__('re').S):
                   section_name=section_match.group(1)
                   for link_match in __import__('re').finditer(
-                          r'<a\\b([^>]*)>(.*?)</a>',section_match.group(2),
+                          r'<a\b([^>]*)>(.*?)</a>',section_match.group(2),
                           __import__('re').I|__import__('re').S):
                       attrs=dict(__import__('re').findall(
-                          r'([\\w-]+)="([^"]+)"',link_match.group(1)))
+                          r'([\w-]+)="([^"]+)"',link_match.group(1)))
                       role=attrs.get('data-kmulti-link-role')
                       href=attrs.get('href')
                       if (not role or source_pairs_by_role.get(role)!=href or
