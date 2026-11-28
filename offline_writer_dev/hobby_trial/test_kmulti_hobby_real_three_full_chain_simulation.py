@@ -456,9 +456,12 @@ def simulate_current_three_original_batch():
             text=" ".join(re.sub("<[^>]*>","",p).split())
             confirm(note["article_quote"] in text,
                     "CURRENT_SOURCE_OWNER_QUOTE_NO_LONGER_MATCHES")
-        confirm(src["fact_trace_binding_count"] in (4,6),
+        confirm(src["fact_trace_binding_count"]==
+                len(src["fact_trace_bindings_pre_full_HARD_QA"]) and
+                src["fact_trace_binding_count"]>=4,
                 "CURRENT_REAL_FACT_TRACE_COUNT_CHANGED")
-    confirm(sum(x["fact_trace_binding_count"] for x in source["items"])==16 and
+    confirm(sum(x["fact_trace_binding_count"] for x in source["items"])==21 and
+            source["original_verified_source_facts_reused"]==16 and
             source["reviewed_paragraph_count"]==51 and
             source["original_official_or_club_source_capture_count"]==10 and
             source["original_source_http_requests_this_review"]==0,
@@ -506,7 +509,7 @@ def simulate_current_three_original_batch():
         "current_real_author_file_git_blob_sha":original_git_blob,
         "current_real_article_html_sha256":current_hashes,
         "current_research_source_count":10,
-        "current_fact_source_trace_count":16,
+        "current_fact_source_trace_count":21,
         "current_source_review_paragraphs":51,
         "current_original_wordpress_five_fields_preserved":True,
         "current_real_previous_LT68_run":evidence.get("url"),
