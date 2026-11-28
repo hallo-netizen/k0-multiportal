@@ -6,6 +6,7 @@ on:
       - 'kmulti_inbox/*.json'
       - 'kmulti_research_requests/*.json'
       - 'kmulti_author_drafts/*.json'
+      - 'kmulti_source_semantic_reviews/*.json'
       - 'kmulti_qa_evidence/*.json'
       - 'kmulti_approved_rulebooks/*.json'
       - 'kmulti_qa_certificates/*.json'
@@ -410,18 +411,34 @@ jobs:
                   qa_path='kmulti_qa_evidence/'+batch+'.json'
                   source_path='kmulti_source_semantic_reviews/'+batch+'.json'
                   if repair['groups']:
-                      status['status']='LIVE_HOBBY_AUTHOR_REPAIR_QUEUED'
-                      status['next_owner_receipt']=author_path
+                      # Continue the ONE original K-Multi chain at the
+                      # actual owner of the missing evidence, not always
+                      # the article author. Never rewrite to certify facts.
+                      next_owner=repair['next_original_owner']
+                      next_path=repair['next_original_owner_receipt']
+                      if next_owner=='KMULTI_HOBBY_SOURCE_OWNER':
+                          status['status']='LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER'
+                          task_status='WAITING_EXISTING_ORIGINAL_HOBBY_SOURCE_OWNER'
+                      elif next_owner=='KMULTI_HOBBY_AUTHOR':
+                          status['status']='LIVE_HOBBY_AUTHOR_REPAIR_QUEUED'
+                          task_status='WAITING_ORIGINAL_CHAT_AUTHOR_REVISION'
+                      elif next_owner=='KMULTI_HOBBY_QUALITY_OWNER':
+                          status['status']='LIVE_HOBBY_WAITING_ORIGINAL_QA_OWNER'
+                          task_status='WAITING_EXISTING_ORIGINAL_HOBBY_QUALITY_OWNER'
+                      else:
+                          raise SystemExit('HOBBY_ORIGINAL_REPAIR_OWNER_UNKNOWN')
+                      status['original_repair_next_owner']=next_owner
+                      status['next_owner_receipt']=next_path
                       author_task={
                           'contract':'KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1',
                           'portal_id':'hobby_depot',
                           'source_batch_sha256':batch,
-                          'status':'WAITING_ORIGINAL_CHAT_AUTHOR_REVISION',
-                          'owner':'KMULTI_HOBBY_AUTHOR',
+                          'status':task_status,
+                          'owner':next_owner,
                           'original_article_ids':[a['article_id'] for a in original_receipt],
                           'current_original_wordpress_articles':current_articles,
                           'actual_qa_owner_failure_groups':repair['groups'],
-                          'next_submission_same_existing_file':author_path,
+                          'next_submission_same_existing_file':next_path,
                           'return_to_existing_kmulti_intake_on_file_update':True,
                           'rewrite_original_five_fields_allowed':False,
                           'additional_keyword_or_type_decision':False,
