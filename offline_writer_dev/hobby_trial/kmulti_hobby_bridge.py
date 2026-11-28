@@ -337,6 +337,120 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
 
 
 
+def bind_original_wordpress_category_links(package, draft, source_receipt):
+    """Existing original WordPress/source owner: prove each real category URL.
+
+    The original WordPress order supplies the category slugs. The live WP REST
+    response supplies the *actual* permalink. Neither author HTML nor a
+    guessed /category/ URL can declare a link verified. Fail closed when WP
+    cannot be reached, and preserve the entire original repair assignment.
+    """
+    from urllib.parse import urlencode, urlparse
+    from urllib.request import Request, urlopen
+    import copy
+
+    batch, receipt = open_package(package)
+    host = receipt.get('site_host')
+    if host != 'www.hobby-depot.de':
+        fail('HOBBY_ORIGINAL_WORDPRESS_LINK_HOST_MISMATCH')
+    if (not isinstance(source_receipt,dict) or
+            source_receipt.get('source_batch_sha256')!=batch['batch_sha256'] or
+            len(source_receipt.get('items') or [])!=len(draft.get('articles') or [])):
+        fail('HOBBY_ORIGINAL_SOURCE_LINK_OWNER_IDENTITY_MISMATCH')
+    real_slugs = {item['category'] for item in batch['items']}
+    wanted = set()
+    by_article = []
+    for authored, original, semantic in zip(
+            draft['articles'],batch['items'],source_receipt['items']):
+        if (authored.get('original_five_fields')!=original or
+                semantic.get('article_id')!=authored.get('article_id')):
+            fail('HOBBY_ORIGINAL_LINK_ARTICLE_IDENTITY_MISMATCH')
+        found=[]
+        for tag in re.findall(r'<a\\b[^>]*>', authored['html'], re.I):
+            attrs=dict(re.findall(r'([\\w-]+)=["\\x27]([^"\\x27]+)',tag,re.I))
+            href=attrs.get('href','')
+            match=re.fullmatch(r'/category/([a-z0-9-]+)/',href)
+            role=attrs.get('data-kmulti-link-role')
+            if not match or match.group(1) not in real_slugs or not role:
+                return {'status':'ORIGINAL_WORDPRESS_LINK_NOT_IN_ISSUER_CATEGORIES',
+                        'verified':False,'source_receipt':source_receipt,
+                        'reason':'Article link not found in original WordPress categories'}
+            slug=match.group(1)
+            if role=='parent_category' and slug!=original['category']:
+                return {'status':'ORIGINAL_WORDPRESS_ARTICLE_CATEGORY_LINK_WRONG',
+                        'verified':False,'source_receipt':source_receipt,
+                        'reason':'Parent category does not match original article category'}
+            wanted.add(slug)
+            found.append({'href':href,'role':role,'slug':slug})
+        by_article.append(found)
+    if not wanted or any(len(x)!=3 for x in by_article):
+        return {'status':'ORIGINAL_WORDPRESS_LINK_ROLES_INCOMPLETE',
+                'verified':False,'source_receipt':source_receipt,
+                'reason':'Expected three existing links per original article'}
+
+    # Verify each *distinct* WordPress category only ONCE for the whole batch.
+    actual={}
+    for slug in sorted(wanted):
+        api='https://'+host+'/wp-json/wp/v2/categories?'+urlencode(
+            {'slug':slug,'per_page':1})
+        try:
+            req=Request(api,headers={'User-Agent':'K-Multi-original-WordPress-category-readback/1.0',
+                                     'Accept':'application/json'})
+            with urlopen(req,timeout=6) as response:
+                final=urlparse(response.geturl())
+                if response.status!=200 or final.scheme!='https' or final.hostname!=host:
+                    raise ValueError('WordPress category API response not on original issuer host')
+                entries=json.loads(response.read(131072))
+            if (not isinstance(entries,list) or len(entries)!=1 or
+                    entries[0].get('slug')!=slug or
+                    not isinstance(entries[0].get('id'),int) or
+                    entries[0]['id']<1):
+                raise ValueError('WordPress category not confirmed by exact slug')
+            canonical=urlparse(entries[0].get('link',''))
+            if (canonical.scheme!='https' or canonical.hostname!=host or
+                    canonical.query or canonical.fragment):
+                raise ValueError('WordPress returned different/untrusted canonical host')
+            actual[slug]={'category_id':entries[0]['id'],
+                          'canonical_path':canonical.path}
+        except Exception as exc:
+            return {'status':'ORIGINAL_WORDPRESS_LIVE_CATEGORY_READBACK_UNAVAILABLE',
+                    'verified':False,'source_receipt':source_receipt,
+                    'failed_slug':slug,'reason':type(exc).__name__+': '+str(exc)[:180]}
+
+    # Never certify an author-guessed URL that disagrees with the real WP URL.
+    mismatches=[]
+    for authored, links in zip(draft['articles'],by_article):
+        for link in links:
+            if link['href']!=actual[link['slug']]['canonical_path']:
+                mismatches.append({'article_id':authored['article_id'],
+                   'role':link['role'],'original_href':link['href'],
+                   'verified_wordpress_href':actual[link['slug']]['canonical_path']})
+    if mismatches:
+        return {'status':'ORIGINAL_WORDPRESS_CANONICAL_URL_AUTHOR_REPAIR_REQUIRED',
+                'verified':False,'source_receipt':source_receipt,
+                'actual_wordpress_category_readback':actual,
+                'canonical_link_repairs':mismatches}
+
+    updated=copy.deepcopy(source_receipt)
+    for semantic,links in zip(updated['items'],by_article):
+        pairs=[{'href':x['href'],'role':x['role']} for x in links]
+        semantic['original_wp_link_registry']={
+            'site_host':host,
+            'source_batch_sha256':batch['batch_sha256'],
+            'verified':True,
+            'verification_method':'LIVE_ORIGINAL_WORDPRESS_REST_CATEGORY_READBACK',
+            'word_press_category_ids':{
+                slug:actual[slug]['category_id'] for slug in sorted(
+                    {link['slug'] for link in links})},
+            'pairs':pairs,
+            'registry_sha256':sha(pairs),
+        }
+    return {'status':'ORIGINAL_WORDPRESS_CATEGORY_LINKS_VERIFIED',
+            'verified':True,'source_receipt':updated,
+            'verified_category_count':len(actual),
+            'verified_article_link_count':sum(map(len,by_article))}
+
+
 def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                                      source_receipt, language_report):
     """Execute genuine current Hobby checks ONCE; leave unimplemented owners OPEN.
@@ -806,7 +920,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                 set(values['global']['required_link_roles']))
         # Link and category truth comes from the ORIGINAL independent owner,
         # never from author-controlled HTML or author-supplied metadata.
-        link_registry=source_receipt.get('original_wp_link_registry')
+        link_registry=semantic.get('original_wp_link_registry')
         verified_link_registry=(isinstance(link_registry,dict) and
             link_registry.get('site_host')=='www.hobby-depot.de' and
             link_registry.get('verified') is True and
