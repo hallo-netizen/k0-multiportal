@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "d8bc4fb7f96b7c39e68f3dc39ebba4b95d0c0f568481863fc539925c480a9d07",
   "original_article_ids": [
     "article:8cc7bc6bd0178c9010269053",
@@ -10,8 +11,20 @@
     "article:6e546a3e428d4bf70ca36923",
     "article:f46ac9fd3ee55762a29f6604"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:6e546a3e428d4bf70ca36923\",\"findings\":[{\"evidence\":{\"ratio\":0.5714285714285714,\"scored_units\":7},\"rule_id\":\"facts.trace_lexical_support\"}],\"plan_slot\":\"01f06c89af08ce4bec9c570ee00aa5c0be00ce3302e148030afdf7e716f6359b\",\"rule_ids\":[\"facts.trace_lexical_support\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:9015bb0bf50cef10d17e4db4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ter Luftzufuhr bei Kaminbetrieb.\n\nFeuerstätte und Schachttyp dokumentieren\n\nEinbauunterlagen bereitlegen\n\nBaul"
+    },
+    {
+      "article_id": "article:7804430636c6d6382379c160",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Gasherds und Anleitung prüfen\n\nKüchenlüftung und Haubenart erfassen\n\nRaumänderungen dokumentieren\n\nVorgaben "
+    }
+  ],
   "publish_allowed": false
 }
