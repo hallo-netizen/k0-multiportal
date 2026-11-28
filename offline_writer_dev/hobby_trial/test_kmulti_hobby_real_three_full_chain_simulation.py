@@ -460,7 +460,13 @@ def simulate_current_three_original_batch():
                 len(src["fact_trace_bindings_pre_full_HARD_QA"]) and
                 src["fact_trace_binding_count"]>=4,
                 "CURRENT_REAL_FACT_TRACE_COUNT_CHANGED")
-    confirm(sum(x["fact_trace_binding_count"] for x in source["items"])==27 and
+    # Original verified facts remain exactly sixteen. Added citation markers
+    # are bound to those facts and may increase during an ORIGINAL repair.
+    current_trace_total=sum(x["fact_trace_binding_count"] for x in source["items"])
+    html_trace_total=sum(len(re.findall(
+        r'<span\\b[^>]*\\bppm-source-trace\\b[^>]*>', a["html"], re.I))
+        for a in draft["articles"])
+    confirm(current_trace_total==html_trace_total and current_trace_total>=16 and
             source["original_verified_source_facts_reused"]==16 and
             source["reviewed_paragraph_count"]==51 and
             source["original_official_or_club_source_capture_count"]==10 and
@@ -509,7 +515,7 @@ def simulate_current_three_original_batch():
         "current_real_author_file_git_blob_sha":original_git_blob,
         "current_real_article_html_sha256":current_hashes,
         "current_research_source_count":10,
-        "current_fact_source_trace_count":27,
+        "current_fact_source_trace_count":current_trace_total,
         "current_source_review_paragraphs":51,
         "current_original_wordpress_five_fields_preserved":True,
         "current_real_previous_LT68_run":evidence.get("url"),
