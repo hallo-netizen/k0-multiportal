@@ -55,7 +55,7 @@ def repair_hobby_author_from_existing_language_owner(draft, language_receipt):
 
     result = deepcopy(draft)
     changes = []
-    word = re.compile(r"[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*\\Z")
+    word = re.compile(r"[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*\Z")
     for article, proof, target in zip(articles, proofs, result["articles"]):
         html = article.get("html")
         if (not isinstance(html, str) or not isinstance(article.get("article_id"), str)
