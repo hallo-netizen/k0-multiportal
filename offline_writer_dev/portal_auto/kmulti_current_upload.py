@@ -6,6 +6,12 @@ import re
 from pathlib import Path
 
 FILENAME=re.compile(r"kmulti_inbox/[A-Za-z0-9][A-Za-z0-9_.-]{0,119}\.json\Z")
+# Existing original source owner receipts for both active portals. Transport
+# routing only; this never decides article facts or changes QA approval.
+SOURCE_REVIEW_CONTRACTS = {
+    "hobby_depot": "KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1",
+    "hab_und_bewahr": "KMULTI_HAB_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1",
+}
 
 class UploadBlocked(ValueError): pass
 
@@ -91,8 +97,8 @@ def select_author_submission_original(before, after, repo_root):
         if (author_obj.get("source_batch_sha256") != source_hash
                 or author_obj.get("publish_allowed") is not False
                 or source_obj.get("source_batch_sha256") != source_hash
-                or source_obj.get("original_portal_id") != "hobby_depot"
-                or source_obj.get("contract") != "KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1"):
+                or source_obj.get("contract") != SOURCE_REVIEW_CONTRACTS.get(
+                    source_obj.get("original_portal_id"))):
             raise UploadBlocked("CURRENT_AUTHOR_SOURCE_PAIR_IDENTITY_INVALID")
         authors = author_obj.get("articles")
         evidence = source_obj.get("items")
@@ -134,12 +140,10 @@ def select_author_submission_original(before, after, repo_root):
                 not draft["articles"]):
             raise UploadBlocked("CURRENT_AUTHOR_SUBMISSION_IDENTITY_INVALID")
     elif owner_kind == "kmulti_source_semantic_reviews":
-        # Existing Hobby SOURCE owner revision, not a guessed new article
-        # or a K0/Hab source path. This is an identity/routing check only;
-        # the genuine fact proof is still checked by the one original QA.
-        if (draft.get("contract") !=
-                "KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1"
-                or draft.get("original_portal_id") != "hobby_depot"
+        # Original K-Multi SOURCE owner review for Hab or Hobby, unchanged
+        # identity and original QA responsibility; never run K0 here.
+        if (draft.get("contract") != SOURCE_REVIEW_CONTRACTS.get(
+                draft.get("original_portal_id"))
                 or draft.get("source_batch_sha256") != source_hash
                 or draft.get("publish_allowed") is not False
                 or not isinstance(draft.get("items"),list)

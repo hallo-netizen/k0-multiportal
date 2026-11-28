@@ -83,4 +83,30 @@ class CurrentUploadProofTests(unittest.TestCase):
         self.assertEqual(select_current_upload(['kmulti_inbox/real-upload.json','README.md'],self.root),
                          'kmulti_inbox/real-upload.json')
 
+    def test_real_original_hab_source_review_resumes_same_six_article_batch(self):
+        import json
+        from unittest.mock import patch
+        root=Path(__file__).resolve().parents[2]
+        batch="d8bc4fb7f96b7c39e68f3dc39ebba4b95d0c0f568481863fc539925c480a9d07"
+        inbox=(root/"kmulti_inbox/20261128-hab-6-trgi-verbrennungsluft-original-wp.json")
+        review=(root/"kmulti_source_semantic_reviews"/(batch+".json"))
+        (self.root/"kmulti_inbox/original-hab.json").write_bytes(inbox.read_bytes())
+        (self.root/"kmulti_source_semantic_reviews").mkdir()
+        target=self.root/"kmulti_source_semantic_reviews"/(batch+".json")
+        target.write_bytes(review.read_bytes())
+        changed="kmulti_source_semantic_reviews/"+batch+".json\\n"
+        class GitResult:
+            returncode=0
+            stdout=changed
+            stderr=""
+        with patch("subprocess.run",return_value=GitResult()):
+            chosen=select_author_submission_original("a"*40,"b"*40,self.root)
+        self.assertEqual(chosen,"kmulti_inbox/original-hab.json")
+        invalid=json.loads(target.read_text(encoding="utf-8"))
+        invalid["original_portal_id"]="hobby_depot"
+        target.write_text(json.dumps(invalid),encoding="utf-8")
+        with patch("subprocess.run",return_value=GitResult()):
+            with self.assertRaisesRegex(UploadBlocked,"ORIGINAL_SOURCE_OWNER_IDENTITY_INVALID"):
+                select_author_submission_original("a"*40,"b"*40,self.root)
+
 if __name__ == '__main__':unittest.main()
