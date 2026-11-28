@@ -556,11 +556,61 @@ jobs:
                   Path('KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json').write_text(
                       json.dumps(lt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
                   if lt['status']!='PASS':
-                      return_to_original_hobby_owner(
-                          'KMULTI_HOBBY_AUTHOR',author_file,
-                          'ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED',
-                          [{'article_id':x['article_id'],'findings':x['findings']}
-                           for x in lt.get('items',[]) if x.get('status')!='PASS'])
+                      # EXISTING common K-Multi author must actually change the
+                      # manuscript, not merely enqueue the same repair message.
+                      # Reuse the genuine LanguageTool owner proposals; never
+                      # write fictional content or approve quality in this step.
+                      from kmulti_authoring_station import (
+                          repair_hobby_author_from_existing_language_owner,
+                          AuthoringBlocked)
+                      try:
+                          author_repair=repair_hobby_author_from_existing_language_owner(author,lt)
+                      except AuthoringBlocked as blocked_author_repair:
+                          status['existing_author_repair_blocker']=str(blocked_author_repair)
+                          return_to_original_hobby_owner(
+                              'KMULTI_HOBBY_AUTHOR',author_file,
+                              'ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED',
+                              [{'article_id':x['article_id'],'findings':x['findings']}
+                               for x in lt.get('items',[]) if x.get('status')!='PASS'])
+                          sys.exit(0)
+                      updated_author=author_repair['repaired_draft']
+                      from hobby_trial.kmulti_lt68 import check_language
+                      verified_lt=check_language(
+                          '/tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar',
+                          updated_author['articles'])
+                      # The author writes ONLY the existing manuscript. No
+                      # category, rulebook, source/quality receipt or K0 edits.
+                      author_file.write_text(
+                          json.dumps(updated_author,ensure_ascii=False,indent=2)+'\\n',
+                          encoding='utf-8')
+                      Path('KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json').write_text(
+                          json.dumps(verified_lt,ensure_ascii=False,indent=2)+'\\n',
+                          encoding='utf-8')
+                      Path('KMULTI_HOBBY_AUTHOR_ACTUAL_REPAIR_NOT_IMPORT.json').write_text(
+                          json.dumps({k:v for k,v in author_repair.items()
+                                      if k!='repaired_draft'}|
+                                     {'real_original_lt_recheck':verified_lt['status'],
+                                      'remaining_language_findings':sum(
+                                          x['unresolved_findings'] for x in verified_lt['items'])},
+                                     ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                      status['original_author_repair_executed']=True
+                      status['original_author_text_changes']=len(author_repair['actual_text_edits'])
+                      status['original_language_rechecked_after_actual_revision']=True
+                      if verified_lt['status']!='PASS':
+                          return_to_original_hobby_owner(
+                              'KMULTI_HOBBY_AUTHOR',author_file,
+                              'ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED',
+                              [{'article_id':x['article_id'],'findings':x['findings']}
+                               for x in verified_lt['items'] if x['status']!='PASS'])
+                      else:
+                          status['status']='LIVE_HOBBY_EXISTING_AUTHOR_REPAIR_EXECUTED_LT68_PASS'
+                          status['original_language_owner']='PASS'
+                          status['source_owner_must_rebind_updated_text']=True
+                          result_file.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\\n',
+                                                 encoding='utf-8')
+                          Path('KMULTI_HOBBY_LIVE_STATUS.json').write_text(
+                              json.dumps(status,ensure_ascii=False,indent=2)+'\\n',
+                              encoding='utf-8')
                       sys.exit(0)
                   assert lt['engine']=='LanguageTool 6.8' and lt['article_count']==len(author['articles'])
                   assert lt['jar_sha256']=='2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8'
@@ -1089,6 +1139,7 @@ jobs:
             "kmulti_qa_owner_repairs/${CURRENT_HOBBY_BATCH}-hobby-workflow.json" \
             "kmulti_qa_owner_repairs/${CURRENT_HOBBY_BATCH}-live-hobby-quality.json" \
             "kmulti_author_repairs/${CURRENT_HOBBY_BATCH}.json" \
+            "kmulti_author_drafts/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_author_jobs/${CURRENT_HOBBY_BATCH}.json"; do
             if [ -f "$original_path" ]; then git add -- "$original_path"; fi
           done
@@ -1119,6 +1170,7 @@ jobs:
             KMULTI_CURRENT_ORIGINAL_REAL_LANGUAGETOOL68_NOT_IMPORT.json
             KMULTI_EXISTING_SINGLE_QA_OWNER_BLOCK_NOT_IMPORT.json
             KMULTI_HOBBY_LIVE_STATUS.json
+            KMULTI_HOBBY_AUTHOR_ACTUAL_REPAIR_NOT_IMPORT.json
             KMULTI_HOBBY_SINGLE_QUALITY_OWNER_HANDOFF_NOT_IMPORT.json
             KMULTI_HOBBY_REPAIR_HANDOFF_NOT_IMPORT.json
             KMULTI_HOBBY_OWNER_CYCLE_NOT_IMPORT.json
