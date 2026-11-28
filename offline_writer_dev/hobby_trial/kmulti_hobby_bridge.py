@@ -934,7 +934,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                 'facts.trace_required':(traces_exact and bool(block_tags),
                     'actual_source_spans_and_original_blocks'),
                 'facts.trace_required_blocks':(traces_exact and
-                    all(x in section_contents and section_with_trace(x)
+                    all((x=='table' and omitted_correctly) or
+                        (x in section_contents and section_with_trace(x))
                         for x in typ.get('fact_trace_required_blocks',[])),
                     'source_traces_in_factual_blocks'),
                 'facts.visible_unit_fact_refs':(traces_exact,
