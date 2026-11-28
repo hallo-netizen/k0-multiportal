@@ -904,12 +904,19 @@ class OriginalCommonAuthorRealTextRepairTests(unittest.TestCase):
         self.assertTrue(result['original_language_owner_must_recheck'])
 
     def test_same_author_refuses_ambiguous_or_missing_proposals(self):
-        for options in ([],['bezahlbares','bezahlbar'],['<script>']):
+        for options in ([],['bezahlbares','bezahlbahre'],['<script>']):
             with self.subTest(options=options):
                 report=self.report()
                 report['items'][0]['findings'][0]['replacements']=options
                 with self.assertRaisesRegex(self.block,'NO_UNAMBIGUOUS_CORRECTION'):
                     self.repair(self.mutated,report)
+
+    def test_original_real_lt_two_proposals_selects_unique_nearest_word(self):
+        proof=self.report()
+        proof['items'][0]['findings'][0]['replacements']=[
+            'bezahlbares','bezähmbares']
+        fixed=self.repair(self.mutated,proof)['repaired_draft']
+        self.assertEqual(fixed,self.original)
 
     def test_same_author_refuses_stale_language_hash(self):
         proof=self.report()
