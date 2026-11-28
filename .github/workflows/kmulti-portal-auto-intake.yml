@@ -469,7 +469,7 @@ jobs:
                           review.pop('original_ppm679_actual_engine_receipt',None)
                   if newly_passed:
                       source_path.write_text(
-                          json.dumps(source,ensure_ascii=False,indent=2)+'\\n',
+                          json.dumps(source,ensure_ascii=False,indent=2)+'\n',
                           encoding='utf-8')
                   print('ORIGINAL_PPM679_REAL_PASS_BOUND_TO_SOURCE_OWNER',newly_passed)
           PYPPMOWNER
