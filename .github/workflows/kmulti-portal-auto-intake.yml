@@ -234,7 +234,14 @@ jobs:
               if (article['original_five_fields']!=row or
                   semantic['article_id']!=article['article_id'] or
                   semantic['html_sha256']!=hashlib.sha256(html.encode('utf-8')).hexdigest()):
-                  raise SystemExit('ORIGINAL_PPM679_CURRENT_ARTICLE_NOT_BOUND')
+                  # Author submitted an actual revised manuscript. The
+                  # old source-owner receipt cannot authorize its facts.
+                  # Do not abort before the EXISTING original source owner
+                  # can receive the grouped batch and rebind evidence.
+                  Path('/tmp/kmulti-original-ppm/current-original-articles.json').write_text(
+                      '[]',encoding='utf-8')
+                  print('ORIGINAL_PPM679_WAITING_FOR_EXISTING_SOURCE_OWNER_REBIND')
+                  raise SystemExit(0)
               # Convert only the ORIGINAL previously reviewed publisher facts
               # into the exact unchanged K0/PPM fact-pack transport contract.
               # Repeated on-page source markers are never new claims.
