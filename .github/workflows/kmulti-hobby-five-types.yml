@@ -212,7 +212,7 @@ jobs:
           data=json.loads(Path('KMULTI_HOBBY_FULL_CHAIN_SIMULATION_NOT_IMPORT.json').read_text(encoding='utf-8'))
           current=data['current_three_real_wordpress_articles_full_chain_simulation']
           assert current['exact_real_original_articles']==3
-          assert current['current_fact_source_trace_count']==16
+          assert current['current_fact_source_trace_count']==21
           assert current['current_source_review_paragraphs']==51
           assert current['current_existing_onefile_positive_transport_SIMULATED_ONLY']['draft_wordpress_article_count_in_temp']==3
           assert current['real_HARD_owner_quality_pass'] is False
