@@ -148,7 +148,11 @@ def check_language(jar,articles):
             recognized[owner].append(fixed_title)
             continue
         buckets[owner].append({'rule_id':rule_id,
-             'message':str(match.get('message') or ''),'offset':off-blocks[owner]['start'],'length':n})
+             'message':str(match.get('message') or ''),'offset':off-blocks[owner]['start'],'length':n,
+             # Original LanguageTool's actual proposals; author may accept ONLY
+             # an unambiguous text-node correction. This is not a new checker.
+             'replacements':[r.get('value') for r in match.get('replacements',[])
+                 if isinstance(r,dict) and isinstance(r.get('value'),str)]})
     checks=[]
     for row,issues,allowed in zip(blocks,buckets,recognized):
         checks.append({'article_id':row['article_id'],'article_html_sha256':row['html_sha256'],
