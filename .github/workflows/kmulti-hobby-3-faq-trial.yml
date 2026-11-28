@@ -46,7 +46,11 @@ jobs:
                 'Accept':'application/vnd.github+json'},method='POST')
           try:
               with urllib.request.urlopen(req,timeout=45) as response:
-                  data=json.load(response)
+                  raw=response.read()
+                  print('EXISTING_AUTHOR_INFERENCE_HTTP:',
+                        response.status,'content_type:',response.headers.get('Content-Type'),
+                        'bytes:',len(raw),'preview:',repr(raw[:180]))
+                  data=json.loads(raw)
           except urllib.error.HTTPError as exc:
               print('EXISTING_AUTHOR_INFERENCE_ACCESS_BLOCKED:',exc.code,
                     exc.read(400).decode('utf-8','replace'))
