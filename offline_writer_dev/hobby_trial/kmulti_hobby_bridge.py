@@ -112,7 +112,7 @@ def _valid_official_url(url):
     return u.scheme=="https" and any(host==x or host.endswith("."+x) for x in ALLOWED_DOMAIN_ENDINGS)
 
 
-def verify_draft_and_make_preview(package, draft, *, rulebook_path=None):
+def verify_draft_and_make_preview(package, draft, *, rulebook_path=None, source_owner_verification_pending=False):
     """One structural QA owner; never claim LT68/full 121-rule certification.
 
     This independent check is NOT a second category/subject/type decision.
@@ -148,7 +148,24 @@ def verify_draft_and_make_preview(package, draft, *, rulebook_path=None):
         # returns one collective author-repair report for the original batch.
         num=text_word_count(body)
         sections=len(re.findall(r"<h2(?:\\s[^>]*)?>",body,re.I))
-        if not isinstance(dr["sources"],list) or len(dr["sources"])<2 or not all(_valid_official_url(s) for s in dr["sources"]):
+        # Historical archery-only trial remains strict. The genuine shared
+        # production handoff must NOT choose source domains for other Hobby
+        # topics: their original source owner verifies every actual source
+        # after this metadata-only preview, before a QA/release is possible.
+        def source_url_well_formed(url):
+            if not isinstance(url,str) or url != url.strip():
+                return False
+            try:
+                parsed=urlparse(url)
+                return (parsed.scheme=="https" and bool(parsed.hostname)
+                        and not parsed.username and not parsed.password
+                        and not any(c.isspace() for c in url))
+            except ValueError:
+                return False
+        domain_gate=(source_url_well_formed if source_owner_verification_pending
+                     else _valid_official_url)
+        if (not isinstance(dr["sources"],list) or len(dr["sources"])<2
+                or not all(domain_gate(s) for s in dr["sources"])):
             fail("DRAFT_SOURCES_MISSING_OR_UNAPPROVED_DOMAINS")
         if len(set(dr["sources"]))!=len(dr["sources"]):fail("DRAFT_SOURCES_DUPLICATE")
         spelled=row["title"].lower().translate(str.maketrans({"ä":"ae","ö":"oe","ü":"ue","ß":"ss"}))
