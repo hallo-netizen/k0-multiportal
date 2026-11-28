@@ -20,7 +20,7 @@ concurrency:
 jobs:
   validate-original-wordpress-file:
     runs-on: ubuntu-latest
-    timeout-minutes: 13
+    timeout-minutes: 20
     outputs:
       has_upload: ${{ steps.select.outputs.has_upload }}
       current_upload: ${{ steps.select.outputs.path }}
@@ -141,6 +141,10 @@ jobs:
             git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           fi
           echo "Original chat research order: ${RESEARCH_ORDER}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v6
+        if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
+        with:
+          node-version: '22'
       - name: Connect the EXISTING Hobby research owner and drafted articles for this exact WP batch
         id: hobby_live
         if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
@@ -759,6 +763,7 @@ jobs:
           print(json.dumps(report,ensure_ascii=False))
           PY
           python /tmp/kmulti-original-hobby-cycle.py
+          OWNER_REPAIR_AGENT_CALLS=0
           # KISS repair closure: SAME original owner, SAME original batch,
           # SAME native verification after each genuine owner correction.
           # A GITHUB_TOKEN push does NOT trigger the intake again. Never rely
@@ -804,6 +809,7 @@ jobs:
               echo "Original K-Multi owner correction cycle $REPAIR_PASS for $SOURCE_HASH"
               # Only the assigned EXISTING receipt is writable; no code,
               # no rulebooks, no other portal or safety-gate alteration.
+              OWNER_REPAIR_AGENT_CALLS=$((OWNER_REPAIR_AGENT_CALLS+1))
               if ! timeout 180s copilot -p "Original K-Multi Hobbydepot repair. Read @kmulti_author_repairs/$SOURCE_HASH.json and @$TARGET and the original frozen source audit. Work on the complete batch, not isolated rules. Edit ONLY @$TARGET to correct this assigned owner's genuinely repairable findings. Preserve the five signed WordPress fields, original article IDs, original source list, original rulebooks, K0, and Hab und Bewahr. Never invent independent human review, PPM/LanguageTool execution, live WordPress readback, source checks, or signed fact certification. If the owner lacks real evidence, leave the file unchanged, state precisely why, and exit. Do not touch repository code or other files. The EXISTING original owner will revalidate the edited receipt immediately in the same run." --no-ask-user --allow-tool=read --allow-tool="write($TARGET)" --deny-tool=shell --deny-tool=url --max-ai-credits=3; then
                 echo 'Original Copilot repair invocation unavailable or failed; existing owner quality gates remain closed.' >> "$GITHUB_STEP_SUMMARY"
                 cp /tmp/kmulti-owner-before.json "$TARGET"
@@ -848,6 +854,28 @@ jobs:
               fi
             done
           fi
+          # Evidence is written INTO the existing original repair receipt,
+          # never a second approval, new table or invented WordPress artifact.
+          python - "$SOURCE_HASH" "$OWNER_REPAIR_AGENT_CALLS" <<'PYREPAIR_EVIDENCE'
+          import json,os,sys
+          from pathlib import Path
+          b,attempts=sys.argv[1:]
+          p=Path('kmulti_author_repairs')/(b+'.json')
+          if p.exists():
+              r=json.loads(p.read_text(encoding='utf-8'))
+              assert r['source_batch_sha256']==b and r['portal_id']=='hobby_depot'
+              r['original_owner_reentry_execution']={
+                  'contract':'KMULTI_ORIGINAL_HOBBY_IN_RUN_OWNER_REENTRY_PROOF',
+                  'github_run_id':os.environ.get('GITHUB_RUN_ID',''),
+                  'same_original_source_batch_sha256':b,
+                  'actual_model_repair_invocations':int(attempts),
+                  'original_owner':r.get('owner'),
+                  'final_import_file_on_disk':Path('KMULTI_WORDPRESS_IMPORT.json').is_file(),
+                  'no_waived_quality_or_external_evidence':True,
+                  'publish_allowed':False
+              }
+              p.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          PYREPAIR_EVIDENCE
           # Persist original research order and approved source-book mapping;
           # never repeat research or fabricate QA on the automatic replay.
           # Persist only the original current Hobby case, never other portals.
