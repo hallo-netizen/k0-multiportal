@@ -295,6 +295,31 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
     result["status"] = ("RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS"
                         if grouped else "WAITING_ORIGINAL_HOBBY_QUALITY_OWNERS"
                         if waiting_owner else "QA_RECEIVED_WAITING_UNCHANGED_FINAL_GATE")
+    # Route the WHOLE original repair receipt to the EXISTING responsible
+    # owner, not 121 separate rule callbacks. A provisional source review
+    # must return to its source owner FIRST; no amount of author rewriting
+    # can provide an independent fact-pack signature. After that genuine
+    # owner passes, remaining editorial findings return to the SAME author.
+    if grouped or waiting_owner:
+        if any((item.get("research") or {}).get("status") != "PASS"
+               for item in qa_receipt["items"]):
+            result["next_original_owner"] = "KMULTI_HOBBY_SOURCE_OWNER"
+            result["next_original_owner_receipt"] = (
+                "kmulti_source_semantic_reviews/" + batch["batch_sha256"] + ".json")
+        elif any(owner in grouped for owner in (
+                "editorial_checker", "structural_checker", "balance_checker",
+                "table_checker", "fact_trace_checker")):
+            result["next_original_owner"] = "KMULTI_HOBBY_AUTHOR"
+            result["next_original_owner_receipt"] = (
+                "kmulti_author_drafts/" + batch["batch_sha256"] + ".json")
+        else:
+            result["next_original_owner"] = "KMULTI_HOBBY_QUALITY_OWNER"
+            result["next_original_owner_receipt"] = (
+                "kmulti_qa_evidence/" + batch["batch_sha256"] + ".json")
+    else:
+        result["next_original_owner"] = "ORIGINAL_UNCHANGED_FINAL_GATE"
+        result["next_original_owner_receipt"] = (
+            "kmulti_qa_evidence/" + batch["batch_sha256"] + ".json")
     return result
 
 
