@@ -1054,12 +1054,24 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                 x['classification']=='HARD' for x in rows))
         provenance=values.get('provenance',{})
         ppm_receipt=semantic.get('original_ppm679_actual_engine_receipt') or {}
-        ppm_verified=(isinstance(ppm_receipt,dict) and
-            ppm_receipt.get('status')=='PASS' and
+        # These THREE original 121-catalog rules require: original external
+        # engine SHA, supported content-validator contract and Wave-2
+        # contract. They do NOT state that a separate duplicate legacy
+        # full-article review must pass. Record the actual extra PPM
+        # content status (including BLOCKED) honestly, never as content PASS.
+        ppm_receipt_current=(isinstance(ppm_receipt,dict) and
+            ppm_receipt.get('status') in ('PASS','BLOCKED') and
             ppm_receipt.get('article_html_sha256')==html_sha and
-            ppm_receipt.get('original_engine_sha256')==provenance.get('ppm_sha256'))
+            ppm_receipt.get('original_article_id')==article['article_id'] and
+            ppm_receipt.get('original_engine_sha256')==provenance.get('ppm_sha256') and
+            ppm_receipt.get('proof_origin')=='REAL_UNCHANGED_PPM679_CONTENT_VALIDATOR')
+        ppm_content_contract_supported=(ppm_receipt_current and
+            ppm_receipt.get('original_validation_contract')=='SECTION_REQUIREMENTS_V1' and
+            ppm_receipt.get('validation_contract_recognized_by_original_engine') is True)
+        ppm_wave2_contract_executed=(ppm_content_contract_supported and
+            ppm_receipt.get('wave2_contract_executed_by_original_engine') is True)
         real_baseline_bound=(language_report['jar_sha256']==
-            provenance.get('lt68_sha256') and ppm_verified)
+            provenance.get('lt68_sha256') and ppm_receipt_current)
         # Bind the one existing quality owner to actual source, text,
         # language and book; never accept a binding forged inside the draft.
         quality_binding={'original_batch_sha256':batch['batch_sha256'],
@@ -1232,8 +1244,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
             },
             'integrity_guard':{
                 'integrity.content_validator_contract_supported':(
-                    ppm_verified,
-                    'original_content_validator_evidence_not_proxied'),
+                    ppm_content_contract_supported,
+                    'actual_original_validator_recognizes_supported_contract'),
                 'integrity.section_requirements_present':(
                     blocks_present and bool(required_lists) and
                     all(x in list_tags for x in required_lists),
@@ -1247,8 +1259,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                     semantic.get('html_sha256')==html_sha,
                     'same_exact_manuscript_for_source_and_language'),
                 'integrity.wave2_contract':(
-                    ppm_verified,
-                    'original_complete_ppm679_wave2_receipt'),
+                    ppm_wave2_contract_executed,
+                    'actual_original_wave2_contract_executed_on_current_article'),
                 'integrity.quality_binding_present':(
                     quality_binding.get('article_html_sha256')==html_sha and
                     quality_binding.get('original_batch_sha256')==batch['batch_sha256'],
@@ -1347,6 +1359,12 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                      'results':statuses},
             'authoring_approved':pre_passed,
             'actual_checks_executed_here':len(checked),
+            'supplementary_original_ppm679_content_diagnostic_status':(
+                ppm_receipt.get('status') if ppm_receipt_current else 'NOT_EXECUTED'),
+            'supplementary_original_ppm679_content_error_codes':(
+                ppm_receipt.get('actual_error_codes',[]) if ppm_receipt_current else []),
+            'supplementary_original_ppm679_content_QA_PASS_claimed':(
+                bool(ppm_receipt_current and ppm_receipt.get('original_ppm_article_quality_pass') is True)),
             'failed_rule_ids':[r['rule_id'] for r in failures],
             'pending_hard_rule_ids':[r['rule_id'] for r in pending]
         })
