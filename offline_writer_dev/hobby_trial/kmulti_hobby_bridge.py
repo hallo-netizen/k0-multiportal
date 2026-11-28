@@ -714,12 +714,35 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                    'data-source-title="'+r['source_title_from_original_publisher']+'"'
                    in html for r in fact_rows),
                {'source_owner_labels_verified_against_current_HTML':True})
-        decide('integrity.article_type_definition_bound',
-               original['article_type'] in approved_bundle['books'] and
-               approved_bundle['books'][original['article_type']]['wordpress_article_type']
-               ==original['article_type'],
+        # Validate the ORIGINAL five Hobby rules at the same existing
+        # quality owner, never a new type selection or second checker.
+        route_file=root/'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json'
+        original_routes=json.loads(route_file.read_text(encoding='utf-8'))
+        wp_hobby_types=next(x['article_type_bindings']
+            for x in original_routes['portals'] if x['id']=='hobby_depot')
+        book=approved_bundle['books'].get(original['article_type'])
+        specific_rules=book.get('additional_type_rules',[]) if isinstance(book,dict) else []
+        specific_ids=[x.get('id') for x in specific_rules if isinstance(x,dict)]
+        original_book_bound=(isinstance(book,dict) and
+            book.get('contract')=='HOBBYDEPOT_EIGENSTAENDIGES_BEITRAGSREGELBUCH_V1' and
+            book.get('status')=='KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED' and
+            book.get('hobby_rulebook_id')==wp_hobby_types.get(original['article_type']) and
+            book.get('wordpress_article_type')==original['article_type'] and
+            book.get('portal_id')=='hobby_depot' and
+            book.get('shared_hobby_policy_ref')=='05_GEMEINSAME_REGELN.json' and
+            len(specific_ids)>0 and len(specific_ids)==len(set(specific_ids)) and
+            len(specific_ids)==len(specific_rules) and
+            all(x.get('owner')=='ARTICLE_AUTHOR' and bool(x.get('rule'))
+                for x in specific_rules) and
+            book.get('format_guidance',{}).get(
+                'no_hobby_word_heading_link_list_table_or_conclusion_override') is True)
+        decide('integrity.article_type_definition_bound',original_book_bound,
                {'original_type':original['article_type'],
-                'exact_hobby_type_book_authorized':True})
+                'original_wordpress_typebook_id':wp_hobby_types.get(original['article_type']),
+                'original_hobby_specific_rule_ids':specific_ids,
+                'actual_approved_rulebook_sha256':sha(book) if isinstance(book,dict) else None,
+                'individual_typebook_checked_in_same_original_owner':True,
+                'exact_hobby_type_book_authorized':bool(original_book_bound)})
         # ONE EXISTING QUALITY OWNER, one grouped pass over the complete
         # PRE-WORDPRESS part of the unchanged 121-rule catalog.  Like the
         # original Hab chain, a rendered-WordPress decision is later, not
