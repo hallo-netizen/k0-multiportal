@@ -281,12 +281,13 @@ class HobbyFiveTypesRealRouting(unittest.TestCase):
     def test_24_original_hobby_live_handoff_supports_new_batches_without_faq_evidence(self):
         # Technical syntax + routing contract test; not a new article/QA checker.
         workflow = (REPO / ".github/workflows/kmulti-portal-auto-intake.yml").read_text(encoding="utf-8")
-        begin = "           python - <<'PY'\n           import hashlib, json, os, sys, re"
-        start = workflow.index(begin) + len("           python - <<'PY'\n")
-        end = workflow.index("\n           PY\n", start)
-        source = "\n".join(
-            line.removeprefix("           ")
-            for line in workflow[start:end].split("\n"))
+        import textwrap
+        lines = workflow.splitlines()
+        start = next(i for i,line in enumerate(lines)
+                     if line.strip() == "import hashlib, json, os, sys, re")
+        end = next(i for i in range(start+1,len(lines))
+                   if lines[i].strip() == "PY")
+        source = textwrap.dedent("\n".join(lines[start:end]))
         compile(source, "original_kmulti_hobby_live_stage", "exec")
         self.assertIn("if current==existing:", source)
         self.assertIn("CURRENT_HOBBY_ORIGINAL_SOURCE_OWNER_PROOF_INCOMPLETE", source)
