@@ -13,6 +13,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  copilot-requests: write
 concurrency:
   group: kmulti-single-input-test
   cancel-in-progress: false
@@ -182,7 +183,7 @@ jobs:
             unzip -q /tmp/kmulti-lt68/LanguageTool-6.8.zip -d /tmp/kmulti-lt68
             echo '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8  /tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar' | sha256sum -c -
           fi
-          python - <<'PY'
+          cat > /tmp/kmulti-original-hobby-cycle.py <<'PY'
           import hashlib, json, os, sys, re
           from pathlib import Path
           sys.path.insert(0,'offline_writer_dev')
@@ -757,6 +758,96 @@ jobs:
           result_file.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(json.dumps(report,ensure_ascii=False))
           PY
+          python /tmp/kmulti-original-hobby-cycle.py
+          # KISS repair closure: SAME original owner, SAME original batch,
+          # SAME native verification after each genuine owner correction.
+          # A GITHUB_TOKEN push does NOT trigger the intake again. Never rely
+          # on self-push as a repair-loop mechanism.
+          if [ -s KMULTI_HOBBY_LIVE_STATUS.json ] && [ ! -s KMULTI_WORDPRESS_IMPORT.json ]; then
+            SOURCE_HASH=$(python - <<'PYSOURCE'
+          import json,os
+          from pathlib import Path
+          d=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          print(d['k0_intake']['batch_sha256'])
+          PYSOURCE
+            )
+            INSTALLED_COPILOT=false
+            for REPAIR_PASS in 1 2 3; do
+              TARGET=$(python - "$SOURCE_HASH" <<'PYTARGET'
+          import json,sys
+          from pathlib import Path
+          b=sys.argv[1]
+          task=Path('kmulti_author_repairs')/(b+'.json')
+          if not task.is_file():
+              print('');sys.exit(0)
+          j=json.loads(task.read_text(encoding='utf-8'))
+          if j.get('source_batch_sha256')!=b or j.get('portal_id')!='hobby_depot':
+              raise SystemExit('HOBBY_ORIGINAL_REPAIR_WRONG_BATCH')
+          owner=j.get('owner')
+          targets={'KMULTI_HOBBY_AUTHOR':f'kmulti_author_drafts/{b}.json',
+                   'KMULTI_HOBBY_SOURCE_OWNER':f'kmulti_source_semantic_reviews/{b}.json'}
+          t=targets.get(owner,'')
+          if t and not Path(t).is_file():
+              raise SystemExit('HOBBY_ORIGINAL_OWNER_RECEIPT_MISSING')
+          print(t)
+          PYTARGET
+              )
+              if [ -z "$TARGET" ]; then
+                echo 'No editable original author/source owner receipt: keep original fail-closed QA.' >> "$GITHUB_STEP_SUMMARY"
+                break
+              fi
+              cp "$TARGET" /tmp/kmulti-owner-before.json
+              if [ "$INSTALLED_COPILOT" = false ]; then
+                npm install --global @github/copilot
+                INSTALLED_COPILOT=true
+              fi
+              echo "Original K-Multi owner correction cycle $REPAIR_PASS for $SOURCE_HASH"
+              # Only the assigned EXISTING receipt is writable; no code,
+              # no rulebooks, no other portal or safety-gate alteration.
+              if ! timeout 180s copilot -p "Original K-Multi Hobbydepot repair. Read @kmulti_author_repairs/$SOURCE_HASH.json and @$TARGET and the original frozen source audit. Work on the complete batch, not isolated rules. Edit ONLY @$TARGET to correct this assigned owner's genuinely repairable findings. Preserve the five signed WordPress fields, original article IDs, original source list, original rulebooks, K0, and Hab und Bewahr. Never invent independent human review, PPM/LanguageTool execution, live WordPress readback, source checks, or signed fact certification. If the owner lacks real evidence, leave the file unchanged, state precisely why, and exit. Do not touch repository code or other files. The EXISTING original owner will revalidate the edited receipt immediately in the same run." --no-ask-user --allow-tool=read --allow-tool="write($TARGET)" --deny-tool=shell --deny-tool=url --max-ai-credits=3; then
+                echo 'Original Copilot repair invocation unavailable or failed; existing owner quality gates remain closed.' >> "$GITHUB_STEP_SUMMARY"
+                cp /tmp/kmulti-owner-before.json "$TARGET"
+                break
+              fi
+              python - "$TARGET" /tmp/kmulti-owner-before.json "$SOURCE_HASH" <<'PYGUARD'
+          import json,sys
+          from pathlib import Path
+          target,before,batch=sys.argv[1:]
+          old=json.loads(Path(before).read_text(encoding='utf-8'))
+          cur=json.loads(Path(target).read_text(encoding='utf-8'))
+          if target.startswith('kmulti_author_drafts/'):
+              assert set(cur)==set(old)=={'contract','source_batch_sha256','publish_allowed','articles'}
+              assert cur['contract']==old['contract'] and cur['source_batch_sha256']==batch
+              assert cur['publish_allowed'] is old['publish_allowed'] is False
+              assert len(cur['articles'])==len(old['articles'])
+              for a,z in zip(old['articles'],cur['articles']):
+                  assert a['article_id']==z['article_id']
+                  assert a['original_five_fields']==z['original_five_fields']
+                  assert a['sources']==z['sources']
+                  assert set(a)==set(z)
+          else:
+              assert target==f'kmulti_source_semantic_reviews/{batch}.json'
+              assert cur.get('contract')==old.get('contract')
+              assert cur.get('source_batch_sha256')==old.get('source_batch_sha256')==batch
+              assert cur.get('original_portal_id')==old.get('original_portal_id')=='hobby_depot'
+              assert cur.get('independent_human_review_claimed') is old.get('independent_human_review_claimed') is False
+              assert cur.get('actual_full_fact_pack_approved') is old.get('actual_full_fact_pack_approved')
+              assert cur.get('original_source_http_requests_this_review')==old.get('original_source_http_requests_this_review')==0
+              assert cur.get('publish_allowed') is old.get('publish_allowed') is False
+          PYGUARD
+              if cmp -s /tmp/kmulti-owner-before.json "$TARGET"; then
+                echo 'The original owner has no verifiable additional correction: keep fail-closed result.' >> "$GITHUB_STEP_SUMMARY"
+                break
+              fi
+              # Re-enter EXACT same original source / LanguageTool / QA /
+              # repair / WordPress owners, not a synthetic PASS or a new engine.
+              python /tmp/kmulti-original-hobby-cycle.py
+              if [ -s KMULTI_WORDPRESS_IMPORT.json ]; then
+                echo 'Genuine original WordPress import created after repeated original owner QA.' >> "$GITHUB_STEP_SUMMARY"
+                break
+              fi
+            done
+          fi
           # Persist original research order and approved source-book mapping;
           # never repeat research or fabricate QA on the automatic replay.
           # Persist only the original current Hobby case, never other portals.
@@ -768,6 +859,8 @@ jobs:
           PYBATCH
           )
           for original_path in \
+            "kmulti_author_drafts/${CURRENT_HOBBY_BATCH}.json" \
+            "kmulti_source_semantic_reviews/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_approved_rulebooks/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_research_orders/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_qa_evidence/${CURRENT_HOBBY_BATCH}.json" \
