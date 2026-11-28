@@ -524,7 +524,8 @@ jobs:
                   print(json.dumps(status,ensure_ascii=False))
               if author_file.is_file():
                   author=json.loads(author_file.read_text(encoding='utf-8'))
-                  preview=verify_draft_and_make_preview(current,author)
+                  preview=verify_draft_and_make_preview(
+                      current,author,source_owner_verification_pending=True)
                   assert preview['article_count']==len(current['k0_intake']['items'])
                   status['author_draft_articles']=len(author['articles'])
                   if current==existing and author==json.loads(Path('offline_writer_dev/hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json').read_text(encoding='utf-8')):
