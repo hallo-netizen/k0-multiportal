@@ -205,6 +205,9 @@ jobs:
               len(draft['articles'])!=len(source['items']) or
               source['actual_full_fact_pack_approved'] is not True):
               raise SystemExit('ORIGINAL_PPM679_PREEXISTING_SOURCE_OWNER_NOT_BOUND')
+          def digest(obj):
+              return hashlib.sha256(json.dumps(obj,ensure_ascii=False,sort_keys=True,
+                  separators=(',',':')).encode('utf-8')).hexdigest()
           payload=[]
           for article, row, semantic in zip(draft['articles'],original['k0_intake']['items'],source['items']):
               html=article['html']
@@ -212,10 +215,51 @@ jobs:
                   semantic['article_id']!=article['article_id'] or
                   semantic['html_sha256']!=hashlib.sha256(html.encode('utf-8')).hexdigest()):
                   raise SystemExit('ORIGINAL_PPM679_CURRENT_ARTICLE_NOT_BOUND')
+              # Convert only the ORIGINAL previously reviewed publisher facts
+              # into the exact unchanged K0/PPM fact-pack transport contract.
+              # Repeated on-page source markers are never new claims.
+              facts=[q for q in semantic['fact_trace_bindings_pre_full_HARD_QA']
+                     if 'reuses_verified_original_fact_id' not in q]
+              if not facts or any(q.get('proof_level')!='SIGNED_ORIGINAL_FACT_PACK_VERIFIED'
+                     or not q.get('original_source_excerpt') or not q.get('original_url')
+                     for q in facts):
+                  raise SystemExit('ORIGINAL_PPM679_FACTS_NOT_CERTIFIED')
+              sources=[];claims=[]
+              for q in facts:
+                  evidence=q['original_source_excerpt']
+                  evsha=hashlib.sha256(evidence.encode('utf-8')).hexdigest()
+                  sources.append({'source_id':q['fact_id'],
+                      'source_title':q['source_title_from_original_publisher'],
+                      'source_url':q['original_url'],'evidence':evidence,
+                      'snapshot_sha256':evsha})
+                  claims.append({'fact_id':q['fact_id'],'source_id':q['fact_id'],
+                      'source_url':q['original_url'],
+                      'statement':q['source_quotation_anchor'],
+                      'evidence_text':evidence,'evidence_text_sha256':evsha,
+                      'claim_status':'FULLY_SUPPORTED','article_types':[row['article_type']]})
+              snapshot_id=digest([q['fact_id'] for q in facts])
+              fact_pack={'contract':'canonical_fact_pack_v1',
+                  'status':'SOURCE_VERIFIED_PRODUCTION_READY',
+                  'source_snapshot_id':snapshot_id,'fact_pack_id':snapshot_id,
+                  'title_scope':row['title'],'sources':sources,'claims':claims}
+              # The WordPress assignment comes once from its original
+              # immutable five-field receipt. No link-target evidence is invented.
+              quality={'contract':'content_structure_language_binding_v2',
+                       'wordpress_category':{'slug':row['category']}}
+              plan={'article_type':row['article_type'],'topic':row['title'],
+                    'target_keyword':row['target_keyword'],
+                    'category_binding':{'slug':row['category']},
+                    'canonical_article_id':article['article_id'],
+                    'source_snapshot_id':snapshot_id,
+                    'gold_core_binding':article['article_id'],
+                    'quality_binding':quality,'quality_binding_hash':digest(quality),
+                    'runtime_order':{'allowed_fact_ids':[q['fact_id'] for q in facts]},
+                    'canonical_article':{'title':row['title'],'body_html':html,
+                        'body_html_sha256':hashlib.sha256(html.encode('utf-8')).hexdigest()}}
               payload.append({'article_id':article['article_id'],
                   'original_five_fields':row,'html':html,
-                  'real_original_source_fact_ids':[q['fact_id'] for q in
-                      semantic['fact_trace_bindings_pre_full_HARD_QA']]})
+                  'fact_pack':fact_pack,'production_plan_item':plan,
+                  'real_original_source_fact_ids':[q['fact_id'] for q in facts]})
           Path('/tmp/kmulti-original-ppm/current-original-articles.json').write_text(
               json.dumps(payload,ensure_ascii=False),encoding='utf-8')
           PYPPMINPUT
@@ -233,14 +277,16 @@ jobs:
             $row=$a["original_five_fields"];$html=$a["html"];
             $generated=["article_type"=>$row["article_type"],"title"=>$row["title"],
                         "content_html"=>$html,"content_hash"=>hash("sha256",$html)];
-            $plan=["article_type"=>$row["article_type"],"topic"=>$row["title"],
-                   "target_keyword"=>$row["target_keyword"],
-                   "category_binding"=>["slug"=>$row["category"]],
-                   "runtime_order"=>["allowed_fact_ids"=>$a["real_original_source_fact_ids"]],
-                   "canonical_article"=>["title"=>$row["title"],"body_html"=>$html],
-                   "quality_binding"=>null];
-            $res=PPM679_Content_Validator::check($generated,$plan,
-                 "system4_direct_article_control","bound-system4");
+            $plan=$a["production_plan_item"];
+            $import=PPM679_Admin::import_fact_pack_bundle(
+                ["contract"=>"canonical_fact_pack_import_v1",
+                 "fact_packs"=>[$a["fact_pack"]]]);
+            if(empty($import["ok"])){
+              $res=["ok"=>false,"phase"=>"ORIGINAL_FACT_PACK_IMPORT","original_import_result"=>$import];
+            }else{
+              $res=PPM679_Content_Validator::check($generated,$plan,
+                   "system4_direct_article_control","bound-system4");
+            }
             $results[]=["article_id"=>$a["article_id"],"article_html_sha256"=>hash("sha256",$html),
               "original_ppm679_response"=>$res,"status"=>(!empty($res["ok"])?"PASS":"BLOCKED")];
           }
@@ -257,6 +303,13 @@ jobs:
           assert x['current_article_count']==3 and len(x['items'])==3
           print('ORIGINAL_PPM679_REAL_CURRENT_ARTICLE_VALIDATOR_INVOKED:3')
           print('ORIGINAL_PPM679_ACTUAL_RESPONSES:',[(i['article_id'],i['status']) for i in x['items']])
+          for i in x['items']:
+              response=i['original_ppm679_response']
+              errors=response.get('errors') or response.get('original_import_result',{}).get('errors') or []
+              print('ORIGINAL_PPM679_OWNER_ERRORS',i['article_id'],
+                    response.get('phase'),response.get('technical_status'),
+                    response.get('content_quality_status'),
+                    [(e.get('error_code'),e.get('field_path')) for e in errors if isinstance(e,dict)][:14])
           PYPPMVERIFY
           python - <<'PY'
           import hashlib, json, os, sys, re
