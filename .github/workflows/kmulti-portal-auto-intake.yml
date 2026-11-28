@@ -1203,13 +1203,71 @@ jobs:
             if [ -f "$original_path" ]; then git add -- "$original_path"; fi
           done
           if ! git diff --cached --quiet; then
+            # Persist the ORIGINAL Hobby author/QA return as one batch.
+            # Concurrent ChatGPT author submissions or another K-Multi run
+            # must never be overwritten by a stale, rebased repair receipt.
+            PERSIST_BASE=$(git rev-parse HEAD)
+            PERSIST_SAVE_DIR=$(mktemp -d)
+            mapfile -d '' -t PERSIST_PATHS < <(git diff --cached --name-only -z)
+            for file in "${PERSIST_PATHS[@]}"; do
+              mkdir -p "$PERSIST_SAVE_DIR/$(dirname "$file")"
+              cp -- "$file" "$PERSIST_SAVE_DIR/$file"
+            done
             git config user.name 'kmulti-original-hobby-live-intake'
             git config user.email 'actions@users.noreply.github.com'
             git commit -m "K-Multi: persist genuine Hobby live owner input for original batch"
             if ! git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
-              git pull --rebase origin "$GITHUB_REF_NAME"
-              git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+              PERSIST_DONE=false
+              PERSIST_STALE=false
+              for attempt in 1 2 3 4; do
+                git fetch --no-tags origin "$GITHUB_REF_NAME"
+                # Never attach stale source or article findings to newer text.
+                for file in \
+                  "kmulti_author_drafts/${CURRENT_HOBBY_BATCH}.json" \
+                  "kmulti_source_semantic_reviews/${CURRENT_HOBBY_BATCH}.json" \
+                  "${PERSIST_PATHS[@]}"; do
+                  # Resolve the original commit's path exactly (no
+                  # re-evaluation of any original article or QA rule).
+                  base_blob=$(git rev-parse "${PERSIST_BASE}:$file" 2>/dev/null || true)
+                  fresh_blob=$(git rev-parse "FETCH_HEAD:$file" 2>/dev/null || true)
+                  if [ "$base_blob" != "$fresh_blob" ]; then
+                    # A concurrently produced identical receipt is safe.
+                    if [ ! -f "$PERSIST_SAVE_DIR/$file" ] || \
+                       ! git show "FETCH_HEAD:$file" 2>/dev/null | \
+                         cmp -s - "$PERSIST_SAVE_DIR/$file"; then
+                      PERSIST_STALE=true
+                      break
+                    fi
+                  fi
+                done
+                if [ "$PERSIST_STALE" = true ]; then
+                  echo "::warning::K-Multi Hobby owner returned after newer author/source/QA evidence; preserving newer owner version. No stale repair overwrite."
+                  PERSIST_DONE=true
+                  rm -f KMULTI_WORDPRESS_IMPORT.json
+                  break
+                fi
+                git reset --hard FETCH_HEAD
+                for file in "${PERSIST_PATHS[@]}"; do
+                  mkdir -p "$(dirname "$file")"
+                  cp -- "$PERSIST_SAVE_DIR/$file" "$file"
+                  git add -- "$file"
+                done
+                if git diff --cached --quiet; then
+                  PERSIST_DONE=true
+                  break
+                fi
+                git commit -m "K-Multi: resume original Hobby author repair without overwriting newer owners"
+                if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
+                  PERSIST_DONE=true
+                  break
+                fi
+              done
+              if [ "$PERSIST_DONE" != true ]; then
+                echo "::error::K-Multi Hobby original repair could not be persisted without losing newer evidence"
+                exit 1
+              fi
             fi
+            rm -rf -- "$PERSIST_SAVE_DIR"
           fi
           if [ -s KMULTI_WORDPRESS_IMPORT.json ]; then
             echo "release_ready=true" >> "$GITHUB_OUTPUT"
