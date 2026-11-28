@@ -60,6 +60,56 @@ def select_author_submission_original(before, after, repo_root):
     changed = run.stdout.splitlines()
     if not changed:
         return None
+    # One original author correction may atomically update BOTH its
+    # manuscript and its corresponding original source owner's proof. That is
+    # ONE batch and ONE correction, not two different author submissions.
+    if len(changed) == 2:
+        import hashlib
+        import subprocess as sp
+        candidates = set(changed)
+        ids = {
+            re.fullmatch(r"kmulti_(?:author_drafts|source_semantic_reviews)/([0-9a-f]{64})\.json", p)
+            for p in changed
+        }
+        if (None in ids or len({m.group(1) for m in ids}) != 1):
+            raise UploadBlocked("EXACTLY_ONE_CURRENT_AUTHOR_SUBMISSION_REQUIRED")
+        source_hash = next(iter(ids)).group(1)
+        author_name = "kmulti_author_drafts/" + source_hash + ".json"
+        source_name = "kmulti_source_semantic_reviews/" + source_hash + ".json"
+        if candidates != {author_name, source_name}:
+            raise UploadBlocked("EXACTLY_ONE_CURRENT_AUTHOR_SUBMISSION_REQUIRED")
+        author_file = Path(repo_root) / author_name
+        source_file = Path(repo_root) / source_name
+        if (not author_file.is_file() or author_file.is_symlink()
+                or not source_file.is_file() or source_file.is_symlink()):
+            raise UploadBlocked("CURRENT_AUTHOR_SUBMISSION_NOT_REGULAR_FILE")
+        try:
+            author_obj = json.loads(author_file.read_text(encoding="utf-8"))
+            source_obj = json.loads(source_file.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, ValueError) as exc:
+            raise UploadBlocked("CURRENT_AUTHOR_SOURCE_PAIR_INVALID_JSON") from exc
+        if (author_obj.get("source_batch_sha256") != source_hash
+                or author_obj.get("publish_allowed") is not False
+                or source_obj.get("source_batch_sha256") != source_hash
+                or source_obj.get("original_portal_id") != "hobby_depot"
+                or source_obj.get("contract") != "KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1"):
+            raise UploadBlocked("CURRENT_AUTHOR_SOURCE_PAIR_IDENTITY_INVALID")
+        authors = author_obj.get("articles")
+        evidence = source_obj.get("items")
+        if (not isinstance(authors,list) or not authors
+                or not isinstance(evidence,list) or len(authors) != len(evidence)):
+            raise UploadBlocked("CURRENT_AUTHOR_SOURCE_PAIR_COUNT_INVALID")
+        blob = sp.run(["git","hash-object","--",str(author_file)],capture_output=True,text=True,
+                      timeout=15,check=False)
+        if (blob.returncode or
+                source_obj.get("original_author_manuscript_blob_sha") != blob.stdout.strip()):
+            raise UploadBlocked("CURRENT_AUTHOR_SOURCE_PAIR_BLOB_MISMATCH")
+        for authored, reviewed in zip(authors,evidence):
+            if (authored.get("article_id") != reviewed.get("article_id")
+                    or reviewed.get("html_sha256") != hashlib.sha256(
+                        authored.get("html","").encode("utf-8")).hexdigest()):
+                raise UploadBlocked("CURRENT_AUTHOR_SOURCE_PAIR_HTML_MISMATCH")
+        changed = [source_name]
     if len(changed) != 1:
         raise UploadBlocked("EXACTLY_ONE_CURRENT_AUTHOR_SUBMISSION_REQUIRED")
     draft_name = changed[0]
