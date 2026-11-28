@@ -1,5 +1,28 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
+## 28.11.2026 – VERBINDLICHER ZIELVERTRAG / URSACHE DES WIEDERHOLTEN HOBBY-STOPPS
+
+**Prüfung der Originalverträge, nicht ein weiterer Artikellauf:**
+- `hallo-netizen/affiliate-pferdeportal`, Branch `work/texterstellung-hobby-hab-arbeitskopien-20261116`, `protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/ZIELVERTRAG_UNIVERSELLE_TEXTERSTELLUNG_20261118.md` (Git-Blob `792c4b24e23081a1a59a62a82971e805c7a03cd7`).
+- `protocol/PROJECT_MEMORY/PROJEKTE/EIGENTUMSSCHUTZ/TEXTERSTELLUNG/BEITRAGSARTEN_HAB_V1/100_NEUER_PRODUKTIONSLAUF_PORTALEIGENE_REGELN_VERBINDLICH_20261119.md` (Git-Blob `f76242ab87635efd62175eb065ed2a5c75104bf7`).
+- Verbindlich: unveränderter Originalauftrag -> einmal gemeinsame Recherche -> genau ein Regelbuch pro Portal/Beitragsart -> Autor -> LanguageTool -> einmalige vollständige Original-QA -> Fehler an ursprünglichen Bearbeiter **zur tatsächlichen Korrektur** -> WordPress-Entwurfs-JSON als eine Datei im Chat. Keine zweite Entscheidung, kein K0-Lauf, kein neues Prüfgleis.
+
+**Präzise belegte Trennstelle im tatsächlich aktiven K-Multi (Branch `k0-offline-rule-bindings-20261027`):**
+1. `.github/workflows/kmulti-portal-auto-intake.yml` nimmt den Hobby-Originalauftrag bereits an. Es führt die echten vorhandenen Manuskripte, Quellenbelege, LanguageTool 6.8 und `run_existing_hobby_quality_owner` aus (Zeilen ca. 525–690).
+2. `handoff_existing_hobby_qa_repairs` in `offline_writer_dev/hobby_trial/kmulti_hobby_bridge.py` (Zeilen ca. 190–335) **sortiert und routet nur** die gefundenen Fehler. Diese Funktion verändert keinerlei Texte oder Original-Quellenbelege.
+3. Die GitHub-Action `.github/workflows/kmulti-portal-auto-intake.yml` (ca. Zeilen 699–775) erstellt aus dem Ergebnis ausschließlich eine Reparaturauftrags-JSON in `kmulti_author_repairs/` und wartet auf eine **spätere externe Dateiänderung**. Es existiert an diesem Rücksprung **kein aufgerufener ausführender Hobby-Autor/Quellenreparatur-Worker**, keine automatisch gelieferte überarbeitete `kmulti_author_drafts`/`kmulti_source_semantic_reviews` und somit kein automatischer Weiterlauf bis zum Endausgang. Dies ist das zentrale fehlende **Arbeitsstück**, nicht ein erneuter Regeltest.
+4. Auch der vorhandene Hab-Autor-Callback `same_existing_author` in `.github/workflows/kmulti-full-chain-simulation.yml` (ca. Zeilen 257–289) schreibt bei einem Fehler nur eine Rückfrage, gibt ausdrücklich `None` zurück und wartet auf eine nachgereichte Chat-Autorenfassung. Eine GitHub-Ausführung allein ist deshalb **auch dort kein autonomes Schreib-/Reparatursystem**. Der tatsächliche Chat-Bearbeiter ist eine getrennte notwendige Rolle.
+5. Die tatsächliche **Endausgabe ist bereits implementiert** in `offline_writer_dev/hobby_trial/kmulti_safe_delivery.py`, `kmulti_single_release.py`. Ein zusätzlicher QA-Signaturschlüssel ist im gegenwärtigen unveränderten Ausgabevertrag **nicht erforderlich**; einzig tatsächlich bestandene und zum aktuellen HTML passende QA-Belege sind erforderlich. Es muss **keine neue WordPress-Anbindung** zur Erstellung der Importdatei gebaut werden.
+
+**Beweis des realen Gesamtlaufs:** [GitHub Action 46129062575](https://github.com/hallo-netizen/k0-multiportal/actions/runs/46129062575), 28.11.2026. 3 originale Hobbydepot-Aufträge, Quelle wiederverwendet, LanguageTool PASS, native QA genau einmal, Rückgabe `KMULTI_HOBBY_SOURCE_OWNER`, Abschlussausgabe blockiert `ALL_121_RULES_NOT_RUN`, **keine WordPress-JSON**. Das grüne Actions-Ergebnis bedeutet nur, dass die vorhandene **Warteschleife ihre Datei erzeugt** hat, nicht dass der Zielvertrag erfüllt ist.
+
+**Nächster Schritt nach Zielvertrag:** **Keine weitere bloße Simulation oder neue Prüfregel**. Derselbe Bearbeiter muss die bereits gruppierte Reparatur **tatsächlich durchführen** und die bestehenden Original-Autoren-/Quellenbelegdateien mit realen Nachweisen fortschreiben (nicht fingieren); danach löst **derselbe** bestehende Originaleingang die erneute eine Qualitätsprüfung und den bestehenden WordPress-Endschreiber aus. Für einen ohne Chat-Intervention vollständig automatischen GitHub-Lauf müsste dagegen ein **ausführender** Reparaturrückkanal schon vorhanden und aktiv sein. Im hier geprüften GitHub-Stand existiert er nicht; ihn als vorhanden oder als durch weitere Testläufe lösbar darzustellen wäre falsch. Eine neue Entwicklung/ein Umbau wird durch diese Dokumentation weder genehmigt noch ausgeführt.
+
+**Wichtig:** Kein K0-/Hab-Code, keine Regel, keine GitHub-Laufzeit, keine Autorendatei verändert; nur eine wahrheitsgemäße K-Multi-Standkorrektur.
+
+---
+
+
 ## 27.11.2026 – K0-Referenzabgleich / keine heimliche Qualitätsprüfer-Neuentwicklung
 
 **Auftrag:** Bestehende K-Multi-Gesamtqualitätsprüfung mit Original-Reparatur an die laufende Hobbydepot-Dreiercharge anschließen, **ohne Neubau, Umbau, Neuentwicklung oder K0-Laufzeitfallback**, anschließend mit echten Artikeln simulieren.
