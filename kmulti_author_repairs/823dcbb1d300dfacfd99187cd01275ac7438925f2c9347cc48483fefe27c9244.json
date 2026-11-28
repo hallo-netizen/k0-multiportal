@@ -1,7 +1,6 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
-  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "823dcbb1d300dfacfd99187cd01275ac7438925f2c9347cc48483fefe27c9244",
   "original_article_ids": [
     "article:27a6b443746bbe9ea1a14d77",
@@ -10,38 +9,8 @@
     "article:5b3af29fe4eacd01a9460457",
     "article:e6b21976fd8d5fb42e11e665"
   ],
-  "reason": "LANGUAGETOOL_6_8_FINDINGS",
-  "findings": [
-    {
-      "article_id": "article:de4607a4d878f7e8d1386291",
-      "rule": "GERMAN_SPELLER_RULE",
-      "message": "Möglicher Tippfehler gefunden.",
-      "excerpt": "Eine Blink Sicherheitskamera ohne Abo kann für die private Ü"
-    },
-    {
-      "article_id": "article:de4607a4d878f7e8d1386291",
-      "rule": "GERMAN_SPELLER_RULE",
-      "message": "Möglicher Tippfehler gefunden.",
-      "excerpt": "nisieren\n\nCloud und lokalen Speicher trennen\n\nEin Blink Zusatzabo kann eine größere Cloudkapazität bieten"
-    },
-    {
-      "article_id": "article:de4607a4d878f7e8d1386291",
-      "rule": "GERMAN_SPELLER_RULE",
-      "message": "Möglicher Tippfehler gefunden.",
-      "excerpt": "en\n\nCloud und lokalen Speicher trennen\n\nEin Blink Zusatzabo kann eine größere Cloudkapazität bieten. Prüfe de"
-    },
-    {
-      "article_id": "article:de4607a4d878f7e8d1386291",
-      "rule": "GERMAN_SPELLER_RULE",
-      "message": "Möglicher Tippfehler gefunden.",
-      "excerpt": " versteckte Einschränkungen erfüllt.\n\nFazit\n\nEine Blink Kamera lässt sich nicht allein anhand des Hinweis"
-    },
-    {
-      "article_id": "article:de4607a4d878f7e8d1386291",
-      "rule": "GERMAN_SPELLER_RULE",
-      "message": "Möglicher Tippfehler gefunden.",
-      "excerpt": " modellbezogen geprüft werden.\n\nTeste deshalb die Blink Sicherheitskamera ohne zeitlich begrenzte Zusatzl"
-    }
-  ],
+  "owner": "KMULTI_HAB_AUTHOR",
+  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:de4607a4d878f7e8d1386291\",\"findings\":[{\"evidence\":{\"ratio\":0.75,\"scored_units\":8},\"rule_id\":\"facts.trace_lexical_support\"}],\"plan_slot\":\"e4862355f74ac91caf5705080119f5ffc41747a65830ec00fefa2ab84767961d\",\"rule_ids\":[\"facts.trace_lexical_support\"]}]",
+  "attempt": 1,
   "publish_allowed": false
 }
