@@ -150,6 +150,7 @@ jobs:
         if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
         env:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
+          COPILOT_GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           # Reuse the existing REAL LanguageTool result only for the exact
