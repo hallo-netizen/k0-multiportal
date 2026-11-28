@@ -757,7 +757,10 @@ jobs:
           PY
           # Persist original research order and approved source-book mapping;
           # never repeat research or fabricate QA on the automatic replay.
-          git add -- kmulti_approved_rulebooks kmulti_research_orders kmulti_qa_evidence/*.json kmulti_qa_owner_repairs/*-hobby-workflow.json kmulti_qa_owner_repairs/*-live-hobby-quality.json kmulti_author_repairs/*.json
+          if [ -d kmulti_qa_evidence ]; then
+            git add -- kmulti_qa_evidence
+          fi
+          git add -- kmulti_approved_rulebooks kmulti_research_orders kmulti_qa_owner_repairs/*-hobby-workflow.json kmulti_qa_owner_repairs/*-live-hobby-quality.json kmulti_author_repairs/*.json
           if ! git diff --cached --quiet; then
             git config user.name 'kmulti-original-hobby-live-intake'
             git config user.email 'actions@users.noreply.github.com'
