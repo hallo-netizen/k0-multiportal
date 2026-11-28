@@ -764,18 +764,18 @@ jobs:
           PY
           python /tmp/kmulti-original-hobby-cycle.py
           OWNER_REPAIR_AGENT_CALLS=0
-          # KISS repair closure: SAME original owner, SAME original batch,
-          # SAME native verification after each genuine owner correction.
-          # A GITHUB_TOKEN push does NOT trigger the intake again. Never rely
-          # on self-push as a repair-loop mechanism.
-          if [ -s KMULTI_HOBBY_LIVE_STATUS.json ] && [ ! -s KMULTI_WORDPRESS_IMPORT.json ]; then
-            SOURCE_HASH=$(python - <<'PYSOURCE'
+          SOURCE_HASH=$(python - <<'PYSOURCE'
           import json,os
           from pathlib import Path
           d=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
           print(d['k0_intake']['batch_sha256'])
           PYSOURCE
-            )
+          )
+          # KISS repair closure: SAME original owner, SAME original batch,
+          # SAME native verification after each genuine owner correction.
+          # A GITHUB_TOKEN push does NOT trigger the intake again. Never rely
+          # on self-push as a repair-loop mechanism.
+          if [ -s KMULTI_HOBBY_LIVE_STATUS.json ] && [ ! -s KMULTI_WORDPRESS_IMPORT.json ]; then
             INSTALLED_COPILOT=false
             for REPAIR_PASS in 1 2 3; do
               TARGET=$(python - "$SOURCE_HASH" <<'PYTARGET'
