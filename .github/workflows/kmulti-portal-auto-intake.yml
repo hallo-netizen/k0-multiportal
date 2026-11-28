@@ -150,7 +150,7 @@ jobs:
         if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
         env:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
-          COPILOT_GITHUB_TOKEN: ${{ github.token }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.KMULTI_COPILOT_TOKEN || secrets.COPILOT_GITHUB_TOKEN || secrets.PERSONAL_ACCESS_TOKEN }}
         run: |
           set -euo pipefail
           # Reuse the existing REAL LanguageTool result only for the exact
@@ -805,6 +805,14 @@ jobs:
                 break
               fi
               cp "$TARGET" /tmp/kmulti-owner-before.json
+              # Personal GitHub repositories cannot bill CLI requests through
+              # the built-in Actions GITHUB_TOKEN. Never claim this is a working
+              # agent without a user-scoped fine-grained Copilot Requests token.
+              if [ -z "${COPILOT_GITHUB_TOKEN:-}" ]; then
+                OWNER_REPAIR_RESULT='MISSING_PERSONAL_COPILOT_REQUESTS_TOKEN'
+                echo 'Owner agent cannot start: personal-repo Copilot Requests token is absent (KMULTI_COPILOT_TOKEN / COPILOT_GITHUB_TOKEN / PERSONAL_ACCESS_TOKEN).' >> "$GITHUB_STEP_SUMMARY"
+                break
+              fi
               if [ "$INSTALLED_COPILOT" = false ]; then
                 if ! npm install --global @github/copilot; then
                   OWNER_REPAIR_RESULT='COPILOT_RUNTIME_UNAVAILABLE'
@@ -817,7 +825,7 @@ jobs:
               # Only the assigned EXISTING receipt is writable; no code,
               # no rulebooks, no other portal or safety-gate alteration.
               OWNER_REPAIR_AGENT_CALLS=$((OWNER_REPAIR_AGENT_CALLS+1))
-              if ! timeout 180s copilot -p "Original K-Multi Hobbydepot repair. Read @kmulti_author_repairs/$SOURCE_HASH.json and @$TARGET and the original frozen source audit. Work on the complete batch, not isolated rules. Edit ONLY @$TARGET to correct this assigned owner's genuinely repairable findings. Preserve the five signed WordPress fields, original article IDs, original source list, original rulebooks, K0, and Hab und Bewahr. Never invent independent human review, PPM/LanguageTool execution, live WordPress readback, source checks, or signed fact certification. If the owner lacks real evidence, leave the file unchanged, state precisely why, and exit. Do not touch repository code or other files. The EXISTING original owner will revalidate the edited receipt immediately in the same run." --no-ask-user --allow-tool=read --allow-tool="write($TARGET)" --deny-tool=shell --deny-tool=url --max-ai-credits=3; then
+              if ! timeout 180s copilot -p "Original K-Multi Hobbydepot repair. Read @kmulti_author_repairs/$SOURCE_HASH.json and @$TARGET and the original frozen source audit. Work on the complete batch, not isolated rules. Edit ONLY @$TARGET to correct this assigned owner's genuinely repairable findings. Preserve the five signed WordPress fields, original article IDs, original source list, original rulebooks, K0, and Hab und Bewahr. Never invent independent human review, PPM/LanguageTool execution, live WordPress readback, source checks, or signed fact certification. If the owner lacks real evidence, leave the file unchanged, state precisely why, and exit. Do not touch repository code or other files. The EXISTING original owner will revalidate the edited receipt immediately in the same run." --no-ask-user --allow-tool=read --allow-tool="write($TARGET)" --deny-tool=shell --deny-tool=url --no-auto-update; then
                 OWNER_REPAIR_RESULT='COPILOT_OR_ACCOUNT_ACCESS_UNAVAILABLE'
                 echo 'Original Copilot repair invocation unavailable or failed; existing owner quality gates remain closed.' >> "$GITHUB_STEP_SUMMARY"
                 cp /tmp/kmulti-owner-before.json "$TARGET"
