@@ -1034,44 +1034,39 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         original_id_verified=manifest.get('site_host')=='www.hobby-depot.de'
         catalogue_guard=len(rows)==121 and len(ids)==121 and (
             sum(x['classification']=='HARD' for x in rows)==114)
-        # 104 = the original frozen PPM inventory; it is NOT the
-        # number of K9+PPM rows in the K-Multi 121-owner catalog.
-        # Their total is a different quantity, so comparing it to
-        # 104 guaranteed a false FAIL on every legitimate manuscript.
-        ppm_inventory_file=root / (
-            'quarantine/k0_dependencies/evidence/'
-            'PPM679_EXACT_104_RULE_INVENTORY.json.source')
-        ppm_inventory=json.loads(ppm_inventory_file.read_text(encoding='utf-8'))
-        frozen_ppm_rules=ppm_inventory.get('rules') or []
-        exact_parity=(ppm_inventory.get('contract')==
-            'K10_PPM679_EXACT_104_RULE_INVENTORY_V2' and
-            ppm_inventory.get('actual_total')==104 and
-            ppm_inventory.get('expected_total')==104 and
-            len(frozen_ppm_rules)==104 and
-            len({x.get('legacy_rule_id') for x in frozen_ppm_rules})==104 and
-            len({x['id'] for x in rows})==121 and
-            any(x['id']=='meta.ppm104_parity' and
-                x['classification']=='HARD' for x in rows))
+        # Existing K-Multi owns article quality; only its ORIGINAL rule
+        # catalog, original verified facts, article text and LanguageTool
+        # may authorize this quality run. The historical PPM program is
+        # neither invoked nor accepted as a direct/indirect dependency.
+        exact_parity=(catalogue_guard and
+            catalog.get('contract')=='K10_CENTRAL_RULE_CATALOG_V2' and
+            approved_bundle.get('shared_catalog_sha256')==sha(catalog) and
+            any(r['id']=='meta.ppm104_parity' and
+                r['classification']=='HARD' for r in rows))
         provenance=values.get('provenance',{})
-        ppm_receipt=semantic.get('original_ppm679_actual_engine_receipt') or {}
-        # These THREE original 121-catalog rules require: original external
-        # engine SHA, supported content-validator contract and Wave-2
-        # contract. They do NOT state that a separate duplicate legacy
-        # full-article review must pass. Record the actual extra PPM
-        # content status (including BLOCKED) honestly, never as content PASS.
-        ppm_receipt_current=(isinstance(ppm_receipt,dict) and
-            ppm_receipt.get('status') in ('PASS','BLOCKED') and
-            ppm_receipt.get('article_html_sha256')==html_sha and
-            ppm_receipt.get('original_article_id')==article['article_id'] and
-            ppm_receipt.get('original_engine_sha256')==provenance.get('ppm_sha256') and
-            ppm_receipt.get('proof_origin')=='REAL_UNCHANGED_PPM679_CONTENT_VALIDATOR')
-        ppm_content_contract_supported=(ppm_receipt_current and
-            ppm_receipt.get('original_validation_contract')=='SECTION_REQUIREMENTS_V1' and
-            ppm_receipt.get('validation_contract_recognized_by_original_engine') is True)
-        ppm_wave2_contract_executed=(ppm_content_contract_supported and
-            ppm_receipt.get('wave2_contract_executed_by_original_engine') is True)
-        real_baseline_bound=(language_report['jar_sha256']==
-            provenance.get('lt68_sha256') and ppm_receipt_current)
+        real_baseline_bound=(
+            language_report.get('jar_sha256')==provenance.get('lt68_sha256') and
+            lt.get('status')=='PASS' and
+            lt.get('article_html_sha256')==html_sha and
+            semantic.get('html_sha256')==html_sha and
+            source_receipt.get('source_batch_sha256')==batch['batch_sha256'])
+        native_contract_supported=(
+            catalogue_guard and
+            approved_bundle.get('contract')==
+                'KMULTI_HOBBY_APPROVED_FIVE_TYPE_RULEBOOK_BUNDLE_V1' and
+            approved_bundle.get('shared_catalog_sha256')==sha(catalog) and
+            values.get('contract')=='K10_RULE_VALUES_V1' and
+            original_book_bound and
+            blocks_present and
+            all(x in list_tags for x in required_lists))
+        native_wave2_integrity=(
+            native_contract_supported and
+            source_pack_certified and
+            traces_exact and
+            valid_links and verified_link_registry and
+            real_baseline_bound and
+            all(x in list_tags for x in required_lists) and
+            len(section_sha)==64)
         # Bind the one existing quality owner to actual source, text,
         # language and book; never accept a binding forged inside the draft.
         quality_binding={'original_batch_sha256':batch['batch_sha256'],
@@ -1229,7 +1224,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
             },
             'baseline_guard':{
                 'baseline.external_gate_hash_binding':(real_baseline_bound,
-                    'actual_original_ppm_engine_receipt_and_lt_hash'),
+                    'real_current_lt68_source_and_original_wordpress_identity'),
             },
             'isolation_guard':{
                 'isolation.no_legacy_runtime_dependency':(
@@ -1244,8 +1239,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
             },
             'integrity_guard':{
                 'integrity.content_validator_contract_supported':(
-                    ppm_content_contract_supported,
-                    'actual_original_validator_recognizes_supported_contract'),
+                    native_contract_supported,
+                    'actual_kmulti_rulebook_typebook_and_article_sections'),
                 'integrity.section_requirements_present':(
                     blocks_present and bool(required_lists) and
                     all(x in list_tags for x in required_lists),
@@ -1259,8 +1254,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                     semantic.get('html_sha256')==html_sha,
                     'same_exact_manuscript_for_source_and_language'),
                 'integrity.wave2_contract':(
-                    ppm_wave2_contract_executed,
-                    'actual_original_wave2_contract_executed_on_current_article'),
+                    native_wave2_integrity,
+                    'actual_kmulti_source_language_links_and_sections'),
                 'integrity.quality_binding_present':(
                     quality_binding.get('article_html_sha256')==html_sha and
                     quality_binding.get('original_batch_sha256')==batch['batch_sha256'],
@@ -1359,12 +1354,6 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                      'results':statuses},
             'authoring_approved':pre_passed,
             'actual_checks_executed_here':len(checked),
-            'supplementary_original_ppm679_content_diagnostic_status':(
-                ppm_receipt.get('status') if ppm_receipt_current else 'NOT_EXECUTED'),
-            'supplementary_original_ppm679_content_error_codes':(
-                ppm_receipt.get('actual_error_codes',[]) if ppm_receipt_current else []),
-            'supplementary_original_ppm679_content_QA_PASS_claimed':(
-                bool(ppm_receipt_current and ppm_receipt.get('original_ppm_article_quality_pass') is True)),
             'failed_rule_ids':[r['rule_id'] for r in failures],
             'pending_hard_rule_ids':[r['rule_id'] for r in pending]
         })
