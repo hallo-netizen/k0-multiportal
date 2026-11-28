@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  models: read
 jobs:
   test-hobby-kmulti-only:
     runs-on: ubuntu-latest
@@ -23,6 +24,39 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Prove the existing GitHub token can execute the original K-Multi author
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request,urllib.error
+          body=json.dumps({
+            'model':'openai/gpt-4.1-mini',
+            'temperature':0,
+            'max_tokens':90,
+            'messages':[
+              {'role':'system','content':'You are an editor. Reply with the corrected German word only.'},
+              {'role':'user','content':'Korrigiere dieses Tippwort: bezahlbahres'}
+            ]
+          },ensure_ascii=False).encode('utf-8')
+          req=urllib.request.Request('https://models.github.ai/inference/chat/completions',
+              data=body,headers={
+                'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],
+                'Content-Type':'application/json',
+                'Accept':'application/vnd.github+json'},method='POST')
+          try:
+              with urllib.request.urlopen(req,timeout=45) as response:
+                  data=json.load(response)
+          except urllib.error.HTTPError as exc:
+              print('EXISTING_AUTHOR_INFERENCE_ACCESS_BLOCKED:',exc.code,
+                    exc.read(400).decode('utf-8','replace'))
+              raise
+          text=data['choices'][0]['message']['content'].strip().strip('.')
+          print('EXISTING_AUTHOR_EXECUTION_RECEIVED:',text)
+          if text!='bezahlbares':
+              raise SystemExit('EXISTING_AUTHOR_MODEL_TEXT_CORRECTION_NOT_PROVEN')
+          print('EXISTING_AUTHOR_INFERENCE_WITH_BUILTIN_GITHUB_TOKEN_PASS')
+          PY
       - name: Verify independent K-Multi bridge against real frozen 3-article input
         run: python -m unittest -v test_kmulti_hobby_bridge.py
       - name: Verify one real dedicated Hobby FAQ rulebook after research boundary
