@@ -1,5 +1,23 @@
 # K-Multi / Hobbydepot – tatsächlicher Stand 28.11.2026
 
+## 28.11.2026 – REALER GESAMTLAUF IM ORIGINALEN K-MULTI-EINGANG (aktueller Beleg)
+
+**GitHub-Actions-Echtlauf:** [46129062575](https://github.com/hallo-netizen/k0-multiportal/actions/runs/46129062575), Originaleingang `.github/workflows/kmulti-portal-auto-intake.yml`, Originalauftrag als byte-identische Eingabekopie unter `kmulti_inbox/20261128-hobby-original-3faq-vollablauf-replay.json`, Commit `0125414c27b37d2a7ffd0adc73fe9953c8abf2da`.
+
+- Gesamtworkflow tatsächlich beendet: GitHub Actions `conclusion=success` (Ausführung, **keine Inhaltsfreigabe**).
+- Portalzuordnung **Hobbydepot**, 3 unveränderte Originalartikel; 3 aktuelle echte Manuskripte übernommen, keine neuen Artikel erzeugt.
+- Vorliegende Quellenprüfung wiederverwendet, `semantic_research_approved=true`, neue Quellen-HTTP-Anfragen: **0**.
+- Echtes LanguageTool 6.8 `PASS`; bestehender Hobby-Qualitätsbesitzer für die 3 Artikel **genau einmal** ausgeführt.
+- Bestehender Reparatur-Rücklauf `RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS`; verantwortliche Ursprungsstelle `KMULTI_HOBBY_SOURCE_OWNER`. Die echte Abschlussausgabe wurde korrekt mit `ALL_121_RULES_NOT_RUN` blockiert.
+- Aktuelle HTMLs hatten nach dem einzigen QA-Aufruf 11 offene Vor-WordPress-Nachweise pro Artikel; keine erdachten Freigaben, keine WordPress-Datei.
+- Erfolgreiche GitHub-Ausführung bedeutet **nicht**, dass das System selbständig alle offenen Inhalts-/Quellennachweise repariert. Die finale **automatische** Reparatur und Freigabe ist unter den unveränderten Originalzuständigkeiten weiterhin nicht abgeschlossen.
+- K0-Runtime, Hab-Workflow, Originalregelwerke und WordPress-Ausgabesperre **nicht geändert**.
+
+**Artefakt:** [Original-Eingang, echte QA und Reparaturrückgabe](https://github.com/hallo-netizen/k0-multiportal/actions/runs/46129062575/artifacts/15257206665).
+
+---
+
+
 **Einzige operative Wahrheit:** [Original-K-Multi-Run 46128229955](https://github.com/hallo-netizen/k0-multiportal/actions/runs/46128229955), Branch `k0-offline-rule-bindings-20261027`, Commit `de16660fc7873c2888cd035c3ec3264ed9972274`.
 
 ## Heute wirklich durchgeführt
