@@ -351,6 +351,9 @@ jobs:
               payload.append({'article_id':article['article_id'],
                   'original_five_fields':row,'html':html,
                   'fact_pack':fact_pack,'production_plan_item':plan,
+                  'original_verified_fact_id_mapping':{
+                      q['fact_id']:q.get('reuses_verified_original_fact_id',q['fact_id'])
+                      for q in semantic['fact_trace_bindings_pre_full_HARD_QA']},
                   'real_original_source_fact_ids':[q['fact_id'] for q in facts]})
           Path('/tmp/kmulti-original-ppm/current-original-articles.json').write_text(
               json.dumps(payload,ensure_ascii=False),encoding='utf-8')
@@ -378,6 +381,24 @@ jobs:
                 if(!preg_match("/data-kmulti-block=\\x22([^\\x22]+)\\x22/",$m[1],$id))return $m[0];
                 return "<section".$m[1]." data-section-id=".chr(34).$id[1].chr(34).">";
             },$original_html);
+            // Reuse ONLY exact source citations already verified by the
+            // original K-Multi source owner. PPM V5 expects data-fact-ids
+            // on the factual unit, while Hobby stores individual spans.
+            $allowed=array_fill_keys($a["real_original_source_fact_ids"],true);
+            $fact_map=$a["original_verified_fact_id_mapping"];
+            $html=preg_replace_callback("/<p\\b([^>]*)>(.*?)<\\/p>/isu",
+              function($m)use($allowed,$fact_map){
+                preg_match_all("/<span\\b[^>]*data-fact-id=\\x22([^\\x22]+)\\x22[^>]*>/isu",
+                  $m[2],$found);
+                $ids=[];
+                foreach($found[1] as $ref){
+                  $primary=$fact_map[$ref]??null;
+                  if($primary===null||!isset($allowed[$primary]))throw new RuntimeException("PPM_SOURCE_CITATION_NOT_VERIFIED");
+                  $ids[$primary]=true;
+                }
+                if(!$ids)return $m[0];
+                return "<p".$m[1]." data-fact-ids=".chr(34).implode(" ",array_keys($ids)).chr(34).">".$m[2]."</p>";
+              },$html);
             $plan["canonical_article"]["body_html"]=$html;
             $plan["canonical_article"]["body_html_sha256"]=hash("sha256",$html);
             $generated=["article_type"=>$row["article_type"],"title"=>$row["title"],
