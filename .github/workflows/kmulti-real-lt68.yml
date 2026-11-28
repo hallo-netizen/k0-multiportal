@@ -4,6 +4,7 @@ on:
     branches: [k0-offline-rule-bindings-20261027]
     paths:
       - 'offline_writer_dev/hobby_trial/kmulti_lt68.py'
+      - 'kmulti_author_drafts/*.json'
       - 'offline_writer_dev/hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json'
       - '.github/workflows/kmulti-real-lt68.yml'
   workflow_dispatch:
@@ -41,7 +42,7 @@ jobs:
           import json
           from pathlib import Path
           from kmulti_lt68 import check_language
-          source=json.loads(Path('fixtures/kmulti_hobby_3_authored_faq.json').read_text(encoding='utf-8'))
+          source=json.loads(Path('../../kmulti_author_drafts/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json').read_text(encoding='utf-8'))
           rows=source['articles']
           assert len(rows)==3 and source['publish_allowed'] is False
           report=check_language('/tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar', rows)
@@ -59,5 +60,59 @@ jobs:
         with:
           name: KMulti-Real-LanguageTool-6-8-Findings-NOT-RELEASED
           path: offline_writer_dev/hobby_trial/KMULTI_REAL_LT68_RESULT.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Invoke existing native Hobby original 121-rule owner once for current three articles
+        working-directory: offline_writer_dev/hobby_trial
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from kmulti_hobby_bridge import (
+              run_existing_hobby_quality_owner, handoff_existing_hobby_qa_repairs
+          )
+          root=Path('../..')
+          batch='c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de'
+          def load(p):
+              return json.loads(Path(p).read_text(encoding='utf-8'))
+          original=load(root/'kmulti_inbox/20261123-hobby-real-upload-3-faq-0949.json')
+          draft=load(root/'kmulti_author_drafts'/(batch+'.json'))
+          catalog=load(root/'offline_rules/shared/RULE_CATALOG.json')
+          book=load(root/'kmulti_approved_rulebooks'/(batch+'.json'))
+          source=load(root/'kmulti_source_semantic_reviews'/(batch+'.json'))
+          lt=load('KMULTI_REAL_LT68_RESULT.json')
+          result=run_existing_hobby_quality_owner(
+              original,draft,catalog,book,source,lt
+          )
+          repair=handoff_existing_hobby_qa_repairs(
+              original,draft,result,catalog
+          )
+          Path('KMULTI_HOBBY_REAL_NATIVE_QA_RESULTS_NOT_IMPORT.json').write_text(
+              json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'
+          )
+          Path('KMULTI_HOBBY_REAL_NATIVE_OWNER_REPAIR_HANDOFF.json').write_text(
+              json.dumps(repair,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'
+          )
+          print(json.dumps({
+              'status':result['status'],
+              'article_count':result['real_article_count'],
+              'per_article':[{
+                  'article_id':x['article_id'],
+                  'failed_rules':x['failed_rule_ids'],
+                  'pending_after_wordpress':x['pending_hard_rule_ids']
+              } for x in result['items']],
+              'original_repair_handoff':repair['status'],
+              'next_original_owner':repair.get('next_original_owner'),
+              'wordpress_import_created':False,
+              'K0_called':False
+          },ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMulti-Hobby-3-REAL-Original-QA-Owner-and-Repair-NOT-IMPORT
+          path: |
+            offline_writer_dev/hobby_trial/KMULTI_HOBBY_REAL_NATIVE_QA_RESULTS_NOT_IMPORT.json
+            offline_writer_dev/hobby_trial/KMULTI_HOBBY_REAL_NATIVE_OWNER_REPAIR_HANDOFF.json
           if-no-files-found: error
           retention-days: 7
