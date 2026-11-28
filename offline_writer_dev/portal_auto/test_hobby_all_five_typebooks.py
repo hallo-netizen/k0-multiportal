@@ -278,5 +278,25 @@ class HobbyFiveTypesRealRouting(unittest.TestCase):
                             for x in [faq]))
 
 
+    def test_24_original_hobby_live_handoff_supports_new_batches_without_faq_evidence(self):
+        # Technical syntax + routing contract test; not a new article/QA checker.
+        workflow = (REPO / ".github/workflows/kmulti-portal-auto-intake.yml").read_text(encoding="utf-8")
+        begin = "           python - <<'PY'\n           import hashlib, json, os, sys, re"
+        start = workflow.index(begin) + len("           python - <<'PY'\n")
+        end = workflow.index("\n           PY\n", start)
+        source = "\n".join(
+            line.removeprefix("           ")
+            for line in workflow[start:end].split("\n"))
+        compile(source, "original_kmulti_hobby_live_stage", "exec")
+        self.assertIn("if current==existing:", source)
+        self.assertIn("CURRENT_HOBBY_ORIGINAL_SOURCE_OWNER_PROOF_INCOMPLETE", source)
+        self.assertIn("CURRENT_HOBBY_ORIGINAL_SOURCE_OWNER_HTML_OR_SOURCES_MISMATCH", source)
+        self.assertIn("run_existing_hobby_quality_owner(", source)
+        self.assertIn("handoff_existing_hobby_qa_repairs(", source)
+        self.assertIn("finalize_from_current_file(", source)
+        self.assertIn("original_five_fields", source)
+        self.assertNotIn("def new_hobby_writer", source)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
