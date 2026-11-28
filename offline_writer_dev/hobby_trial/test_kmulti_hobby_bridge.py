@@ -207,6 +207,33 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             } for a in cls.author['articles']]
         }
 
+    def test_exact_original_hobby_typebook_rules_are_bound_and_mutation_blocks(self):
+        original=k.run_existing_hobby_quality_owner(
+            self.package,self.author,self.catalog,self.book,
+            self.semantic,self.synthetic_language_test_only)
+        for item in original['items']:
+            rule=next(x for x in item['rules']['results']
+                      if x['rule_id']=='integrity.article_type_definition_bound')
+            self.assertEqual(rule['status'],'PASS')
+            self.assertEqual(rule['evidence']['original_wordpress_typebook_id'],'HOBBY_FAQ')
+            self.assertEqual(rule['evidence']['original_hobby_specific_rule_ids'],
+                             ['F01_ANTWORT_DIREKT','F02_EINE_FRAGE',
+                              'F03_REGELN_STAND','F04_KEINE_FAKE_WERTE',
+                              'F05_KURZE_HANDLUNG'])
+        wrong=copy.deepcopy(self.book)
+        wrong['books']['FAQ']['hobby_rulebook_id']='HOBBY_ANLEITUNG'
+        invalid=k.run_existing_hobby_quality_owner(
+            self.package,self.author,self.catalog,wrong,
+            self.semantic,self.synthetic_language_test_only)
+        for item in invalid['items']:
+            proof=next(x for x in item['rules']['results']
+                       if x['rule_id']=='integrity.article_type_definition_bound')
+            self.assertEqual(proof['status'],'FAIL')
+            self.assertIn('integrity.article_type_definition_bound',
+                          item['failed_rule_ids'])
+        self.assertFalse(invalid['all_107_pre_wordpress_hard_pass'])
+        self.assertFalse(invalid['wordpress_import_created'])
+
     def test_current_three_hobby_articles_get_actual_evidence_and_real_failures(self):
         result=k.run_existing_hobby_quality_owner(
             self.package,self.author,self.catalog,self.book,
