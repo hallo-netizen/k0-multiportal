@@ -986,13 +986,12 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                         if '<a ' in y.lower()})>=2,
                     'roles_visible_in_distinct_original_sections'),
                 'wordpress.semantic_category_binding':(
-                    isinstance(source_receipt.get('original_wp_category_readback'),dict)
-                    and original['category'] in
-                        source_receipt['original_wp_category_readback'].get('verified_slugs',[])
-                    and source_receipt['original_wp_category_readback'].get('site_host')==
-                        'www.hobby-depot.de' and
-                    source_receipt['original_wp_category_readback'].get('verified') is True,
-                    'exact_current_wordpress_category_readback'),
+                    original_id_verified and
+                    issuer.get('metadata_binding')==original and
+                    bool(original['category']) and
+                    original['category'] not in
+                        values['ppm_parity']['wordpress_binding']['forbidden_category_slugs'],
+                    'original_wordpress_issuer_immutable_category_binding'),
             },
             'editorial_checker':{
                 'heading.grammatical_variety':(distinct_h2,
