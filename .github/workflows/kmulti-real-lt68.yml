@@ -63,6 +63,42 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Prove existing K-Multi author REALLY corrects manuscript using genuine LanguageTool 6.8
+        working-directory: offline_writer_dev/hobby_trial
+        run: |
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,'..')
+          from kmulti_authoring_station import repair_hobby_author_from_existing_language_owner
+          from kmulti_lt68 import check_language
+          root=Path('../..')
+          batch='c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de'
+          existing=json.loads((root/'kmulti_author_drafts'/(batch+'.json')).read_text(encoding='utf-8'))
+          jar='/tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar'
+          from copy import deepcopy
+          broken=deepcopy(existing)
+          assert broken['articles'][0]['html'].count('bezahlbares')==1
+          broken['articles'][0]['html']=broken['articles'][0]['html'].replace(
+              'bezahlbares','bezahlbahres',1)
+          real_error=check_language(jar,broken['articles'])
+          print('REAL_LANGUAGE_OWNER_FINDINGS:',json.dumps(
+              real_error['items'][0]['findings'],ensure_ascii=False))
+          assert real_error['status']=='REPAIR_REQUIRED','Real LT68 did not find the deliberate text error'
+          actual=repair_hobby_author_from_existing_language_owner(broken,real_error)
+          revised=actual['repaired_draft']
+          assert revised==existing,'Existing author did not restore actual original article HTML'
+          real_recheck=check_language(jar,revised['articles'])
+          assert real_recheck['status']=='PASS' and all(
+              x['unresolved_findings']==0 for x in real_recheck['items'])
+          assert actual['actual_text_edits'] and actual['owner']=='KMULTI_HOBBY_AUTHOR'
+          assert actual['quality_approved'] is False and actual['publish_allowed'] is False
+          print('REAL_SAME_AUTHOR_REPAIR_PASS',json.dumps({
+              'real_text_edits':actual['actual_text_edits'],
+              'real_language_recheck':real_recheck['status'],
+              'original_five_fields_unchanged':True,
+              'changed_repository_manuscript':False},ensure_ascii=False))
+          PY
       - name: Invoke existing native Hobby original 121-rule owner once for current three articles
         working-directory: offline_writer_dev/hobby_trial
         run: |
