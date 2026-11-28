@@ -2,13 +2,526 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
-  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
-  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
-  "reason": "REVISED_AUTHOR_HTML_REQUIRES_ORIGINAL_SOURCE_OWNER_REBIND",
-  "actual_qa_owner_failure_groups": [],
-  "next_submission_same_existing_file": "kmulti_source_semantic_reviews/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "original_article_ids": [
+    "article:387ff7fd7e0dac85286fd337",
+    "article:3330932ffcc7b7476ce744bf",
+    "article:ca53fa9bf64655ef03ff1b9e"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:387ff7fd7e0dac85286fd337",
+      "original_five_fields": {
+        "title": "Ist Bogenschießen ein teures Hobby?",
+        "target_keyword": "Ist Bogenschießen ein teures Hobby?",
+        "category": "bogenschiessen-faq",
+        "article_type": "FAQ",
+        "plan_slot": "6e4213857b28e14048e214932f5933e38436013924e93dce91805ec69d9fbfac"
+      },
+      "current_html_sha256": "457bee04a233b1d1e3437056d4ffeaef97c18b3cf6c2572d9a09e56bf1b7fabe"
+    },
+    {
+      "article_id": "article:3330932ffcc7b7476ce744bf",
+      "original_five_fields": {
+        "title": "Welche Regeln gelten beim 3D-Bogenschießen?",
+        "target_keyword": "3d bogenschießen regeln",
+        "category": "3d-bogenschiessen-faq",
+        "article_type": "FAQ",
+        "plan_slot": "8d8585074b8334512fbe7070a4f4c46aaf5fc61cc7b9ffb448a064b1205403a6"
+      },
+      "current_html_sha256": "ffd77d4977cdae086f05dc927276aad584759113a3abaac7d0976b3540bcbd0f"
+    },
+    {
+      "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+      "original_five_fields": {
+        "title": "Wie finde ich einen 3D-Bogenschießen-Parcours?",
+        "target_keyword": "3d-bogenschießen parcours",
+        "category": "3d-bogenschiessen-faq",
+        "article_type": "FAQ",
+        "plan_slot": "c20d7d3014eeffabfc84a02b2cd2f69b708d226c9ea5aa8a4bad17b158506b05"
+      },
+      "current_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "fact_trace_checker",
+      "findings": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "457bee04a233b1d1e3437056d4ffeaef97c18b3cf6c2572d9a09e56bf1b7fabe"
+          }
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "facts.real_source_trace",
+          "evidence": {
+            "current_article_semantic_owner_verified": true,
+            "trace_spans": 6
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "ffd77d4977cdae086f05dc927276aad584759113a3abaac7d0976b3540bcbd0f"
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "facts.real_source_trace",
+          "evidence": {
+            "current_article_semantic_owner_verified": true,
+            "trace_spans": 6
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "facts.real_source_trace",
+          "evidence": {
+            "current_article_semantic_owner_verified": true,
+            "trace_spans": 4
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "structural_checker",
+      "findings": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "links.required_roles",
+          "evidence": {
+            "roles_found": [],
+            "required": [
+              "parent_category",
+              "semantic_related",
+              "further_information"
+            ]
+          }
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_exact_real_wordpress_registry_role_href_pairs",
+            "actual_pass": false,
+            "article_html_sha256": "457bee04a233b1d1e3437056d4ffeaef97c18b3cf6c2572d9a09e56bf1b7fabe"
+          }
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "457bee04a233b1d1e3437056d4ffeaef97c18b3cf6c2572d9a09e56bf1b7fabe"
+          }
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "links.section_placement",
+          "evidence": {
+            "further_information_role_link_in_section": false
+          }
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "links.relative_internal_only",
+          "evidence": {
+            "hrefs": [
+              "https://www.bsc-heidelberg.de/aktiv-beim-bsc/schnuppertraining-einsteigerkurse.html",
+              "https://www.tsv-jahn-freising.de/abteilungen/bogenschiessen/fragen-und-antworten/",
+              "https://www.bsc-karlsruhe.de/einsteiger-faq/"
+            ],
+            "original_policy": "INTERNAL_RELATIVE_ONLY"
+          }
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "links.distributed_across_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "roles_visible_in_distinct_original_sections",
+            "actual_pass": false,
+            "article_html_sha256": "457bee04a233b1d1e3437056d4ffeaef97c18b3cf6c2572d9a09e56bf1b7fabe"
+          }
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "links.runtime_roles_bound",
+          "evidence": {
+            "assigned_link_roles": []
+          }
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "wordpress.semantic_category_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "exact_current_wordpress_category_readback",
+            "actual_pass": false,
+            "article_html_sha256": "457bee04a233b1d1e3437056d4ffeaef97c18b3cf6c2572d9a09e56bf1b7fabe"
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "links.required_roles",
+          "evidence": {
+            "roles_found": [],
+            "required": [
+              "parent_category",
+              "semantic_related",
+              "further_information"
+            ]
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_exact_real_wordpress_registry_role_href_pairs",
+            "actual_pass": false,
+            "article_html_sha256": "ffd77d4977cdae086f05dc927276aad584759113a3abaac7d0976b3540bcbd0f"
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "ffd77d4977cdae086f05dc927276aad584759113a3abaac7d0976b3540bcbd0f"
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "links.section_placement",
+          "evidence": {
+            "further_information_role_link_in_section": false
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "links.relative_internal_only",
+          "evidence": {
+            "hrefs": [
+              "https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d",
+              "https://www.dfbv.de/",
+              "https://www.dsb.de/der-verband/ueber-uns/statuten/sportordnung-national/tk-bogen"
+            ],
+            "original_policy": "INTERNAL_RELATIVE_ONLY"
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "links.distributed_across_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "roles_visible_in_distinct_original_sections",
+            "actual_pass": false,
+            "article_html_sha256": "ffd77d4977cdae086f05dc927276aad584759113a3abaac7d0976b3540bcbd0f"
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "links.runtime_roles_bound",
+          "evidence": {
+            "assigned_link_roles": []
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "wordpress.semantic_category_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "exact_current_wordpress_category_readback",
+            "actual_pass": false,
+            "article_html_sha256": "ffd77d4977cdae086f05dc927276aad584759113a3abaac7d0976b3540bcbd0f"
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "links.required_roles",
+          "evidence": {
+            "roles_found": [],
+            "required": [
+              "parent_category",
+              "semantic_related",
+              "further_information"
+            ]
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_exact_real_wordpress_registry_role_href_pairs",
+            "actual_pass": false,
+            "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "links.section_placement",
+          "evidence": {
+            "further_information_role_link_in_section": false
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "links.relative_internal_only",
+          "evidence": {
+            "hrefs": [
+              "https://www.dsb.de/der-verband/vereinssuche",
+              "https://www.dfbv.de/",
+              "https://www.bsc-karlsruhe.de/einsteiger-faq/"
+            ],
+            "original_policy": "INTERNAL_RELATIVE_ONLY"
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "links.distributed_across_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "roles_visible_in_distinct_original_sections",
+            "actual_pass": false,
+            "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "links.runtime_roles_bound",
+          "evidence": {
+            "assigned_link_roles": []
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "wordpress.semantic_category_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "exact_current_wordpress_category_readback",
+            "actual_pass": false,
+            "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "baseline_guard",
+      "findings": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "baseline.external_gate_hash_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "baseline_guard",
+            "proof_kind": "actual_original_ppm_engine_receipt_and_lt_hash",
+            "actual_pass": false,
+            "article_html_sha256": "457bee04a233b1d1e3437056d4ffeaef97c18b3cf6c2572d9a09e56bf1b7fabe"
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "baseline.external_gate_hash_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "baseline_guard",
+            "proof_kind": "actual_original_ppm_engine_receipt_and_lt_hash",
+            "actual_pass": false,
+            "article_html_sha256": "ffd77d4977cdae086f05dc927276aad584759113a3abaac7d0976b3540bcbd0f"
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "baseline.external_gate_hash_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "baseline_guard",
+            "proof_kind": "actual_original_ppm_engine_receipt_and_lt_hash",
+            "actual_pass": false,
+            "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "integrity_guard",
+      "findings": [
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.content_validator_contract_supported",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "original_content_validator_evidence_not_proxied",
+            "actual_pass": false,
+            "article_html_sha256": "457bee04a233b1d1e3437056d4ffeaef97c18b3cf6c2572d9a09e56bf1b7fabe"
+          }
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "original_complete_ppm679_wave2_receipt",
+            "actual_pass": false,
+            "article_html_sha256": "457bee04a233b1d1e3437056d4ffeaef97c18b3cf6c2572d9a09e56bf1b7fabe"
+          }
+        },
+        {
+          "article_id": "article:387ff7fd7e0dac85286fd337",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "457bee04a233b1d1e3437056d4ffeaef97c18b3cf6c2572d9a09e56bf1b7fabe"
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.content_validator_contract_supported",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "original_content_validator_evidence_not_proxied",
+            "actual_pass": false,
+            "article_html_sha256": "ffd77d4977cdae086f05dc927276aad584759113a3abaac7d0976b3540bcbd0f"
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "original_complete_ppm679_wave2_receipt",
+            "actual_pass": false,
+            "article_html_sha256": "ffd77d4977cdae086f05dc927276aad584759113a3abaac7d0976b3540bcbd0f"
+          }
+        },
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "ffd77d4977cdae086f05dc927276aad584759113a3abaac7d0976b3540bcbd0f"
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.content_validator_contract_supported",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "original_content_validator_evidence_not_proxied",
+            "actual_pass": false,
+            "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "original_complete_ppm679_wave2_receipt",
+            "actual_pass": false,
+            "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
+          }
+        },
+        {
+          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "b43ec635df21e3f2abbf83443666c8254ca3ad5e2c8c8891e0ff289217cce4f7"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:3330932ffcc7b7476ce744bf",
+          "rule_id": "heading.phrase_family_repetition_forbidden",
+          "evidence": {
+            "heading_first_words": [
+              "welche",
+              "welche",
+              "welche",
+              "was"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "next_submission_same_existing_file": "kmulti_author_drafts/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
   "publish_allowed": false
 }
