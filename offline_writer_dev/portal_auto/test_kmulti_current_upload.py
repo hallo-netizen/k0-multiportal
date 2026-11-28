@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from kmulti_current_upload import select_current_upload,guard_git_diff,UploadBlocked
+from kmulti_current_upload import select_current_upload,guard_git_diff,select_author_submission_original,UploadBlocked
 
 class CurrentUploadProofTests(unittest.TestCase):
     def setUp(self):
@@ -46,6 +46,39 @@ class CurrentUploadProofTests(unittest.TestCase):
         with patch('subprocess.run',return_value=Result()):
             with self.assertRaisesRegex(UploadBlocked,'CURRENT_GITHUB_DIFF_NOT_AVAILABLE'):
                 guard_git_diff('a'*40,'b'*40)
+    def test_atomic_original_author_and_source_pair_reenters_same_batch(self):
+        import json,hashlib
+        from unittest.mock import patch
+        root=Path(__file__).resolve().parents[2]
+        batch="c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de"
+        original=(root/"offline_writer_dev/portal_auto/fixtures/original_wordpress_hobby_3.json").read_bytes()
+        draft=(root/"kmulti_author_drafts"/(batch+".json")).read_bytes()
+        review=json.loads((root/"kmulti_source_semantic_reviews"/(batch+".json")).read_text())
+        (self.root/"kmulti_inbox"/"original.json").write_bytes(original)
+        (self.root/"kmulti_author_drafts").mkdir()
+        (self.root/"kmulti_source_semantic_reviews").mkdir()
+        author_path=self.root/"kmulti_author_drafts"/(batch+".json")
+        source_path=self.root/"kmulti_source_semantic_reviews"/(batch+".json")
+        author_path.write_bytes(draft)
+        review["original_author_manuscript_blob_sha"]=hashlib.sha1(
+            b"blob "+str(len(draft)).encode()+b"\\0"+draft).hexdigest()
+        source_path.write_text(json.dumps(review))
+        changed=("kmulti_author_drafts/"+batch+".json\\n"+
+                 "kmulti_source_semantic_reviews/"+batch+".json\\n")
+        def git_stub(args,**kwargs):
+            class Result:
+                returncode=0
+                stdout=changed if args[1]=="diff" else review["original_author_manuscript_blob_sha"]+"\\n"
+            return Result()
+        with patch("subprocess.run",side_effect=git_stub):
+            selected=select_author_submission_original("a"*40,"b"*40,self.root)
+        self.assertEqual(selected,"kmulti_inbox/original.json")
+        review["items"][0]["html_sha256"]="0"*64
+        source_path.write_text(json.dumps(review))
+        with patch("subprocess.run",side_effect=git_stub):
+            with self.assertRaisesRegex(UploadBlocked,"PAIR_HTML_MISMATCH"):
+                select_author_submission_original("a"*40,"b"*40,self.root)
+
     def test_different_noninbox_files_do_not_override_current(self):
         self.assertEqual(select_current_upload(['kmulti_inbox/real-upload.json','README.md'],self.root),
                          'kmulti_inbox/real-upload.json')
