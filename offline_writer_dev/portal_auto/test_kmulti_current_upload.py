@@ -61,14 +61,14 @@ class CurrentUploadProofTests(unittest.TestCase):
         source_path=self.root/"kmulti_source_semantic_reviews"/(batch+".json")
         author_path.write_bytes(draft)
         review["original_author_manuscript_blob_sha"]=hashlib.sha1(
-            b"blob "+str(len(draft)).encode()+b"\\0"+draft).hexdigest()
+            b"blob "+str(len(draft)).encode()+b"\0"+draft).hexdigest()
         source_path.write_text(json.dumps(review))
-        changed=("kmulti_author_drafts/"+batch+".json\\n"+
-                 "kmulti_source_semantic_reviews/"+batch+".json\\n")
+        changed=("kmulti_author_drafts/"+batch+".json\n"+
+                 "kmulti_source_semantic_reviews/"+batch+".json\n")
         def git_stub(args,**kwargs):
             class Result:
                 returncode=0
-                stdout=changed if args[1]=="diff" else review["original_author_manuscript_blob_sha"]+"\\n"
+                stdout=changed if args[1]=="diff" else review["original_author_manuscript_blob_sha"]+"\n"
             return Result()
         with patch("subprocess.run",side_effect=git_stub):
             selected=select_author_submission_original("a"*40,"b"*40,self.root)
