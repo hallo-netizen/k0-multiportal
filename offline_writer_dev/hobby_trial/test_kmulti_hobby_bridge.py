@@ -774,6 +774,11 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         hobby=flow.split('id: hobby_live',1)[1].split('run-existing-hab-original-owners:',1)[0]
         self.assertIn('WAITING_ORIGINAL_CHAT_AUTHOR_REVISION',hobby)
         self.assertIn('kmulti_author_repairs',hobby)
+        # Both existing owner return paths write the SAME bytes to the
+        # already present shared author-job queue; no new author/QA worker.
+        self.assertIn("shared_author_job.write_text(payload,encoding='utf-8')",hobby)
+        self.assertIn("Path('kmulti_author_jobs',batch+'.json').write_text(",hobby)
+        self.assertIn('"kmulti_author_jobs/${CURRENT_HOBBY_BATCH}.json"; do',hobby)
         self.assertIn("batch+'-hobby-workflow.json'",hobby)
         self.assertIn('reentry_on_original_author_or_qa_file_change',hobby)
         self.assertIn("def return_to_original_hobby_owner(",hobby)
