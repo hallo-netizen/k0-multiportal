@@ -1,0 +1,334 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "53c88aabc99f9dbb6054e7a570ca40de138b5e8b4f74bd9f870fa4e99cbee751",
+  "item_count": 6,
+  "total_claims": 24,
+  "distinct_official_sources": 6,
+  "sources": {
+    "https://de.wikipedia.org/wiki/Elektronikversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "119da956eca8438aaf6bb0c219d485844f1ca0d7e7c59d1ed69102251bf594b9",
+      "matched_claim_count": 2
+    },
+    "https://de.wikipedia.org/wiki/Hausratversicherung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa",
+      "matched_claim_count": 2
+    },
+    "https://de.wikipedia.org/wiki/Bewegungsmelder": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "50feb1fbed9d95884958dab2ee3d2fc932a9a277fa969bfb9a52fb1f70c0356a",
+      "matched_claim_count": 3
+    },
+    "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8",
+      "matched_claim_count": 7
+    },
+    "https://www.lda.bayern.de/de/thema_videoueberwachung.html": {
+      "source_kind": "VERIFIED_OFFICIAL_BAVARIAN_DATA_PROTECTION_AUTHORITY",
+      "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b",
+      "matched_claim_count": 7
+    },
+    "https://de.wikipedia.org/wiki/Power_over_Ethernet": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "7815d8529db765078fc3d9ebe3fe38ab842f648ad8cb47ac7d812f489a4501d7",
+      "matched_claim_count": 3
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:9a2745b9d553c46c4bea7555",
+      "original_five_fields": {
+        "title": "Kamera versichern und passenden Geräteschutz prüfen",
+        "target_keyword": "kamera versichern",
+        "category": "vs-elektronikversicherung-versicherte-gerate",
+        "article_type": "Beratung",
+        "plan_slot": "9bd0d007286969c87e997d303c2686a4feb53449d2182d040cbbe355f1698633"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "ee17489967dfc412",
+          "statement": "Geräte können einzeln oder gemeinsam versichert sein; ein Geräteschutzvertrag braucht daher eindeutige Angaben zum versicherten Gegenstand.",
+          "source_url": "https://de.wikipedia.org/wiki/Elektronikversicherung",
+          "evidence_text": "einzeln, in Gruppen oder pauschal versichert werden",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "119da956eca8438aaf6bb0c219d485844f1ca0d7e7c59d1ed69102251bf594b9"
+        },
+        {
+          "fact_id": "e75640ec5330acfb",
+          "statement": "Eine Elektronikversicherung umfasst viele Gefahren, kann aber ausdrücklich benannte Schäden ausschließen.",
+          "source_url": "https://de.wikipedia.org/wiki/Elektronikversicherung",
+          "evidence_text": "Nicht versichert sind die Gefahren und Schäden der Ausschlussliste",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "119da956eca8438aaf6bb0c219d485844f1ca0d7e7c59d1ed69102251bf594b9"
+        },
+        {
+          "fact_id": "23fcc5ccbf3b6cc3",
+          "statement": "Die Hausratversicherung schützt privat genutzte bewegliche Gegenstände und kann Haushaltsgeräte einbeziehen.",
+          "source_url": "https://de.wikipedia.org/wiki/Hausratversicherung",
+          "evidence_text": "überwiegend privat genutzte bewegliche Eigentum",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa"
+        },
+        {
+          "fact_id": "61b823e948d8d13a",
+          "statement": "Auch Haushaltselektronik kann zum versicherten Hausrat gehören, sofern die konkreten Bedingungen passen.",
+          "source_url": "https://de.wikipedia.org/wiki/Hausratversicherung",
+          "evidence_text": "Möbel, Haushaltselektronik, Kleidung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a7234728a08e94ba6ee57942d7adf8986e22f69df70bef7d60ef58172fdaf3aa"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:b1b55f442d456ccea46fdfa3",
+      "original_five_fields": {
+        "title": "Außenleuchte mit Kamera für die Haussicherheit auswählen",
+        "target_keyword": "außenleuchte mit kamera",
+        "category": "hab-bewegungsmelder-und-licht-139",
+        "article_type": "Beratung",
+        "plan_slot": "63b417c0c696cd6f185471d41df5ce484d41e794d5849cda86ecbce4b786e223"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "fea49753444e09c3",
+          "statement": "Bewegungsmelder können einen Helligkeitsschalter besitzen, der eine Außenleuchte erst bei Dunkelheit einschaltet.",
+          "source_url": "https://de.wikipedia.org/wiki/Bewegungsmelder",
+          "evidence_text": "einen zusätzlich eingebauten Dämmerungsschalter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "50feb1fbed9d95884958dab2ee3d2fc932a9a277fa969bfb9a52fb1f70c0356a"
+        },
+        {
+          "fact_id": "3f1d0650590b60c6",
+          "statement": "Bei einer Bewegungsmelder-Leuchte lässt sich die Dauer der Einschaltung häufig einstellen.",
+          "source_url": "https://de.wikipedia.org/wiki/Bewegungsmelder",
+          "evidence_text": "Für die Einschaltdauer",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "50feb1fbed9d95884958dab2ee3d2fc932a9a277fa969bfb9a52fb1f70c0356a"
+        },
+        {
+          "fact_id": "43038192583ce26a",
+          "statement": "Bei einer vernetzten Außenleuchte mit Kamera sind sichere individuelle Passwörter sinnvoll.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "0f4c12e5b47ccf03",
+          "statement": "Die Kamera einer Außenleuchte darf Gehweg oder Nachbargrundstücke nicht ungeprüft erfassen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:9555fc2e2f52ecfb8092f3d6",
+      "original_five_fields": {
+        "title": "Hausüberwachung mit Kameras sinnvoll planen",
+        "target_keyword": "hausüberwachung mit kamera",
+        "category": "c23-einbruchalarm-und-kameraueberwachung-sinnvoll-planen-c8800d2262",
+        "article_type": "Beratung",
+        "plan_slot": "96bf5e12a06a3db0f2a4e50314c15b6e53a3ab466b52eeed3425c9acae584ff4"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "6b9d9d203485eb95",
+          "statement": "Vernetzte Kameras im Haus sollten mit geänderten und sicheren Passwörtern betrieben werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "a3a3ad60bdc1b277",
+          "statement": "Für Kameras und andere smarte Geräte empfiehlt die Polizei, ein getrenntes WLAN zu verwenden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "einen Gastzugang auf dem heimischen Router",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "d2992e87a42e1f53",
+          "statement": "Eine private Hausüberwachung muss öffentliche Wege und Nachbargrundstücke bei der Kameraausrichtung beachten.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "0a00d2cba63d4100",
+          "statement": "Auch ein berechtigtes Interesse am Eigentumsschutz reicht nicht immer aus, öffentliche Bereiche zu filmen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "Der Schutz des Eigentums vor Beschädigungen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:765bc19a41bf66feb88c50ee",
+      "original_five_fields": {
+        "title": "Die passende Außenkamera für Haus und Grundstück finden",
+        "target_keyword": "kamera außen",
+        "category": "einbruch-und-haus-und-wohnung-alarm-und-uberwachung-2",
+        "article_type": "Beratung",
+        "plan_slot": "119cec32e4e388e70aae1b8f2a274c815825422f098bb4bbf17b54af4c57a34b"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "e41ae16373405253",
+          "statement": "Bei WLAN-Außenkameras sind ab Werk gesetzte Passwörter zu ersetzen.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "9ff6672d69da6d3f",
+          "statement": "Für Kamera- und App-Verbindungen sind Verschlüsselungsfunktionen zu beachten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Aktivieren Sie die Verschlüsselung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "9070e7ab9f3bc533",
+          "statement": "Auch bei Kameras im Garten oder an der Haustür ist der öffentliche Gehweg datenschutzrechtlich relevant.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "a41c040460dd050c",
+          "statement": "Bewegungsgesteuerte Beleuchtung kann durch eingebaute Dämmerungssensorik ergänzt werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Bewegungsmelder",
+          "evidence_text": "einen zusätzlich eingebauten Dämmerungsschalter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "50feb1fbed9d95884958dab2ee3d2fc932a9a277fa969bfb9a52fb1f70c0356a"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:f43df8913cb7db565d4bb2de",
+      "original_five_fields": {
+        "title": "Türspion mit Kamera und Aufzeichnung sicher einsetzen",
+        "target_keyword": "türspion kamera mit aufzeichnung",
+        "category": "c22-datenschutz-speicherfunktionen-0f8f1b7f67",
+        "article_type": "Beratung",
+        "plan_slot": "30bfb8102b998e106158e1fa7465a55ece1d33a4bf35e3ce32578c645cbdbf73"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "09dfe7f140bf8317",
+          "statement": "Ein Türspion mit Videoaufzeichnung kann Datenschutzfragen auslösen, wenn er öffentliche Gehwege erfasst.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "366405e8566fdf69",
+          "statement": "Der private Eigentumsschutz ist keine generelle Erlaubnis, fremde Bereiche dauerhaft aufzuzeichnen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "Der Schutz des Eigentums vor Beschädigungen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "bbecedd4c1d899bc",
+          "statement": "Bei einem App-gebundenen Türspion sollten sichere Passwörter genutzt werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "7b8c8b8e99183c60",
+          "statement": "Bei smarten Türspionen sollten Kamera- und Sprachfunktionen bewusst konfiguriert werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Überprüfen Sie die Einstellungen für Spracheingabe und Kamera",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "original_five_fields": {
+        "title": "Klingeln mit Kamera und PoE vergleichen",
+        "target_keyword": "klingel mit kamera poe",
+        "category": "c22-video-tuersprechanlagen-vergleichen-b60901b9e2",
+        "article_type": "Vergleich",
+        "plan_slot": "34804868e8e667c29874c1d52e314829b9aa00d9194fd3975699abd2d9ac57eb"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "ca3e56963dea432f",
+          "statement": "PoE ermöglicht, Ethernet-Geräte über dieselbe Leitung mit Daten und Energie zu versorgen.",
+          "source_url": "https://de.wikipedia.org/wiki/Power_over_Ethernet",
+          "evidence_text": "Geräte mit Ethernet-Anschluss über das achtadrige Ethernet-Kabel",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "7815d8529db765078fc3d9ebe3fe38ab842f648ad8cb47ac7d812f489a4501d7"
+        },
+        {
+          "fact_id": "43d6383b65f3380a",
+          "statement": "Eine PoE-Türklingel kann ohne separates lokales Netzteil auskommen, wenn das gewählte Gerät PoE unterstützt.",
+          "source_url": "https://de.wikipedia.org/wiki/Power_over_Ethernet",
+          "evidence_text": "Ein zusätzliches lokales Netzteil für die Stromversorgung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "7815d8529db765078fc3d9ebe3fe38ab842f648ad8cb47ac7d812f489a4501d7"
+        },
+        {
+          "fact_id": "fe9845a232809cd7",
+          "statement": "Bei PoE müssen Gerät und Versorgungsart zusammenpassen, weil passive Varianten nicht für alle Geräte geeignet sind.",
+          "source_url": "https://de.wikipedia.org/wiki/Power_over_Ethernet",
+          "evidence_text": "Passive Varianten",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "7815d8529db765078fc3d9ebe3fe38ab842f648ad8cb47ac7d812f489a4501d7"
+        },
+        {
+          "fact_id": "9c7c1d02f3431ad6",
+          "statement": "Auch bei einer kabelgebundenen PoE-Videoklingel muss die Kameraausrichtung öffentliche Wege und Nachbarbereiche beachten.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
