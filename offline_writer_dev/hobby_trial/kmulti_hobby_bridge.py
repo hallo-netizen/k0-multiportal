@@ -54,7 +54,11 @@ def open_package(package):
     try:
         registry = load_registry(entry_dir / "KMULTI_PORTAL_REGISTRY.json")
         original_route = verify_source(package, registry)
-    except (EntryBlocked, OSError, ValueError, KeyError, TypeError) as exc:
+    except EntryBlocked as exc:
+        if str(exc) == "ENVELOPE_CONTRACT_OR_PUBLISH_BLOCKED":
+            fail("ORIGINAL_WORDPRESS_ENVELOPE_INVALID")
+        fail("ORIGINAL_KMULTI_PORTAL_ENTRY_BLOCKED:" + str(exc))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
         fail("ORIGINAL_KMULTI_PORTAL_ENTRY_BLOCKED:" + str(exc))
     if original_route["portal_id"] != "hobby_depot":
         fail("PORTAL_IDENTITY_INVALID_NO_FALLBACK")
