@@ -723,6 +723,60 @@ jobs:
                       status['frozen_excerpts_reused']=source_owner['reviewed_source_quote_count']
                       status['paragraphs_reviewed_same_original_source_owner']=count
                       status['language_rechecked_for_revised_HTML']=author!=old_author
+                  # Existing WordPress/source owner repairs the exact category
+                  # link binding inside the SAME K-Multi chain. Read each
+                  # original category from live WordPress, never manufacture
+                  # a 'verified' receipt from author HTML or inferred URLs.
+                  from hobby_trial.kmulti_hobby_bridge import (
+                      bind_original_wordpress_category_links)
+                  wp_links=bind_original_wordpress_category_links(
+                      current,author,source_owner)
+                  Path('KMULTI_HOBBY_ORIGINAL_WP_LINK_READBACK_NOT_IMPORT.json').write_text(
+                      json.dumps({k:v for k,v in wp_links.items()
+                                  if k!='source_receipt'},
+                                 ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                  status['original_wordpress_category_link_readback']=wp_links['status']
+                  if wp_links['verified']:
+                      if wp_links['source_receipt']!=source_owner:
+                          source_owner=wp_links['source_receipt']
+                          existing_source_review.write_text(
+                              json.dumps(source_owner,ensure_ascii=False,
+                                         indent=2)+'\\n',encoding='utf-8')
+                      status['original_wordpress_links_issued_and_verified']=True
+                  elif wp_links['status']=='ORIGINAL_WORDPRESS_CANONICAL_URL_AUTHOR_REPAIR_REQUIRED':
+                      # Real WordPress resolved the path: make the original
+                      # author's mechanical href correction on the existing
+                      # draft, never change any WordPress title/category.
+                      changed_count=0
+                      import hashlib
+                      for item in wp_links['canonical_link_repairs']:
+                          article=next(a for a in author['articles']
+                              if a['article_id']==item['article_id'])
+                          before='href="'+item['original_href']+'" data-link-role="'+item['role']+'"'
+                          after='href="'+item['verified_wordpress_href']+'" data-link-role="'+item['role']+'"'
+                          if article['html'].count(before)!=1:
+                              raise SystemExit('HOBBY_ORIGINAL_CANONICAL_LINK_REPAIR_NOT_UNIQUE')
+                          article['html']=article['html'].replace(before,after)
+                          changed_count+=1
+                      assert changed_count==len(wp_links['canonical_link_repairs'])
+                      for article,source_item in zip(author['articles'],source_owner['items']):
+                          assert article['article_id']==source_item['article_id']
+                          source_item['html_sha256']=hashlib.sha256(
+                              article['html'].encode('utf-8')).hexdigest()
+                      author_file.write_text(
+                          json.dumps(author,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                      source_owner['original_author_manuscript_blob_sha']=blob_hash(author_file)
+                      existing_source_review.write_text(
+                          json.dumps(source_owner,ensure_ascii=False,indent=2)+'\\n',
+                          encoding='utf-8')
+                      status['original_author_verified_wordpress_href_repairs']=changed_count
+                      status['original_author_changed_html_requires_real_lt68_recheck']=True
+                      status['status']='LIVE_HOBBY_ORIGINAL_WORDPRESS_LINK_AUTHOR_REPAIR_COMPLETED'
+                      result_file.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                      Path('KMULTI_HOBBY_LIVE_STATUS.json').write_text(
+                          json.dumps(status,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                      print(json.dumps(status,ensure_ascii=False))
+                      sys.exit(0)
                   # Original K-Multi runs only ONE later Hobby quality owner.
                   # Do not run the old three-FAQ sample preflight as a second
                   # author/content decision. Verified source and LT come first.
@@ -1204,6 +1258,7 @@ jobs:
             "kmulti_qa_owner_repairs/${CURRENT_HOBBY_BATCH}-live-hobby-quality.json" \
             "kmulti_author_repairs/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_author_drafts/${CURRENT_HOBBY_BATCH}.json" \
+            "kmulti_source_semantic_reviews/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_author_jobs/${CURRENT_HOBBY_BATCH}.json"; do
             if [ -f "$original_path" ]; then git add -- "$original_path"; fi
           done
