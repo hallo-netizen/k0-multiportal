@@ -36,9 +36,30 @@ class OriginalIntakeTests(unittest.TestCase):
     def test_duplicate_original_id(self):
         self.p['word_press_order_receipt']['items'][1]['article_id']=self.p['word_press_order_receipt']['items'][0]['article_id']
         with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
-    def test_article_type_other_than_existing_faq_blocked(self):
+    def test_tampered_article_type_without_valid_receipt_is_blocked(self):
         self.p['k0_intake']['items'][0]['article_type']='Beratung'
         with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
+    def test_shared_original_kmulti_router_accepts_all_five_hobby_types(self):
+        # One existing portal/type authority, no article writer or synthetic QA pass.
+        import sys
+        entry_path=Path(__file__).resolve().parents[1]/'portal_auto'
+        if str(entry_path) not in sys.path:
+            sys.path.insert(0,str(entry_path))
+        from test_hobby_all_five_typebooks import build_five_synthetic_orders, TYPES
+        original=build_five_synthetic_orders()
+        batch,receipt=k.open_package(original)
+        self.assertEqual([x['article_type'] for x in batch['items']],list(TYPES))
+        self.assertEqual(len(receipt['items']),5)
+        self.assertEqual([x['metadata_binding'] for x in receipt['items']],batch['items'])
+        # Reject another portal even if its original WordPress receipt is valid.
+        from kmulti_portal_entry import stable_sha
+        other=copy.deepcopy(original)
+        other['word_press_order_receipt']['site_host']='www.hab-und-bewahr.de'
+        other['word_press_order_receipt']['manifest_sha256']=stable_sha({
+            key:value for key,value in other['word_press_order_receipt'].items()
+            if key!='manifest_sha256'})
+        with self.assertRaisesRegex(k.KMultiBlocked,'PORTAL_IDENTITY_INVALID_NO_FALLBACK'):
+            k.open_package(other)
     def test_no_incoming_article_content(self):
         self.p['k0_intake']['content_or_format_payload_present']=True
         with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
