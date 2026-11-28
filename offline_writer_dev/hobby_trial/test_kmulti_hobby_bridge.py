@@ -277,6 +277,28 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
                 self.package,self.author,damaged,self.book,
                 self.semantic,self.synthetic_language_test_only)
 
+    def test_original_single_qa_receipt_bindings_invalidate_both_stale_owners(self):
+        """One holistic QA proof for ORIGINAL source and LT, no new checker."""
+        data=HobbyNativeQualityOwnerLiveTests
+        data.setUpClass()
+        proof=k.run_existing_hobby_quality_owner(
+            data.package,data.author,data.catalog,data.book,
+            data.semantic,data.synthetic_language_test_only)
+        self.assertEqual(proof['source_owner_receipt_sha256'],
+                         k.sha(data.semantic))
+        self.assertEqual(proof['language_owner_receipt_sha256'],
+                         k.sha(data.synthetic_language_test_only))
+        revised=copy.deepcopy(data.semantic)
+        revised['scope_and_freshness_caveat']+=' Original source correction.'
+        self.assertNotEqual(proof['source_owner_receipt_sha256'],
+                            k.sha(revised))
+        lt_new=copy.deepcopy(data.synthetic_language_test_only)
+        lt_new['items'][0]['status']='FAIL'
+        self.assertNotEqual(proof['language_owner_receipt_sha256'],
+                            k.sha(lt_new))
+        self.assertFalse(proof['all_107_pre_wordpress_hard_pass'])
+        self.assertFalse(proof['wordpress_import_created'])
+
     def test_hobby_whole_quality_reports_explicit_real_source_block_not_fake_release(self):
         result=k.run_existing_hobby_quality_owner(
             self.package,self.author,self.catalog,self.book,
@@ -664,9 +686,12 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         self.assertIn("'ORIGINAL_PARAGRAPH_REVIEW_NOT_BOUND_TO_CURRENT_AUTHOR'",hobby)
         self.assertIn("status['old_full_QA_receipt_stale_not_reused']=True",hobby)
         self.assertIn("if owner_receipt is None and status.get('semantic_research_approved') is True:",hobby)
-        self.assertIn("if [ -d kmulti_qa_evidence ]; then",hobby)
-        self.assertIn("git add -- kmulti_qa_evidence",hobby)
-        self.assertNotIn("git add -- kmulti_approved_rulebooks kmulti_research_orders kmulti_qa_evidence/*.json",hobby)
+        self.assertIn('CURRENT_HOBBY_BATCH=$(python',hobby)
+        self.assertIn('"kmulti_qa_evidence/${CURRENT_HOBBY_BATCH}.json"',hobby)
+        self.assertIn('if [ -f "$original_path" ]; then git add -- "$original_path"; fi',hobby)
+        self.assertNotIn("git add -- kmulti_approved_rulebooks kmulti_research_orders",hobby)
+        self.assertIn("submitted.get('source_owner_receipt_sha256')==sha(source_owner)",hobby)
+        self.assertIn("submitted.get('language_owner_receipt_sha256')==sha(lt)",hobby)
         self.assertIn("sys.exit(0)",hobby)
         self.assertIn("'kmulti_source_semantic_reviews/*.json'",flow)
         self.assertIn("next_owner=repair['next_original_owner']",hobby)
