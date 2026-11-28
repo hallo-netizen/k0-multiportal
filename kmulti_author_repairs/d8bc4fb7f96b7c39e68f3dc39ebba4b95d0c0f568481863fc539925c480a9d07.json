@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "d8bc4fb7f96b7c39e68f3dc39ebba4b95d0c0f568481863fc539925c480a9d07",
   "original_article_ids": [
     "article:8cc7bc6bd0178c9010269053",
@@ -10,8 +11,158 @@
     "article:6e546a3e428d4bf70ca36923",
     "article:f46ac9fd3ee55762a29f6604"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:8cc7bc6bd0178c9010269053\",\"findings\":[{\"evidence\":{\"actual\":3,\"minimum\":4},\"rule_id\":\"structure.list_minimum_items\"},{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"2018\",\"gasgeräte\",\"prüfen\",\"trgi\",\"verbrennungsluft\"]},\"rule_id\":\"heading.intent_binding\"},{\"evidence\":{\"prose_units\":17,\"untraced_unit_samples\":[\"Schreibe auf, welche baulichen Arbeiten seit der letzten Prüfung ausgeführt\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"},{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"600\",\"unit\":\"Die TRGI wird als DVGW-Arbeitsblatt G 600 bezeichnet. Für die pra\"}]},\"rule_id\":\"facts.numeric_claim_supported\"},{\"evidence\":{\"ratio\":0.2222222222222222,\"scored_units\":9},\"rule_id\":\"facts.trace_lexical_support\"},{\"evidence\":{\"actual_blocks\":[\"criteria\",\"body-3\",\"further_information\"],\"misplaced_roles\":[\"detached:further_information\"]},\"rule_id\":\"links.section_placement\"}],\"plan_slot\":\"3d0e47a4e4ce8d2c468cf733fa0b42f4d8d3a6d8b0a7906c0f6b1da81fabbd9d\",\"rule_ids\":[\"structure.list_minimum_items\",\"heading.intent_binding\",\"facts.visible_unit_fact_refs\",\"facts.numeric_claim_supported\",\"facts.trace_lexical_support\",\"links.section_placement\"]},{\"article_id\":\"article:9015bb0bf50cef10d17e4db4\",\"findings\":[{\"evidence\":{\"counts\":[143,113,116,113,97]},\"rule_id\":\"words.section_range\"},{\"evidence\":{\"actual\":3,\"minimum\":4},\"rule_id\":\"structure.list_minimum_items\"},{\"evidence\":{\"prose_units\":17,\"untraced_unit_samples\":[\"Wer eine neue Feuerstätte plant, sollte den bisherigen Schachtaufbau frühze\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"},{\"evidence\":{\"actual_blocks\":[\"criteria\",\"body-3\",\"further_information\"],\"misplaced_roles\":[\"detached:further_information\"]},\"rule_id\":\"links.section_placement\"}],\"plan_slot\":\"ec492f5fde3cf065e561ad03a4b14c3ec11bbe37cce5c11500bc9e43ad343775\",\"rule_ids\":[\"words.section_range\",\"structure.list_minimum_items\",\"facts.visible_unit_fact_refs\",\"links.section_placement\"]},{\"article_id\":\"article:7a396cb2252411f95037f607\",\"findings\":[{\"evidence\":{\"actual\":3,\"minimum\":4},\"rule_id\":\"structure.list_minimum_items\"},{\"evidence\":{\"ratio\":0.5555555555555556,\"scored_units\":9},\"rule_id\":\"facts.trace_lexical_support\"},{\"evidence\":{\"actual_blocks\":[\"criteria\",\"body-3\",\"further_information\"],\"misplaced_roles\":[\"detached:further_information\"]},\"rule_id\":\"links.section_placement\"}],\"plan_slot\":\"a4179b065ec8c6cbdd20c2e01cd0251b656860d3d9430ffb75c39a857bdcbb04\",\"rule_ids\":[\"structure.list_minimum_items\",\"facts.trace_lexical_support\",\"links.section_placement\"]},{\"article_id\":\"article:7804430636c6d6382379c160\",\"findings\":[{\"evidence\":{\"actual\":3,\"minimum\":4},\"rule_id\":\"structure.list_minimum_items\"},{\"evidence\":{\"ratio\":0.4444444444444444,\"scored_units\":9},\"rule_id\":\"facts.trace_lexical_support\"},{\"evidence\":{\"actual_blocks\":[\"criteria\",\"body-3\",\"further_information\"],\"misplaced_roles\":[\"detached:further_information\"]},\"rule_id\":\"links.section_placement\"}],\"plan_slot\":\"3aa92471674ac7888241db8b929270106984ee55f7aa3c1a88acef8fb4255c08\",\"rule_ids\":[\"structure.list_minimum_items\",\"facts.trace_lexical_support\",\"links.section_placement\"]},{\"article_id\":\"article:6e546a3e428d4bf70ca36923\",\"findings\":[{\"evidence\":{\"actual\":3,\"minimum\":4},\"rule_id\":\"structure.list_minimum_items\"},{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"2018\",\"unit\":\"Ein Formblatt zur Verbrennungsluft nach TRGI 2018 soll Angaben zu\"}]},\"rule_id\":\"facts.numeric_claim_supported\"},{\"evidence\":{\"ratio\":0.5555555555555556,\"scored_units\":9},\"rule_id\":\"facts.trace_lexical_support\"},{\"evidence\":{\"actual_blocks\":[\"preparation\",\"risks\",\"further_information\"],\"misplaced_roles\":[\"detached:further_information\"]},\"rule_id\":\"links.section_placement\"}],\"plan_slot\":\"01f06c89af08ce4bec9c570ee00aa5c0be00ce3302e148030afdf7e716f6359b\",\"rule_ids\":[\"structure.list_minimum_items\",\"facts.numeric_claim_supported\",\"facts.trace_lexical_support\",\"links.section_placement\"]},{\"article_id\":\"article:f46ac9fd3ee55762a29f6604\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"risiken bei änderungen beachten\"]},\"rule_id\":\"heading.natural_concrete_section_language\"},{\"evidence\":{\"actual\":3,\"minimum\":4},\"rule_id\":\"structure.list_minimum_items\"},{\"evidence\":{\"prose_units\":17,\"untraced_unit_samples\":[\"Notiere Hersteller und Modell und suche die Einbauanleitung. Fotografiere n\",\"Wenn Rauch austritt, ungewöhnliche Gerüche entstehen oder eine Störung auft\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"},{\"evidence\":{\"ratio\":0.7777777777777778,\"scored_units\":9},\"rule_id\":\"facts.trace_lexical_support\"},{\"evidence\":{\"actual_blocks\":[\"criteria\",\"body-3\",\"further_information\"],\"misplaced_roles\":[\"detached:further_information\"]},\"rule_id\":\"links.section_placement\"}],\"plan_slot\":\"bddc116fda03880b418a9cb6bde4cdc5322c99b63f04095ce0c260d25a503adc\",\"rule_ids\":[\"heading.natural_concrete_section_language\",\"structure.list_minimum_items\",\"facts.visible_unit_fact_refs\",\"facts.trace_lexical_support\",\"links.section_placement\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:8cc7bc6bd0178c9010269053",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tversorgung vom Gerät und seiner Umgebung ab. Die TRGI beschreibt den fachlichen Rahmen für Gasinstallat"
+    },
+    {
+      "article_id": "article:8cc7bc6bd0178c9010269053",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ossen oder vergrößert werden. Auch selbst gebaute Zuluftwege sind kein sicherer Ersatz für eine überprüfte Lös"
+    },
+    {
+      "article_id": "article:8cc7bc6bd0178c9010269053",
+      "rule": "GERMAN_WORD_REPEAT_BEGINNING_RULE",
+      "message": "Zwei aufeinanderfolgende Sätze beginnen mit dem gleichen Adverb. Evtl. können Sie den Satz umformulieren, zum Beispiel, indem Sie ein Synonym nutzen.",
+      "excerpt": " kein sicherer Ersatz für eine überprüfte Lösung. Auch der verwandte Themenbereich Luftzufuhr bei Kaminb"
+    },
+    {
+      "article_id": "article:8cc7bc6bd0178c9010269053",
+      "rule": "DE_SUBJECT_VERB_AGREEMENT",
+      "message": "Bitte prüfen, ob hier \"ist\" stehen sollte.",
+      "excerpt": "rdacht auf austretendes Gas beziehungsweise Abgas sind kein Anlass für Selbstversuche. In solchen Situat"
+    },
+    {
+      "article_id": "article:8cc7bc6bd0178c9010269053",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Hilfe holen.\n\nFachliche Prüfung vorbereiten\n\nDie TRGI wird als DVGW-Arbeitsblatt G 600 bezeichnet. Für "
+    },
+    {
+      "article_id": "article:8cc7bc6bd0178c9010269053",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\nFachliche Prüfung vorbereiten\n\nDie TRGI wird als DVGW-Arbeitsblatt G 600 bezeichnet. Für die praktische Prüfung brau"
+    },
+    {
+      "article_id": "article:8cc7bc6bd0178c9010269053",
+      "rule": "DE_CASE",
+      "message": "Folgt dem Doppelpunkt weder ein Substantiv noch eine wörtliche Rede oder ein vollständiger Hauptsatz, schreibt man klein weiter.",
+      "excerpt": " auch der Bereich Verbrennungsluft & Raumlüftung: Häufige Fragen."
+    },
+    {
+      "article_id": "article:9015bb0bf50cef10d17e4db4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ter Luftzufuhr bei Kaminbetrieb.\n\nFeuerstätte und Schachttyp dokumentieren\n\nVerfügbare Einbauunterlagen bereit"
+    },
+    {
+      "article_id": "article:9015bb0bf50cef10d17e4db4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "r geeignet und fachlich bestätigt ist.\n\nGetrennte Zuluftführung erkennen\n\nBei konzentrischen Luft-Abgas-Systemen "
+    },
+    {
+      "article_id": "article:9015bb0bf50cef10d17e4db4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "vor dem Einkauf gestoppt werden.\n\nSchachtkonzept\n\nZuluftweg\n\nKernfrage\n\nAbgasschacht\n\nNicht automatisch\n\nSepa"
+    },
+    {
+      "article_id": "article:9015bb0bf50cef10d17e4db4",
+      "rule": "FEHLERHAFTES_KOMMA_ALLG",
+      "message": "Wenn es sich hier um keinen Haupt- und Nebensatz handelt, wird in der Regel kein Komma gesetzt.",
+      "excerpt": "gung im Raum zu stellen sind.\n\nNeue dichte Fenster, veränderte Türen und zusätzliche Abluftgeräte können für das"
+    },
+    {
+      "article_id": "article:9015bb0bf50cef10d17e4db4",
+      "rule": "DE_SUBJECT_VERB_AGREEMENT",
+      "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
+      "excerpt": " gewöhnlicher Schacht oder eine sichtbare Öffnung ist noch kein Nachweis. Bei offenen Kaminen muss zude"
+    },
+    {
+      "article_id": "article:9015bb0bf50cef10d17e4db4",
+      "rule": "DE_CASE",
+      "message": "Folgt dem Doppelpunkt weder ein Substantiv noch eine wörtliche Rede oder ein vollständiger Hauptsatz, schreibt man klein weiter.",
+      "excerpt": " auch der Bereich Verbrennungsluft & Raumlüftung: Häufige Fragen."
+    },
+    {
+      "article_id": "article:7a396cb2252411f95037f607",
+      "rule": "DE_CASE",
+      "message": "Folgt dem Doppelpunkt weder ein Substantiv noch eine wörtliche Rede oder ein vollständiger Hauptsatz, schreibt man klein weiter.",
+      "excerpt": " auch der Bereich Verbrennungsluft & Raumlüftung: Häufige Fragen."
+    },
+    {
+      "article_id": "article:7804430636c6d6382379c160",
+      "rule": "ER_LIES",
+      "message": "Meinten Sie \"ließ\" (Vergangenheitsform von 'lassen')?",
+      "excerpt": "htigt wird.\n\nHalte Hersteller und Modell fest und lies die vorhandene Bedienungsanleitung. Darin können "
+    },
+    {
+      "article_id": "article:7804430636c6d6382379c160",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erdmodell und Anleitung prüfen\n\nKüchenlüftung und Haubenart erfassen\n\nRaumänderungen dokumentieren\n\nVorgaben "
+    },
+    {
+      "article_id": "article:7804430636c6d6382379c160",
+      "rule": "DE_CASE",
+      "message": "Folgt dem Doppelpunkt weder ein Substantiv noch eine wörtliche Rede oder ein vollständiger Hauptsatz, schreibt man klein weiter.",
+      "excerpt": " auch der Bereich Verbrennungsluft & Raumlüftung: Häufige Fragen."
+    },
+    {
+      "article_id": "article:6e546a3e428d4bf70ca36923",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Ein Formblatt zur Verbrennungsluft nach TRGI 2018 soll Angaben zur Gasinstallation nachvollzie"
+    },
+    {
+      "article_id": "article:6e546a3e428d4bf70ca36923",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "riebs.\n\nFormblatt und Unterlagen vorbereiten\n\nDie TRGI beschreibt Regeln für die Planung und den Betrieb"
+    },
+    {
+      "article_id": "article:6e546a3e428d4bf70ca36923",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " sicher erkennbaren Merkmalen hervorgehen. In der TRGI werden unterschiedliche Gerätearten behandelt; ei"
+    },
+    {
+      "article_id": "article:6e546a3e428d4bf70ca36923",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": ", die nur anhand des Aussehens gewählt wurde. Die TRGI verwendet festgelegte Begriffe, deren Bedeutung i"
+    },
+    {
+      "article_id": "article:6e546a3e428d4bf70ca36923",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "entationshilfe und keine technische Freigabe. Die TRGI bleibt dabei der fachliche Rahmen der Gasinstalla"
+    },
+    {
+      "article_id": "article:6e546a3e428d4bf70ca36923",
+      "rule": "DE_CASE",
+      "message": "Folgt dem Doppelpunkt weder ein Substantiv noch eine wörtliche Rede oder ein vollständiger Hauptsatz, schreibt man klein weiter.",
+      "excerpt": " auch der Bereich Verbrennungsluft & Raumlüftung: Häufige Fragen."
+    },
+    {
+      "article_id": "article:f46ac9fd3ee55762a29f6604",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "m frühere Prüfunterlagen herangezogen werden. Ein außenluftführendes Rohr ist nicht isoliert zu beurteilen, sondern al"
+    },
+    {
+      "article_id": "article:f46ac9fd3ee55762a29f6604",
+      "rule": "DE_CASE",
+      "message": "Folgt dem Doppelpunkt weder ein Substantiv noch eine wörtliche Rede oder ein vollständiger Hauptsatz, schreibt man klein weiter.",
+      "excerpt": " auch der Bereich Verbrennungsluft & Raumlüftung: Häufige Fragen."
+    }
+  ],
   "publish_allowed": false
 }
