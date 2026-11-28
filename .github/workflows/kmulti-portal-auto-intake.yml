@@ -584,40 +584,74 @@ jobs:
                               'KMULTI_HOBBY_SOURCE_OWNER',existing_source_review,
                               'REVISED_AUTHOR_HTML_REQUIRES_ORIGINAL_SOURCE_OWNER_REBIND')
                           sys.exit(0)
-                      assert source_owner['original_source_audit_blob_sha']==blob_hash(Path('offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_ORIGINAL_SOURCE_AUDIT_20261121.json'))
-                      # Same original source owner, but bind its new paragraph
-                      # review to the CURRENT revised HTML. No research re-fetch.
-                      paragraph_review_file=Path('offline_writer_dev/hobby_trial')/(
-                          'HOBBY_3_FACT_REVIEW_20261121.json' if author==old_author
-                          else 'HOBBY_3_FACT_REVIEW_REVISED_20261126.json')
-                      if (not paragraph_review_file.is_file() or
-                          source_owner.get('original_paragraph_review_blob_sha')!=blob_hash(paragraph_review_file)):
-                          return_to_original_hobby_owner(
-                              'KMULTI_HOBBY_SOURCE_OWNER',existing_source_review,
-                              'ORIGINAL_PARAGRAPH_REVIEW_NOT_BOUND_TO_CURRENT_AUTHOR')
-                          sys.exit(0)
-                      paragraph_review=json.loads(paragraph_review_file.read_text(encoding='utf-8'))
-                      assert paragraph_review['research_complete'] is False
-                      assert paragraph_review['writer_allowed'] is False
-                      assert len(paragraph_review['articles'])==len(author['articles'])
-                      count=0
-                      for art,pr in zip(author['articles'],paragraph_review['articles']):
-                          paras=re.findall(r'<p(?:\s[^>]*)?>(.*?)</p>',art['html'],re.I|re.S)
-                          assert pr['article_id']==art['article_id'] and len(pr['paragraphs'])==len(paras)
-                          for pos,(p,evidence) in enumerate(zip(paras,pr['paragraphs']),1):
-                              plain=' '.join(re.sub(r'<[^>]*>','',p).split())
-                              assert evidence['paragraph_number']==pos and evidence['article_quote'] in plain
-                              if evidence['kind']=='SOURCE_CONTEXT_REVIEWED':
-                                  assert evidence['source_url'] in art['sources']
-                          count+=len(paras)
-                      assert source_owner['reviewed_article_count']==len(author['articles'])
-                      assert source_owner['reviewed_paragraph_count']==count and source_owner['reviewed_source_quote_count']==16
-                      assert source_owner['original_source_http_requests_this_review']==0
-                      assert source_owner['unresolved_semantic_findings_within_existing_evidence']==0
-                      assert source_owner['independent_human_review_claimed'] is False
-                      assert all(a['article_id']==p['article_id']==r['article_id'] and
-                                 p['article_html_sha256']==r['html_sha256']
-                                 for a,p,r in zip(author['articles'],lt['items'],source_owner['items']))
+                      # Old three-FAQ evidence belongs ONLY to the original historical batch.
+                      # New Hobby types use their own original source-owner receipt;
+                      # never bind unrelated FAQ evidence or make a second source decision.
+                      if current==existing:
+                          assert source_owner['original_source_audit_blob_sha']==blob_hash(Path('offline_writer_dev/hobby_trial/fixtures/KMULTI_REAL_ORIGINAL_SOURCE_AUDIT_20261121.json'))
+                          # Same original source owner, but bind its new paragraph
+                          # review to the CURRENT revised HTML. No research re-fetch.
+                          paragraph_review_file=Path('offline_writer_dev/hobby_trial')/(
+                              'HOBBY_3_FACT_REVIEW_20261121.json' if author==old_author
+                              else 'HOBBY_3_FACT_REVIEW_REVISED_20261126.json')
+                          if (not paragraph_review_file.is_file() or
+                              source_owner.get('original_paragraph_review_blob_sha')!=blob_hash(paragraph_review_file)):
+                              return_to_original_hobby_owner(
+                                  'KMULTI_HOBBY_SOURCE_OWNER',existing_source_review,
+                                  'ORIGINAL_PARAGRAPH_REVIEW_NOT_BOUND_TO_CURRENT_AUTHOR')
+                              sys.exit(0)
+                          paragraph_review=json.loads(paragraph_review_file.read_text(encoding='utf-8'))
+                          assert paragraph_review['research_complete'] is False
+                          assert paragraph_review['writer_allowed'] is False
+                          assert len(paragraph_review['articles'])==len(author['articles'])
+                          count=0
+                          for art,pr in zip(author['articles'],paragraph_review['articles']):
+                              paras=re.findall(r'<p(?:\s[^>]*)?>(.*?)</p>',art['html'],re.I|re.S)
+                              assert pr['article_id']==art['article_id'] and len(pr['paragraphs'])==len(paras)
+                              for pos,(p,evidence) in enumerate(zip(paras,pr['paragraphs']),1):
+                                  plain=' '.join(re.sub(r'<[^>]*>','',p).split())
+                                  assert evidence['paragraph_number']==pos and evidence['article_quote'] in plain
+                                  if evidence['kind']=='SOURCE_CONTEXT_REVIEWED':
+                                      assert evidence['source_url'] in art['sources']
+                              count+=len(paras)
+                          assert source_owner['reviewed_article_count']==len(author['articles'])
+                          assert source_owner['reviewed_paragraph_count']==count and source_owner['reviewed_source_quote_count']==16
+                          assert source_owner['original_source_http_requests_this_review']==0
+                          assert source_owner['unresolved_semantic_findings_within_existing_evidence']==0
+                          assert source_owner['independent_human_review_claimed'] is False
+                          assert all(a['article_id']==p['article_id']==r['article_id'] and
+                                     p['article_html_sha256']==r['html_sha256']
+                                     for a,p,r in zip(author['articles'],lt['items'],source_owner['items']))
+                      else:
+                          if (source_owner.get('reviewed_article_count')!=len(author['articles'])
+                              or not isinstance(source_owner.get('items'),list)
+                              or len(source_owner['items'])!=len(author['articles'])
+                              or source_owner.get('unresolved_semantic_findings_within_existing_evidence')!=0
+                              or source_owner.get('independent_human_review_claimed') is not False):
+                              return_to_original_hobby_owner(
+                                  'KMULTI_HOBBY_SOURCE_OWNER',existing_source_review,
+                                  'CURRENT_HOBBY_ORIGINAL_SOURCE_OWNER_PROOF_INCOMPLETE')
+                              sys.exit(0)
+                          for art,proof,source_item in zip(
+                                  author['articles'],lt['items'],source_owner['items']):
+                              if (source_item.get('article_id')!=art['article_id']
+                                  or source_item.get('original_plan_slot')!=art['original_five_fields']['plan_slot']
+                                  or source_item.get('html_sha256')!=hashlib.sha256(art['html'].encode('utf-8')).hexdigest()
+                                  or proof['article_id']!=art['article_id']
+                                  or proof['article_html_sha256']!=source_item['html_sha256']
+                                  or set(source_item.get('source_urls') or [])!=set(art['sources'])):
+                                  return_to_original_hobby_owner(
+                                      'KMULTI_HOBBY_SOURCE_OWNER',existing_source_review,
+                                      'CURRENT_HOBBY_ORIGINAL_SOURCE_OWNER_HTML_OR_SOURCES_MISMATCH')
+                                  sys.exit(0)
+                          # This is a source-owner submission, not a manufactured fact-pack PASS.
+                          # The existing single 121-rule owner still requires genuine proofs.
+                          count=source_owner.get('reviewed_paragraph_count',0)
+                          if not isinstance(count,int) or count<0:
+                              return_to_original_hobby_owner(
+                                  'KMULTI_HOBBY_SOURCE_OWNER',existing_source_review,
+                                  'CURRENT_HOBBY_ORIGINAL_SOURCE_PARAGRAPH_COUNT_INVALID')
+                              sys.exit(0)
                       status['semantic_research_approved']=True
                       status['source_owner_existing_review_bound']=True
                       status['source_freshness_not_rechecked']=True
