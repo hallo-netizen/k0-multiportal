@@ -514,8 +514,13 @@ jobs:
                         'quality_approved':False,'publish_allowed':False}
                   output=Path('kmulti_author_repairs')/(batch+'.json')
                   output.parent.mkdir(exist_ok=True)
-                  output.write_text(json.dumps(task,ensure_ascii=False,indent=2)+'\n',
-                                    encoding='utf-8')
+                  payload=json.dumps(task,ensure_ascii=False,indent=2)+'\n'
+                  output.write_text(payload,encoding='utf-8')
+                  # The SAME existing ChatGPT author queue receives the
+                  # original-owner repair task. No alternate writer/QA station.
+                  shared_author_job=Path('kmulti_author_jobs')/(batch+'.json')
+                  shared_author_job.parent.mkdir(exist_ok=True)
+                  shared_author_job.write_text(payload,encoding='utf-8')
                   result_file.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',
                                          encoding='utf-8')
                   Path('KMULTI_HOBBY_LIVE_STATUS.json').write_text(
@@ -805,10 +810,16 @@ jobs:
                                   } for x in diagnostics['items']],
                                   'independent_full_ppm_pass_claimed':False,
                                   'word_press_import_allowed':False}
+                      # Mirror the ONE original repair task to the shared
+                      # ChatGPT author queue without deciding content again.
+                      original_task_bytes=json.dumps(
+                          author_task,ensure_ascii=False,indent=2)+'\n'
                       Path('kmulti_author_repairs').mkdir(exist_ok=True)
                       Path('kmulti_author_repairs',batch+'.json').write_text(
-                          json.dumps(author_task,ensure_ascii=False,indent=2)+'\n',
-                          encoding='utf-8')
+                          original_task_bytes,encoding='utf-8')
+                      Path('kmulti_author_jobs').mkdir(exist_ok=True)
+                      Path('kmulti_author_jobs',batch+'.json').write_text(
+                          original_task_bytes,encoding='utf-8')
                   elif status.get('semantic_research_approved') is not True:
                       status['status']='LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER'
                       status['next_owner_receipt']=source_path
@@ -1075,7 +1086,8 @@ jobs:
             "kmulti_qa_evidence/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_qa_owner_repairs/${CURRENT_HOBBY_BATCH}-hobby-workflow.json" \
             "kmulti_qa_owner_repairs/${CURRENT_HOBBY_BATCH}-live-hobby-quality.json" \
-            "kmulti_author_repairs/${CURRENT_HOBBY_BATCH}.json"; do
+            "kmulti_author_repairs/${CURRENT_HOBBY_BATCH}.json" \
+            "kmulti_author_jobs/${CURRENT_HOBBY_BATCH}.json"; do
             if [ -f "$original_path" ]; then git add -- "$original_path"; fi
           done
           if ! git diff --cached --quiet; then
