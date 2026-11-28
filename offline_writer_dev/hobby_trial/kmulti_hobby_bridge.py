@@ -16,8 +16,6 @@ ORIGINAL_ITEMS = ("title", "target_keyword", "category", "article_type", "plan_s
 BATCH_KEYS = {"contract", "status", "item_count", "publish_allowed", "content_or_format_payload_present", "items", "batch_sha256"}
 TRIAL_CONTRACT = "KMULTI_HOBBY_INDEPENDENT_TRIAL_V1"
 WRITER_CONTRACT = "KMULTI_HOBBY_AUTHOR_DRAFT_V1"
-HOST = "www.hobby-depot.de"
-ARTICLE_TYPES = {"FAQ": "HOBBY_FAQ"}  # only proven three current trial items; no generic fallback
 ALLOWED_DOMAIN_ENDINGS = ("dsb.de", "dfbv.de", "bssb.de", "bsc-heidelberg.de", "bsv-erlangen.de", "bsc-karlsruhe.de", "tsv-jahn-freising.de")
 
 class KMultiBlocked(ValueError):
@@ -38,7 +36,7 @@ def exact_object(v, names, code):
         fail(code)
 
 
-def open_package(package):
+def _original_hobby_route(package):
     """Use the ONE existing K-Multi portal/type decision for all Hobby articles.
 
     Never choose a type again or invoke K0/another portal's rules.
@@ -65,8 +63,14 @@ def open_package(package):
     batch, receipt = package["k0_intake"], package["word_press_order_receipt"]
     if len(original_route["items"]) != len(batch["items"]):
         fail("ORIGINAL_KMULTI_PORTAL_ARTICLE_COUNT_MISMATCH")
-    return batch, receipt
+    return batch, receipt, original_route
 
+
+
+def open_package(package):
+    """Preserve original two-value interface for existing QA and output owners."""
+    batch, receipt, _ = _original_hobby_route(package)
+    return batch, receipt
 
 
 def verify_own_rulebook(path):
@@ -86,13 +90,13 @@ def verify_own_rulebook(path):
 
 
 def prepare(package, *, rulebook_path=None):
-    batch, receipt = open_package(package)
+    batch, receipt, original_route = _original_hobby_route(package)
     own_book=verify_own_rulebook(rulebook_path) if rulebook_path else None
     items=[]
-    for row, signed in zip(batch["items"], receipt["items"]):
+    for row, signed, routed in zip(batch["items"], receipt["items"], original_route["items"]):
         items.append({"article_id":signed["article_id"],"original_five_fields":dict(row),
              "existing_search_intent":signed.get("search_intent", ""),
-             "portal_id":"hobby_depot","own_rulebook":"HOBBY_FAQ",
+             "portal_id":"hobby_depot","own_rulebook":routed["article_type_id"],
              "research_status":"SOURCES_NOT_YET_AUTHORIZED","writer_status":"WAITING_FOR_VERIFIED_FACTS"})
     return {"contract":TRIAL_CONTRACT,"status":"KMULTI_RESEARCH_FIRST_OFFLINE_TEST_ONLY",
       "source_batch_sha256":batch["batch_sha256"],"portal_id":"hobby_depot","publish_allowed":False,
