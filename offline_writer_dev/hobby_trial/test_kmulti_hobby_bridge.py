@@ -53,7 +53,7 @@ class OriginalIntakeTests(unittest.TestCase):
         self.assertEqual([x['metadata_binding'] for x in receipt['items']],batch['items'])
         # Reject another portal even if its original WordPress receipt is valid.
         from kmulti_portal_entry import stable_sha
-        other=copy.deepcopy(original)
+        other=copy.deepcopy(self.p)  # FAQ is also a real permitted Hab type
         other['word_press_order_receipt']['site_host']='www.hab-und-bewahr.de'
         other['word_press_order_receipt']['manifest_sha256']=stable_sha({
             key:value for key,value in other['word_press_order_receipt'].items()
