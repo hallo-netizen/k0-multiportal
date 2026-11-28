@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "85d72d6af4d20f8aced7c2c415f8c4e9ed930f07642bb631dca2db77c0d3b169",
   "original_article_ids": [
     "article:b4a4d868f136d64a38fdf5fa",
@@ -11,8 +12,80 @@
     "article:b2b77c04f96f52bc93e97708",
     "article:701288997e28a790eb18eef5"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:b4a4d868f136d64a38fdf5fa\",\"findings\":[{\"evidence\":{\"counts\":[131,107,97,118,134]},\"rule_id\":\"words.section_range\"}],\"plan_slot\":\"463fa7fcc2e32810b66b19a667dfab807fa6436fdc52e1adf8dbe93edb1e2274\",\"rule_ids\":[\"words.section_range\"]},{\"article_id\":\"article:e7b207364c455454b8374b09\",\"findings\":[{\"evidence\":{\"sentences\":3,\"words\":30},\"rule_id\":\"table.post_summary_policy\"},{\"evidence\":{\"max\":900,\"min\":750,\"total\":936},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"87cf927d7ac9bc8d0b664dbbd7baf5f6f324c565895653f3882922d750bcfb2c\",\"rule_ids\":[\"table.post_summary_policy\",\"words.hard_total_range\"]},{\"article_id\":\"article:805140d6f5a503621f4eb843\",\"findings\":[{\"evidence\":{\"sentences\":3,\"words\":34},\"rule_id\":\"table.post_summary_policy\"},{\"evidence\":{\"max\":900,\"min\":750,\"total\":926},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"e132804cc8d98c19168e1ff8a21a32f0995b5e7ff54be0710b0ab8b1c25258a1\",\"rule_ids\":[\"table.post_summary_policy\",\"words.hard_total_range\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:b4a4d868f136d64a38fdf5fa",
+      "rule": "DU_WUENSCHT",
+      "message": "Meinten Sie \"vermischst\"?",
+      "excerpt": "Zusatzschutz mit einem umfassenderen Tarif. Sonst vermischt du zwei verschiedene Leistungen und erhältst kein"
+    },
+    {
+      "article_id": "article:b4a4d868f136d64a38fdf5fa",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tisch alle\n\nBaustein kontrollieren\n\nSelbstbehalt\n\nTarifabhängig\n\nGesondert prüfen\n\nPreis\n\nGrundbeitrag vergleiche"
+    },
+    {
+      "article_id": "article:e05736137cd87336e05bca7f",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": " smarte Funkklingel ist ein vernetztes Gerät. Die Polizeiliche Kriminalprävention empfiehlt dafür eigene sichere"
+    },
+    {
+      "article_id": "article:e7b207364c455454b8374b09",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "m Heimnetz. Bei smarten Komponenten empfiehlt die Polizeiliche Kriminalprävention sichere Passwörter und eine re"
+    },
+    {
+      "article_id": "article:805140d6f5a503621f4eb843",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "- sowie Spracheinstellungen überprüft werden. Die Polizeiliche Kriminalprävention empfiehlt außerdem verschlüsse"
+    },
+    {
+      "article_id": "article:805140d6f5a503621f4eb843",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ichst großer Entfernung ist nicht automatisch die datenschutzfreundlichste oder sinnvollste Lösung.\n\nWelche Sprechanlage eig"
+    },
+    {
+      "article_id": "article:e828781eca6222400740c69f",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "Zugangsdaten und ein geschützter App-Zugriff. Die Polizeiliche Kriminalprävention empfiehlt individuelle Passwör"
+    },
+    {
+      "article_id": "article:e828781eca6222400740c69f",
+      "rule": "DE_AGREEMENT",
+      "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+      "excerpt": " und Benachrichtigungen. Informationen zur Pflege einer Video Türsprechanlage ergänzen die Auswahl. Eine gute Kaufentscheidung "
+    },
+    {
+      "article_id": "article:b2b77c04f96f52bc93e97708",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "hützen\n\nBei vernetzten Außenkameras empfiehlt die Polizeiliche Kriminalprävention sichere individuelle Passwörte"
+    },
+    {
+      "article_id": "article:b2b77c04f96f52bc93e97708",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": " allein reicht als Entscheidung nicht aus.\n\nPlane außerdem sichere Zugänge und einen datenschutzgerechten Bl"
+    },
+    {
+      "article_id": "article:701288997e28a790eb18eef5",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "emeinen Herstellerbeschreibung auf die technische Nachrüstbarkeit zu schließen.\n\nBedarf am eigenen Eingang festhalt"
+    },
+    {
+      "article_id": "article:701288997e28a790eb18eef5",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "ützten Zugriff. Bei smarten Geräten empfiehlt die Polizeiliche Kriminalprävention die Kontrolle der Kamera- und "
+    }
+  ],
   "publish_allowed": false
 }
