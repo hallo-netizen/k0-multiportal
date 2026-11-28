@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "53c88aabc99f9dbb6054e7a570ca40de138b5e8b4f74bd9f870fa4e99cbee751",
   "original_article_ids": [
     "article:9a2745b9d553c46c4bea7555",
@@ -10,8 +11,206 @@
     "article:f43df8913cb7db565d4bb2de",
     "article:d760975ad8e14abdeaf0ba09"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:f43df8913cb7db565d4bb2de\",\"findings\":[{\"evidence\":{\"prose_units\":17,\"untraced_unit_samples\":[\"Auch die Versorgung verlangt Planung. Akkus müssen geladen, Batterien geleg\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"}],\"plan_slot\":\"30bfb8102b998e106158e1fa7465a55ece1d33a4bf35e3ce32578c645cbdbf73\",\"rule_ids\":[\"facts.visible_unit_fact_refs\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:9a2745b9d553c46c4bea7555",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Versicherung nötig ist, hängt von der vorhandenen Hausratdeckung, der Nutzung und den Bedingungen eines neuen Vert"
+    },
+    {
+      "article_id": "article:9a2745b9d553c46c4bea7555",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "or einem neuen Geräteschutz zuerst die vorhandene Hausratdeckung prüfen.\n\nWelche Kamera soll versichert werden?\n\nE"
+    },
+    {
+      "article_id": "article:9a2745b9d553c46c4bea7555",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "men der Versicherungen. Ein Gerät kann unter eine Hausratpolice fallen, ohne dass jeder denkbare Schaden versiche"
+    },
+    {
+      "article_id": "article:9555fc2e2f52ecfb8092f3d6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erdient Aufmerksamkeit. Entscheide, ob eine kurze Liveansicht genügt oder ob wirklich Aufzeichnungen gebraucht "
+    },
+    {
+      "article_id": "article:765bc19a41bf66feb88c50ee",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "und Nachbargrundstücke dürfen nicht ohne Weiteres mitüberwacht werden. Je nach Gebäude kann ein etwas engerer Bl"
+    },
+    {
+      "article_id": "article:f43df8913cb7db565d4bb2de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en\n\nAufwand vergleichen\n\nWartung berücksichtigen\n\nLiveansicht und Aufnahme unterscheiden\n\nEine reine Liveansich"
+    },
+    {
+      "article_id": "article:f43df8913cb7db565d4bb2de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "iveansicht und Aufnahme unterscheiden\n\nEine reine Liveansicht kann ausreichen, wenn du vor dem Öffnen der Tür e"
+    },
+    {
+      "article_id": "article:f43df8913cb7db565d4bb2de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "und die rechtlichen Grenzen geprüft sind.\n\nPunkt\n\nLiveansicht\n\nAufzeichnung\n\nNutzung\n\nBesucher sehen\n\nBilder sp"
+    },
+    {
+      "article_id": "article:f43df8913cb7db565d4bb2de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "he Gehwege betroffen sein. Die Tabelle trennt die Liveansicht von gespeicherten Bildern.\n\nMontage und Bedienung"
+    },
+    {
+      "article_id": "article:f43df8913cb7db565d4bb2de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "läre solche Fragen vor einem Umbau. Eine einfache Liveansicht ist manchmal die praktischere Wahl als ein umfang"
+    },
+    {
+      "article_id": "article:f43df8913cb7db565d4bb2de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rgung und sichere Zugriffsrechte. Wenn eine kurze Liveansicht genügt, muss nicht jede technische Aufzeichnungsf"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " unterschiedliche Anschlüsse versorgt werden. Bei PoE erhalten geeignete Geräte Daten und Strom über ei"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bild, Gesprächsqualität, Montage und Datenschutz. PoE ist deshalb kein eigenständiges Qualitätsmerkmal."
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rklingel ihre Aufgaben zuverlässig erfüllt.\n\nEine PoE-Klingel benötigt eine passende Leitung und eine geeignete"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ung und eine geeignete Stromquelle.\n\nKlingeln mit PoE einordnen\n\nPower over Ethernet kann ein geeignete"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "cht gebraucht. Dafür muss die Videoklingel selbst PoE unterstützen und das Netzwerk die passende Energi"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ine geeignete Netzwerkleitung vorhanden ist, kann PoE praktisch sein. Ohne solche Leitung gehört der no"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "g gehört der notwendige Einbau zum Vergleich. Ein PoE-Anschluss ist nur dann nützlich, wenn die Klingel den verwe"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "hen Angaben der tatsächlich ausgewählten Geräte.\n\nPoE umfasst unterschiedliche Varianten. Passive Lösun"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "enfalls zuverlässig versorgt werden muss.\n\nPunkt\n\nPoE\n\nAndere Versorgung\n\nStrom\n\nNetzwerkkabel\n\nAkku od"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en möglich\n\nBild\n\nGeräteabhängig\n\nGeräteabhängig\n\nPoE kann bei einer Türklingel Daten und elektrische E"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "here Hinweise zum Netzwerkaufbau findest du unter PoE-Netzwerk für Kameras und Sensoren richtig planen. Prüfe di"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tät und Privatsphäre klären\n\nPrüfe die Angaben zu PoE-Standard, benötigter Leistung, Anschluss und passenden Sys"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "g, Anschluss und passenden Systemkomponenten. Ein PoE-Switch oder Injektor muss für das konkrete Modell geeign"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "gung per Akku oder Netzwerkkabel erfolgt. Passive PoE-Varianten sind kein Ersatz für eine nachgewiesene Kompatibi"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ander. Ist eine geeignete Leitung vorhanden, kann PoE Ladeaufwand sparen. Muss das Kabel erst durch meh"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "FRAGEZEICHEN_STATT_PUNKT",
+      "message": "Falls es sich um eine Frage handelt, sollte sie mit einem Fragezeichen enden.",
+      "excerpt": "ete Leitung vorhanden, kann PoE Ladeaufwand sparen. Muss das Kabel erst durch mehrere Wände verlegt w"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "und deinen technischen Möglichkeiten passen. Eine PoE-Videoklingel benötigt eine passende Leitung für Daten und Ener"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "KOMMA_INFINITIVGRUPPEN",
+      "message": "Wenn es sich hier um eine Infinitivgruppe ('zu' + Grundform) handelt, muss in der Regel ein Komma gesetzt werden.",
+      "excerpt": "üfe die Dokumentation des konkreten Klingelmodells statt allgemeine Angaben aus Werbetexten zu übernehmen."
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": ", Privatsphäre und spätere Wartung gleichermaßen. PoE allein entscheidet nicht über die Qualität des Ge"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " allein den Preis der Klingel betrachten.\n\nFazit\n\nPoE kann bei einer Videoklingel Daten und Strom über "
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "inem technischen Kürzel. Auch eine kabelgebundene PoE-Videoklingel muss fremde Wege und Nachbarbereiche beim Kamerab"
+    },
+    {
+      "article_id": "article:d760975ad8e14abdeaf0ba09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Informationen\n\nWeitere Hinweise findest du unter PoE-Netzwerk für Kameras und Sensoren richtig planen."
+    }
+  ],
   "publish_allowed": false
 }
