@@ -923,6 +923,11 @@ jobs:
                           existing_author_task=dict(author_task,
                               owner='KMULTI_HOBBY_AUTHOR',
                               status='WAITING_ORIGINAL_CHAT_AUTHOR_REVISION',
+                              # Send the ONE complete original QA report to
+                              # the ChatGPT author. Other original owners keep
+                              # their independent source and integrity proofs.
+                              full_original_qa_failure_groups=repair['groups'],
+                              missing_original_qa_owner_groups=repair['pending_quality_owner_groups'],
                               actual_qa_owner_failure_groups=author_groups,
                               next_submission_same_existing_file=author_path)
                           Path('kmulti_author_jobs').mkdir(exist_ok=True)
