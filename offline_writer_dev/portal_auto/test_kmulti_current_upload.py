@@ -94,7 +94,7 @@ class CurrentUploadProofTests(unittest.TestCase):
         (self.root/"kmulti_source_semantic_reviews").mkdir()
         target=self.root/"kmulti_source_semantic_reviews"/(batch+".json")
         target.write_bytes(review.read_bytes())
-        changed="kmulti_source_semantic_reviews/"+batch+".json\\n"
+        changed="kmulti_source_semantic_reviews/"+batch+".json\n"
         class GitResult:
             returncode=0
             stdout=changed

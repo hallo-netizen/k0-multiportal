@@ -97,6 +97,7 @@ def select_author_submission_original(before, after, repo_root):
         if (author_obj.get("source_batch_sha256") != source_hash
                 or author_obj.get("publish_allowed") is not False
                 or source_obj.get("source_batch_sha256") != source_hash
+                or source_obj.get("original_portal_id") not in SOURCE_REVIEW_CONTRACTS
                 or source_obj.get("contract") != SOURCE_REVIEW_CONTRACTS.get(
                     source_obj.get("original_portal_id"))):
             raise UploadBlocked("CURRENT_AUTHOR_SOURCE_PAIR_IDENTITY_INVALID")
@@ -142,8 +143,9 @@ def select_author_submission_original(before, after, repo_root):
     elif owner_kind == "kmulti_source_semantic_reviews":
         # Original K-Multi SOURCE owner review for Hab or Hobby, unchanged
         # identity and original QA responsibility; never run K0 here.
-        if (draft.get("contract") != SOURCE_REVIEW_CONTRACTS.get(
-                draft.get("original_portal_id"))
+        if (draft.get("original_portal_id") not in SOURCE_REVIEW_CONTRACTS
+                or draft.get("contract") != SOURCE_REVIEW_CONTRACTS.get(
+                    draft.get("original_portal_id"))
                 or draft.get("source_batch_sha256") != source_hash
                 or draft.get("publish_allowed") is not False
                 or not isinstance(draft.get("items"),list)
