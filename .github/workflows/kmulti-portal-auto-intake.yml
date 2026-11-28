@@ -414,6 +414,13 @@ jobs:
             PPM679_Storage::ensure_schema();
             $row=$a["original_five_fields"];$original_html=$a["html"];
             $plan=$a["production_plan_item"];
+            // The original validator is the authority for the canonical
+            // binding hash, just as for its section-requirements hash.
+            // Recompute from exactly the original source/WordPress links.
+            $quality_hash_from_original_engine=PPM679_Diagnostic::stable_hash(
+                $plan["quality_binding"]);
+            $quality_hash_source_input=$plan["quality_binding_hash"];
+            $plan["quality_binding_hash"]=$quality_hash_from_original_engine;
             $req=$plan["section_requirements"];
             $req_hash=PPM679_Diagnostic::stable_hash($req);
             $plan["section_requirements_hash"]=$req_hash;
@@ -461,6 +468,10 @@ jobs:
               "original_hobby_rulebook_id"=>$req["original_hobby_rulebook_id"],
               "original_hobby_type_rule_ids"=>$req["original_specific_rule_ids"],
               "ppm_contract"=>"SECTION_REQUIREMENTS_V1",
+              "original_ppm679_quality_hash_input"=>$quality_hash_source_input,
+              "original_ppm679_quality_hash_engine"=>$quality_hash_from_original_engine,
+              "original_ppm679_quality_hash_identical"=>
+                  ($quality_hash_source_input===$quality_hash_from_original_engine),
               "original_ppm679_response"=>$res,"status"=>(!empty($res["ok"])?"PASS":"BLOCKED")];
           }
           echo json_encode(["contract"=>"KMULTI_ORIGINAL_PPM679_REAL_ARTICLE_DIAGNOSTIC_V1",
