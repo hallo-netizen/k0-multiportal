@@ -1,0 +1,339 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "d8bc4fb7f96b7c39e68f3dc39ebba4b95d0c0f568481863fc539925c480a9d07",
+  "item_count": 6,
+  "total_claims": 24,
+  "distinct_official_sources": 7,
+  "sources": {
+    "https://de.wikipedia.org/wiki/Technische_Regel_f%C3%BCr_Gasinstallationen": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "8284421b8875feeeac9eba4d6059f67a63ac3affcc601616280c399b09d64862",
+      "matched_claim_count": 6
+    },
+    "https://de.wikipedia.org/wiki/Gasinstallation": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "474c14da0e978e26d3b82b07b4548af8e2e82c933e8c593e8b8d9243dfdcb711",
+      "matched_claim_count": 4
+    },
+    "https://de.wikipedia.org/wiki/Luft-Abgas-System": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "89878c16751ff73071b0ec0c7948340bf5f96e261c1dc601e5e6d57619a48cac",
+      "matched_claim_count": 7
+    },
+    "https://de.wikipedia.org/wiki/Kamin": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "fdc2f6199a80592db1d52499184f59b42a5bfc0719126a9c1e942ace240817c5",
+      "matched_claim_count": 2
+    },
+    "https://de.wikipedia.org/wiki/%C3%96lheizung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "7d9f004e2c8f0d6f60f14d4f1fe02e6dbe998c2008195146efb095c880505099",
+      "matched_claim_count": 2
+    },
+    "https://de.wikipedia.org/wiki/Gasherd": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "ea3dab9ae569aae8bb663f123cd1c1196ec92b056262ed4abaa849fc1a48dc59",
+      "matched_claim_count": 2
+    },
+    "https://de.wikipedia.org/wiki/Ofen": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "df94b39e9f05321010d70778a3cc788384df93f993cdf3815ba2c6805b632698",
+      "matched_claim_count": 1
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:8cc7bc6bd0178c9010269053",
+      "original_five_fields": {
+        "title": "Verbrennungsluft für Gasgeräte nach TRGI 2018 prüfen",
+        "target_keyword": "trgi 2018 verbrennungsluft",
+        "category": "r3-verbrennungsluft-bei-gasgeraeten-27841cdd",
+        "article_type": "Beratung",
+        "plan_slot": "3d0e47a4e4ce8d2c468cf733fa0b42f4d8d3a6d8b0a7906c0f6b1da81fabbd9d"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "20ab10b28269856f",
+          "statement": "Die TRGI wird als DVGW-Arbeitsblatt G 600 bezeichnet.",
+          "source_url": "https://de.wikipedia.org/wiki/Technische_Regel_f%C3%BCr_Gasinstallationen",
+          "evidence_text": "DVGW-Arbeitsblatt G 600",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8284421b8875feeeac9eba4d6059f67a63ac3affcc601616280c399b09d64862"
+        },
+        {
+          "fact_id": "f4bd1fffa8c7b45a",
+          "statement": "Zur Gasinstallation gehört die gesicherte Verbrennungsluftversorgung.",
+          "source_url": "https://de.wikipedia.org/wiki/Gasinstallation",
+          "evidence_text": "Sicherstellung der Verbrennungsluftversorgung der Gasgeräte",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "474c14da0e978e26d3b82b07b4548af8e2e82c933e8c593e8b8d9243dfdcb711"
+        },
+        {
+          "fact_id": "4c5d70f8663ebce2",
+          "statement": "Gasgeräte Art B entnehmen die Verbrennungsluft dem Aufstellraum.",
+          "source_url": "https://de.wikipedia.org/wiki/Technische_Regel_f%C3%BCr_Gasinstallationen",
+          "evidence_text": "raumluftabhängiger Brennkammer",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8284421b8875feeeac9eba4d6059f67a63ac3affcc601616280c399b09d64862"
+        },
+        {
+          "fact_id": "29b36ca04802df3d",
+          "statement": "Gasgeräte Art C haben eine raumluftunabhängige Brennkammer.",
+          "source_url": "https://de.wikipedia.org/wiki/Technische_Regel_f%C3%BCr_Gasinstallationen",
+          "evidence_text": "raumluftunabhängiger Brennkammer",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8284421b8875feeeac9eba4d6059f67a63ac3affcc601616280c399b09d64862"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:9015bb0bf50cef10d17e4db4",
+      "original_five_fields": {
+        "title": "Verbrennungsluftzufuhr über den Schornstein beurteilen",
+        "target_keyword": "verbrennungsluft über schornstein",
+        "category": "r3-luftzufuhr-bei-kaminbetrieb-62efa87d",
+        "article_type": "Beratung",
+        "plan_slot": "ec492f5fde3cf065e561ad03a4b14c3ec11bbe37cce5c11500bc9e43ad343775"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "dd78b9e99c2ffd34",
+          "statement": "Ein Luft-Abgas-System trennt Abgasführung und Zuluft gasdicht.",
+          "source_url": "https://de.wikipedia.org/wiki/Luft-Abgas-System",
+          "evidence_text": "zwei flächig verbundene, aber gasdicht voneinander abgetrennte Leitungen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "89878c16751ff73071b0ec0c7948340bf5f96e261c1dc601e5e6d57619a48cac"
+        },
+        {
+          "fact_id": "1fdd66409361b0f8",
+          "statement": "Ein Luft-Abgas-System kann Frischluft im verbleibenden Schachtquerschnitt führen.",
+          "source_url": "https://de.wikipedia.org/wiki/Luft-Abgas-System",
+          "evidence_text": "durch den verbleibenden Querschnitt des Schachtes",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "89878c16751ff73071b0ec0c7948340bf5f96e261c1dc601e5e6d57619a48cac"
+        },
+        {
+          "fact_id": "e5794267779b2b90",
+          "statement": "Bei konzentrischen Luft-Abgas-Systemen fließt Zuluft außen.",
+          "source_url": "https://de.wikipedia.org/wiki/Luft-Abgas-System",
+          "evidence_text": "die Zuluft im äußeren Rohr geleitet werden",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "89878c16751ff73071b0ec0c7948340bf5f96e261c1dc601e5e6d57619a48cac"
+        },
+        {
+          "fact_id": "79273642600422d9",
+          "statement": "Offene Kamine brauchen nachströmende Verbrennungsluft im Aufstellraum.",
+          "source_url": "https://de.wikipedia.org/wiki/Kamin",
+          "evidence_text": "dass ausreichend Verbrennungsluft und Nebenluft in den Aufstellraum nachströmen kann",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "fdc2f6199a80592db1d52499184f59b42a5bfc0719126a9c1e942ace240817c5"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:7a396cb2252411f95037f607",
+      "original_five_fields": {
+        "title": "Verbrennungsluftbedarf bei Ölkesseln einschätzen",
+        "target_keyword": "verbrennungsluft ölkessel",
+        "category": "c23-verbrennungsluft-und-lueftung-fachgerecht-planen-f0581f8afe",
+        "article_type": "Beratung",
+        "plan_slot": "a4179b065ec8c6cbdd20c2e01cd0251b656860d3d9430ffb75c39a857bdcbb04"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "1b01f2f7b9d9a395",
+          "statement": "Historisch wurde bei manchen Ölkesseln die raumluftabhängige Betriebsweise beibehalten.",
+          "source_url": "https://de.wikipedia.org/wiki/Luft-Abgas-System",
+          "evidence_text": "Bei Wechsel auf Zentralheizung mit einem Ölkessel",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "89878c16751ff73071b0ec0c7948340bf5f96e261c1dc601e5e6d57619a48cac"
+        },
+        {
+          "fact_id": "c462e1bf50827a08",
+          "statement": "Viele Ölbrenner arbeiten mit einem Gebläse zur Unterstützung der Verbrennung.",
+          "source_url": "https://de.wikipedia.org/wiki/%C3%96lheizung",
+          "evidence_text": "unter Zuhilfenahme eines Gebläses",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "7d9f004e2c8f0d6f60f14d4f1fe02e6dbe998c2008195146efb095c880505099"
+        },
+        {
+          "fact_id": "22b3205e5e73b9cf",
+          "statement": "Im Ölbrenner wird ein Öl-Luft-Gemisch entzündet.",
+          "source_url": "https://de.wikipedia.org/wiki/%C3%96lheizung",
+          "evidence_text": "Öl-Luft-Gemisch (der Ölnebel)",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "7d9f004e2c8f0d6f60f14d4f1fe02e6dbe998c2008195146efb095c880505099"
+        },
+        {
+          "fact_id": "aa3104b9566ad77f",
+          "statement": "Auch bei Ölkesseln ist eine ausreichende Frischluftzufuhr nötig.",
+          "source_url": "https://de.wikipedia.org/wiki/Luft-Abgas-System",
+          "evidence_text": "Bei jeder Verbrennung im Haus muss die benötigte Menge an Frischluft",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "89878c16751ff73071b0ec0c7948340bf5f96e261c1dc601e5e6d57619a48cac"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:7804430636c6d6382379c160",
+      "original_five_fields": {
+        "title": "Verbrennungsluft beim Gasherd sicherstellen",
+        "target_keyword": "gasherd verbrennungsluft",
+        "category": "r3-verbrennungsluft-bei-gasgeraeten-27841cdd",
+        "article_type": "Beratung",
+        "plan_slot": "3aa92471674ac7888241db8b929270106984ee55f7aa3c1a88acef8fb4255c08"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "7d8c7007dce9a1d6",
+          "statement": "Gasherde werden als Gasgeräte Art A ohne Abgasanlage eingeordnet.",
+          "source_url": "https://de.wikipedia.org/wiki/Technische_Regel_f%C3%BCr_Gasinstallationen",
+          "evidence_text": "Gasgerätetyp A: ohne Abgasanlage",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8284421b8875feeeac9eba4d6059f67a63ac3affcc601616280c399b09d64862"
+        },
+        {
+          "fact_id": "febdb5ae83733a06",
+          "statement": "Ein Gasherd dient zum Kochen und wird mit Gas betrieben.",
+          "source_url": "https://de.wikipedia.org/wiki/Gasherd",
+          "evidence_text": "Gasherd ist ein Küchenherd",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "ea3dab9ae569aae8bb663f123cd1c1196ec92b056262ed4abaa849fc1a48dc59"
+        },
+        {
+          "fact_id": "75554017c97e6b3a",
+          "statement": "Beim Gasherd entstehende Verbrennungsprodukte müssen durch Lüftung abgeführt werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Gasherd",
+          "evidence_text": "durch Lüften abgeführt werden müssen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "ea3dab9ae569aae8bb663f123cd1c1196ec92b056262ed4abaa849fc1a48dc59"
+        },
+        {
+          "fact_id": "938bb92744c9800e",
+          "statement": "Die Gasinstallation berücksichtigt die Verbrennungsluftversorgung.",
+          "source_url": "https://de.wikipedia.org/wiki/Gasinstallation",
+          "evidence_text": "die Verbrennungsluftversorgung und gegebenenfalls vorhandene Abgasanlagen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "474c14da0e978e26d3b82b07b4548af8e2e82c933e8c593e8b8d9243dfdcb711"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:6e546a3e428d4bf70ca36923",
+      "original_five_fields": {
+        "title": "Formblatt zur Verbrennungsluft nach TRGI 2018 nutzen",
+        "target_keyword": "formblatt verbrennungsluft trgi 2018",
+        "category": "r3-verbrennungsluft-bei-gasgeraeten-27841cdd",
+        "article_type": "Anleitung",
+        "plan_slot": "01f06c89af08ce4bec9c570ee00aa5c0be00ce3302e148030afdf7e716f6359b"
+      },
+      "portal_rulebook_id_after_research": "HAB_ANLEITUNG",
+      "fact_rows": [
+        {
+          "fact_id": "4bdae2f1f39719f4",
+          "statement": "Die TRGI gibt Regeln für Planung und Betrieb von Gasanlagen vor.",
+          "source_url": "https://de.wikipedia.org/wiki/Technische_Regel_f%C3%BCr_Gasinstallationen",
+          "evidence_text": "Die TRGI regelt, wie Gasanlagen geplant",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8284421b8875feeeac9eba4d6059f67a63ac3affcc601616280c399b09d64862"
+        },
+        {
+          "fact_id": "bfa0fbd415b19bdd",
+          "statement": "Die TRGI 2018 verwendet definierte Fachbegriffe für Gasinstallationen.",
+          "source_url": "https://de.wikipedia.org/wiki/Gasinstallation",
+          "evidence_text": "Die TRGI 2018 verwendet den Begriff Einzelzuleitung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "474c14da0e978e26d3b82b07b4548af8e2e82c933e8c593e8b8d9243dfdcb711"
+        },
+        {
+          "fact_id": "c9d2c7cb6be328c6",
+          "statement": "Vor einem Verbrennungsluftnachweis muss die Geräteart fachlich geklärt werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Technische_Regel_f%C3%BCr_Gasinstallationen",
+          "evidence_text": "Gasgerätetyp B: mit Abgasanlage",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8284421b8875feeeac9eba4d6059f67a63ac3affcc601616280c399b09d64862"
+        },
+        {
+          "fact_id": "771be7a197c6c47e",
+          "statement": "Die Sicherstellung der Verbrennungsluftversorgung gehört zur Gasinstallation.",
+          "source_url": "https://de.wikipedia.org/wiki/Gasinstallation",
+          "evidence_text": "Sicherstellung der Verbrennungsluftversorgung der Gasgeräte",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "474c14da0e978e26d3b82b07b4548af8e2e82c933e8c593e8b8d9243dfdcb711"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:f46ac9fd3ee55762a29f6604",
+      "original_five_fields": {
+        "title": "Rohr für externe Verbrennungsluft bei Kaminöfen auswählen",
+        "target_keyword": "rohr für externe verbrennungsluft",
+        "category": "r3-luftzufuhr-bei-kaminbetrieb-62efa87d",
+        "article_type": "Beratung",
+        "plan_slot": "bddc116fda03880b418a9cb6bde4cdc5322c99b63f04095ce0c260d25a503adc"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "52d74ad734ed477a",
+          "statement": "Bei geeigneten Feuerstätten kann Verbrennungsluft über Leitungen kommen.",
+          "source_url": "https://de.wikipedia.org/wiki/Ofen",
+          "evidence_text": "Verbrennungsluft über Leitungen oder Schächte zugeführt wird",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "df94b39e9f05321010d70778a3cc788384df93f993cdf3815ba2c6805b632698"
+        },
+        {
+          "fact_id": "b2bf7d690a5a3add",
+          "statement": "Bei Luft-Abgas-Systemen können Rohrsysteme Frischluft getrennt führen.",
+          "source_url": "https://de.wikipedia.org/wiki/Luft-Abgas-System",
+          "evidence_text": "die Zuluft im äußeren Rohr geleitet werden",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "89878c16751ff73071b0ec0c7948340bf5f96e261c1dc601e5e6d57619a48cac"
+        },
+        {
+          "fact_id": "60ea946fa8acbea1",
+          "statement": "Ein getrennter Luftschacht kann als Zuluftweg dienen.",
+          "source_url": "https://de.wikipedia.org/wiki/Luft-Abgas-System",
+          "evidence_text": "durch einen nebenliegenden Luftschacht zugeführt",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "89878c16751ff73071b0ec0c7948340bf5f96e261c1dc601e5e6d57619a48cac"
+        },
+        {
+          "fact_id": "b274c8f55204248f",
+          "statement": "Ein Kamin braucht ausreichend nachströmende Verbrennungsluft.",
+          "source_url": "https://de.wikipedia.org/wiki/Kamin",
+          "evidence_text": "dass ausreichend Verbrennungsluft und Nebenluft in den Aufstellraum nachströmen kann",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "fdc2f6199a80592db1d52499184f59b42a5bfc0719126a9c1e942ace240817c5"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
