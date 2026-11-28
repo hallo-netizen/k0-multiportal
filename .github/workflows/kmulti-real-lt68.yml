@@ -85,6 +85,9 @@ jobs:
           print('REAL_LANGUAGE_OWNER_FINDINGS:',json.dumps(
               real_error['items'][0]['findings'],ensure_ascii=False))
           assert real_error['status']=='REPAIR_REQUIRED','Real LT68 did not find the deliberate text error'
+          # Actual LT offers two words here. The existing author must
+          # pick only the uniquely nearest spelling, not blindly the first.
+          assert len(real_error['items'][0]['findings'][0]['replacements'])>=2
           actual=repair_hobby_author_from_existing_language_owner(broken,real_error)
           revised=actual['repaired_draft']
           assert revised==existing,'Existing author did not restore actual original article HTML'
