@@ -429,7 +429,49 @@ jobs:
                     response.get('phase'),response.get('technical_status'),
                     response.get('content_quality_status'),
                     [(e.get('error_code'),e.get('field_path')) for e in errors if isinstance(e,dict)])
-          PYPPMVERIFY
+          # Feed a genuine PASS from the existing original PPM validator
+          # straight back to the existing source/quality owner for the EXACT
+          # unchanged manuscript. A diagnostic BLOCKED is never promoted.
+          python - <<'PYPPMOWNER'
+          import hashlib,json,os
+          from pathlib import Path
+          run=json.loads(Path('KMULTI_ORIGINAL_PPM679_ACTUAL_NOT_IMPORT.json').read_text(encoding='utf-8'))
+          package=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          batch=package['k0_intake']['batch_sha256']
+          source_path=Path('kmulti_source_semantic_reviews')/(batch+'.json')
+          author_path=Path('kmulti_author_drafts')/(batch+'.json')
+          if source_path.is_file() and author_path.is_file():
+              source=json.loads(source_path.read_text(encoding='utf-8'))
+              authored=json.loads(author_path.read_text(encoding='utf-8'))
+              if run['current_article_count']==len(authored['articles'])==len(source['items']):
+                  newly_passed=0
+                  for i,(actual,article,review) in enumerate(zip(
+                          run['items'],authored['articles'],source['items'])):
+                      expected=hashlib.sha256(article['html'].encode('utf-8')).hexdigest()
+                      if (actual['article_id']!=article['article_id'] or
+                              review['article_id']!=article['article_id'] or
+                              actual['article_html_sha256']!=expected or
+                              review['html_sha256']!=expected):
+                          raise SystemExit('PPM_ORIGINAL_OWNER_RECEIPT_NOT_CURRENT_ARTICLE')
+                      real_pass=(actual['status']=='PASS' and
+                          actual['original_ppm679_response'].get('ok') is True and
+                          run['original_engine_sha256']==
+                          'acbda93bd1c4292de7aaf88db2195631103991ff508b36c88cb694714818abd1')
+                      if real_pass:
+                          review['original_ppm679_actual_engine_receipt']={
+                              'status':'PASS','article_html_sha256':expected,
+                              'original_engine_sha256':run['original_engine_sha256'],
+                              'proof_origin':'REAL_UNCHANGED_PPM679_CONTENT_VALIDATOR',
+                              'original_article_id':article['article_id']}
+                          newly_passed+=1
+                      else:
+                          review.pop('original_ppm679_actual_engine_receipt',None)
+                  if newly_passed:
+                      source_path.write_text(
+                          json.dumps(source,ensure_ascii=False,indent=2)+'\\n',
+                          encoding='utf-8')
+                  print('ORIGINAL_PPM679_REAL_PASS_BOUND_TO_SOURCE_OWNER',newly_passed)
+          PYPPMOWNER
           python - <<'PY'
           import hashlib, json, os, sys, re
           from pathlib import Path
