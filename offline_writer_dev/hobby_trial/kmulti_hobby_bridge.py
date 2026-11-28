@@ -544,8 +544,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                        values['global']['source_trace']['required_attributes'])
                    for t in traces),
                {'actual_source_trace_spans':len(traces)})
-        decide('facts.real_source_trace',semantic.get('source_owner_semantic_decision')==
-               'PASS_WITHIN_EXISTING_FROZEN_EVIDENCE' and
+        decide('facts.real_source_trace',semantic.get('source_owner_semantic_decision') in
+               ('PASS_WITHIN_EXISTING_FROZEN_EVIDENCE','FULL_VERIFIED_FACT_PACK_CERTIFIED') and
                len(traces)==semantic.get('fact_trace_binding_count'),
                {'current_article_semantic_owner_verified':True,
                 'trace_spans':len(traces)})
