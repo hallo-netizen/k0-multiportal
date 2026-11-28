@@ -236,6 +236,16 @@ jobs:
           def digest(obj):
               return hashlib.sha256(json.dumps(obj,ensure_ascii=False,sort_keys=True,
                   separators=(',',':')).encode('utf-8')).hexdigest()
+          # Bind only the five ORIGINAL Hobby books, after WordPress selected type.
+          book_file=Path('kmulti_approved_rulebooks')/(batch+'.json')
+          bundle=json.loads(book_file.read_text(encoding='utf-8'))
+          values=json.loads(Path('offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json').read_text(encoding='utf-8'))
+          registry=json.loads(Path('offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json').read_text(encoding='utf-8'))
+          originals=next(x['article_type_bindings'] for x in registry['portals'] if x['id']=='hobby_depot')
+          if (bundle.get('contract')!='KMULTI_HOBBY_APPROVED_FIVE_TYPE_RULEBOOK_BUNDLE_V1' or
+              bundle.get('status')!='KMULTI_HOBBY_RULEBOOKS_APPROVED_AND_VERIFIED' or
+              len(bundle['shared_hobby_rules']['shared_rules'])!=12):
+              raise SystemExit('ORIGINAL_HOBBY_SHARED_RULEBOOK_INVALID')
           payload=[]
           for article, row, semantic in zip(draft['articles'],original['k0_intake']['items'],source['items']):
               html=article['html']
@@ -274,11 +284,59 @@ jobs:
                   'status':'SOURCE_VERIFIED_PRODUCTION_READY',
                   'source_snapshot_id':snapshot_id,'fact_pack_id':snapshot_id,
                   'title_scope':row['title'],'sources':sources,'claims':claims}
+              # The original per-type book is binding, not generic K0/Pferd
+              # format. Use the SAME shared hard rules and original section ids.
+              kind=row['article_type']
+              book=bundle['books'].get(kind)
+              if (not isinstance(book,dict) or
+                  book.get('hobby_rulebook_id')!=originals.get(kind) or
+                  book.get('wordpress_article_type')!=kind or
+                  book.get('status')!='KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED' or
+                  not book.get('additional_type_rules') or
+                  book.get('format_guidance',{}).get('no_hobby_word_heading_link_list_table_or_conclusion_override') is not True):
+                  raise SystemExit('ORIGINAL_HOBBY_TYPEBOOK_MISMATCH')
+              profile=values['types'].get(kind)
+              # Anleitung follows existing steps/safety section markers, not
+              # Pflege's editorial rules; the original typebook stays Anleitung.
+              if kind=='Anleitung' and profile is None:
+                  profile=values['types']['Pflege']
+              if not profile:
+                  raise SystemExit('ORIGINAL_HOBBY_TYPE_SECTION_PROFILE_MISSING')
+              section_ids=__import__('re').findall(
+                  r'<section\b[^>]*data-kmulti-block="([^"]+)"',html)
+              if (not section_ids or len(section_ids)!=len(set(section_ids)) or
+                  not set(profile['required_blocks']).issubset(section_ids) or
+                  section_ids[0]!='intro'):
+                  raise SystemExit('ORIGINAL_HOBBY_SECTIONS_NOT_AUTHORIZED')
+              table=article.get('original_table_decision') or {}
+              has_table='<table' in html.lower()
+              if (not has_table and (table.get('decision')!='OMIT_NO_ADDED_VALUE' or
+                  table.get('exception_code') not in
+                  values['table']['omission_exception']['allowed_codes'])):
+                  raise SystemExit('ORIGINAL_HOBBY_TABLE_EXCEPTION_NOT_APPROVED')
+              sections=[]
+              for order,section_id in enumerate(section_ids,1):
+                  roles=['parent_category'] if section_id=='intro' else (
+                      ['semantic_related'] if section_id in ('details','criteria','steps') else
+                      ['further_information'] if section_id=='further_information' else [])
+                  sections.append({'section_id':section_id,'order':order,
+                      'required_concepts':[],'content_obligations':{
+                          'heading_required':section_id!='intro',
+                          'paragraph_required':True,
+                          'table_policy':'REQUIRED' if section_id=='table' and has_table else 'FORBIDDEN',
+                          'link_roles':roles,
+                          'list_roles':['key_answers'] if section_id=='checklist' and kind=='FAQ' else []}})
+              req={'contract':'SECTION_REQUIREMENTS_V1',
+                  'original_hobby_rulebook_id':book['hobby_rulebook_id'],
+                  'original_hobby_rulebook_sha256':digest(book),
+                  'original_specific_rule_ids':[x['id'] for x in book['additional_type_rules']],
+                  'original_shared_rulebook_sha256':digest(bundle['shared_hobby_rules']),
+                  'sections':sections}
               # The WordPress assignment comes once from its original
               # immutable five-field receipt. No link-target evidence is invented.
               quality={'contract':'content_structure_language_binding_v2',
                        'wordpress_category':{'slug':row['category']}}
-              plan={'article_type':row['article_type'],'topic':row['title'],
+              plan={'article_type':kind,'topic':row['title'],
                     'target_keyword':row['target_keyword'],
                     'category_binding':{'slug':row['category']},
                     'canonical_article_id':article['article_id'],
@@ -286,6 +344,8 @@ jobs:
                     'gold_core_binding':article['article_id'],
                     'quality_binding':quality,'quality_binding_hash':digest(quality),
                     'runtime_order':{'allowed_fact_ids':[q['fact_id'] for q in facts]},
+                    'validation_contract_version':'SECTION_REQUIREMENTS_V1',
+                    'section_requirements':req,
                     'canonical_article':{'title':row['title'],'body_html':html,
                         'body_html_sha256':hashlib.sha256(html.encode('utf-8')).hexdigest()}}
               payload.append({'article_id':article['article_id'],
@@ -306,10 +366,22 @@ jobs:
             PPM679_Storage::reset_test_state();
             PPM679_Handoff_Permit::reset_test_state();
             PPM679_Storage::ensure_schema();
-            $row=$a["original_five_fields"];$html=$a["html"];
+            $row=$a["original_five_fields"];$original_html=$a["html"];
+            $plan=$a["production_plan_item"];
+            $req=$plan["section_requirements"];
+            $req_hash=PPM679_Diagnostic::stable_hash($req);
+            $plan["section_requirements_hash"]=$req_hash;
+            $plan["canonical_article"]["validation_contract_version"]="SECTION_REQUIREMENTS_V1";
+            $plan["canonical_article"]["section_requirements_hash"]=$req_hash;
+            // Normalize only the PPM input view, never edit the source article.
+            $html=preg_replace_callback("/<section\\b([^>]*)>/i",function($m){
+                if(!preg_match("/data-kmulti-block=\\x22([^\\x22]+)\\x22/",$m[1],$id))return $m[0];
+                return "<section".$m[1]." data-section-id=\\x22".$id[1]."\\x22>";
+            },$original_html);
+            $plan["canonical_article"]["body_html"]=$html;
+            $plan["canonical_article"]["body_html_sha256"]=hash("sha256",$html);
             $generated=["article_type"=>$row["article_type"],"title"=>$row["title"],
                         "content_html"=>$html,"content_hash"=>hash("sha256",$html)];
-            $plan=$a["production_plan_item"];
             $import=PPM679_Admin::import_fact_pack_bundle(
                 ["contract"=>"canonical_fact_pack_import_v1",
                  "fact_packs"=>[$a["fact_pack"]]]);
@@ -319,7 +391,12 @@ jobs:
               $res=PPM679_Content_Validator::check($generated,$plan,
                    "system4_direct_article_control","bound-system4");
             }
-            $results[]=["article_id"=>$a["article_id"],"article_html_sha256"=>hash("sha256",$html),
+            $results[]=["article_id"=>$a["article_id"],
+              "article_html_sha256"=>hash("sha256",$original_html),
+              "ppm_normalized_diagnostic_html_sha256"=>hash("sha256",$html),
+              "original_hobby_rulebook_id"=>$req["original_hobby_rulebook_id"],
+              "original_hobby_type_rule_ids"=>$req["original_specific_rule_ids"],
+              "ppm_contract"=>"SECTION_REQUIREMENTS_V1",
               "original_ppm679_response"=>$res,"status"=>(!empty($res["ok"])?"PASS":"BLOCKED")];
           }
           echo json_encode(["contract"=>"KMULTI_ORIGINAL_PPM679_REAL_ARTICLE_DIAGNOSTIC_V1",
