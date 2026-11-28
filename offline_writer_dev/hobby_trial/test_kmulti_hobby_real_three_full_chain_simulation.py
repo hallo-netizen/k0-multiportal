@@ -464,7 +464,7 @@ def simulate_current_three_original_batch():
     # are bound to those facts and may increase during an ORIGINAL repair.
     current_trace_total=sum(x["fact_trace_binding_count"] for x in source["items"])
     html_trace_total=sum(len(re.findall(
-        r'<span\\b[^>]*\\bppm-source-trace\\b[^>]*>', a["html"], re.I))
+        r'<span\b[^>]*\bppm-source-trace\b[^>]*>', a["html"], re.I))
         for a in draft["articles"])
     confirm(current_trace_total==html_trace_total and current_trace_total>=16 and
             source["original_verified_source_facts_reused"]==16 and
