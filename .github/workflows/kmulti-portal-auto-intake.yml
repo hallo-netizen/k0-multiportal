@@ -933,6 +933,8 @@ jobs:
                       # to this same original repair receipt. No extra checker,
                       # no second text decision, and never a synthetic PASS.
                       ppm_report=Path('KMULTI_ORIGINAL_PPM679_ACTUAL_NOT_IMPORT.json')
+                      ppm_author_findings=[]
+                      ppm_original_issuer_findings=[]
                       if ppm_report.is_file():
                           diagnostics=json.loads(ppm_report.read_text(encoding='utf-8'))
                           if (diagnostics.get('original_engine_sha256')==
@@ -955,6 +957,32 @@ jobs:
                                   } for x in diagnostics['items']],
                                   'independent_full_ppm_pass_claimed':False,
                                   'word_press_import_allowed':False}
+                              # Transport ALL genuine per-article PPM findings
+                              # to their ORIGINAL responsible owner. This is
+                              # the same PPM run, not a second rule decision.
+                              # Exact manuscript hashes prevent stale findings.
+                              for actual,art in zip(diagnostics['items'],author['articles']):
+                                  if actual.get('article_html_sha256')!=hashlib.sha256(
+                                          art['html'].encode('utf-8')).hexdigest():
+                                      raise SystemExit('HOBBY_ORIGINAL_PPM_STALE_ARTICLE_REPAIR_REJECTED')
+                                  errors=(actual['original_ppm679_response'].get('errors') or
+                                          actual['original_ppm679_response'].get(
+                                              'original_import_result',{}).get('errors') or [])
+                                  for e in errors:
+                                      if not isinstance(e,dict) or not e.get('error_code'):
+                                          continue
+                                      finding={'article_id':art['article_id'],
+                                               'rule_id':e['error_code'],
+                                               'field_path':e.get('field_path'),
+                                               'original_engine_sha256':diagnostics['original_engine_sha256']}
+                                      if e['error_code']=='BLOCKED_CONTENT_TARGET_KEYWORD_TITLE':
+                                          # The author cannot rewrite five
+                                          # immutable WordPress issuer fields.
+                                          ppm_original_issuer_findings.append(finding)
+                                      else:
+                                          ppm_author_findings.append(finding)
+                              author_task['original_ppm679_complete_author_findings']=ppm_author_findings
+                              author_task['original_ppm679_immutable_issuer_findings']=ppm_original_issuer_findings
                       # Mirror the ONE original repair task to the shared
                       # ChatGPT author queue without deciding content again.
                       original_task_bytes=json.dumps(
@@ -973,7 +1001,11 @@ jobs:
                       author_groups=[
                           group for group in repair['groups']
                           if group['original_rule_owner'] in author_editable_owners]
-                      if author_groups:
+                      if author_groups or ppm_author_findings:
+                          # PPM factual/body errors must reach the EXISTING
+                          # ChatGPT author even after editorial QA passes.
+                          # Keep the immutable WordPress keyword conflict
+                          # with the actual issuer instead of changing title.
                           existing_author_task=dict(author_task,
                               owner='KMULTI_HOBBY_AUTHOR',
                               status='WAITING_ORIGINAL_CHAT_AUTHOR_REVISION',
@@ -989,7 +1021,11 @@ jobs:
                               json.dumps(existing_author_task,ensure_ascii=False,
                                          indent=2)+'\n',encoding='utf-8')
                           status['original_author_concurrent_repair_groups']=len(author_groups)
+                          status['original_author_ppm_actual_findings']=len(ppm_author_findings)
+                          status['original_issuer_ppm_metadata_conflicts']=len(ppm_original_issuer_findings)
                           status['original_author_concurrent_repair_owner']='KMULTI_HOBBY_AUTHOR'
+                          status['status']='LIVE_HOBBY_AUTHOR_REPAIR_QUEUED'
+                          status['next_owner_receipt']=author_path
                   elif status.get('semantic_research_approved') is not True:
                       status['status']='LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER'
                       status['next_owner_receipt']=source_path
