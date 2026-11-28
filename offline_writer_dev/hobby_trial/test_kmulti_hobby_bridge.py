@@ -833,5 +833,14 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
                         hobby.index("status['real_original_final_owner_called_after_native_QA']=True"))
         self.assertIn('finalize_from_current_file(',hobby)
         self.assertIn("not repair['pending_quality_owner_groups']",hobby)
+        # All previous green checks are partial. The single existing real
+        # Hobby action itself must FAIL without the actual WP output.
+        self.assertIn("HARD RESULT Hobbydepot - finish only with genuine WordPress import",hobby)
+        self.assertIn("steps.route.outputs.portal_id == 'hobby_depot'",hobby)
+        self.assertIn("KMULTI_HOBBY_ZIELVERTRAG_NICHT_ERFUELLT",hobby)
+        self.assertIn('if [ "$HOBBY_RELEASE_READY" != "true" ] || [ ! -s KMULTI_WORDPRESS_IMPORT.json ]; then',hobby)
+        self.assertLess(hobby.index("name: KMulti-VERIFIED-REAL-WordPress-ONEFILE"),
+                        hobby.index("HARD RESULT Hobbydepot"))
+        self.assertNotIn("if: steps.route.outputs.portal_id == 'hab_und_bewahr'",hobby)
 
 if __name__=='__main__':unittest.main(verbosity=2)
