@@ -292,6 +292,7 @@ class HobbyFiveTypesRealRouting(unittest.TestCase):
         self.assertIn("if current==existing:", source)
         self.assertIn("CURRENT_HOBBY_ORIGINAL_SOURCE_OWNER_PROOF_INCOMPLETE", source)
         self.assertIn("CURRENT_HOBBY_ORIGINAL_SOURCE_OWNER_HTML_OR_SOURCES_MISMATCH", source)
+        self.assertIn("source_owner_verification_pending=True", source)
         self.assertIn("run_existing_hobby_quality_owner(", source)
         self.assertIn("handoff_existing_hobby_qa_repairs(", source)
         self.assertIn("finalize_from_current_file(", source)
