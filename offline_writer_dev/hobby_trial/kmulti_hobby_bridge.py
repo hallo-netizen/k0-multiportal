@@ -410,7 +410,12 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
             if (canonical.scheme!='https' or canonical.hostname!=host or
                     canonical.query or canonical.fragment):
                 raise ValueError('WordPress returned different/untrusted canonical host')
+            category_name=entries[0].get('name')
+            if not isinstance(category_name,str) or not category_name.strip():
+                raise ValueError('Original WordPress category name missing')
             actual[slug]={'category_id':entries[0]['id'],
+                          'category_name':category_name.strip(),
+                          'parent_category_id':entries[0].get('parent'),
                           'canonical_path':canonical.path}
         except Exception as exc:
             return {'status':'ORIGINAL_WORDPRESS_LIVE_CATEGORY_READBACK_UNAVAILABLE',
@@ -441,6 +446,12 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
             'verification_method':'LIVE_ORIGINAL_WORDPRESS_REST_CATEGORY_READBACK',
             'word_press_category_ids':{
                 slug:actual[slug]['category_id'] for slug in sorted(
+                    {link['slug'] for link in links})},
+            'word_press_category_names':{
+                slug:actual[slug]['category_name'] for slug in sorted(
+                    {link['slug'] for link in links})},
+            'word_press_category_parents':{
+                slug:actual[slug]['parent_category_id'] for slug in sorted(
                     {link['slug'] for link in links})},
             'pairs':pairs,
             'registry_sha256':sha(pairs),
