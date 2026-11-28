@@ -307,22 +307,24 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
             result["next_original_owner"] = "KMULTI_HOBBY_SOURCE_OWNER"
             result["next_original_owner_receipt"] = (
                 "kmulti_source_semantic_reviews/" + batch["batch_sha256"] + ".json")
+        elif any(owner in grouped for owner in (
+                "editorial_checker", "structural_checker", "balance_checker",
+                "table_checker", "fact_trace_checker")):
+            # A single link/registry finding must not starve the ORIGINAL
+            # ChatGPT author of the complete editorial repair batch.
+            # Preserve all source/link findings for their real owner, but
+            # return the full grouped report to the author first. Never
+            # approve the independent registry without real evidence.
+            result["next_original_owner"] = "KMULTI_HOBBY_AUTHOR"
+            result["next_original_owner_receipt"] = (
+                "kmulti_author_drafts/" + batch["batch_sha256"] + ".json")
         elif any(finding['rule_id'] in (
                 'links.registry_active','links.bound_pairs_exact',
                 'integrity.link_registry_hash')
                 for group in result['groups'] for finding in group['findings']):
-            # Real link targets belong to the ORIGINAL WordPress/source
-            # binding owner, not the text author. No invented href or second
-            # category decision can resolve this missing original receipt.
             result["next_original_owner"] = "KMULTI_HOBBY_SOURCE_OWNER"
             result["next_original_owner_receipt"] = (
                 "kmulti_source_semantic_reviews/" + batch["batch_sha256"] + ".json")
-        elif any(owner in grouped for owner in (
-                "editorial_checker", "structural_checker", "balance_checker",
-                "table_checker", "fact_trace_checker")):
-            result["next_original_owner"] = "KMULTI_HOBBY_AUTHOR"
-            result["next_original_owner_receipt"] = (
-                "kmulti_author_drafts/" + batch["batch_sha256"] + ".json")
         else:
             result["next_original_owner"] = "KMULTI_HOBBY_QUALITY_OWNER"
             result["next_original_owner_receipt"] = (
