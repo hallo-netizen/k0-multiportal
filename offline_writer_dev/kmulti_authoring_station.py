@@ -380,9 +380,15 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
     adjacent_headings = bool(re.search(r'</h[2-6]>\s*<h[2-6]\b',body,re.I))
     heading_normalized = [re.sub(r'\W+',' ',x.casefold()).strip() for x in h2s]
     valid_type = article['original_five_fields']['article_type']
-    conclusion_minimum = 0.10 if valid_type=="Beratung" else 0.09 if valid_type=="Vergleich" else None
-    if conclusion_minimum is None:
+    # The frozen original Hab type book, not a two-type switch, owns these
+    # requirements. "Anleitung" wraps its K0 source package under "rules".
+    type_package = rulebook["typspezifische_originalregeln_vollkopie"].get(valid_type)
+    if not isinstance(type_package, dict):
         raise AuthoringBlocked("HAB_HARD_SUBSET_UNEXPECTED_ORIGINAL_TYPE")
+    original_type_rules = type_package.get("rules", type_package)
+    conclusion_minimum = original_type_rules.get("conclusion_min_ratio")
+    if not isinstance(conclusion_minimum, (int, float)) or not 0 < conclusion_minimum < 1:
+        raise AuthoringBlocked("HAB_HARD_SUBSET_TYPE_RULES_INCOMPLETE")
 
     from html.parser import HTMLParser
     class Balanced(HTMLParser):
@@ -411,10 +417,17 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
                if z.start()<=link.start() and link.end()<=z.end()]
         return found[0] if len(found)==1 else None
     link_sections=[link_section(x) for x in links]
-    wanted_order=(['intro','criteria','body-2','table','body-3','body-4','decision',
-                   'conclusion','further_information'] if valid_type=="Beratung"
-                  else ['intro','options','body-2','table','body-3','body-4',
-                        'comparison','conclusion','further_information'])
+    type_section_orders = {
+        "Beratung": ['intro','criteria','body-2','table','body-3','body-4',
+                     'decision','conclusion','further_information'],
+        "Vergleich": ['intro','options','body-2','table','body-3','body-4',
+                      'comparison','conclusion','further_information'],
+        "Anleitung": ['intro','preparation','steps','table','risks','mistakes',
+                      'verification','conclusion','further_information'],
+    }
+    if valid_type not in type_section_orders:
+        raise AuthoringBlocked("HAB_HARD_SUBSET_TYPE_LAYOUT_NOT_BOUND")
+    wanted_order = type_section_orders[valid_type]
     body_first_sentence=(re.split(r'(?<=[.!?])\s+',text_only(intro.group(1)))[0]
                          if intro else '')
     significant_terms=[t.casefold() for t in re.findall(r'\b[\wÄÖÜäöüß-]+\b',
@@ -637,8 +650,7 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
     # old engine or generate a second decision in the final WordPress owner.
     # Rules needing live WordPress, independent source approval or final
     # export evidence remain NOT_EXECUTED rather than receiving fake PASS.
-    type_rule=(rulebook["typspezifische_originalregeln_vollkopie"]
-               .get(valid_type) or {})
+    type_rule = original_type_rules
     source_by_id={r["fact_id"]:r for r in claims}
     trace_cfg=values["global"]["source_trace"]
     trace_tags=list(re.finditer(
@@ -1455,26 +1467,48 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         # checks, NOT the full 110 independent hard-rule content/WordPress gate.
         kind=row['original_five_fields']['article_type']
         meta=row.get('type_metadata')
-        fields=(('decision_goal','decision_criteria') if kind=='Beratung' else
-                ('comparison_targets','comparison_criteria') if kind=='Vergleich' else None)
-        if fields is None or not isinstance(meta,dict) or set(meta)!=set(fields):
+        # Read the already selected original type exactly once. In particular,
+        # Anleitung has its own six-field schema: never pass it as Vergleich.
+        assigned = worker.get('portal_rulebook_id_after_research')
+        manifest = json.loads((BINDINGS/'BINDING_MANIFEST.json').read_text(encoding='utf-8'))
+        candidates = [x for x in manifest['accepted_types'] if x['type_id']==assigned]
+        if len(candidates)!=1:
+            raise AuthoringBlocked('HAB_HARD_RULEBOOK_ORIGINAL_BINDING_MISSING:'+str(i))
+        rulebook=json.loads((BINDINGS/candidates[0]['file']).read_text(encoding='utf-8'))
+        if rulebook.get('typ_id')!=assigned:
+            raise AuthoringBlocked('HAB_HARD_RULEBOOK_ID_DRIFT:'+str(i))
+        package_rules=rulebook['typspezifische_originalregeln_vollkopie'].get(kind)
+        if not isinstance(package_rules,dict):
+            raise AuthoringBlocked('HAB_AUTHOR_TYPE_RULES_MISSING:'+str(i))
+        type_rules=package_rules.get('rules',package_rules)
+        schema=type_rules.get('type_meta_schema',{})
+        fields=schema.get('required')
+        specs=schema.get('fields',{})
+        if (not isinstance(fields,list) or not fields or
+                not isinstance(specs,dict) or
+                not isinstance(meta,dict) or set(meta)!=set(fields) or
+                set(fields)!=set(specs)):
             raise AuthoringBlocked('HAB_AUTHOR_TYPE_METADATA_MISSING_OR_WRONG:'+str(i))
-        if kind=='Beratung' and (not isinstance(meta['decision_goal'],str) or
-                len(meta['decision_goal'].strip())<8):
-            raise AuthoringBlocked('HAB_AUTHOR_DECISION_GOAL_INVALID:'+str(i))
-        list_keys=[fields[1]] if kind=='Beratung' else list(fields)
-        for key in list_keys:
-            val=meta.get(key)
-            if (not isinstance(val,list) or len(val)<2 or
-                    not all(isinstance(z,str) and len(z.strip())>=3 for z in val) or
-                    len(set(val))!=len(val)):
-                raise AuthoringBlocked('HAB_AUTHOR_TYPE_LIST_INVALID:'+key+':'+str(i))
+        for key in fields:
+            spec=specs[key]
+            value=meta[key]
+            if spec.get('type')=='string':
+                if not isinstance(value,str) or len(value.strip())<spec.get('min_length',1):
+                    raise AuthoringBlocked('HAB_AUTHOR_DECISION_GOAL_INVALID:'+str(i))
+            elif spec.get('type')=='list':
+                if (not isinstance(value,list) or len(value)<spec.get('min_items',1) or
+                        not all(isinstance(z,str) and len(z.strip())>=3 for z in value) or
+                        (spec.get('unique_items') and len(set(value))!=len(value))):
+                    raise AuthoringBlocked('HAB_AUTHOR_TYPE_LIST_INVALID:'+key+':'+str(i))
+            else:
+                raise AuthoringBlocked('HAB_AUTHOR_TYPE_RULES_MISSING:'+str(i))
         role_ids=re.findall(r'data-kmulti-link-role="([^"]+)"',body)
         if sorted(role_ids)!=sorted(('parent_category','semantic_related','further_information')):
             raise AuthoringBlocked('HAB_AUTHOR_ORIGINAL_THREE_LINK_ROLES_MISSING:'+str(i))
-        required_blocks={'intro','conclusion','further_information','table'}
-        required_lists={'criteria'} if kind=='Beratung' else {'advantages','disadvantages'}
-        required_blocks|=({'criteria','decision'} if kind=='Beratung' else {'options','comparison'})
+        required_blocks=set(type_rules.get('required_blocks',[])) | {'table'}
+        required_lists=set(type_rules.get('required_lists',[]))
+        if not required_blocks or not required_lists:
+            raise AuthoringBlocked('HAB_AUTHOR_TYPE_RULES_MISSING:'+str(i))
         observed_blocks=re.findall(r'data-kmulti-block="([^"]+)"',body)
         if not required_blocks.issubset(set(observed_blocks)):
             raise AuthoringBlocked('HAB_AUTHOR_APPROVED_TYPE_BLOCKS_MISSING:'+str(i))
@@ -1490,7 +1524,7 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         clean=re.sub(r'<h2[^>]*>.*?</h2>',' ',part.group(1),flags=re.S)
         clean=re.sub('<[^>]+>',' ',clean)
         concluding=len(clean.split())
-        required_ratio=0.10 if kind=='Beratung' else 0.09
+        required_ratio=type_rules['conclusion_min_ratio']
         if concluding/s.total()<required_ratio:
             raise AuthoringBlocked('HAB_AUTHOR_TYPE_CONCLUSION_RATIO_TOO_LOW:'+str(i))
         if not re.search(r'<h2>Weiterführende Informationen</h2>',body):
@@ -1514,15 +1548,7 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         # Single existing authoring owner: trial editorial format gate, no second QA owner.
         editorial_style = inspect_hab_editorial_style(
             body, require_merksatz=require_editorial_style)
-        # Load only the ALREADY selected original Hab type id. No second decision.
-        assigned = worker.get('portal_rulebook_id_after_research')
-        manifest = json.loads((BINDINGS/'BINDING_MANIFEST.json').read_text(encoding='utf-8'))
-        candidates = [x for x in manifest['accepted_types'] if x['type_id']==assigned]
-        if len(candidates)!=1:
-            raise AuthoringBlocked('HAB_HARD_RULEBOOK_ORIGINAL_BINDING_MISSING:'+str(i))
-        rulebook=json.loads((BINDINGS/candidates[0]['file']).read_text(encoding='utf-8'))
-        if rulebook.get('typ_id')!=assigned:
-            raise AuthoringBlocked('HAB_HARD_RULEBOOK_ID_DRIFT:'+str(i))
+        # Reuse the same bound book for hard rules; do not decide type again.
         actual_hard=inspect_hab_original_hard_subset(
             row,source_row,rulebook=rulebook,required_blocks=required_blocks,
             required_lists=required_lists,wp_category_readback=readback)
