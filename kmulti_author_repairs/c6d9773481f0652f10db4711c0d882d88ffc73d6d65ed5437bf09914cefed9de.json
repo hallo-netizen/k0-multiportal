@@ -2,8 +2,8 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de",
-  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
-  "owner": "KMULTI_HOBBY_AUTHOR",
+  "status": "WAITING_EXISTING_ORIGINAL_HOBBY_QUALITY_OWNER",
+  "owner": "KMULTI_HOBBY_QUALITY_OWNER",
   "original_article_ids": [
     "article:387ff7fd7e0dac85286fd337",
     "article:3330932ffcc7b7476ce744bf",
@@ -45,143 +45,6 @@
     }
   ],
   "actual_qa_owner_failure_groups": [
-    {
-      "original_rule_owner": "editorial_checker",
-      "findings": [
-        {
-          "article_id": "article:387ff7fd7e0dac85286fd337",
-          "rule_id": "heading.natural_concrete_section_language",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "independent_exact_html_editorial_approval_required",
-            "actual_pass": false,
-            "article_html_sha256": "1d35e8a087ecd755429b0fed8873c5cbb7411471a1b2ebaf1a4e5eb7aacb73b1"
-          }
-        },
-        {
-          "article_id": "article:387ff7fd7e0dac85286fd337",
-          "rule_id": "surface.non_template_language",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "current_html_editorial_approval_and_forbidden_phrases",
-            "actual_pass": false,
-            "article_html_sha256": "1d35e8a087ecd755429b0fed8873c5cbb7411471a1b2ebaf1a4e5eb7aacb73b1"
-          }
-        },
-        {
-          "article_id": "article:387ff7fd7e0dac85286fd337",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "1d35e8a087ecd755429b0fed8873c5cbb7411471a1b2ebaf1a4e5eb7aacb73b1"
-          }
-        },
-        {
-          "article_id": "article:387ff7fd7e0dac85286fd337",
-          "rule_id": "heading.semantic_duplicate_forbidden",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "original_editorial_owner_semantic_heading_review",
-            "actual_pass": false,
-            "article_html_sha256": "1d35e8a087ecd755429b0fed8873c5cbb7411471a1b2ebaf1a4e5eb7aacb73b1"
-          }
-        },
-        {
-          "article_id": "article:3330932ffcc7b7476ce744bf",
-          "rule_id": "heading.natural_concrete_section_language",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "independent_exact_html_editorial_approval_required",
-            "actual_pass": false,
-            "article_html_sha256": "a4f7b46747ea69a8e8600f7417d2af16d16ac669779b41f2bef853716b83f2c8"
-          }
-        },
-        {
-          "article_id": "article:3330932ffcc7b7476ce744bf",
-          "rule_id": "surface.non_template_language",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "current_html_editorial_approval_and_forbidden_phrases",
-            "actual_pass": false,
-            "article_html_sha256": "a4f7b46747ea69a8e8600f7417d2af16d16ac669779b41f2bef853716b83f2c8"
-          }
-        },
-        {
-          "article_id": "article:3330932ffcc7b7476ce744bf",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "a4f7b46747ea69a8e8600f7417d2af16d16ac669779b41f2bef853716b83f2c8"
-          }
-        },
-        {
-          "article_id": "article:3330932ffcc7b7476ce744bf",
-          "rule_id": "heading.semantic_duplicate_forbidden",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "original_editorial_owner_semantic_heading_review",
-            "actual_pass": false,
-            "article_html_sha256": "a4f7b46747ea69a8e8600f7417d2af16d16ac669779b41f2bef853716b83f2c8"
-          }
-        },
-        {
-          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
-          "rule_id": "heading.natural_concrete_section_language",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "independent_exact_html_editorial_approval_required",
-            "actual_pass": false,
-            "article_html_sha256": "750d64fa88d261100b4d594995d9abe508fbf85a1bed01684cc6ab1c373b7a68"
-          }
-        },
-        {
-          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
-          "rule_id": "surface.non_template_language",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "current_html_editorial_approval_and_forbidden_phrases",
-            "actual_pass": false,
-            "article_html_sha256": "750d64fa88d261100b4d594995d9abe508fbf85a1bed01684cc6ab1c373b7a68"
-          }
-        },
-        {
-          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "750d64fa88d261100b4d594995d9abe508fbf85a1bed01684cc6ab1c373b7a68"
-          }
-        },
-        {
-          "article_id": "article:ca53fa9bf64655ef03ff1b9e",
-          "rule_id": "heading.semantic_duplicate_forbidden",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "original_editorial_owner_semantic_heading_review",
-            "actual_pass": false,
-            "article_html_sha256": "750d64fa88d261100b4d594995d9abe508fbf85a1bed01684cc6ab1c373b7a68"
-          }
-        }
-      ]
-    },
     {
       "original_rule_owner": "baseline_guard",
       "findings": [
@@ -292,7 +155,7 @@
       ]
     }
   ],
-  "next_submission_same_existing_file": "kmulti_author_drafts/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json",
+  "next_submission_same_existing_file": "kmulti_qa_evidence/c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
   "additional_keyword_or_type_decision": false,
