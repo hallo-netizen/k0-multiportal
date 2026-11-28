@@ -787,6 +787,39 @@ jobs:
                   # The original QA reader evaluated the whole batch once;
                   # this transport handoff makes no second content decision.
                   status['hobby_repair_handoff_content_checks']=0
+                  if (repair['groups'] and
+                          repair.get('next_original_owner')=='KMULTI_HOBBY_AUTHOR'):
+                      # Same EXISTING shared author receives the actual
+                      # original QA findings and returns changed manuscript
+                      # bytes. Do not create a second checker or another owner.
+                      from kmulti_authoring_station import (
+                          repair_hobby_author_from_original_quality_owner,
+                          AuthoringBlocked)
+                      try:
+                          author_repair=repair_hobby_author_from_original_quality_owner(
+                              author,repair)
+                      except AuthoringBlocked as reason:
+                          status['original_author_safe_qa_repair_blocked']=str(reason)
+                      else:
+                          author_file.write_text(json.dumps(
+                              author_repair['repaired_draft'],
+                              ensure_ascii=False,indent=2)+chr(10),encoding='utf-8')
+                          Path('KMULTI_HOBBY_AUTHOR_ACTUAL_REPAIR_NOT_IMPORT.json').write_text(
+                              json.dumps({k:v for k,v in author_repair.items()
+                                          if k!='repaired_draft'},ensure_ascii=False,
+                                         indent=2)+chr(10),encoding='utf-8')
+                          status['status']='LIVE_HOBBY_EXISTING_AUTHOR_ACTUAL_QA_REPAIR_EXECUTED'
+                          status['original_author_repair_executed']=True
+                          status['original_author_text_changes']=len(
+                              author_repair['actual_text_edits'])
+                          status['quality_not_reapproved_on_stale_html']=True
+                          result_file.write_text(json.dumps(
+                              status,ensure_ascii=False,indent=2)+chr(10),encoding='utf-8')
+                          Path('KMULTI_HOBBY_LIVE_STATUS.json').write_text(
+                              json.dumps(status,ensure_ascii=False,indent=2)+chr(10),
+                              encoding='utf-8')
+                          print(json.dumps(status,ensure_ascii=False))
+                          sys.exit(0)
                   # Persist exactly ONE active handoff per original batch.
                   # The ChatGPT author edits the EXISTING manuscript file;
                   # GitHub's existing author-submit trigger resumes the SAME
