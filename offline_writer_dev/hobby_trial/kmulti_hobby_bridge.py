@@ -39,54 +39,30 @@ def exact_object(v, names, code):
 
 
 def open_package(package):
-    """One actual WP Referenzsystem-export envelope; *never* call the Referenzsystem writer/runtime."""
-    if not isinstance(package, dict) or set(package) != {"contract", "publish_allowed", "k0_intake", "word_press_order_receipt"}:
-        fail("PACKAGE_FIELDS_CHANGED")
-    if package["contract"] != "WP_K0_UPLOAD_PACKAGE_V1" or package["publish_allowed"] is not False:
-        fail("ORIGINAL_WORDPRESS_ENVELOPE_INVALID")
-    batch, receipt = package["k0_intake"], package["word_press_order_receipt"]
-    exact_object(batch, BATCH_KEYS, "BATCH_FIELDS_INVALID")
-    if batch["contract"] != "PSERC_TEXTMACHINE_METADATA_BATCH_V2" or batch["status"] != "READY_FOR_TEXTMACHINE_METADATA_INTAKE":
-        fail("BATCH_CONTRACT_INVALID")
-    if batch["publish_allowed"] is not False or batch["content_or_format_payload_present"] is not False:
-        fail("ARTICLE_CONTENT_OR_PUBLISH_IN_INTAKE")
-    if sha({k: v for k, v in batch.items() if k != "batch_sha256"}) != batch.get("batch_sha256"):
-        fail("BATCH_IDENTITY_TAMPERED")
-    rows = batch["items"]
-    if not isinstance(rows, list) or not rows or len(rows) != batch["item_count"]:
-        fail("BATCH_COUNT_INVALID")
-    if not isinstance(receipt, dict) or receipt.get("contract") != "WP_K0_SOURCE_RECEIPT_V1" or receipt.get("source") != "CENTRAL_WORDPRESS_ORDER_REGISTRY":
-        fail("WORDPRESS_RECEIPT_INVALID")
-    if receipt.get("site_host") != HOST or receipt.get("publish_allowed") is not False:
+    """Use the ONE existing K-Multi portal/type decision for all Hobby articles.
+
+    Never choose a type again or invoke K0/another portal's rules.
+    This shared entry is the same authority already used by the workflow,
+    author handoff and final release.
+    """
+    import sys
+    entry_dir = Path(__file__).resolve().parents[1] / "portal_auto"
+    if str(entry_dir) not in sys.path:
+        sys.path.insert(0, str(entry_dir))
+    from kmulti_portal_entry import load_registry, verify_source, EntryBlocked
+
+    try:
+        registry = load_registry(entry_dir / "KMULTI_PORTAL_REGISTRY.json")
+        original_route = verify_source(package, registry)
+    except (EntryBlocked, OSError, ValueError, KeyError, TypeError) as exc:
+        fail("ORIGINAL_KMULTI_PORTAL_ENTRY_BLOCKED:" + str(exc))
+    if original_route["portal_id"] != "hobby_depot":
         fail("PORTAL_IDENTITY_INVALID_NO_FALLBACK")
-    if sha({k: v for k, v in receipt.items() if k != "manifest_sha256"}) != receipt.get("manifest_sha256"):
-        fail("WORDPRESS_MANIFEST_CHANGED")
-    if receipt.get("next_textmachine_metadata_batch") != batch:
-        fail("RECEIPT_BATCH_NOT_IDENTICAL")
-    ritems = receipt.get("items")
-    if not isinstance(ritems, list) or len(ritems) != len(rows):
-        fail("WORDPRESS_ORDER_COUNT_INVALID")
-    seen = set()
-    for i, (row, ri) in enumerate(zip(rows, ritems)):
-        exact_object(row, ORIGINAL_ITEMS, "ORIGINAL_FIVE_FIELDS_CHANGED")
-        if not all(isinstance(v, str) and v.strip() for v in row.values()):
-            fail("EMPTY_ARTICLE_FIELD")
-        if not re.fullmatch(r"[0-9a-f]{64}", row["plan_slot"]):
-            fail("INVALID_FROZEN_SLOT")
-        if row["article_type"] not in ARTICLE_TYPES:
-            fail("ARTICLE_TYPE_NOT_BOUND_FOR_TEST")
-        if not isinstance(ri, dict) or ri.get("metadata_binding") != row:
-            fail("RECEIPT_ARTICLE_FIELDS_CHANGED")
-        aid = ri.get("article_id", "")
-        if not isinstance(aid, str) or not re.fullmatch(r"article:[0-9a-f]{24}", aid):
-            fail("WRONG_CANONICAL_ARTICLE_ID")
-        expected = hashlib.sha256(("pserc-plan-slot-v2|" + aid).encode("utf-8")).hexdigest()
-        if expected != row["plan_slot"]:
-            fail("ARTICLE_ID_PLAN_SLOT_DIFFER")
-        if aid in seen or row["plan_slot"] in seen:
-            fail("DUPLICATE_ARTICLE")
-        seen.update((aid, row["plan_slot"]))
+    batch, receipt = package["k0_intake"], package["word_press_order_receipt"]
+    if len(original_route["items"]) != len(batch["items"]):
+        fail("ORIGINAL_KMULTI_PORTAL_ARTICLE_COUNT_MISMATCH")
     return batch, receipt
+
 
 
 def verify_own_rulebook(path):
