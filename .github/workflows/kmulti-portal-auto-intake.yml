@@ -401,6 +401,8 @@ jobs:
                       submitted=json.loads(qa_file.read_text(encoding='utf-8'))
                       # Never use an earlier QA PASS on different author HTML.
                       if (submitted.get('source_batch_sha256')==batch and
+                          submitted.get('source_owner_receipt_sha256')==sha(source_owner) and
+                          submitted.get('language_owner_receipt_sha256')==sha(lt) and
                           len(submitted.get('items') or [])==len(author['articles']) and
                           all(proof.get('article_id')==art['article_id'] and
                               proof.get('html_sha256')==
@@ -757,10 +759,23 @@ jobs:
           PY
           # Persist original research order and approved source-book mapping;
           # never repeat research or fabricate QA on the automatic replay.
-          if [ -d kmulti_qa_evidence ]; then
-            git add -- kmulti_qa_evidence
-          fi
-          git add -- kmulti_approved_rulebooks kmulti_research_orders kmulti_qa_owner_repairs/*-hobby-workflow.json kmulti_qa_owner_repairs/*-live-hobby-quality.json kmulti_author_repairs/*.json
+          # Persist only the original current Hobby case, never other portals.
+          CURRENT_HOBBY_BATCH=$(python - <<'PYBATCH'
+          import json,os
+          from pathlib import Path
+          item=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          print(item['k0_intake']['batch_sha256'])
+          PYBATCH
+          )
+          for original_path in \
+            "kmulti_approved_rulebooks/${CURRENT_HOBBY_BATCH}.json" \
+            "kmulti_research_orders/${CURRENT_HOBBY_BATCH}.json" \
+            "kmulti_qa_evidence/${CURRENT_HOBBY_BATCH}.json" \
+            "kmulti_qa_owner_repairs/${CURRENT_HOBBY_BATCH}-hobby-workflow.json" \
+            "kmulti_qa_owner_repairs/${CURRENT_HOBBY_BATCH}-live-hobby-quality.json" \
+            "kmulti_author_repairs/${CURRENT_HOBBY_BATCH}.json"; do
+            if [ -f "$original_path" ]; then git add -- "$original_path"; fi
+          done
           if ! git diff --cached --quiet; then
             git config user.name 'kmulti-original-hobby-live-intake'
             git config user.email 'actions@users.noreply.github.com'
