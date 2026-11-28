@@ -510,33 +510,54 @@ jobs:
               source=json.loads(source_path.read_text(encoding='utf-8'))
               authored=json.loads(author_path.read_text(encoding='utf-8'))
               if run['current_article_count']==len(authored['articles'])==len(source['items']):
+                  transferred=0
                   newly_passed=0
-                  for i,(actual,article,review) in enumerate(zip(
-                          run['items'],authored['articles'],source['items'])):
+                  for actual,article,review in zip(
+                          run['items'],authored['articles'],source['items']):
                       expected=hashlib.sha256(article['html'].encode('utf-8')).hexdigest()
                       if (actual['article_id']!=article['article_id'] or
                               review['article_id']!=article['article_id'] or
                               actual['article_html_sha256']!=expected or
                               review['html_sha256']!=expected):
                           raise SystemExit('PPM_ORIGINAL_OWNER_RECEIPT_NOT_CURRENT_ARTICLE')
-                      real_pass=(actual['status']=='PASS' and
-                          actual['original_ppm679_response'].get('ok') is True and
-                          run['original_engine_sha256']==
-                          'acbda93bd1c4292de7aaf88db2195631103991ff508b36c88cb694714818abd1')
+                      response=actual['original_ppm679_response']
+                      if run['original_engine_sha256']!=(
+                              'acbda93bd1c4292de7aaf88db2195631103991ff508b36c88cb694714818abd1'):
+                          raise SystemExit('ORIGINAL_PPM679_ENGINE_HASH_MISMATCH')
+                      real_pass=(actual['status']=='PASS' and response.get('ok') is True)
+                      errors=response.get('errors') or response.get('original_import_result',{}).get('errors') or []
+                      codes=sorted({e.get('error_code') for e in errors
+                                    if isinstance(e,dict) and
+                                    isinstance(e.get('error_code'),str)})
+                      missing_contract={'BLOCKED_VALIDATION_CONTRACT_VERSION_MISSING',
+                          'BLOCKED_VALIDATION_CONTRACT_VERSION_UNKNOWN',
+                          'BLOCKED_WAVE2_CONTRACT_MISSING'}
+                      recognized=(actual.get('ppm_contract')=='SECTION_REQUIREMENTS_V1'
+                                  and not any(code in missing_contract for code in codes))
+                      wave2_executed=(recognized and (real_pass or any(
+                          code.startswith('BLOCKED_WAVE2_') for code in codes)))
+                      evidence={
+                          'status':'PASS' if real_pass else 'BLOCKED',
+                          'article_html_sha256':expected,
+                          'original_engine_sha256':run['original_engine_sha256'],
+                          'proof_origin':'REAL_UNCHANGED_PPM679_CONTENT_VALIDATOR',
+                          'original_article_id':article['article_id'],
+                          'original_validation_contract':actual.get('ppm_contract'),
+                          'validation_contract_recognized_by_original_engine':recognized,
+                          'wave2_contract_executed_by_original_engine':wave2_executed,
+                          'actual_error_codes':codes,
+                          'original_ppm_article_quality_pass':real_pass}
+                      if review.get('original_ppm679_actual_engine_receipt')!=evidence:
+                          review['original_ppm679_actual_engine_receipt']=evidence
+                          transferred+=1
                       if real_pass:
-                          review['original_ppm679_actual_engine_receipt']={
-                              'status':'PASS','article_html_sha256':expected,
-                              'original_engine_sha256':run['original_engine_sha256'],
-                              'proof_origin':'REAL_UNCHANGED_PPM679_CONTENT_VALIDATOR',
-                              'original_article_id':article['article_id']}
                           newly_passed+=1
-                      else:
-                          review.pop('original_ppm679_actual_engine_receipt',None)
-                  if newly_passed:
+                  if transferred:
                       source_path.write_text(
                           json.dumps(source,ensure_ascii=False,indent=2)+'\n',
                           encoding='utf-8')
                   print('ORIGINAL_PPM679_REAL_PASS_BOUND_TO_SOURCE_OWNER',newly_passed)
+                  print('ORIGINAL_PPM679_GENUINE_DIAGNOSTIC_RECEIPTS_BOUND',transferred)
           PYPPMOWNER
           python - <<'PY'
           import hashlib, json, os, sys, re
