@@ -1196,6 +1196,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         'portal_id':'hobby_depot',
         'source_batch_sha256':batch['batch_sha256'],
         'rulebook_sha256':sha(approved_bundle),
+        'source_owner_receipt_sha256':sha(source_receipt),
+        'language_owner_receipt_sha256':sha(language_report),
         'publish_allowed':False,
         'status':('ORIGINAL_KMULTI_PRE_WORDPRESS_QA_APPROVED'
                   if batch_preapproved else
