@@ -366,8 +366,8 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
                 semantic.get('article_id')!=authored.get('article_id')):
             fail('HOBBY_ORIGINAL_LINK_ARTICLE_IDENTITY_MISMATCH')
         found=[]
-        for tag in re.findall(r'<a\\b[^>]*>', authored['html'], re.I):
-            attrs=dict(re.findall(r'([\\w-]+)=["\\x27]([^"\\x27]+)',tag,re.I))
+        for tag in re.findall(r'<a\b[^>]*>', authored['html'], re.I):
+            attrs=dict(re.findall(r'([\w-]+)=["\x27]([^"\x27]+)',tag,re.I))
             href=attrs.get('href','')
             match=re.fullmatch(r'/category/([a-z0-9-]+)/',href)
             role=attrs.get('data-kmulti-link-role')
