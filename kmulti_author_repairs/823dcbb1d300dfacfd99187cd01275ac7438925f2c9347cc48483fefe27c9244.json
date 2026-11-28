@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "823dcbb1d300dfacfd99187cd01275ac7438925f2c9347cc48483fefe27c9244",
   "original_article_ids": [
     "article:27a6b443746bbe9ea1a14d77",
@@ -9,8 +10,134 @@
     "article:5b3af29fe4eacd01a9460457",
     "article:e6b21976fd8d5fb42e11e665"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:5b3af29fe4eacd01a9460457\",\"findings\":[{\"evidence\":{\"prose_units\":16,\"untraced_unit_samples\":[\"Eine geplante Verbrennungsluftleitung muss zum Gerät passen und während des\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"}],\"plan_slot\":\"248f9409d92faf0ae30c2ab6b147bd9aafcc5680c7431d8c80846e52f09e7cf3\",\"rule_ids\":[\"facts.visible_unit_fact_refs\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:27a6b443746bbe9ea1a14d77",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ren. Wichtiger als eine große Reichweite sind ein begrenzbarer Erfassungsbereich und eine verständliche Einstell"
+    },
+    {
+      "article_id": "article:de4607a4d878f7e8d1386291",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Eine Blink Kamera ohne Abo kann für eine einfache Überwachun"
+    },
+    {
+      "article_id": "article:de4607a4d878f7e8d1386291",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "os dauerhaft ohne Zusatzkosten speichern kannst.\n\nBlink Kamera und kostenlose Funktionen unterscheiden\n\nB"
+    },
+    {
+      "article_id": "article:de4607a4d878f7e8d1386291",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rundlagen findest du in der Alarm & Überwachung.\n\nBlink bietet unterschiedliche Kameras und Zubehörteile."
+    },
+    {
+      "article_id": "article:de4607a4d878f7e8d1386291",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "es Zubehör nötig sein. Prüfe, ob deine gewünschte Blink Kamera mit dem benötigten Modul zusammenarbeitet "
+    },
+    {
+      "article_id": "article:de4607a4d878f7e8d1386291",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\nLokale Clips\n\nPassendes Zubehör\n\nZugriff testen\n\nBlink bietet Sicherheitskameras für Wohnbereiche; Zusat"
+    },
+    {
+      "article_id": "article:de4607a4d878f7e8d1386291",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " versteckte Einschränkungen erfüllt.\n\nFazit\n\nEine Blink Kamera lässt sich nicht allein anhand des Hinweis"
+    },
+    {
+      "article_id": "article:de4607a4d878f7e8d1386291",
+      "rule": "DE_AGREEMENT",
+      "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
+      "excerpt": "mationen\n\nVertiefende Informationen findest du in der Einbruchalarm und Kameraüberwachung sinnvoll planen."
+    },
+    {
+      "article_id": "article:2ff4481474fe048b18f74eeb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te Verständigung\n\nInnenstation testen\n\nTüröffner\n\nSchlosskompatibel\n\nAnschluss klären\n\nNetzwerk\n\nSicherer Zugriff\n\nAu"
+    },
+    {
+      "article_id": "article:2ff4481474fe048b18f74eeb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "vorhanden ist. Hersteller geben an, welche Länge, Adernzahl und Versorgung erforderlich sind. Eine drahtlose "
+    },
+    {
+      "article_id": "article:2ff4481474fe048b18f74eeb",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "die zuverlässige Versorgung der Türstation. Prüfe außerdem, ob die Klingel ohne funktionierendes Internet we"
+    },
+    {
+      "article_id": "article:5b3af29fe4eacd01a9460457",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "lich prüfen lassen.\n\nOb genügend Verbrennungsluft nachströmt, muss für die tatsächliche Feuerstätte und das ge"
+    },
+    {
+      "article_id": "article:5b3af29fe4eacd01a9460457",
+      "rule": "DE_SUBJECT_VERB_AGREEMENT",
+      "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
+      "excerpt": "nd von Fenstern, Türen und angeschlossenen Räumen ist entscheidend. Mehr Grundlagen findest du in der V"
+    },
+    {
+      "article_id": "article:5b3af29fe4eacd01a9460457",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Ofen automatisch raumluftunabhängig macht. Gerät, Zuluftweg und Abgasanlage müssen zusammenpassen.\n\nBedarf er"
+    },
+    {
+      "article_id": "article:5b3af29fe4eacd01a9460457",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "bluftgerät\n\nUnterdruck möglich\n\nGemeinsam prüfen\n\nZuluftweg\n\nFreien Querschnitt\n\nWartung sichern\n\nRaumluftabh"
+    },
+    {
+      "article_id": "article:5b3af29fe4eacd01a9460457",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "uben im Abluftbetrieb, Lüftungsanlagen und andere luftabsaugende Geräte können die Druckverhältnisse eines Hauses "
+    },
+    {
+      "article_id": "article:5b3af29fe4eacd01a9460457",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ieb ohne fachliche Klärung keine sichere Lösung.\n\nZuluftwege dauerhaft freihalten\n\nRaumluftunabhängige Feuerst"
+    },
+    {
+      "article_id": "article:5b3af29fe4eacd01a9460457",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "bauliche Änderungen und prüfe den Parallelbetrieb luftabsaugender Anlagen. Eine persönliche Einschätzung nach Gefüh"
+    },
+    {
+      "article_id": "article:e6b21976fd8d5fb42e11e665",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "urchlass\n\nFreie Fläche\n\nNicht einengen\n\nMaterial\n\nStandortgeeignet\n\nWitterung prüfen\n\nAbdeckung\n\nReinigbar\n\nZugang e"
+    },
+    {
+      "article_id": "article:e6b21976fd8d5fb42e11e665",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "l\n\nStandortgeeignet\n\nWitterung prüfen\n\nAbdeckung\n\nReinigbar\n\nZugang erhalten\n\nEinbau\n\nSystemgerecht\n\nFachlich"
+    },
+    {
+      "article_id": "article:e6b21976fd8d5fb42e11e665",
+      "rule": "DE_SUBJECT_VERB_AGREEMENT",
+      "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
+      "excerpt": "larer Auslegung oder veränderter Gebäudesituation ist fachlicher Rat erforderlich. Ein geeigneter Ersat"
+    }
+  ],
   "publish_allowed": false
 }
