@@ -429,6 +429,7 @@ jobs:
                     response.get('phase'),response.get('technical_status'),
                     response.get('content_quality_status'),
                     [(e.get('error_code'),e.get('field_path')) for e in errors if isinstance(e,dict)])
+          PYPPMVERIFY
           # Feed a genuine PASS from the existing original PPM validator
           # straight back to the existing source/quality owner for the EXACT
           # unchanged manuscript. A diagnostic BLOCKED is never promoted.
