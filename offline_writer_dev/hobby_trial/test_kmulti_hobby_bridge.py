@@ -51,6 +51,13 @@ class OriginalIntakeTests(unittest.TestCase):
         self.assertEqual([x['article_type'] for x in batch['items']],list(TYPES))
         self.assertEqual(len(receipt['items']),5)
         self.assertEqual([x['metadata_binding'] for x in receipt['items']],batch['items'])
+        prepared=k.prepare(original)
+        self.assertEqual(
+            [x['own_rulebook'] for x in prepared['items']],
+            ['HOBBY_RATGEBER_WISSEN','HOBBY_FAQ','HOBBY_PFLEGE',
+             'HOBBY_VERGLEICH','HOBBY_ANLEITUNG'])
+        self.assertFalse(prepared['writer_can_run'])
+        self.assertFalse(prepared['publish_allowed'])
         # Reject another portal even if its original WordPress receipt is valid.
         from kmulti_portal_entry import stable_sha
         other=copy.deepcopy(self.p)  # FAQ is also a real permitted Hab type
