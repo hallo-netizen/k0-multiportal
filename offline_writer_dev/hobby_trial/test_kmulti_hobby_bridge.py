@@ -843,4 +843,103 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
                         hobby.index("HARD RESULT Hobbydepot"))
         self.assertNotIn("if: steps.route.outputs.portal_id == 'hab_und_bewahr'",hobby)
 
+class OriginalCommonAuthorRealTextRepairTests(unittest.TestCase):
+    """Test an actual change of the EXISTING Hobby HTML, no invented QA PASS."""
+
+    def setUp(self):
+        import sys, hashlib
+        root=Path(__file__).resolve().parents[2]
+        writer=root/'offline_writer_dev'
+        if str(writer) not in sys.path:
+            sys.path.insert(0,str(writer))
+        from kmulti_authoring_station import (
+            repair_hobby_author_from_existing_language_owner,AuthoringBlocked)
+        from kmulti_lt68 import visible_text,JAR_SHA256
+        self.repair=repair_hobby_author_from_existing_language_owner
+        self.block=AuthoringBlocked
+        self.visible_text=visible_text
+        self.jar_sha=JAR_SHA256
+        self.original=json.loads((root/'kmulti_author_drafts'/
+            'c6d9773481f0652f10db4711c0d882d88ffc73d6d65ed5437bf09914cefed9de.json').read_text(encoding='utf-8'))
+        self.mutated=copy.deepcopy(self.original)
+        before=self.mutated['articles'][0]['html']
+        self.assertEqual(before.count('bezahlbares'),1)
+        self.mutated['articles'][0]['html']=before.replace('bezahlbares','bezahlbahres',1)
+
+    def report(self):
+        import hashlib
+        rows=[]
+        for i,a in enumerate(self.mutated['articles']):
+            finding=[]
+            if i==0:
+                shown=self.visible_text(a['html'])
+                word='bezahlbahres'
+                self.assertEqual(shown.count(word),1)
+                finding=[{'rule_id':'GERMAN_SPELLER_RULE','message':'Unbekanntes Wort',
+                          'offset':shown.index(word),'length':len(word),
+                          'replacements':['bezahlbares']}]
+            rows.append({'article_id':a['article_id'],
+                'article_html_sha256':hashlib.sha256(a['html'].encode('utf-8')).hexdigest(),
+                'status':'REPAIR_REQUIRED' if finding else 'PASS',
+                'unresolved_findings':len(finding),'findings':finding})
+        return {'contract':'KMULTI_INDEPENDENT_LT68_BATCH_V1',
+                'engine':'LanguageTool 6.8','jar_sha256':self.jar_sha,
+                'status':'REPAIR_REQUIRED','java_process_count':1,
+                'article_count':len(rows),'items':rows}
+
+    def test_author_actually_fixes_html_and_preserves_original_order(self):
+        source=copy.deepcopy(self.mutated)
+        result=self.repair(self.mutated,self.report())
+        repaired=result['repaired_draft']
+        self.assertEqual(result['owner'],'KMULTI_HOBBY_AUTHOR')
+        self.assertEqual(len(result['actual_text_edits']),1)
+        self.assertEqual(repaired['articles'][0]['html'],self.original['articles'][0]['html'])
+        self.assertEqual(self.mutated,source,'Author must not mutate input before returning')
+        self.assertEqual([x['original_five_fields'] for x in repaired['articles']],
+                         [x['original_five_fields'] for x in source['articles']])
+        self.assertEqual([x['article_id'] for x in repaired['articles']],
+                         [x['article_id'] for x in source['articles']])
+        self.assertEqual(repaired['articles'][1:],source['articles'][1:])
+        self.assertFalse(result['quality_approved'])
+        self.assertTrue(result['original_language_owner_must_recheck'])
+
+    def test_same_author_refuses_ambiguous_or_missing_proposals(self):
+        for options in ([],['bezahlbares','bezahlbar'],['<script>']):
+            with self.subTest(options=options):
+                report=self.report()
+                report['items'][0]['findings'][0]['replacements']=options
+                with self.assertRaisesRegex(self.block,'NO_UNAMBIGUOUS_CORRECTION'):
+                    self.repair(self.mutated,report)
+
+    def test_same_author_refuses_stale_language_hash(self):
+        proof=self.report()
+        proof['items'][0]['article_html_sha256']='0'*64
+        with self.assertRaisesRegex(self.block,'STALE_OR_FOREIGN_TEXT'):
+            self.repair(self.mutated,proof)
+
+    def test_same_author_refuses_false_language_success(self):
+        proof=self.report()
+        proof['status']='PASS'
+        with self.assertRaisesRegex(self.block,'ORIGINAL_LT_OWNER_REQUIRED'):
+            self.repair(self.mutated,proof)
+
+    def test_author_does_not_edit_attributes_or_duplicate_words(self):
+        copy_with_ambiguous=copy.deepcopy(self.mutated)
+        copy_with_ambiguous['articles'][0]['html']=(
+            copy_with_ambiguous['articles'][0]['html'].replace(
+                '<p>Bogenschießen','<p data-note="bezahlbahres">Bogenschießen',1))
+        self.mutated=copy_with_ambiguous
+        with self.assertRaisesRegex(self.block,'NO_UNAMBIGUOUS_CORRECTION'):
+            self.repair(self.mutated,self.report())
+
+    def test_original_hobby_workflow_runs_and_persists_actual_author_repair(self):
+        root=Path(__file__).resolve().parents[2]
+        code=(root/'.github/workflows/kmulti-portal-auto-intake.yml').read_text(encoding='utf-8')
+        self.assertIn('repair_hobby_author_from_existing_language_owner(author,lt)',code)
+        self.assertIn("verified_lt=check_language(",code)
+        self.assertIn("author_file.write_text(",code)
+        self.assertIn('"kmulti_author_drafts/${CURRENT_HOBBY_BATCH}.json"',code)
+        self.assertIn("'original_author_repair_executed']=True",code)
+
+
 if __name__=='__main__':unittest.main(verbosity=2)
