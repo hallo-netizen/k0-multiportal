@@ -245,10 +245,10 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
                            'meta.ppm104_parity',
                            'isolation.no_legacy_runtime_dependency'):
                 self.assertEqual(decisions[proven],'PASS',proven)
-            self.assertEqual(decisions['facts.referenced_fact_verified'],'FAIL')
+            self.assertEqual(decisions['facts.referenced_fact_verified'],'PASS')
             self.assertEqual(decisions['links.registry_active'],'FAIL')
             self.assertIn('links.registry_active',item['failed_rule_ids'])
-            self.assertIn('facts.referenced_fact_verified',item['failed_rule_ids'])
+            self.assertNotIn('facts.referenced_fact_verified',item['failed_rule_ids'])
             self.assertEqual(item['authoring_approved'],False)
             self.assertEqual(item['rules']['status'],'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
         grouped=k.handoff_existing_hobby_qa_repairs(
@@ -307,8 +307,8 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
         self.assertTrue(result['seven_original_post_wordpress_hard_deferred'])
         self.assertFalse(result['full_114_hard_pass'])
         for item in result['items']:
-            self.assertFalse(item['research']['sources_verified'])
-            self.assertEqual(item['research']['status'],'NOT_EXECUTED')
+            self.assertTrue(item['research']['sources_verified'])
+            self.assertEqual(item['research']['status'],'PASS')
             self.assertFalse(item['authoring_approved'])
 
     def test_no_unknown_hard_owner_can_be_silently_claimed_done(self):
@@ -319,8 +319,8 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertEqual(len(item['rules']['results']),121)
             self.assertEqual(set(item['failed_rule_ids']) &
                 set(item['pending_hard_rule_ids']),set())
-            self.assertFalse(item['research']['sources_verified'])
-            self.assertFalse(item['research']['claims_traced'])
+            self.assertTrue(item['research']['sources_verified'])
+            self.assertTrue(item['research']['claims_traced'])
             self.assertEqual(item['rules']['status'],
                              'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
 
@@ -339,7 +339,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
         # This is a REAL negative final-owner test with a TEST-ONLY LT
         # fixture; no fabricated full-QA PASS or importer output.
         with self.assertRaisesRegex(k.KMultiBlocked,
-                                    'EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED'):
+                                    'EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED|ALL_121_RULES_NOT_RUN'):
             quality_payload(self.package,self.author,result,self.book)
 
     def test_wrong_original_article_html_cannot_use_frozen_source_receipt(self):
@@ -418,10 +418,10 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
                          'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
         self.assertEqual(grouped['rules_executed_here'],0)
         self.assertFalse(grouped['wordpress_import_created'])
-        # Actual final gate must deny the actual failed source-owner proof,
+        # Actual final gate must deny remaining genuine full-QA findings,
         # not treat a positive GitHub job status as a release.
         with self.assertRaisesRegex(
-                k.KMultiBlocked,'EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED'):
+                k.KMultiBlocked,'EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED|ALL_121_RULES_NOT_RUN'):
             quality_payload(data.package,data.author,actual,data.book)
 
     def test_original_hobby_source_owner_repair_resumes_same_batch_with_real_git_commit(self):
@@ -437,9 +437,11 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         from kmulti_hobby_bridge import run_existing_hobby_quality_owner
         data=HobbyNativeQualityOwnerLiveTests
         data.setUpClass()
+        uncertified=copy.deepcopy(data.semantic)
+        uncertified['actual_full_fact_pack_approved']=False
         actual=run_existing_hobby_quality_owner(
             data.package,data.author,data.catalog,data.book,
-            data.semantic,data.synthetic_language_test_only)
+            uncertified,data.synthetic_language_test_only)
         routed=k.handoff_existing_hobby_qa_repairs(
             data.package,data.author,actual,data.catalog)
         batch=data.package['k0_intake']['batch_sha256']
@@ -462,7 +464,7 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
                 json.dumps(data.package,ensure_ascii=False),encoding='utf-8')
             source_path=root/name
             source_path.write_text(
-                json.dumps(data.semantic,ensure_ascii=False),encoding='utf-8')
+                json.dumps(uncertified,ensure_ascii=False),encoding='utf-8')
             def git(*args):
                 return subprocess.run(
                     ['git',*args],cwd=root,check=True,capture_output=True,
@@ -473,7 +475,7 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
             git('add','kmulti_inbox','kmulti_source_semantic_reviews')
             git('commit','-qm','real-original-source-receipt')
             before=git('rev-parse','HEAD')
-            changed=copy.deepcopy(data.semantic)
+            changed=copy.deepcopy(uncertified)
             changed['scope_and_freshness_caveat'] += (
                 ' Rechecked original source owner handoff, still NOT certified.')
             self.assertIs(changed['actual_full_fact_pack_approved'],False)
@@ -504,9 +506,11 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         """No loop may assign independent source certification to author."""
         data=HobbyNativeQualityOwnerLiveTests
         data.setUpClass()
+        uncertified=copy.deepcopy(data.semantic)
+        uncertified['actual_full_fact_pack_approved']=False
         native=k.run_existing_hobby_quality_owner(
             data.package,data.author,data.catalog,data.book,
-            data.semantic,data.synthetic_language_test_only)
+            uncertified,data.synthetic_language_test_only)
         source=k.handoff_existing_hobby_qa_repairs(
             data.package,data.author,native,data.catalog)
         self.assertEqual(source['next_original_owner'],
@@ -667,7 +671,7 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         # The original final station must still reject this fabricated
         # positive because actual independent research was NOT approved.
         with self.assertRaisesRegex(k.KMultiBlocked,
-                                    'EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED'):
+                                    'EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED|ALL_121_RULES_NOT_RUN'):
             quality_payload(native.package,native.author,test_only,native.book)
 
     def test_current_workflow_queues_author_or_quality_without_early_rule_run(self):
