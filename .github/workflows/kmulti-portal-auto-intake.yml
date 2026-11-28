@@ -376,7 +376,7 @@ jobs:
             // Normalize only the PPM input view, never edit the source article.
             $html=preg_replace_callback("/<section\\b([^>]*)>/i",function($m){
                 if(!preg_match("/data-kmulti-block=\\x22([^\\x22]+)\\x22/",$m[1],$id))return $m[0];
-                return "<section".$m[1]." data-section-id=\\x22".$id[1]."\\x22>";
+                return "<section".$m[1]." data-section-id=".chr(34).$id[1].chr(34).">";
             },$original_html);
             $plan["canonical_article"]["body_html"]=$html;
             $plan["canonical_article"]["body_html_sha256"]=hash("sha256",$html);
