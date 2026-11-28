@@ -734,14 +734,14 @@ jobs:
                   Path('KMULTI_HOBBY_ORIGINAL_WP_LINK_READBACK_NOT_IMPORT.json').write_text(
                       json.dumps({k:v for k,v in wp_links.items()
                                   if k!='source_receipt'},
-                                 ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                                 ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
                   status['original_wordpress_category_link_readback']=wp_links['status']
                   if wp_links['verified']:
                       if wp_links['source_receipt']!=source_owner:
                           source_owner=wp_links['source_receipt']
                           existing_source_review.write_text(
                               json.dumps(source_owner,ensure_ascii=False,
-                                         indent=2)+'\\n',encoding='utf-8')
+                                         indent=2)+'\n',encoding='utf-8')
                       status['original_wordpress_links_issued_and_verified']=True
                   elif wp_links['status']=='ORIGINAL_WORDPRESS_CANONICAL_URL_AUTHOR_REPAIR_REQUIRED':
                       # Real WordPress resolved the path: make the original
@@ -764,17 +764,17 @@ jobs:
                           source_item['html_sha256']=hashlib.sha256(
                               article['html'].encode('utf-8')).hexdigest()
                       author_file.write_text(
-                          json.dumps(author,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                          json.dumps(author,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
                       source_owner['original_author_manuscript_blob_sha']=blob_hash(author_file)
                       existing_source_review.write_text(
-                          json.dumps(source_owner,ensure_ascii=False,indent=2)+'\\n',
+                          json.dumps(source_owner,ensure_ascii=False,indent=2)+'\n',
                           encoding='utf-8')
                       status['original_author_verified_wordpress_href_repairs']=changed_count
                       status['original_author_changed_html_requires_real_lt68_recheck']=True
                       status['status']='LIVE_HOBBY_ORIGINAL_WORDPRESS_LINK_AUTHOR_REPAIR_COMPLETED'
-                      result_file.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                      result_file.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
                       Path('KMULTI_HOBBY_LIVE_STATUS.json').write_text(
-                          json.dumps(status,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+                          json.dumps(status,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
                       print(json.dumps(status,ensure_ascii=False))
                       sys.exit(0)
                   # Original K-Multi runs only ONE later Hobby quality owner.
