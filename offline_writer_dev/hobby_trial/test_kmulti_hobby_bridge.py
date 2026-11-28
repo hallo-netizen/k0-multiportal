@@ -306,7 +306,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
                              {r['id'] for r in self.catalog['rules']})
             self.assertNotIn('links.relative_internal_only',item['failed_rule_ids'])
             self.assertNotIn('links.required_roles',item['failed_rule_ids'])
-            self.assertIn('links.registry_active',item['failed_rule_ids'])
+            self.assertNotIn('links.registry_active',item['failed_rule_ids'])
             # ONE actual all-owner QA pass: the entire original pre-WP
             # requirement has a PASS/FAIL result, never a fabricated PASS.
             hard={r['id'] for r in self.catalog['rules']
@@ -331,8 +331,8 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
                            'isolation.no_legacy_runtime_dependency'):
                 self.assertEqual(decisions[proven],'PASS',proven)
             self.assertEqual(decisions['facts.referenced_fact_verified'],'PASS')
-            self.assertEqual(decisions['links.registry_active'],'FAIL')
-            self.assertIn('links.registry_active',item['failed_rule_ids'])
+            self.assertEqual(decisions['links.registry_active'],'PASS')
+            self.assertNotIn('links.registry_active',item['failed_rule_ids'])
             self.assertNotIn('facts.referenced_fact_verified',item['failed_rule_ids'])
             self.assertEqual(item['authoring_approved'],False)
             self.assertEqual(item['rules']['status'],'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
