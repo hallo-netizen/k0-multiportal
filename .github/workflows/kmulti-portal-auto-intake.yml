@@ -182,6 +182,15 @@ jobs:
             unzip -q /tmp/kmulti-lt68/LanguageTool-6.8.zip -d /tmp/kmulti-lt68
             echo '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8  /tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar' | sha256sum -c -
           fi
+          # Original signed PPM 6.7.9 engine: same immutable asset used by K0,
+          # not K0 execution, no duplicate checker, no content decision here.
+          mkdir -p /tmp/kmulti-original-ppm
+          curl --fail --location --retry 3 --connect-timeout 25 --max-time 180 \
+            'https://raw.githubusercontent.com/hallo-netizen/affiliate-pferdeportal/507485e3aa0f2c4483d63f21695f17803c1891cb/control/startmaster0107/runtime_packages/PORTAL_PRODUCTION_MACHINE_V6.7.9_SIGNED_ARTICLE_TYPE_EXTENSION_ROOTFIX_FINAL.zip' \
+            -o /tmp/kmulti-original-ppm/original-ppm679.zip
+          echo 'acbda93bd1c4292de7aaf88db2195631103991ff508b36c88cb694714818abd1  /tmp/kmulti-original-ppm/original-ppm679.zip' | sha256sum -c -
+          unzip -q /tmp/kmulti-original-ppm/original-ppm679.zip -d /tmp/kmulti-original-ppm
+          php -r 'require "/tmp/kmulti-original-ppm/portal-production-machine/tests/bootstrap-test.php"; if (!class_exists("PPM679_Content_Validator")) exit(2); echo "ORIGINAL_PPM679_ENGINE_BOUND\\n";'
           python - <<'PY'
           import hashlib, json, os, sys, re
           from pathlib import Path
