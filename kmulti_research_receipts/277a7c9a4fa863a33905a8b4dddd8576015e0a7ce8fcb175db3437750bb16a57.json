@@ -1,0 +1,462 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "277a7c9a4fa863a33905a8b4dddd8576015e0a7ce8fcb175db3437750bb16a57",
+  "item_count": 10,
+  "total_claims": 30,
+  "distinct_official_sources": 10,
+  "sources": {
+    "https://de.wikipedia.org/wiki/Ofen": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "df94b39e9f05321010d70778a3cc788384df93f993cdf3815ba2c6805b632698",
+      "matched_claim_count": 9
+    },
+    "https://de.wikipedia.org/wiki/Kamin": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "fdc2f6199a80592db1d52499184f59b42a5bfc0719126a9c1e942ace240817c5",
+      "matched_claim_count": 5
+    },
+    "https://de.wikipedia.org/wiki/Kontrollierte_Wohnrauml%C3%BCftung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "572efd8d54c98196c97ed8c313a85f12bfa9e70bbbf4b549f05c6a7b1fcf7b7b",
+      "matched_claim_count": 3
+    },
+    "https://de.wikipedia.org/wiki/L%C3%BCftungsanlage": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "367412d2dec185c139fa0dfe546915e7a01941ce3ff5d6986678a0aeeca459e0",
+      "matched_claim_count": 3
+    },
+    "https://de.wikipedia.org/wiki/W%C3%A4rmer%C3%BCckgewinnung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "4fd6b1e47585a8cdc963b90ede05521a2c9c6993a540f5b57a83a9efb7d9f562",
+      "matched_claim_count": 2
+    },
+    "https://de.wikipedia.org/wiki/W%C3%A4rmetauscher": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "feb539864743788ee4fbb70ff15bfb97edbd350b2f30bf8159c500ae54e00f22",
+      "matched_claim_count": 1
+    },
+    "https://de.wikipedia.org/wiki/L%C3%BCftung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "b943381daf4d0961f47ab97f27a6ad31008543a3ef59eb084de87b272a63281a",
+      "matched_claim_count": 1
+    },
+    "https://de.wikipedia.org/wiki/Au%C3%9Fenluftdurchlass": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "798af3fb4f4ded20000f74fedcc0767e04367aa96b9d8b5babbd0368e89ee56c",
+      "matched_claim_count": 3
+    },
+    "https://de.wikipedia.org/wiki/Luft-Abgas-System": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "89878c16751ff73071b0ec0c7948340bf5f96e261c1dc601e5e6d57619a48cac",
+      "matched_claim_count": 1
+    },
+    "https://de.wikipedia.org/wiki/Ventilator": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "9cabf10febad206ab3e8ef88235ac5a6a9c1f8d160fef1cac459989a68ebf966",
+      "matched_claim_count": 2
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:642cc5af4bb4203b7ef81d59",
+      "original_five_fields": {
+        "title": "Verbrennungsluft aus dem Keller für Feuerstätten beurteilen",
+        "target_keyword": "verbrennungsluft aus dem keller",
+        "category": "c23-verbrennungsluft-und-lueftung-fachgerecht-planen-f0581f8afe",
+        "article_type": "Beratung",
+        "plan_slot": "410bb574858fb3d308f87f4e6476e4f44fd1bb7dff0da177349cc1cfaa230e87"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "f311431963514bac",
+          "statement": "In modernen Gebäuden kann die Verbrennungsluft geeigneter Öfen durch gesonderte Zuleitungen kommen.",
+          "source_url": "https://de.wikipedia.org/wiki/Ofen",
+          "evidence_text": "Verbrennungsluft über Leitungen oder Schächte zugeführt wird",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "df94b39e9f05321010d70778a3cc788384df93f993cdf3815ba2c6805b632698"
+        },
+        {
+          "fact_id": "a0688731258eba77",
+          "statement": "Undichte ältere Gebäude können Verbrennungsluft über Leckagen nachführen.",
+          "source_url": "https://de.wikipedia.org/wiki/Ofen",
+          "evidence_text": "durch Leckagen an den Fenstern",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "df94b39e9f05321010d70778a3cc788384df93f993cdf3815ba2c6805b632698"
+        },
+        {
+          "fact_id": "3f95caafaa59f60d",
+          "statement": "Für offene Kamine ist die Nachströmung von Verbrennungsluft entscheidend.",
+          "source_url": "https://de.wikipedia.org/wiki/Kamin",
+          "evidence_text": "ausreichend Verbrennungsluft und Nebenluft",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "fdc2f6199a80592db1d52499184f59b42a5bfc0719126a9c1e942ace240817c5"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:846d7b62a0240e40e682f509",
+      "original_five_fields": {
+        "title": "Steuerung der Raumlüftung auf Bedarf und Sicherheit abstimmen",
+        "target_keyword": "raumlüftung steuerung",
+        "category": "c23-verbrennungsluft-und-lueftung-fachgerecht-planen-f0581f8afe",
+        "article_type": "Beratung",
+        "plan_slot": "4d176bde4452984b6b58e6a703a126e44a60d8b0c36cd2dcd9767a25db9aebe0"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "ad87379760a004a1",
+          "statement": "Wohnraumlüftungen können anhand von CO2-Bedarf bedarfsorientiert gesteuert werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Kontrollierte_Wohnrauml%C3%BCftung",
+          "evidence_text": "Neuere Anlagen arbeiten bedarfsorientiert",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "572efd8d54c98196c97ed8c313a85f12bfa9e70bbbf4b549f05c6a7b1fcf7b7b"
+        },
+        {
+          "fact_id": "3c53b2fe1e122906",
+          "statement": "Eine kontrollierte Wohnraumlüftung wird nach dem notwendigen Luftstrom ausgelegt.",
+          "source_url": "https://de.wikipedia.org/wiki/Kontrollierte_Wohnrauml%C3%BCftung",
+          "evidence_text": "Auslegung einer kontrollierten Wohnraumlüftung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "572efd8d54c98196c97ed8c313a85f12bfa9e70bbbf4b549f05c6a7b1fcf7b7b"
+        },
+        {
+          "fact_id": "703d686a387f79c2",
+          "statement": "Lüftungsanlagen können nach dem jeweiligen Luftbedarf ausgelegt werden.",
+          "source_url": "https://de.wikipedia.org/wiki/L%C3%BCftungsanlage",
+          "evidence_text": "Die notwendige Luftleistung und Qualität wird bedarfsabhängig ermittelt",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "367412d2dec185c139fa0dfe546915e7a01941ce3ff5d6986678a0aeeca459e0"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:2b9b082996afe0f887add184",
+      "original_five_fields": {
+        "title": "Raumlüftung mit Wärmetauscher für Wohnräume auswählen",
+        "target_keyword": "raumlüftung mit wärmetauscher",
+        "category": "c23-verbrennungsluft-und-lueftung-fachgerecht-planen-f0581f8afe",
+        "article_type": "Beratung",
+        "plan_slot": "4893922aa3282ba43b0e4856f63f7bafb7c9a39086b9f621cb662591a8c8014b"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "aff2b3538b74289e",
+          "statement": "Wärmerückgewinnung nutzt die Energie aus Abluft zur Temperierung der Zuluft.",
+          "source_url": "https://de.wikipedia.org/wiki/W%C3%A4rmer%C3%BCckgewinnung",
+          "evidence_text": "Energieinhalt der Abluft genutzt",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "4fd6b1e47585a8cdc963b90ede05521a2c9c6993a540f5b57a83a9efb7d9f562"
+        },
+        {
+          "fact_id": "9d98d55a791e595c",
+          "statement": "Luft-Luft-Wärmetauscher können für die Rückgewinnung von Abluftwärme eingesetzt werden.",
+          "source_url": "https://de.wikipedia.org/wiki/W%C3%A4rmetauscher",
+          "evidence_text": "Abluftwärmenutzung zur Wärmerückgewinnung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "feb539864743788ee4fbb70ff15bfb97edbd350b2f30bf8159c500ae54e00f22"
+        },
+        {
+          "fact_id": "ba5041e76e1090ca",
+          "statement": "Eine Wärmerückgewinnung kann in eine kontrollierte Wohnraumlüftung integriert sein.",
+          "source_url": "https://de.wikipedia.org/wiki/W%C3%A4rmer%C3%BCckgewinnung",
+          "evidence_text": "auch Wärmerückgewinnung integriert werden",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "4fd6b1e47585a8cdc963b90ede05521a2c9c6993a540f5b57a83a9efb7d9f562"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:d01797812c4869084c6c346c",
+      "original_five_fields": {
+        "title": "Automatische Raumlüftung in Haus und Wohnung planen",
+        "target_keyword": "automatische raumlüftung",
+        "category": "c23-verbrennungsluft-und-lueftung-fachgerecht-planen-f0581f8afe",
+        "article_type": "Beratung",
+        "plan_slot": "79cb4b2d2fdff304719cdffbf7dddad8d41a0ae65da21a141583ff5a46102e0c"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "18f0d8c9ded58ea1",
+          "statement": "Kontrollierte natürliche Lüftung öffnet Fenster oder andere Öffnungen automatisch.",
+          "source_url": "https://de.wikipedia.org/wiki/L%C3%BCftung",
+          "evidence_text": "kontrollierte natürliche Lüftung kommt ohne Ventilator aus",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "b943381daf4d0961f47ab97f27a6ad31008543a3ef59eb084de87b272a63281a"
+        },
+        {
+          "fact_id": "e71c2ef700c1f3fe",
+          "statement": "Raumlüftungsanlagen können verschiedene Zuluft- und Abluftführungen haben.",
+          "source_url": "https://de.wikipedia.org/wiki/L%C3%BCftungsanlage",
+          "evidence_text": "kombinierte Zu- und Abluftanlagen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "367412d2dec185c139fa0dfe546915e7a01941ce3ff5d6986678a0aeeca459e0"
+        },
+        {
+          "fact_id": "36940189ae4e269d",
+          "statement": "Neuere Wohnraumlüftungen können bedarfsorientiert arbeiten.",
+          "source_url": "https://de.wikipedia.org/wiki/Kontrollierte_Wohnrauml%C3%BCftung",
+          "evidence_text": "Neuere Anlagen arbeiten bedarfsorientiert",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "572efd8d54c98196c97ed8c313a85f12bfa9e70bbbf4b549f05c6a7b1fcf7b7b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:00c9fd6e15008a57f9997e1d",
+      "original_five_fields": {
+        "title": "Außenluftdurchlässe für die Verbrennungsluft prüfen",
+        "target_keyword": "ald verbrennungsluft",
+        "category": "r3-verbrennungsluft-bei-gasgeraeten-27841cdd",
+        "article_type": "Beratung",
+        "plan_slot": "283652669e7aca9200dface09e0f4c0ffe8bc7d470e3add6da5e37f18c272f50"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "5fb5b7965ec94f68",
+          "statement": "Ein Außenluftdurchlass kann in Wand oder Fensterlaibung eingebaut werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Au%C3%9Fenluftdurchlass",
+          "evidence_text": "in Wänden, Fensterlaibungen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "798af3fb4f4ded20000f74fedcc0767e04367aa96b9d8b5babbd0368e89ee56c"
+        },
+        {
+          "fact_id": "5347819b43b2756b",
+          "statement": "Außenluftdurchlässe sind Einrichtungen zur passiven Lüftung.",
+          "source_url": "https://de.wikipedia.org/wiki/Au%C3%9Fenluftdurchlass",
+          "evidence_text": "ermöglichen die passive Lüftung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "798af3fb4f4ded20000f74fedcc0767e04367aa96b9d8b5babbd0368e89ee56c"
+        },
+        {
+          "fact_id": "04fb364ba082bb2f",
+          "statement": "Außenluftdurchlässe können mit Abluftventilatoren kombiniert werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Au%C3%9Fenluftdurchlass",
+          "evidence_text": "in Verbindung mit Abluftventilatoren",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "798af3fb4f4ded20000f74fedcc0767e04367aa96b9d8b5babbd0368e89ee56c"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:964d13ff86a36e216298df87",
+      "original_five_fields": {
+        "title": "Was ist Verbrennungsluft bei Feuerstätten?",
+        "target_keyword": "verbrennungsluft definition",
+        "category": "c23-verbrennungsluft-raumlueftung-haeufige-fragen-749bd22356",
+        "article_type": "FAQ",
+        "plan_slot": "9c895efd3973d160ac0e6fcc30d4c5f7ff6240740135f1da918468ca4a42799a"
+      },
+      "portal_rulebook_id_after_research": "HAB_FAQ",
+      "fact_rows": [
+        {
+          "fact_id": "29e34a2c85d9c0bc",
+          "statement": "Verbrennungsluft liefert den notwendigen Sauerstoff für eine Feuerstätte.",
+          "source_url": "https://de.wikipedia.org/wiki/Ofen",
+          "evidence_text": "zur Verbrennung nötigen Sauerstoff",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "df94b39e9f05321010d70778a3cc788384df93f993cdf3815ba2c6805b632698"
+        },
+        {
+          "fact_id": "7ca3f5e4d2844ed1",
+          "statement": "Raumluftunabhängige Feuerstätten können von außen mit Luft versorgt werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Ofen",
+          "evidence_text": "mit Luft bzw. Sauerstoff von außen versorgt",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "df94b39e9f05321010d70778a3cc788384df93f993cdf3815ba2c6805b632698"
+        },
+        {
+          "fact_id": "689f1a24476e66b3",
+          "statement": "Bei offenen Kaminen ist nachströmende Luft im Aufstellraum nötig.",
+          "source_url": "https://de.wikipedia.org/wiki/Kamin",
+          "evidence_text": "in den Aufstellraum nachströmen kann",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "fdc2f6199a80592db1d52499184f59b42a5bfc0719126a9c1e942ace240817c5"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:4a3b24da11e182e0f678a1a6",
+      "original_five_fields": {
+        "title": "Absperrklappen in der Verbrennungsluftzufuhr sicher beurteilen",
+        "target_keyword": "verbrennungsluft absperrklappe",
+        "category": "r3-luftzufuhr-bei-kaminbetrieb-62efa87d",
+        "article_type": "Beratung",
+        "plan_slot": "2a57752712646dabc7d16adfce23b3a3801b9d4e5d9ffbe5f7e45daef135d10f"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "b834e4bf9f5deba1",
+          "statement": "Eine fehlende Nachströmung beeinflusst die Verbrennung und Abgasführung.",
+          "source_url": "https://de.wikipedia.org/wiki/Kamin",
+          "evidence_text": "ausreichend Verbrennungsluft und Nebenluft",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "fdc2f6199a80592db1d52499184f59b42a5bfc0719126a9c1e942ace240817c5"
+        },
+        {
+          "fact_id": "2d26198776869872",
+          "statement": "Moderne dichte Gebäude gewährleisten keine automatische Nachströmung.",
+          "source_url": "https://de.wikipedia.org/wiki/Ofen",
+          "evidence_text": "Frischluftzufuhr nicht mehr automatisch gewährleistet",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "df94b39e9f05321010d70778a3cc788384df93f993cdf3815ba2c6805b632698"
+        },
+        {
+          "fact_id": "3bdb9243c9ae1ceb",
+          "statement": "In Luft-Abgas-Systemen kann Frischluft getrennt geführt werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Luft-Abgas-System",
+          "evidence_text": "die Zuluft im äußeren Rohr geleitet werden",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "89878c16751ff73071b0ec0c7948340bf5f96e261c1dc601e5e6d57619a48cac"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:c6052b2485118eea4e0eddbd",
+      "original_five_fields": {
+        "title": "Verbrennungsluftversorgung für Holzheizungen prüfen",
+        "target_keyword": "verbrennungsluft holzheizung",
+        "category": "c23-verbrennungsluft-und-lueftung-fachgerecht-planen-f0581f8afe",
+        "article_type": "Beratung",
+        "plan_slot": "f31a710b2fa14db659fe5a8a617a90fbc3dcd09bed79576a484fe26b14c5c900"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "905b6f1b76c7c62d",
+          "statement": "Bei einer Holzfeuerstätte unterscheidet sich die Luftführung nach Raumluftabhängigkeit.",
+          "source_url": "https://de.wikipedia.org/wiki/Ofen",
+          "evidence_text": "raumluftabhängiger und raumluftunabhängiger Luftzufuhr",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "df94b39e9f05321010d70778a3cc788384df93f993cdf3815ba2c6805b632698"
+        },
+        {
+          "fact_id": "4b7c303b3d2961d8",
+          "statement": "Verbrennungsluft kann für geeignete Feuerstätten über Schächte zugeführt werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Ofen",
+          "evidence_text": "Verbrennungsluft über Leitungen oder Schächte zugeführt wird",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "df94b39e9f05321010d70778a3cc788384df93f993cdf3815ba2c6805b632698"
+        },
+        {
+          "fact_id": "f0b69568b54bcb99",
+          "statement": "Bei einem Kamin muss ausreichend Luft nachströmen können.",
+          "source_url": "https://de.wikipedia.org/wiki/Kamin",
+          "evidence_text": "ausreichend Verbrennungsluft und Nebenluft",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "fdc2f6199a80592db1d52499184f59b42a5bfc0719126a9c1e942ace240817c5"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:4047e092d7dff3ec4a595a17",
+      "original_five_fields": {
+        "title": "Ventilatoren für die Raumlüftung auswählen",
+        "target_keyword": "raumlüftung ventilator",
+        "category": "c23-verbrennungsluft-und-lueftung-fachgerecht-planen-f0581f8afe",
+        "article_type": "Beratung",
+        "plan_slot": "1b054772d25cba79b8eca2a470cb53263b33538023faf6bdf98206f383959876"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "7444da617f9f90f9",
+          "statement": "Ventilatoren fördern gasförmige Medien.",
+          "source_url": "https://de.wikipedia.org/wiki/Ventilator",
+          "evidence_text": "die ein gasförmiges Fluid fördert",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "9cabf10febad206ab3e8ef88235ac5a6a9c1f8d160fef1cac459989a68ebf966"
+        },
+        {
+          "fact_id": "d0ba7cadaf58073f",
+          "statement": "Ventilatoren unterscheiden sich nach Druckaufbau und Volumenstrom.",
+          "source_url": "https://de.wikipedia.org/wiki/Ventilator",
+          "evidence_text": "der erreichbaren Druckerhöhung und des Volumenstroms",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "9cabf10febad206ab3e8ef88235ac5a6a9c1f8d160fef1cac459989a68ebf966"
+        },
+        {
+          "fact_id": "adb133453da406ea",
+          "statement": "Lüftungsanlagen führen Außenluft zu und Abluft ab.",
+          "source_url": "https://de.wikipedia.org/wiki/L%C3%BCftungsanlage",
+          "evidence_text": "belastete Abluft abgeführt",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "367412d2dec185c139fa0dfe546915e7a01941ce3ff5d6986678a0aeeca459e0"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:e805f8ce586edafff13accd1",
+      "original_five_fields": {
+        "title": "Verbrennungsluft für Pelletöfen sicherstellen",
+        "target_keyword": "verbrennungsluft pelletofen",
+        "category": "r3-luftzufuhr-bei-kaminbetrieb-62efa87d",
+        "article_type": "Beratung",
+        "plan_slot": "bff3e371d9a413cf00f0486a344d69512a6d9b8da67c9316caa9e3a13ad52221"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "0dce27ac3061cf07",
+          "statement": "Für raumluftunabhängige Öfen kann Verbrennungsluft über Leitungen zugeführt werden.",
+          "source_url": "https://de.wikipedia.org/wiki/Ofen",
+          "evidence_text": "Verbrennungsluft über Leitungen oder Schächte zugeführt wird",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "df94b39e9f05321010d70778a3cc788384df93f993cdf3815ba2c6805b632698"
+        },
+        {
+          "fact_id": "26365e9e848e03da",
+          "statement": "Die Verbrennungsluft kann je nach Feuerstätte aus dem Innenraum stammen.",
+          "source_url": "https://de.wikipedia.org/wiki/Ofen",
+          "evidence_text": "zur Verbrennung nötigen Sauerstoff aus dem Innenraum",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "df94b39e9f05321010d70778a3cc788384df93f993cdf3815ba2c6805b632698"
+        },
+        {
+          "fact_id": "3abc7060410af290",
+          "statement": "Eine ausreichende Luftnachströmung ist für Kaminbetrieb grundsätzlich relevant.",
+          "source_url": "https://de.wikipedia.org/wiki/Kamin",
+          "evidence_text": "ausreichend Verbrennungsluft und Nebenluft",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "fdc2f6199a80592db1d52499184f59b42a5bfc0719126a9c1e942ace240817c5"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
