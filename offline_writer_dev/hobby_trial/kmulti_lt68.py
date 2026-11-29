@@ -73,7 +73,8 @@ def _frozen_wp_title_de_case(article_html, rendered, relative_offset, length, ru
              if isinstance(c,dict)}
     for anchor in re.finditer(r'<a\b([^>]*)>([^<]*)</a>', article_html):
         attrs, caption_html = anchor.groups()
-        if 'data-kmulti-link-role="further_information"' not in attrs:
+        # Frozen WordPress titles are immutable in every existing link role.
+        if not re.search(r'data-kmulti-link-role="(?:parent_category|semantic_related|further_information)"', attrs):
             continue
         url = re.search(r'\bhref="/category/([^/]+)/"', attrs)
         if not url:
