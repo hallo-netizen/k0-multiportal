@@ -1,0 +1,85 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 2,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Überwachungskameras ohne Abo auswählen",
+                "target_keyword": "kamera ohne abo",
+                "category": "einbruch-und-haus-und-wohnung-alarm-und-uberwachung-2",
+                "article_type": "Beratung",
+                "plan_slot": "23f1a3e27b8a3f74e1b5f336d9a2d34f26beba42bfe15017888ffc02b43854ec"
+            },
+            {
+                "title": "Datenschutz bei privaten Überwachungskameras beachten",
+                "target_keyword": "kamera datenschutz",
+                "category": "einbruch-und-diebstahl-haus-und-wohnung-kameras-und-datenschutz-101",
+                "article_type": "Beratung",
+                "plan_slot": "af57e570eb3cf8b966be0925f8ed676be54fa6c9bb761c025b21a51ecc28bb3d"
+            }
+        ],
+        "batch_sha256": "dcf736c895d03f06697239009849d680eb9a8db0a3810f5c16c1c3962d56f2c8"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "hab-und-bewahr.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 2,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Überwachungskameras ohne Abo auswählen",
+                    "target_keyword": "kamera ohne abo",
+                    "category": "einbruch-und-haus-und-wohnung-alarm-und-uberwachung-2",
+                    "article_type": "Beratung",
+                    "plan_slot": "23f1a3e27b8a3f74e1b5f336d9a2d34f26beba42bfe15017888ffc02b43854ec"
+                },
+                {
+                    "title": "Datenschutz bei privaten Überwachungskameras beachten",
+                    "target_keyword": "kamera datenschutz",
+                    "category": "einbruch-und-diebstahl-haus-und-wohnung-kameras-und-datenschutz-101",
+                    "article_type": "Beratung",
+                    "plan_slot": "af57e570eb3cf8b966be0925f8ed676be54fa6c9bb761c025b21a51ecc28bb3d"
+                }
+            ],
+            "batch_sha256": "dcf736c895d03f06697239009849d680eb9a8db0a3810f5c16c1c3962d56f2c8"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Überwachungskameras ohne Abo auswählen",
+                    "target_keyword": "kamera ohne abo",
+                    "category": "einbruch-und-haus-und-wohnung-alarm-und-uberwachung-2",
+                    "article_type": "Beratung",
+                    "plan_slot": "23f1a3e27b8a3f74e1b5f336d9a2d34f26beba42bfe15017888ffc02b43854ec"
+                },
+                "order_id": "TXE-bf611f478c15dbb7b7fbef2ba103ceca",
+                "article_id": "article:ab5f68c7b5a2d686210b37e4",
+                "search_intent": "Herstellerunabhängig eine private Überwachungskamera ohne laufendes Abo auswählen und verfügbare Speicherfunktionen beurteilen."
+            },
+            {
+                "metadata_binding": {
+                    "title": "Datenschutz bei privaten Überwachungskameras beachten",
+                    "target_keyword": "kamera datenschutz",
+                    "category": "einbruch-und-diebstahl-haus-und-wohnung-kameras-und-datenschutz-101",
+                    "article_type": "Beratung",
+                    "plan_slot": "af57e570eb3cf8b966be0925f8ed676be54fa6c9bb761c025b21a51ecc28bb3d"
+                },
+                "order_id": "TXE-85c0d4ffb29635b4d79c5561ea77f6e9",
+                "article_id": "article:1454d5b2c0d7dc1657ad6ec2",
+                "search_intent": "Datenschutz beim Einsatz privater Überwachungskameras am Haus beachten, insbesondere Bildausschnitt, Aufzeichnung und Rechte Dritter."
+            }
+        ],
+        "manifest_sha256": "b349ed2fad18f1d5973213b184998bcafc2574e6bcfce62ae535352b533dd62b"
+    }
+}
