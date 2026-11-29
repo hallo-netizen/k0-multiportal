@@ -291,7 +291,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
         self.assertFalse(invalid['all_107_pre_wordpress_hard_pass'])
         self.assertFalse(invalid['wordpress_import_created'])
 
-    def test_current_three_hobby_articles_get_actual_verified_pre_wordpress_quality(self):
+    def test_current_three_hobby_articles_duplicate_links_return_to_original_repair(self):
         result=k.run_existing_hobby_quality_owner(
             self.package,self.author,self.catalog,self.book,
             self.semantic,self.synthetic_language_test_only)
@@ -334,17 +334,47 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertEqual(decisions['links.registry_active'],'PASS')
             self.assertNotIn('links.registry_active',item['failed_rule_ids'])
             self.assertNotIn('facts.referenced_fact_verified',item['failed_rule_ids'])
-            self.assertTrue(item['authoring_approved'])
-            self.assertEqual(item['rules']['status'],'READY_FOR_WORDPRESS_DRAFT_VERIFY')
+            # The actual current manuscripts each use one category twice.
+            # They MUST be rejected by the same original link checker.
+            self.assertFalse(item['authoring_approved'])
+            self.assertEqual(item['rules']['status'],
+                             'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
+            self.assertEqual(item['failed_rule_ids'],['links.bound_pairs_exact'])
+            checked=next(x for x in results
+                if x['rule_id']=='links.bound_pairs_exact')
+            self.assertEqual(checked['status'],'FAIL')
+            self.assertEqual(len(
+                checked['evidence']['duplicate_internal_link_destinations']),1)
+            self.assertEqual(
+                checked['evidence']['actual_distinct_destination_count'],2)
+            self.assertEqual(
+                checked['evidence']['expected_distinct_destination_count'],3)
         grouped=k.handoff_existing_hobby_qa_repairs(
             self.package,self.author,result,self.catalog)
-        self.assertEqual(grouped['status'],'QA_RECEIVED_WAITING_UNCHANGED_FINAL_GATE')
-        self.assertEqual(grouped['groups'],[])
-        self.assertEqual(grouped['next_original_owner'],'ORIGINAL_UNCHANGED_FINAL_GATE')
+        self.assertEqual(grouped['status'],'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
+        self.assertEqual([x['original_rule_owner'] for x in grouped['groups']],
+                         ['structural_checker'])
+        self.assertEqual(grouped['next_original_owner'],'KMULTI_HOBBY_AUTHOR')
+        self.assertEqual(len(grouped['groups'][0]['findings']),3)
         self.assertEqual(len(grouped['pending_quality_owner_groups']),0)
         self.assertEqual(len(grouped['deferred_post_wordpress_rule_ids']),7)
         self.assertTrue(all(g['original_rule_owner'] for g in grouped['pending_quality_owner_groups']))
         self.assertEqual(grouped['rules_executed_here'],0)
+
+    def test_canonical_duplicate_links_and_distinct_internal_targets(self):
+        canonical=k._canonical_internal_link_target
+        self.assertEqual(canonical('/category/Bogen/'),
+                         canonical('/category/bogen'))
+        self.assertEqual(canonical('/category/bogenschie%C3%9Fen/'),
+                         canonical('/category/bogenschießen'))
+        self.assertIsNone(canonical('https://example.org/category/bogen/'))
+        self.assertIsNone(canonical('//example.org/category/bogen/'))
+        self.assertIsNone(canonical('/category/bogen/?utm_source=x'))
+        distinct=['/category/bogen/','/category/3d-bogen/',
+                  '/category/ausruestung/']
+        self.assertEqual(len({canonical(url) for url in distinct}),3)
+        # This is an identity-only positive; the real WordPress source
+        # owner must still verify that every page actually exists.
 
     def test_negative_hobby_system_contract_fails_if_original_catalog_is_modified(self):
         original=k.run_existing_hobby_quality_owner(
@@ -381,7 +411,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
         lt_new['items'][0]['status']='FAIL'
         self.assertNotEqual(proof['language_owner_receipt_sha256'],
                             k.sha(lt_new))
-        self.assertTrue(proof['all_107_pre_wordpress_hard_pass'])
+        self.assertFalse(proof['all_107_pre_wordpress_hard_pass'])
         self.assertFalse(proof['wordpress_import_created'])
         # A changed HTML identity cannot borrow the original source approval.
         stale=copy.deepcopy(data.semantic)
@@ -422,9 +452,9 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertTrue(item['research']['sources_verified'])
             self.assertTrue(item['research']['claims_traced'])
             self.assertEqual(item['rules']['status'],
-                             'READY_FOR_WORDPRESS_DRAFT_VERIFY')
-            self.assertTrue(item['authoring_approved'])
-            self.assertEqual(item['failed_rule_ids'],[])
+                             'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
+            self.assertFalse(item['authoring_approved'])
+            self.assertEqual(item['failed_rule_ids'],['links.bound_pairs_exact'])
             self.assertEqual(len(item['pending_hard_rule_ids']),7)
 
     def test_one_original_full_batch_owner_then_unchanged_final_gate_denies_unsupported_approval(self):
