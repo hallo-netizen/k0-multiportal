@@ -1034,10 +1034,9 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         original_id_verified=manifest.get('site_host')=='www.hobby-depot.de'
         catalogue_guard=len(rows)==121 and len(ids)==121 and (
             sum(x['classification']=='HARD' for x in rows)==114)
-        # Existing K-Multi owns article quality; only its ORIGINAL rule
-        # catalog, original verified facts, article text and LanguageTool
-        # may authorize this quality run. The historical PPM program is
-        # neither invoked nor accepted as a direct/indirect dependency.
+        # This owner uses only the approved K-Multi 121-rule catalog,
+        # the genuine original source, WordPress and LanguageTool receipts.
+        # It does not execute an additional independent content checker.
         exact_parity=(catalogue_guard and
             catalog.get('contract')=='K10_CENTRAL_RULE_CATALOG_V2' and
             approved_bundle.get('shared_catalog_sha256')==sha(catalog) and
@@ -1220,7 +1219,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                     bool(values['global']['canonical_table_classes']),
                     'unchanged_table_rule_authority_is_present'),
                 'meta.ppm104_parity':(exact_parity,
-                    'original_catalog_has_104_distinct_ppm_parity_rows'),
+                    'current_shared_121_catalog_identity_and_original_rulebook_hash'),
             },
             'baseline_guard':{
                 'baseline.external_gate_hash_binding':(real_baseline_bound,
