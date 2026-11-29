@@ -1,0 +1,183 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "898e78bdcacfa4bb21f22672de925c865b47f9487517404a9e88580b0b39dc01",
+  "item_count": 3,
+  "total_claims": 12,
+  "distinct_official_sources": 4,
+  "sources": {
+    "https://de.wikipedia.org/wiki/Sprechanlage": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "f9a6a4a53680d18e7cb2debb4e308ddf2c76b9ce1a88f72ab98cedb2ec5f0064",
+      "matched_claim_count": 1
+    },
+    "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8",
+      "matched_claim_count": 7
+    },
+    "https://www.lda.bayern.de/de/thema_videoueberwachung.html": {
+      "source_kind": "VERIFIED_OFFICIAL_BAVARIAN_DATA_PROTECTION_AUTHORITY",
+      "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b",
+      "matched_claim_count": 2
+    },
+    "https://en.wikipedia.org/wiki/Arlo_Technologies": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "fd88e294ddf7213565c37a5531051795f8b623f30450543b279ae5e11ef6092d",
+      "matched_claim_count": 2
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:0c3986682d2d9ea4c0fba188",
+      "original_five_fields": {
+        "title": "Wie funktionieren Türsprechanlagen mit Kamera im Alltag?",
+        "target_keyword": "türsprechanlagen mit kamera",
+        "category": "c22-video-tuersprechanlage-haeufige-fragen-bb4aeed8c2",
+        "article_type": "FAQ",
+        "plan_slot": "cf7c0ced3d0893b13c47973a2fa2f1c4cd119c2d8a5edcfbdb274241af931412"
+      },
+      "portal_rulebook_id_after_research": "HAB_FAQ",
+      "fact_rows": [
+        {
+          "fact_id": "65f53c51e9d5210d",
+          "statement": "Bei einer Klingelanlage mit echter Gegensprechfunktion ist gleichzeitiges Hören und Sprechen möglich, anders als bei einer klassischen Wechselsprechanlage.",
+          "source_url": "https://de.wikipedia.org/wiki/Sprechanlage",
+          "evidence_text": "bei Gegensprechanlagen beide gleichzeitig",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f9a6a4a53680d18e7cb2debb4e308ddf2c76b9ce1a88f72ab98cedb2ec5f0064"
+        },
+        {
+          "fact_id": "af569fbad2de1a80",
+          "statement": "Wer in einer größeren Klingelanlage smarte Kamera- oder Sprachfunktionen nutzt, sollte entsprechende Einstellungen regelmäßig überprüfen.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Überprüfen Sie die Einstellungen für Spracheingabe und Kamera",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "9adbcf7e3699df3e",
+          "statement": "Bei der Kameraposition am Hauseingang müssen Sichtfelder auf öffentliche Wege und Nachbargrundstücke besonders kritisch geprüft werden.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "a1722f05bc1f87cd",
+          "statement": "Vernetzte Kameras im Haus sollten mit geänderten und sicheren Passwörtern betrieben werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:30732eb41edc0b3b9f798274",
+      "original_five_fields": {
+        "title": "Arlo Kamera ohne Abo nutzen und Speicheroptionen prüfen",
+        "target_keyword": "arlo kamera ohne abo",
+        "category": "einbruch-und-haus-und-wohnung-alarm-und-uberwachung-2",
+        "article_type": "Beratung",
+        "plan_slot": "dd834610a983433093915040f53ac8e017c2f09162447cb09ebb72b95b0643bb"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "0a0200acfd92f720",
+          "statement": "Arlo Technologies stellt drahtlose Überwachungskameras her.",
+          "source_url": "https://en.wikipedia.org/wiki/Arlo_Technologies",
+          "evidence_text": "Arlo Technologies is an American company that makes wireless",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "fd88e294ddf7213565c37a5531051795f8b623f30450543b279ae5e11ef6092d"
+        },
+        {
+          "fact_id": "11f09f7999d37c95",
+          "statement": "Arlo hatte laut eigener Angabe im Januar 2022 bereits zahlreiche kostenpflichtige Nutzerkonten.",
+          "source_url": "https://en.wikipedia.org/wiki/Arlo_Technologies",
+          "evidence_text": "has 877,000 paid accounts",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "fd88e294ddf7213565c37a5531051795f8b623f30450543b279ae5e11ef6092d"
+        },
+        {
+          "fact_id": "dfd2d4184c99986c",
+          "statement": "Bei netzwerkfähigen Arlo-Kameras sind voreingestellte Passwörter zu ändern.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "d7dc71d1ab3a2f76",
+          "statement": "Für smarte Kameras kann ein gesondertes WLAN oder ein Gastzugang die Trennung im Heimnetz erleichtern.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "einen Gastzugang auf dem heimischen Router",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:7c652d97bbdac376edf96ed9",
+      "original_five_fields": {
+        "title": "WLAN Türklingel mit Kamera und zuverlässiger Verbindung auswählen",
+        "target_keyword": "wifi türklingel mit kamera",
+        "category": "c22-netz-stoerungen-2941803ce3",
+        "article_type": "Beratung",
+        "plan_slot": "7f7d37fa16cef6c30b498d31a46510477396ae94f12ce9bc6fd274c7dfbbfbbf"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "fad860f118e716ad",
+          "statement": "Für Kameras und andere smarte Geräte empfiehlt die Polizei, ein getrenntes WLAN zu verwenden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "einen Gastzugang auf dem heimischen Router",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "c1b2a8c61046dd90",
+          "statement": "Für Kamera- und App-Verbindungen sind Verschlüsselungsfunktionen zu beachten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Aktivieren Sie die Verschlüsselung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "445d86776e21bfc2",
+          "statement": "Bei der Kameraposition am Hauseingang müssen Sichtfelder auf öffentliche Wege und Nachbargrundstücke besonders kritisch geprüft werden.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "0c08378d0bd6c170",
+          "statement": "Für WLAN-Türklingeln mit Kamera sollten voreingestellte Passwörter geändert werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
