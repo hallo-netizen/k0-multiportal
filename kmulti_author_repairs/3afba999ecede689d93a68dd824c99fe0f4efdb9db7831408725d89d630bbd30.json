@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "3afba999ecede689d93a68dd824c99fe0f4efdb9db7831408725d89d630bbd30",
   "original_article_ids": [
     "article:ac21e8e4afb925510c72f6f7",
@@ -16,8 +17,200 @@
     "article:b8c88c9271522c56bd4ebe18",
     "article:ec5f1d8b4024dc438ab16c97"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:bf5e2cf63a5b28896391179b\",\"findings\":[{\"evidence\":{\"duplicate_sentence_count\":1},\"rule_id\":\"surface.repetition_forbidden\"}],\"plan_slot\":\"dd6565422c2001975dab46481fe848183c75334cfed18179c52c11ce8d8b2162\",\"rule_ids\":[\"surface.repetition_forbidden\"]},{\"article_id\":\"article:f91e59cb8f52ba924d81488f\",\"findings\":[{\"evidence\":{\"duplicate_sentence_count\":1},\"rule_id\":\"surface.repetition_forbidden\"}],\"plan_slot\":\"ae3444a3a912a3278edb7fab7e156d56661af99ee0882e54579c33e184bf9cdb\",\"rule_ids\":[\"surface.repetition_forbidden\"]},{\"article_id\":\"article:b8c88c9271522c56bd4ebe18\",\"findings\":[{\"evidence\":{\"ratio\":0.625,\"scored_units\":8},\"rule_id\":\"facts.trace_lexical_support\"}],\"plan_slot\":\"b0ce352c0d3ef0568aa58b1dc13d55db12b8bafb4c5bf77131df2db6367bfaec\",\"rule_ids\":[\"facts.trace_lexical_support\"]},{\"article_id\":\"article:ec5f1d8b4024dc438ab16c97\",\"findings\":[{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"2018\",\"unit\":\"Vor der ersten Eingabe ist zu prüfen, auf welche Fassung der tech\"}]},\"rule_id\":\"facts.numeric_claim_supported\"},{\"evidence\":{\"ratio\":0.7,\"scored_units\":10},\"rule_id\":\"facts.trace_lexical_support\"}],\"plan_slot\":\"7254ab1aa3fa47558156627728b936023da73b17a800510765351805c4335e67\",\"rule_ids\":[\"facts.numeric_claim_supported\",\"facts.trace_lexical_support\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:ac21e8e4afb925510c72f6f7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "fnahmebereich. Unterscheide eine kurz aufgerufene Liveansicht von einer dauerhaften Speicherung. Bei vernetzten"
+    },
+    {
+      "article_id": "article:7acd2fdfd0378ebbb940529f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Smartphone: Eine Benachrichtigung erscheint, die Liveansicht öffnet sich und manchmal kann ein Gespräch auch v"
+    },
+    {
+      "article_id": "article:7acd2fdfd0378ebbb940529f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "laufende Kosten trennen\n\nViele Geräte bieten eine Liveansicht unabhängig davon, ob Ereignisse gespeichert werde"
+    },
+    {
+      "article_id": "article:7acd2fdfd0378ebbb940529f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ob du wirklich Aufzeichnungen benötigst oder eine Liveansicht genügt. Danach folgen WLAN-Test, Stromversorgung "
+    },
+    {
+      "article_id": "article:c1ec40868571f0c889572afb",
+      "rule": "DE_COMPOUND_COHERENCY",
+      "message": "Uneinheitliche Verwendung von Bindestrichen. Der Text enthält sowohl 'Appverbindungen' als auch 'App-Verbindung'.",
+      "excerpt": " Tabelle ordnet die Auswahl einer Kamera ein. Für Appverbindungen sind passende Verschlüsselungsfunktionen und ihre"
+    },
+    {
+      "article_id": "article:c1ec40868571f0c889572afb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e Eingangskamera muss dauerhaft aufzeichnen. Eine Liveansicht, kurze Ereignisclips oder eine lokale Aufzeichnun"
+    },
+    {
+      "article_id": "article:c1ec40868571f0c889572afb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "gungsgesteuerte Beleuchtung kann durch eingebaute Dämmerungssensorik ergänzt werden.\n\nWartung und sichere Nutzung einp"
+    },
+    {
+      "article_id": "article:7e42173198d21a1d88735890",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "einer Kamera beobachtet wird. Das kann eine reine Liveansicht sein oder eine Speicherung von Bildern umfassen. "
+    },
+    {
+      "article_id": "article:7e42173198d21a1d88735890",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ebsarten beantworten unterschiedliche Fragen. Die Liveansicht zeigt, was gerade geschieht; eine Aufzeichnung ka"
+    },
+    {
+      "article_id": "article:7e42173198d21a1d88735890",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "bliche Unterschiede zwischen einer kurz genutzten Liveansicht und einer dauerhaften Aufzeichnung.\n\nEine sorgfäl"
+    },
+    {
+      "article_id": "article:c682484a24385b6168d8d17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "die Verbrennung aus dem Aufstellraum.\n\nGeräteart\n\nZuluftweg\n\nGebäudedichtheit\n\nAbluftbetrieb\n\nWelche Luft ben"
+    },
+    {
+      "article_id": "article:c682484a24385b6168d8d17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "det\n\nGeräteart\n\nSachlage festhalten\n\nFachbetrieb\n\nZuluftweg\n\nUnterlagen ansehen\n\nFachbetrieb\n\nGebäudedichthei"
+    },
+    {
+      "article_id": "article:c682484a24385b6168d8d17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "lraum. Ob ein vorhandener Schacht tatsächlich zur Zuluftführung geeignet ist, ergibt sich aus seinem Aufbau und d"
+    },
+    {
+      "article_id": "article:ee3513b5d9b905b351fe1fcc",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ngs. Die Anlage benötigt deshalb einen geeigneten Nachströmweg, der unter den vorgesehenen Betriebsbedingungen f"
+    },
+    {
+      "article_id": "article:ee3513b5d9b905b351fe1fcc",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Verbrennung aus dem Aufstellraum.\n\nBetriebsweise\n\nNachströmweg\n\nAbluftgeräte\n\nFachprüfung\n\nRaumluftabhängige Feu"
+    },
+    {
+      "article_id": "article:ee3513b5d9b905b351fe1fcc",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\nBetriebsweise\n\nSachlage festhalten\n\nFachbetrieb\n\nNachströmweg\n\nUnterlagen ansehen\n\nFachbetrieb\n\nAbluftgeräte\n\nS"
+    },
+    {
+      "article_id": "article:bf5e2cf63a5b28896391179b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nbereich ist Verbrennungsluft bei Gasgeräten. Die TRGI wird als DVGW-Arbeitsblatt G 600 bezeichnet.\n\nLuf"
+    },
+    {
+      "article_id": "article:bf5e2cf63a5b28896391179b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erbrennungsluft bei Gasgeräten. Die TRGI wird als DVGW-Arbeitsblatt G 600 bezeichnet.\n\nLuftweg am Gaskessel nachvollz"
+    },
+    {
+      "article_id": "article:bf5e2cf63a5b28896391179b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tung hilft, Fragen zu bündeln; sie ist weder eine TRGI-Berechnung noch eine eigenständige Betriebserlaubnis.\n\nBei e"
+    },
+    {
+      "article_id": "article:f91e59cb8f52ba924d81488f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nbereich ist Verbrennungsluft bei Gasgeräten. Die TRGI gibt Regeln für Planung und Betrieb von Gasanlage"
+    },
+    {
+      "article_id": "article:f91e59cb8f52ba924d81488f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "die Aussage des gesamten Dokuments entwerten. Die TRGI 2018 verwendet definierte Fachbegriffe für Gasins"
+    },
+    {
+      "article_id": "article:b8c88c9271522c56bd4ebe18",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nbereich ist Verbrennungsluft bei Gasgeräten. Die TRGI wird als DVGW-Arbeitsblatt G 600 bezeichnet.\n\nLuf"
+    },
+    {
+      "article_id": "article:b8c88c9271522c56bd4ebe18",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erbrennungsluft bei Gasgeräten. Die TRGI wird als DVGW-Arbeitsblatt G 600 bezeichnet.\n\nLuftzuführung der Gastherme pr"
+    },
+    {
+      "article_id": "article:b8c88c9271522c56bd4ebe18",
+      "rule": "GERMAN_WORD_REPEAT_BEGINNING_RULE",
+      "message": "Zwei aufeinanderfolgende Sätze beginnen mit dem gleichen Adverb. Evtl. können Sie den Satz umformulieren, zum Beispiel, indem Sie ein Synonym nutzen.",
+      "excerpt": "nnungsluftversorgung zuverlässig gesichert sein.\n\nAuch nach einer erfolgreichen Beurteilung bleibt die S"
+    },
+    {
+      "article_id": "article:ec5f1d8b4024dc438ab16c97",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en Verbrennungsluftnachweis nach der maßgeblichen TRGI-Fassung strukturiert vorzubereiten und zu dokumentieren. "
+    },
+    {
+      "article_id": "article:ec5f1d8b4024dc438ab16c97",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " noch keinen korrekten Verbrennungsluftnachweis.\n\nTRGI 2018 und Excel Vorlage prüfen\n\nVor der ersten Ein"
+    },
+    {
+      "article_id": "article:ec5f1d8b4024dc438ab16c97",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ln sich die Arbeitsmappe bezieht. Die Bezeichnung TRGI 2018 allein sagt noch nicht, ob vorhandene Änderu"
+    },
+    {
+      "article_id": "article:ec5f1d8b4024dc438ab16c97",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nbereich ist Verbrennungsluft bei Gasgeräten. Die TRGI gibt Regeln für Planung und Betrieb von Gasanlage"
+    },
+    {
+      "article_id": "article:ec5f1d8b4024dc438ab16c97",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "die Aussage des gesamten Dokuments entwerten. Die TRGI 2018 verwendet definierte Fachbegriffe für Gasins"
+    },
+    {
+      "article_id": "article:ec5f1d8b4024dc438ab16c97",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "chbetrieb\n\nDie Tabelle zeigt die Fachbegriffe der TRGI 2018 für Gasinstallationen und ordnet die Eingabe"
+    },
+    {
+      "article_id": "article:ec5f1d8b4024dc438ab16c97",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "he Stelle den Inhalt tatsächlich geprüft hat. Die TRGI bildet einen technischen Rahmen für die Planung v"
+    },
+    {
+      "article_id": "article:ec5f1d8b4024dc438ab16c97",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\n\nExcel ist für die geordnete Dokumentation eines TRGI-Verbrennungsluftnachweises nützlich, aber kein Ersatz für das Regelwerk. Ent"
+    }
+  ],
   "publish_allowed": false
 }
