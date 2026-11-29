@@ -1,0 +1,85 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 2,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Hobby Plus RC Modelle auswählen",
+                "target_keyword": "hobby plus rc",
+                "category": "rc-offroad-vergleich-kaufberatung",
+                "article_type": "Beratung",
+                "plan_slot": "867d8cfe277f7a4d7eab66b42ac15c9bf965beda21a5bd127b2c2b4e8a08e50e"
+            },
+            {
+                "title": "PIKO Hobby Wagen für die Modellbahn auswählen",
+                "target_keyword": "piko hobby wagen",
+                "category": "modellbahn-vergleich-kaufberatung",
+                "article_type": "Beratung",
+                "plan_slot": "41d0195b67b02d6edfebdb6f7c35fb86122be33b9c4d4b346207678f3c64e1f7"
+            }
+        ],
+        "batch_sha256": "d9af259ccbd1418bc53ad5742b6a1b2c974a72139129502e94f96ad6742e5b38"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "www.hobby-depot.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 2,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Hobby Plus RC Modelle auswählen",
+                    "target_keyword": "hobby plus rc",
+                    "category": "rc-offroad-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "867d8cfe277f7a4d7eab66b42ac15c9bf965beda21a5bd127b2c2b4e8a08e50e"
+                },
+                {
+                    "title": "PIKO Hobby Wagen für die Modellbahn auswählen",
+                    "target_keyword": "piko hobby wagen",
+                    "category": "modellbahn-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "41d0195b67b02d6edfebdb6f7c35fb86122be33b9c4d4b346207678f3c64e1f7"
+                }
+            ],
+            "batch_sha256": "d9af259ccbd1418bc53ad5742b6a1b2c974a72139129502e94f96ad6742e5b38"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Hobby Plus RC Modelle auswählen",
+                    "target_keyword": "hobby plus rc",
+                    "category": "rc-offroad-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "867d8cfe277f7a4d7eab66b42ac15c9bf965beda21a5bd127b2c2b4e8a08e50e"
+                },
+                "order_id": "TXE-61531172d39bdbb91b733ced28b05995",
+                "article_id": "article:c32182d27a97a1d56e4e7f4a",
+                "search_intent": "Orientierung für Käufer von Hobby Plus RC-Modellen: Modellarten, Mini-Crawler, Gelände-RC-Fahrzeuge, Größen und Auswahlkriterien. Keine pauschale Bestenliste."
+            },
+            {
+                "metadata_binding": {
+                    "title": "PIKO Hobby Wagen für die Modellbahn auswählen",
+                    "target_keyword": "piko hobby wagen",
+                    "category": "modellbahn-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "41d0195b67b02d6edfebdb6f7c35fb86122be33b9c4d4b346207678f3c64e1f7"
+                },
+                "order_id": "TXE-07614fe432da8cb5c73a18a2e165fa51",
+                "article_id": "article:d1a4d4406823be5b7ee606ff",
+                "search_intent": "Kauf- und Auswahlorientierung zu PIKO Hobby Wagen für Modellbahnen: Wagenarten, Einsatz, Maßstab und Unterschiede. Ein eigenständiges Markenthema, keine pauschale Bestenliste."
+            }
+        ],
+        "manifest_sha256": "9ca8a03c03276dad3133c309ac5add93dea13eef75aca8df125c24101f9fe68c"
+    }
+}
