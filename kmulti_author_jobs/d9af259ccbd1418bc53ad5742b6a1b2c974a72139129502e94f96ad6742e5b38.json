@@ -2,170 +2,50 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "d9af259ccbd1418bc53ad5742b6a1b2c974a72139129502e94f96ad6742e5b38",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:c32182d27a97a1d56e4e7f4a",
+    "article:d1a4d4406823be5b7ee606ff"
+  ],
+  "current_original_wordpress_articles": [
     {
       "article_id": "article:c32182d27a97a1d56e4e7f4a",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 955,
-          "length": 6,
-          "replacements": [
-            "Unter",
-            "Günter",
-            "Hinter",
-            "Günther",
-            "Hundert",
-            "Hunde",
-            "Wunder",
-            "Hunden",
-            "Hunger",
-            "Runder",
-            "Gunter",
-            "Gunther",
-            "Bunter",
-            "Hundes",
-            "Runter",
-            "Sünder",
-            "Zünder",
-            "Hüter",
-            "Munter",
-            "Münder"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2061,
-          "length": 6,
-          "replacements": [
-            "Unter",
-            "Günter",
-            "Hinter",
-            "Günther",
-            "Hundert",
-            "Hunde",
-            "Wunder",
-            "Hunden",
-            "Hunger",
-            "Runder",
-            "Gunter",
-            "Gunther",
-            "Bunter",
-            "Hundes",
-            "Runter",
-            "Sünder",
-            "Zünder",
-            "Hüter",
-            "Munter",
-            "Münder"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2712,
-          "length": 6,
-          "replacements": [
-            "Unter",
-            "Günter",
-            "Hinter",
-            "Günther",
-            "Hundert",
-            "Hunde",
-            "Wunder",
-            "Hunden",
-            "Hunger",
-            "Runder",
-            "Gunter",
-            "Gunther",
-            "Bunter",
-            "Hundes",
-            "Runter",
-            "Sünder",
-            "Zünder",
-            "Hüter",
-            "Munter",
-            "Münder"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2756,
-          "length": 6,
-          "replacements": [
-            "Unter",
-            "Günter",
-            "Hinter",
-            "Günther",
-            "Hundert",
-            "Hunde",
-            "Wunder",
-            "Hunden",
-            "Hunger",
-            "Runder",
-            "Gunter",
-            "Gunther",
-            "Bunter",
-            "Hundes",
-            "Runter",
-            "Sünder",
-            "Zünder",
-            "Hüter",
-            "Munter",
-            "Münder"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Hobby Plus RC Modelle auswählen",
+        "target_keyword": "hobby plus rc",
+        "category": "rc-offroad-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "867d8cfe277f7a4d7eab66b42ac15c9bf965beda21a5bd127b2c2b4e8a08e50e"
+      },
+      "current_html_sha256": "b02e45306253b62515795821cb4a2cce0d3beefa26c12b9ba81d2d6b2c086494"
     },
     {
       "article_id": "article:d1a4d4406823be5b7ee606ff",
+      "original_five_fields": {
+        "title": "PIKO Hobby Wagen für die Modellbahn auswählen",
+        "target_keyword": "piko hobby wagen",
+        "category": "modellbahn-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "41d0195b67b02d6edfebdb6f7c35fb86122be33b9c4d4b346207678f3c64e1f7"
+      },
+      "current_html_sha256": "835146f5893b6f1c797ae51c438299de8827057caaa921c4f8eb16264e6e939d"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1743,
-          "length": 6,
-          "replacements": [
-            "Zugloch",
-            "Zuflog",
-            "Funkloch",
-            "Zugang",
-            "Zündloch",
-            "Zuflick",
-            "Zuglogo",
-            "Zuschlag",
-            "Zuflicke",
-            "Süchtig",
-            "Zugloge",
-            "Zyklon",
-            "Zugjoch",
-            "Punkrock",
-            "Zuflickt",
-            "Buchloe",
-            "Zuglücke",
-            "Zuging",
-            "Zuglochs",
-            "Zugweg",
-            "Zuschlug",
-            "Zuglacke",
-            "Zyklop",
-            "Zuflogt",
-            "Zugröcke",
-            "Zuflöge",
-            "Outlook",
-            "Zugböcke",
-            "Hüglig",
-            "Zuglecks",
-            "Kuglig",
-            "Zuglack",
-            "Zuglacks"
-          ]
+          "article_id": "article:d1a4d4406823be5b7ee606ff",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "835146f5893b6f1c797ae51c438299de8827057caaa921c4f8eb16264e6e939d"
+          }
         }
       ]
     }
@@ -173,6 +53,26 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/d9af259ccbd1418bc53ad5742b6a1b2c974a72139129502e94f96ad6742e5b38.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:d1a4d4406823be5b7ee606ff",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "835146f5893b6f1c797ae51c438299de8827057caaa921c4f8eb16264e6e939d"
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
