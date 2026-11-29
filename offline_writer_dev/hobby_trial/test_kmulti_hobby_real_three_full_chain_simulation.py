@@ -487,18 +487,37 @@ def simulate_current_three_original_batch():
             isinstance(evidence.get("exact_html_sha256"),list) and
             len(evidence["exact_html_sha256"])==len(current_hashes),
             "ORIGINAL_PRIOR_REAL_LT68_PROOF_CONTRACT_CHANGED")
-    confirm(not CURRENT_QA_PATH.exists(),
-            "NATIVE_QA_EVIDENCE_APPEARED_MUST_REVERIFY_REAL_STATUS")
-    # Real output must block: source and LT passed, 114 HARD did not.
+    # CURRENT owner receipt is approved for 107 original pre-WordPress
+    # checks. Seven further WordPress stage checks are explicitly pending.
+    confirm(CURRENT_QA_PATH.is_file(),"CURRENT_GENUINE_QA_OWNER_RECEIPT_MISSING")
+    real_qa=load(CURRENT_QA_PATH)
+    confirm(real_qa.get('status')=='ORIGINAL_KMULTI_PRE_WORDPRESS_QA_APPROVED' and
+            real_qa.get('all_107_pre_wordpress_hard_pass') is True and
+            len(real_qa.get('items') or [])==3 and
+            all(item.get('authoring_approved') is True and
+                item.get('actual_checks_executed_here')==107 and
+                item.get('failed_rule_ids')==[] and
+                len(item.get('pending_hard_rule_ids') or [])==7 and
+                item.get('rules',{}).get('status')==
+                    'READY_FOR_WORDPRESS_DRAFT_VERIFY'
+                for item in real_qa['items']),
+            "CURRENT_GENUINE_121_OWNER_RECEIPT_NOT_PRE_WORDPRESS_APPROVED")
+    genuine=quality_payload(original,draft,real_qa,book)
+    confirm(genuine.get('status')==
+            'PRE_WORDPRESS_QA_BOUND_POST_IMPORT_VERIFICATION_PENDING' and
+            genuine.get('publish_allowed') is False,
+            "CURRENT_GENUINE_QA_TRANSPORT_IDENTITY_INVALID")
+    # Negative test: withhold real QA deliberately; final owner must fail closed.
     gate=blocked(lambda: quality_payload(original,draft,{},book),
                  "FULL_QA_EVIDENCE_ABSENT")
     with tempfile.TemporaryDirectory(prefix="kmulti-real-current-negative-") as td:
         target=Path(td)/FINAL_NAME
         target.write_text("OLD_STALE_WORDPRESS_IMPORT",encoding="utf-8")
         stale=blocked(lambda: finalize_from_current_file(
-            WP_PATH,CURRENT_DRAFT_PATH,CURRENT_QA_PATH,CURRENT_BOOK_PATH,
-            Path(td)/"missing-certificate.json",target,env={}),
-            "FULL_QA_EVIDENCE")
+            WP_PATH,CURRENT_DRAFT_PATH,Path(td)/"missing-quality.json",
+            CURRENT_BOOK_PATH,Path(td)/"missing-certificate.json",
+            target,env={}),
+            "KMULTI_FINAL_OWNER_INPUTS_MISSING:FULL_QA_EVIDENCE")
         confirm(not target.exists(),
                 "CURRENT_MISSING_QA_LEFT_STALE_IMPORT_FILE")
     # The EXISTING final delivery is then run with explicit FAKE QA,
@@ -523,7 +542,9 @@ def simulate_current_three_original_batch():
         "old_LT68_PASS_never_reused_for_changed_HTML":True,
         "LT68_rerun_in_this_simulation":False,
         "real_121_rule_ids":121,
-        "real_HARD_owner_quality_pass":False,
+        "real_pre_wordpress_107_hard_pass":True,
+        "real_full_114_hard_done":False,
+        "real_pending_post_wordpress_rules":7,
         "real_production_release_block":gate,
         "original_safe_output_missing_QA_and_stale_deleted":stale,
         "current_existing_onefile_positive_transport_SIMULATED_ONLY":fake,
@@ -552,13 +573,14 @@ def main():
     current=simulate_current_three_original_batch()
     report={
         "contract":"KMULTI_HOBBY_FULL_CHAIN_SIMULATION_EVIDENCE_NOT_IMPORT_V1",
-        "status":"ACTUAL_THREE_FAQ_END_TO_END_REHEARSAL_BLOCKED_AS_REQUIRED",
+        "status":"CURRENT_REAL_THREE_FAQ_PRE_WORDPRESS_APPROVED_POST_WORDPRESS_PENDING",
         "real_original_path":actual,
         "synthetic_positive_transport_test":fake,
         "current_three_real_wordpress_articles_full_chain_simulation":current,
         "current_real_quality_gate_not_paper_overridden":True,
         "current_positive_wordpress_transport_simulated_not_published":True,
-        "real_approved_article_count":0,
+        "real_approved_article_count_pre_wordpress":3,
+        "real_remaining_post_wordpress_rules_per_article":7,
         "real_wordpress_output_file":None,
         "safe_to_publish":False,
         "no_plugin_installation":True,
@@ -571,12 +593,15 @@ def main():
         "original_sources":10,
         "matched_quotes":16,
         "existing_LT68_passed":3,
-        "121_real_QA_owner_passed":False,
+        "107_real_pre_wordpress_QA_owner_passed":True,
+        "7_real_post_wordpress_checks_pending":True,
         "actual_WordPress_import_created":False,
         "fake_signed_positive_in_temporary_directory_deleted":True,
         "current_real_three_articles_tested":current["exact_real_original_articles"],
         "current_simulation_used_exact_51_paragraph_16_source_binding":True,
-        "current_real_quality_blocked":not current["real_HARD_owner_quality_pass"],
+        "current_real_quality_blocked":not current["real_full_114_hard_done"],
+        "current_real_pre_wordpress_quality_approved":
+            current["real_pre_wordpress_107_hard_pass"],
         "current_simulated_positive_onefile_output_tested":True,
         "current_real_import_created":False,
         "report":str(out)
