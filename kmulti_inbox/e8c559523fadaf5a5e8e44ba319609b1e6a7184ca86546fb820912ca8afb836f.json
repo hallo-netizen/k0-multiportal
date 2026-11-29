@@ -1,0 +1,59 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 1,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Nähen als Hobby für Anfänger",
+                "target_keyword": "nähen als hobby",
+                "category": "naehen-vergleich-kaufberatung",
+                "article_type": "Beratung",
+                "plan_slot": "73bd97a4ac2b08cf308b1d9c68c1641ac25e6f16aea7fd6dd6d48d6aafeb5b15"
+            }
+        ],
+        "batch_sha256": "e8c559523fadaf5a5e8e44ba319609b1e6a7184ca86546fb820912ca8afb836f"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "www.hobby-depot.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 1,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Nähen als Hobby für Anfänger",
+                    "target_keyword": "nähen als hobby",
+                    "category": "naehen-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "73bd97a4ac2b08cf308b1d9c68c1641ac25e6f16aea7fd6dd6d48d6aafeb5b15"
+                }
+            ],
+            "batch_sha256": "e8c559523fadaf5a5e8e44ba319609b1e6a7184ca86546fb820912ca8afb836f"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Nähen als Hobby für Anfänger",
+                    "target_keyword": "nähen als hobby",
+                    "category": "naehen-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "73bd97a4ac2b08cf308b1d9c68c1641ac25e6f16aea7fd6dd6d48d6aafeb5b15"
+                },
+                "order_id": "TXE-a242004f5a78bcbf0d22a55143336e03",
+                "article_id": "article:7977c2269dc07be8e3f9eb9d",
+                "search_intent": "Orientierung für Menschen, die Nähen als Hobby beginnen möchten: Eignung für Anfänger, erste Schritte und einfache Grundausstattung. Kein spezieller Maschinenvergleich und keine komplexe Nähanleitung."
+            }
+        ],
+        "manifest_sha256": "a53e40b2c6d51db92f266c614040883d34d9160810c3e55a034607661e426cf6"
+    }
+}
