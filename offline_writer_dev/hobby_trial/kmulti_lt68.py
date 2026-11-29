@@ -84,11 +84,19 @@ def _frozen_wp_title_de_case(article_html, rendered, relative_offset, length, ru
             continue
         # Only capitalization of the EXACT final word of the frozen WP
         # category title is recognized; no other error can be suppressed.
-        last = caption.rsplit(' ',1)[-1]
-        start = rendered.find(caption) + len(caption)-len(last)
-        if (relative_offset == start and length == len(last)
-                and rendered[start:start+length] == last):
-            return {'term':last, 'source':'FROZEN_ORIGINAL_WORDPRESS_CATEGORY_TITLE',
+        # In a frozen title such as "A & B: Häufige Fragen", LT flags
+        # the FIRST capitalized word after the colon, not the final word.
+        # Recognize only that exact token at the original WP-link position.
+        colon = caption.find(':')
+        if colon < 0:
+            continue
+        suffix = caption[colon + 1:].lstrip()
+        first_after_colon = suffix.split(' ', 1)[0] if suffix else ''
+        start = rendered.find(caption) + caption.find(first_after_colon, colon + 1)
+        if (first_after_colon and relative_offset == start
+                and length == len(first_after_colon)
+                and rendered[start:start+length] == first_after_colon):
+            return {'term':first_after_colon, 'source':'FROZEN_ORIGINAL_WORDPRESS_CATEGORY_TITLE',
                     'category_slug':url.group(1),'offset':relative_offset,
                     'recognized_rule':'DE_CASE'}
     return None
