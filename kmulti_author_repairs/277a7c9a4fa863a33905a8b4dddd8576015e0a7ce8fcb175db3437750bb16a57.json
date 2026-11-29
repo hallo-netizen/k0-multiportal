@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "277a7c9a4fa863a33905a8b4dddd8576015e0a7ce8fcb175db3437750bb16a57",
   "original_article_ids": [
     "article:642cc5af4bb4203b7ef81d59",
@@ -14,8 +15,320 @@
     "article:4047e092d7dff3ec4a595a17",
     "article:e805f8ce586edafff13accd1"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:964d13ff86a36e216298df87\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"raumluft und sauerstoff\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"9c895efd3973d160ac0e6fcc30d4c5f7ff6240740135f1da918468ca4a42799a\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:642cc5af4bb4203b7ef81d59",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer verbrennungsluft aus dem keller beurteilen möchte, sollte zuerst d"
+    },
+    {
+      "article_id": "article:642cc5af4bb4203b7ef81d59",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer verbrennungsluft aus dem keller beurteilen möchte, sollte zuerst die konkrete Anl"
+    },
+    {
+      "article_id": "article:642cc5af4bb4203b7ef81d59",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "g zu verlangen. Die schriftliche Übersicht sollte außerdem zeigen, welche Informationen aus Herstellerunterl"
+    },
+    {
+      "article_id": "article:642cc5af4bb4203b7ef81d59",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te fachliche Bewertung notwendig ist.\n\nFazit\n\nBei verbrennungsluft aus dem keller kommt es auf die tatsächlich vorha"
+    },
+    {
+      "article_id": "article:642cc5af4bb4203b7ef81d59",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "twendig ist.\n\nFazit\n\nBei verbrennungsluft aus dem keller kommt es auf die tatsächlich vorhandene Bauart un"
+    },
+    {
+      "article_id": "article:846d7b62a0240e40e682f509",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer steuerung der raumlüftung beurteilen möchte, sollte zuerst "
+    },
+    {
+      "article_id": "article:846d7b62a0240e40e682f509",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer steuerung der raumlüftung beurteilen möchte, sollte zuerst die konkrete Anl"
+    },
+    {
+      "article_id": "article:846d7b62a0240e40e682f509",
+      "rule": "H2O",
+      "message": "Möchten Sie die typografisch schönere Schreibweise \"CO₂\" verwenden?",
+      "excerpt": "lt dazu fest: Wohnraumlüftungen können anhand von CO2-Bedarf bedarfsorientiert gesteuert werden.\n\nBetrieb der "
+    },
+    {
+      "article_id": "article:846d7b62a0240e40e682f509",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "g zu verlangen. Die schriftliche Übersicht sollte außerdem zeigen, welche Informationen aus Herstellerunterl"
+    },
+    {
+      "article_id": "article:846d7b62a0240e40e682f509",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te fachliche Bewertung notwendig ist.\n\nFazit\n\nBei steuerung der raumlüftung kommt es auf die tatsächlich vorh"
+    },
+    {
+      "article_id": "article:846d7b62a0240e40e682f509",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ewertung notwendig ist.\n\nFazit\n\nBei steuerung der raumlüftung kommt es auf die tatsächlich vorhandene Bauart un"
+    },
+    {
+      "article_id": "article:846d7b62a0240e40e682f509",
+      "rule": "DE_CASE",
+      "message": "Folgt dem Doppelpunkt weder ein Substantiv noch eine wörtliche Rede oder ein vollständiger Hauptsatz, schreibt man klein weiter.",
+      "excerpt": "n sich im Bereich Verbrennungsluft & Raumlüftung: Häufige Fragen."
+    },
+    {
+      "article_id": "article:2b9b082996afe0f887add184",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer raumlüftung mit wärmetauscher beurteilen möchte, sollte zuers"
+    },
+    {
+      "article_id": "article:2b9b082996afe0f887add184",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer raumlüftung mit wärmetauscher beurteilen möchte, sollte zuerst die konkrete Anl"
+    },
+    {
+      "article_id": "article:2b9b082996afe0f887add184",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "g zu verlangen. Die schriftliche Übersicht sollte außerdem zeigen, welche Informationen aus Herstellerunterl"
+    },
+    {
+      "article_id": "article:2b9b082996afe0f887add184",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te fachliche Bewertung notwendig ist.\n\nFazit\n\nBei raumlüftung mit wärmetauscher kommt es auf die tatsächlich vo"
+    },
+    {
+      "article_id": "article:2b9b082996afe0f887add184",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ertung notwendig ist.\n\nFazit\n\nBei raumlüftung mit wärmetauscher kommt es auf die tatsächlich vorhandene Bauart un"
+    },
+    {
+      "article_id": "article:d01797812c4869084c6c346c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer automatische raumlüftung beurteilen möchte, sollte zuerst die konkrete Anl"
+    },
+    {
+      "article_id": "article:d01797812c4869084c6c346c",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "g zu verlangen. Die schriftliche Übersicht sollte außerdem zeigen, welche Informationen aus Herstellerunterl"
+    },
+    {
+      "article_id": "article:d01797812c4869084c6c346c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bewertung notwendig ist.\n\nFazit\n\nBei automatische raumlüftung kommt es auf die tatsächlich vorhandene Bauart un"
+    },
+    {
+      "article_id": "article:00c9fd6e15008a57f9997e1d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer außenluftdurchlässe für verbrennungsluft beurteilen möchte, sollte zu"
+    },
+    {
+      "article_id": "article:00c9fd6e15008a57f9997e1d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer außenluftdurchlässe für verbrennungsluft beurteilen möchte, sollte zuerst die konkrete Anl"
+    },
+    {
+      "article_id": "article:00c9fd6e15008a57f9997e1d",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "g zu verlangen. Die schriftliche Übersicht sollte außerdem zeigen, welche Informationen aus Herstellerunterl"
+    },
+    {
+      "article_id": "article:00c9fd6e15008a57f9997e1d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te fachliche Bewertung notwendig ist.\n\nFazit\n\nBei außenluftdurchlässe für verbrennungsluft kommt es auf die tatsächlich"
+    },
+    {
+      "article_id": "article:00c9fd6e15008a57f9997e1d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "otwendig ist.\n\nFazit\n\nBei außenluftdurchlässe für verbrennungsluft kommt es auf die tatsächlich vorhandene Bauart un"
+    },
+    {
+      "article_id": "article:00c9fd6e15008a57f9997e1d",
+      "rule": "DE_CASE",
+      "message": "Folgt dem Doppelpunkt weder ein Substantiv noch eine wörtliche Rede oder ein vollständiger Hauptsatz, schreibt man klein weiter.",
+      "excerpt": "n sich im Bereich Verbrennungsluft & Raumlüftung: Häufige Fragen."
+    },
+    {
+      "article_id": "article:964d13ff86a36e216298df87",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer was bedeutet verbrennungsluft beurteilen möchte, sollte zuerst die konkrete Anl"
+    },
+    {
+      "article_id": "article:964d13ff86a36e216298df87",
+      "rule": "DE_CASE",
+      "message": "Folgt dem Doppelpunkt weder ein Substantiv noch eine wörtliche Rede oder ein vollständiger Hauptsatz, schreibt man klein weiter.",
+      "excerpt": " die Themen unter Verbrennungsluft & Raumlüftung: Häufige Fragen.\n\nSichere Luftführung ergibt sich aus Gerä"
+    },
+    {
+      "article_id": "article:964d13ff86a36e216298df87",
+      "rule": "PRP_WAS_WO",
+      "message": "Möchten Sie das standardsprachliche \"Wobei\" verwenden?",
+      "excerpt": "rneute fachliche Bewertung notwendig ist.\n\nFazit\n\nBei was bedeutet verbrennungsluft kommt es auf die tatsäc"
+    },
+    {
+      "article_id": "article:964d13ff86a36e216298df87",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bewertung notwendig ist.\n\nFazit\n\nBei was bedeutet verbrennungsluft kommt es auf die tatsächlich vorhandene Bauart un"
+    },
+    {
+      "article_id": "article:4a3b24da11e182e0f678a1a6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer absperrklappen in luftleitungen beurteilen möchte, sollte zuerst"
+    },
+    {
+      "article_id": "article:4a3b24da11e182e0f678a1a6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer absperrklappen in luftleitungen beurteilen möchte, sollte zuerst die konkrete Anl"
+    },
+    {
+      "article_id": "article:4a3b24da11e182e0f678a1a6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "der falsch schließende Klappe kann eine benötigte Zuluftverbindung beeinträchtigen. Improvisierte Überbrückungen sin"
+    },
+    {
+      "article_id": "article:4a3b24da11e182e0f678a1a6",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "g zu verlangen. Die schriftliche Übersicht sollte außerdem zeigen, welche Informationen aus Herstellerunterl"
+    },
+    {
+      "article_id": "article:4a3b24da11e182e0f678a1a6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te fachliche Bewertung notwendig ist.\n\nFazit\n\nBei absperrklappen in luftleitungen kommt es auf die tatsächlich vor"
+    },
+    {
+      "article_id": "article:4a3b24da11e182e0f678a1a6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tung notwendig ist.\n\nFazit\n\nBei absperrklappen in luftleitungen kommt es auf die tatsächlich vorhandene Bauart un"
+    },
+    {
+      "article_id": "article:c6052b2485118eea4e0eddbd",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer verbrennungsluft für holzheizungen beurteilen möchte, sollte zuers"
+    },
+    {
+      "article_id": "article:c6052b2485118eea4e0eddbd",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer verbrennungsluft für holzheizungen beurteilen möchte, sollte zuerst die konkrete Anl"
+    },
+    {
+      "article_id": "article:c6052b2485118eea4e0eddbd",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "g zu verlangen. Die schriftliche Übersicht sollte außerdem zeigen, welche Informationen aus Herstellerunterl"
+    },
+    {
+      "article_id": "article:c6052b2485118eea4e0eddbd",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te fachliche Bewertung notwendig ist.\n\nFazit\n\nBei verbrennungsluft für holzheizungen kommt es auf die tatsächlich vo"
+    },
+    {
+      "article_id": "article:c6052b2485118eea4e0eddbd",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "g notwendig ist.\n\nFazit\n\nBei verbrennungsluft für holzheizungen kommt es auf die tatsächlich vorhandene Bauart un"
+    },
+    {
+      "article_id": "article:c6052b2485118eea4e0eddbd",
+      "rule": "DE_CASE",
+      "message": "Folgt dem Doppelpunkt weder ein Substantiv noch eine wörtliche Rede oder ein vollständiger Hauptsatz, schreibt man klein weiter.",
+      "excerpt": "n sich im Bereich Verbrennungsluft & Raumlüftung: Häufige Fragen."
+    },
+    {
+      "article_id": "article:4047e092d7dff3ec4a595a17",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer ventilatoren zur raumlüftung beurteilen möchte, sollte zuerst "
+    },
+    {
+      "article_id": "article:4047e092d7dff3ec4a595a17",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer ventilatoren zur raumlüftung beurteilen möchte, sollte zuerst die konkrete Anl"
+    },
+    {
+      "article_id": "article:4047e092d7dff3ec4a595a17",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "g zu verlangen. Die schriftliche Übersicht sollte außerdem zeigen, welche Informationen aus Herstellerunterl"
+    },
+    {
+      "article_id": "article:4047e092d7dff3ec4a595a17",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te fachliche Bewertung notwendig ist.\n\nFazit\n\nBei ventilatoren zur raumlüftung kommt es auf die tatsächlich vorh"
+    },
+    {
+      "article_id": "article:4047e092d7dff3ec4a595a17",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rtung notwendig ist.\n\nFazit\n\nBei ventilatoren zur raumlüftung kommt es auf die tatsächlich vorhandene Bauart un"
+    },
+    {
+      "article_id": "article:e805f8ce586edafff13accd1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer verbrennungsluft für pelletöfen beurteilen möchte, sollte zuerst d"
+    },
+    {
+      "article_id": "article:e805f8ce586edafff13accd1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer verbrennungsluft für pelletöfen beurteilen möchte, sollte zuerst die konkrete Anl"
+    },
+    {
+      "article_id": "article:e805f8ce586edafff13accd1",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "g zu verlangen. Die schriftliche Übersicht sollte außerdem zeigen, welche Informationen aus Herstellerunterl"
+    },
+    {
+      "article_id": "article:e805f8ce586edafff13accd1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te fachliche Bewertung notwendig ist.\n\nFazit\n\nBei verbrennungsluft für pelletöfen kommt es auf die tatsächlich vorha"
+    },
+    {
+      "article_id": "article:e805f8ce586edafff13accd1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "g notwendig ist.\n\nFazit\n\nBei verbrennungsluft für pelletöfen kommt es auf die tatsächlich vorhandene Bauart un"
+    }
+  ],
   "publish_allowed": false
 }
