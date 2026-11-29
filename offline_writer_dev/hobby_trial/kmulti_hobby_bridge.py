@@ -369,7 +369,6 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
             source_receipt.get('source_batch_sha256')!=batch['batch_sha256'] or
             len(source_receipt.get('items') or [])!=len(draft.get('articles') or [])):
         fail('HOBBY_ORIGINAL_SOURCE_LINK_OWNER_IDENTITY_MISMATCH')
-    real_slugs = {item['category'] for item in batch['items']}
     wanted = set()
     by_article = []
     for authored, original, semantic in zip(
@@ -383,10 +382,15 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
             href=attrs.get('href','')
             match=re.fullmatch(r'/category/([a-z0-9-]+)/',href)
             role=attrs.get('data-kmulti-link-role')
-            if not match or match.group(1) not in real_slugs or not role:
-                return {'status':'ORIGINAL_WORDPRESS_LINK_NOT_IN_ISSUER_CATEGORIES',
+            # A one-article original WordPress order contains ONE assigned
+            # category, not all related site categories. The same original
+            # WordPress owner verifies every related slug against the LIVE
+            # issuer REST endpoint below; restricting related links to this
+            # single order would make three distinct real links impossible.
+            if not match or not role:
+                return {'status':'ORIGINAL_WORDPRESS_LINK_NOT_A_CATEGORY_URL',
                         'verified':False,'source_receipt':source_receipt,
-                        'reason':'Article link not found in original WordPress categories'}
+                        'reason':'Internal link must name a real WordPress category'}
             slug=match.group(1)
             if role=='parent_category' and slug!=original['category']:
                 return {'status':'ORIGINAL_WORDPRESS_ARTICLE_CATEGORY_LINK_WRONG',
