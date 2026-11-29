@@ -929,6 +929,26 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                 not x.get('href','').startswith('//') for x in link_defs) and
             {x.get('data-kmulti-link-role') for x in link_defs}==
                 set(values['global']['required_link_roles']))
+        # The SAME original structural checker enforces three DIFFERENT
+        # destinations. Identical internal pages with different slash/case/
+        # percent-encoding also count as one destination. No new QA station.
+        from urllib.parse import unquote, urlsplit
+        def canonical_internal_link_target(value):
+            item=urlsplit(value)
+            if (item.scheme or item.netloc or item.query or item.fragment
+                    or not item.path.startswith('/')):
+                return None
+            return unquote(item.path).rstrip('/').casefold() or '/'
+        link_destinations=[
+            canonical_internal_link_target(item.get('href',''))
+            for item in link_defs]
+        duplicate_link_destinations=sorted({
+            href for href in link_destinations if
+            href is not None and link_destinations.count(href)>1})
+        all_link_destinations_distinct=(
+            all(href is not None for href in link_destinations) and
+            not duplicate_link_destinations and
+            len(link_destinations)==len(set(link_destinations)))
         # Link and category truth comes from the ORIGINAL independent owner,
         # never from author-controlled HTML or author-supplied metadata.
         link_registry=semantic.get('original_wp_link_registry')
@@ -1143,8 +1163,9 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                     Path(__file__).read_text(encoding='utf-8').casefold(),
                     'no_exact_topic_branch_in_original_hobby_checker'),
                 'links.bound_pairs_exact':(
-                    valid_links and verified_link_registry,
-                    'three_exact_real_wordpress_registry_role_href_pairs'),
+                    valid_links and verified_link_registry and
+                    all_link_destinations_distinct,
+                    'three_distinct_original_wordpress_destination_paths'),
                 'links.registry_active':(
                     verified_link_registry,'original_wp_link_registry_verified'),
                 'links.distributed_across_blocks':(
@@ -1288,11 +1309,23 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                 fail('HOBBY_ORIGINAL_QUALITY_OWNER_UNKNOWN:'+owner)
             for rule_id,(actual_pass,proof_kind) in decisions.items():
                 if rule_id not in checked:
-                    decide(rule_id,actual_pass,{
+                    proof={
                         'checked_by':'ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER',
                         'original_owner':owner,'proof_kind':proof_kind,
                         'actual_pass':bool(actual_pass),
-                        'article_html_sha256':html_sha})
+                        'article_html_sha256':html_sha}
+                    if rule_id=='links.bound_pairs_exact':
+                        proof['duplicate_internal_link_destinations']=(
+                            duplicate_link_destinations)
+                        proof['actual_distinct_destination_count']=len(
+                            set(x for x in link_destinations if x is not None))
+                        proof['expected_distinct_destination_count']=(
+                            values['global']['visible_links_exact'])
+                        proof['repair_requirement']=(
+                            'Use exactly three different existing and WordPress-'
+                            'verified internal pages; no external links; return '
+                            'to the original author/source owner if impossible')
+                    decide(rule_id,actual_pass,proof)
         # The original seven AFTER-WordPress checks stay unexecuted until
         # that artifact exists. None is waived and no publication is allowed.
         post_wordpress={r['id'] for r in rows if (
