@@ -31,6 +31,18 @@ def sha(value):
     return hashlib.sha256(raw).hexdigest()
 
 
+def _canonical_internal_link_target(value):
+    """One original K-Multi link identity: same internal page, one target."""
+    from urllib.parse import unquote, urlsplit
+    if not isinstance(value,str):
+        return None
+    parsed=urlsplit(value)
+    if (parsed.scheme or parsed.netloc or parsed.query or parsed.fragment or
+            not parsed.path.startswith('/') or parsed.path.startswith('//')):
+        return None
+    return unquote(parsed.path).rstrip('/').casefold() or '/'
+
+
 def exact_object(v, names, code):
     if not isinstance(v, dict) or set(v) != set(names):
         fail(code)
@@ -932,15 +944,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         # The SAME original structural checker enforces three DIFFERENT
         # destinations. Identical internal pages with different slash/case/
         # percent-encoding also count as one destination. No new QA station.
-        from urllib.parse import unquote, urlsplit
-        def canonical_internal_link_target(value):
-            item=urlsplit(value)
-            if (item.scheme or item.netloc or item.query or item.fragment
-                    or not item.path.startswith('/')):
-                return None
-            return unquote(item.path).rstrip('/').casefold() or '/'
         link_destinations=[
-            canonical_internal_link_target(item.get('href',''))
+            _canonical_internal_link_target(item.get('href',''))
             for item in link_defs]
         duplicate_link_destinations=sorted({
             href for href in link_destinations if
