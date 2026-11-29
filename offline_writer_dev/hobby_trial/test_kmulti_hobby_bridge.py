@@ -390,10 +390,12 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             k.run_existing_hobby_quality_owner(
                 data.package,data.author,data.catalog,data.book,
                 stale,data.synthetic_language_test_only)
-        with self.assertRaises(k.KMultiBlocked):
-            k.run_existing_hobby_quality_owner(
-                data.package,data.author,data.catalog,data.book,
-                data.semantic,lt_new)
+        rejected=k.run_existing_hobby_quality_owner(
+            data.package,data.author,data.catalog,data.book,
+            data.semantic,lt_new)
+        self.assertFalse(rejected['all_107_pre_wordpress_hard_pass'])
+        self.assertIn('lt68.language_zero_unresolved',
+                      rejected['items'][0]['failed_rule_ids'])
 
     def test_hobby_whole_quality_reports_explicit_real_source_block_not_fake_release(self):
         uncertified=copy.deepcopy(self.semantic)
@@ -799,7 +801,7 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         articles=HobbyNativeQualityOwnerLiveTests
         articles.setUpClass()
         for art in articles.author['articles']:
-            hrefs=__import__('re').findall(r'<a\\b[^>]*href="([^"]+)"',
+            hrefs=__import__('re').findall(r'<a\b[^>]*href="([^"]+)"',
                                             art['html'])
             self.assertEqual(len(hrefs),3)
             self.assertTrue(all(href.startswith('/') and

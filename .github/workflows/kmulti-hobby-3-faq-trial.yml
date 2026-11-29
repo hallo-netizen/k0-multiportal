@@ -66,7 +66,10 @@ jobs:
           assert p['exact_real_original_articles']==3
           assert p['current_source_review_paragraphs']==51
           assert p['current_existing_onefile_positive_transport_SIMULATED_ONLY']['draft_wordpress_article_count_in_temp']==3
-          assert p['real_import_file_created'] is False and p['real_HARD_owner_quality_pass'] is False
+          assert p['real_import_file_created'] is False
+          assert p['real_pre_wordpress_107_hard_pass'] is True
+          assert p['real_full_114_hard_done'] is False
+          assert p['real_pending_post_wordpress_rules']==7
           print('PASS: full original K-Multi chain simulated once; positive final WordPress transport test-only, never real QA')
           PY
       - name: Verify no false WordPress file or stale output with independent security gate
