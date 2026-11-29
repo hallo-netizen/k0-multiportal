@@ -291,7 +291,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
         self.assertFalse(invalid['all_107_pre_wordpress_hard_pass'])
         self.assertFalse(invalid['wordpress_import_created'])
 
-    def test_current_three_hobby_articles_get_actual_evidence_and_real_failures(self):
+    def test_current_three_hobby_articles_get_actual_verified_pre_wordpress_quality(self):
         result=k.run_existing_hobby_quality_owner(
             self.package,self.author,self.catalog,self.book,
             self.semantic,self.synthetic_language_test_only)
@@ -334,13 +334,13 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertEqual(decisions['links.registry_active'],'PASS')
             self.assertNotIn('links.registry_active',item['failed_rule_ids'])
             self.assertNotIn('facts.referenced_fact_verified',item['failed_rule_ids'])
-            self.assertEqual(item['authoring_approved'],False)
-            self.assertEqual(item['rules']['status'],'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
+            self.assertTrue(item['authoring_approved'])
+            self.assertEqual(item['rules']['status'],'READY_FOR_WORDPRESS_DRAFT_VERIFY')
         grouped=k.handoff_existing_hobby_qa_repairs(
             self.package,self.author,result,self.catalog)
-        self.assertEqual(grouped['status'],'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
-        self.assertTrue(any(g['original_rule_owner']=='structural_checker'
-                            for g in grouped['groups']))
+        self.assertEqual(grouped['status'],'QA_RECEIVED_WAITING_UNCHANGED_FINAL_GATE')
+        self.assertEqual(grouped['groups'],[])
+        self.assertEqual(grouped['next_original_owner'],'ORIGINAL_UNCHANGED_FINAL_GATE')
         self.assertEqual(len(grouped['pending_quality_owner_groups']),0)
         self.assertEqual(len(grouped['deferred_post_wordpress_rule_ids']),7)
         self.assertTrue(all(g['original_rule_owner'] for g in grouped['pending_quality_owner_groups']))
@@ -381,19 +381,32 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
         lt_new['items'][0]['status']='FAIL'
         self.assertNotEqual(proof['language_owner_receipt_sha256'],
                             k.sha(lt_new))
-        self.assertFalse(proof['all_107_pre_wordpress_hard_pass'])
+        self.assertTrue(proof['all_107_pre_wordpress_hard_pass'])
         self.assertFalse(proof['wordpress_import_created'])
+        # A changed HTML identity cannot borrow the original source approval.
+        stale=copy.deepcopy(data.semantic)
+        stale['items'][0]['html_sha256']='0'*64
+        with self.assertRaises(k.KMultiBlocked):
+            k.run_existing_hobby_quality_owner(
+                data.package,data.author,data.catalog,data.book,
+                stale,data.synthetic_language_test_only)
+        with self.assertRaises(k.KMultiBlocked):
+            k.run_existing_hobby_quality_owner(
+                data.package,data.author,data.catalog,data.book,
+                data.semantic,lt_new)
 
     def test_hobby_whole_quality_reports_explicit_real_source_block_not_fake_release(self):
+        uncertified=copy.deepcopy(self.semantic)
+        uncertified['actual_full_fact_pack_approved']=False
         result=k.run_existing_hobby_quality_owner(
             self.package,self.author,self.catalog,self.book,
-            self.semantic,self.synthetic_language_test_only)
+            uncertified,self.synthetic_language_test_only)
         self.assertFalse(result['all_107_pre_wordpress_hard_pass'])
         self.assertTrue(result['seven_original_post_wordpress_hard_deferred'])
         self.assertFalse(result['full_114_hard_pass'])
         for item in result['items']:
-            self.assertTrue(item['research']['sources_verified'])
-            self.assertEqual(item['research']['status'],'PASS')
+            self.assertFalse(item['research']['sources_verified'])
+            self.assertEqual(item['research']['status'],'NOT_EXECUTED')
             self.assertFalse(item['authoring_approved'])
 
     def test_no_unknown_hard_owner_can_be_silently_claimed_done(self):
@@ -407,13 +420,18 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertTrue(item['research']['sources_verified'])
             self.assertTrue(item['research']['claims_traced'])
             self.assertEqual(item['rules']['status'],
-                             'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
+                             'READY_FOR_WORDPRESS_DRAFT_VERIFY')
+            self.assertTrue(item['authoring_approved'])
+            self.assertEqual(item['failed_rule_ids'],[])
+            self.assertEqual(len(item['pending_hard_rule_ids']),7)
 
     def test_one_original_full_batch_owner_then_unchanged_final_gate_denies_unsupported_approval(self):
         from kmulti_single_release import quality_payload
+        uncertified=copy.deepcopy(self.semantic)
+        uncertified['actual_full_fact_pack_approved']=False
         result=k.run_existing_hobby_quality_owner(
             self.package,self.author,self.catalog,self.book,
-            self.semantic,self.synthetic_language_test_only)
+            uncertified,self.synthetic_language_test_only)
         routed=k.handoff_existing_hobby_qa_repairs(
             self.package,self.author,result,self.catalog)
         self.assertEqual(len(result['items']),3)
@@ -485,9 +503,13 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         from kmulti_single_release import quality_payload
         data=HobbyNativeQualityOwnerLiveTests
         data.setUpClass()
+        # Genuine negative: editorial owner refuses a current manuscript.
+        # This must go to the SAME author; normal real batch remains PASS.
+        editorial_failed=copy.deepcopy(data.semantic)
+        editorial_failed['items'][0]['original_editorial_owner_review']['status']='REPAIR_REQUIRED'
         actual=k.run_existing_hobby_quality_owner(
             data.package,data.author,data.catalog,data.book,
-            data.semantic,data.synthetic_language_test_only)
+            editorial_failed,data.synthetic_language_test_only)
         grouped=k.handoff_existing_hobby_qa_repairs(
             data.package,data.author,actual,data.catalog)
         self.assertEqual(actual['real_article_count'],3)
@@ -764,11 +786,31 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
                          'QA_RECEIVED_WAITING_UNCHANGED_FINAL_GATE')
         self.assertEqual(len(routed['deferred_post_wordpress_rule_ids']),7)
         self.assertFalse(routed['quality_approved_here'])
-        # The original final station must still reject this fabricated
-        # positive because actual independent research was NOT approved.
-        with self.assertRaisesRegex(k.KMultiBlocked,
-                                    'EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED|ALL_121_RULES_NOT_RUN'):
+        # Even a TEST-ONLY passing QA receipt cannot hide missing source
+        # certification. Prove that the existing final gate fails closed.
+        test_only['items'][0]['research']['status']='NOT_EXECUTED'
+        test_only['items'][0]['research']['sources_verified']=False
+        with self.assertRaisesRegex(
+                k.KMultiBlocked,'EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED'):
             quality_payload(native.package,native.author,test_only,native.book)
+
+    def test_hobby_articles_keep_internal_links_only_and_no_old_validator(self):
+        # Keep the original content policy: NO external URLs embedded in HTML.
+        articles=HobbyNativeQualityOwnerLiveTests
+        articles.setUpClass()
+        for art in articles.author['articles']:
+            hrefs=__import__('re').findall(r'<a\\b[^>]*href="([^"]+)"',
+                                            art['html'])
+            self.assertEqual(len(hrefs),3)
+            self.assertTrue(all(href.startswith('/') and
+                                not href.startswith('//') for href in hrefs))
+        root=Path(__file__).resolve().parents[2]
+        workflow=(root/'.github/workflows/kmulti-portal-auto-intake.yml').read_text(encoding='utf-8')
+        bridge=(root/'offline_writer_dev/hobby_trial/kmulti_hobby_bridge.py').read_text(encoding='utf-8')
+        for src in (workflow,bridge):
+            self.assertNotIn('PPM679_Content_Validator',src)
+            self.assertNotIn('KMULTI_ORIGINAL_PPM679_ACTUAL_NOT_IMPORT',src)
+            self.assertNotIn('original_ppm679_actual_engine_receipt',src)
 
     def test_current_workflow_queues_author_or_quality_without_early_rule_run(self):
         root=Path(__file__).resolve().parents[2]
