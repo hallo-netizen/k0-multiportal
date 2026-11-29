@@ -427,7 +427,7 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
         # Original Hab FAQ has its own frozen rules; only this previously
         # omitted existing type's HTML layout must be bound here.
         "FAQ": ['intro','answer','details','table','checklist','body-4',
-                'verification','conclusion','further_information'],
+                'questions','conclusion','further_information'],
     }
     if valid_type not in type_section_orders:
         raise AuthoringBlocked("HAB_HARD_SUBSET_TYPE_LAYOUT_NOT_BOUND")
