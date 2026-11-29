@@ -1,0 +1,14 @@
+{
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
+  "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "source_batch_sha256": "898e78bdcacfa4bb21f22672de925c865b47f9487517404a9e88580b0b39dc01",
+  "original_article_ids": [
+    "article:0c3986682d2d9ea4c0fba188",
+    "article:30732eb41edc0b3b9f798274",
+    "article:7c652d97bbdac376edf96ed9"
+  ],
+  "owner": "KMULTI_HAB_AUTHOR",
+  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:0c3986682d2d9ea4c0fba188\",\"findings\":[{\"evidence\":{\"original_category_slug\":\"c22-video-tuersprechanlage-haeufige-fragen-bb4aeed8c2\",\"original_wordpress_term_id\":1399,\"type_not_redecided\":true},\"rule_id\":\"wordpress.semantic_category_binding\"}],\"plan_slot\":\"cf7c0ced3d0893b13c47973a2fa2f1c4cd119c2d8a5edcfbdb274241af931412\",\"rule_ids\":[\"wordpress.semantic_category_binding\"]},{\"article_id\":\"article:7c652d97bbdac376edf96ed9\",\"findings\":[{\"evidence\":{\"heading_leads\":{\"was\":1,\"welche\":1,\"wichtige\":1,\"wie\":3}},\"rule_id\":\"heading.phrase_family_repetition_forbidden\"},{\"evidence\":{\"original_category_slug\":\"c22-netz-stoerungen-2941803ce3\",\"original_wordpress_term_id\":869,\"type_not_redecided\":true},\"rule_id\":\"wordpress.semantic_category_binding\"}],\"plan_slot\":\"7f7d37fa16cef6c30b498d31a46510477396ae94f12ce9bc6fd274c7dfbbfbbf\",\"rule_ids\":[\"heading.phrase_family_repetition_forbidden\",\"wordpress.semantic_category_binding\"]}]",
+  "attempt": 1,
+  "publish_allowed": false
+}
