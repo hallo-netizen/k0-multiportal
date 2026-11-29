@@ -2,36 +2,35 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "b090d97399e398658b53c1e519ca769c88130e09e7e0b3ccfae42536b24bb3ab",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:5ca06124ee14ab010e29277e"
+  ],
+  "current_original_wordpress_articles": [
     {
       "article_id": "article:5ca06124ee14ab010e29277e",
+      "original_five_fields": {
+        "title": "Planet Hobby Motoren für RC Flugzeuge auswählen",
+        "target_keyword": "planet-hobby motoren",
+        "category": "rc-flugzeuge-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "b63b8c92460da9c4eb790c6553d5e3661386b2dfba9701add0e6c994887abd56"
+      },
+      "current_html_sha256": "dc674a39217f61d7996169a956496b53a5540ed7fcecd4a092d5e4f0a0f549ba"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "balance_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1008,
-          "length": 11,
-          "replacements": [
-            "LFP-Zellen",
-            "Bio-Zellen",
-            "Giro-Zellen",
-            "Kino-Zellen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1880,
-          "length": 11,
-          "replacements": [
-            "LFP-Zellen",
-            "Bio-Zellen",
-            "Giro-Zellen",
-            "Kino-Zellen"
-          ]
+          "article_id": "article:5ca06124ee14ab010e29277e",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0942,
+            "original_type_minimum": 0.1
+          }
         }
       ]
     }
@@ -39,6 +38,23 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/b090d97399e398658b53c1e519ca769c88130e09e7e0b3ccfae42536b24bb3ab.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:5ca06124ee14ab010e29277e",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0942,
+            "original_type_minimum": 0.1
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
