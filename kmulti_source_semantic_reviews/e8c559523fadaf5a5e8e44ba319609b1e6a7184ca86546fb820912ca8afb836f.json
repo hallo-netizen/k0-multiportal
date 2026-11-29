@@ -3,7 +3,7 @@
   "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
   "original_portal_id": "hobby_depot",
   "source_batch_sha256": "e8c559523fadaf5a5e8e44ba319609b1e6a7184ca86546fb820912ca8afb836f",
-  "original_author_manuscript_blob_sha": "1d5a30f6723cd19e945489f13066f1ffac081a7f",
+  "original_author_manuscript_blob_sha": "322f09690c31ac427990879b1dbf48585f1821f0",
   "reviewer": "ChatGPT original K-Multi source owner",
   "reviewed_article_count": 1,
   "reviewed_paragraph_count": 17,
@@ -17,7 +17,7 @@
     {
       "article_id": "article:7977c2269dc07be8e3f9eb9d",
       "original_plan_slot": "73bd97a4ac2b08cf308b1d9c68c1641ac25e6f16aea7fd6dd6d48d6aafeb5b15",
-      "html_sha256": "5bf25b9f2dc297edb484ba623c4b52a5d2e4768d577b0fd52cd49f9a038b0f4b",
+      "html_sha256": "887f095a73d4ac67fc8017a0a29ed6ccea5ca45f6cabaebb93a6dd1534e3c251",
       "article_title": "Nähen als Hobby für Anfänger",
       "original_paragraphs_semantically_reviewed": 17,
       "conclusions_restate_reviewed_claims": 1,
@@ -258,10 +258,10 @@
       "original_editorial_owner_review": {
         "status": "PASS",
         "reviewer": "ChatGPT original K-Multi editorial owner",
-        "article_html_sha256": "5bf25b9f2dc297edb484ba623c4b52a5d2e4768d577b0fd52cd49f9a038b0f4b",
+        "article_html_sha256": "887f095a73d4ac67fc8017a0a29ed6ccea5ca45f6cabaebb93a6dd1534e3c251",
         "original_batch_sha256": "e8c559523fadaf5a5e8e44ba319609b1e6a7184ca86546fb820912ca8afb836f",
         "checked_on": "2026-11-29",
-        "checked_scope": "One-time review of all headings, safety, practical content, distinct internal links and FAQ exclusion. No external links in HTML.",
+        "checked_scope": "One-time review of all headings, safety, practical content, distinct internal links and FAQ exclusion. No external links in HTML. Original author repaired two exact LT68 wordform findings without changing cited claims or WordPress fields.",
         "heading_review": [
           "Welcher Einstieg zu deinem Alltag passt",
           "Was die Grundausstattung wirklich braucht",
@@ -276,5 +276,15 @@
   ],
   "unresolved_semantic_findings_within_existing_evidence": 0,
   "original_official_or_club_source_capture_count": 4,
-  "original_source_http_requests_this_review": 0
+  "original_source_http_requests_this_review": 0,
+  "original_author_language_repair": {
+    "status": "SOURCE_OWNER_REBOUND_TO_REVISED_ARTICLE",
+    "original_batch_sha256": "e8c559523fadaf5a5e8e44ba319609b1e6a7184ca86546fb820912ca8afb836f",
+    "author_revision_cause": "REAL_LT68_TWO_UNRESOLVED_WORD_FORM_FINDINGS",
+    "original_unchanged_wordpress_five_fields": true,
+    "source_fact_urls_changed": false,
+    "source_quote_anchors_all_present": true,
+    "changed_article_paragraphs": 2,
+    "any_LanguageTool_PASS_asserted": false
+  }
 }
