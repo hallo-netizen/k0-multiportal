@@ -1,0 +1,126 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "dcf736c895d03f06697239009849d680eb9a8db0a3810f5c16c1c3962d56f2c8",
+  "item_count": 2,
+  "total_claims": 8,
+  "distinct_official_sources": 2,
+  "sources": {
+    "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8",
+      "matched_claim_count": 4
+    },
+    "https://www.lda.bayern.de/de/thema_videoueberwachung.html": {
+      "source_kind": "VERIFIED_OFFICIAL_BAVARIAN_DATA_PROTECTION_AUTHORITY",
+      "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b",
+      "matched_claim_count": 4
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:ab5f68c7b5a2d686210b37e4",
+      "original_five_fields": {
+        "title": "Überwachungskameras ohne Abo auswählen",
+        "target_keyword": "kamera ohne abo",
+        "category": "einbruch-und-haus-und-wohnung-alarm-und-uberwachung-2",
+        "article_type": "Beratung",
+        "plan_slot": "23f1a3e27b8a3f74e1b5f336d9a2d34f26beba42bfe15017888ffc02b43854ec"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "215937fcbbead54a",
+          "statement": "Vernetzte private Überwachungskameras sollten nach der Installation nicht mit den voreingestellten Passwörtern weiterbetrieben werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "8da7d5d438a74536",
+          "statement": "Für vernetzte private Kameras empfiehlt die Polizeiliche Kriminalprävention ein getrenntes WLAN.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "einen Gastzugang auf dem heimischen Router",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "eb6bc4dad49f9765",
+          "statement": "Bei privaten Internetkameras ist verschlüsselte App-Kommunikation ein wichtiges Sicherheitsmerkmal.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Aktivieren Sie die Verschlüsselung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "95ce84de37e55c4b",
+          "statement": "Auch bei einer Kamera ohne bezahlten Cloud-Dienst dürfen öffentliche Wege und fremde Grundstücke grundsätzlich nicht beiläufig überwacht werden.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:1454d5b2c0d7dc1657ad6ec2",
+      "original_five_fields": {
+        "title": "Datenschutz bei privaten Überwachungskameras beachten",
+        "target_keyword": "kamera datenschutz",
+        "category": "einbruch-und-diebstahl-haus-und-wohnung-kameras-und-datenschutz-101",
+        "article_type": "Beratung",
+        "plan_slot": "af57e570eb3cf8b966be0925f8ed676be54fa6c9bb761c025b21a51ecc28bb3d"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "bdbab956fe132bf2",
+          "statement": "Private Videoüberwachung unterliegt bei der Erfassung öffentlich zugänglicher Flächen Datenschutzrecht.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "nicht mehr als persönliche oder familiäre Tätigkeit angesehen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "e79a0e27460e00d3",
+          "statement": "Der Wunsch nach Schutz des Eigentums rechtfertigt gewöhnlich nicht die Aufnahme öffentlicher Gehwege oder benachbarter Grundstücke.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "Der Schutz des Eigentums vor Beschädigungen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "914c362b920543d2",
+          "statement": "Bei einer datenschutzrechtlich relevanten Videoüberwachung muss eine notwendige Speicherfrist begründet und der Bildbestand anschließend gelöscht werden.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "sollte grundsätzlich nach 72 Stunden eine Löschung erfolgen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "0c430b4a115f3490",
+          "statement": "Die Sicherheitseinstellungen einer smarten Kamera sollen auch nach Geräteupdates überprüft werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Überprüfen Sie die Einstellungen für Spracheingabe und Kamera",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
