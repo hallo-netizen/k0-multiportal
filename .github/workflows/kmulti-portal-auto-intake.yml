@@ -823,7 +823,50 @@ jobs:
                           status['wordpress_import_created']=True
                           status['wordpress_import_sha256']=end['sha256']
               else:
-                  status['next_owner_receipt']='kmulti_author_drafts/'+batch+'.json'
+                  # K0-inspired ORIGINAL-owner continuity: a fresh batch must
+                  # have a durable, complete author assignment, not just a
+                  # WAITING status. No article/fact/QA is invented here.
+                  from hobby_trial.kmulti_hobby_bridge import open_package
+                  source_batch, issued = open_package(current)
+                  assert source_batch['batch_sha256']==batch
+                  assert len(issued['items'])==len(source_batch['items'])
+                  writer_items=[]
+                  for original,manifest_item in zip(
+                          source_batch['items'],issued['items']):
+                      assert manifest_item['metadata_binding']==original
+                      assert manifest_item['article_id']
+                      writer_items.append({
+                          'article_id':manifest_item['article_id'],
+                          'original_five_fields':original,
+                          'search_intent_from_original_wordpress':manifest_item['search_intent'],
+                          'existing_research_order':str(research_order_file),
+                          'research_owner_approved':False,
+                          'manuscript_ready':False})
+                  author_job_path=Path('kmulti_author_jobs')/(batch+'.json')
+                  author_job_path.parent.mkdir(exist_ok=True)
+                  job={
+                      'contract':'KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1',
+                      'portal_id':'hobby_depot',
+                      'source_batch_sha256':batch,
+                      'status':'WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR',
+                      'owner':'KMULTI_HOBBY_AUTHOR',
+                      'original_wordpress_upload':os.environ['CURRENT_UPLOAD'],
+                      'item_count':len(writer_items),
+                      'items':writer_items,
+                      'source_owner_must_verify_original_facts':True,
+                      'writer_must_return_to_existing_inbox':str(author_file),
+                      'quality_approved':False,
+                      'writer_allowed_before_source_review':False,
+                      'publish_allowed':False}
+                  if author_job_path.is_file():
+                      assert json.loads(author_job_path.read_text(encoding='utf-8'))==job, 'ORIGINAL_AUTHOR_JOB_IDENTITY_CHANGED'
+                  else:
+                      author_job_path.write_text(
+                          json.dumps(job,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+                  status['next_owner_receipt']=str(author_file)
+                  status['original_author_job_path']=str(author_job_path)
+                  status['original_author_job_persisted']=True
+                  status['original_author_job_item_count']=len(writer_items)
               result_file.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
               Path('KMULTI_HOBBY_LIVE_STATUS.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
               report=status
