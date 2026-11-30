@@ -129,7 +129,7 @@ class RealKMultiEndToEndRegression(unittest.TestCase):
         def missing_quality_rule(d): d["qa"]["items"][0]["rules"]["results"].pop()
         def premature_wordpress_pass(d):
             rows=d["qa"]["items"][0]["rules"]["results"]
-            row=next(x for x in rows if x["status"]=="NOT_EXECUTED")
+            row=next(x for x in rows if x["rule_id"]=="wordpress.final_verify")
             row["status"]="PASS"
         def author_not_approved(d): d["qa"]["items"][0]["authoring_approved"] = False
         def author_missing_item(d): d["author"]["articles"].pop()
