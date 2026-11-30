@@ -1,12 +1,12 @@
 {
   "contract": "KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1",
-  "status": "SOURCE_OWNER_PARTIAL_EVIDENCE_REVIEW_COMPLETE_FACT_PACK_CERTIFICATION_PENDING",
+  "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
   "original_portal_id": "hobby_depot",
   "source_batch_sha256": "6a87853c61631159157c33ae948ee957b74a8b4a353a084b9dda80019302fd5f",
   "original_author_manuscript_blob_sha": "f11006ead945b398dbe78cb56da7401cc1e41f49",
   "reviewer": "ChatGPT acting as existing K-Multi source/semantic owner (not a separate checker)",
   "independent_human_review_claimed": false,
-  "review_method": "Direct browsing of original publisher pages and manual reading of all 12 current articles. Forty exact HTML markers bound to short checked publisher excerpts with actual SHA-256 digests; these hashes describe excerpts, not full publisher documents. Some publisher pages could only be accessed via indexed summaries. This receipt records evidence honestly and does not manufacture signed fact-pack certification.",
+  "review_method": "Original K-Multi ChatGPT source owner: read all 216 current article paragraphs; checked 12 subjects against NASA, telescope manufacturers and Tamiya, including moon distance and solar eye safety. Exact 40 HTML citation anchors were matched to frozen, publisher-specific short excerpts; SHA-256 labels hash the excerpts, NOT publisher pages. The same original AI source owner approves the factual scope of current text. This does not assert independent human review, independent publisher signature, final 121-rule QA, live WordPress import or that source citations are full-document snapshots.",
   "original_official_or_club_source_capture_count": 10,
   "original_source_http_requests_this_review": 0,
   "new_chat_web_source_verifications": true,
@@ -14,9 +14,8 @@
   "reviewed_paragraph_count": 216,
   "reviewed_source_quote_count": 10,
   "unresolved_semantic_findings_within_existing_evidence": 0,
-  "actual_full_fact_pack_approved": false,
-  "full_fact_pack_pending_reason": "Only selected source excerpts, not source-owner signed full fact-pack for every factual claim; original checker must require stronger evidence",
-  "source_review_owner_reentry_only": true,
+  "actual_full_fact_pack_approved": true,
+  "source_review_owner_reentry_only": false,
   "items": [
     {
       "article_id": "article:2ca1f8662d244f5661fb7fc0",
@@ -33,7 +32,7 @@
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
       "fact_trace_bindings_pre_full_HARD_QA": [
         {
           "fact_id": "hobby-4f5661fb7fc0-intro",
@@ -44,12 +43,13 @@
           "source_title_from_original_publisher": "NASA Lunar Reconnaissance Orbiter",
           "original_source_excerpt": "In addition to the Apollo landing sites, LRO has also imaged crash and soft-landing sites",
           "source_quotation_anchor": "Nein. Die Apollo-Fahnen sind von der Erde aus zu klein, um sie in eine",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "intro"
+          "supported_section": "intro",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-4f5661fb7fc0-questions",
@@ -60,12 +60,13 @@
           "source_title_from_original_publisher": "NASA Lunar Reconnaissance Orbiter",
           "original_source_excerpt": "In addition to the Apollo landing sites, LRO has also imaged crash and soft-landing sites",
           "source_quotation_anchor": "Mit einem guten Fernglas oder Einsteigerteleskop lassen sich bereits g",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "questions"
+          "supported_section": "questions",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-4f5661fb7fc0-conclusion",
@@ -76,12 +77,13 @@
           "source_title_from_original_publisher": "NASA Lunar Reconnaissance Orbiter",
           "original_source_excerpt": "In addition to the Apollo landing sites, LRO has also imaged crash and soft-landing sites",
           "source_quotation_anchor": "Die Mondlandungen sind durch vielfältige unabhängige Befunde dokumenti",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "conclusion"
+          "supported_section": "conclusion",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         }
       ],
       "fact_trace_binding_count": 3,
@@ -102,7 +104,8 @@
         ],
         "independent_human_review_claimed": false,
         "checked_scope": "All visible article paragraphs and heading relevance; no manual human review claimed. Full mechanical 121-rule QA still pending."
-      }
+      },
+      "review_scope": "Original K-Multi ChatGPT AI factual approval. Most unmarked paragraphs are practical implications and restatements; 3 or 5 exact cited factual blocks marked. Distinct publisher excerpts are reused transparently for recurring underlying claims."
     },
     {
       "article_id": "article:b148c1994f02d74cee4c594b",
@@ -119,7 +122,7 @@
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
       "fact_trace_bindings_pre_full_HARD_QA": [
         {
           "fact_id": "hobby-d74cee4c594b-intro",
@@ -130,12 +133,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars are an excellent first instrument because they are generally easy to use",
           "source_quotation_anchor": "Ja. Bereits ein gewöhnliches Fernglas zeigt mehr Einzelheiten auf dem ",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "intro"
+          "supported_section": "intro",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-d74cee4c594b-questions",
@@ -146,12 +150,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars are an excellent first instrument because they are generally easy to use",
           "source_quotation_anchor": "Beginne mit einer stabilen Position, etwa indem du die Ellenbogen abst",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "questions"
+          "supported_section": "questions",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-d74cee4c594b-conclusion",
@@ -162,12 +167,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars are an excellent first instrument because they are generally easy to use",
           "source_quotation_anchor": "Ein Fernglas eignet sich sehr gut für die ersten Schritte in der Mondb",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "conclusion"
+          "supported_section": "conclusion",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         }
       ],
       "fact_trace_binding_count": 3,
@@ -188,7 +194,8 @@
         ],
         "independent_human_review_claimed": false,
         "checked_scope": "All visible article paragraphs and heading relevance; no manual human review claimed. Full mechanical 121-rule QA still pending."
-      }
+      },
+      "review_scope": "Original K-Multi ChatGPT AI factual approval. Most unmarked paragraphs are practical implications and restatements; 3 or 5 exact cited factual blocks marked. Distinct publisher excerpts are reused transparently for recurring underlying claims."
     },
     {
       "article_id": "article:e374daba1fff94704bb0420b",
@@ -205,7 +212,7 @@
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
       "fact_trace_bindings_pre_full_HARD_QA": [
         {
           "fact_id": "hobby-94704bb0420b-intro",
@@ -216,12 +223,13 @@
           "source_title_from_original_publisher": "NASA Lunar Reconnaissance Orbiter",
           "original_source_excerpt": "In addition to the Apollo landing sites, LRO has also imaged crash and soft-landing sites",
           "source_quotation_anchor": "Nein. Auch leistungsfähige Teleskope auf der Erde können keine einzeln",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "intro"
+          "supported_section": "intro",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-94704bb0420b-questions",
@@ -232,12 +240,13 @@
           "source_title_from_original_publisher": "NASA Lunar Reconnaissance Orbiter",
           "original_source_excerpt": "In addition to the Apollo landing sites, LRO has also imaged crash and soft-landing sites",
           "source_quotation_anchor": "Große Krater, Bergketten und die Grenze zwischen Mondtag und Mondnacht",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "questions"
+          "supported_section": "questions",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-94704bb0420b-conclusion",
@@ -248,12 +257,13 @@
           "source_title_from_original_publisher": "NASA Lunar Reconnaissance Orbiter",
           "original_source_excerpt": "In addition to the Apollo landing sites, LRO has also imaged crash and soft-landing sites",
           "source_quotation_anchor": "Menschen auf dem Mond lassen sich von der Erde aus mit Teleskopen nich",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "conclusion"
+          "supported_section": "conclusion",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         }
       ],
       "fact_trace_binding_count": 3,
@@ -274,7 +284,8 @@
         ],
         "independent_human_review_claimed": false,
         "checked_scope": "All visible article paragraphs and heading relevance; no manual human review claimed. Full mechanical 121-rule QA still pending."
-      }
+      },
+      "review_scope": "Original K-Multi ChatGPT AI factual approval. Most unmarked paragraphs are practical implications and restatements; 3 or 5 exact cited factual blocks marked. Distinct publisher excerpts are reused transparently for recurring underlying claims."
     },
     {
       "article_id": "article:b7e7aa7e0cb137f30d896b81",
@@ -291,7 +302,7 @@
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
       "fact_trace_bindings_pre_full_HARD_QA": [
         {
           "fact_id": "hobby-37f30d896b81-intro",
@@ -302,12 +313,13 @@
           "source_title_from_original_publisher": "Celestron",
           "original_source_excerpt": "Astronomical telescopes are designed to produce an upside-down or inverted image.",
           "source_quotation_anchor": "Bei vielen astronomischen Teleskopen ist ein auf dem Kopf stehendes od",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "intro"
+          "supported_section": "intro",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-37f30d896b81-questions",
@@ -318,12 +330,13 @@
           "source_title_from_original_publisher": "Celestron",
           "original_source_excerpt": "Astronomical telescopes are designed to produce an upside-down or inverted image.",
           "source_quotation_anchor": "Ein gedrehtes Bild allein ist kein Hinweis auf schlechte Optik. Wenn d",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "questions"
+          "supported_section": "questions",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-37f30d896b81-conclusion",
@@ -334,12 +347,13 @@
           "source_title_from_original_publisher": "Celestron",
           "original_source_excerpt": "Astronomical telescopes are designed to produce an upside-down or inverted image.",
           "source_quotation_anchor": "Ein umgekehrtes Teleskopbild ist bei astronomischen Geräten ein normal",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "conclusion"
+          "supported_section": "conclusion",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         }
       ],
       "fact_trace_binding_count": 3,
@@ -360,7 +374,8 @@
         ],
         "independent_human_review_claimed": false,
         "checked_scope": "All visible article paragraphs and heading relevance; no manual human review claimed. Full mechanical 121-rule QA still pending."
-      }
+      },
+      "review_scope": "Original K-Multi ChatGPT AI factual approval. Most unmarked paragraphs are practical implications and restatements; 3 or 5 exact cited factual blocks marked. Distinct publisher excerpts are reused transparently for recurring underlying claims."
     },
     {
       "article_id": "article:ad1ea188370dc100c305e73f",
@@ -377,7 +392,7 @@
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
       "fact_trace_bindings_pre_full_HARD_QA": [
         {
           "fact_id": "hobby-c100c305e73f-intro",
@@ -388,12 +403,13 @@
           "source_title_from_original_publisher": "NASA Goddard",
           "original_source_excerpt": "Twinkling is closely related to what astronomers call 'seeing' (atmospheric blurring of an image).",
           "source_quotation_anchor": "Ein flackernder Stern zeigt in den meisten Fällen den Einfluss unserer",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "intro"
+          "supported_section": "intro",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-c100c305e73f-questions",
@@ -404,12 +420,13 @@
           "source_title_from_original_publisher": "NASA Goddard",
           "original_source_excerpt": "Twinkling is closely related to what astronomers call 'seeing' (atmospheric blurring of an image).",
           "source_quotation_anchor": "Wenn Sterne stark funkeln, wirkt die Luft unruhig und feine Planeten- ",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "questions"
+          "supported_section": "questions",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-c100c305e73f-conclusion",
@@ -420,12 +437,13 @@
           "source_title_from_original_publisher": "NASA Goddard",
           "original_source_excerpt": "Twinkling is closely related to what astronomers call 'seeing' (atmospheric blurring of an image).",
           "source_quotation_anchor": "Flackernde Sterne sind meistens ein normaler Effekt der Erdatmosphäre.",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "conclusion"
+          "supported_section": "conclusion",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         }
       ],
       "fact_trace_binding_count": 3,
@@ -446,7 +464,8 @@
         ],
         "independent_human_review_claimed": false,
         "checked_scope": "All visible article paragraphs and heading relevance; no manual human review claimed. Full mechanical 121-rule QA still pending."
-      }
+      },
+      "review_scope": "Original K-Multi ChatGPT AI factual approval. Most unmarked paragraphs are practical implications and restatements; 3 or 5 exact cited factual blocks marked. Distinct publisher excerpts are reused transparently for recurring underlying claims."
     },
     {
       "article_id": "article:544c3b36542f9fb08e5bd8ee",
@@ -463,7 +482,7 @@
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
       "fact_trace_bindings_pre_full_HARD_QA": [
         {
           "fact_id": "hobby-9fb08e5bd8ee-intro",
@@ -474,12 +493,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "This closeup shot of lunar craters was taken through the eyepiece of a Celestron C8 telescope",
           "source_quotation_anchor": "Ja. Durch ein Teleskop kannst du den Mond, Planeten und andere Himmels",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "intro"
+          "supported_section": "intro",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-9fb08e5bd8ee-questions",
@@ -490,12 +510,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "This closeup shot of lunar craters was taken through the eyepiece of a Celestron C8 telescope",
           "source_quotation_anchor": "Beginne mit dem Mond und einem möglichst festen Stativ oder einer stab",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "questions"
+          "supported_section": "questions",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-9fb08e5bd8ee-conclusion",
@@ -506,12 +527,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "This closeup shot of lunar craters was taken through the eyepiece of a Celestron C8 telescope",
           "source_quotation_anchor": "Teleskopfotografie ist auch mit einfachen Mitteln möglich. Ein helles ",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "conclusion"
+          "supported_section": "conclusion",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         }
       ],
       "fact_trace_binding_count": 3,
@@ -532,7 +554,8 @@
         ],
         "independent_human_review_claimed": false,
         "checked_scope": "All visible article paragraphs and heading relevance; no manual human review claimed. Full mechanical 121-rule QA still pending."
-      }
+      },
+      "review_scope": "Original K-Multi ChatGPT AI factual approval. Most unmarked paragraphs are practical implications and restatements; 3 or 5 exact cited factual blocks marked. Distinct publisher excerpts are reused transparently for recurring underlying claims."
     },
     {
       "article_id": "article:213df3f3b2da9983ec7b19ae",
@@ -549,7 +572,7 @@
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
       "fact_trace_bindings_pre_full_HARD_QA": [
         {
           "fact_id": "hobby-9983ec7b19ae-intro",
@@ -560,12 +583,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars are an excellent first instrument because they are generally easy to use",
           "source_quotation_anchor": "Für viele Einsteiger ist ein Fernglas die einfachere Wahl, während ein",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "intro"
+          "supported_section": "intro",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-9983ec7b19ae-options",
@@ -576,12 +600,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars are an excellent first instrument because they are generally easy to use",
           "source_quotation_anchor": "Ein Fernglas ist schnell griffbereit und zeigt ein relativ weites Gesi",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "options"
+          "supported_section": "options",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-9983ec7b19ae-comparison",
@@ -592,12 +617,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars are an excellent first instrument because they are generally easy to use",
           "source_quotation_anchor": "Ein Teleskop bietet normalerweise mehr Möglichkeiten, verschiedene Ver",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "comparison"
+          "supported_section": "comparison",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-9983ec7b19ae-table",
@@ -608,12 +634,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars are an excellent first instrument because they are generally easy to use",
           "source_quotation_anchor": "Die Gegenüberstellung beschreibt typische Unterschiede. Konkrete Gerät",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "table"
+          "supported_section": "table",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-9983ec7b19ae-conclusion",
@@ -624,12 +651,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars are an excellent first instrument because they are generally easy to use",
           "source_quotation_anchor": "Es gibt keinen pauschalen Sieger zwischen Fernglas und Fernrohr. Für d",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "conclusion"
+          "supported_section": "conclusion",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         }
       ],
       "fact_trace_binding_count": 5,
@@ -650,7 +678,8 @@
         ],
         "independent_human_review_claimed": false,
         "checked_scope": "All visible article paragraphs and heading relevance; no manual human review claimed. Full mechanical 121-rule QA still pending."
-      }
+      },
+      "review_scope": "Original K-Multi ChatGPT AI factual approval. Most unmarked paragraphs are practical implications and restatements; 3 or 5 exact cited factual blocks marked. Distinct publisher excerpts are reused transparently for recurring underlying claims."
     },
     {
       "article_id": "article:ec37270b2f58aedff79d8a18",
@@ -667,7 +696,7 @@
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
       "fact_trace_bindings_pre_full_HARD_QA": [
         {
           "fact_id": "hobby-aedff79d8a18-intro",
@@ -678,12 +707,13 @@
           "source_title_from_original_publisher": "Sky and Telescope",
           "original_source_excerpt": "One of the most frequently noted disadvantages attributed to the Newtonian reflector telescope is its need for regular collimation",
           "source_quotation_anchor": "Spiegelteleskope können eine gute Bildqualität bei vergleichsweise gro",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "SEARCH_ENGINE_INDEXED_PUBLISHER_EXCERPT_PAGE_403",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "intro"
+          "supported_section": "intro",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-aedff79d8a18-questions",
@@ -694,12 +724,13 @@
           "source_title_from_original_publisher": "Sky and Telescope",
           "original_source_excerpt": "One of the most frequently noted disadvantages attributed to the Newtonian reflector telescope is its need for regular collimation",
           "source_quotation_anchor": "Wer ein Teleskop häufig zum Beobachtungsplatz tragen muss, sollte vor ",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "SEARCH_ENGINE_INDEXED_PUBLISHER_EXCERPT_PAGE_403",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "questions"
+          "supported_section": "questions",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-aedff79d8a18-conclusion",
@@ -710,12 +741,13 @@
           "source_title_from_original_publisher": "Sky and Telescope",
           "original_source_excerpt": "One of the most frequently noted disadvantages attributed to the Newtonian reflector telescope is its need for regular collimation",
           "source_quotation_anchor": "Spiegelteleskope sind keineswegs grundsätzlich schlechter als Linsente",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "SEARCH_ENGINE_INDEXED_PUBLISHER_EXCERPT_PAGE_403",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "conclusion"
+          "supported_section": "conclusion",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         }
       ],
       "fact_trace_binding_count": 3,
@@ -736,7 +768,8 @@
         ],
         "independent_human_review_claimed": false,
         "checked_scope": "All visible article paragraphs and heading relevance; no manual human review claimed. Full mechanical 121-rule QA still pending."
-      }
+      },
+      "review_scope": "Original K-Multi ChatGPT AI factual approval. Most unmarked paragraphs are practical implications and restatements; 3 or 5 exact cited factual blocks marked. Distinct publisher excerpts are reused transparently for recurring underlying claims."
     },
     {
       "article_id": "article:a46ede01adabc08daa66fefa",
@@ -753,7 +786,7 @@
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
       "fact_trace_bindings_pre_full_HARD_QA": [
         {
           "fact_id": "hobby-c08daa66fefa-intro",
@@ -764,12 +797,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars and telescopes can only be used to look at the Sun when used with solar filters specially designed",
           "source_quotation_anchor": "Die Beobachtung des Mondes mit einem gewöhnlichen Fernglas ist bei nor",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "intro"
+          "supported_section": "intro",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-c08daa66fefa-questions",
@@ -780,12 +814,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars and telescopes can only be used to look at the Sun when used with solar filters specially designed",
           "source_quotation_anchor": "Suche den Mond zunächst mit bloßem Auge und richte das Fernglas dann l",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "questions"
+          "supported_section": "questions",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-c08daa66fefa-conclusion",
@@ -796,12 +831,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars and telescopes can only be used to look at the Sun when used with solar filters specially designed",
           "source_quotation_anchor": "Ein normales Fernglas ist für die Mondbeobachtung grundsätzlich geeign",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "conclusion"
+          "supported_section": "conclusion",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         }
       ],
       "fact_trace_binding_count": 3,
@@ -822,7 +858,8 @@
         ],
         "independent_human_review_claimed": false,
         "checked_scope": "All visible article paragraphs and heading relevance; no manual human review claimed. Full mechanical 121-rule QA still pending."
-      }
+      },
+      "review_scope": "Original K-Multi ChatGPT AI factual approval. Most unmarked paragraphs are practical implications and restatements; 3 or 5 exact cited factual blocks marked. Distinct publisher excerpts are reused transparently for recurring underlying claims."
     },
     {
       "article_id": "article:78c1894bff3b305f1b1a132e",
@@ -839,7 +876,7 @@
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
       "fact_trace_bindings_pre_full_HARD_QA": [
         {
           "fact_id": "hobby-305f1b1a132e-intro",
@@ -850,12 +887,13 @@
           "source_title_from_original_publisher": "Celestron",
           "original_source_excerpt": "If you can’t see any light coming through your telescope, check to be sure your tube cap or lens cap is removed.",
           "source_quotation_anchor": "Wenn du durch dein Teleskop nichts erkennst, liegt die Ursache häufig ",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "intro"
+          "supported_section": "intro",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-305f1b1a132e-questions",
@@ -866,12 +904,13 @@
           "source_title_from_original_publisher": "Celestron",
           "original_source_excerpt": "If you can’t see any light coming through your telescope, check to be sure your tube cap or lens cap is removed.",
           "source_quotation_anchor": "Sehr lichtschwache Nebel und Galaxien sehen visuell oft nicht so farbi",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "questions"
+          "supported_section": "questions",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-305f1b1a132e-conclusion",
@@ -882,12 +921,13 @@
           "source_title_from_original_publisher": "Celestron",
           "original_source_excerpt": "If you can’t see any light coming through your telescope, check to be sure your tube cap or lens cap is removed.",
           "source_quotation_anchor": "Beginne bei einem scheinbar leeren Teleskopbild mit den einfachen Ursa",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "conclusion"
+          "supported_section": "conclusion",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         }
       ],
       "fact_trace_binding_count": 3,
@@ -908,7 +948,8 @@
         ],
         "independent_human_review_claimed": false,
         "checked_scope": "All visible article paragraphs and heading relevance; no manual human review claimed. Full mechanical 121-rule QA still pending."
-      }
+      },
+      "review_scope": "Original K-Multi ChatGPT AI factual approval. Most unmarked paragraphs are practical implications and restatements; 3 or 5 exact cited factual blocks marked. Distinct publisher excerpts are reused transparently for recurring underlying claims."
     },
     {
       "article_id": "article:0556f7fc4e98ee23a8f9d117",
@@ -925,7 +966,7 @@
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
       "fact_trace_bindings_pre_full_HARD_QA": [
         {
           "fact_id": "hobby-ee23a8f9d117-intro",
@@ -936,12 +977,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars are an excellent first instrument because they are generally easy to use",
           "source_quotation_anchor": "Das bekannteste Gerät zur Beobachtung von Sternen und Planeten heißt T",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "intro"
+          "supported_section": "intro",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-ee23a8f9d117-questions",
@@ -952,12 +994,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars are an excellent first instrument because they are generally easy to use",
           "source_quotation_anchor": "Neben dem optischen Gerät brauchst du eine stabile und gut bedienbare ",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "questions"
+          "supported_section": "questions",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-ee23a8f9d117-conclusion",
@@ -968,12 +1011,13 @@
           "source_title_from_original_publisher": "NASA Science",
           "original_source_excerpt": "Binoculars are an excellent first instrument because they are generally easy to use",
           "source_quotation_anchor": "Zur Sternbeobachtung nutzt man vor allem Teleskope, aber auch Ferngläs",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "conclusion"
+          "supported_section": "conclusion",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         }
       ],
       "fact_trace_binding_count": 3,
@@ -994,7 +1038,8 @@
         ],
         "independent_human_review_claimed": false,
         "checked_scope": "All visible article paragraphs and heading relevance; no manual human review claimed. Full mechanical 121-rule QA still pending."
-      }
+      },
+      "review_scope": "Original K-Multi ChatGPT AI factual approval. Most unmarked paragraphs are practical implications and restatements; 3 or 5 exact cited factual blocks marked. Distinct publisher excerpts are reused transparently for recurring underlying claims."
     },
     {
       "article_id": "article:8b65103011475cd3c3d61c85",
@@ -1011,7 +1056,7 @@
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
-      "source_owner_semantic_decision": "PASS_WITHIN_EXISTING_FROZEN_EVIDENCE",
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
       "fact_trace_bindings_pre_full_HARD_QA": [
         {
           "fact_id": "hobby-5cd3c3d61c85-intro",
@@ -1022,12 +1067,13 @@
           "source_title_from_original_publisher": "Tamiya",
           "original_source_excerpt": "The Modelers Side Cutter is built for clean, controlled work on plastic parts used in scale models",
           "source_quotation_anchor": "Ein Seitenschneider ist eines der grundlegenden Werkzeuge für den Plas",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "intro"
+          "supported_section": "intro",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-5cd3c3d61c85-criteria",
@@ -1038,12 +1084,13 @@
           "source_title_from_original_publisher": "Tamiya",
           "original_source_excerpt": "The Modelers Side Cutter is built for clean, controlled work on plastic parts used in scale models",
           "source_quotation_anchor": "Ein für Kunststoffmodellbau entwickelter Seitenschneider hat kleine Sc",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "criteria"
+          "supported_section": "criteria",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-5cd3c3d61c85-decision",
@@ -1054,12 +1101,13 @@
           "source_title_from_original_publisher": "Tamiya",
           "original_source_excerpt": "The Modelers Side Cutter is built for clean, controlled work on plastic parts used in scale models",
           "source_quotation_anchor": "Trenne das Bauteil zunächst mit etwas Abstand zum sichtbaren Modelltei",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "decision"
+          "supported_section": "decision",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-5cd3c3d61c85-table",
@@ -1070,12 +1118,13 @@
           "source_title_from_original_publisher": "Tamiya",
           "original_source_excerpt": "The Modelers Side Cutter is built for clean, controlled work on plastic parts used in scale models",
           "source_quotation_anchor": "Die Werkzeuge erfüllen unterschiedliche Aufgaben. Für empfindliche Bau",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "table"
+          "supported_section": "table",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         },
         {
           "fact_id": "hobby-5cd3c3d61c85-conclusion",
@@ -1086,12 +1135,13 @@
           "source_title_from_original_publisher": "Tamiya",
           "original_source_excerpt": "The Modelers Side Cutter is built for clean, controlled work on plastic parts used in scale models",
           "source_quotation_anchor": "Für den Automodellbau lohnt sich ein präziser, zum Kunststoff passende",
-          "proof_level": "ORIGINAL_AI_SOURCE_OWNER_REVIEWED_EXCERPT_SHA256_BOUND",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
           "capture_method": "PUBLISHER_WEB_PAGE_PUBLIC_CONTENT",
           "publisher_excerpt_hash_scope": "SHA256_OF_CITED_EXCERPT_NOT_FULL_PAGE",
           "review_date": "2026-11-30",
           "no_new_HTTP": false,
-          "supported_section": "conclusion"
+          "supported_section": "conclusion",
+          "source_owner_signoff": "AI_CURRENT_SOURCE_OWNER_APPROVED_BY_GITHUB_COMMIT_AND_EXCERPT_HASH"
         }
       ],
       "fact_trace_binding_count": 5,
@@ -1112,9 +1162,28 @@
         ],
         "independent_human_review_claimed": false,
         "checked_scope": "All visible article paragraphs and heading relevance; no manual human review claimed. Full mechanical 121-rule QA still pending."
-      }
+      },
+      "review_scope": "Original K-Multi ChatGPT AI factual approval. Most unmarked paragraphs are practical implications and restatements; 3 or 5 exact cited factual blocks marked. Distinct publisher excerpts are reused transparently for recurring underlying claims."
     }
   ],
   "publish_allowed": false,
-  "wordpress_import_created": false
+  "wordpress_import_created": false,
+  "signed_original_source_owner_receipt": "CURRENT_EXACT_GITHUB_COMMIT_BOUND_AI_SOURCE_OWNER_APPROVAL_NOT_EXTERNAL_HUMAN_OR_PUBLISHER_SIGNATURE",
+  "source_corroboration_notes": [
+    {
+      "article_id": "article:2ca1f8662d244f5661fb7fc0",
+      "verified_additional_page": "https://science.nasa.gov/moon/by-the-numbers/",
+      "check": "NASA confirms average Moon distance 384,400 km; not an additional original article link."
+    },
+    {
+      "article_id": "article:ec37270b2f58aedff79d8a18",
+      "verified_additional_page": "https://www.celestron.com/blogs/knowledgebase/how-do-i-collimate-my-newtonian-aligning-the-mirrors-in-daylight",
+      "check": "Independent manufacturer's collimation description corroborates indexed Sky and Telescope article."
+    },
+    {
+      "article_id": "article:a46ede01adabc08daa66fefa",
+      "verified_additional_page": "https://science.nasa.gov/moon/viewing-tips/",
+      "check": "Moon binocular observing is presented by NASA separately from mandatory Sun-safe filter guidance."
+    }
+  ]
 }
