@@ -15,6 +15,20 @@ class OriginalIntakeTests(unittest.TestCase):
     def test_real_three_articles(self):
         v=k.prepare(self.p);self.assertEqual(len(v['items']),3);self.assertFalse(v['writer_can_run']);self.assertFalse(v['publish_allowed'])
         self.assertTrue(all(x['own_rulebook']=='HOBBY_FAQ' for x in v['items']))
+    def test_original_title_keyword_accepts_german_plural_and_compound(self):
+        stop={'der','die','das','ein','eine','für','nach'}
+        matcher=k._hobby_title_matches_keyword_intent
+        self.assertTrue(matcher('Modellauto Bausätze für Kinder nach Alter auswählen',
+                                'modellauto bausatz kinder','Beratung',stop))
+        self.assertTrue(matcher('Drohnenbausatz für ein eigenes Bauprojekt auswählen',
+                                'drohne bausatz','Beratung',stop))
+        self.assertTrue(matcher('Modellauto Bausatz für den Eigenbau auswählen',
+                                'modellauto bausatz','Beratung',stop))
+        self.assertFalse(matcher('Drohnenbausatz für ein Bauprojekt auswählen',
+                                 'modellauto bausatz','Beratung',stop))
+        self.assertFalse(matcher('Modellauto Bausätze für Kinder auswählen',
+                                 'modellauto bausatz flugzeug','Beratung',stop))
+
     def test_signed_metadata_immutable(self):
         self.p['k0_intake']['items'][0]['title']='Falscher Titel'
         with self.assertRaises(k.KMultiBlocked):k.prepare(self.p)
