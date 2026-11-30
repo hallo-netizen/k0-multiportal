@@ -2,13 +2,379 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "6a87853c61631159157c33ae948ee957b74a8b4a353a084b9dda80019302fd5f",
-  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
-  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
-  "reason": "ORIGINAL_SOURCE_OWNER_RECEIPT_NOT_SUBMITTED",
-  "actual_qa_owner_failure_groups": [],
-  "next_submission_same_existing_file": "kmulti_source_semantic_reviews/6a87853c61631159157c33ae948ee957b74a8b4a353a084b9dda80019302fd5f.json",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "original_article_ids": [
+    "article:2ca1f8662d244f5661fb7fc0",
+    "article:b148c1994f02d74cee4c594b",
+    "article:e374daba1fff94704bb0420b",
+    "article:b7e7aa7e0cb137f30d896b81",
+    "article:ad1ea188370dc100c305e73f",
+    "article:544c3b36542f9fb08e5bd8ee",
+    "article:213df3f3b2da9983ec7b19ae",
+    "article:ec37270b2f58aedff79d8a18",
+    "article:a46ede01adabc08daa66fefa",
+    "article:78c1894bff3b305f1b1a132e",
+    "article:0556f7fc4e98ee23a8f9d117",
+    "article:8b65103011475cd3c3d61c85"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:2ca1f8662d244f5661fb7fc0",
+      "original_five_fields": {
+        "title": "Warum kann man die Fahne auf dem Mond nicht sehen?",
+        "target_keyword": "Warum kann man die Fahne auf dem Mond nicht sehen?",
+        "category": "amateurastronomie-faq",
+        "article_type": "FAQ",
+        "plan_slot": "e4330e69d8fe43b42a811743152e76fa471259beb356e136b637b9f2675d0220"
+      },
+      "current_html_sha256": "e5b188ce1d08774b55b4c9b1efe9d60c21eb12db5309d224c6d4c961d66f455a"
+    },
+    {
+      "article_id": "article:b148c1994f02d74cee4c594b",
+      "original_five_fields": {
+        "title": "Kann man den Mond mit einem Fernglas beobachten?",
+        "target_keyword": "Kann man den Mond mit dem Fernglas beobachten?",
+        "category": "amateurastronomie-faq",
+        "article_type": "FAQ",
+        "plan_slot": "221b70b84bb0562ebe884f2ba7eb29984af3448e1c420939fd8cda1bdff49d72"
+      },
+      "current_html_sha256": "799562045dea01255bd8c514c58b8ccb75a77b8cd25326b1ab2535077174f33a"
+    },
+    {
+      "article_id": "article:e374daba1fff94704bb0420b",
+      "original_five_fields": {
+        "title": "Kann man mit einem Teleskop Menschen auf dem Mond sehen?",
+        "target_keyword": "Kann man mit einem Teleskop Menschen auf dem Mond sehen?",
+        "category": "teleskop-astronomie-faq",
+        "article_type": "FAQ",
+        "plan_slot": "34872d0a68bef3da67dc11d8f8aa361b86f2b4bd41dfade0587edf11f23c0747"
+      },
+      "current_html_sha256": "a01eabd1e2d705b228b826996acaaa38b273941150c979117d769fc6dd0bd591"
+    },
+    {
+      "article_id": "article:b7e7aa7e0cb137f30d896b81",
+      "original_five_fields": {
+        "title": "Warum steht im Teleskop alles auf dem Kopf?",
+        "target_keyword": "Warum steht bei Teleskop alles auf dem Kopf?",
+        "category": "teleskop-astronomie-faq",
+        "article_type": "FAQ",
+        "plan_slot": "d2267596b21e035b005db00a51b0d543a1afd7bcb412f998a95cdaafdfc730c6"
+      },
+      "current_html_sha256": "a500f1c4c59a180de6e079270f8a5337ee5371eadded76241d80bf6b2e135e45"
+    },
+    {
+      "article_id": "article:ad1ea188370dc100c305e73f",
+      "original_five_fields": {
+        "title": "Was bedeutet es, wenn ein Stern flackert?",
+        "target_keyword": "Was bedeutet es, wenn ein Stern flackert?",
+        "category": "amateurastronomie-faq",
+        "article_type": "FAQ",
+        "plan_slot": "39bf6f25930b3fb5633d3fcbb3ccdbf949fdbb421097c5dfa31abfc95ea9b0df"
+      },
+      "current_html_sha256": "ac1afe924bd0eebda35498da8c2bdd57c776a60cb739216f3ef2a50139693e8f"
+    },
+    {
+      "article_id": "article:544c3b36542f9fb08e5bd8ee",
+      "original_five_fields": {
+        "title": "Kann man durch ein Teleskop fotografieren?",
+        "target_keyword": "Kann man durch ein Teleskop fotografieren?",
+        "category": "astrofotografie-faq",
+        "article_type": "FAQ",
+        "plan_slot": "617b422b63a62ee7e56787fce00bc2da03739a826111ccdb81973263328f9e35"
+      },
+      "current_html_sha256": "ee93e2e6c752e647c929be5d848bc31781afdd6c6a175d6f0e36208b68c1c236"
+    },
+    {
+      "article_id": "article:213df3f3b2da9983ec7b19ae",
+      "original_five_fields": {
+        "title": "Fernrohr oder Fernglas für die Sternbeobachtung vergleichen",
+        "target_keyword": "Was ist besser, Fernrohr oder Fernglas?",
+        "category": "amateurastronomie-vergleich",
+        "article_type": "Vergleich",
+        "plan_slot": "6644964f42587f4b671c3c05d273402c3646734667c29860026f581716de7ce1"
+      },
+      "current_html_sha256": "d324022187bd5a95c1e371fb5259a41d2f6a59ab2782346e71e7d43babbafc76"
+    },
+    {
+      "article_id": "article:ec37270b2f58aedff79d8a18",
+      "original_five_fields": {
+        "title": "Welche Nachteile hat ein Spiegelteleskop?",
+        "target_keyword": "Welche Nachteile hat ein Spiegelteleskop?",
+        "category": "teleskop-astronomie-faq",
+        "article_type": "FAQ",
+        "plan_slot": "ef7b8dd41590ce91b18be9e21219e95765489cb32cd3968f32579fd22b23fd9c"
+      },
+      "current_html_sha256": "43331cfc863144e8bf5066e4fdc83c6b9de28fe7721de9e214858759a4b5cd4f"
+    },
+    {
+      "article_id": "article:a46ede01adabc08daa66fefa",
+      "original_five_fields": {
+        "title": "Ist es gefährlich, den Mond mit einem Fernglas anzusehen?",
+        "target_keyword": "Ist es gefährlich, den Mond mit einem Fernglas anzusehen?",
+        "category": "amateurastronomie-faq",
+        "article_type": "FAQ",
+        "plan_slot": "eba46464a148aac75dd82d56417419e65bfa7a57f3797f5f01dd6ac15f034e33"
+      },
+      "current_html_sha256": "88c98ac2abbcbb83a462d8252b9ac939b768b12760768622acfca15087d7e210"
+    },
+    {
+      "article_id": "article:78c1894bff3b305f1b1a132e",
+      "original_five_fields": {
+        "title": "Warum sehe ich nichts durch mein Teleskop?",
+        "target_keyword": "Warum sehe ich nichts durch mein Teleskop?",
+        "category": "teleskop-astronomie-faq",
+        "article_type": "FAQ",
+        "plan_slot": "50a4c07e132928d2373e4be7cb887dbfd58260c8c809530826925c3bfe63aafe"
+      },
+      "current_html_sha256": "ba946b479943d87b3a2ef3fad7e42a16b2741c5ec5863ba57d0788ec66fd5d89"
+    },
+    {
+      "article_id": "article:0556f7fc4e98ee23a8f9d117",
+      "original_five_fields": {
+        "title": "Wie heißt das Gerät, mit dem man Sterne beobachten kann?",
+        "target_keyword": "Wie heißt das, womit man Sterne beobachten kann?",
+        "category": "amateurastronomie-faq",
+        "article_type": "FAQ",
+        "plan_slot": "056e4d29a5d942728dd3f426e41791b01c7c31f064cdab05b02a794661ebd972"
+      },
+      "current_html_sha256": "1b601ed1921f1784905ff280a8384a7b07e1bdf5d86ca8b3310210a69c7521b3"
+    },
+    {
+      "article_id": "article:8b65103011475cd3c3d61c85",
+      "original_five_fields": {
+        "title": "Seitenschneider für den Modellbau",
+        "target_keyword": "modellbau seitenschneider",
+        "category": "automodellbau-werkzeuge-und-materialien",
+        "article_type": "Beratung",
+        "plan_slot": "8de9aab335b40dc510334ecd9cff879366d2142c5041ebee51081bfa8e02b215"
+      },
+      "current_html_sha256": "18a14f5b2c09affb95bcf8fdcda1dd5740e7ac067b2c33100aad97547087d8fb"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:2ca1f8662d244f5661fb7fc0",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "e5b188ce1d08774b55b4c9b1efe9d60c21eb12db5309d224c6d4c961d66f455a"
+          }
+        },
+        {
+          "article_id": "article:2ca1f8662d244f5661fb7fc0",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 1,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:b148c1994f02d74cee4c594b",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "799562045dea01255bd8c514c58b8ccb75a77b8cd25326b1ab2535077174f33a"
+          }
+        },
+        {
+          "article_id": "article:b148c1994f02d74cee4c594b",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 1,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:e374daba1fff94704bb0420b",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "a01eabd1e2d705b228b826996acaaa38b273941150c979117d769fc6dd0bd591"
+          }
+        },
+        {
+          "article_id": "article:e374daba1fff94704bb0420b",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 1,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:b7e7aa7e0cb137f30d896b81",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "a500f1c4c59a180de6e079270f8a5337ee5371eadded76241d80bf6b2e135e45"
+          }
+        },
+        {
+          "article_id": "article:ad1ea188370dc100c305e73f",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "ac1afe924bd0eebda35498da8c2bdd57c776a60cb739216f3ef2a50139693e8f"
+          }
+        },
+        {
+          "article_id": "article:544c3b36542f9fb08e5bd8ee",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "ee93e2e6c752e647c929be5d848bc31781afdd6c6a175d6f0e36208b68c1c236"
+          }
+        },
+        {
+          "article_id": "article:544c3b36542f9fb08e5bd8ee",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 1,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:213df3f3b2da9983ec7b19ae",
+          "rule_id": "heading.phrase_family_repetition_forbidden",
+          "evidence": {
+            "heading_first_words": [
+              "die",
+              "die",
+              "welche",
+              "die"
+            ]
+          }
+        },
+        {
+          "article_id": "article:213df3f3b2da9983ec7b19ae",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "d324022187bd5a95c1e371fb5259a41d2f6a59ab2782346e71e7d43babbafc76"
+          }
+        },
+        {
+          "article_id": "article:ec37270b2f58aedff79d8a18",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "43331cfc863144e8bf5066e4fdc83c6b9de28fe7721de9e214858759a4b5cd4f"
+          }
+        },
+        {
+          "article_id": "article:ec37270b2f58aedff79d8a18",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 10,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:a46ede01adabc08daa66fefa",
+          "rule_id": "heading.hard_length",
+          "evidence": {
+            "headings": [
+              "Warum der Mond hell, aber nicht wie die Sonne gefährlich ist",
+              "Die entscheidende Ausnahme ist die Sonne",
+              "So beobachtest du angenehm und sicher",
+              "Die wichtigsten Schritte",
+              "Fazit",
+              "Weiterführende Informationen"
+            ],
+            "hard_character_max": 65
+          }
+        },
+        {
+          "article_id": "article:a46ede01adabc08daa66fefa",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "88c98ac2abbcbb83a462d8252b9ac939b768b12760768622acfca15087d7e210"
+          }
+        },
+        {
+          "article_id": "article:78c1894bff3b305f1b1a132e",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "ba946b479943d87b3a2ef3fad7e42a16b2741c5ec5863ba57d0788ec66fd5d89"
+          }
+        },
+        {
+          "article_id": "article:0556f7fc4e98ee23a8f9d117",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "1b601ed1921f1784905ff280a8384a7b07e1bdf5d86ca8b3310210a69c7521b3"
+          }
+        },
+        {
+          "article_id": "article:8b65103011475cd3c3d61c85",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "18a14f5b2c09affb95bcf8fdcda1dd5740e7ac067b2c33100aad97547087d8fb"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:8b65103011475cd3c3d61c85",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0963,
+            "original_type_minimum": 0.1
+          }
+        }
+      ]
+    }
+  ],
+  "next_submission_same_existing_file": "kmulti_author_drafts/6a87853c61631159157c33ae948ee957b74a8b4a353a084b9dda80019302fd5f.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
   "publish_allowed": false
 }
