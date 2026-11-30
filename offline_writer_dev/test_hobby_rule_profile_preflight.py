@@ -454,5 +454,47 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
         self.assertEqual(row["status"],"HOBBY_ARTICLE_TYPE_STRUCTURE_OWNER_NOT_EXECUTED")
         self.assertFalse(row["original_hobby_actual_121_qa_pass"])
 
+
+class ExistingHobbyTitleKeywordIntentRegression(unittest.TestCase):
+    """Regression of original Hobby title-keyword QA; no second article checker."""
+
+    @classmethod
+    def setUpClass(cls):
+        from hobby_trial.kmulti_hobby_bridge import _hobby_title_matches_keyword_intent
+        cls.match = staticmethod(_hobby_title_matches_keyword_intent)
+        root = Path(__file__).resolve().parents[1]
+        cls.batch = load(root / 'kmulti_inbox' /
+            '20261130-hobbydepot-12-user-original-wordpress.json')['k0_intake']['items']
+        cls.stop = set(load(root / 'offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json')
+            ['heading']['significant_keyword_stop_tokens'])
+
+    def test_all_twelve_real_original_hobby_titles_match_original_keywords(self):
+        self.assertEqual(len(self.batch), 12)
+        for row in self.batch:
+            with self.subTest(title=row['title']):
+                self.assertTrue(self.match(row['title'], row['target_keyword'],
+                                           row['article_type'], self.stop))
+    
+    def test_fernglas_dative_same_reader_question(self):
+        self.assertTrue(self.match(
+            'Kann man den Mond mit einem Fernglas beobachten?',
+            'Kann man den Mond mit dem Fernglas beobachten?', 'FAQ', self.stop))
+
+    def test_comparison_keyword_besser_matches_vergleichen_title(self):
+        self.assertTrue(self.match(
+            'Fernrohr oder Fernglas für die Sternbeobachtung vergleichen',
+            'Was ist besser, Fernrohr oder Fernglas?', 'Vergleich', self.stop))
+
+    def test_different_subject_and_missing_subject_are_still_rejected(self):
+        self.assertFalse(self.match(
+            'Kann man den Saturn mit einem Fernglas beobachten?',
+            'Kann man den Mond mit dem Fernglas beobachten?', 'FAQ', self.stop))
+        self.assertFalse(self.match(
+            'Kann man den Mond beobachten?',
+            'Kann man den Mond mit dem Fernglas beobachten?', 'FAQ', self.stop))
+        self.assertFalse(self.match(
+            'Fernrohr oder Fernglas vergleichen',
+            'Wird die Jupitersonde wiedergefunden?', 'Vergleich', self.stop))
+
 if __name__=="__main__":
     unittest.main(verbosity=2)
