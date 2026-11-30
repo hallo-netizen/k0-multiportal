@@ -1,5 +1,22 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
+## 30.11.2026 – START- UND ABSCHLUSSVERTRAG (NUR ORIGINAL-K-MULTI)
+
+Bei `K:multi` mit einem gültigen Original-WordPress-Auftrag gilt für **alle** K-Multi-Portale:
+
+**KEIN FREIWILLIGER CHAT-ABBRUCH. ORIGINALAUFTRAG BIS ZUR NACHWEISBAREN DATEIFREIGABE WEITERBEARBEITEN.**
+
+- Keine Zwischenantwort als angeblicher Abschluss, keine Bitte um „weiter“, kein Wechsel zu einer anderen Textmaschine, kein neuer Auftrag und kein eigenmächtiges Aussetzen bei reparierbaren Original-Fehlern.
+- Originalablauf unverändert: Eingang → vorhandene Recherche → ursprünglicher Autor → Original-LanguageTool → Original-Qualitätsbearbeiter → Rückgabe ausschließlich an den zuständigen ursprünglichen Bearbeiter → derselbe Original-GitHub-Eingang → eine echte freigegebene WordPress-Entwurfs-JSON.
+- Ein GitHub-Lauf mit `REPAIR_REQUIRED`, `LIVE_HOBBY_AUTHOR_REPAIR_QUEUED`, `LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER`, `LIVE_HOBBY_WAITING_ORIGINAL_QA_OWNER` oder `WAITING_FOR_CHAT_AUTHOR_REVISION` ist **ein offener Arbeitsauftrag, kein fertiges Ergebnis und nicht allein deswegen ein unlösbarer Endblocker**.
+- Einen bereits vorliegenden Reparaturauftrag im selben Chat anhand echter GitHub-Befunde durch den ursprünglichen Bearbeiter bearbeiten, ausschließlich den betreffenden Teil korrigieren und denselben Auftrag wieder in den vorhandenen GitHub-Eingang zurückgeben. Bereits geprüfte Recherche und fehlerfreie Stationen behalten ihre Gültigkeit.
+- Zwischenmeldungen dürfen eine laufende Bearbeitung nicht beenden. Die abschließende Antwort erfolgt erst mit der tatsächlich freigegebenen **einen** WordPress-Datei samt echtem GitHub-Lauf und Pflichtprüfnachweisen oder bei einem **nachgewiesenen, nicht innerhalb der verfügbaren Originalwege lösbaren** terminalen Hindernis. In letzterem Fall keinen PASS und keine Importdatei behaupten.
+- K0, WordPress, sämtliche Original-Qualitätswerte und Qualitätssperren bleiben unberührt. Keine neue Entwicklungsstrecke, kein Ersatzbearbeiter.
+
+**Geltungsgrenze:** Dies ist der verbindliche K-Multi-Arbeits- und Chat-Abschlussvertrag, keine technische Steuerung der Chat-Sitzung durch GitHub. GitHub allein kann einen Chat nicht am Beenden hindern und nicht automatisch alle redaktionellen Reparaturen durchführen. Keine solche Wirkung vortäuschen.
+
+---
+
 ## 28.11.2026 – VERBINDLICHER ZIELVERTRAG / URSACHE DES WIEDERHOLTEN HOBBY-STOPPS
 
 **Prüfung der Originalverträge, nicht ein weiterer Artikellauf:**
