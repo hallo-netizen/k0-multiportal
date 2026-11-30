@@ -1,0 +1,529 @@
+{
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
+  "portal_id": "hobby_depot",
+  "source_batch_sha256": "34ca8da50939829f2938f1115584b4f6baf601950cb1c10b28f30a488e317375",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
+    {
+      "article_id": "article:3627778492e74638f50e3f2c",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1300,
+          "length": 6,
+          "replacements": [
+            "Rebell",
+            "Reell",
+            "Regel",
+            "Befehl",
+            "Regelt",
+            "Gefällt",
+            "Gefälle",
+            "Reelle",
+            "Befällt",
+            "Regeln",
+            "Befall",
+            "Novell",
+            "Ravel",
+            "Reval",
+            "Gesell",
+            "Regele",
+            "Gebell",
+            "Revers",
+            "Level",
+            "Levels"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:f2940070d52bc58f71717daa",
+      "findings": [
+        {
+          "rule_id": "GERMAN_WORD_REPEAT_BEGINNING_RULE",
+          "message": "Drei aufeinanderfolgende Sätze beginnen mit dem gleichen Wort. Evtl. können Sie den Satz umformulieren, zum Beispiel, indem Sie ein Synonym nutzen.",
+          "offset": 2865,
+          "length": 3,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:ba1c839da1b06d3bd556573b",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 729,
+          "length": 6,
+          "replacements": [
+            "Tamaya",
+            "Damit",
+            "Tamina",
+            "Camila",
+            "Tamil",
+            "Jamila",
+            "Tamara",
+            "Samira",
+            "Thalia",
+            "Taiga",
+            "Tamile",
+            "Tamils",
+            "Taira",
+            "Taminas",
+            "Tania"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:f423b518aebfe6591fa3152c",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4729,
+          "length": 9,
+          "replacements": [
+            "Einzellos",
+            "Einzellig",
+            "Einzellogo",
+            "Einzeller",
+            "Einhellig",
+            "Einzelkohl",
+            "Diesellok",
+            "Einzellige",
+            "Einzelzoom",
+            "Einzellage",
+            "Einzelhof",
+            "Einzelblock",
+            "Einzeilig",
+            "Einzelbon",
+            "Einzählig",
+            "Einzelbox",
+            "Einzeljob",
+            "Einzellochs",
+            "Einzellose",
+            "Einzeltag"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:948c52e6b17c9b5423106603",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 130,
+          "length": 16,
+          "replacements": [
+            "Vitro-Glühzünder",
+            "Nitron-Glühzünder",
+            "Nitros-Glühzünder",
+            "Video-Glühzünder",
+            "Pedro-Glühzünder"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 481,
+          "length": 17,
+          "replacements": [
+            "Glühwundermotoren",
+            "Glühzylindermotoren",
+            "Glühzündölmotoren",
+            "Glühzündeurotoren",
+            "Glühzündarmtoren",
+            "Glühzünddemotoren",
+            "Glühzündechotoren",
+            "Glühzündersttoren"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 789,
+          "length": 18,
+          "replacements": [
+            "Vitro-Star-Motoren",
+            "Nitron-Star-Motoren",
+            "Nitros-Star-Motoren",
+            "Video-Star-Motoren",
+            "Pedro-Star-Motoren"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:fae4a5e3ed6832e76ca5dcf9",
+      "findings": [
+        {
+          "rule_id": "RUND_UM",
+          "message": "Das Adverb \"rundum\" wird zusammengeschrieben.",
+          "offset": 543,
+          "length": 7,
+          "replacements": [
+            "rundum"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4443,
+          "length": 13,
+          "replacements": [
+            "Geschenke kauf",
+            "Geschenkkauf",
+            "Gegenverkauf",
+            "Geschenklauf",
+            "Geschenkekaufen",
+            "Geschenkankauf",
+            "Geschenkeckart",
+            "Geschenkeinkauf",
+            "Geschenkknauf",
+            "Geschenkzukauf",
+            "Geschenkeckhaus",
+            "Geschenkeckbau",
+            "Geschenkeckhof",
+            "Geschenkeckbaus",
+            "Geschenkeckraum",
+            "Geschenkeckwurf"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:e79230b171b070b2d4aa1180",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4725,
+          "length": 8,
+          "replacements": [
+            "Stecker",
+            "Steiger-",
+            "Steckers",
+            "Stärker",
+            "Steckern",
+            "Steigern",
+            "Stärkere",
+            "Stecher",
+            "Stecken",
+            "Steiger",
+            "Steigert",
+            "Strecker",
+            "Stricker",
+            "Stecke",
+            "Steigers",
+            "Steigere",
+            "Stechern",
+            "Stechers",
+            "Steck-",
+            "Steckens"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:14fb18037b914f904437977b",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 900,
+          "length": 6,
+          "replacements": [
+            "Rebell",
+            "Reell",
+            "Regel",
+            "Befehl",
+            "Regelt",
+            "Gefällt",
+            "Gefälle",
+            "Reelle",
+            "Befällt",
+            "Regeln",
+            "Befall",
+            "Novell",
+            "Ravel",
+            "Reval",
+            "Gesell",
+            "Regele",
+            "Gebell",
+            "Revers",
+            "Level",
+            "Levels"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1244,
+          "length": 6,
+          "replacements": [
+            "Tamaya",
+            "Damit",
+            "Tamina",
+            "Camila",
+            "Tamil",
+            "Jamila",
+            "Tamara",
+            "Samira",
+            "Thalia",
+            "Taiga",
+            "Tamile",
+            "Tamils",
+            "Taira",
+            "Taminas",
+            "Tania"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1301,
+          "length": 15,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:fc351030359d1a95553fcca8",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 472,
+          "length": 16,
+          "replacements": [
+            "Neuheiten blätter",
+            "Neuseidenblätter",
+            "Neuseitenblätter",
+            "Neuweidenblätter",
+            "Neukettenblätter",
+            "Neufeigenblätter",
+            "Neuseifenblätter",
+            "Neuseitenblättern",
+            "Neuseitenbretter",
+            "Neuweidenblättern",
+            "Neuheldenblätter",
+            "Neuweiterblätter",
+            "Neuleiterblätter",
+            "Neubreitenblätter",
+            "Neuherrenblätter",
+            "Neuleistenblätter",
+            "Neureiterblätter",
+            "Neuzeilenblätter",
+            "Neueigenblätter",
+            "Neuneigenblätter"
+          ]
+        },
+        {
+          "rule_id": "DE_SUBJECT_VERB_AGREEMENT",
+          "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
+          "offset": 2822,
+          "length": 3,
+          "replacements": [
+            "sind"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5447,
+          "length": 14,
+          "replacements": [
+            "Zupfhörbausatz",
+            "Zughörbausatz",
+            "Ruhehörbausatz",
+            "Gütehörbausatz",
+            "Zauberhörbausatz",
+            "Superhörbausatz",
+            "Bubenhörbausatz",
+            "Jubelhörbausatz",
+            "Zapfhörbausatz",
+            "Hubhörbausatz",
+            "Jutehörbausatz",
+            "Zündhörbausatz"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:a0958373c876253e1c4f1fb7",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 8,
+          "length": 7,
+          "replacements": [
+            "Symbol",
+            "Symptom",
+            "Simplon",
+            "Simpson"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 140,
+          "length": 5,
+          "replacements": [
+            "Servos",
+            "Hervor",
+            "Werft",
+            "Serie",
+            "Nervös",
+            "Server",
+            "Gero",
+            "Nerv",
+            "Sergio",
+            "Verve",
+            "Ergo",
+            "Seriös",
+            "Zerrt",
+            "Seife",
+            "Nervt",
+            "Senf",
+            "Werfe",
+            "Särge",
+            "Surft",
+            "Nervs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 416,
+          "length": 7,
+          "replacements": [
+            "Symbol",
+            "Symptom",
+            "Simplon",
+            "Simpson"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 448,
+          "length": 7,
+          "replacements": [
+            "Symbol",
+            "Symptom",
+            "Simplon",
+            "Simpson"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1898,
+          "length": 5,
+          "replacements": [
+            "Servos",
+            "Hervor",
+            "Werft",
+            "Serie",
+            "Nervös",
+            "Server",
+            "Gero",
+            "Nerv",
+            "Sergio",
+            "Verve",
+            "Ergo",
+            "Seriös",
+            "Zerrt",
+            "Seife",
+            "Nervt",
+            "Senf",
+            "Werfe",
+            "Särge",
+            "Surft",
+            "Nervs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4155,
+          "length": 5,
+          "replacements": [
+            "Servos",
+            "Hervor",
+            "Werft",
+            "Serie",
+            "Nervös",
+            "Server",
+            "Gero",
+            "Nerv",
+            "Sergio",
+            "Verve",
+            "Ergo",
+            "Seriös",
+            "Zerrt",
+            "Seife",
+            "Nervt",
+            "Senf",
+            "Werfe",
+            "Särge",
+            "Surft",
+            "Nervs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5034,
+          "length": 7,
+          "replacements": [
+            "Symbol",
+            "Symptom",
+            "Simplon",
+            "Simpson"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5291,
+          "length": 5,
+          "replacements": [
+            "Servos",
+            "Hervor",
+            "Werft",
+            "Serie",
+            "Nervös",
+            "Server",
+            "Gero",
+            "Nerv",
+            "Sergio",
+            "Verve",
+            "Ergo",
+            "Seriös",
+            "Zerrt",
+            "Seife",
+            "Nervt",
+            "Senf",
+            "Werfe",
+            "Särge",
+            "Surft",
+            "Nervs"
+          ]
+        }
+      ]
+    }
+  ],
+  "next_submission_same_existing_file": "kmulti_author_drafts/34ca8da50939829f2938f1115584b4f6baf601950cb1c10b28f30a488e317375.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
+  "quality_approved": false,
+  "publish_allowed": false
+}
