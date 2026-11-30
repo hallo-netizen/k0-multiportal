@@ -1024,6 +1024,9 @@ jobs:
           print(item['k0_intake']['batch_sha256'])
           PYBATCH
           )
+          # Make exactly THIS original author's work downloadable in the
+          # same current-batch diagnostic. This is NOT a QA or WP release.
+          echo "current_hobby_batch=$CURRENT_HOBBY_BATCH" >> "$GITHUB_OUTPUT"
           for original_path in \
             "kmulti_approved_rulebooks/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_research_orders/${CURRENT_HOBBY_BATCH}.json" \
@@ -1127,6 +1130,7 @@ jobs:
             KMULTI_HOBBY_OWNER_CYCLE_NOT_IMPORT.json
             KMULTI_HOBBY_ACTUAL_QA_NOT_IMPORT.json
             KMULTI_HOBBY_ORIGINAL_WP_LINK_READBACK_NOT_IMPORT.json
+            kmulti_author_drafts/${{ steps.hobby_live.outputs.current_hobby_batch }}.json
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@v4
