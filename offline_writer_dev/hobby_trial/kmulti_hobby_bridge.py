@@ -497,7 +497,12 @@ def _hobby_title_matches_keyword_intent(title, target_keyword, article_type, sto
     def matches_title_word(word):
         if word in in_title:
             return True
+        # Equivalente Wortformen aus der ursprünglichen Leserfrage.
+        if word in ('selber', 'selbst') and ({'selber', 'selbst'} & in_title):
+            return True
         forms = {word}
+        if len(word) >= 4:
+            forms.add(word + 's')
         if word.endswith('satz'):
             forms.update({word[:-4] + 'sätze', word[:-4] + 'sätzen'})
         for title_word in in_title:
