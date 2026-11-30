@@ -1,19 +1,37 @@
 # K-Multi START — eigener zentraler Eingang (NICHT K0)
 
-## 30.11.2026 – START- UND ABSCHLUSSVERTRAG (NUR ORIGINAL-K-MULTI)
+## 30.11.2026 – K0-GLEICHER START- UND ABSCHLUSSVERTRAG (NUR ORIGINAL-K-MULTI)
 
-Bei `K:multi` mit einem gültigen Original-WordPress-Auftrag gilt für **alle** K-Multi-Portale:
+## Sichtbares Chatverhalten — HARDLOCK
 
-**KEIN FREIWILLIGER CHAT-ABBRUCH. ORIGINALAUFTRAG BIS ZUR NACHWEISBAREN DATEIFREIGABE WEITERBEARBEITEN.**
+Bei gültigem angehängtem Original-WordPress-Auftrag + `K:multi`:
 
-- Keine Zwischenantwort als angeblicher Abschluss, keine Bitte um „weiter“, kein Wechsel zu einer anderen Textmaschine, kein neuer Auftrag und kein eigenmächtiges Aussetzen bei reparierbaren Original-Fehlern.
-- Originalablauf unverändert: Eingang → vorhandene Recherche → ursprünglicher Autor → Original-LanguageTool → Original-Qualitätsbearbeiter → Rückgabe ausschließlich an den zuständigen ursprünglichen Bearbeiter → derselbe Original-GitHub-Eingang → eine echte freigegebene WordPress-Entwurfs-JSON.
-- Ein GitHub-Lauf mit `REPAIR_REQUIRED`, `LIVE_HOBBY_AUTHOR_REPAIR_QUEUED`, `LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER`, `LIVE_HOBBY_WAITING_ORIGINAL_QA_OWNER` oder `WAITING_FOR_CHAT_AUTHOR_REVISION` ist **ein offener Arbeitsauftrag, kein fertiges Ergebnis und nicht allein deswegen ein unlösbarer Endblocker**.
-- Einen bereits vorliegenden Reparaturauftrag im selben Chat anhand echter GitHub-Befunde durch den ursprünglichen Bearbeiter bearbeiten, ausschließlich den betreffenden Teil korrigieren und denselben Auftrag wieder in den vorhandenen GitHub-Eingang zurückgeben. Bereits geprüfte Recherche und fehlerfreie Stationen behalten ihre Gültigkeit.
-- Zwischenmeldungen dürfen eine laufende Bearbeitung nicht beenden. Die abschließende Antwort erfolgt erst mit der tatsächlich freigegebenen **einen** WordPress-Datei samt echtem GitHub-Lauf und Pflichtprüfnachweisen oder bei einem **nachgewiesenen, nicht innerhalb der verfügbaren Originalwege lösbaren** terminalen Hindernis. In letzterem Fall keinen PASS und keine Importdatei behaupten.
-- K0, WordPress, sämtliche Original-Qualitätswerte und Qualitätssperren bleiben unberührt. Keine neue Entwicklungsstrecke, kein Ersatzbearbeiter.
+**NICHT ANTWORTEN. SOFORT INTERN PRODUZIEREN.**
 
-**Geltungsgrenze:** Dies ist der verbindliche K-Multi-Arbeits- und Chat-Abschlussvertrag, keine technische Steuerung der Chat-Sitzung durch GitHub. GitHub allein kann einen Chat nicht am Beenden hindern und nicht automatisch alle redaktionellen Reparaturen durchführen. Keine solche Wirkung vortäuschen.
+Verboten:
+- Vorrede;
+- Statusmeldung;
+- Prüfankündigung;
+- Prozessbeschreibung;
+- Routing-Erklärung;
+- Verweis auf andere Wege oder Konzepte;
+- Bitte um `weiter`;
+- Zwischenmeldung irgendeiner Art.
+
+Die erste sichtbare Antwort ist ausschließlich:
+
+1. die **fertige verifizierte WordPress-Datei**, oder
+2. ein **echter terminaler Blocker**, der intern nicht lösbar ist.
+
+## Original-K-Multi – derselbe Auftrag, derselbe Bearbeiter
+
+- Original-WordPress-Datei unverändert über `kmulti_inbox/` in den **vorhandenen** GitHub-Workflow `.github/workflows/kmulti-portal-auto-intake.yml` geben. Portal, Artikelart, Titel, Keyword und Kategorie **ausschließlich** aus den Originaldaten; keine zweite Entscheidung.
+- Reihenfolge unverändert: Eingang → vorhandene gemeinsame Recherche → ursprünglicher Artikelautor → echtes LanguageTool → ursprünglicher Qualitätsbearbeiter → tatsächliche Reparatur durch genau den zuständigen Originalbearbeiter → bestehender WordPress-Entwurfs-JSON-Endausgang.
+- **Nicht die GitHub-Warteposition mit einem Chat-Abbruch verwechseln:** `LIVE_WAITING_EXISTING_AUTHOR_RECEIPT`, `LIVE_HOBBY_AUTHOR_REPAIR_QUEUED`, `LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER`, `LIVE_HOBBY_WAITING_ORIGINAL_QA_OWNER`, `WAITING_FOR_CHAT_AUTHOR_REVISION`, `REPAIR_REQUIRED` und ein GitHub-Job ohne Importdatei sind keine abgeschlossene Bearbeitung. Die tatsächlich fehlende Recherche, den fehlenden Artikel oder die echte Reparatur im selben Chat vom zuständigen **bestehenden** Bearbeiter erledigen und über dessen **bestehenden** Dateieingang an den unveränderten Auftrag zurückgeben.
+- Bereits geprüfte Quellen, Entscheidungen und unveränderte Arbeitsergebnisse weiterverwenden; **keine** zweiten Prüfentscheidungen, Ersatzautoren, Ersatz-QA, Umgehungen, fingierten PASS oder Freigaben. Fehlende echte Belege bleiben offen, bis der zuständige Originalbearbeiter sie liefert.
+- Erst wenn alle Originalstationen erfolgreich waren und der bestehende GitHub-Endausgang wirklich freigibt: **genau eine** WordPress-Importdatei mit GitHub-Lauf- und Pflichtprüfnachweisen im Chat. Prüfungen erst nach WordPress-Import ausdrücklich offen kennzeichnen. Bei einem **nachgewiesenen und innerhalb der verfügbaren Originalwege unlösbaren** terminalen Blocker nur diesen belegt melden.
+- Keine Veränderung von K0, WordPress, K-Multi-Qualitätsregeln, Laufzeit-Workflow, Autor-/Quellenbelegen oder Portaldaten durch diesen Startvertrag. **Kein Neubau, kein Umbau, keine Neuentwicklung.**
+- **Nachweisgrenze:** Diese Startregel steuert die geforderte Chat-Arbeitsweise, ist aber keine technische Chat-Ausführungssperre. Ein GitHub-Hinweis kann die eigenständige Arbeit eines Autors nicht ausführen. Einen nicht nachgewiesenen automatischen Weiterlauf niemals behaupten.
 
 ---
 
