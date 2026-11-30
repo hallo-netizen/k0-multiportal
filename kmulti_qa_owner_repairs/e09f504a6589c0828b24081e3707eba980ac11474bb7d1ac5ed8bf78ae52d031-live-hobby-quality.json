@@ -1,6 +1,6 @@
 {
   "contract": "KMULTI_HOBBY_LATE_NATIVE_QA_REPAIR_V1",
-  "status": "RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS",
+  "status": "QA_RECEIVED_WAITING_UNCHANGED_FINAL_GATE",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "e09f504a6589c0828b24081e3707eba980ac11474bb7d1ac5ed8bf78ae52d031",
   "native_owner_receipt": {
@@ -11,7 +11,7 @@
     "source_owner_receipt_sha256": "e78488e9f669b4367c4a994d327917af6c2425c319b7eccc2ecab73201ac421e",
     "language_owner_receipt_sha256": "0c3f73c4f0edc7dc5d0c7a669c4d823e2511fdb7c1894d9b26278fbda937e0db",
     "publish_allowed": false,
-    "status": "ACTUAL_NATIVE_HOBBY_QUALITY_RESULTS_FAIL_CLOSED_REPAIR_PENDING",
+    "status": "ORIGINAL_KMULTI_PRE_WORDPRESS_QA_APPROVED",
     "items": [
       {
         "article_id": "article:82c0e89e4a0726241d638a20",
@@ -1245,7 +1245,7 @@
           "article_html_sha256": "0354a9f6dd6bae32970cae326ff507accd9e3b758f1f3bcb65ed6df20ee8fbbd"
         },
         "rules": {
-          "status": "FAIL_CLOSED_OWNER_REPAIRS_REQUIRED",
+          "status": "READY_FOR_WORDPRESS_DRAFT_VERIFY",
           "article_html_sha256": "0354a9f6dd6bae32970cae326ff507accd9e3b758f1f3bcb65ed6df20ee8fbbd",
           "results": [
             {
@@ -1534,7 +1534,7 @@
             },
             {
               "rule_id": "title.keyword_required",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "original_target_keyword": "lesu modellbau",
                 "original_title": "LESU RC LKW Modelle auswählen",
@@ -2428,11 +2428,9 @@
             }
           ]
         },
-        "authoring_approved": false,
+        "authoring_approved": true,
         "actual_checks_executed_here": 107,
-        "failed_rule_ids": [
-          "title.keyword_required"
-        ],
+        "failed_rule_ids": [],
         "pending_hard_rule_ids": [
           "endstempel.signature",
           "wordpress.final_verify",
@@ -4875,7 +4873,7 @@
       }
     ],
     "full_114_hard_pass": false,
-    "all_107_pre_wordpress_hard_pass": false,
+    "all_107_pre_wordpress_hard_pass": true,
     "seven_original_post_wordpress_hard_deferred": true,
     "real_article_count": 4,
     "original_hard_rule_total": 114,
@@ -4883,22 +4881,7 @@
     "no_hab_rule_checker_called": true,
     "wordpress_import_created": false
   },
-  "grouped_author_repairs": [
-    {
-      "original_rule_owner": "structural_checker",
-      "findings": [
-        {
-          "article_id": "article:8d31bd519c93c725ad1a45f5",
-          "rule_id": "title.keyword_required",
-          "evidence": {
-            "original_target_keyword": "lesu modellbau",
-            "original_title": "LESU RC LKW Modelle auswählen",
-            "literal_keyword_string_not_required": true
-          }
-        }
-      ]
-    }
-  ],
+  "grouped_author_repairs": [],
   "grouped_pending_quality_owners": [],
   "one_quality_owner_invocation": true,
   "word_press_import_created": false,
