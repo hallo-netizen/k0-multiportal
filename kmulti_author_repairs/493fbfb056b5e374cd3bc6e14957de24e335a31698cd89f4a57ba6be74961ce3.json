@@ -19,7 +19,7 @@
         "article_type": "Beratung",
         "plan_slot": "c4013c8c91c25dcaea579e2cad22d347697cbc1b7ab41d15e196169798ece846"
       },
-      "current_html_sha256": "9f70c0eda7df096ed5ab91fc1c3e9d525dcf9c0798e5eb8ec391583118ad6257"
+      "current_html_sha256": "e47227b25ce26f76f1be2084429013722bd8c66b6d2e138d89ade08ea97adfc4"
     },
     {
       "article_id": "article:5b0482e42a30591659ad8af4",
@@ -30,7 +30,7 @@
         "article_type": "Beratung",
         "plan_slot": "17ed05c0d91252009396559299b2cd6e725b5f04705220109e625d7f0a550ddb"
       },
-      "current_html_sha256": "f36af465d7171b655e101afc4f41f005b08decced4e8e6563b89334d1999025e"
+      "current_html_sha256": "46119a5ed63fbdd8753bc614ce6f09e956c9cad8cceb42c0522f9aaff691c4fd"
     },
     {
       "article_id": "article:2f61c9e3664c34658ac29648",
@@ -41,72 +41,20 @@
         "article_type": "Anleitung",
         "plan_slot": "12022be6d78dec3f2deb89b92c395a20722b09fd83d929a58547493592ea86c8"
       },
-      "current_html_sha256": "aa58b507ec9454b4308a4db8c80311314a589e753a960f2e765b23cf67faf858"
+      "current_html_sha256": "169ed8b4bf5aea5629be942b9b88b0e465863ce67167cafe0a163315b7b5cfde"
     }
   ],
   "actual_qa_owner_failure_groups": [
     {
-      "original_rule_owner": "fact_trace_checker",
+      "original_rule_owner": "balance_checker",
       "findings": [
         {
           "article_id": "article:789389cd833075b8ee58b08f",
-          "rule_id": "facts.trace_required_blocks",
+          "rule_id": "words.hard_total_range",
           "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "9f70c0eda7df096ed5ab91fc1c3e9d525dcf9c0798e5eb8ec391583118ad6257"
-          }
-        }
-      ]
-    },
-    {
-      "original_rule_owner": "structural_checker",
-      "findings": [
-        {
-          "article_id": "article:789389cd833075b8ee58b08f",
-          "rule_id": "title.keyword_required",
-          "evidence": {
-            "original_target_keyword": "automodellbau shop",
-            "original_title": "Automodellbau Shops für Bausätze und Zubehör vergleichen",
-            "literal_keyword_string_not_required": true
-          }
-        },
-        {
-          "article_id": "article:2f61c9e3664c34658ac29648",
-          "rule_id": "title.keyword_required",
-          "evidence": {
-            "original_target_keyword": "modellauto selber bauen metall",
-            "original_title": "Modellauto aus Metall selbst bauen",
-            "literal_keyword_string_not_required": true
-          }
-        }
-      ]
-    },
-    {
-      "original_rule_owner": "editorial_checker",
-      "findings": [
-        {
-          "article_id": "article:5b0482e42a30591659ad8af4",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "f36af465d7171b655e101afc4f41f005b08decced4e8e6563b89334d1999025e"
-          }
-        },
-        {
-          "article_id": "article:2f61c9e3664c34658ac29648",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "aa58b507ec9454b4308a4db8c80311314a589e753a960f2e765b23cf67faf858"
+            "words": 916,
+            "min": 750,
+            "max": 900
           }
         }
       ]
