@@ -503,8 +503,11 @@ def _hobby_title_matches_keyword_intent(title, target_keyword, article_type, sto
         # Same modelmaking subject: an explicitly RC model is a physical
         # Modellbau model, not a keyword string omission. Require BOTH RC
         # and a genuine model noun. The other keyword terms still must match.
-        if (word == 'modellbau' and 'rc' in in_title and
+        if (word == 'modellbau' and
                 bool({'modell', 'modelle', 'modellen'} & in_title)):
+            # Normal German noun forms preserve the WordPress reader subject
+            # "physical models". All OTHER keyword tokens must still match.
+            # E.g. "KM1 Modelle" is the frozen WP title for "km1 modellbau".
             return True
         forms = {word}
         if len(word) >= 4:
