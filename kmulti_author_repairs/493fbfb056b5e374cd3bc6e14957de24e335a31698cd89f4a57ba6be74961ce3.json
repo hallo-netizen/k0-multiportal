@@ -2,13 +2,120 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "493fbfb056b5e374cd3bc6e14957de24e335a31698cd89f4a57ba6be74961ce3",
-  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
-  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
-  "reason": "ORIGINAL_SOURCE_OWNER_RECEIPT_NOT_SUBMITTED",
-  "actual_qa_owner_failure_groups": [],
-  "next_submission_same_existing_file": "kmulti_source_semantic_reviews/493fbfb056b5e374cd3bc6e14957de24e335a31698cd89f4a57ba6be74961ce3.json",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "original_article_ids": [
+    "article:789389cd833075b8ee58b08f",
+    "article:5b0482e42a30591659ad8af4",
+    "article:2f61c9e3664c34658ac29648"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:789389cd833075b8ee58b08f",
+      "original_five_fields": {
+        "title": "Automodellbau Shops für Bausätze und Zubehör vergleichen",
+        "target_keyword": "automodellbau shop",
+        "category": "automodellbau-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "c4013c8c91c25dcaea579e2cad22d347697cbc1b7ab41d15e196169798ece846"
+      },
+      "current_html_sha256": "9f70c0eda7df096ed5ab91fc1c3e9d525dcf9c0798e5eb8ec391583118ad6257"
+    },
+    {
+      "article_id": "article:5b0482e42a30591659ad8af4",
+      "original_five_fields": {
+        "title": "Zubehör für den Automodellbau zusammenstellen",
+        "target_keyword": "automodellbau zubehör",
+        "category": "automodellbau-werkzeuge-und-materialien",
+        "article_type": "Beratung",
+        "plan_slot": "17ed05c0d91252009396559299b2cd6e725b5f04705220109e625d7f0a550ddb"
+      },
+      "current_html_sha256": "f36af465d7171b655e101afc4f41f005b08decced4e8e6563b89334d1999025e"
+    },
+    {
+      "article_id": "article:2f61c9e3664c34658ac29648",
+      "original_five_fields": {
+        "title": "Modellauto aus Metall selbst bauen",
+        "target_keyword": "modellauto selber bauen metall",
+        "category": "automodellbau-bau-und-montage",
+        "article_type": "Anleitung",
+        "plan_slot": "12022be6d78dec3f2deb89b92c395a20722b09fd83d929a58547493592ea86c8"
+      },
+      "current_html_sha256": "aa58b507ec9454b4308a4db8c80311314a589e753a960f2e765b23cf67faf858"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "fact_trace_checker",
+      "findings": [
+        {
+          "article_id": "article:789389cd833075b8ee58b08f",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "9f70c0eda7df096ed5ab91fc1c3e9d525dcf9c0798e5eb8ec391583118ad6257"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "structural_checker",
+      "findings": [
+        {
+          "article_id": "article:789389cd833075b8ee58b08f",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "automodellbau shop",
+            "original_title": "Automodellbau Shops für Bausätze und Zubehör vergleichen",
+            "literal_keyword_string_not_required": true
+          }
+        },
+        {
+          "article_id": "article:2f61c9e3664c34658ac29648",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "modellauto selber bauen metall",
+            "original_title": "Modellauto aus Metall selbst bauen",
+            "literal_keyword_string_not_required": true
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:5b0482e42a30591659ad8af4",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "f36af465d7171b655e101afc4f41f005b08decced4e8e6563b89334d1999025e"
+          }
+        },
+        {
+          "article_id": "article:2f61c9e3664c34658ac29648",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "aa58b507ec9454b4308a4db8c80311314a589e753a960f2e765b23cf67faf858"
+          }
+        }
+      ]
+    }
+  ],
+  "next_submission_same_existing_file": "kmulti_author_drafts/493fbfb056b5e374cd3bc6e14957de24e335a31698cd89f4a57ba6be74961ce3.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
   "publish_allowed": false
 }
