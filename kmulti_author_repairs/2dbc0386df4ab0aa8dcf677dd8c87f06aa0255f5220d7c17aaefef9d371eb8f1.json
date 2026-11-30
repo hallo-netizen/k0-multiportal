@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "2dbc0386df4ab0aa8dcf677dd8c87f06aa0255f5220d7c17aaefef9d371eb8f1",
   "original_article_ids": [
     "article:d7aabb79ccab2a41e1667670",
@@ -14,8 +15,194 @@
     "article:82926519166670ee8f1c67c8",
     "article:2a0fea566aa9b6cd0056b9cf"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:d7aabb79ccab2a41e1667670\",\"findings\":[{\"evidence\":{\"missing_blocks\":[\"conclusion\"]},\"rule_id\":\"facts.trace_required_blocks\"}],\"plan_slot\":\"7e715478af1c8641cd3452c8b0c01eb8c500b44cd0f37fbee340d14ab404dfac\",\"rule_ids\":[\"facts.trace_required_blocks\"]},{\"article_id\":\"article:4f2b2cc89fe9ef1cbc0cc064\",\"findings\":[{\"evidence\":{\"prose_units\":16,\"untraced_unit_samples\":[\"Ein gut sichtbares Hinweisschild sollte auf die Beobachtung aufmerksam mach\",\"Ein zweites Missverständnis betrifft die Kamerafunktion. Das Abschalten ein\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"}],\"plan_slot\":\"894026e1b7985664fd9e4cec7eb876df26d2f927eb9a300745697744d4b4a59f\",\"rule_ids\":[\"facts.visible_unit_fact_refs\"]},{\"article_id\":\"article:99e836c289ac741862bdc93a\",\"findings\":[{\"evidence\":{\"missing_blocks\":[\"conclusion\"]},\"rule_id\":\"facts.trace_required_blocks\"}],\"plan_slot\":\"36f946d5ff8981fee867f9ef3d0261160c1dd5e3f4f02603560fd1c0a1c3ac37\",\"rule_ids\":[\"facts.trace_required_blocks\"]},{\"article_id\":\"article:2a0fea566aa9b6cd0056b9cf\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"herausfinden\",\"kamera\",\"überwachungskamera\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"81caf77df4918d7710fe06a1036e00d9930487c5ee717c9a4251a0a18702b941\",\"rule_ids\":[\"heading.intent_binding\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:4f2b2cc89fe9ef1cbc0cc064",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "verdeckt sind. Auch ein sehr allgemeiner Satz wie Dieser Bereich wird überwacht kann erforderliche Informa"
+    },
+    {
+      "article_id": "article:4f2b2cc89fe9ef1cbc0cc064",
+      "rule": "KOMMA_ZWISCHEN_HAUPT_UND_NEBENSATZ",
+      "message": "Hier sollte ein Komma eingefügt werden, wenn es sich bei dem hinteren Satzteil um einen Nebensatz handelt.",
+      "excerpt": "Auch ein sehr allgemeiner Satz wie Dieser Bereich wird überwacht kann erforderliche Informationen offenlassen. Kontroll"
+    },
+    {
+      "article_id": "article:99e836c289ac741862bdc93a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "enutzerkonto\n\nRechte begrenzen\n\nAbmeldung prüfen\n\nRouterfreigabe\n\nNicht ungeschützt\n\nPorts kontrollieren\n\nSoftware"
+    },
+    {
+      "article_id": "article:99e836c289ac741862bdc93a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Bild, die Verzögerung und den Zustand nach einem Routerneustart. Unverändert gelten die Regeln zum Schutz fremder"
+    },
+    {
+      "article_id": "article:99e836c289ac741862bdc93a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ie Funktion von außerhalb, ohne dazu ungeschützte Routerfreigaben zu öffnen. Halte fest, wer Zugriff besitzt, und ü"
+    },
+    {
+      "article_id": "article:687cc7fd5cfdb20fc24911a3",
+      "rule": "DE_AGREEMENT",
+      "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+      "excerpt": "Eine Video Gegensprechanlage im Mehrfamilienhaus muss mehrere Wohnungen zuverl"
+    },
+    {
+      "article_id": "article:687cc7fd5cfdb20fc24911a3",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ng, benötigter Netzwerkverbindung, Einweisung und Nachrüstbarkeit. Zusätzliche Funktionen sind nur sinnvoll, wenn e"
+    },
+    {
+      "article_id": "article:687cc7fd5cfdb20fc24911a3",
+      "rule": "DE_AGREEMENT",
+      "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+      "excerpt": " verstehen.\n\nFazit\n\nFür ein Mehrfamilienhaus muss die Video Gegensprechanlage als Gesamtsystem geplant werden. Entscheidend sin"
+    },
+    {
+      "article_id": "article:0a5ef2a9245baddf3421ac0e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "versorgung und Akkubetrieb vergleichen\n\nBei einer solarunterstützten Kamera wandelt ein Modul Licht in Strom um, währe"
+    },
+    {
+      "article_id": "article:0a5ef2a9245baddf3421ac0e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "hen. Prüfe, ob der Hersteller einen unterstützten Nachladeweg beschreibt und wie der Ladestand kontrolliert wer"
+    },
+    {
+      "article_id": "article:0a5ef2a9245baddf3421ac0e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ne Vergleichsnotiz mit den tatsächlich gemessenen Verschattungszeiten.\n\nFazit\n\nSolarkameras mit Akku können für Haus un"
+    },
+    {
+      "article_id": "article:1f041c4476be74ddb3d97d4e",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "achbarschaftliche Fragen auslösen. Ein pauschales Immer erlaubt wäre deshalb irreführend.\n\nVor dem Aufste"
+    },
+    {
+      "article_id": "article:57721ea9f0844719ae7639ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bei einer Axis Kamera ist ein neues Passwort ein wichtiger Schri"
+    },
+    {
+      "article_id": "article:57721ea9f0844719ae7639ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "äuft.\n\nVor einer Passwortänderung klären, welches Axis-Konto betroffen ist und welche verbundenen Programme ne"
+    },
+    {
+      "article_id": "article:57721ea9f0844719ae7639ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\n\nPrüfe zuerst die Modellbezeichnung und ob deine Axis Kamera direkt über eine eigene Weboberfläche oder"
+    },
+    {
+      "article_id": "article:57721ea9f0844719ae7639ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ne Oberfläche ändern\n\nÖffne in der dokumentierten Axis-Verwaltung den Bereich für Benutzer oder Konten. Die genaue "
+    },
+    {
+      "article_id": "article:57721ea9f0844719ae7639ef",
+      "rule": "DE_COMPOUND_COHERENCY",
+      "message": "Uneinheitliche Verwendung von Bindestrichen. Der Text enthält sowohl 'Kamera-Zugang' als auch 'Kamerazugang'.",
+      "excerpt": "melden\n\nPrüffrage\n\nBeurteilung\n\nNächster Schritt\n\nKamera-Zugang\n\nPasswort wechseln\n\nNeuanmeldung prüfen\n\nVerwaltu"
+    },
+    {
+      "article_id": "article:57721ea9f0844719ae7639ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "d, prüfe eine aktuelle Aufnahme und nicht nur die Livebildanzeige. So erkennst du, ob der Zugang an allen vorgesehe"
+    },
+    {
+      "article_id": "article:57721ea9f0844719ae7639ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " offiziellen Wiederherstellungswege des konkreten Axis-Modells maßgeblich. Lasse bei komplexeren Anlagen die zus"
+    },
+    {
+      "article_id": "article:57721ea9f0844719ae7639ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "r dokumentiert werden.\n\nFazit\n\nDas Passwort einer Axis Kamera wird über die dafür vorgesehene Benutzerve"
+    },
+    {
+      "article_id": "article:82926519166670ee8f1c67c8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wer bei einer Tapo Kamera den Nachtmodus ausschalten möchte, sollte "
+    },
+    {
+      "article_id": "article:82926519166670ee8f1c67c8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en. Die passenden Einstellungen findest du in der Tapo-App beim jeweiligen Gerät. Prüfe die Wirkung möglichs"
+    },
+    {
+      "article_id": "article:82926519166670ee8f1c67c8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "l und verwendeten Nachtmodus prüfen\n\nÖffne in der Tapo-App die Liveansicht der eigenen Kamera und kontrollie"
+    },
+    {
+      "article_id": "article:82926519166670ee8f1c67c8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eten Nachtmodus prüfen\n\nÖffne in der Tapo-App die Liveansicht der eigenen Kamera und kontrolliere die Modellbez"
+    },
+    {
+      "article_id": "article:82926519166670ee8f1c67c8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " damit ihre Wirkung eindeutig zuzuordnen bleibt.\n\nTapo-Modell feststellen\n\nBildoptionen öffnen\n\nNachtmodus bewu"
+    },
+    {
+      "article_id": "article:82926519166670ee8f1c67c8",
+      "rule": "KOMMA_INFINITIVGRUPPEN",
+      "message": "Wenn es sich hier um eine Infinitivgruppe ('zu' + Grundform) handelt, muss in der Regel ein Komma gesetzt werden.",
+      "excerpt": "en. Kontrolliere deshalb mehrere reale Situationen ohne fremde Personen gezielt zu filmen. Halte fest, we"
+    },
+    {
+      "article_id": "article:82926519166670ee8f1c67c8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "verlässige Beurteilung verhindern kann. Prüfe die Liveansicht, gegebenenfalls eine kurze Aufnahme und die Rückk"
+    },
+    {
+      "article_id": "article:82926519166670ee8f1c67c8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "räte bieten nur eingeschränkte Optionen für feste Tag- oder Nachtmodi.\n\nFazit\n\nDer Nachtmodus einer Tapo"
+    },
+    {
+      "article_id": "article:82926519166670ee8f1c67c8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Tag- oder Nachtmodi.\n\nFazit\n\nDer Nachtmodus einer Tapo Kamera lässt sich nur entsprechend den Funktionen"
+    },
+    {
+      "article_id": "article:82926519166670ee8f1c67c8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nktionen des jeweiligen Modells verändern. In der Tapo-App findest du dafür je nach Version Einstellungen fü"
+    },
+    {
+      "article_id": "article:82926519166670ee8f1c67c8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "auf die offizielle Dokumentation deiner konkreten Tapo-Kamera statt auf allgemeine Anleitungen für andere Model"
+    }
+  ],
   "publish_allowed": false
 }
