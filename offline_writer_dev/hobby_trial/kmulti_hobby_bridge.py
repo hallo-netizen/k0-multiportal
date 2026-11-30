@@ -412,11 +412,22 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
         try:
             req=Request(api,headers={'User-Agent':'K-Multi-original-WordPress-category-readback/1.0',
                                      'Accept':'application/json'})
-            with urlopen(req,timeout=6) as response:
-                final=urlparse(response.geturl())
-                if response.status!=200 or final.scheme!='https' or final.hostname!=host:
-                    raise ValueError('WordPress category API response not on original issuer host')
-                entries=json.loads(response.read(131072))
+            # The ORIGINAL WordPress readback occasionally needs more than
+            # six seconds. Retry only transport failures; an absent category,
+            # wrong host or mismatching original slug remains a HARD failure.
+            # No alternate source, no invented category, no additional QA.
+            for read_timeout in (8,16,25):
+                try:
+                    with urlopen(req,timeout=read_timeout) as response:
+                        final=urlparse(response.geturl())
+                        if (response.status!=200 or final.scheme!='https'
+                                or final.hostname!=host):
+                            raise ValueError('WordPress category API response not on original issuer host')
+                        entries=json.loads(response.read(131072))
+                    break
+                except (TimeoutError,ConnectionError,ConnectionResetError,OSError):
+                    if read_timeout==25:
+                        raise
             if (not isinstance(entries,list) or len(entries)!=1 or
                     entries[0].get('slug')!=slug or
                     not isinstance(entries[0].get('id'),int) or
