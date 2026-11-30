@@ -298,7 +298,8 @@
       "Beratung": "REQUIRED_UNLESS_EXCEPTION",
       "FAQ": "REQUIRED_UNLESS_EXCEPTION",
       "Pflege": "REQUIRED_UNLESS_EXCEPTION",
-      "Vergleich": "REQUIRED"
+      "Vergleich": "REQUIRED",
+      "Anleitung": "REQUIRED_UNLESS_EXCEPTION"
     },
     "sentences_forbidden": true,
     "table_words_count_toward_article_minimum": false,
@@ -514,6 +515,51 @@
         "required": [
           "comparison_targets",
           "comparison_criteria"
+        ]
+      }
+    },
+    "Anleitung": {
+      "conclusion_min_ratio": 0.09,
+      "fact_trace_required_blocks": [
+        "intro",
+        "preparation",
+        "steps",
+        "conclusion"
+      ],
+      "question_mark": "OPTIONAL",
+      "required_blocks": [
+        "intro",
+        "preparation",
+        "steps",
+        "risks",
+        "mistakes",
+        "conclusion",
+        "further_information"
+      ],
+      "required_lists": [
+        "steps"
+      ],
+      "type_meta_schema": {
+        "fields": {
+          "procedure_goal": {
+            "min_length": 8,
+            "type": "string"
+          },
+          "procedure_steps": {
+            "min_items": 2,
+            "type": "list",
+            "unique_items": true
+          },
+          "risk_controls": {
+            "min_items": 1,
+            "type": "list",
+            "unique_items": true
+          }
+        },
+        "required": [
+          "procedure_goal",
+          "procedure_steps",
+          "risk_controls"
         ]
       }
     }
