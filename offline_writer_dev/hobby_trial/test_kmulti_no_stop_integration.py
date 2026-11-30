@@ -48,7 +48,7 @@ class RealKMultiEndToEndRegression(unittest.TestCase):
             saved = json.loads(out.read_text(encoding="utf-8"))
             wp = json.loads(self.positive.read_text(encoding="utf-8"))
             self.assertEqual(result["article_count"], 4)
-            self.assertEqual(saved["article_count"], 4)
+            self.assertEqual(saved["contract"], "PFERDE_ATELIER_WORDPRESS_IMPORT_V1")
             self.assertEqual(len(saved["articles"]), 4)
             self.assertIs(saved["publish_allowed"], False)
             self.assertEqual(result["publish_allowed"], False)
