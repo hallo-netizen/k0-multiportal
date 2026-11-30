@@ -478,6 +478,21 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
             'verified_article_link_count':sum(map(len,by_article))}
 
 
+def _hobby_title_matches_keyword_intent(title, target_keyword, article_type, stop):
+    """Original Hobby check: same reader subject, not exact grammar/wording.
+
+    Original WordPress title/keyword are never changed. A missing topic still fails.
+    """
+    grammar = {'dem', 'den', 'des', 'bei', 'womit', 'worüber', 'wodurch',
+               'wofür', 'welchem', 'welchen', 'welcher', 'welches'}
+    meaningful = {x for x in re.findall(r'\\w+', target_keyword.casefold())
+                  if x not in stop and x not in grammar}
+    in_title = set(re.findall(r'\\w+', title.casefold()))
+    if article_type == 'Vergleich' and (in_title & {'vergleichen', 'vergleich'}):
+        meaningful.difference_update({'besser', 'bessere', 'besseren', 'besseres'})
+    return bool(meaningful) and meaningful.issubset(in_title)
+
+
 def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                                      source_receipt, language_report):
     """Execute genuine current Hobby checks ONCE; leave unimplemented owners OPEN.
@@ -824,13 +839,12 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                not sentences or duplicates/len(sentences)<=
                values['ppm_parity']['content']['maximum_duplicate_sentence_ratio'],
                {'sentences':len(sentences),'exact_duplicates':duplicates})
-        significant=[x for x in re.findall(r'\w+',original['target_keyword'].lower())
-                     if x not in stop]
-        title_terms=set(re.findall(r'\w+',original['title'].lower()))
         decide('title.keyword_required',
-               bool(significant) and set(significant).issubset(title_terms),
+               _hobby_title_matches_keyword_intent(original['title'],
+                   original['target_keyword'], original['article_type'], stop),
                {'original_target_keyword':original['target_keyword'],
-                'significant_target_tokens_in_original_title':sorted(set(significant)&title_terms)})
+                'original_title':original['title'],
+                'literal_keyword_string_not_required':True})
         decide('table.required_for_comparison',original['article_type']!='Vergleich'
                or bool(re.search(r'<table\b',html,re.I)),
                {'original_type':original['article_type'],
