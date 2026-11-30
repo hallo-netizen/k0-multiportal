@@ -485,9 +485,9 @@ def _hobby_title_matches_keyword_intent(title, target_keyword, article_type, sto
     """
     grammar = {'dem', 'den', 'des', 'bei', 'womit', 'worüber', 'wodurch',
                'wofür', 'welchem', 'welchen', 'welcher', 'welches'}
-    meaningful = {x for x in re.findall(r'\\w+', target_keyword.casefold())
+    meaningful = {x for x in re.findall(r'\w+', target_keyword.casefold())
                   if x not in stop and x not in grammar}
-    in_title = set(re.findall(r'\\w+', title.casefold()))
+    in_title = set(re.findall(r'\w+', title.casefold()))
     if article_type == 'Vergleich' and (in_title & {'vergleichen', 'vergleich'}):
         meaningful.difference_update({'besser', 'bessere', 'besseren', 'besseres'})
     return bool(meaningful) and meaningful.issubset(in_title)
