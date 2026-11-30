@@ -105,5 +105,108 @@ class RealKMultiEndToEndRegression(unittest.TestCase):
         print("ORIGINAL_KMULTI_NEGATIVE_CROSS_BATCH_NO_WORDPRESS_PASS")
 
 
+    def test_all_original_hobby_worker_quality_boundaries_negative(self):
+        """One existing real four-article PASS package, tampered at each owner."""
+        package = json.loads(self.positive.read_text(encoding="utf-8"))
+        draft_file, qa_file, book_file, certificate = originals(POSITIVE_BATCH)
+        originals_by_role = {
+            "package": package,
+            "author": json.loads(draft_file.read_text(encoding="utf-8")),
+            "qa": json.loads(qa_file.read_text(encoding="utf-8")),
+            "book": json.loads(book_file.read_text(encoding="utf-8")),
+        }
+
+        def remove_research(d): d["qa"]["items"][0].pop("research")
+        def research_claims_not_checked(d): d["qa"]["items"][0]["research"]["claims_traced"] = False
+        def researcher_wrong_article(d): d["qa"]["items"][0]["research"]["article_html_sha256"] = "0"*64
+        def missing_language(d): d["qa"]["items"][0].pop("language")
+        def fake_language_jar(d): d["qa"]["items"][0]["language"]["jar_sha256"] = "0"*64
+        def uncorrected_language(d): d["qa"]["items"][0]["language"]["unresolved_findings"] = 1
+        def failed_quality_rule(d):
+            rows=d["qa"]["items"][0]["rules"]["results"]
+            hard=next(x for x in rows if x["rule_id"]=="lt68.language_zero_unresolved")
+            hard["status"] = "FAIL"
+        def missing_quality_rule(d): d["qa"]["items"][0]["rules"]["results"].pop()
+        def premature_wordpress_pass(d):
+            rows=d["qa"]["items"][0]["rules"]["results"]
+            row=next(x for x in rows if x["status"]=="NOT_EXECUTED")
+            row["status"]="PASS"
+        def author_not_approved(d): d["qa"]["items"][0]["authoring_approved"] = False
+        def author_missing_item(d): d["author"]["articles"].pop()
+        def wrong_original_order(d): d["package"]["k0_intake"]["items"][0]["title"]="Falscher unverbindlicher Titel"
+        def wrong_rulebook(d): d["book"]["books"]["Beratung"]["status"]="NOT_APPROVED"
+
+        scenarios=[
+            ("shared_research_missing", remove_research, "EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED"),
+            ("source_claims_not_verified",research_claims_not_checked, "EXTERNAL_RESEARCH_OWNER_NOT_CERTIFIED"),
+            ("source_evidence_for_other_html", researcher_wrong_article, "RESEARCH_PROOF_TEXT_CHANGED"),
+            ("language_owner_missing", missing_language, "REAL_LANGUAGE_TOOL_6_8_QA_NOT_CERTIFIED"),
+            ("language_owner_wrong_jar",fake_language_jar,"REAL_LANGUAGE_TOOL_6_8_QA_NOT_CERTIFIED"),
+            ("language_owner_unrepaired_finding",uncorrected_language,"REAL_LANGUAGE_TOOL_6_8_QA_NOT_CERTIFIED"),
+            ("quality_owner_hard_fail",failed_quality_rule,"HARD_PRE_WORDPRESS_RULE_NOT_PASSED"),
+            ("quality_owner_rule_missing",missing_quality_rule,"ALL_121_RULES_NOT_RUN"),
+            ("wordpress_owner_premature_pass",premature_wordpress_pass,"POST_WORDPRESS_CHECK_PREMATURELY_DECIDED"),
+            ("author_owner_approval_missing",author_not_approved,"INDEPENDENT_KMULTI_AUTHOR_NOT_APPROVED"),
+            ("author_item_missing",author_missing_item,"AUTHOR_DRAFT_ITEM_COUNT_MISMATCH"),
+            ("wrong_original_wordpress_order",wrong_original_order,"ORIGINAL_KMULTI_PORTAL_INPUT_NOT_VERIFIED"),
+            ("wrong_original_rulebook",wrong_rulebook,"HOBBY_FORMAL_RULEBOOK_NOT_APPROVED"),
+        ]
+        for label, modify, expected in scenarios:
+            with self.subTest(worker_negative=label):
+                docs=copy.deepcopy(originals_by_role)
+                modify(docs)
+                with tempfile.TemporaryDirectory() as folder:
+                    td=Path(folder)
+                    paths={}
+                    for key,obj in docs.items():
+                        path=td/(key+".json")
+                        path.write_text(json.dumps(obj,ensure_ascii=False)+"\\n",encoding="utf-8")
+                        paths[key]=path
+                    out=td/"KMULTI_WORDPRESS_IMPORT.json"
+                    with self.assertRaises(KMultiBlocked) as caught:
+                        finalize_from_current_file(
+                            str(paths["package"]),str(paths["author"]),str(paths["qa"]),
+                            str(paths["book"]),str(certificate),str(out),env={})
+                    self.assertIn(expected,str(caught.exception),label)
+                    self.assertFalse(out.exists(),label)
+                print("ORIGINAL_KMULTI_NEGATIVE_OWNER_"+label.upper()+"_PASS")
+
+    def test_original_hobby_all_ten_author_handoffs_durable_and_intact(self):
+        """Do not confuse original K0 metadata preservation with article creation."""
+        batch = NEGATIVE_BATCH
+        job_file=ROOT/"kmulti_author_jobs"/(batch+".json")
+        self.assertTrue(job_file.is_file(),"Existing original owner must persist the job")
+        job=json.loads(job_file.read_text(encoding="utf-8"))
+        original=json.loads(self.negative.read_text(encoding="utf-8"))
+        self.assertEqual(job["source_batch_sha256"],batch)
+        self.assertEqual(job["portal_id"],"hobby_depot")
+        self.assertEqual(job["item_count"],len(job["items"]))
+        self.assertEqual(len(job["items"]),len(original["k0_intake"]["items"]))
+        self.assertEqual([x["original_five_fields"] for x in job["items"]],
+                         original["k0_intake"]["items"])
+        self.assertEqual([x["article_id"] for x in job["items"]],
+                         [x["article_id"] for x in original["word_press_order_receipt"]["items"]])
+        self.assertIs(job["publish_allowed"],False)
+        self.assertTrue(all(x["manuscript_ready"] is False for x in job["items"]))
+        print("ORIGINAL_KMULTI_TEN_ORIGINAL_AUTHOR_JOBS_PERSISTED_PASS")
+
+    def test_original_all_owner_file_triggers_reenter_one_existing_workflow(self):
+        """Wiring proof, not a claim that external ChatGPT writes on GitHub."""
+        workflow=(ROOT/".github/workflows/kmulti-portal-auto-intake.yml").read_text(
+            encoding="utf-8")
+        for required in ("kmulti_inbox/*.json","kmulti_research_requests/*.json",
+                         "kmulti_author_drafts/*.json",
+                         "kmulti_source_semantic_reviews/*.json",
+                         "kmulti_qa_evidence/*.json",
+                         "kmulti_approved_rulebooks/*.json",
+                         "kmulti_qa_certificates/*.json"):
+            self.assertIn(required,workflow)
+        self.assertIn("run-existing-hab-original-owners",workflow)
+        self.assertIn("HARD RESULT Hobbydepot",workflow)
+        self.assertIn("finalize_from_current_file",workflow)
+        print("ORIGINAL_KMULTI_SAME_WORKFLOW_REENTRY_ALL_REGISTERED_OWNER_FILES_PASS")
+
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
