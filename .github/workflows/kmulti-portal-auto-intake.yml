@@ -64,6 +64,7 @@ jobs:
             echo 'has_upload=true' >> "$GITHUB_OUTPUT"
             echo "path=$(cat /tmp/kmulti-current-file.txt)" >> "$GITHUB_OUTPUT"
             echo 'One ORIGINAL WordPress job resumed by its current source or one real author/QA owner receipt; no fallback.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'K-Multi-Zielvertrag: Ein reparierbarer Originalbearbeiter-Ruecklauf ist kein Chat-Endergebnis. Im selben Auftrag weiterarbeiten; keine Bitte um weiter, kein K0 und keine Ersatz-QA.' >> "$GITHUB_STEP_SUMMARY"
           else
             echo 'has_upload=false' >> "$GITHUB_OUTPUT"
             echo 'NO NEW WordPress or author submission: no production run is started.' >> "$GITHUB_STEP_SUMMARY"
@@ -1102,6 +1103,7 @@ jobs:
             echo "::error::KMULTI_HOBBY_ZIELVERTRAG_NICHT_ERFUELLT - Kein echter freigegebener WordPress-Import. Reparaturauftrag im bestehenden kmulti_author_repairs, keine abgeschlossene Autorenreparatur."
             echo '### HOBBYDEPOT: ZIELVERTRAG NICHT ERFUELLT' >> "$GITHUB_STEP_SUMMARY"
             echo 'Kein freigegebener WordPress-Import. Der laufende K-Multi-Auftrag bleibt offen; die vorherigen grünen Einzelprüfungen sind kein Abschluss.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'KEIN TERMINALER CHAT-ABSCHLUSS ALLEIN WEGEN EINER ORIGINAL-REPARATUR: Bereits angelegten Autor-/Quellenauftrag vom zustaendigen Originalbearbeiter vervollstaendigen und dieselbe Originaldatei erneut einreichen. Nur echte Unloesbarkeit ist ein Endblocker.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
           echo '### HOBBYDEPOT: ZIELVERTRAG ERFUELLT - echte WordPress-Importdatei vorhanden' >> "$GITHUB_STEP_SUMMARY"
