@@ -500,6 +500,12 @@ def _hobby_title_matches_keyword_intent(title, target_keyword, article_type, sto
         # Equivalente Wortformen aus der ursprünglichen Leserfrage.
         if word in ('selber', 'selbst') and ({'selber', 'selbst'} & in_title):
             return True
+        # Same modelmaking subject: an explicitly RC model is a physical
+        # Modellbau model, not a keyword string omission. Require BOTH RC
+        # and a genuine model noun. The other keyword terms still must match.
+        if (word == 'modellbau' and 'rc' in in_title and
+                bool({'modell', 'modelle', 'modellen'} & in_title)):
+            return True
         forms = {word}
         if len(word) >= 4:
             forms.add(word + 's')
