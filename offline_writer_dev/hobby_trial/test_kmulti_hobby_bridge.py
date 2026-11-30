@@ -28,6 +28,14 @@ class OriginalIntakeTests(unittest.TestCase):
                                  'modellauto bausatz','Beratung',stop))
         self.assertFalse(matcher('Modellauto Bausätze für Kinder auswählen',
                                  'modellauto bausatz flugzeug','Beratung',stop))
+        # This is the EXACT original Hobby WordPress decision, not a
+        # new title or category decision. Same model subject, real KM1 word.
+        self.assertTrue(matcher('KM1 Modelle für die Spur 1 auswählen',
+                                'km1 modellbau','Beratung',stop))
+        self.assertFalse(matcher('Andere Modelle für die Spur 1 auswählen',
+                                 'km1 modellbau','Beratung',stop))
+        self.assertFalse(matcher('KM1 Zubehör für Spur 1 auswählen',
+                                 'km1 modellbau','Beratung',stop))
 
     def test_signed_metadata_immutable(self):
         self.p['k0_intake']['items'][0]['title']='Falscher Titel'
