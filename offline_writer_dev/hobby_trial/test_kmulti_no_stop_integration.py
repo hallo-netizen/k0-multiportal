@@ -59,15 +59,18 @@ class RealKMultiEndToEndRegression(unittest.TestCase):
         print("ORIGINAL_KMULTI_POSITIVE_4_ARTICLES_REAL_QA_TO_WORDPRESS_PASS")
 
     def test_negative_missing_original_ten_article_writer_is_not_release(self):
-        draft, qa, book, cert = originals(NEGATIVE_BATCH)
-        self.assertFalse(draft.exists(), "A real ten-article writer has arrived; do not pretend it is missing")
-        self.assertFalse(qa.exists(), "A real ten-article QA has arrived; update the test rather than fabricating FAIL")
+        _, _, book, cert = originals(NEGATIVE_BATCH)
         with tempfile.TemporaryDirectory() as td:
+            # Deliberately omit the author's input in an isolated test folder.
+            # The regression must remain valid even AFTER the real author
+            # completes this live batch in the future.
+            missing_draft = Path(td) / "missing-original-author.json"
+            missing_qa = Path(td) / "missing-original-qa.json"
             out = Path(td) / "KMULTI_WORDPRESS_IMPORT.json"
             with self.assertRaises(KMultiBlocked) as caught:
                 finalize_from_current_file(
-                    str(self.negative), str(draft), str(qa), str(book),
-                    str(cert), str(out), env={})
+                    str(self.negative), str(missing_draft), str(missing_qa),
+                    str(book), str(cert), str(out), env={})
             self.assertIn("AUTHOR_DRAFT", str(caught.exception))
             self.assertFalse(out.exists())
         print("ORIGINAL_KMULTI_NEGATIVE_MISSING_AUTHOR_NO_WORDPRESS_PASS")
