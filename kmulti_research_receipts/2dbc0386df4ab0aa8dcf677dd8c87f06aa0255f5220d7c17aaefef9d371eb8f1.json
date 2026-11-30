@@ -1,0 +1,475 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "2dbc0386df4ab0aa8dcf677dd8c87f06aa0255f5220d7c17aaefef9d371eb8f1",
+  "item_count": 10,
+  "total_claims": 36,
+  "distinct_official_sources": 3,
+  "sources": {
+    "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8",
+      "matched_claim_count": 22
+    },
+    "https://www.lda.bayern.de/de/thema_videoueberwachung.html": {
+      "source_kind": "VERIFIED_OFFICIAL_BAVARIAN_DATA_PROTECTION_AUTHORITY",
+      "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b",
+      "matched_claim_count": 10
+    },
+    "https://de.wikipedia.org/wiki/Sprechanlage": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "f9a6a4a53680d18e7cb2debb4e308ddf2c76b9ce1a88f72ab98cedb2ec5f0064",
+      "matched_claim_count": 4
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:d7aabb79ccab2a41e1667670",
+      "original_five_fields": {
+        "title": "Infrarotlicht für Überwachungskameras auswählen",
+        "target_keyword": "infrarotlicht für kamera",
+        "category": "c23-kameratechnik-betreiben-regelmaessig-pruefen-b8bc420c19",
+        "article_type": "Beratung",
+        "plan_slot": "7e715478af1c8641cd3452c8b0c01eb8c500b44cd0f37fbee340d14ab404dfac"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "e9b70559725954b7",
+          "statement": "Wer in einer größeren Klingelanlage smarte Kamera- oder Sprachfunktionen nutzt, sollte entsprechende Einstellungen regelmäßig überprüfen.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Überprüfen Sie die Einstellungen für Spracheingabe und Kamera",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "e10e66261f18103c",
+          "statement": "Vernetzte Kameras im Haus sollten mit geänderten und sicheren Passwörtern betrieben werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "cd5597b9bb60cd5d",
+          "statement": "Bei der Kameraposition am Hauseingang müssen Sichtfelder auf öffentliche Wege und Nachbargrundstücke besonders kritisch geprüft werden.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "caae817891278413",
+          "statement": "Für Kamera- und App-Verbindungen sind Verschlüsselungsfunktionen zu beachten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Aktivieren Sie die Verschlüsselung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:4f2b2cc89fe9ef1cbc0cc064",
+      "original_five_fields": {
+        "title": "Braucht eine private Überwachungskamera ein Warnschild?",
+        "target_keyword": "kamera warnschild",
+        "category": "einbruch-und-diebstahl-haus-und-wohnung-kameras-und-datenschutz-101",
+        "article_type": "FAQ",
+        "plan_slot": "894026e1b7985664fd9e4cec7eb876df26d2f927eb9a300745697744d4b4a59f"
+      },
+      "portal_rulebook_id_after_research": "HAB_FAQ",
+      "fact_rows": [
+        {
+          "fact_id": "16d4793aa5be4524",
+          "statement": "Eine Türklingel mit Kamera kann unter Datenschutzregeln fallen, wenn ihr Sichtfeld über den privaten Bereich hinausgeht.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "für privat betriebene Videoüberwachungsanlagen gelten",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "758b1deb38cb3897",
+          "statement": "Bei der Kameraposition am Hauseingang müssen Sichtfelder auf öffentliche Wege und Nachbargrundstücke besonders kritisch geprüft werden.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "531866a1985b5f70",
+          "statement": "Auch ein berechtigtes Interesse am Eigentumsschutz reicht nicht immer aus, öffentliche Bereiche zu filmen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "Der Schutz des Eigentums vor Beschädigungen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "2420ef2b5af638ed",
+          "statement": "Wer in einer größeren Klingelanlage smarte Kamera- oder Sprachfunktionen nutzt, sollte entsprechende Einstellungen regelmäßig überprüfen.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Überprüfen Sie die Einstellungen für Spracheingabe und Kamera",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:99e836c289ac741862bdc93a",
+      "original_five_fields": {
+        "title": "Fernzugriff für Überwachungskameras sicher einrichten",
+        "target_keyword": "fernüberwachung kamera",
+        "category": "c22-fernzugriff-datenschutz-f1cd7c0543",
+        "article_type": "Anleitung",
+        "plan_slot": "36f946d5ff8981fee867f9ef3d0261160c1dd5e3f4f02603560fd1c0a1c3ac37"
+      },
+      "portal_rulebook_id_after_research": "HAB_ANLEITUNG",
+      "fact_rows": [
+        {
+          "fact_id": "d159d2fc89e94172",
+          "statement": "Vernetzte Kameras im Haus sollten mit geänderten und sicheren Passwörtern betrieben werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "93ae3de6abc1c392",
+          "statement": "Für Kamera- und App-Verbindungen sind Verschlüsselungsfunktionen zu beachten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Aktivieren Sie die Verschlüsselung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "484a10db327e743b",
+          "statement": "Für Kameras und andere smarte Geräte empfiehlt die Polizei, ein getrenntes WLAN zu verwenden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "einen Gastzugang auf dem heimischen Router",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "42c651c6752da45b",
+          "statement": "Teilen sich mehrere Bewohner eine smarte Anlage, empfiehlt die Polizei getrennte Nutzerprofile mit nur den erforderlichen Rechten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "nur mit den notwendigsten Rechten ein",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:687cc7fd5cfdb20fc24911a3",
+      "original_five_fields": {
+        "title": "Video Gegensprechanlagen für Mehrfamilienhäuser planen",
+        "target_keyword": "gegensprechanlage mit kamera mehrfamilienhaus",
+        "category": "c22-video-tuersprechanlage-auswahl-beratung-01c1d7a9d9",
+        "article_type": "Beratung",
+        "plan_slot": "d687dbefbd92a5376688152d69ebbf638570f6ccaf1f456c302cf4e164660b71"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "2d1a5d448c55d377",
+          "statement": "Bei einer Klingelanlage mit echter Gegensprechfunktion ist gleichzeitiges Hören und Sprechen möglich, anders als bei einer klassischen Wechselsprechanlage.",
+          "source_url": "https://de.wikipedia.org/wiki/Sprechanlage",
+          "evidence_text": "bei Gegensprechanlagen beide gleichzeitig",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f9a6a4a53680d18e7cb2debb4e308ddf2c76b9ce1a88f72ab98cedb2ec5f0064"
+        },
+        {
+          "fact_id": "fc593b07b1902881",
+          "statement": "Sprechanlagen unterscheiden sich bei der Sprachführung: Wechselsprechanlagen erlauben jeweils eine Richtung, Gegensprechanlagen grundsätzlich zwei Richtungen gleichzeitig.",
+          "source_url": "https://de.wikipedia.org/wiki/Sprechanlage",
+          "evidence_text": "Bei Wechselsprechanlagen kann immer nur ein Teilnehmer sprechen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f9a6a4a53680d18e7cb2debb4e308ddf2c76b9ce1a88f72ab98cedb2ec5f0064"
+        },
+        {
+          "fact_id": "f5114404fcd26fa5",
+          "statement": "Teilen sich mehrere Bewohner eine smarte Anlage, empfiehlt die Polizei getrennte Nutzerprofile mit nur den erforderlichen Rechten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "nur mit den notwendigsten Rechten ein",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "6da4ea0fba92a7b7",
+          "statement": "Bei der Kameraposition am Hauseingang müssen Sichtfelder auf öffentliche Wege und Nachbargrundstücke besonders kritisch geprüft werden.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:a372cfb8969dc284d70a9f4a",
+      "original_five_fields": {
+        "title": "Wechselsprechanlagen mit Kamera und Türöffner kombinieren",
+        "target_keyword": "wechselsprechanlage mit kamera und türöffner",
+        "category": "c22-video-tuersprechanlage-auswahl-beratung-01c1d7a9d9",
+        "article_type": "Beratung",
+        "plan_slot": "58c91c5121599fd2afd9e2a5be91f4e762703009b983b9b42ea2ccc2e445a8ea"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "b6903ec6fb9f3a48",
+          "statement": "Sprechanlagen unterscheiden sich bei der Sprachführung: Wechselsprechanlagen erlauben jeweils eine Richtung, Gegensprechanlagen grundsätzlich zwei Richtungen gleichzeitig.",
+          "source_url": "https://de.wikipedia.org/wiki/Sprechanlage",
+          "evidence_text": "Bei Wechselsprechanlagen kann immer nur ein Teilnehmer sprechen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f9a6a4a53680d18e7cb2debb4e308ddf2c76b9ce1a88f72ab98cedb2ec5f0064"
+        },
+        {
+          "fact_id": "1d5a844e189dc2f3",
+          "statement": "Bei einer Klingelanlage mit echter Gegensprechfunktion ist gleichzeitiges Hören und Sprechen möglich, anders als bei einer klassischen Wechselsprechanlage.",
+          "source_url": "https://de.wikipedia.org/wiki/Sprechanlage",
+          "evidence_text": "bei Gegensprechanlagen beide gleichzeitig",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f9a6a4a53680d18e7cb2debb4e308ddf2c76b9ce1a88f72ab98cedb2ec5f0064"
+        },
+        {
+          "fact_id": "fbb98925881f5456",
+          "statement": "Teilen sich mehrere Bewohner eine smarte Anlage, empfiehlt die Polizei getrennte Nutzerprofile mit nur den erforderlichen Rechten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "nur mit den notwendigsten Rechten ein",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "c595baf408c25852",
+          "statement": "Bei der Kameraposition am Hauseingang müssen Sichtfelder auf öffentliche Wege und Nachbargrundstücke besonders kritisch geprüft werden.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:0a5ef2a9245baddf3421ac0e",
+      "original_five_fields": {
+        "title": "Solarkameras mit Akku für Haus und Garten vergleichen",
+        "target_keyword": "kamera mit solar und akku",
+        "category": "einbruch-und-haus-und-wohnung-alarm-und-uberwachung-2",
+        "article_type": "Vergleich",
+        "plan_slot": "676d54711ad989393790931fd3fb5c929a3a07d722ba84066f527dde19737408"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "e9453313964d2861",
+          "statement": "Wer in einer größeren Klingelanlage smarte Kamera- oder Sprachfunktionen nutzt, sollte entsprechende Einstellungen regelmäßig überprüfen.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Überprüfen Sie die Einstellungen für Spracheingabe und Kamera",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "5d9c875a37cbd04a",
+          "statement": "Vernetzte Kameras im Haus sollten mit geänderten und sicheren Passwörtern betrieben werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "1f8f3c0031535bf3",
+          "statement": "Für Kameras und andere smarte Geräte empfiehlt die Polizei, ein getrenntes WLAN zu verwenden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "einen Gastzugang auf dem heimischen Router",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "a56f89f70d6a39f0",
+          "statement": "Bei der Kameraposition am Hauseingang müssen Sichtfelder auf öffentliche Wege und Nachbargrundstücke besonders kritisch geprüft werden.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:1f041c4476be74ddb3d97d4e",
+      "original_five_fields": {
+        "title": "Darf man eine Kameraattrappe auf dem Grundstück aufstellen?",
+        "target_keyword": "kamera dummy erlaubt",
+        "category": "einbruch-und-diebstahl-haus-und-wohnung-kameras-und-datenschutz-101",
+        "article_type": "FAQ",
+        "plan_slot": "d88b08dbef9c3bc9d307bcf309661c3215ab00177639403c5a0c3b0bddc89f19"
+      },
+      "portal_rulebook_id_after_research": "HAB_FAQ",
+      "fact_rows": [
+        {
+          "fact_id": "d9d03094f2ce5141",
+          "statement": "Eine Türklingel mit Kamera kann unter Datenschutzregeln fallen, wenn ihr Sichtfeld über den privaten Bereich hinausgeht.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "für privat betriebene Videoüberwachungsanlagen gelten",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "2d859ddadfc153bb",
+          "statement": "Auch ein berechtigtes Interesse am Eigentumsschutz reicht nicht immer aus, öffentliche Bereiche zu filmen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "Der Schutz des Eigentums vor Beschädigungen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "9f50bfb4e8f5e424",
+          "statement": "Bei der Kameraposition am Hauseingang müssen Sichtfelder auf öffentliche Wege und Nachbargrundstücke besonders kritisch geprüft werden.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:57721ea9f0844719ae7639ef",
+      "original_five_fields": {
+        "title": "Passwort einer Axis Kamera ändern",
+        "target_keyword": "axis kamera passwort",
+        "category": "c23-kameratechnik-betreiben-regelmaessig-pruefen-b8bc420c19",
+        "article_type": "Anleitung",
+        "plan_slot": "2790e829bdd20ad686b9ef40c30bc1c190e7f05485e36a34893775fb6d867190"
+      },
+      "portal_rulebook_id_after_research": "HAB_ANLEITUNG",
+      "fact_rows": [
+        {
+          "fact_id": "9a753a1e14f3d2e2",
+          "statement": "Vernetzte Kameras im Haus sollten mit geänderten und sicheren Passwörtern betrieben werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "48e3df65110d4aca",
+          "statement": "Wer in einer größeren Klingelanlage smarte Kamera- oder Sprachfunktionen nutzt, sollte entsprechende Einstellungen regelmäßig überprüfen.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Überprüfen Sie die Einstellungen für Spracheingabe und Kamera",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "2e8d0140f03b53bc",
+          "statement": "Für Kamera- und App-Verbindungen sind Verschlüsselungsfunktionen zu beachten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Aktivieren Sie die Verschlüsselung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:82926519166670ee8f1c67c8",
+      "original_five_fields": {
+        "title": "Nachtmodus einer Tapo Kamera ausschalten",
+        "target_keyword": "tapo-kamera nachtmodus ausschalten",
+        "category": "c23-kameratechnik-betreiben-regelmaessig-pruefen-b8bc420c19",
+        "article_type": "Anleitung",
+        "plan_slot": "90d10e21f3f8d835244bacc129f744116772b49df8dcf29c94061d347111c782"
+      },
+      "portal_rulebook_id_after_research": "HAB_ANLEITUNG",
+      "fact_rows": [
+        {
+          "fact_id": "d0964eca03f4484a",
+          "statement": "Wer in einer größeren Klingelanlage smarte Kamera- oder Sprachfunktionen nutzt, sollte entsprechende Einstellungen regelmäßig überprüfen.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Überprüfen Sie die Einstellungen für Spracheingabe und Kamera",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "b9cf6233bb40c51b",
+          "statement": "Vernetzte Kameras im Haus sollten mit geänderten und sicheren Passwörtern betrieben werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "a5838bd11cdc3d97",
+          "statement": "Für Kamera- und App-Verbindungen sind Verschlüsselungsfunktionen zu beachten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Aktivieren Sie die Verschlüsselung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:2a0fea566aa9b6cd0056b9cf",
+      "original_five_fields": {
+        "title": "UID einer Überwachungskamera herausfinden",
+        "target_keyword": "kamera uid herausfinden",
+        "category": "c23-kameratechnik-betreiben-regelmaessig-pruefen-b8bc420c19",
+        "article_type": "Anleitung",
+        "plan_slot": "81caf77df4918d7710fe06a1036e00d9930487c5ee717c9a4251a0a18702b941"
+      },
+      "portal_rulebook_id_after_research": "HAB_ANLEITUNG",
+      "fact_rows": [
+        {
+          "fact_id": "2c4b9dd4517934e0",
+          "statement": "Wer in einer größeren Klingelanlage smarte Kamera- oder Sprachfunktionen nutzt, sollte entsprechende Einstellungen regelmäßig überprüfen.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Überprüfen Sie die Einstellungen für Spracheingabe und Kamera",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "308f097cc3122004",
+          "statement": "Vernetzte Kameras im Haus sollten mit geänderten und sicheren Passwörtern betrieben werden.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "2cb781fed229395f",
+          "statement": "Teilen sich mehrere Bewohner eine smarte Anlage, empfiehlt die Polizei getrennte Nutzerprofile mit nur den erforderlichen Rechten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "nur mit den notwendigsten Rechten ein",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
