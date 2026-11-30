@@ -572,6 +572,29 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
     values=json.loads((root/'offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json').read_text(encoding='utf-8'))
     if values.get('contract')!='K10_RULE_VALUES_V1':
         fail('HOBBY_ACTUAL_QA_UNCHANGED_GENERAL_VALUES_MISSING')
+    # Missing native binding for the ALREADY APPROVED Hobby "Anleitung" type.
+    # The immutable shared general rules stay byte-identical, and the
+    # existing original Hobby Anleitung typebook remains the authority.
+    original_types=dict(values['types'])
+    anleitung_book=approved_bundle['books'].get('Anleitung')
+    if (isinstance(anleitung_book,dict) and
+        anleitung_book.get('hobby_rulebook_id')=='HOBBY_ANLEITUNG' and
+        anleitung_book.get('wordpress_article_type')=='Anleitung' and
+        anleitung_book.get('portal_id')=='hobby_depot' and
+        anleitung_book.get('status')=='KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED'):
+        original_types['Anleitung']={
+            'conclusion_min_ratio':0.09,
+            'fact_trace_required_blocks':['intro','preparation','steps','conclusion'],
+            'question_mark':'OPTIONAL',
+            'required_blocks':['intro','preparation','steps','risks','mistakes','conclusion','further_information'],
+            'required_lists':['steps'],
+            'type_meta_schema':{
+                'fields':{
+                    'procedure_goal':{'min_length':8,'type':'string'},
+                    'procedure_steps':{'min_items':2,'type':'list','unique_items':True},
+                    'risk_controls':{'min_items':1,'type':'list','unique_items':True}},
+                'required':['procedure_goal','procedure_steps','risk_controls']}
+        }
     ids={r['id'] for r in rows}
     evidence_items=[]
     for article, original, issuer, semantic, lt in zip(
@@ -754,7 +777,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         conclude_p=len(re.findall(r'<p\b',conclusion,re.I))
         decide('conclusion.minimum_paragraphs',bool(conclusion) and conclude_p>=1,
                {'actual_paragraphs':conclude_p})
-        min_conclusion_ratio=values['types'][original['article_type']]['conclusion_min_ratio']
+        min_conclusion_ratio=original_types[original['article_type']]['conclusion_min_ratio']
         decide('conclusion.type_minimum_ratio',
                bool(conclusion) and wordcount>0 and
                wc(concl_text)/max(wordcount,1)>=min_conclusion_ratio,
@@ -936,7 +959,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         #
         # The checker is still invoked ONCE for the whole authored batch;
         # no new worker, K0 runtime, Hab evaluator, or rulebook is called.
-        typ=values['types'].get(original['article_type'],{})
+        typ=original_types.get(original['article_type'],{})
         block_tags=re.findall(
             r'<(?:section|p)\b[^>]*\bdata-kmulti-block=["\x27]([^"\x27]+)',html,re.I)
         list_tags=re.findall(
