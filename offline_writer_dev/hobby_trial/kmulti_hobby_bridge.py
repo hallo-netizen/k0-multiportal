@@ -404,9 +404,49 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
                 'verified':False,'source_receipt':source_receipt,
                 'reason':'Expected three existing links per original article'}
 
-    # Verify each *distinct* WordPress category only ONCE for the whole batch.
+    # The SAME original WordPress source owner can read all distinct slugs
+    # in one native WordPress REST request. This prevents a large original
+    # batch from failing repeatedly on a slow single-category endpoint.
+    # An incomplete/unsupported batch response falls back to the exact
+    # original per-category readback below. No new decision or fake PASS.
     actual={}
-    for slug in sorted(wanted):
+    try:
+        combined_api='https://'+host+'/wp-json/wp/v2/categories?'+urlencode({
+            'slug':','.join(sorted(wanted)),'per_page':100})
+        combined_req=Request(combined_api,headers={
+            'User-Agent':'K-Multi-original-WordPress-category-readback/1.0',
+            'Accept':'application/json'})
+        with urlopen(combined_req,timeout=25) as combined_resp:
+            combined_final=urlparse(combined_resp.geturl())
+            if (combined_resp.status!=200 or combined_final.scheme!='https'
+                    or combined_final.hostname!=host):
+                raise ValueError('Combined WordPress issuer response not verified')
+            combined=json.loads(combined_resp.read(524288))
+        if not isinstance(combined,list):
+            raise ValueError('WordPress category batch is not an array')
+        batch_actual={}
+        for entry in combined:
+            if not isinstance(entry,dict):
+                continue
+            slug=entry.get('slug')
+            if slug not in wanted or slug in batch_actual:
+                continue
+            canonical=urlparse(entry.get('link',''))
+            name=entry.get('name')
+            if (not isinstance(entry.get('id'),int) or entry['id']<1 or
+                    not isinstance(name,str) or not name.strip() or
+                    canonical.scheme!='https' or canonical.hostname!=host or
+                    canonical.query or canonical.fragment):
+                raise ValueError('Original WordPress batch category proof invalid')
+            batch_actual[slug]={'category_id':entry['id'],
+                'category_name':name.strip(),
+                'parent_category_id':entry.get('parent'),
+                'canonical_path':canonical.path}
+        if set(batch_actual)==wanted:
+            actual=batch_actual
+    except Exception:
+        actual={}
+    for slug in sorted(wanted-set(actual)):
         api='https://'+host+'/wp-json/wp/v2/categories?'+urlencode(
             {'slug':slug,'per_page':1})
         try:
