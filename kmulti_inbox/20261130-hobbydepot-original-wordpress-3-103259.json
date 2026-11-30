@@ -1,0 +1,111 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 3,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Automodellbau Shops für Bausätze und Zubehör vergleichen",
+                "target_keyword": "automodellbau shop",
+                "category": "automodellbau-vergleich-kaufberatung",
+                "article_type": "Beratung",
+                "plan_slot": "c4013c8c91c25dcaea579e2cad22d347697cbc1b7ab41d15e196169798ece846"
+            },
+            {
+                "title": "Zubehör für den Automodellbau zusammenstellen",
+                "target_keyword": "automodellbau zubehör",
+                "category": "automodellbau-werkzeuge-und-materialien",
+                "article_type": "Beratung",
+                "plan_slot": "17ed05c0d91252009396559299b2cd6e725b5f04705220109e625d7f0a550ddb"
+            },
+            {
+                "title": "Modellauto aus Metall selbst bauen",
+                "target_keyword": "modellauto selber bauen metall",
+                "category": "automodellbau-bau-und-montage",
+                "article_type": "Anleitung",
+                "plan_slot": "12022be6d78dec3f2deb89b92c395a20722b09fd83d929a58547493592ea86c8"
+            }
+        ],
+        "batch_sha256": "493fbfb056b5e374cd3bc6e14957de24e335a31698cd89f4a57ba6be74961ce3"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "www.hobby-depot.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 3,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Automodellbau Shops für Bausätze und Zubehör vergleichen",
+                    "target_keyword": "automodellbau shop",
+                    "category": "automodellbau-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "c4013c8c91c25dcaea579e2cad22d347697cbc1b7ab41d15e196169798ece846"
+                },
+                {
+                    "title": "Zubehör für den Automodellbau zusammenstellen",
+                    "target_keyword": "automodellbau zubehör",
+                    "category": "automodellbau-werkzeuge-und-materialien",
+                    "article_type": "Beratung",
+                    "plan_slot": "17ed05c0d91252009396559299b2cd6e725b5f04705220109e625d7f0a550ddb"
+                },
+                {
+                    "title": "Modellauto aus Metall selbst bauen",
+                    "target_keyword": "modellauto selber bauen metall",
+                    "category": "automodellbau-bau-und-montage",
+                    "article_type": "Anleitung",
+                    "plan_slot": "12022be6d78dec3f2deb89b92c395a20722b09fd83d929a58547493592ea86c8"
+                }
+            ],
+            "batch_sha256": "493fbfb056b5e374cd3bc6e14957de24e335a31698cd89f4a57ba6be74961ce3"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Automodellbau Shops für Bausätze und Zubehör vergleichen",
+                    "target_keyword": "automodellbau shop",
+                    "category": "automodellbau-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "c4013c8c91c25dcaea579e2cad22d347697cbc1b7ab41d15e196169798ece846"
+                },
+                "order_id": "TXE-15f2663a14c99999354d70140b561feb",
+                "article_id": "article:789389cd833075b8ee58b08f",
+                "search_intent": "Woran erkennt man geeignete Automodellbau Shops und wie unterscheiden sich Bausatzangebot Zubehör und Ersatzteilversorgung?"
+            },
+            {
+                "metadata_binding": {
+                    "title": "Zubehör für den Automodellbau zusammenstellen",
+                    "target_keyword": "automodellbau zubehör",
+                    "category": "automodellbau-werkzeuge-und-materialien",
+                    "article_type": "Beratung",
+                    "plan_slot": "17ed05c0d91252009396559299b2cd6e725b5f04705220109e625d7f0a550ddb"
+                },
+                "order_id": "TXE-4feac26b6de248d387a99d4c78124a71",
+                "article_id": "article:5b0482e42a30591659ad8af4",
+                "search_intent": "Welches Zubehör benötigt man für den Automodellbau und welches Werkzeug oder Material wird für welche Arbeiten gebraucht?"
+            },
+            {
+                "metadata_binding": {
+                    "title": "Modellauto aus Metall selbst bauen",
+                    "target_keyword": "modellauto selber bauen metall",
+                    "category": "automodellbau-bau-und-montage",
+                    "article_type": "Anleitung",
+                    "plan_slot": "12022be6d78dec3f2deb89b92c395a20722b09fd83d929a58547493592ea86c8"
+                },
+                "order_id": "TXE-63fd59a23746b904fcfac3a1ccc39cdf",
+                "article_id": "article:2f61c9e3664c34658ac29648",
+                "search_intent": "Wie baut man ein Modellauto aus Metallteilen selbst und worauf kommt es bei der Montage an?"
+            }
+        ],
+        "manifest_sha256": "41176855cc4cc2f9b175800639da3818378818730e209f2a77ab1152f9309f17"
+    }
+}
