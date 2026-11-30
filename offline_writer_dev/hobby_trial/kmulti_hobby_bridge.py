@@ -490,7 +490,29 @@ def _hobby_title_matches_keyword_intent(title, target_keyword, article_type, sto
     in_title = set(re.findall(r'\w+', title.casefold()))
     if article_type == 'Vergleich' and (in_title & {'vergleichen', 'vergleich'}):
         meaningful.difference_update({'besser', 'bessere', 'besseren', 'besseres'})
-    return bool(meaningful) and meaningful.issubset(in_title)
+    # The SAME original title/keyword gate recognises German inflections
+    # and closed compounds, without changing the five frozen WP fields.
+    # A shared substring alone is not enough: other meaningful terms must
+    # still be present in the title, and only whole-word compounds qualify.
+    def matches_title_word(word):
+        if word in in_title:
+            return True
+        forms = {word}
+        if word.endswith('satz'):
+            forms.update({word[:-4] + 'sätze', word[:-4] + 'sätzen'})
+        for title_word in in_title:
+            if title_word in forms:
+                return True
+            # Standard German linking -n/-s for compound first elements,
+            # or the complete word as a compound's final element.
+            if len(word) >= 5 and (
+                title_word.startswith(word + 'n') or
+                title_word.startswith(word + 's') or
+                title_word.endswith(word)
+            ):
+                return True
+        return False
+    return bool(meaningful) and all(matches_title_word(word) for word in meaningful)
 
 
 def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
