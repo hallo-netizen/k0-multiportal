@@ -850,7 +850,7 @@ jobs:
                       'source_batch_sha256':batch,
                       'status':'WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR',
                       'owner':'KMULTI_HOBBY_AUTHOR',
-                      'original_wordpress_upload':os.environ['CURRENT_UPLOAD'],
+                      'original_wordpress_identity':'CURRENT_VERIFIED_BATCH',
                       'item_count':len(writer_items),
                       'items':writer_items,
                       'source_owner_must_verify_original_facts':True,
