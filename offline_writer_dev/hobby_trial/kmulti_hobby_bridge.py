@@ -434,9 +434,50 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
                           'parent_category_id':entries[0].get('parent'),
                           'canonical_path':canonical.path}
         except Exception as exc:
+            # The SAME original WordPress category owner returns concrete
+            # live repair choices instead of leaving the ChatGPT author to
+            # invent another slug. No new station or QA approval; all
+            # suggested categories are still independently reverified above
+            # before any WordPress release.
+            actual_repair_choices=[]
+            try:
+                topic_root=slug.split('-')[0]
+                if len(topic_root)>=4:
+                    choices_api='https://'+host+'/wp-json/wp/v2/categories?'+urlencode(
+                        {'search':topic_root,'per_page':100})
+                    request=Request(choices_api,headers={
+                        'User-Agent':'K-Multi-original-WordPress-category-readback/1.0',
+                        'Accept':'application/json'})
+                    with urlopen(request,timeout=6) as result:
+                        final=urlparse(result.geturl())
+                        if (result.status==200 and final.scheme=='https'
+                                and final.hostname==host):
+                            choices=json.loads(result.read(262144))
+                            if isinstance(choices,list):
+                                for match in choices:
+                                    if not isinstance(match,dict):
+                                        continue
+                                    actual_slug=match.get('slug')
+                                    actual_name=match.get('name')
+                                    actual_id=match.get('id')
+                                    actual_link=urlparse(match.get('link',''))
+                                    if (isinstance(actual_slug,str) and
+                                            re.fullmatch(r'[a-z0-9-]+',actual_slug) and
+                                            isinstance(actual_name,str) and actual_name and
+                                            isinstance(actual_id,int) and actual_id>0 and
+                                            actual_link.scheme=='https' and
+                                            actual_link.hostname==host):
+                                        actual_repair_choices.append({
+                                            'slug':actual_slug,
+                                            'name':actual_name,
+                                            'id':actual_id,
+                                            'canonical_path':actual_link.path})
+            except Exception:
+                pass
             return {'status':'ORIGINAL_WORDPRESS_LIVE_CATEGORY_READBACK_UNAVAILABLE',
                     'verified':False,'source_receipt':source_receipt,
-                    'failed_slug':slug,'reason':type(exc).__name__+': '+str(exc)[:180]}
+                    'failed_slug':slug,'reason':type(exc).__name__+': '+str(exc)[:180],
+                    'actual_wordpress_category_repair_choices':actual_repair_choices}
 
     # Never certify an author-guessed URL that disagrees with the real WP URL.
     mismatches=[]
