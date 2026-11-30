@@ -10,6 +10,7 @@ on:
       - 'offline_writer_dev/hobby_rule_profile_preflight.py'
       - 'offline_writer_dev/test_hobby_rule_profile_preflight.py'
       - 'offline_writer_dev/hobby_trial/test_kmulti_hobby_real_three_full_chain_simulation.py'
+      - 'offline_writer_dev/hobby_trial/test_kmulti_no_stop_integration.py'
       - 'kmulti_author_drafts/*.json'
       - 'kmulti_source_semantic_reviews/*.json'
       - 'kmulti_review/HOBBYDEPOT_3_FAQ_PRUEFBERICHT_20261127.json'
@@ -73,6 +74,8 @@ jobs:
             'wordpress_import_created':False
           },ensure_ascii=False))
           PY
+      - name: ORIGINAL K-Multi genuine full-output positive and four negative replay tests
+        run: python -m unittest -v offline_writer_dev.hobby_trial.test_kmulti_no_stop_integration
       - name: Run original K-Multi entry regression tests
         run: |
           cd offline_writer_dev/portal_auto
