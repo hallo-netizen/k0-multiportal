@@ -160,7 +160,7 @@ class RealKMultiEndToEndRegression(unittest.TestCase):
                     paths={}
                     for key,obj in docs.items():
                         path=td/(key+".json")
-                        path.write_text(json.dumps(obj,ensure_ascii=False)+"\\n",encoding="utf-8")
+                        path.write_text(json.dumps(obj,ensure_ascii=False),encoding="utf-8")
                         paths[key]=path
                     out=td/"KMULTI_WORDPRESS_IMPORT.json"
                     with self.assertRaises(KMultiBlocked) as caught:
