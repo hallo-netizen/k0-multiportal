@@ -109,4 +109,81 @@ class CurrentUploadProofTests(unittest.TestCase):
             with self.assertRaisesRegex(UploadBlocked,"ORIGINAL_SOURCE_OWNER_IDENTITY_INVALID"):
                 select_author_submission_original("a"*40,"b"*40,self.root)
 
+
+    def test_all_hobby_original_owner_file_resumptions(self):
+        """Actual original files from the same existing batch. No QA is forged."""
+        import json
+        root=Path(__file__).resolve().parents[2]
+        batch="e09f504a6589c0828b24081e3707eba980ac11474bb7d1ac5ed8bf78ae52d031"
+        original=root/"kmulti_inbox"/"20261130-hobbydepot-user-original-4-114142.json"
+        (self.root/"kmulti_inbox"/"current.json").write_bytes(original.read_bytes())
+        for owner in ("kmulti_author_drafts","kmulti_source_semantic_reviews",
+                      "kmulti_qa_evidence","kmulti_approved_rulebooks"):
+            with self.subTest(owner=owner):
+                rel=owner+"/"+batch+".json"
+                target=self.root/rel
+                target.parent.mkdir(exist_ok=True)
+                target.write_bytes((root/rel).read_bytes())
+                class GitResult:
+                    returncode=0
+                    stdout=rel+"\n"
+                with patch("subprocess.run",return_value=GitResult()):
+                    actual=select_author_submission_original("a"*40,"b"*40,self.root)
+                self.assertEqual(actual,"kmulti_inbox/current.json")
+                print("KMULTI_ORIGINAL_HANDOFF_"+owner.upper()+"_PASS")
+
+    def test_hab_real_research_owner_file_resumes_same_wordpress_batch(self):
+        """A real Hab research submission, not a fictional signed owner."""
+        import json
+        root=Path(__file__).resolve().parents[2]
+        existing=[]
+        for p in (root/"kmulti_inbox").glob("*.json"):
+            try:
+                o=json.loads(p.read_text(encoding="utf-8"))
+                existing.append((o.get("k0_intake",{}).get("batch_sha256"),p))
+            except (ValueError,OSError,AttributeError):
+                continue
+        selected=None
+        for request in sorted((root/"kmulti_research_requests").glob("*.json")):
+            original=next((p for sha,p in existing if sha==request.stem),None)
+            if original is not None:
+                selected=(request,original)
+                break
+        self.assertIsNotNone(selected,"Real Hab research request with original WordPress source is required")
+        request,original=selected
+        (self.root/"kmulti_inbox"/"current.json").write_bytes(original.read_bytes())
+        rel="kmulti_research_requests/"+request.name
+        target=self.root/rel
+        target.parent.mkdir(exist_ok=True)
+        target.write_bytes(request.read_bytes())
+        class GitResult:
+            returncode=0
+            stdout=rel+"\n"
+        with patch("subprocess.run",return_value=GitResult()):
+            actual=select_author_submission_original("a"*40,"b"*40,self.root)
+        self.assertEqual(actual,"kmulti_inbox/current.json")
+        print("KMULTI_ORIGINAL_HANDOFF_HAB_RESEARCH_PASS")
+
+    def test_unsigned_certificate_routes_to_existing_final_owner_not_fake_pass(self):
+        """Transport acceptance is not approval; final signature remains HARD."""
+        import json
+        root=Path(__file__).resolve().parents[2]
+        batch="e09f504a6589c0828b24081e3707eba980ac11474bb7d1ac5ed8bf78ae52d031"
+        original=root/"kmulti_inbox"/"20261130-hobbydepot-user-original-4-114142.json"
+        (self.root/"kmulti_inbox"/"current.json").write_bytes(original.read_bytes())
+        rel="kmulti_qa_certificates/"+batch+".json"
+        target=self.root/rel
+        target.parent.mkdir(exist_ok=True)
+        target.write_text(json.dumps({
+            "contract":"KMULTI_SIGNED_QA_RELEASE_CERTIFICATE_V1",
+            "signed_payload_sha256":"0"*64,
+            "signature_base64":"NOT_A_VALID_SIGNATURE"}),encoding="utf-8")
+        class GitResult:
+            returncode=0
+            stdout=rel+"\n"
+        with patch("subprocess.run",return_value=GitResult()):
+            actual=select_author_submission_original("a"*40,"b"*40,self.root)
+        self.assertEqual(actual,"kmulti_inbox/current.json")
+        print("KMULTI_ORIGINAL_HANDOFF_CERTIFICATE_TRANSPORT_ONLY_PASS")
+
 if __name__ == '__main__':unittest.main()
