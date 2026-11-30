@@ -82,23 +82,29 @@ def _frozen_wp_title_de_case(article_html, rendered, relative_offset, length, ru
         caption = html.unescape(caption_html)
         if names.get(url.group(1)) != caption or rendered.count(caption) != 1:
             continue
-        # Only capitalization of the EXACT final word of the frozen WP
-        # category title is recognized; no other error can be suppressed.
-        # In a frozen title such as "A & B: Häufige Fragen", LT flags
-        # the FIRST capitalized word after the colon, not the final word.
-        # Recognize only that exact token at the original WP-link position.
+        # The exact read-only WP category label is immutable. LanguageTool's
+        # DE_CASE false positive can target the first OR a later uppercase
+        # noun after the colon (e.g. "Familien & Mitversicherte"). Only the
+        # exact title token at its unique rendered link position is exempt.
+        # A category mismatch, ordinary prose and every other LT rule fail.
         colon = caption.find(':')
         if colon < 0:
             continue
-        suffix = caption[colon + 1:].lstrip()
-        first_after_colon = suffix.split(' ', 1)[0] if suffix else ''
-        start = rendered.find(caption) + caption.find(first_after_colon, colon + 1)
-        if (first_after_colon and relative_offset == start
-                and length == len(first_after_colon)
-                and rendered[start:start+length] == first_after_colon):
-            return {'term':first_after_colon, 'source':'FROZEN_ORIGINAL_WORDPRESS_CATEGORY_TITLE',
-                    'category_slug':url.group(1),'offset':relative_offset,
-                    'recognized_rule':'DE_CASE'}
+        caption_start = rendered.find(caption)
+        for word in re.finditer(r'[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]+', caption[colon+1:]):
+            token = word.group(0)
+            token_start = colon + 1 + word.start()
+            # Match full words: never exempt part of a longer title token.
+            if (token_start > 0 and caption[token_start-1].isalpha()) or (
+                    token_start+len(token) < len(caption) and
+                    caption[token_start+len(token)].isalpha()):
+                continue
+            start = caption_start + token_start
+            if (relative_offset == start and length == len(token)
+                    and rendered[start:start+length] == token):
+                return {'term':token, 'source':'FROZEN_ORIGINAL_WORDPRESS_CATEGORY_TITLE',
+                        'category_slug':url.group(1), 'offset':relative_offset,
+                        'recognized_rule':'DE_CASE'}
     return None
 
 def check_language(jar,articles):
