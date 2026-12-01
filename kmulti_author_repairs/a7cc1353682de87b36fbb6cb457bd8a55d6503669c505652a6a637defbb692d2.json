@@ -2,13 +2,265 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "a7cc1353682de87b36fbb6cb457bd8a55d6503669c505652a6a637defbb692d2",
-  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
-  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
-  "reason": "ORIGINAL_SOURCE_OWNER_RECEIPT_NOT_SUBMITTED",
-  "actual_qa_owner_failure_groups": [],
-  "next_submission_same_existing_file": "kmulti_source_semantic_reviews/a7cc1353682de87b36fbb6cb457bd8a55d6503669c505652a6a637defbb692d2.json",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "original_article_ids": [
+    "article:149592451ea343b8a5341a75",
+    "article:8879201558cc0d26cd6cec15",
+    "article:224ca9573ee481a77ba28500",
+    "article:8776ac563cf7be53d3805925",
+    "article:d40bfcfd6aafc5370338c1e0",
+    "article:79af017f5df6bb7f8c72b685",
+    "article:a36c97332cbeb602e78d5478"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:149592451ea343b8a5341a75",
+      "original_five_fields": {
+        "title": "Airbrush Tattoos mit Schablonen selbst gestalten",
+        "target_keyword": "airbrush tattoo",
+        "category": "airbrush-techniken-gestaltung",
+        "article_type": "Anleitung",
+        "plan_slot": "e0273fc3cf3d576b7e2093a78d7d1fa7c14bc3689b53de36c08acd13a6a1f2bf"
+      },
+      "current_html_sha256": "73448151ca692c6b3788110b1fe763a5688dccab83b03a6e01be93a7dfe3de1f"
+    },
+    {
+      "article_id": "article:8879201558cc0d26cd6cec15",
+      "original_five_fields": {
+        "title": "Airbrushpistolen für Modellbau und Malerei auswählen",
+        "target_keyword": "airbrush pistole",
+        "category": "airbrush-ausruestung",
+        "article_type": "Beratung",
+        "plan_slot": "7b35324ef5518a0ddc12980998d8a4583c6f27df0964fb95316c1533c6db7086"
+      },
+      "current_html_sha256": "5a8b29fa158bdadb407040890f53dc9a8494eae6959eb0e71970b921d05f2f6a"
+    },
+    {
+      "article_id": "article:224ca9573ee481a77ba28500",
+      "original_five_fields": {
+        "title": "Airbrush als Hobby für Einsteiger",
+        "target_keyword": "airbrush",
+        "category": "airbrush-einstieg-grundlagen",
+        "article_type": "Beratung",
+        "plan_slot": "c6ec0368a5573237cc5ea9e8fcb9451a64991dfde0f38f4a9a820ad97c6aa1e5"
+      },
+      "current_html_sha256": "630242bcf54724a6806358d7a1230d036be9c5fc2fad16c2836f7a43ab4cc8c5"
+    },
+    {
+      "article_id": "article:8776ac563cf7be53d3805925",
+      "original_five_fields": {
+        "title": "Muss man Airbrushfarben verdünnen?",
+        "target_keyword": "Muss man Airbrush-Farben verdünnen?",
+        "category": "airbrush-farben-medien",
+        "article_type": "FAQ",
+        "plan_slot": "6cc1f28bbf4ac3f3ea5a52aee24da26af7381bc6fd998f5a8814de280c2a447b"
+      },
+      "current_html_sha256": "77a280faef47cb20beea0e23863ee3fc06bd4f9e70ecb83ac586b3150499c67c"
+    },
+    {
+      "article_id": "article:d40bfcfd6aafc5370338c1e0",
+      "original_five_fields": {
+        "title": "Gaahleri Airbrushpistolen für Hobbyprojekte auswählen",
+        "target_keyword": "gaahleri airbrush",
+        "category": "airbrush-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "80328829cbd1269128e209095887eadd0dc258889084f5dc7e36513c51979c1d"
+      },
+      "current_html_sha256": "8a1e5d1909b792e29ac8af523bfd07a87b9d862586d26e2049069e3057934d13"
+    },
+    {
+      "article_id": "article:79af017f5df6bb7f8c72b685",
+      "original_five_fields": {
+        "title": "Airbrush Bilder und Motivideen für eigene Projekte",
+        "target_keyword": "airbrush bilder",
+        "category": "airbrush-techniken-gestaltung",
+        "article_type": "Beratung",
+        "plan_slot": "5b2240727d336a88ecd8ec728e8a25e136ac32b5428db40e6e953614f6d53868"
+      },
+      "current_html_sha256": "7b8ca1e9743646114910c9daf988b017f011cd941aba71e3225ea62f92c4d149"
+    },
+    {
+      "article_id": "article:a36c97332cbeb602e78d5478",
+      "original_five_fields": {
+        "title": "Airbrush Sets für den Modellbau auswählen",
+        "target_keyword": "airbrush modellbau set",
+        "category": "airbrush-ausruestung",
+        "article_type": "Beratung",
+        "plan_slot": "a1ac866e2d24ef19c4ca816d1ef14d2e197deab75fe5e13b591a5e3d872ef484"
+      },
+      "current_html_sha256": "4085092365024b0273e632255330f6d2c1b43c72e2081179c6375de7288dede4"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:149592451ea343b8a5341a75",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              170,
+              141,
+              198,
+              125
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:d40bfcfd6aafc5370338c1e0",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0995,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:79af017f5df6bb7f8c72b685",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0988,
+            "original_type_minimum": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "structural_checker",
+      "findings": [
+        {
+          "article_id": "article:8879201558cc0d26cd6cec15",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "airbrush pistole",
+            "original_title": "Airbrushpistolen für Modellbau und Malerei auswählen",
+            "literal_keyword_string_not_required": true
+          }
+        },
+        {
+          "article_id": "article:8776ac563cf7be53d3805925",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "Muss man Airbrush-Farben verdünnen?",
+            "original_title": "Muss man Airbrushfarben verdünnen?",
+            "literal_keyword_string_not_required": true
+          }
+        },
+        {
+          "article_id": "article:8776ac563cf7be53d3805925",
+          "rule_id": "structure.list_minimum_items",
+          "evidence": {
+            "list_items": 3
+          }
+        },
+        {
+          "article_id": "article:d40bfcfd6aafc5370338c1e0",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "gaahleri airbrush",
+            "original_title": "Gaahleri Airbrushpistolen für Hobbyprojekte auswählen",
+            "literal_keyword_string_not_required": true
+          }
+        },
+        {
+          "article_id": "article:a36c97332cbeb602e78d5478",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "airbrush modellbau set",
+            "original_title": "Airbrush Sets für den Modellbau auswählen",
+            "literal_keyword_string_not_required": true
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:8879201558cc0d26cd6cec15",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 9,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:224ca9573ee481a77ba28500",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "630242bcf54724a6806358d7a1230d036be9c5fc2fad16c2836f7a43ab4cc8c5"
+          }
+        },
+        {
+          "article_id": "article:8776ac563cf7be53d3805925",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 10,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:d40bfcfd6aafc5370338c1e0",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8a1e5d1909b792e29ac8af523bfd07a87b9d862586d26e2049069e3057934d13"
+          }
+        },
+        {
+          "article_id": "article:79af017f5df6bb7f8c72b685",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "7b8ca1e9743646114910c9daf988b017f011cd941aba71e3225ea62f92c4d149"
+          }
+        },
+        {
+          "article_id": "article:a36c97332cbeb602e78d5478",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "4085092365024b0273e632255330f6d2c1b43c72e2081179c6375de7288dede4"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "fact_trace_checker",
+      "findings": [
+        {
+          "article_id": "article:d40bfcfd6aafc5370338c1e0",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "8a1e5d1909b792e29ac8af523bfd07a87b9d862586d26e2049069e3057934d13"
+          }
+        }
+      ]
+    }
+  ],
+  "next_submission_same_existing_file": "kmulti_author_drafts/a7cc1353682de87b36fbb6cb457bd8a55d6503669c505652a6a637defbb692d2.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
   "publish_allowed": false
 }
