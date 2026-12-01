@@ -141,6 +141,18 @@ jobs:
             git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           fi
           echo "Original chat research order: ${RESEARCH_ORDER}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Execute the EXISTING Hobby research and author workers (one original batch)
+        if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot' && vars.KMULTI_AI_EXECUTION_ENABLED == 'true'
+        env:
+          CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          # Never make a paid call without explicit one-time enablement and
+          # credential. Preserve the existing source/QA release owner.
+          test -n "$OPENAI_API_KEY" || { echo "::error::KMULTI_AI_EXECUTOR_CREDENTIAL_NOT_CONFIGURED"; exit 1; }
+          python offline_writer_dev/kmulti_chat_executor.py "$CURRENT_UPLOAD"
+
       - name: Connect the EXISTING Hobby research owner and drafted articles for this exact WP batch
         id: hobby_live
         if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
