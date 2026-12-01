@@ -7,19 +7,19 @@
       "target_keyword": "homekit türklingel mit kamera",
       "claims": [
         {
-          "source_url": "https://support.apple.com/de-de/guide/iphone/iph7bc5df9d9/ios",
-          "statement": "Kompatible Apple-Home-Kameras liefern Videostreams in der Home-App.",
-          "evidence_text": "Videostreams in der App"
+          "source_url": "https://support.apple.com/de-de/guide/security/sec525461d19/web",
+          "statement": "HomeKit verwendet verschlüsselte Kamera-Videostreams.",
+          "evidence_text": "Schlüsseln verschlüsselt"
         },
         {
-          "source_url": "https://support.apple.com/de-de/guide/iphone/iph7bc5df9d9/ios",
-          "statement": "Apple Home ermöglicht, die Personen mit Zugriff auf die Streams auszuwählen.",
-          "evidence_text": "wer die Streams sehen kann"
+          "source_url": "https://support.apple.com/de-de/guide/security/sec525461d19/web",
+          "statement": "Für eine entfernte Verbindung beschreibt Apple die Steuerzentrale als Weiterleitungsstation.",
+          "evidence_text": "verschlüsselten Streams über die Steuerzentrale"
         },
         {
-          "source_url": "https://support.apple.com/de-de/guide/icloud/mm7c90d21583/icloud",
-          "statement": "Apple beschreibt die Einbindung von Sicherheitskameras über die Home-App auf iPhone oder iPad.",
-          "evidence_text": "Sicherheitskameras zur Home-App hinzufügen"
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "statement": "Auch bei einer HomeKit-Türklingel ist das Erfassen öffentlicher Bereiche datenschutzrechtlich besonders zu prüfen.",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße"
         }
       ]
     },
@@ -29,11 +29,6 @@
       "claims": [
         {
           "source_url": "https://www.gira.de/produkte/tuersprechanlagen/gira-system-106",
-          "statement": "Das Gira System 106 ist modular aufgebaut.",
-          "evidence_text": "modularen Bauweise"
-        },
-        {
-          "source_url": "https://www.gira.de/produkte/tuersprechanlagen/gira-system-106",
           "statement": "Für das System 106 ist ein Fingerprintmodul zum schlüssellosen Zutritt dokumentiert.",
           "evidence_text": "Keyless In Fingerprintmodul"
         },
@@ -41,6 +36,11 @@
           "source_url": "https://www.gira.de/produkte/tuersprechanlagen/gira-tuerstation",
           "statement": "Bei der Gira Türstation ist eine Kamera als optionale Ergänzung beschrieben.",
           "evidence_text": "optional integrierbarer Kamera"
+        },
+        {
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "statement": "Beim Kameramodul der Gira Türsprechanlage ist ein Blick auf öffentliche Wege besonders zu prüfen.",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße"
         }
       ]
     },
@@ -54,14 +54,14 @@
           "evidence_text": "mit einem persönlichen Code"
         },
         {
-          "source_url": "https://www.gira.de/produkte/tuersprechanlagen",
-          "statement": "Gira nennt für seine Codetastatur eine Kapazität von bis zu 255 Codes.",
-          "evidence_text": "bis zu 255 Codes"
-        },
-        {
           "source_url": "https://www.gira.de/produkte/tuersprechanlagen/gira-tks-mobil-app",
           "statement": "In der TKS mobil App ist Kommunikation mit Besuchern möglich.",
           "evidence_text": "mit Ihrem Besuch sprechen"
+        },
+        {
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "statement": "Bei der vernetzten Sprechanlage sollten voreingestellte Kennwörter durch eigene ersetzt werden.",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter"
         }
       ]
     },
@@ -80,9 +80,9 @@
           "evidence_text": "über das hochauflösende Touchdisplay gesteuert"
         },
         {
-          "source_url": "https://www.tcsag.de/de/snipdoo-ip/neu-tcsapp/tcsbus-sprechanlage-app/",
-          "statement": "TCS beschreibt ein IP-Gateway für die Erweiterung einer Bestandsanlage.",
-          "evidence_text": "Bei Bestandsanlagen verbauen Sie nur das IP-Gateway"
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "statement": "Beim digitalen Klingelsystem ist das Kamerasichtfeld so zu planen, dass fremde Flächen nicht ohne Weiteres erfasst werden.",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße"
         }
       ]
     },
@@ -97,13 +97,13 @@
         },
         {
           "source_url": "https://help.axis.com/en-us/axis-m1135",
-          "statement": "Bei der ersten Anmeldung ist ein eigenes Kennwort festzulegen.",
-          "evidence_text": "you must set the root password"
-        },
-        {
-          "source_url": "https://help.axis.com/en-us/axis-m1135",
           "statement": "Axis empfiehlt nach der Ersteinrichtung eine verschlüsselte HTTPS-Verbindung.",
           "evidence_text": "secure and encrypted HTTPS connection"
+        },
+        {
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "statement": "Die Polizei empfiehlt, voreingestellte Zugangsdaten bei smarten Geräten zu ändern.",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter"
         }
       ]
     },
@@ -122,9 +122,9 @@
           "evidence_text": "mobile Bedienung der Sprechanlage"
         },
         {
-          "source_url": "https://www.tcsag.de/de/snipdoo-ip/neu-tcsapp/tcsbus-sprechanlage-app/",
-          "statement": "Die App-Anbindung verwendet eine Cloud als SIP-Server.",
-          "evidence_text": "Die Cloud übernimmt die Funktion SIP-Server"
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "statement": "Bei der Kameraposition einer TCS Türstation muss die Erfassung öffentlicher Flächen geprüft werden.",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße"
         }
       ]
     },
@@ -139,13 +139,13 @@
         },
         {
           "source_url": "https://www.bosch-smarthome.com/de/de/produkte/kameras/eyes-aussenkamera/",
-          "statement": "Die Frontlampe lässt sich in kaltem oder warmem Weiß betreiben.",
-          "evidence_text": "in Kalt- oder Warmweiß"
-        },
-        {
-          "source_url": "https://www.bosch-smarthome.com/de/de/produkte/kameras/eyes-aussenkamera/",
           "statement": "Das Außenmodell verfügt über eine Maskierungsfunktion für Bildbereiche.",
           "evidence_text": "verfügt Ihre Outdoor-Kamera über eine Maskierungsfunktion"
+        },
+        {
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "statement": "Bei einer Kamera in einer Außenleuchte ist die Erfassung von Straßen und Gehwegen besonders zu prüfen.",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße"
         }
       ]
     },
@@ -164,9 +164,9 @@
           "evidence_text": "mit Fingerabdruck, persönlichem Code"
         },
         {
-          "source_url": "https://finexhome.com/de/products/intelligenter-turgriff-v2-turklingel",
-          "statement": "Die Herstellerbeschreibung unterscheidet die Besucheranzeige der Türklingel von der Zugangsfunktion des Griffs.",
-          "evidence_text": "der Türgriff kontrolliert den Zugang"
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "statement": "Bei einem Türgriffsystem mit Kamera ist der sichtbare Bereich auf seine datenschutzrechtliche Zulässigkeit zu prüfen.",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße"
         }
       ]
     },
@@ -185,9 +185,9 @@
           "evidence_text": "wird per Netzwerkkabel angeschlossen"
         },
         {
-          "source_url": "https://edelstahl-tuerklingel.de/video-tuersprechanlagen",
-          "statement": "Die Metzler-Produktübersicht nennt integrierte Nachtsicht für die XDM10.",
-          "evidence_text": "Integrierte Nachtsicht"
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "statement": "Bei der Platzierung einer Metzler Videotürstation ist die Erfassung fremder und öffentlicher Bereiche besonders zu prüfen.",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße"
         }
       ]
     }
