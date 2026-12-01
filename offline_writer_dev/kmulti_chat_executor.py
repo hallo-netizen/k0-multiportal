@@ -244,12 +244,106 @@ def run(path, *, ask=ask_worker, verify=verify_original_excerpt):
             "batch": batch, "article_count": len(articles), "wordpress_import_created": False}
 
 
+
+def repair_original_hobby(path, *, ask=ask_worker):
+    """Repair only actual original QA findings; same author and source owners."""
+    package = get_json(path)
+    batch, rows = identity(package)
+    if package["word_press_order_receipt"].get("site_host") != "www.hobby-depot.de":
+        fail("KMULTI_REPAIR_WRONG_PORTAL")
+    draft_path = Path("kmulti_author_drafts") / (batch + ".json")
+    source_path = Path("kmulti_source_semantic_reviews") / (batch + ".json")
+    repair_path = Path("kmulti_author_repairs") / (batch + ".json")
+    if not draft_path.is_file() or not source_path.is_file() or not repair_path.is_file():
+        fail("KMULTI_REPAIR_ORIGINAL_OWNER_RECEIPT_MISSING")
+    draft, source, task = (get_json(draft_path), get_json(source_path),
+                           get_json(repair_path))
+    if (draft.get("source_batch_sha256") != batch or
+            source.get("source_batch_sha256") != batch or
+            task.get("source_batch_sha256") != batch or
+            len(draft.get("articles", [])) != len(rows) or
+            len(source.get("items", [])) != len(rows)):
+        fail("KMULTI_REPAIR_ORIGINAL_BATCH_MISMATCH")
+    owners = {"structural_checker", "editorial_checker", "balance_checker",
+              "table_checker", "fact_trace_checker"}
+    applicable = [group for group in task.get("actual_qa_owner_failure_groups", [])
+                  if group.get("original_rule_owner") in owners]
+    if not applicable:
+        fail("KMULTI_NO_AUTHOR_OWNED_REPAIR_FINDING")
+    changed = 0
+    for article, evidence, (meta, receipt) in zip(draft["articles"], source["items"], rows):
+        if article.get("article_id") != receipt["article_id"] or article.get("original_five_fields") != meta:
+            fail("KMULTI_AUTHOR_REPAIR_METADATA_DRIFT")
+        findings = [finding for group in applicable for finding in group.get("findings", [])
+                    if finding.get("article_id") == receipt["article_id"]]
+        if not findings:
+            continue
+        corrected = ask("AUTOR_WORKER_REPARATUR", {
+            "original_metadata": meta,
+            "original_article_id": receipt["article_id"],
+            "current_html": article["html"],
+            "original_qa_failures": findings,
+            "verified_original_sources": article.get("sources", []),
+            "required_json": {"html": "vollständig korrigiertes HTML",
+                              "type_meta": article["type_meta"],
+                              "original_table_decision": article["original_table_decision"]},
+            "hard_rule": "Nur diesen vorhandenen Artikel korrigieren; "
+                         "keine Metadaten oder URLs erfinden."})
+        html = corrected.get("html")
+        if not isinstance(html, str) or len(html) < 2800:
+            fail("KMULTI_REPAIR_NO_VALID_HTML")
+        if re.search(r"<\s*(script|iframe|form|object|embed)\b|javascript:", html, re.I):
+            fail("KMULTI_REPAIR_UNSAFE_HTML")
+        if html == article["html"]:
+            fail("KMULTI_REPAIR_NO_ACTUAL_TEXT_CHANGE")
+        if corrected.get("type_meta") != article["type_meta"] or \
+                corrected.get("original_table_decision") != article["original_table_decision"]:
+            fail("KMULTI_REPAIR_UNAUTHORIZED_TYPE_DECISION")
+        prior_evidence = evidence.get("source_evidence", [])
+        verdict = ask("QUELLENFREIGABE_WORKER", {
+            "same_original_article_id": receipt["article_id"],
+            "new_html": html,
+            "already_verified_publisher_captures": prior_evidence,
+            "required_json": {"approved": True, "findings": []},
+            "hard_rule": "Belege neu gegen exakt dieselben eingefrorenen Originalauszüge; "
+                         "keine zweite Quelle suchen und keinen QA-PASS erfinden."})
+        if verdict.get("approved") is not True or verdict.get("findings"):
+            fail("KMULTI_REPAIR_SOURCE_OWNER_NOT_APPROVED")
+        article["html"] = html
+        evidence["html_sha256"] = hashlib.sha256(html.encode("utf-8")).hexdigest()
+        evidence["original_paragraphs_semantically_reviewed"] = len(
+            re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", html, re.I | re.S))
+        evidence["original_editorial_owner_review"] = {
+            "status": "PASS", "original_batch_sha256": batch,
+            "article_html_sha256": evidence["html_sha256"],
+            "reviewer": "AUTOMATED_ORIGINAL_CHAT_SOURCE_OWNER",
+            "independent_human_review_claimed": False}
+        changed += 1
+    if not changed:
+        fail("KMULTI_NO_REPAIRABLE_ORIGINAL_AUTHOR_FINDING")
+    source["reviewed_paragraph_count"] = sum(
+        item["original_paragraphs_semantically_reviewed"] for item in source["items"])
+    put_json(draft_path, draft)
+    source["original_author_manuscript_blob_sha"] = subprocess.check_output(
+        ["git", "hash-object", str(draft_path)], text=True).strip()
+    put_json(source_path, source)
+    return {"status": "ORIGINAL_AUTHOR_AND_SOURCE_OWNER_REPAIRED_RECHECK_REQUIRED",
+            "source_batch_sha256": batch, "articles_repaired": changed,
+            "wordpress_import_created": False}
+
+
 def main():
-    if len(sys.argv) != 2:
-        fail("USAGE: python kmulti_chat_executor.py ORIGINAL_WORDPRESS_FILE")
+    if len(sys.argv) not in (2, 3):
+        fail("USAGE: python kmulti_chat_executor.py [--repair] ORIGINAL_WORDPRESS_FILE")
     if not os.environ.get("OPENAI_API_KEY", "").strip():
         fail("KMULTI_AI_EXECUTOR_CREDENTIAL_MISSING_NO_COST")
-    print(json.dumps(run(sys.argv[1]), ensure_ascii=False))
+    if len(sys.argv) == 3:
+        if sys.argv[1] != "--repair":
+            fail("KMULTI_EXECUTOR_UNKNOWN_MODE")
+        receipt = repair_original_hobby(sys.argv[2])
+    else:
+        receipt = run(sys.argv[1])
+    print(json.dumps(receipt, ensure_ascii=False))
 
 
 if __name__ == "__main__":
