@@ -121,7 +121,23 @@ def verify_original_excerpt(source):
     return result
 
 
-def run(path, *, ask=ask_worker, verify=verify_original_excerpt):
+
+def verify_original_source_group(url, source_rows):
+    """ONE existing source-owner policy decision and page retrieval per URL."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "portal_auto"))
+    from kmulti_primary_source_capture import verify_excerpts_once
+    checks = [
+        {"statement": item["claim"], "evidence_text": item["excerpt"]}
+        for item in source_rows]
+    proof = verify_excerpts_once(url, "hobby_depot", checks)
+    if (proof.get("status") != "EXCERPTS_MATCHED_SEMANTIC_RESEARCH_APPROVAL_OPEN"
+            or proof.get("excerpt_count") != len(checks)
+            or not proof.get("retrieved_original_sha256")):
+        fail("KMULTI_ORIGINAL_GROUPED_SOURCE_CAPTURE_NOT_VERIFIED")
+    return proof
+
+
+def run(path, *, ask=ask_worker, verify=None):
     package = get_json(path)
     batch, rows = identity(package)
     if package["word_press_order_receipt"].get("site_host") != "www.hobby-depot.de":
@@ -145,6 +161,12 @@ def run(path, *, ask=ask_worker, verify=verify_original_excerpt):
     semantic_items = []
     paragraphs_reviewed = 0
     source_urls = set()
+    # Entire original research station finishes before the author station.
+    # Each approved publisher is captured once for ALL exact original quotes,
+    # even if several articles reuse it. Distinct claims retain distinct
+    # evidence records; an old fact decision never gets made twice.
+    research_per_article = []
+    grouped_by_url = {}
     for item, original in rows:
         sources = ask("RECHERCHE_WORKER",
                       {"original_metadata": item, "reader_question": original["search_intent"],
@@ -162,9 +184,26 @@ def run(path, *, ask=ask_worker, verify=verify_original_excerpt):
                     len(str(proof.get("excerpt", ""))) < 30 or
                     not str(proof.get("claim", "")).strip()):
                 fail("KMULTI_RESEARCH_UNVERIFIED_SOURCE")
-            # A web-search answer alone never certifies a source.
-            proof["original_captured_source_receipt"] = verify(proof)
+            # No article type, title or category is decided in research.
+            grouped_by_url.setdefault(proof["url"], []).append(proof)
             source_urls.add(proof["url"])
+        research_per_article.append(proofs)
+    for url, same_publisher_quotes in grouped_by_url.items():
+        if verify is not None:
+            # Offline tests can inject the original source owner's evidence.
+            # Production has exactly ONE real original retrieval for this URL.
+            verified = [verify(proof) for proof in same_publisher_quotes]
+        else:
+            publisher_proof = verify_original_source_group(url, same_publisher_quotes)
+            verified = [
+                {"status": publisher_proof["status"],
+                 "original_source_url": url,
+                 "retrieved_original_sha256": publisher_proof["retrieved_original_sha256"],
+                 "original_excerpt_proof": matched}
+                for matched in publisher_proof["excerpts"]]
+        for proof, source_proof in zip(same_publisher_quotes, verified):
+            proof["original_captured_source_receipt"] = source_proof
+    for (item, original), proofs in zip(rows, research_per_article):
         result = ask("AUTOR_WORKER",
                      {"original_metadata": item, "reader_question": original["search_intent"],
                       "researcher_source_quotes": proofs,
