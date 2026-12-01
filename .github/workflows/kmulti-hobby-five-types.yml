@@ -171,8 +171,13 @@ jobs:
                       counter[0]+=1
                       Path("KMULTI_WORDPRESS_IMPORT.json").write_text(json.dumps({
                           "publish_allowed":False,"test_only":True}),encoding="utf-8")
+                  def true_repair_mock(_):
+                      real=Path("kmulti_author_drafts")/(batch+".json")
+                      real.parent.mkdir(parents=True,exist_ok=True)
+                      real.write_text("MOCK_CURRENT_REAL_AUTHOR_TEXT_CHANGED",encoding="utf-8")
+                      return {"articles_repaired":1}
                   accepted=resume_original_job(original,replay=replay_mock,
-                     repair=lambda _:{"articles_repaired":1})
+                     repair=true_repair_mock)
                   assert accepted["wordpress_import_created"] is True
                   assert counter[0]==1
                   Path("KMULTI_WORDPRESS_IMPORT.json").unlink()
