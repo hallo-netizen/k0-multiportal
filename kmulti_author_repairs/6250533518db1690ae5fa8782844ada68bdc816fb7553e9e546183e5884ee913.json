@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "6250533518db1690ae5fa8782844ada68bdc816fb7553e9e546183e5884ee913",
   "original_article_ids": [
     "article:407cb5e92576ee7b4f9f41f0",
@@ -13,8 +14,248 @@
     "article:759fb238fea23dd0cd559cde",
     "article:4c1aef7ecef299438fc8e5dc"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:407cb5e92576ee7b4f9f41f0\",\"findings\":[{\"evidence\":{},\"rule_id\":\"structure.title_not_repeated_in_body\"}],\"plan_slot\":\"89bfd9bc1e3ae2214e5042b00a3e701cbe7e472235b0eca6f7b8f629a28b318a\",\"rule_ids\":[\"structure.title_not_repeated_in_body\"]},{\"article_id\":\"article:ce9ef4ffcac8d1b02e14a00c\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"welche sprechanlage und tastatur passen\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"e22e22523e1ed8371b5081d7bac244b37f19db77a8bfa3e76baf8e171af1c405\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]},{\"article_id\":\"article:299e5914ba08ac746925cfc7\",\"findings\":[{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"135\",\"unit\":\"Ein allgemeines Standardpasswort für jede Axis Kamera lässt sich \"}]},\"rule_id\":\"facts.numeric_claim_supported\"}],\"plan_slot\":\"564a9f62df0e0ce01100b88c94c8f639a50d4ca548a868b05c114ac274a040bd\",\"rule_ids\":[\"facts.numeric_claim_supported\"]},{\"article_id\":\"article:f27366e17e510c92bd3c592c\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"kamera\",\"klingelanlage\",\"passenden\",\"systemkomponenten\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"57fc87dca0ba8f81983d26ac3f413a23e1948c099c7d6228a1cac0a45f3d8bc7\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:759fb238fea23dd0cd559cde\",\"findings\":[{\"evidence\":{\"duplicate_sentence_count\":1},\"rule_id\":\"surface.repetition_forbidden\"},{\"evidence\":{},\"rule_id\":\"structure.title_not_repeated_in_body\"}],\"plan_slot\":\"6dfb2d504b1d2e7374b6cc6db9d418f3bbb6a366d8e5e305be9c1ca821d7e42f\",\"rule_ids\":[\"surface.repetition_forbidden\",\"structure.title_not_repeated_in_body\"]},{\"article_id\":\"article:4c1aef7ecef299438fc8e5dc\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"wann eine ip anlage infrage kommt\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"ad7b3ccd6f4a0635b16a62cc8d6cb01ef860f63dffcb5411bd1a485f411315fc\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:ef90bd5f3786dfc8a26fb5a8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "er Besucherkommunikation mit der Frage nach einem schlüssellosen Zutritt. Gira dokumentiert für das System 106 ein"
+    },
+    {
+      "article_id": "article:ef90bd5f3786dfc8a26fb5a8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Zutritt. Gira dokumentiert für das System 106 ein Keyless In Fingerprintmodul. Bei der beschriebenen Türsta"
+    },
+    {
+      "article_id": "article:ef90bd5f3786dfc8a26fb5a8",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": " Gira dokumentiert für das System 106 ein Keyless In Fingerprintmodul. Bei der beschriebenen Türstatio"
+    },
+    {
+      "article_id": "article:ef90bd5f3786dfc8a26fb5a8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "onente in einem Angebot fehlt.\n\nDas dokumentierte Keyless In Fingerprintmodul für das System 106 dient dem "
+    },
+    {
+      "article_id": "article:ef90bd5f3786dfc8a26fb5a8",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "n einem Angebot fehlt.\n\nDas dokumentierte Keyless In Fingerprintmodul für das System 106 dient dem sch"
+    },
+    {
+      "article_id": "article:ef90bd5f3786dfc8a26fb5a8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " In Fingerprintmodul für das System 106 dient dem schlüssellosen Zutritt. Fragen Sie, welche Module und Anschlussk"
+    },
+    {
+      "article_id": "article:ef90bd5f3786dfc8a26fb5a8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "uteil\n\nAufgabe\n\nVor Bestellung\n\nFingerprintmodul\n\nSchlüsselloser Zutritt\n\nSystemzuordnung bestätigen\n\nKameramodul\n"
+    },
+    {
+      "article_id": "article:ef90bd5f3786dfc8a26fb5a8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te Fingerprintmodul für das System 106 ermöglicht schlüssellosen Zutritt; bei der beschriebenen Türstation ist die"
+    },
+    {
+      "article_id": "article:ce9ef4ffcac8d1b02e14a00c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "detastatur, mit der ein persönlicher Code für den schlüssellosen Zugang verwendet werden kann. Für Ihre Auswahl is"
+    },
+    {
+      "article_id": "article:ce9ef4ffcac8d1b02e14a00c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ibt den persönlichen Code als Möglichkeit für den schlüssellosen Zugang. Lassen Sie sich bei der Auswahl zeigen, w"
+    },
+    {
+      "article_id": "article:ce9ef4ffcac8d1b02e14a00c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "igene Kennwörter\n\nDie Gira Codetastatur dient dem schlüssellosen Zugang, während eigene Kennwörter bei der vernetz"
+    },
+    {
+      "article_id": "article:ce9ef4ffcac8d1b02e14a00c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\n\nDie beschriebene Gira Codetastatur bietet einen schlüssellosen Zugang mit persönlichem Code. Entscheidend für di"
+    },
+    {
+      "article_id": "article:4f79a82e707d0098a2bbbd30",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " einer für den Haushalt verständlichen Bedienung. Giras dokumentierte Video-IP-Innenstation zeigt ein Bei"
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Ein allgemeines Standardpasswort für jede Axis Kamera lässt sich nicht angeben. Für das in der g"
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "t angeben. Für das in der geprüften Anleitung von Axis beschriebene Kameramodell ist ausdrücklich kein v"
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "esehenen Zugang zu Ihrer eigenen Kamera.\n\nHat die Axis Kamera ein Vorgabekennwort?\n\nFür das dokumentiert"
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nnwort?\n\nFür das dokumentierte Kameramodell nennt Axis kein voreingestelltes Administratorkennwort. Dara"
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rt vorgesehen; nach der Ersteinrichtung empfiehlt Axis eine verschlüsselte Verbindung über HTTPS.\n\nCheck"
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "gesehenen Neueinrichtung ein eigenes, vertraulich aufbewahrtes Kennwort. Die Polizei empfiehlt, voreingestellte "
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": ". Die Empfehlung ist kein Beleg dafür, dass jedes Axis Modell ein solches Kennwort besitzt.\n\nÜberprüfen "
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ichtigt werden kann.\n\nWelche Verbindung empfiehlt Axis?\n\nAxis empfiehlt nach der Ersteinrichtung eine si"
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " werden kann.\n\nWelche Verbindung empfiehlt Axis?\n\nAxis empfiehlt nach der Ersteinrichtung eine sichere, "
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "KOMMA_ZWISCHEN_HAUPT_UND_NEBENSATZ",
+      "message": "Hier sollte ein Komma eingefügt werden, wenn es sich bei dem hinteren Satzteil um einen Nebensatz handelt.",
+      "excerpt": "hpartner sein soll.\n\nEin weiterer wichtiger Punkt ist die spätere Übergabe an eine andere berechtigte Person. Bewahren Sie die Modellunterlagen und die"
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en.\n\nFazit\n\nEin universelles Standardpasswort für Axis Kameras sollten Sie nicht voraussetzen. Für das d"
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "raussetzen. Für das dokumentierte Modell ist laut Axis kein voreingestelltes Administratorkennwort vorge"
+    },
+    {
+      "article_id": "article:299e5914ba08ac746925cfc7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nnwörter smarter Geräte durch eigene zu ersetzen. Axis empfiehlt nach der Ersteinrichtung außerdem die v"
+    },
+    {
+      "article_id": "article:f27366e17e510c92bd3c592c",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "Erweiterung für unterschiedliche Bestandsanlagen. Außerdem ist die mobile Bedienung der Sprechanlage über di"
+    },
+    {
+      "article_id": "article:f27366e17e510c92bd3c592c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "st die mobile Bedienung der Sprechanlage über die snipdoo Home App beschrieben. Vor einem Kauf sollten Sie "
+    },
+    {
+      "article_id": "article:f27366e17e510c92bd3c592c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "hriebene IP-Gateway und die mobile Bedienung über snipdoo Home gehören bei einer geplanten Erweiterung zu d"
+    },
+    {
+      "article_id": "article:f27366e17e510c92bd3c592c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "zu prüfenden Möglichkeiten.\n\nMobile Bedienung mit snipdoo Home\n\nEntscheiden Sie, ob ein Klingelruf zusätzli"
+    },
+    {
+      "article_id": "article:f27366e17e510c92bd3c592c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nem mobilen Gerät angenommen werden soll. Für die snipdoo Home App beschreibt TCS die mobile Bedienung der "
+    },
+    {
+      "article_id": "article:f27366e17e510c92bd3c592c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "sanlagen und beschreibt die mobile Bedienung über snipdoo Home. Daraus ergibt sich aber noch keine Bestätig"
+    },
+    {
+      "article_id": "article:49e45168635971d0e6cfdfb1",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": " den vorgesehenen Montageort. Berücksichtigen Sie außerdem, wie die Leuchte für Wartungsarbeiten erreichbar "
+    },
+    {
+      "article_id": "article:759fb238fea23dd0cd559cde",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rittsfunktion und das gewünschte Besucherbild an. Finex bietet einen intelligenten Türgriff zusammen mit "
+    },
+    {
+      "article_id": "article:759fb238fea23dd0cd559cde",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "lich beschrieben sein sollten.\n\nDas dokumentierte Finex Set kombiniert den intelligenten Türgriff mit ein"
+    },
+    {
+      "article_id": "article:759fb238fea23dd0cd559cde",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "er Störung.\n\nVergleichen Sie vollständige Angebote einschließlich der benötigten Bestandteile und der Montage. Klär"
+    },
+    {
+      "article_id": "article:759fb238fea23dd0cd559cde",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ugang\n\nÖffnung bei Störung\n\nVerfahren bestätigen\n\nFinex beschreibt ein Set aus intelligentem Griff und se"
+    },
+    {
+      "article_id": "article:759fb238fea23dd0cd559cde",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "gungen\n\nDer einzeln beschriebene smarte Griff von Finex bietet unter anderem den Zutritt per Fingerabdruc"
+    },
+    {
+      "article_id": "article:759fb238fea23dd0cd559cde",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nte Komponenten benötigen.\n\nBei dem beschriebenen Finex Set gehört die Videotürklingel als separates Gerä"
+    },
+    {
+      "article_id": "article:759fb238fea23dd0cd559cde",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "wünschten Besucherkontakt passt. Das beschriebene Finex Set enthält eine separate Videotürklingel; beim e"
+    }
+  ],
   "publish_allowed": false
 }
