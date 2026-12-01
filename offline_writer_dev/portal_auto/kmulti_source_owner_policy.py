@@ -40,6 +40,14 @@ OFFICIAL_PRODUCT_PUBLISHER_HOSTS = frozenset((
     'edelstahl-tuerklingel.de', 'www.edelstahl-tuerklingel.de',
     'metzlergmbh.ch', 'www.metzlergmbh.ch',
     'metzlergmbh.de', 'www.metzlergmbh.de',
+    # Original publisher identities checked 2026-12-01 on their owned pages:
+    # Gaahleri /about-us; Harder & Steenbeck /pages/impressum;
+    # Iwata-Medea official Eclipse product pages; Createx Colors /pages/technical.
+    # Only first-party OWN_PRODUCT / OWN_DOCUMENTATION scope. No dealer claims.
+    'gaahleri.com', 'www.gaahleri.com', 'support.gaahleri.com',
+    'harderairbrush.com', 'www.harderairbrush.com',
+    'iwata-airbrush.com', 'www.iwata-airbrush.com',
+    'createxcolors.com', 'www.createxcolors.com',
 ))
 
 
