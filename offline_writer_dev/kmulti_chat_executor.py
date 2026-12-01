@@ -132,7 +132,14 @@ def run(path, *, ask=ask_worker, verify=verify_original_excerpt):
         if (existing.get("source_batch_sha256") != batch or
                 len(existing.get("articles", [])) != len(rows)):
             fail("KMULTI_EXISTING_AUTHOR_INVALID")
-        return {"status": "ORIGINAL_EXISTING_AUTHOR_REUSED", "batch": batch}
+        source_path = Path("kmulti_source_semantic_reviews") / (batch + ".json")
+        if not source_path.is_file():
+            fail("KMULTI_EXISTING_AUTHOR_SOURCE_OWNER_MISSING")
+        old_source = get_json(source_path)
+        if (old_source.get("source_batch_sha256") != batch or
+                len(old_source.get("items", [])) != len(rows)):
+            fail("KMULTI_EXISTING_SOURCE_OWNER_INVALID")
+        return {"status": "ORIGINAL_EXISTING_AUTHOR_AND_SOURCE_REUSED", "batch": batch}
     articles = []
     research = []
     semantic_items = []
@@ -189,7 +196,37 @@ def run(path, *, ask=ask_worker, verify=verify_original_excerpt):
         if type(review.get("approved")) is not bool or not isinstance(review.get("findings"), list):
             fail("KMULTI_SEMANTIC_OWNER_REVIEW_INVALID")
         if not review["approved"] or review["findings"]:
-            fail("KMULTI_SEMANTIC_OWNER_REPAIR_REQUIRED")
+            if not review["findings"]:
+                fail("KMULTI_SEMANTIC_OWNER_NO_REPAIR_DETAILS")
+            previous = html
+            # The SAME assigned author corrects this source-owner finding.
+            # Do not invent a PASS or re-search a different source owner.
+            while not review["approved"] or review["findings"]:
+                if not review["findings"]:
+                    fail("KMULTI_SOURCE_OWNER_FINDINGS_MISSING")
+                repaired = ask("AUTOR_WORKER_REPARATUR", {
+                    "original_metadata": item, "reader_question": original["search_intent"],
+                    "current_html": html, "actual_original_source_owner_findings": review["findings"],
+                    "verified_original_publisher_excerpts": proofs,
+                    "required_json": {"html": "vollständig korrigiertes HTML",
+                                      "type_meta": result["type_meta"],
+                                      "original_table_decision": result["original_table_decision"]}})
+                html = repaired.get("html")
+                if not isinstance(html, str) or html == previous or len(html) < 2800:
+                    fail("KMULTI_AUTHOR_SOURCE_REPAIR_NO_TEXT_PROGRESS")
+                if re.search(r"<\s*(script|iframe|form|object|embed)\b|javascript:", html, re.I):
+                    fail("KMULTI_AUTHOR_SOURCE_REPAIR_UNSAFE_HTML")
+                if repaired.get("type_meta") != result["type_meta"] or repaired.get(
+                        "original_table_decision") != result["original_table_decision"]:
+                    fail("KMULTI_AUTHOR_SOURCE_REPAIR_NEW_TYPE_DECISION")
+                previous = html
+                review = ask("QUELLENFREIGABE_WORKER", {
+                    "original_metadata": item, "current_article_html": html,
+                    "verified_original_publisher_excerpts": proofs,
+                    "required_json": {"approved": True, "findings": []},
+                    "rules": "Prüfe alle Fakten erneut; nur echte Quellenbelege als PASS."})
+                if type(review.get("approved")) is not bool or not isinstance(review.get("findings"), list):
+                    fail("KMULTI_SEMANTIC_OWNER_REVIEW_INVALID")
         current_paragraphs = len(re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", html, re.I | re.S))
         if current_paragraphs < 5:
             fail("KMULTI_AUTHOR_PARAGRAPHS_MISSING")
