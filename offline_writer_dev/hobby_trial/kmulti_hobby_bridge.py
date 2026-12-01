@@ -602,12 +602,24 @@ def _hobby_title_matches_keyword_intent(title, target_keyword, article_type, sto
             # E.g. "KM1 Modelle" is the frozen WP title for "km1 modellbau".
             return True
         forms = {word}
-        if len(word) >= 4:
+        # Only the existing ORIGINAL title/keyword owner evaluates German
+        # plurals and closed compounds; WordPress metadata remains immutable.
+        if len(word) >= 3:
             forms.add(word + 's')
+        if len(word) >= 4:
+            forms.add(word + 'n')
         if word.endswith('satz'):
             forms.update({word[:-4] + 'sätze', word[:-4] + 'sätzen'})
         for title_word in in_title:
-            if title_word in forms:
+            if title_word in forms or (
+                    len(word) >= 5 and any(
+                        title_word.endswith(form) for form in forms)):
+                return True
+            # German closed compounds can join directly without -n/-s,
+            # e.g. Airbrushpistolen or Airbrushfarben. The OTHER meaningful
+            # original keyword terms still must match in this one owner.
+            if (len(word) >= 5 and title_word.startswith(word)
+                    and len(title_word) - len(word) >= 4):
                 return True
             # Standard German linking -n/-s for compound first elements,
             # or the complete word as a compound's final element.
