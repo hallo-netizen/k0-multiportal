@@ -183,14 +183,29 @@ class RealKMultiEndToEndRegression(unittest.TestCase):
         original=json.loads(self.negative.read_text(encoding="utf-8"))
         self.assertEqual(job["source_batch_sha256"],batch)
         self.assertEqual(job["portal_id"],"hobby_depot")
-        self.assertEqual(job["item_count"],len(job["items"]))
-        self.assertEqual(len(job["items"]),len(original["k0_intake"]["items"]))
-        self.assertEqual([x["original_five_fields"] for x in job["items"]],
+        # The SAME original author job can legitimately advance from initial
+        # handoff to a real QA-generated correction task. Never require old
+        # queue fields after the original owner has returned a repair order.
+        if job["contract"]=="KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1":
+            rows=job["items"]
+            self.assertEqual(job["item_count"],len(rows))
+            self.assertTrue(all(x["manuscript_ready"] is False for x in rows))
+        else:
+            self.assertEqual(job["contract"],"KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1")
+            self.assertEqual(job["owner"],"KMULTI_HOBBY_AUTHOR")
+            self.assertEqual(job["status"],"WAITING_ORIGINAL_CHAT_AUTHOR_REVISION")
+            self.assertIs(job["quality_approved"],False)
+            self.assertTrue(job["actual_qa_owner_failure_groups"])
+            rows=job["current_original_wordpress_articles"]
+            self.assertEqual(job["original_article_ids"],
+                             [x["article_id"] for x in rows])
+            self.assertTrue(all(x["current_html_sha256"] for x in rows))
+        self.assertEqual(len(rows),len(original["k0_intake"]["items"]))
+        self.assertEqual([x["original_five_fields"] for x in rows],
                          original["k0_intake"]["items"])
-        self.assertEqual([x["article_id"] for x in job["items"]],
+        self.assertEqual([x["article_id"] for x in rows],
                          [x["article_id"] for x in original["word_press_order_receipt"]["items"]])
         self.assertIs(job["publish_allowed"],False)
-        self.assertTrue(all(x["manuscript_ready"] is False for x in job["items"]))
         print("ORIGINAL_KMULTI_TEN_ORIGINAL_AUTHOR_JOBS_PERSISTED_PASS")
 
     def test_original_all_owner_file_triggers_reenter_one_existing_workflow(self):
