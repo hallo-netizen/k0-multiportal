@@ -1186,3 +1186,5 @@ jobs:
     uses: ./.github/workflows/kmulti-full-chain-simulation.yml
     with:
       current_upload: ${{ needs.validate-original-wordpress-file.outputs.current_upload }}
+    secrets:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
