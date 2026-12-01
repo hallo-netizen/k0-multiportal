@@ -10,6 +10,9 @@ import os
 from pathlib import Path
 import re
 import sys
+import subprocess
+import time
+import textwrap
 import urllib.error
 import urllib.request
 
@@ -332,15 +335,83 @@ def repair_original_hobby(path, *, ask=ask_worker):
             "wordpress_import_created": False}
 
 
+
+def native_original_hobby_script():
+    """Extract EXACT unchanged shell from the already existing original action."""
+    content = Path(".github/workflows/kmulti-portal-auto-intake.yml").read_text(encoding="utf-8")
+    marker = "      - name: Connect the EXISTING Hobby research owner and drafted articles for this exact WP batch\n"
+    if content.count(marker) != 1:
+        fail("KMULTI_ORIGINAL_HOBBY_STEP_NOT_FOUND")
+    body = content.split(marker, 1)[1]
+    if body.count("        run: |\n") < 1:
+        fail("KMULTI_ORIGINAL_HOBBY_SHELL_NOT_FOUND")
+    body = body.split("        run: |\n", 1)[1]
+    lines = []
+    for line in body.splitlines():
+        if line.startswith("      - uses:") or line.startswith("      - name:"):
+            break
+        if line.strip() and not line.startswith("          "):
+            fail("KMULTI_ORIGINAL_SHELL_INDENT_DRIFT")
+        lines.append(line[10:] if line else "")
+    script = "\n".join(lines) + "\n"
+    if not script.startswith("set -euo pipefail\n") or len(script) < 15000:
+        fail("KMULTI_ORIGINAL_HOBBY_SHELL_TRUNCATED")
+    return script
+
+
+def resume_original_job(path, *, replay=None, repair=repair_original_hobby):
+    """Same original workflow, actual original owner feedback, no second QA."""
+    batch, rows = identity(get_json(path))
+    original = replay if replay is not None else native_original_hobby_script()
+    deadline = time.monotonic() + 560
+    previous_repair = None
+    while not Path("KMULTI_WORDPRESS_IMPORT.json").is_file():
+        if time.monotonic() > deadline:
+            fail("KMULTI_ORIGINAL_OWNER_EXECUTION_DEADLINE_REACHED")
+        repair_path = Path("kmulti_author_repairs") / (batch + ".json")
+        if not repair_path.is_file():
+            fail("KMULTI_ORIGINAL_OWNER_NOT_EXECUTED_NO_REPAIR_RECEIPT")
+        findings = get_json(repair_path).get("actual_qa_owner_failure_groups")
+        if not findings:
+            fail("KMULTI_REPAIR_NO_REAL_QA_FINDINGS")
+        # No unbounded paid API churn when the very same owner error repeats.
+        fingerprints = sorted(str((g.get("original_rule_owner"),
+            tuple(str(f.get("rule_id")) for f in g.get("findings", []))))
+            for g in findings)
+        if fingerprints == previous_repair:
+            fail("KMULTI_REPAIR_NO_QA_FINDING_PROGRESS")
+        previous_repair = fingerprints
+        response = repair(path)
+        if response.get("articles_repaired", 0) < 1:
+            fail("KMULTI_REPAIR_ACTUAL_OWNER_DID_NOT_CORRECT")
+        if replay is None:
+            result = subprocess.run(
+                ["bash", "-euo", "pipefail", "-c", original],
+                env=dict(os.environ, CURRENT_UPLOAD=str(path)), check=False)
+            if result.returncode:
+                fail("KMULTI_ORIGINAL_OWNER_RECHECK_FAILED")
+        else:
+            replay()
+    output = get_json("KMULTI_WORDPRESS_IMPORT.json")
+    if output.get("publish_allowed") is not False:
+        fail("KMULTI_ORIGINAL_OUTPUT_PUBLISH_FLAG_INVALID")
+    return {"status": "EXISTING_ORIGINAL_KMULTI_FINAL_OWNER_COMPLETED",
+            "source_batch_sha256": batch, "article_count": len(rows),
+            "wordpress_import_created": True}
+
+
 def main():
     if len(sys.argv) not in (2, 3):
-        fail("USAGE: python kmulti_chat_executor.py [--repair] ORIGINAL_WORDPRESS_FILE")
+        fail("USAGE: python kmulti_chat_executor.py [--repair|--resume] ORIGINAL_WORDPRESS_FILE")
     if not os.environ.get("OPENAI_API_KEY", "").strip():
         fail("KMULTI_AI_EXECUTOR_CREDENTIAL_MISSING_NO_COST")
     if len(sys.argv) == 3:
-        if sys.argv[1] != "--repair":
+        if sys.argv[1] == "--repair":
+            receipt = repair_original_hobby(sys.argv[2])
+        elif sys.argv[1] == "--resume":
+            receipt = resume_original_job(sys.argv[2])
+        else:
             fail("KMULTI_EXECUTOR_UNKNOWN_MODE")
-        receipt = repair_original_hobby(sys.argv[2])
     else:
         receipt = run(sys.argv[1])
     print(json.dumps(receipt, ensure_ascii=False))
