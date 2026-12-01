@@ -586,7 +586,9 @@ def run_hab_research(path, *, ask=ask_worker):
                  "evidence_text": "Wörtliches belegendes Zitat aus der Originalseite"}]},
             "rules": (
                 "Finde mindestens drei unterschiedliche, exakt zitierte Fakten "
-                "je Leserfrage. Verwende nur öffentlich zugängliche Originalquellen: "
+                "je Leserfrage. Jedes wörtliche Quellenzitat muss höchstens "
+                "15 Wörter umfassen und exakt im Original stehen. "
+                "Verwende nur öffentlich zugängliche Originalquellen: "
                 "amtliche Stellen, Originalhersteller, einschlägige Verbände "
                 "oder Wikipedia-Fachartikel. Keine Blogs, Händler oder Portalseiten. "
                 "Wähle mindestens zwei passende unabhängige Quellen pro Themenpaket. "
@@ -669,9 +671,11 @@ def run_hab_author(path, *, ask=ask_worker):
             "original_hab_article_rules": rules,
             "original_source_owner_verified_facts": publisher_traces,
             "only_original_wordpress_category_slugs_in_this_batch": available_category_slugs,
+            "original_type_metadata_schema": rules.get("type_meta_schema"),
             "required_json": {
                 "html": "Vollständiger HTML-Artikel mit Tabellen, Quellenspannen und Links",
-                "type_metadata": {"original_typebook_required_fields": rules.get("type_meta_schema")},
+                "type_metadata": {field: "Wert nach Originalregel"
+                                  for field in rules.get("type_meta_schema", {}).get("required", [])},
                 "table_decision": {"choice": "Originalregel-Auswahl", "rationale": "Begründung"}},
             "original_author_limits": (
                 "750 bis 900 Wörter, mindestens 4 H2 und 10 Absätze, genau eine "
