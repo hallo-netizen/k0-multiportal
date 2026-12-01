@@ -215,6 +215,9 @@ jobs:
       - name: Existing Hab author accepts current-batch manuscript, never a fixed example
         if: steps.research_input.outputs.source_ready == 'true' && steps.author_submission.outputs.manuscript_present == 'true'
         id: author_owner
+        env:
+          KMULTI_AI_EXECUTION_ENABLED: ${{ vars.KMULTI_AI_EXECUTION_ENABLED }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -294,6 +297,11 @@ jobs:
           draft_path=root/'KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json'
           draft_path.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           def same_existing_author(current,problem,attempt):
+              # The SAME original author now repairs his own actual finding,
+              # while original preflight remains the single original judge.
+              if os.environ.get('KMULTI_AI_EXECUTION_ENABLED')=='true':
+                  from offline_writer_dev.kmulti_chat_executor import repair_hab_original_author
+                  return repair_hab_original_author(current,problem,attempt,receipt)
               # Referenzsystem-style SAME-author return, no new checker or decision.
               # An explicitly revised original writer draft can be supplied
               # through this existing author handoff; never forge a revision.
@@ -321,6 +329,13 @@ jobs:
               sys.exit(0)
           report=cycle['preflight']
           draft=cycle['repaired_draft']
+          # Persist only a REAL, changed correction from the existing author.
+          # Historical author templates remain untouched.
+          if (os.environ.get('KMULTI_AI_EXECUTION_ENABLED')=='true' and
+                  cycle['repair_attempts']>0 and
+                  templates.get('contract')=='KMULTI_HAB_AUTHOR_DRAFT_V1'):
+              author_file.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n',
+                                     encoding='utf-8')
           draft_path.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           assert report['article_count']==len(package['k0_intake']['items'])
           p=root/'KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json'
@@ -357,6 +372,17 @@ jobs:
             echo "WAITING_FOR_CHAT_AUTHOR_REVISION: kmulti_author_repairs/${SOURCE_HASH}.json" >> "$GITHUB_STEP_SUMMARY"
           else
             test -s KMULTI_HAB_CURRENT_CAMERA_AUTHOR_REAL_PREFLIGHT_NOT_IMPORT.json
+            # Same original author file, same WordPress batch, no fake QA PASS.
+            DRAFT="kmulti_author_drafts/${SOURCE_HASH}.json"
+            if [ -f "$DRAFT" ]; then
+              git add -- "$DRAFT"
+              if ! git diff --cached --quiet; then
+                git config user.name 'kmulti-original-hab-chat-author'
+                git config user.email 'actions@users.noreply.github.com'
+                git commit -m "K-Multi: persist actual original Hab author revision"
+                git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+              fi
+            fi
             echo "author_ready=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-java@v4
