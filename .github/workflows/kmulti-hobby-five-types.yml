@@ -100,8 +100,10 @@ jobs:
                   assert role=="RECHERCHE_WORKER"
                   return {"sources":[{"url":"https://publisher.example",
                      "title":"TEST ONLY","excerpt":"Test excerpt is intentionally not verified and must not release an article."}]}
+              if role=="QUELLENFREIGABE_WORKER":
+                  return {"approved":True,"findings":[]}
               assert role=="AUTOR_WORKER"
-              return {"html":"<article><p>"+"test text "*350+"</p></article>",
+              return {"html":"<article>"+("<p>"+"test text "*50+"</p>")*7+"</article>",
                       "type_meta":{"decision_goal":"TEST","decision_criteria":["TEST"]},
                       "original_table_decision":{"decision":"OMIT_NO_ADDED_VALUE",
                            "exception_code":"NUANCE_LOSS","rationale":"TEST ONLY"}}
@@ -109,7 +111,10 @@ jobs:
           with tempfile.TemporaryDirectory() as temp:
               try:
                   os.chdir(temp)
-                  result=run(original,ask=fake)
+                  result=run(original,ask=fake,verify=lambda source:{
+                      "status":"EXCERPTS_MATCHED_SEMANTIC_RESEARCH_APPROVAL_OPEN",
+                      "verified_from_live_publisher":False,
+                      "MOCK_TEST_ONLY":True})
                   assert result["wordpress_import_created"] is False
                   draft=get_json(Path("kmulti_author_drafts")/(batch+".json"))
                   evidence=get_json(Path("kmulti_research_owner_work")/(batch+".json"))
