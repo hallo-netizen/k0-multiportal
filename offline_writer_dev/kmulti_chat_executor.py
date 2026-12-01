@@ -360,38 +360,72 @@ def native_original_hobby_script():
 
 
 def resume_original_job(path, *, replay=None, repair=repair_original_hobby):
-    """Same original workflow, actual original owner feedback, no second QA."""
+    """Continue SAME original owner step; distinguish real internal edits and chat repairs.
+
+    Existing GitHub source/LT/QA decides what to repair; only the assigned owner
+    edits the manuscript. A repeating unchanged state is a genuine blocker.
+    """
     batch, rows = identity(get_json(path))
-    original = replay if replay is not None else native_original_hobby_script()
+    original = native_original_hobby_script() if replay is None else None
     deadline = time.monotonic() + 560
-    previous_repair = None
+    def state_hashes():
+        names = [
+            Path("kmulti_author_drafts") / (batch + ".json"),
+            Path("kmulti_source_semantic_reviews") / (batch + ".json"),
+            Path("kmulti_author_repairs") / (batch + ".json"),
+            Path("kmulti_qa_evidence") / (batch + ".json"),
+            Path("KMULTI_HOBBY_LIVE_STATUS.json"),
+        ]
+        return tuple(
+            hashlib.sha256(name.read_bytes()).hexdigest() if name.is_file() else "ABSENT"
+            for name in names)
+    def original_again():
+        if replay is not None:
+            replay()
+            return
+        result = subprocess.run(
+            ["bash", "-euo", "pipefail", "-c", original],
+            env=dict(os.environ, CURRENT_UPLOAD=str(path)), check=False)
+        if result.returncode:
+            fail("KMULTI_ORIGINAL_OWNER_RECHECK_FAILED")
+    visited = set()
     while not Path("KMULTI_WORDPRESS_IMPORT.json").is_file():
         if time.monotonic() > deadline:
             fail("KMULTI_ORIGINAL_OWNER_EXECUTION_DEADLINE_REACHED")
-        repair_path = Path("kmulti_author_repairs") / (batch + ".json")
-        if not repair_path.is_file():
-            fail("KMULTI_ORIGINAL_OWNER_NOT_EXECUTED_NO_REPAIR_RECEIPT")
-        findings = get_json(repair_path).get("actual_qa_owner_failure_groups")
-        if not findings:
-            fail("KMULTI_REPAIR_NO_REAL_QA_FINDINGS")
-        # No unbounded paid API churn when the very same owner error repeats.
-        fingerprints = sorted(str((g.get("original_rule_owner"),
-            tuple(str(f.get("rule_id")) for f in g.get("findings", []))))
-            for g in findings)
-        if fingerprints == previous_repair:
-            fail("KMULTI_REPAIR_NO_QA_FINDING_PROGRESS")
-        previous_repair = fingerprints
-        response = repair(path)
-        if response.get("articles_repaired", 0) < 1:
-            fail("KMULTI_REPAIR_ACTUAL_OWNER_DID_NOT_CORRECT")
-        if replay is None:
-            result = subprocess.run(
-                ["bash", "-euo", "pipefail", "-c", original],
-                env=dict(os.environ, CURRENT_UPLOAD=str(path)), check=False)
-            if result.returncode:
-                fail("KMULTI_ORIGINAL_OWNER_RECHECK_FAILED")
+        state = state_hashes()
+        if state in visited:
+            fail("KMULTI_ORIGINAL_WORKER_NO_PROGRESS")
+        visited.add(state)
+        report_path = Path("KMULTI_HOBBY_LIVE_STATUS.json")
+        status = get_json(report_path) if report_path.is_file() else {}
+        stage = status.get("status", "")
+        mechanical = bool(
+            status.get("original_author_repair_executed")
+            or status.get("original_author_changed_html_requires_real_lt68_recheck")
+            or stage in (
+                "LIVE_HOBBY_ORIGINAL_WORDPRESS_LINK_AUTHOR_REPAIR_COMPLETED",
+                "LIVE_HOBBY_EXISTING_AUTHOR_REPAIR_EXECUTED_LT68_PASS",
+                "LIVE_HOBBY_EXISTING_AUTHOR_ACTUAL_QA_REPAIR_EXECUTED",
+            ))
+        if mechanical:
+            # The original owner already changed HTML and returned; its
+            # actual LT/source/QA must run again BEFORE requesting another AI edit.
+            original_again()
         else:
-            replay()
+            task = Path("kmulti_author_repairs") / (batch + ".json")
+            if not task.is_file():
+                fail("KMULTI_ORIGINAL_OWNER_NOT_EXECUTED_NO_REPAIR_RECEIPT")
+            findings = get_json(task).get("actual_qa_owner_failure_groups")
+            if not findings:
+                fail("KMULTI_REPAIR_NO_REAL_QA_FINDINGS")
+            response = repair(path)
+            if response.get("articles_repaired", 0) < 1:
+                fail("KMULTI_REPAIR_ACTUAL_OWNER_DID_NOT_CORRECT")
+            if state_hashes() == state:
+                fail("KMULTI_REPAIR_RETURNED_NO_REAL_EDIT")
+            original_again()
+        if not Path("KMULTI_WORDPRESS_IMPORT.json").is_file() and state_hashes() == state:
+            fail("KMULTI_ORIGINAL_WORKER_NO_PROGRESS")
     output = get_json("KMULTI_WORDPRESS_IMPORT.json")
     if output.get("publish_allowed") is not False:
         fail("KMULTI_ORIGINAL_OUTPUT_PUBLISH_FLAG_INVALID")
