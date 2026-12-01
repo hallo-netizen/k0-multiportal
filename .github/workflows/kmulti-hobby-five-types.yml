@@ -128,6 +128,40 @@ jobs:
                   assert run(original,ask=fake)["status"]=="ORIGINAL_EXISTING_AUTHOR_REUSED"
               finally:
                   os.chdir(here)
+          from offline_writer_dev.kmulti_chat_executor import native_original_hobby_script, resume_original_job, Blocked
+          original_shell=native_original_hobby_script()
+          assert "run_existing_hobby_quality_owner" in original_shell
+          assert "KMULTI_WORDPRESS_IMPORT.json" in original_shell
+          with tempfile.TemporaryDirectory() as testdir:
+              try:
+                  os.chdir(testdir)
+                  folder=Path("kmulti_author_repairs")
+                  folder.mkdir()
+                  (folder/(batch+".json")).write_text(json.dumps({
+                      "actual_qa_owner_failure_groups":[{"original_rule_owner":"structural_checker",
+                          "findings":[{"article_id":rows[0][1]["article_id"],"rule_id":"test.only"}]}]}),
+                       encoding="utf-8")
+                  counter=[0]
+                  def replay_mock():
+                      counter[0]+=1
+                      Path("KMULTI_WORDPRESS_IMPORT.json").write_text(json.dumps({
+                          "publish_allowed":False,"test_only":True}),encoding="utf-8")
+                  accepted=resume_original_job(original,replay=replay_mock,
+                     repair=lambda _:{"articles_repaired":1})
+                  assert accepted["wordpress_import_created"] is True
+                  assert counter[0]==1
+                  Path("KMULTI_WORDPRESS_IMPORT.json").unlink()
+                  try:
+                      resume_original_job(original,replay=lambda:None,
+                          repair=lambda _:{"articles_repaired":1})
+                  except Blocked as error:
+                      assert str(error)=="KMULTI_REPAIR_NO_QA_FINDING_PROGRESS"
+                  else:
+                      raise AssertionError("MISSING_QA_PROGRESS_MUST_NOT_LOOP")
+              finally:
+                  os.chdir(here)
+          print("KMULTI_EXECUTOR_ORIGINAL_SHELL_REENTRY_MOCK_ONLY_PASS")
+          print("KMULTI_EXECUTOR_NO_INFINITE_REPAIR_MOCK_ONLY_PASS")
           print("KMULTI_EXECUTOR_WIRING_MOCK_TEST_ONLY_PASS")
           print("KMULTI_EXECUTOR_NO_CREDENTIAL_NO_MODEL_CALL_PASS")
           print("KMULTI_EXECUTOR_NO_QA_RELEASE_ON_UNVERIFIED_RESEARCH_PASS")
