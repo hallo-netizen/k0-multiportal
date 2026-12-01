@@ -148,6 +148,61 @@ jobs:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
         run: |
           set -euo pipefail
+          # ORIGINAL final owner: when the CURRENT original QA owner has
+          # already completed all PRE-WordPress rules for this exact batch,
+          # consume those unchanged receipts ONCE. Do not re-research, rerun
+          # LanguageTool or independently repeat its 121 quality decisions.
+          CURRENT_HOBBY_BATCH=$(python - <<'PYBATCH'
+          import json,os
+          from pathlib import Path
+          item=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          print(item['k0_intake']['batch_sha256'])
+          PYBATCH
+          )
+          EXISTING_QA="kmulti_qa_evidence/${CURRENT_HOBBY_BATCH}.json"
+          EXISTING_AUTHOR="kmulti_author_drafts/${CURRENT_HOBBY_BATCH}.json"
+          EXISTING_BOOKS="kmulti_approved_rulebooks/${CURRENT_HOBBY_BATCH}.json"
+          if [ -s "$EXISTING_QA" ] && [ -s "$EXISTING_AUTHOR" ] && [ -s "$EXISTING_BOOKS" ] && python - <<'PYREADY'
+          import json,os
+          from pathlib import Path
+          batch=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))['k0_intake']['batch_sha256']
+          qa=json.loads((Path('kmulti_qa_evidence')/(batch+'.json')).read_text(encoding='utf-8'))
+          assert qa.get('contract')=='KMULTI_HOBBY_FULL_QA_EVIDENCE_V1'
+          assert qa.get('source_batch_sha256')==batch
+          assert qa.get('status')=='ORIGINAL_KMULTI_PRE_WORDPRESS_QA_APPROVED'
+          assert qa.get('all_107_pre_wordpress_hard_pass') is True
+          assert qa.get('seven_original_post_wordpress_hard_deferred') is True
+          assert qa.get('publish_allowed') is False
+          assert len(qa.get('items') or [])==qa['real_article_count']
+          assert all(a.get('rules',{}).get('status')=='READY_FOR_WORDPRESS_DRAFT_VERIFY'
+                     for a in qa['items'])
+          PYREADY
+          then
+            # This is the EXISTING original final WordPress output owner, NOT
+            # a new quality checker or new WordPress writing path.
+            python - <<'PYFINAL'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,'offline_writer_dev/hobby_trial')
+          from kmulti_safe_delivery import finalize_from_current_file
+          source=Path(os.environ['CURRENT_UPLOAD'])
+          batch=json.loads(source.read_text(encoding='utf-8'))['k0_intake']['batch_sha256']
+          proof=finalize_from_current_file(
+              source,
+              Path('kmulti_author_drafts')/(batch+'.json'),
+              Path('kmulti_qa_evidence')/(batch+'.json'),
+              Path('kmulti_approved_rulebooks')/(batch+'.json'),
+              Path('kmulti_qa_certificates')/(batch+'.json'),
+              Path('KMULTI_WORDPRESS_IMPORT.json'))
+          if proof.get('article_count')<1 or not Path('KMULTI_WORDPRESS_IMPORT.json').is_file():
+              raise SystemExit('KMULTI_ORIGINAL_FINAL_OWNER_NO_FILE')
+          print(json.dumps(proof,ensure_ascii=False))
+          PYFINAL
+            echo "current_hobby_batch=$CURRENT_HOBBY_BATCH" >> "$GITHUB_OUTPUT"
+            echo "release_ready=true" >> "$GITHUB_OUTPUT"
+            echo 'PRE-WORDPRESS QA from original owner reused unchanged; only the already existing final WordPress owner executed. Post-import original checks remain expressly OPEN.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           # Reuse the existing REAL LanguageTool result only for the exact
           # unchanged original WordPress batch AND byte-identical manuscripts.
           # Any difference falls back to the unchanged actual LT68 owner.
