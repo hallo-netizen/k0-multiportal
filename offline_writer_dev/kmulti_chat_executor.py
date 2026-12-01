@@ -715,6 +715,57 @@ def run_hab_author(path, *, ask=ask_worker):
             "batch": batch, "article_count": len(articles),
             "wordpress_import_created": False}
 
+
+def repair_hab_original_author(draft, problem, attempt, source_receipt, *, ask=ask_worker):
+    """Actual correction by SAME original HAB article author, not another checker."""
+    if (draft.get("contract") != "KMULTI_HAB_AUTHOR_DRAFT_V1"
+            or draft.get("source_batch_sha256") != source_receipt.get("source_batch_sha256")
+            or draft.get("publish_allowed") is not False):
+        fail("KMULTI_HAB_REPAIR_ORIGINAL_IDENTITY_INVALID")
+    reason = str(problem)
+    # The original preflight identifies the exact failing article by its index.
+    found = re.search(r":(\d+)(?::[^:]*)?$", reason)
+    if found is None:
+        fail("KMULTI_HAB_REPAIR_ORIGINAL_AUTHOR_TARGET_UNCLEAR")
+    position = int(found.group(1))
+    if position < 0 or position >= len(draft.get("articles", [])):
+        fail("KMULTI_HAB_REPAIR_ORIGINAL_AUTHOR_POSITION_INVALID")
+    old = draft["articles"][position]
+    source = source_receipt["items"][position]
+    if old["article_id"] != source["article_id"]:
+        fail("KMULTI_HAB_REPAIR_ORIGINAL_FACT_OWNER_MISMATCH")
+    corrected = ask("AUTOR_WORKER_REPARATUR", {
+        "same_original_article_id": old["article_id"],
+        "immutable_original_five_fields": old["original_five_fields"],
+        "current_html": old["html"],
+        "current_type_metadata": old["type_metadata"],
+        "original_table_decision": old["table_decision"],
+        "existing_verified_source_fact_rows": source["fact_rows"],
+        "specific_original_author_finding": reason,
+        "attempt_within_original_author_preflight": attempt,
+        "required_json": {
+            "html": "vollständig korrigiertes HTML",
+            "type_metadata": "unveränderte oder korrigierte Original-Typmetadaten",
+            "table_decision": "bestehende oder reparierte Entscheidung des Originalautors",
+        },
+        "rules": "Korrigiere AUSSCHLIESSLICH diesen originalen Artikel, "
+                 "nicht die anderen. Quelle, Keyword, Kategorie, Typ und "
+                 "Artikelkennung unverändert. Keine Freigabe erfinden."})
+    body = corrected.get("html")
+    if (not isinstance(body, str) or body == old["html"] or len(body) < 2800
+            or re.search(r"<\s*(script|iframe|form|object|embed)\b|javascript:", body, re.I)):
+        fail("KMULTI_HAB_ORIGINAL_AUTHOR_REPAIR_NO_VALID_EDIT")
+    if not isinstance(corrected.get("type_metadata"), dict) or not isinstance(corrected.get("table_decision"), dict):
+        fail("KMULTI_HAB_ORIGINAL_AUTHOR_REPAIR_TYPE_SCHEMA_MISSING")
+    revised = json.loads(json.dumps(draft))
+    revised_row = revised["articles"][position]
+    revised_row["html"] = body
+    revised_row["type_metadata"] = corrected["type_metadata"]
+    revised_row["table_decision"] = corrected["table_decision"]
+    return revised
+
+
+
 def main():
     if len(sys.argv) not in (2, 3):
         fail("USAGE: python kmulti_chat_executor.py [--repair|--resume|--hab-research|--hab-author] ORIGINAL_WORDPRESS_FILE")
