@@ -75,6 +75,58 @@ jobs:
             'wordpress_import_created':False
           },ensure_ascii=False))
           PY
+      - name: Test the single NEW execution adapter without network, model usage or QA shortcuts
+        run: |
+          set -euo pipefail
+          python -m py_compile offline_writer_dev/kmulti_chat_executor.py
+          python - <<'PY'
+          import json,os,tempfile
+          from pathlib import Path
+          from offline_writer_dev.kmulti_chat_executor import (
+              get_json, identity, run, ask_worker, Blocked)
+          original=Path("kmulti_inbox/20261201-hobbydepot-user-original-7-airbrush-153740.json").resolve()
+          package=get_json(original)
+          batch, rows=identity(package)
+          assert len(rows)==7
+          os.environ.pop("OPENAI_API_KEY",None)
+          try:
+              ask_worker("RESEARCH",{"test_only":True})
+          except Blocked as exc:
+              assert str(exc)=="KMULTI_AI_EXECUTOR_NEEDS_ONE_TIME_API_CREDENTIAL"
+          else:
+              raise AssertionError("MISSING_API_CREDENTIAL_MUST_NOT_MAKE_INFERENCE")
+          def fake(role, payload, web=False):
+              if web:
+                  assert role=="RECHERCHE_WORKER"
+                  return {"sources":[{"url":"https://publisher.example",
+                     "title":"TEST ONLY","excerpt":"Test excerpt is intentionally not verified and must not release an article."}]}
+              assert role=="AUTOR_WORKER"
+              return {"html":"<article><p>"+"test text "*350+"</p></article>",
+                      "type_meta":{"decision_goal":"TEST","decision_criteria":["TEST"]},
+                      "original_table_decision":{"decision":"OMIT_NO_ADDED_VALUE",
+                           "exception_code":"NUANCE_LOSS","rationale":"TEST ONLY"}}
+          here=os.getcwd()
+          with tempfile.TemporaryDirectory() as temp:
+              try:
+                  os.chdir(temp)
+                  result=run(original,ask=fake)
+                  assert result["wordpress_import_created"] is False
+                  draft=get_json(Path("kmulti_author_drafts")/(batch+".json"))
+                  evidence=get_json(Path("kmulti_research_owner_work")/(batch+".json"))
+                  assert draft["publish_allowed"] is False
+                  assert evidence["quality_approved"] is False
+                  assert len(draft["articles"])==len(rows)==7
+                  for (meta,original_order),article in zip(rows,draft["articles"]):
+                      assert article["article_id"]==original_order["article_id"]
+                      assert article["original_five_fields"]==meta
+                  assert not Path("KMULTI_WORDPRESS_IMPORT.json").exists()
+                  assert run(original,ask=fake)["status"]=="ORIGINAL_EXISTING_AUTHOR_REUSED"
+              finally:
+                  os.chdir(here)
+          print("KMULTI_EXECUTOR_WIRING_MOCK_TEST_ONLY_PASS")
+          print("KMULTI_EXECUTOR_NO_CREDENTIAL_NO_MODEL_CALL_PASS")
+          print("KMULTI_EXECUTOR_NO_QA_RELEASE_ON_UNVERIFIED_RESEARCH_PASS")
+          PY
       - name: ORIGINAL K-Multi full-output positive, 16 negative and every owner handoff tests
         run: python -m unittest -v offline_writer_dev.hobby_trial.test_kmulti_no_stop_integration
       - name: Run original K-Multi entry regression tests
