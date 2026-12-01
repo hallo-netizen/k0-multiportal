@@ -122,6 +122,41 @@ def verify_original_excerpt(source):
 
 
 
+def original_hobby_author_guidance(package):
+    """Feed the SAME approved author rules to their own worker, not a second checker."""
+    rule_values = get_json("offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json")
+    registry = get_json("offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json")
+    portal = next((p for p in registry["portals"] if p["id"] == "hobby_depot"), None)
+    if portal is None:
+        fail("KMULTI_ORIGINAL_HOBBY_RULE_BINDINGS_MISSING")
+    slugs = sorted({item["category"] for item in package["k0_intake"]["items"]})
+    typebooks = {}
+    for typ in {item["article_type"] for item in package["k0_intake"]["items"]}:
+        book_id = portal["article_type_bindings"].get(typ)
+        if not book_id:
+            fail("KMULTI_ORIGINAL_ARTICLE_TYPE_UNBOUND")
+        original_book = get_json(
+            "offline_rules/portal_bindings/hobby_depot/regelbuecher/" + book_id + ".json")
+        if (original_book.get("hobby_rulebook_id") != book_id or
+                original_book.get("wordpress_article_type") != typ):
+            fail("KMULTI_ORIGINAL_AUTHOR_TYPEBOOK_MISMATCH")
+        typebooks[typ] = {
+            "intent": original_book.get("intent"),
+            "article_structure": original_book.get("article_structure"),
+            "additional_type_rules": original_book.get("additional_type_rules"),
+        }
+    return {
+        "original_hobby_general_text_rules": rule_values,
+        "original_typebook_author_guidance": typebooks,
+        "only_existing_original_wordpress_category_slugs": slugs,
+        "source_trace_requirements": (
+            "Jeder belegte Fakt erhält exakt EINE passende ppm-source-trace-Spanne "
+            "mit den vom Recherchebesitzer gelieferten unveränderten Daten. "
+            "Der ursprüngliche Quellenbesitzer prüft die Bedeutung. "
+            "Keine fiktiven Nachweise oder neuen Quellen."),
+    }
+
+
 def verify_original_source_group(url, source_rows):
     """ONE existing source-owner policy decision and page retrieval per URL."""
     sys.path.insert(0, str(Path(__file__).resolve().parent / "portal_auto"))
@@ -142,6 +177,8 @@ def run(path, *, ask=ask_worker, verify=None):
     batch, rows = identity(package)
     if package["word_press_order_receipt"].get("site_host") != "www.hobby-depot.de":
         fail("KMULTI_HOBBY_OWNER_WRONG_PORTAL")
+    # Read author rules ONCE; no parallel QA or extra editorial owner.
+    original_guidance = original_hobby_author_guidance(package)
     draft_path = Path("kmulti_author_drafts") / (batch + ".json")
     if draft_path.exists():
         existing = get_json(draft_path)
@@ -208,6 +245,7 @@ def run(path, *, ask=ask_worker, verify=None):
                      {"original_metadata": item, "reader_question": original["search_intent"],
                       "researcher_source_quotes": proofs,
                       "source_contract": "KMULTI_HOBBY_AUTHOR_DRAFT_V1",
+                      "original_author_rulebook": original_guidance,
                       "required_json": {"html": "Vollständiger deutscher HTML-Artikel",
                                         "type_meta": {"decision_goal": "Ziel", "decision_criteria": ["Kriterium"]},
                                         "original_table_decision": {"decision": "OMIT_NO_ADDED_VALUE",
