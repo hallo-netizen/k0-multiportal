@@ -17,6 +17,32 @@ PUBLIC_AUTHORITIES = frozenset(('bund.de','europa.eu','gov.uk','admin.ch','gouv.
 # Authority verified through ProPK's own official imprint / organisation page.
 HAB_OFFICIAL_POLICE_PUBLISHERS = frozenset(('polizei-beratung.de',))
 
+# Portal-neutral original manufacturer / brand-owner documentation.
+# Identity must be checked once by the existing research owner before a new
+# publisher is registered. Exact hosts only: no arbitrary subdomains, shops
+# operated by third parties, blogs or user forums. Official product statements
+# concern the issuer's own products; independent claims (law, comparative
+# superiority, general safety) need appropriate independent sources.
+# Verified issuer identities (2026-12-01):
+# Apple support.apple.com; Gira gira.de/information/impressum;
+# Axis help.axis.com/en-us and axis.com/contact-us;
+# TCS tcsag.de/rechtliches/impressum; Bosch bosch-smarthome.com/de/de/impressum/;
+# Finex finexhome.com/de-de/pages/uber-uns; Keytronik keytronik.com/de/produkte;
+# Metzler metzler-germany.com/ and edelstahl-tuerklingel.de/metzler-garantieerklaerung.
+OFFICIAL_PRODUCT_PUBLISHER_HOSTS = frozenset((
+    'apple.com', 'www.apple.com', 'support.apple.com',
+    'gira.de', 'www.gira.de', 'katalog.gira.de', 'partner.gira.de',
+    'axis.com', 'www.axis.com', 'help.axis.com',
+    'tcsag.de', 'www.tcsag.de',
+    'bosch-smarthome.com', 'www.bosch-smarthome.com',
+    'finexhome.com', 'www.finexhome.com',
+    'keytronik.com', 'www.keytronik.com',
+    'edelstahl-tuerklingel.de', 'www.edelstahl-tuerklingel.de',
+    'metzlergmbh.ch', 'www.metzlergmbh.ch',
+    'metzlergmbh.de', 'www.metzlergmbh.de',
+))
+
+
 class SourceBlocked(ValueError):
     pass
 
@@ -72,6 +98,12 @@ def approved_source_url(url: str, portal_id: str, *, factual_claim_scope: str | 
         if not any(host_is(host,d) for d in ('dsb.de','dfbv.de','bssb.de')) and factual_claim_scope not in ('OWN_EVENT','OWN_FACILITY','OWN_FIRST_HAND_RULES'):
             raise SourceBlocked('CLUB_SITE_ONLY_FOR_OWN_FIRST_HAND_FACTS')
         kind='VERIFIED_PRIMARY_ASSOCIATION_OR_CLUB_DOMAIN'
+    elif host in OFFICIAL_PRODUCT_PUBLISHER_HOSTS:
+        # Admit the publisher, not the truth of a claim. The existing source
+        # capture and semantic fact owner still have to verify the evidence.
+        if factual_claim_scope not in (None, 'OWN_PRODUCT', 'OWN_DOCUMENTATION', 'OWN_PRODUCT_SPECIFICATION'):
+            raise SourceBlocked('MANUFACTURER_SOURCE_ONLY_FOR_OWN_PRODUCT_FACTS')
+        kind='VERIFIED_OFFICIAL_PRODUCT_PUBLISHER'
     else:
         raise SourceBlocked('SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS')
     return {'status':'URL_POLICY_APPROVED_NOT_FACT_CHECKED','owner':'SHARED_RESEARCH_OWNER',

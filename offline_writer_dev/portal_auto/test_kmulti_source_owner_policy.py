@@ -51,4 +51,45 @@ class SourcePolicy(unittest.TestCase):
     def test_unknown_lda_subdomain_banned(self):
         self.reject('https://evil.lda.bayern.de/de/thema_videoueberwachung.html','SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS','hab_und_bewahr')
 
+    def test_official_product_publishers_are_portal_neutral(self):
+        for portal in ('hab_und_bewahr','hobby_depot','pferdeatelier'):
+            for url in ('https://support.apple.com/de-de/guide/iphone/test',
+                        'https://www.gira.de/produkte/tuersprechanlagen',
+                        'https://help.axis.com/en-us/axis-m1135',
+                        'https://www.tcsag.de/de/rechtliches/impressum/',
+                        'https://www.bosch-smarthome.com/de/de/produkte/kameras/',
+                        'https://keytronik.com/de/produkte/onyx',
+                        'https://finexhome.com/de/products/test',
+                        'https://edelstahl-tuerklingel.de/video-tuersprechanlagen',
+                        'https://metzlergmbh.ch/test'):
+                with self.subTest(portal=portal,url=url):
+                    result=approved_source_url(url,portal)
+                    self.assertEqual(result['source_kind'],'VERIFIED_OFFICIAL_PRODUCT_PUBLISHER')
+                    self.assertEqual(result['status'],'URL_POLICY_APPROVED_NOT_FACT_CHECKED')
+                    self.assertNotIn('facts_checked',result)
+
+    def test_manufacturer_explicit_own_product_scope_allowed(self):
+        result=approved_source_url('https://help.axis.com/en-us/axis-m1135',
+                                   'hab_und_bewahr',factual_claim_scope='OWN_PRODUCT')
+        self.assertEqual(result['source_kind'],'VERIFIED_OFFICIAL_PRODUCT_PUBLISHER')
+
+    def test_manufacturer_cannot_be_authority_for_law_or_comparison(self):
+        for scope in ('LAW','GENERAL_SAFETY','COMPARATIVE_SUPERIORITY'):
+            self.reject('https://www.gira.de/produkte/test',
+                        'MANUFACTURER_SOURCE_ONLY_FOR_OWN_PRODUCT_FACTS',
+                        portal='hab_und_bewahr',scope=scope)
+
+    def test_manufacturer_impersonation_and_community_are_rejected(self):
+        for url in ('https://gira.de.evil.example/test','https://fakegira.de/test',
+                    'https://community.bosch-smarthome.com/test',
+                    'https://unknown.gira.de/test','https://amazon.de/test',
+                    'https://unverified-manufacturer.example/test'):
+            self.reject(url,'SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS',
+                        portal='hab_und_bewahr')
+
+    def test_manufacturer_https_and_credentials_guards_unchanged(self):
+        for url in ('http://www.gira.de/test','https://user:pw@help.axis.com/test'):
+            self.reject(url,'SOURCE_HTTPS_OR_IDENTITY_INVALID',
+                        portal='hab_und_bewahr')
+
 if __name__=='__main__':unittest.main()
