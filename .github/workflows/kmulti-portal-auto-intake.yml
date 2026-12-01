@@ -146,6 +146,7 @@ jobs:
         if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
         env:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
+          CURRENT_SOURCE_BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
           # ORIGINAL final owner: when the CURRENT original QA owner has
@@ -209,7 +210,17 @@ jobs:
           # excerpt matching is NOT a semantic / full-QA approval.
           ORIGINAL_RESEARCH="kmulti_research_requests/${CURRENT_HOBBY_BATCH}.json"
           VERIFIED_RESEARCH="kmulti_research_receipts/${CURRENT_HOBBY_BATCH}.json"
-          if [ -s "$ORIGINAL_RESEARCH" ] && [ ! -e "$VERIFIED_RESEARCH" ]; then
+          # An AUTHOR-only edit must NEVER repeat a blocked publisher request.
+          # The original source owner executes once for its own new/revised
+          # research submission (or on a deliberate manual original-workflow run).
+          # Transport retry and content approval remain separate.
+          if [ -s "$ORIGINAL_RESEARCH" ] && [ ! -e "$VERIFIED_RESEARCH" ] && {
+              [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || {
+                [ -n "$CURRENT_SOURCE_BEFORE" ] &&
+                git diff --name-only "$CURRENT_SOURCE_BEFORE" HEAD -- "$ORIGINAL_RESEARCH" |
+                  grep -Fqx "$ORIGINAL_RESEARCH";
+              }
+            }; then
             python - <<'PY_ORIGINAL_SHARED_SOURCE_OWNER'
           import json,os,sys
           from pathlib import Path
@@ -254,6 +265,9 @@ jobs:
           print("KMULTI_ORIGINAL_SOURCE_OWNER_ACTUAL_EXCERPTS_MATCHED_SINGLE_CAPTURE")
           print("KMULTI_SOURCE_SEMANTIC_EDITORIAL_AND_QA_REMAIN_OPEN")
           PY_ORIGINAL_SHARED_SOURCE_OWNER
+          elif [ -s "$ORIGINAL_RESEARCH" ] && [ ! -e "$VERIFIED_RESEARCH" ]; then
+            echo "KMULTI_ORIGINAL_SOURCE_RESEARCH_WAITING_FOR_SAME_SOURCE_OWNER_REPAIR"
+            echo "No duplicate publisher fetch on author-only changes."
           fi
           # Reuse the existing REAL LanguageTool result only for the exact
           # unchanged original WordPress batch AND byte-identical manuscripts.
