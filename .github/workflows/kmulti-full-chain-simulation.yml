@@ -5,6 +5,9 @@ on:
       current_upload:
         type: string
         required: true
+    secrets:
+      OPENAI_API_KEY:
+        required: false
 permissions:
   contents: write
 jobs:
@@ -20,6 +23,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Execute EXISTING HAB researcher inside the original source handoff
+        if: vars.KMULTI_AI_EXECUTION_ENABLED == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$OPENAI_API_KEY" || { echo "::error::KMULTI_AI_EXECUTOR_CREDENTIAL_NOT_CONFIGURED"; exit 1; }
+          python offline_writer_dev/kmulti_chat_executor.py --hab-research "$CURRENT_UPLOAD"
+          SOURCE_HASH=$(python - <<'PY'
+          import json,os
+          from pathlib import Path
+          print(json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))['k0_intake']['batch_sha256'])
+          PY
+          )
+          REQUEST="kmulti_research_requests/${SOURCE_HASH}.json"
+          if [ -f "$REQUEST" ]; then
+            git add -- "$REQUEST"
+            if ! git diff --cached --quiet; then
+              git config user.name 'kmulti-original-hab-chat-source-owner'
+              git config user.email 'actions@users.noreply.github.com'
+              git commit -m "K-Multi: persist real original Hab AI research work for existing batch"
+              git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+            fi
+          fi
       - name: Existing Hab source owner reads ONLY this WordPress batch's research request
         id: research_input
         run: |
@@ -142,6 +169,30 @@ jobs:
               fi
           fi
           echo "Original author handoff: kmulti_author_jobs/${SOURCE_HASH}.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Execute EXISTING HAB author after one native source capture
+        if: steps.research_input.outputs.source_ready == 'true' && vars.KMULTI_AI_EXECUTION_ENABLED == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$OPENAI_API_KEY" || { echo "::error::KMULTI_AI_EXECUTOR_CREDENTIAL_NOT_CONFIGURED"; exit 1; }
+          python offline_writer_dev/kmulti_chat_executor.py --hab-author "$CURRENT_UPLOAD"
+          SOURCE_HASH=$(python - <<'PY'
+          import json,os
+          from pathlib import Path
+          print(json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))['k0_intake']['batch_sha256'])
+          PY
+          )
+          DRAFT="kmulti_author_drafts/${SOURCE_HASH}.json"
+          if [ -f "$DRAFT" ]; then
+            git add -- "$DRAFT"
+            if ! git diff --cached --quiet; then
+              git config user.name 'kmulti-original-hab-chat-author'
+              git config user.email 'actions@users.noreply.github.com'
+              git commit -m "K-Multi: persist actual existing Hab author draft for original batch"
+              git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+            fi
+          fi
       - name: Resume only when the ChatGPT manuscript for this batch exists
         if: steps.research_input.outputs.source_ready == 'true'
         id: author_submission
