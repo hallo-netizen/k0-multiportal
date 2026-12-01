@@ -153,6 +153,30 @@ jobs:
                       raise AssertionError("MISSING_SOURCE_OWNER_MUST_NEVER_COUNT_AS_REUSED")
               finally:
                   os.chdir(here)
+          # Research-owner publisher capture is ONE per URL, even across
+          # seven independent original articles sharing the same page.
+          import offline_writer_dev.kmulti_chat_executor as executor
+          captured=[]
+          existing_group=executor.verify_original_source_group
+          def grouped_once(url, claims):
+              captured.append((url,len(claims)))
+              return {"status":"EXCERPTS_MATCHED_SEMANTIC_RESEARCH_APPROVAL_OPEN",
+                      "retrieved_original_sha256":"a"*64,
+                      "excerpt_count":len(claims),
+                      "excerpts":[{"position":i,"statement":claim["claim"],
+                                   "evidence_text":claim["excerpt"]} for i,claim in enumerate(claims)]}
+          with tempfile.TemporaryDirectory() as testdir:
+              try:
+                  os.chdir(testdir)
+                  executor.verify_original_source_group=grouped_once
+                  capture_mock=run(original,ask=fake)
+                  assert capture_mock["article_count"]==7
+                  assert len(captured)==1 and captured[0][1]==7
+                  assert captured[0][0]=="https://publisher.example"
+              finally:
+                  executor.verify_original_source_group=existing_group
+                  os.chdir(here)
+          print("KMULTI_ORIGINAL_SINGLE_SOURCE_FETCH_SEVEN_ARTICLES_MOCK_ONLY_PASS")
           from offline_writer_dev.kmulti_chat_executor import native_original_hobby_script, resume_original_job, Blocked
           original_shell=native_original_hobby_script()
           assert "run_existing_hobby_quality_owner" in original_shell
