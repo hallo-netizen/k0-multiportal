@@ -7,11 +7,8 @@ from __future__ import annotations
 
 import copy
 import json
-import os
-import subprocess
 import sys
 import tempfile
-import textwrap
 import unittest
 from pathlib import Path
 
@@ -183,29 +180,14 @@ class RealKMultiEndToEndRegression(unittest.TestCase):
         original=json.loads(self.negative.read_text(encoding="utf-8"))
         self.assertEqual(job["source_batch_sha256"],batch)
         self.assertEqual(job["portal_id"],"hobby_depot")
-        # The SAME original author job can legitimately advance from initial
-        # handoff to a real QA-generated correction task. Never require old
-        # queue fields after the original owner has returned a repair order.
-        if job["contract"]=="KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1":
-            rows=job["items"]
-            self.assertEqual(job["item_count"],len(rows))
-            self.assertTrue(all(x["manuscript_ready"] is False for x in rows))
-        else:
-            self.assertEqual(job["contract"],"KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1")
-            self.assertEqual(job["owner"],"KMULTI_HOBBY_AUTHOR")
-            self.assertEqual(job["status"],"WAITING_ORIGINAL_CHAT_AUTHOR_REVISION")
-            self.assertIs(job["quality_approved"],False)
-            self.assertTrue(job["actual_qa_owner_failure_groups"])
-            rows=job["current_original_wordpress_articles"]
-            self.assertEqual(job["original_article_ids"],
-                             [x["article_id"] for x in rows])
-            self.assertTrue(all(x["current_html_sha256"] for x in rows))
-        self.assertEqual(len(rows),len(original["k0_intake"]["items"]))
-        self.assertEqual([x["original_five_fields"] for x in rows],
+        self.assertEqual(job["item_count"],len(job["items"]))
+        self.assertEqual(len(job["items"]),len(original["k0_intake"]["items"]))
+        self.assertEqual([x["original_five_fields"] for x in job["items"]],
                          original["k0_intake"]["items"])
-        self.assertEqual([x["article_id"] for x in rows],
+        self.assertEqual([x["article_id"] for x in job["items"]],
                          [x["article_id"] for x in original["word_press_order_receipt"]["items"]])
         self.assertIs(job["publish_allowed"],False)
+        self.assertTrue(all(x["manuscript_ready"] is False for x in job["items"]))
         print("ORIGINAL_KMULTI_TEN_ORIGINAL_AUTHOR_JOBS_PERSISTED_PASS")
 
     def test_original_all_owner_file_triggers_reenter_one_existing_workflow(self):
@@ -224,91 +206,6 @@ class RealKMultiEndToEndRegression(unittest.TestCase):
         self.assertIn("finalize_from_current_file",workflow)
         print("ORIGINAL_KMULTI_SAME_WORKFLOW_REENTRY_ALL_REGISTERED_OWNER_FILES_PASS")
 
-
-
-    def test_same_original_workflow_dispatch_selects_only_existing_wordpress_input(self):
-        """Actual original selection source, positive + wrong path negative."""
-        workflow=(ROOT/".github/workflows/kmulti-portal-auto-intake.yml").read_text(
-            encoding="utf-8")
-        runner=workflow.split("python - <<'PY' > /tmp/kmulti-current-file.txt\n",1)[1]
-        runner=textwrap.dedent(runner.split("\n          PY\n",1)[0])
-        env=dict(os.environ,EVENT="workflow_dispatch",BEFORE="",
-                 GITHUB_SHA="0"*40)
-        actual=self.positive.relative_to(ROOT).as_posix()
-        env["RESUME_ORIGINAL"]=actual
-        valid=subprocess.run([sys.executable,"-c",runner],cwd=ROOT,
-                             env=env,capture_output=True,text=True)
-        self.assertEqual(valid.returncode,0,valid.stderr)
-        self.assertEqual(valid.stdout.strip(),actual)
-        for invalid in ("../.github/workflows/kmulti-portal-auto-intake.yml",
-                        "kmulti_inbox/nonexistent-original.json",
-                        "kmulti_author_drafts/not-original.json"):
-            with self.subTest(invalid=invalid):
-                env["RESUME_ORIGINAL"]=invalid
-                rejected=subprocess.run([sys.executable,"-c",runner],cwd=ROOT,
-                                        env=env,capture_output=True,text=True)
-                self.assertNotEqual(rejected.returncode,0)
-                self.assertIn("KMULTI_REENTRY_ORIGINAL_INBOX_PATH_INVALID",
-                              rejected.stderr)
-        env["RESUME_ORIGINAL"]=""
-        idle=subprocess.run([sys.executable,"-c",runner],cwd=ROOT,
-                            env=env,capture_output=True,text=True)
-        self.assertEqual(idle.returncode,0,idle.stderr)
-        self.assertEqual(idle.stdout.strip(),"")
-        print("ORIGINAL_KMULTI_REENTRY_EXISTING_WP_VALID_AND_INVALID_INPUTS_PASS")
-
-    def test_internal_author_repair_auto_resumes_only_on_real_change_and_is_bounded(self):
-        """Run actual original workflow reentry shell; stub ONLY external gh/git."""
-        workflow=(ROOT/".github/workflows/kmulti-portal-auto-intake.yml").read_text(
-            encoding="utf-8")
-        runner=workflow.split(
-            "          AFTER_AUTHOR_BLOB=$(git rev-parse ",1)[1]
-        runner="AFTER_AUTHOR_BLOB=$(git rev-parse "+runner.split(
-            "\n      - uses: actions/upload-artifact@v4",1)[0]
-        runner=textwrap.dedent(runner)
-        with tempfile.TemporaryDirectory() as d:
-            folder=Path(d)
-            git=folder/"git"
-            gh=folder/"gh"
-            git.write_text("#!/bin/sh\nprintf '%s\\n' \"$GIT_AFTER_SHA\"\n",
-                           encoding="utf-8")
-            gh.write_text("#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$DISPATCH_LOG\"\n",
-                          encoding="utf-8")
-            git.chmod(0o700)
-            gh.chmod(0o700)
-            log=folder/"dispatch.log"
-            env=dict(os.environ,PATH=str(folder)+os.pathsep+os.environ.get("PATH",""),
-                     BEFORE_AUTHOR_BLOB="ORIGINAL",GIT_AFTER_SHA="EDITED",
-                     CURRENT_HOBBY_BATCH="a"*64,CURRENT_UPLOAD=self.positive.relative_to(ROOT).as_posix(),
-                     GITHUB_REPOSITORY="hallo-netizen/k0-multiportal",
-                     GITHUB_REF_NAME="k0-offline-rule-bindings-20261027",
-                     GITHUB_STEP_SUMMARY=str(folder/"summary.txt"),
-                     DISPATCH_LOG=str(log),AUTO_REPAIR_PASS="0")
-            def run():
-                return subprocess.run(["bash","-euo","pipefail","-c",runner],
-                                      cwd=ROOT,env=env,capture_output=True,text=True)
-            actual=run()
-            self.assertEqual(actual.returncode,0,actual.stderr)
-            dispatched=log.read_text(encoding="utf-8")
-            self.assertIn("kmulti-portal-auto-intake.yml/dispatches",dispatched)
-            self.assertIn("inputs[auto_repair_pass]=1",dispatched)
-            self.assertIn("inputs[resume_original_wordpress]="+env["CURRENT_UPLOAD"],
-                          dispatched)
-            log.unlink()
-            env["GIT_AFTER_SHA"]="ORIGINAL"
-            idle=run()
-            self.assertEqual(idle.returncode,0,idle.stderr)
-            self.assertFalse(log.exists(),"no real text change must not retry")
-            env["GIT_AFTER_SHA"]="EDITED"
-            env["AUTO_REPAIR_PASS"]="3"
-            bounded=run()
-            self.assertNotEqual(bounded.returncode,0)
-            self.assertIn("KMULTI_ORIGINAL_REPAIR_REENTRY_LIMIT_REACHED",
-                          bounded.stdout+bounded.stderr)
-            self.assertFalse(log.exists(),"third repair limit must not dispatch")
-            print("ORIGINAL_KMULTI_SAME_WORKER_REAL_EDIT_DISPATCH_PASS")
-            print("ORIGINAL_KMULTI_NO_EDIT_NO_RETRY_PASS")
-            print("ORIGINAL_KMULTI_BOUNDED_REPAIR_NO_INFINITE_LOOP_PASS")
 
 
 if __name__ == "__main__":

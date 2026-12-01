@@ -11,18 +11,8 @@ on:
       - 'kmulti_approved_rulebooks/*.json'
       - 'kmulti_qa_certificates/*.json'
   workflow_dispatch:
-    inputs:
-      resume_original_wordpress:
-        description: Original, already verified WordPress intake path for same-worker repair reentry
-        required: false
-        type: string
-      auto_repair_pass:
-        description: Bounded same-worker automatic repair cycle number (0-3)
-        required: false
-        type: string
 permissions:
   contents: write
-  actions: write
 concurrency:
   group: kmulti-single-input-test
   cancel-in-progress: false
@@ -50,7 +40,6 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
-          RESUME_ORIGINAL: ${{ inputs.resume_original_wordpress }}
         run: |
           set -euo pipefail
           python - <<'PY' > /tmp/kmulti-current-file.txt
@@ -59,19 +48,9 @@ jobs:
           sys.path.insert(0,'offline_writer_dev/portal_auto')
           from kmulti_current_upload import (guard_git_diff,
               select_current_upload, select_author_submission_original)
-          if os.environ['EVENT']=='workflow_dispatch':
-              requested=os.environ['RESUME_ORIGINAL'].strip()
-              if requested:
-                  requested_path=Path(requested)
-                  if (requested_path.parent.as_posix()!='kmulti_inbox'
-                          or requested_path.suffix!='.json'
-                          or not requested_path.is_file()
-                          or requested_path.is_symlink()):
-                      raise SystemExit('KMULTI_REENTRY_ORIGINAL_INBOX_PATH_INVALID')
-                  current=requested_path.as_posix()
-              else:
-                  current=None
-          elif os.environ['EVENT']=='push':
+          if os.environ['EVENT']!='push':
+              current=None
+          else:
               before,after=os.environ['BEFORE'],os.environ['GITHUB_SHA']
               current=select_current_upload(guard_git_diff(before,after),Path('.'))
               author_source=select_author_submission_original(before,after,Path('.'))
@@ -79,8 +58,6 @@ jobs:
                   raise SystemExit('KMULTI_ONE_INPUT_PER_GITHUB_EVENT_REQUIRED')
               if author_source:
                   current=author_source
-          else:
-              raise SystemExit('KMULTI_UNSUPPORTED_EVENT')
           if current:print(current)
           PY
           if [ -s /tmp/kmulti-current-file.txt ]; then
@@ -169,21 +146,8 @@ jobs:
         if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
         env:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
-          AUTO_REPAIR_PASS: ${{ inputs.auto_repair_pass }}
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # Capture the original author's git blob BEFORE this run. Changes
-          # committed with GITHUB_TOKEN do not generate another push event;
-          # a verified same-workflow dispatch is therefore needed for actual
-          # internal author corrections, never for a mere waiting queue.
-          ORIGINAL_BATCH=$(python - <<'PYB'
-          import json,os
-          from pathlib import Path
-          print(json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))['k0_intake']['batch_sha256'])
-          PYB
-          )
-          BEFORE_AUTHOR_BLOB=$(git rev-parse "HEAD:kmulti_author_drafts/${ORIGINAL_BATCH}.json" 2>/dev/null || echo ABSENT)
           # Reuse the existing REAL LanguageTool result only for the exact
           # unchanged original WordPress batch AND byte-identical manuscripts.
           # Any difference falls back to the unchanged actual LT68 owner.
@@ -1146,26 +1110,6 @@ jobs:
             echo "release_ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "release_ready=false" >> "$GITHUB_OUTPUT"
-          fi
-          AFTER_AUTHOR_BLOB=$(git rev-parse "HEAD:kmulti_author_drafts/${CURRENT_HOBBY_BATCH}.json" 2>/dev/null || echo ABSENT)
-          if [ "$BEFORE_AUTHOR_BLOB" != "$AFTER_AUTHOR_BLOB" ] && [ "$AFTER_AUTHOR_BLOB" != "ABSENT" ]; then
-            # Only a genuinely changed original author's manuscript triggers
-            # a new pass. A missing researcher, writer, or QA receipt alone
-            # NEVER triggers a costly or endless retry.
-            REENTRY_PASS="${AUTO_REPAIR_PASS:-0}"
-            if ! [[ "$REENTRY_PASS" =~ ^[0-3]$ ]]; then
-              echo "::error::KMULTI_ORIGINAL_REENTRY_COUNTER_INVALID"
-              exit 1
-            fi
-            if [ "$REENTRY_PASS" -ge 3 ]; then
-              echo "::error::KMULTI_ORIGINAL_REPAIR_REENTRY_LIMIT_REACHED"
-              exit 1
-            fi
-            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/kmulti-portal-auto-intake.yml/dispatches" \
-              -f "ref=${GITHUB_REF_NAME}" \
-              -f "inputs[resume_original_wordpress]=${CURRENT_UPLOAD}" \
-              -f "inputs[auto_repair_pass]=$((REENTRY_PASS+1))"
-            echo "Original K-Multi: actual author edit committed; the SAME workflow was dispatched again for this original WordPress file." >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: steps.select.outputs.has_upload == 'true'
