@@ -75,6 +75,22 @@ jobs:
             'wordpress_import_created':False
           },ensure_ascii=False))
           PY
+      - name: Diagnose only whether the original executor has its one-time authorization
+        env:
+          KMULTI_MODEL_KEY: ${{ secrets.OPENAI_API_KEY }}
+          KMULTI_ENABLE_FLAG: ${{ vars.KMULTI_AI_EXECUTION_ENABLED }}
+        run: |
+          if [ -n "$KMULTI_MODEL_KEY" ]; then
+            echo "KMULTI_EXECUTOR_CREDENTIAL=CONFIGURED"
+          else
+            echo "KMULTI_EXECUTOR_CREDENTIAL=NOT_CONFIGURED"
+          fi
+          if [ "$KMULTI_ENABLE_FLAG" = "true" ]; then
+            echo "KMULTI_EXECUTOR_ENABLE=ON"
+          else
+            echo "KMULTI_EXECUTOR_ENABLE=OFF"
+          fi
+          # Never echo credential value or invoke paid model.
       - name: Test the single NEW execution adapter without network, model usage or QA shortcuts
         run: |
           set -euo pipefail
