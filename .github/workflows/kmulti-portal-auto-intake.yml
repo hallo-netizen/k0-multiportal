@@ -203,6 +203,58 @@ jobs:
             echo 'PRE-WORDPRESS QA from original owner reused unchanged; only the already existing final WordPress owner executed. Post-import original checks remain expressly OPEN.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          # ORIGINAL shared research owner: ONE independent publisher
+          # retrieval per unique URL for THIS unchanged WordPress batch.
+          # The original chat research is only candidate evidence. Source
+          # excerpt matching is NOT a semantic / full-QA approval.
+          ORIGINAL_RESEARCH="kmulti_research_requests/${CURRENT_HOBBY_BATCH}.json"
+          VERIFIED_RESEARCH="kmulti_research_receipts/${CURRENT_HOBBY_BATCH}.json"
+          if [ -s "$ORIGINAL_RESEARCH" ] && [ ! -e "$VERIFIED_RESEARCH" ]; then
+            python - <<'PY_ORIGINAL_SHARED_SOURCE_OWNER'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,"offline_writer_dev")
+          sys.path.insert(0,"offline_writer_dev/portal_auto")
+          from kmulti_shared_research_evidence import document_evidence
+          from kmulti_primary_source_capture import _retrieve_once
+          from kmulti_source_owner_policy import approved_source_url
+          package=json.loads(Path(os.environ["CURRENT_UPLOAD"]).read_text(encoding="utf-8"))
+          batch=package["k0_intake"]["batch_sha256"]
+          root=Path("kmulti_research_requests")/(batch+".json")
+          order=Path("kmulti_research_orders")/(batch+".json")
+          request=json.loads(root.read_text(encoding="utf-8"))
+          original=json.loads(order.read_text(encoding="utf-8"))
+          if (request.get("contract")!="KMULTI_COMMON_ORIGINAL_CHAT_RESEARCH_SUBMISSION_V1" or
+              request.get("source_batch_sha256")!=batch or
+              request.get("publish_allowed") is not False or
+              request.get("portal_text_rules_loaded") is not False or
+              request.get("article_metadata_redecided") is not False):
+              raise SystemExit("KMULTI_ORIGINAL_SHARED_RESEARCH_SUBMISSION_UNTRUSTED")
+          evidence=request.get("evidence_by_position")
+          if (not isinstance(evidence,list) or
+              len(evidence)!=len(package["k0_intake"]["items"])):
+              raise SystemExit("KMULTI_ORIGINAL_SHARED_RESEARCH_COUNT_INVALID")
+          facts={}
+          for position,item in enumerate(evidence):
+              if set(item)!={"position","facts"} or item["position"]!=position:
+                  raise SystemExit("KMULTI_ORIGINAL_SHARED_RESEARCH_POSITION_INVALID")
+              facts[position]=item["facts"]
+          def source_text(url):
+              admitted=approved_source_url(url,"hobby_depot")
+              return _retrieve_once(admitted,"hobby_depot",None)
+          receipt=document_evidence(original,facts,retrieve_original=source_text)
+          if (receipt.get("status")!="SOURCE_EXCERPTS_MATCHED_OFFLINE_NO_WRITER_RELEASE" or
+              receipt.get("writer_can_run") is not False or
+              receipt.get("publish_allowed") is not False or
+              len(receipt.get("items",[]))!=len(facts)):
+              raise SystemExit("KMULTI_ORIGINAL_SOURCE_CAPTURE_NO_VERIFIED_RECEIPT")
+          out=Path("kmulti_research_receipts")/(batch+".json")
+          out.parent.mkdir(exist_ok=True)
+          out.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("KMULTI_ORIGINAL_SOURCE_OWNER_ACTUAL_EXCERPTS_MATCHED_SINGLE_CAPTURE")
+          print("KMULTI_SOURCE_SEMANTIC_EDITORIAL_AND_QA_REMAIN_OPEN")
+          PY_ORIGINAL_SHARED_SOURCE_OWNER
+          fi
           # Reuse the existing REAL LanguageTool result only for the exact
           # unchanged original WordPress batch AND byte-identical manuscripts.
           # Any difference falls back to the unchanged actual LT68 owner.
@@ -1085,6 +1137,7 @@ jobs:
           for original_path in \
             "kmulti_approved_rulebooks/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_research_orders/${CURRENT_HOBBY_BATCH}.json" \
+            "kmulti_research_receipts/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_qa_evidence/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_qa_owner_repairs/${CURRENT_HOBBY_BATCH}-hobby-workflow.json" \
             "kmulti_qa_owner_repairs/${CURRENT_HOBBY_BATCH}-live-hobby-quality.json" \
