@@ -141,7 +141,16 @@ jobs:
                       assert article["article_id"]==original_order["article_id"]
                       assert article["original_five_fields"]==meta
                   assert not Path("KMULTI_WORDPRESS_IMPORT.json").exists()
-                  assert run(original,ask=fake)["status"]=="ORIGINAL_EXISTING_AUTHOR_REUSED"
+                  assert run(original,ask=fake)["status"]=="ORIGINAL_EXISTING_AUTHOR_AND_SOURCE_REUSED"
+                  source=Path("kmulti_source_semantic_reviews")/(batch+".json")
+                  assert source.is_file()
+                  source.unlink()
+                  try:
+                      run(original,ask=fake)
+                  except Blocked as error:
+                      assert str(error)=="KMULTI_EXISTING_AUTHOR_SOURCE_OWNER_MISSING"
+                  else:
+                      raise AssertionError("MISSING_SOURCE_OWNER_MUST_NEVER_COUNT_AS_REUSED")
               finally:
                   os.chdir(here)
           from offline_writer_dev.kmulti_chat_executor import native_original_hobby_script, resume_original_job, Blocked
@@ -167,17 +176,43 @@ jobs:
                   assert accepted["wordpress_import_created"] is True
                   assert counter[0]==1
                   Path("KMULTI_WORDPRESS_IMPORT.json").unlink()
+                  # Mechanical LT/link repair re-enters original QA directly.
+                  Path("KMULTI_HOBBY_LIVE_STATUS.json").write_text(json.dumps({
+                      "original_author_repair_executed":True,
+                      "status":"LIVE_HOBBY_ORIGINAL_WORDPRESS_LINK_AUTHOR_REPAIR_COMPLETED"}),
+                      encoding="utf-8")
+                  mechanically=resume_original_job(original,replay=replay_mock,
+                      repair=lambda _:(_ for _ in ()).throw(
+                          AssertionError("DO_NOT_CALL_CHAT_AUTHOR_FOR_EXISTING_MECHANICAL_FIX")))
+                  assert mechanically["wordpress_import_created"] is True
+                  Path("KMULTI_WORDPRESS_IMPORT.json").unlink()
+                  Path("KMULTI_HOBBY_LIVE_STATUS.json").unlink()
                   try:
                       resume_original_job(original,replay=lambda:None,
                           repair=lambda _:{"articles_repaired":1})
                   except Blocked as error:
-                      assert str(error)=="KMULTI_REPAIR_NO_QA_FINDING_PROGRESS"
+                      assert str(error)=="KMULTI_REPAIR_RETURNED_NO_REAL_EDIT"
                   else:
                       raise AssertionError("MISSING_QA_PROGRESS_MUST_NOT_LOOP")
               finally:
                   os.chdir(here)
           print("KMULTI_EXECUTOR_ORIGINAL_SHELL_REENTRY_MOCK_ONLY_PASS")
           print("KMULTI_EXECUTOR_NO_INFINITE_REPAIR_MOCK_ONLY_PASS")
+          from offline_writer_dev.portal_auto.kmulti_source_owner_policy import approved_source_url, SourceBlocked
+          for manufacturer in ("www.gaahleri.com","www.iwata-airbrush.com",
+                               "harderairbrush.com","createxcolors.com"):
+              authorized=approved_source_url("https://"+manufacturer+"/products", "hobby_depot",
+                                              factual_claim_scope="OWN_PRODUCT")
+              assert authorized["source_kind"]=="VERIFIED_OFFICIAL_PRODUCT_PUBLISHER"
+          for untrusted in ("https://random-dealer.com/goods", "https://hobby-depot.de/post",
+                            "http://www.gaahleri.com/products"):
+              try:
+                  approved_source_url(untrusted,"hobby_depot",factual_claim_scope="OWN_PRODUCT")
+              except SourceBlocked:
+                  pass
+              else:
+                  raise AssertionError("UNAPPROVED_SOURCE_MUST_FAIL_CLOSED")
+          print("KMULTI_AIRBRUSH_ORIGINAL_SOURCE_POLICY_POSITIVE_NEGATIVE_PASS")
           print("KMULTI_EXECUTOR_WIRING_MOCK_TEST_ONLY_PASS")
           print("KMULTI_EXECUTOR_NO_CREDENTIAL_NO_MODEL_CALL_PASS")
           print("KMULTI_EXECUTOR_NO_QA_RELEASE_ON_UNVERIFIED_RESEARCH_PASS")
