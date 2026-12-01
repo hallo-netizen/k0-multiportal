@@ -549,9 +549,175 @@ def resume_original_job(path, *, replay=None, repair=repair_original_hobby):
             "wordpress_import_created": True}
 
 
+
+def run_hab_research(path, *, ask=ask_worker):
+    """Existing HAB research owner: create its original evidence request once.
+
+    Source admissibility, URL retrieval and excerpt verification belong to the
+    EXISTING native HAB source owner, called immediately after this adapter.
+    """
+    package = get_json(path)
+    batch, rows = identity(package)
+    if package["word_press_order_receipt"].get("site_host") != "hab-und-bewahr.de":
+        fail("KMULTI_EXECUTOR_WRONG_HAB_PORTAL")
+    receipt = Path("kmulti_research_receipts") / (batch + ".json")
+    request_path = Path("kmulti_research_requests") / (batch + ".json")
+    if receipt.is_file():
+        source = get_json(receipt)
+        if source.get("source_batch_sha256") != batch or \
+                source.get("item_count") != len(rows):
+            fail("KMULTI_HAB_EXISTING_SOURCE_IDENTITY_MISMATCH")
+        return {"status": "ORIGINAL_HAB_SOURCE_REUSED", "batch": batch}
+    if request_path.is_file():
+        present = get_json(request_path)
+        if (present.get("source_batch_sha256") != batch
+                or len(present.get("items", [])) != len(rows)):
+            fail("KMULTI_HAB_EXISTING_REQUEST_MISMATCH")
+        return {"status": "ORIGINAL_HAB_RESEARCH_REQUEST_REUSED", "batch": batch}
+    items = []
+    for meta, original in rows:
+        result = ask("RECHERCHE_WORKER", {
+            "original_five_fields": meta,
+            "original_article_id": original["article_id"],
+            "reader_question": original["search_intent"],
+            "required_json": {"claims": [
+                {"source_url": "https://approved-public-issuer.example/page",
+                 "statement": "Sorgfältig formulierte, überprüfbare Aussage",
+                 "evidence_text": "Wörtliches belegendes Zitat aus der Originalseite"}]},
+            "rules": (
+                "Finde mindestens drei unterschiedliche, exakt zitierte Fakten "
+                "je Leserfrage. Verwende nur öffentlich zugängliche Originalquellen: "
+                "amtliche Stellen, Originalhersteller, einschlägige Verbände "
+                "oder Wikipedia-Fachartikel. Keine Blogs, Händler oder Portalseiten. "
+                "Wähle mindestens zwei passende unabhängige Quellen pro Themenpaket. "
+                "Doppelte Fragen oder neue SEO-Entscheidungen sind verboten.")}, web=True)
+        claims = result.get("claims")
+        if not isinstance(claims, list) or len(claims) < 3:
+            fail("KMULTI_HAB_ORIGINAL_RESEARCH_TOO_FEW_CLAIMS")
+        for claim in claims:
+            if (not isinstance(claim, dict)
+                    or set(claim) != {"source_url", "statement", "evidence_text"}
+                    or not str(claim["source_url"]).startswith("https://")
+                    or not str(claim["statement"]).strip()
+                    or not str(claim["evidence_text"]).strip()):
+                fail("KMULTI_HAB_ORIGINAL_RESEARCH_CLAIM_INVALID")
+        items.append({"article_id": original["article_id"],
+                      "target_keyword": meta["target_keyword"],
+                      "claims": claims})
+    if len({c["source_url"] for item in items for c in item["claims"]}) < 2:
+        fail("KMULTI_HAB_ORIGINAL_RESEARCH_PUBLISHER_DIVERSITY_MISSING")
+    put_json(request_path, {
+        "contract": "KMULTI_HAB_REAL_SOURCE_EVIDENCE_REQUEST_V1",
+        "source_batch_sha256": batch, "items": items})
+    return {"status": "ORIGINAL_HAB_RESEARCH_REQUEST_CREATED_SOURCE_OWNER_MUST_VERIFY",
+            "batch": batch, "item_count": len(items), "publish_allowed": False}
+
+
+def run_hab_author(path, *, ask=ask_worker):
+    """Existing HAB author uses the one original captured source receipt."""
+    package = get_json(path)
+    batch, rows = identity(package)
+    if package["word_press_order_receipt"].get("site_host") != "hab-und-bewahr.de":
+        fail("KMULTI_EXECUTOR_WRONG_HAB_PORTAL")
+    draft_path = Path("kmulti_author_drafts") / (batch + ".json")
+    if draft_path.is_file():
+        draft = get_json(draft_path)
+        if draft.get("source_batch_sha256") != batch or len(draft.get("articles", [])) != len(rows):
+            fail("KMULTI_HAB_AUTHOR_EXISTING_DRAFT_IDENTITY_MISMATCH")
+        return {"status": "ORIGINAL_HAB_AUTHOR_DRAFT_REUSED", "batch": batch}
+    source_path = Path("KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json")
+    if not source_path.is_file():
+        fail("KMULTI_HAB_ORIGINAL_SOURCE_CAPTURE_NOT_AVAILABLE")
+    source = get_json(source_path)
+    if (source.get("contract") != "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1"
+            or source.get("source_batch_sha256") != batch
+            or source.get("item_count") != len(rows)
+            or len(source.get("items", [])) != len(rows)
+            or source.get("publish_allowed") is not False):
+        fail("KMULTI_HAB_ORIGINAL_SOURCE_RECEIPT_INVALID")
+    root = Path(__file__).resolve().parents[1]
+    manifest = get_json(root / "offline_rules/portal_bindings/hab_und_bewahr/BINDING_MANIFEST.json")
+    original_categories = get_json(
+        root / "offline_rules/portal_bindings/hab_und_bewahr/HAB_FROZEN_WP_CATEGORY_READBACK.json")
+    allowed_categories = [c["slug"] for c in original_categories["categories"]]
+    available_category_slugs = [meta["category"] for meta, _ in rows]
+    if not set(available_category_slugs).issubset(set(allowed_categories)):
+        fail("KMULTI_HAB_ORIGINAL_WORDPRESS_CATEGORY_NOT_FROZEN")
+    manifest_lookup = {b["type_id"]: b["file"] for b in manifest["accepted_types"]}
+    articles = []
+    for (meta, original), proof in zip(rows, source["items"]):
+        if (proof.get("article_id") != original["article_id"]
+                or proof.get("original_five_fields") != meta
+                or len(proof.get("fact_rows", [])) < 3):
+            fail("KMULTI_HAB_ORIGINAL_FACT_ROWS_INCOMPLETE")
+        book_name = proof["portal_rulebook_id_after_research"]
+        if book_name not in manifest_lookup:
+            fail("KMULTI_HAB_ORIGINAL_TYPEBOOK_NOT_BOUND")
+        book = get_json(root / "offline_rules/portal_bindings/hab_und_bewahr" /
+                        manifest_lookup[book_name])
+        typ = book["typspezifische_originalregeln_vollkopie"][meta["article_type"]]
+        rules = typ.get("rules", typ)
+        fact_rows = proof["fact_rows"]
+        publisher_traces = [{
+            "fact_id": f["fact_id"], "statement": f["statement"],
+            "publisher_excerpt": f["evidence_text"], "source_url": f["source_url"],
+            "html_source_hash": f["retrieved_original_sha256"],
+        } for f in fact_rows]
+        result = ask("AUTOR_WORKER", {
+            "original_five_fields": meta, "original_article_id": original["article_id"],
+            "reader_question": original["search_intent"],
+            "original_hab_article_rules": rules,
+            "original_source_owner_verified_facts": publisher_traces,
+            "only_original_wordpress_category_slugs_in_this_batch": available_category_slugs,
+            "required_json": {
+                "html": "Vollständiger HTML-Artikel mit Tabellen, Quellenspannen und Links",
+                "type_metadata": {"original_typebook_required_fields": rules.get("type_meta_schema")},
+                "table_decision": {"choice": "Originalregel-Auswahl", "rationale": "Begründung"}},
+            "original_author_limits": (
+                "750 bis 900 Wörter, mindestens 4 H2 und 10 Absätze, genau eine "
+                "gültige Vergleichstabelle mit mindestens 5 Zeilen, 3 interne "
+                "WordPress-Kategorielinks mit den Rollen parent_category, "
+                "semantic_related, further_information. Jedes fact_id aus "
+                "den Originalbelegen erhält einen echten ppm-source-trace mit "
+                "exaktem data-fact-id und data-source-hash. "
+                "Keine neuen Artikelmetadaten, keine erfundenen Quellen. "
+                "Fachregel, Abschnittsstruktur und Tabellenentscheidung liegen "
+                "beim unveränderten ursprünglichen Autor.")})
+        html = result.get("html")
+        if not isinstance(html, str) or len(html) < 2800:
+            fail("KMULTI_HAB_AUTHOR_NO_REAL_HTML")
+        if re.search(r"<\s*(script|iframe|form|object|embed)\b|javascript:", html, re.I):
+            fail("KMULTI_HAB_AUTHOR_UNSAFE_HTML")
+        if not isinstance(result.get("type_metadata"), dict) or not isinstance(result.get("table_decision"), dict):
+            fail("KMULTI_HAB_AUTHOR_TYPE_METADATA_OR_TABLE_DECISION_MISSING")
+        articles.append({
+            "article_id": original["article_id"],
+            "original_five_fields": meta,
+            "html": html,
+            "type_metadata": result["type_metadata"],
+            "table_decision": result["table_decision"],
+            "source_fact_ids": [f["fact_id"] for f in fact_rows],
+            "source_reference_urls": sorted({f["source_url"] for f in fact_rows}),
+            "author_status": "MANUSCRIPT_PRESENT_REAL_SOURCE_TRACES_LANGUAGETOOL_AND_FULL_QA_OPEN",
+        })
+    source_hash = hashlib.sha256(
+        (json.dumps(source, ensure_ascii=False, indent=2) + "\n").encode("utf-8")).hexdigest()
+    put_json(draft_path, {
+        "contract": "KMULTI_HAB_AUTHOR_DRAFT_V1",
+        "status": "KMULTI_AUTHOR_MANUSCRIPT_SUBMITTED_NOT_PRODUCTION_RELEASE",
+        "source_batch_sha256": batch, "publish_allowed": False,
+        "articles": articles, "real_source_receipt_sha256": source_hash,
+        "full_hab_110_hard_rules_verified": False,
+        "real_languagetool_verified": False,
+        "independent_source_fact_approval_verified": False,
+    })
+    return {"status": "ORIGINAL_HAB_AUTHOR_EXECUTED_NATIVE_OWNER_QA_PENDING",
+            "batch": batch, "article_count": len(articles),
+            "wordpress_import_created": False}
+
 def main():
     if len(sys.argv) not in (2, 3):
-        fail("USAGE: python kmulti_chat_executor.py [--repair|--resume] ORIGINAL_WORDPRESS_FILE")
+        fail("USAGE: python kmulti_chat_executor.py [--repair|--resume|--hab-research|--hab-author] ORIGINAL_WORDPRESS_FILE")
     if not os.environ.get("OPENAI_API_KEY", "").strip():
         fail("KMULTI_AI_EXECUTOR_CREDENTIAL_MISSING_NO_COST")
     if len(sys.argv) == 3:
@@ -559,6 +725,10 @@ def main():
             receipt = repair_original_hobby(sys.argv[2])
         elif sys.argv[1] == "--resume":
             receipt = resume_original_job(sys.argv[2])
+        elif sys.argv[1] == "--hab-research":
+            receipt = run_hab_research(sys.argv[2])
+        elif sys.argv[1] == "--hab-author":
+            receipt = run_hab_author(sys.argv[2])
         else:
             fail("KMULTI_EXECUTOR_UNKNOWN_MODE")
     else:
