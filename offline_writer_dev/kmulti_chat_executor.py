@@ -124,8 +124,9 @@ def verify_original_excerpt(source):
 
 def original_hobby_author_guidance(package):
     """Feed the SAME approved author rules to their own worker, not a second checker."""
-    rule_values = get_json("offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json")
-    registry = get_json("offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json")
+    root = Path(__file__).resolve().parents[1]
+    rule_values = get_json(root / "offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json")
+    registry = get_json(root / "offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json")
     portal = next((p for p in registry["portals"] if p["id"] == "hobby_depot"), None)
     if portal is None:
         fail("KMULTI_ORIGINAL_HOBBY_RULE_BINDINGS_MISSING")
@@ -136,7 +137,7 @@ def original_hobby_author_guidance(package):
         if not book_id:
             fail("KMULTI_ORIGINAL_ARTICLE_TYPE_UNBOUND")
         original_book = get_json(
-            "offline_rules/portal_bindings/hobby_depot/regelbuecher/" + book_id + ".json")
+            root / ("offline_rules/portal_bindings/hobby_depot/regelbuecher/" + book_id + ".json"))
         if (original_book.get("hobby_rulebook_id") != book_id or
                 original_book.get("wordpress_article_type") != typ):
             fail("KMULTI_ORIGINAL_AUTHOR_TYPEBOOK_MISMATCH")
