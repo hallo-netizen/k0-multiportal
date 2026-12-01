@@ -1,0 +1,20 @@
+{
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
+  "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "source_batch_sha256": "6250533518db1690ae5fa8782844ada68bdc816fb7553e9e546183e5884ee913",
+  "original_article_ids": [
+    "article:407cb5e92576ee7b4f9f41f0",
+    "article:ef90bd5f3786dfc8a26fb5a8",
+    "article:ce9ef4ffcac8d1b02e14a00c",
+    "article:4f79a82e707d0098a2bbbd30",
+    "article:299e5914ba08ac746925cfc7",
+    "article:f27366e17e510c92bd3c592c",
+    "article:49e45168635971d0e6cfdfb1",
+    "article:759fb238fea23dd0cd559cde",
+    "article:4c1aef7ecef299438fc8e5dc"
+  ],
+  "owner": "KMULTI_HAB_AUTHOR",
+  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:407cb5e92576ee7b4f9f41f0\",\"findings\":[{\"evidence\":{},\"rule_id\":\"structure.title_not_repeated_in_body\"}],\"plan_slot\":\"89bfd9bc1e3ae2214e5042b00a3e701cbe7e472235b0eca6f7b8f629a28b318a\",\"rule_ids\":[\"structure.title_not_repeated_in_body\"]},{\"article_id\":\"article:ce9ef4ffcac8d1b02e14a00c\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"welche sprechanlage und tastatur passen\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"e22e22523e1ed8371b5081d7bac244b37f19db77a8bfa3e76baf8e171af1c405\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]},{\"article_id\":\"article:299e5914ba08ac746925cfc7\",\"findings\":[{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"135\",\"unit\":\"Ein allgemeines Standardpasswort für jede Axis Kamera lässt sich \"}]},\"rule_id\":\"facts.numeric_claim_supported\"}],\"plan_slot\":\"564a9f62df0e0ce01100b88c94c8f639a50d4ca548a868b05c114ac274a040bd\",\"rule_ids\":[\"facts.numeric_claim_supported\"]},{\"article_id\":\"article:f27366e17e510c92bd3c592c\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"kamera\",\"klingelanlage\",\"passenden\",\"systemkomponenten\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"57fc87dca0ba8f81983d26ac3f413a23e1948c099c7d6228a1cac0a45f3d8bc7\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:759fb238fea23dd0cd559cde\",\"findings\":[{\"evidence\":{\"duplicate_sentence_count\":1},\"rule_id\":\"surface.repetition_forbidden\"},{\"evidence\":{},\"rule_id\":\"structure.title_not_repeated_in_body\"}],\"plan_slot\":\"6dfb2d504b1d2e7374b6cc6db9d418f3bbb6a366d8e5e305be9c1ca821d7e42f\",\"rule_ids\":[\"surface.repetition_forbidden\",\"structure.title_not_repeated_in_body\"]},{\"article_id\":\"article:4c1aef7ecef299438fc8e5dc\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"wann eine ip anlage infrage kommt\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"ad7b3ccd6f4a0635b16a62cc8d6cb01ef860f63dffcb5411bd1a485f411315fc\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]}]",
+  "attempt": 1,
+  "publish_allowed": false
+}
