@@ -99,7 +99,7 @@ jobs:
               if web:
                   assert role=="RECHERCHE_WORKER"
                   return {"sources":[{"url":"https://publisher.example",
-                     "title":"TEST ONLY","excerpt":"Test excerpt is intentionally not verified and must not release an article."}]}
+                     "title":"TEST ONLY","excerpt":"Test excerpt is intentionally not verified and must not release an article.","claim":"TEST MOCK CLAIM"}]}
               if role=="QUELLENFREIGABE_WORKER":
                   return {"approved":True,"findings":[]}
               assert role=="AUTOR_WORKER"
