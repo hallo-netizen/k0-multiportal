@@ -89,8 +89,12 @@ def run(package:dict, request:dict, *, registry_path:Path,
     check(len(grouped)>=2,'RESEARCH_PUBLISHERS_TOO_FEW')
     source_result={}
     for url,claims in grouped.items():
-        result=verify_excerpts_once(url,'hab_und_bewahr',claims,
-                                     retrieve_original=retrieve_original)
+        try:
+            result=verify_excerpts_once(url,'hab_und_bewahr',claims,
+                                         retrieve_original=retrieve_original)
+        except CaptureBlocked as exc:
+            # Preserve the original rejection and identify its repair target.
+            raise CaptureBlocked(str(exc)+' | source_url='+url) from exc
         check(result['status']=='EXCERPTS_MATCHED_SEMANTIC_RESEARCH_APPROVAL_OPEN' and
               result['excerpt_count']==len(claims) and
               result['research_complete'] is False,'ORIGINAL_RESEARCH_SOURCE_NOT_VERIFIED')
