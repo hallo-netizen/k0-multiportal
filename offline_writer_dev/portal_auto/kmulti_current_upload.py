@@ -152,10 +152,26 @@ def select_author_submission_original(before, after, repo_root):
                 or not draft["items"]):
             raise UploadBlocked("CURRENT_HOBBY_ORIGINAL_SOURCE_OWNER_IDENTITY_INVALID")
     elif owner_kind == "kmulti_research_requests":
-        if (draft.get("contract") != "KMULTI_HAB_REAL_SOURCE_EVIDENCE_REQUEST_V1"
-                or draft.get("source_batch_sha256") != source_hash
-                or not isinstance(draft.get("items"), list)
-                or not draft["items"]):
+        # The SAME existing original intake accepts its two original research
+        # handoff contracts. This routes the researcher's work; only the one
+        # native source owner can independently verify the actual excerpts.
+        if draft.get("contract") == "KMULTI_HAB_REAL_SOURCE_EVIDENCE_REQUEST_V1":
+            valid = isinstance(draft.get("items"), list) and bool(draft["items"])
+        elif draft.get("contract") == "KMULTI_COMMON_ORIGINAL_CHAT_RESEARCH_SUBMISSION_V1":
+            evidence = draft.get("evidence_by_position")
+            valid = (
+                draft.get("research_owner") == "ONE_PORTAL_NEUTRAL_SOURCE_OWNER"
+                and draft.get("publish_allowed") is False
+                and draft.get("portal_text_rules_loaded") is False
+                and draft.get("article_metadata_redecided") is False
+                and isinstance(evidence, list) and bool(evidence)
+                and all(isinstance(item, dict) and
+                        item.get("position") == i and
+                        isinstance(item.get("facts"), list) and item["facts"]
+                        for i, item in enumerate(evidence)))
+        else:
+            valid = False
+        if draft.get("source_batch_sha256") != source_hash or not valid:
             raise UploadBlocked("CURRENT_RESEARCH_SUBMISSION_IDENTITY_INVALID")
     elif owner_kind == "kmulti_qa_certificates":
         if (draft.get("contract") != "KMULTI_SIGNED_QA_RELEASE_CERTIFICATE_V1" or
