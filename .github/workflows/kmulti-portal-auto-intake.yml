@@ -141,18 +141,6 @@ jobs:
             git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           fi
           echo "Original chat research order: ${RESEARCH_ORDER}" >> "$GITHUB_STEP_SUMMARY"
-      - name: Execute the EXISTING Hobby research and author workers (one original batch)
-        if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot' && vars.KMULTI_AI_EXECUTION_ENABLED == 'true'
-        env:
-          CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: |
-          set -euo pipefail
-          # Never make a paid call without explicit one-time enablement and
-          # credential. Preserve the existing source/QA release owner.
-          test -n "$OPENAI_API_KEY" || { echo "::error::KMULTI_AI_EXECUTOR_CREDENTIAL_NOT_CONFIGURED"; exit 1; }
-          python offline_writer_dev/kmulti_chat_executor.py "$CURRENT_UPLOAD"
-
       - name: Connect the EXISTING Hobby research owner and drafted articles for this exact WP batch
         id: hobby_live
         if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
@@ -1123,20 +1111,6 @@ jobs:
           else
             echo "release_ready=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Resume SAME original Hobby author/source/QA owners after actual repair
-        id: ai_resume
-        if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot' && vars.KMULTI_AI_EXECUTION_ENABLED == 'true' && steps.hobby_live.outputs.release_ready != 'true'
-        env:
-          CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: |
-          set -euo pipefail
-          test -n "$OPENAI_API_KEY" || { echo "::error::KMULTI_AI_EXECUTOR_CREDENTIAL_NOT_CONFIGURED"; exit 1; }
-          # The added executor re-invokes only the same ORIGINAL owner shell,
-          # not K0 or an alternate QA/finalizer. No synthetic source/QA PASS.
-          python offline_writer_dev/kmulti_chat_executor.py --resume "$CURRENT_UPLOAD"
-          test -s KMULTI_WORDPRESS_IMPORT.json
-          echo "release_ready=true" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: steps.select.outputs.has_upload == 'true'
         with:
@@ -1160,7 +1134,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@v4
-        if: steps.hobby_live.outputs.release_ready == 'true' || steps.ai_resume.outputs.release_ready == 'true'
+        if: steps.hobby_live.outputs.release_ready == 'true'
         with:
           name: KMulti-VERIFIED-REAL-WordPress-ONEFILE
           path: KMULTI_WORDPRESS_IMPORT.json
@@ -1169,7 +1143,7 @@ jobs:
       - name: HARD RESULT Hobbydepot - finish only with genuine WordPress import
         if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
         env:
-          HOBBY_RELEASE_READY: ${{ steps.hobby_live.outputs.release_ready == 'true' || steps.ai_resume.outputs.release_ready == 'true' }}
+          HOBBY_RELEASE_READY: ${{ steps.hobby_live.outputs.release_ready == 'true' }}
         run: |
           set -euo pipefail
           if [ "$HOBBY_RELEASE_READY" != "true" ] || [ ! -s KMULTI_WORDPRESS_IMPORT.json ]; then
@@ -1186,5 +1160,3 @@ jobs:
     uses: ./.github/workflows/kmulti-full-chain-simulation.yml
     with:
       current_upload: ${{ needs.validate-original-wordpress-file.outputs.current_upload }}
-    secrets:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
