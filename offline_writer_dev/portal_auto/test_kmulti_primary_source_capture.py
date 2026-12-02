@@ -97,3 +97,34 @@ class OriginalManufacturerPDFTests(unittest.TestCase):
    with self.assertRaisesRegex(CaptureBlocked,'SOURCE_PDF_EXTRACTION_FAILED'):
     _extract_approved_pdf_text(b'%PDF-1.6 genuine but tool missing')
 
+
+
+class OriginalDSPIAEBrowserEvidenceTests(unittest.TestCase):
+ def test_original_dspiae_render_verified_owner_only_positive(self):
+  from kmulti_primary_source_capture import _render_original_dspiae_article
+  from unittest.mock import patch,Mock
+  url='https://dspiae.com/newsinfo/1073364.html'
+  html='<html><main><h1>Official DSPIAE article</h1><p>'+('压缩空气仅通过独立气道传输，杜绝漆料污染笔身。'*5)+'</p></main></html>'
+  with patch('kmulti_primary_source_capture.shutil.which',return_value='/usr/bin/google-chrome'):
+   with patch('kmulti_primary_source_capture.subprocess.run',return_value=Mock(returncode=0,stdout=html.encode())) as run:
+    x=_render_original_dspiae_article({'url':url},'hobby_depot',None)
+    self.assertIn('压缩空气仅通过独立气道传输',x)
+    self.assertEqual(run.call_count,1)
+    self.assertEqual(run.call_args.args[0][-1],url)
+ def test_original_dspiae_browser_not_general_qa_bypass(self):
+  from kmulti_primary_source_capture import _render_original_dspiae_article
+  from unittest.mock import patch,Mock
+  good={'url':'https://dspiae.com/newsinfo/1073364.html'}
+  for candidate,portal in (
+   ({'url':'https://dspiae.com.attacker.invalid/newsinfo/1073364.html'},'hobby_depot'),
+   ({'url':'https://dspiae.com/productinfo/1519037.html'},'hobby_depot'),
+   (good,'hab_und_bewahr')):
+   with self.assertRaisesRegex(CaptureBlocked,'SOURCE_BROWSER_RENDER_NOT_APPROVED_FOR_URL'):
+    _render_original_dspiae_article(candidate,portal,None)
+  with patch('kmulti_primary_source_capture.shutil.which',return_value=None):
+   with self.assertRaisesRegex(CaptureBlocked,'SOURCE_ORIGINAL_BROWSER_NOT_AVAILABLE'):
+    _render_original_dspiae_article(good,'hobby_depot',None)
+  with patch('kmulti_primary_source_capture.shutil.which',return_value='/usr/bin/google-chrome'):
+   with patch('kmulti_primary_source_capture.subprocess.run',return_value=Mock(returncode=0,stdout=b'<html>none</html>')):
+    with self.assertRaisesRegex(CaptureBlocked,'SOURCE_ORIGINAL_BROWSER_TEXT_NOT_SUBSTANTIVE'):
+     _render_original_dspiae_article(good,'hobby_depot',None)

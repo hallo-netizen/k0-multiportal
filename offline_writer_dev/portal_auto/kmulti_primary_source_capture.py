@@ -96,6 +96,49 @@ def _extract_approved_pdf_text(body):
         raise CaptureBlocked('SOURCE_TEXT_NOT_SUBSTANTIVE')
     return result
 
+def _render_original_dspiae_article(approved, portal_id, scope):
+    """Render the already-approved ORIGINAL publisher page when HTML lacks text.
+
+    The DSPIAE news article is browser-rendered; the initial server HTML has no
+    body content. This remains the SAME original source owner: no copied text,
+    synthetic source proof, additional QA, or substitute source. Restrict exact
+    original publisher and original article path. Fail closed if unavailable.
+    """
+    import tempfile
+    url=approved['url']
+    parsed=urlsplit(url)
+    if (portal_id!='hobby_depot' or parsed.scheme!='https' or
+            parsed.hostname not in ('dspiae.com','www.dspiae.com') or
+            parsed.path!='/newsinfo/1073364.html' or parsed.query):
+        raise CaptureBlocked('SOURCE_BROWSER_RENDER_NOT_APPROVED_FOR_URL')
+    chrome=(shutil.which('google-chrome') or shutil.which('google-chrome-stable')
+            or shutil.which('chromium') or shutil.which('chromium-browser'))
+    if not chrome:
+        raise CaptureBlocked('SOURCE_ORIGINAL_BROWSER_NOT_AVAILABLE')
+    # The origin was previously admitted and public DNS validated by the
+    # native source verifier. Do NOT load arbitrary supplied URLs.
+    with tempfile.TemporaryDirectory(prefix='kmulti-real-original-source-') as profile:
+        try:
+            proc=subprocess.run([
+                chrome,'--headless=new','--no-sandbox','--disable-gpu',
+                '--disable-background-networking','--disable-dev-shm-usage',
+                '--no-first-run','--no-default-browser-check',
+                '--virtual-time-budget=12000','--window-size=1280,900',
+                '--user-data-dir='+profile,'--dump-dom',url],
+                capture_output=True,timeout=42,check=False)
+        except (OSError,subprocess.TimeoutExpired) as exc:
+            raise CaptureBlocked('SOURCE_ORIGINAL_BROWSER_RENDER_FAILED') from exc
+    if proc.returncode:
+        raise CaptureBlocked('SOURCE_ORIGINAL_BROWSER_RENDER_FAILED')
+    if len(proc.stdout)>MAX_BYTES:
+        raise CaptureBlocked('SOURCE_ORIGINAL_BROWSER_BODY_TOO_LARGE')
+    parser=_HTMLText()
+    parser.feed(proc.stdout.decode('utf-8','replace'))
+    text=parser.text()
+    if len(text)<60:
+        raise CaptureBlocked('SOURCE_ORIGINAL_BROWSER_TEXT_NOT_SUBSTANTIVE')
+    return text
+
 def _retrieve_once(approved,portal_id,scope):
     """Network transport after one research-owner suitability decision."""
     class SamePublisher(urllib.request.HTTPRedirectHandler):
@@ -132,6 +175,9 @@ def _retrieve_once(approved,portal_id,scope):
                 enc=response.headers.get_content_charset() or 'utf-8'
                 page=body.decode(enc,'replace')
                 parser=_HTMLText();parser.feed(page);text=parser.text()
+                if len(text)<60 and urlsplit(approved['url']).hostname in (
+                        'dspiae.com','www.dspiae.com'):
+                    text=_render_original_dspiae_article(approved,portal_id,scope)
     except CaptureBlocked:raise
     except (OSError,ValueError,UnicodeError) as e:
         # One original source owner: distinguish an unreachable publisher from
