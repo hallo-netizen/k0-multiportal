@@ -260,7 +260,7 @@ jobs:
             .github/workflows/kmulti-portal-auto-intake.yml \
             kmulti_inbox kmulti_research_requests kmulti_research_orders \
             kmulti_author_jobs kmulti_author_drafts kmulti_source_semantic_reviews \
-            kmulti_qa_evidence kmulti_approved_rulebooks kmulti_qa_certificates \
+            kmulti_qa_evidence kmulti_approved_rulebooks \
             kmulti_research_receipts kmulti_author_repairs kmulti_qa_owner_repairs
       - uses: actions/upload-artifact@v4
         with:
