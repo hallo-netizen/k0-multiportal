@@ -11,8 +11,19 @@ on:
       - 'kmulti_approved_rulebooks/*.json'
       - 'kmulti_qa_certificates/*.json'
   workflow_dispatch:
+    inputs:
+      original_wordpress_file:
+        description: 'Existing unchanged kmulti_inbox original file for bounded SAME-batch continuation'
+        type: string
+        required: false
+      auto_attempt:
+        description: 'Original owner continuation number (at most five)'
+        type: string
+        required: false
+        default: '0'
 permissions:
   contents: write
+  copilot-requests: write
 concurrency:
   group: kmulti-single-input-test
   cancel-in-progress: false
@@ -40,6 +51,7 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
+          ORIGINAL_WORDPRESS_CONTINUE: ${{ inputs.original_wordpress_file || '' }}
         run: |
           set -euo pipefail
           python - <<'PY' > /tmp/kmulti-current-file.txt
@@ -49,7 +61,16 @@ jobs:
           from kmulti_current_upload import (guard_git_diff,
               select_current_upload, select_author_submission_original)
           if os.environ['EVENT']!='push':
-              current=None
+              filename=os.environ.get('ORIGINAL_WORDPRESS_CONTINUE','')
+              if filename:
+                  candidate=Path(filename)
+                  if (candidate.parent != Path('kmulti_inbox') or
+                          not candidate.name.endswith('.json') or
+                          not candidate.is_file() or candidate.is_symlink()):
+                      raise SystemExit('KMULTI_CONTINUE_MUST_USE_EXISTING_ORIGINAL_INBOX_FILE')
+                  current=str(candidate)
+              else:
+                  current=None
           else:
               before,after=os.environ['BEFORE'],os.environ['GITHUB_SHA']
               current=select_current_upload(guard_git_diff(before,after),Path('.'))
@@ -143,12 +164,122 @@ jobs:
             git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           fi
           echo "Original chat research order: ${RESEARCH_ORDER}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Execute ORIGINAL Hobby source and author owner automatically (bounded, same batch)
+        id: hobby_auto
+        if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
+        env:
+          CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
+          GITHUB_TOKEN: ${{ github.token }}
+          AUTO_ATTEMPT: ${{ inputs.auto_attempt || '0' }}
+        run: |
+          set -euo pipefail
+          BATCH=$(python - <<'PY_OWNER_BATCH'
+          import json,os
+          from pathlib import Path
+          p=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          print(p['k0_intake']['batch_sha256'])
+          PY_OWNER_BATCH
+          )
+          mkdir -p kmulti_research_requests kmulti_author_drafts kmulti_source_semantic_reviews
+          RESEARCH="kmulti_research_requests/${BATCH}.json"
+          VERIFIED="kmulti_research_receipts/${BATCH}.json"
+          DRAFT="kmulti_author_drafts/${BATCH}.json"
+          REVIEW="kmulti_source_semantic_reviews/${BATCH}.json"
+          REPAIR="kmulti_author_repairs/${BATCH}.json"
+          QA="kmulti_qa_evidence/${BATCH}.json"
+          PHASE=''
+          if [ -s "$QA" ]; then
+            echo 'Original pre-WordPress quality receipt already present; no AI charge.'
+          elif [ ! -s "$RESEARCH" ] && [ ! -s "$VERIFIED" ]; then
+            PHASE='research'
+          elif [ -s "$VERIFIED" ] && [ ! -s "$DRAFT" ]; then
+            PHASE='author'
+          elif [ -s "$DRAFT" ] && [ ! -s "$REVIEW" ]; then
+            PHASE='source_review'
+          elif [ -s "$VERIFIED" ] && [ -s "$DRAFT" ] && [ -s "$REVIEW" ] && [ -s "$REPAIR" ]; then
+            PHASE='repair'
+          fi
+          echo "phase=${PHASE}" >> "$GITHUB_OUTPUT"
+          echo 'owner_changed=false' >> "$GITHUB_OUTPUT"
+          echo 'research_submitted=false' >> "$GITHUB_OUTPUT"
+          if [ -z "$PHASE" ]; then
+            echo 'Original owner requires no new AI work on this entry.'
+            exit 0
+          fi
+          # No recurring poll or unlimited costly LLM loop. An entitlement
+          # failure is a genuine blocker, never a false green success.
+          case "$AUTO_ATTEMPT" in
+            0|1|2|3|4) ;;
+            *) echo '::error::KMULTI_AUTONOMOUS_ORIGINAL_OWNER_BOUNDED_LIMIT'; exit 1 ;;
+          esac
+          npm install -g @github/copilot
+          export COPILOT_AUTO_UPDATE=false
+          if [ "$PHASE" = research ]; then
+            OWNER_PROMPT="You ARE the existing original K-Multi neutral researcher for Hobby Depot. Read @${CURRENT_UPLOAD} and @KMULTI_SHARED_RESEARCH_ORDER.json and @offline_writer_dev/portal_auto/kmulti_source_owner_policy.py. For EACH article in the exact original order, find genuine official publisher or recognized authority pages on the actual subject, using web_fetch and READ only. Create the JSON file ${RESEARCH} with contract KMULTI_COMMON_ORIGINAL_CHAT_RESEARCH_SUBMISSION_V1, source_batch_sha256 ${BATCH}, research_owner ONE_PORTAL_NEUTRAL_SOURCE_OWNER, source_stage RESEARCHER_EXCERPTS_SUBMITTED_TO_EXISTING_SINGLE_SOURCE_CAPTURE, verification_status PENDING_NATIVE_ORIGINAL_SOURCE_CAPTURE, portal_text_rules_loaded false, article_metadata_redecided false, publish_allowed false, and evidence_by_position array. Each position must have facts array of at least two DIFFERENT credible HTTPS publisher URLs, with fact fields statement, source_url, evidence_text. evidence_text MUST be a short EXACT text excerpt genuinely found on that particular source page, NOT paraphrase. Never invent quotes or sources. Do NOT alter any other file or approve QA. The native original GitHub source owner will independently verify every excerpt. Write ONLY ${RESEARCH}. No questions."
+            OUTPUT="$RESEARCH"
+            COPILOT_WRITE_ARGS=("--allow-tool=write(${RESEARCH})")
+          elif [ "$PHASE" = author ]; then
+            OWNER_PROMPT="You ARE the original K-Multi Hobby Depot article author and source-review owner. Read @${CURRENT_UPLOAD}, @${VERIFIED}, @offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json, @offline_writer_dev/hobby_trial/kmulti_hobby_bridge.py, @kmulti_author_drafts/d4aa08dcd21f2b9fb387de8ed6c4aff8ba919ef6ce6d064baf176b82bdbcf23c.json and @kmulti_source_semantic_reviews/d4aa08dcd21f2b9fb387de8ed6c4aff8ba919ef6ce6d064baf176b82bdbcf23c.json as STRUCTURE EXAMPLES only (NEVER copy their titles, articles, evidence or identities). Write the exact original batch to TWO output files: ${DRAFT} with contract KMULTI_HOBBY_AUTHOR_DRAFT_V1, source_batch_sha256 ${BATCH}, publish_allowed false and precisely one article per original article_id and original_five_fields, each with original-independent 750-900-word complete German HTML, sources of at least two VERIFIED publisher URLs and accurate type_meta and original_table_decision; AND ${REVIEW} with contract KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1, the exact source batch identity and same one real article-by-article source/editorial review schema as example. Preserve article type blocks, 4 distinct main H2s, paragraph/section rules, required lists, exactly 3 meaningful WordPress category links per article, at least 3 legitimate source-trace spans bound to real verified URLs, and real fact-source support. No claim independent human review. Review sources against the existing original verified capture; do not make up signed proof, quote hashes, approval or QA. GitHub will validate and bind SHA identifiers from actual content. Only create these TWO named output files, never rewrite K0, WP source files, other manuscripts, QA rules, sources or workflows. Do not copy example article prose. No questions."
+            OUTPUT="$DRAFT"
+            COPILOT_WRITE_ARGS=("--allow-tool=write(${DRAFT})" "--allow-tool=write(${REVIEW})")
+          elif [ "$PHASE" = source_review ]; then
+            OWNER_PROMPT="You ARE the original K-Multi source owner, reviewing the CURRENT completed ${DRAFT} against ONLY the independently verified publisher quotes in ${VERIFIED}. Read those files and @kmulti_source_semantic_reviews/d4aa08dcd21f2b9fb387de8ed6c4aff8ba919ef6ce6d064baf176b82bdbcf23c.json for schema only. Create exactly ${REVIEW}, contract KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1, source_batch_sha256 ${BATCH}, status FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE ONLY IF every real claim is supported, original_portal_id hobby_depot, reviewed_article_count same as current, independent_human_review_claimed false, and each original article's complete source trace/paragraph/editorial review. Do not fabricate signatures or proof. Native GitHub owner will verify every trace against verified original publisher excerpts and bind actual hashes. If claims are unsupported, fail instead of falsely approving them. Write ONLY ${REVIEW}. No questions."
+            OUTPUT="$REVIEW"
+            COPILOT_WRITE_ARGS=("--allow-tool=write(${REVIEW})")
+          else
+            OWNER_PROMPT="You ARE the SAME original K-Multi Hobby author/source editor, executing actual returned errors. Read @${REPAIR}, @${DRAFT}, @${REVIEW}, @${VERIFIED} and @offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json. Actually correct the grouped failed original QA findings in ${DRAFT} with high-quality factual German articles, immutable original_five_fields, actual article_id and source URLs unchanged; update the exact matching full-article source review in ${REVIEW} only for revised text. Use no new facts not supported by frozen source evidence. Enforce all genuine old quality rules, heading binding, word counts, required lists, conclusion ratios; NEVER invent PASS status when proof absent. Changes must be in ${DRAFT} and ${REVIEW} only; the original LanguageTool, native QA and WordPress link checks will be rerun and independently bound. No user approval stop and no questions."
+            OUTPUT="$DRAFT"
+            COPILOT_WRITE_ARGS=("--allow-tool=write(${DRAFT})" "--allow-tool=write(${REVIEW})")
+          fi
+          # No shell commands, no repo modifications outside the exact same
+          # owner receipts. All sources are subsequently independently checked.
+          copilot -p "$OWNER_PROMPT" --no-ask-user --no-custom-instructions \
+            --no-auto-update --excluded-tools='bash,task' \
+            --allow-tool='read' --allow-tool='url' \
+            "${COPILOT_WRITE_ARGS[@]}" \
+            > /tmp/kmulti-existing-original-owner.log
+          if [ ! -s "$OUTPUT" ]; then
+            echo '::error::KMULTI_ORIGINAL_COPILOT_OWNER_DID_NOT_CREATE_REAL_RECEIPT'
+            exit 1
+          fi
+          # The original single-file intake checks exact metadata, sources and
+          # semantics further downstream; never silently accept wrong batch.
+          python - <<'PY_ORIGINAL_OWNER_IDENTITY'
+          import os,json
+          from pathlib import Path
+          p=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          b=p['k0_intake']['batch_sha256']
+          root=Path('kmulti_research_requests')/(b+'.json')
+          draft=Path('kmulti_author_drafts')/(b+'.json')
+          review=Path('kmulti_source_semantic_reviews')/(b+'.json')
+          for path in (root,draft,review):
+              if path.is_file():
+                  doc=json.loads(path.read_text(encoding='utf-8'))
+                  if doc.get('source_batch_sha256')!=b or doc.get('publish_allowed') is not False:
+                      raise SystemExit('KMULTI_AUTONOMOUS_OWNER_UNTRUSTED_ORIGINAL_IDENTITY')
+          if draft.is_file():
+              d=json.loads(draft.read_text(encoding='utf-8'))
+              expected=p['word_press_order_receipt']['items']
+              originals=p['k0_intake']['items']
+              actual=d.get('articles')
+              if (not isinstance(actual,list) or len(actual)!=len(originals)
+                  or any(a.get('article_id')!=receipt['article_id'] or
+                         a.get('original_five_fields')!=original
+                         for a,receipt,original in zip(actual,expected,originals))):
+                  raise SystemExit('KMULTI_AUTONOMOUS_OWNER_CHANGED_ORIGINAL_WORDPRESS_FIELDS')
+          PY_ORIGINAL_OWNER_IDENTITY
+          echo "owner_changed=true" >> "$GITHUB_OUTPUT"
+          if [ "$PHASE" = research ]; then
+            echo "research_submitted=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Original K-Multi ${PHASE} owner executed with narrow file permissions, no silent QA bypass." >> "$GITHUB_STEP_SUMMARY"
       - name: Connect the EXISTING Hobby research owner and drafted articles for this exact WP batch
         id: hobby_live
         if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
         env:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
           CURRENT_SOURCE_BEFORE: ${{ github.event.before }}
+          AUTO_ORIGINAL_RESEARCH_SUBMITTED: ${{ steps.hobby_auto.outputs.research_submitted }}
         run: |
           set -euo pipefail
           # ORIGINAL final owner: when the CURRENT original QA owner has
@@ -217,7 +348,7 @@ jobs:
           # research submission (or on a deliberate manual original-workflow run).
           # Transport retry and content approval remain separate.
           if [ -s "$ORIGINAL_RESEARCH" ] && [ ! -e "$VERIFIED_RESEARCH" ] && {
-              [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || {
+              [ "$AUTO_ORIGINAL_RESEARCH_SUBMITTED" = "true" ] || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || {
                 [ -n "$CURRENT_SOURCE_BEFORE" ] &&
                 git diff --name-only "$CURRENT_SOURCE_BEFORE" HEAD -- "$ORIGINAL_RESEARCH" |
                   grep -Fqx "$ORIGINAL_RESEARCH";
@@ -1160,6 +1291,7 @@ jobs:
           for original_path in \
             "kmulti_approved_rulebooks/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_research_orders/${CURRENT_HOBBY_BATCH}.json" \
+            "kmulti_research_requests/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_research_receipts/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_qa_evidence/${CURRENT_HOBBY_BATCH}.json" \
             "kmulti_qa_owner_repairs/${CURRENT_HOBBY_BATCH}-hobby-workflow.json" \
