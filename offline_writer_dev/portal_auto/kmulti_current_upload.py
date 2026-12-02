@@ -190,6 +190,12 @@ def select_author_submission_original(before, after, repo_root):
             raise UploadBlocked("CURRENT_QA_RULEBOOK_PORTAL_INVALID")
     # Several real-wordpress replay files may contain the exact same batch.
     # They are safe only if their original WordPress envelope is IDENTICAL.
+    # Only the existing K-Multi ORIGINAL intake validator can identify
+    # a real WordPress source. A deliberately falsified test JSON may copy
+    # an authentic batch hash; it must not poison future author/QA returns.
+    # No new portal/type/editorial decision or alternate validator.
+    from kmulti_portal_entry import verify_source, load_registry, EntryBlocked
+    registry = load_registry(Path(__file__).with_name("KMULTI_PORTAL_REGISTRY.json"))
     selected = None
     original_bytes = None
     for candidate in sorted((Path(repo_root) / "kmulti_inbox").glob("*.json")):
@@ -204,6 +210,14 @@ def select_author_submission_original(before, after, repo_root):
                 not isinstance(obj.get("k0_intake"), dict) or
                 obj["k0_intake"].get("batch_sha256") != source_hash):
             continue
+        try:
+            verified = verify_source(obj, registry)
+        except (EntryBlocked, KeyError, TypeError, ValueError):
+            # Invalid/replayed negative-test material cannot override the
+            # immutable original source selected for a real author return.
+            continue
+        if verified["source_batch_sha256"] != source_hash:
+            raise UploadBlocked("CURRENT_AUTHOR_ORIGINAL_SOURCE_IDENTITY_MISMATCH")
         if original_bytes is not None and raw != original_bytes:
             raise UploadBlocked("CURRENT_AUTHOR_BATCH_AMBIGUOUS_ORIGINAL")
         original_bytes = raw
