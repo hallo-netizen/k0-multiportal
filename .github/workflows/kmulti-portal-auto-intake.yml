@@ -368,6 +368,7 @@ jobs:
           fi
           echo "Original K-Multi ${PHASE} owner executed with narrow file permissions, no silent QA bypass." >> "$GITHUB_STEP_SUMMARY"
           KMULTI_ORIGINAL_SCRIPT
+          bash -n /tmp/kmulti_original_owner_cycle.sh
           chmod 700 /tmp/kmulti_original_owner_cycle.sh
           bash /tmp/kmulti_original_owner_cycle.sh
       - name: Connect the EXISTING Hobby research owner and drafted articles for this exact WP batch
