@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "c5f6a25f33a309fef937fbdb5ef5aef4728fa2fce7695717e8640aa3e9f6d85b",
   "original_article_ids": [
     "article:b73d44139468c8707d656c52",
@@ -10,8 +11,68 @@
     "article:57aa8fac0cceb1a82c460d1e",
     "article:4b72f7bd9088b2e0d2bc7f02"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:f4311ba0fd2bb41f7381187b\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"auswählen\",\"familienhaus\",\"kamera\",\"türklingel\",\"zweifamilienhaus\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"0352d424cfa96f60b2a7d9edd82f018e2bfb5d89c0a003fbc46847956a70ca47\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:895a8fc0989e637bda37b0ca\",\"findings\":[{\"evidence\":{\"max\":900,\"min\":750,\"total\":936},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"7d488ed48f5406f311c4ea45d4fd876f883c59d3305730e7d90fe1a19752ad7b\",\"rule_ids\":[\"words.hard_total_range\"]},{\"article_id\":\"article:1b99f049a901667d46496eca\",\"findings\":[{\"evidence\":{\"max\":900,\"min\":750,\"total\":945},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"f8a2669576436bfe5126e3ac6b3cf45536527cf13c4633109d5620e0a97d1a44\",\"rule_ids\":[\"words.hard_total_range\"]},{\"article_id\":\"article:57aa8fac0cceb1a82c460d1e\",\"findings\":[{\"evidence\":{\"max\":900,\"min\":750,\"total\":943},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"630447bdb4684e0cadfba333413ab1ec728b38e716e7ed34a1821a7276b1b00c\",\"rule_ids\":[\"words.hard_total_range\"]},{\"article_id\":\"article:4b72f7bd9088b2e0d2bc7f02\",\"findings\":[{\"evidence\":{\"max\":900,\"min\":750,\"total\":939},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"c80d6a43a37ab5e75af61b9ed0988d04f8d563904cd443995067e7f22a62478a\",\"rule_ids\":[\"words.hard_total_range\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:b73d44139468c8707d656c52",
+      "rule": "DE_COMPOUND_COHERENCY",
+      "message": "Uneinheitliche Verwendung von Bindestrichen. Der Text enthält sowohl 'Netzwerkkamera' als auch 'Netzwerk-Kamera'.",
+      "excerpt": "he Verbindung nach außen benötigen.\n\nDie passende Netzwerkkamera ergibt sich aus dem gewünschten Bildzugriff, dem "
+    },
+    {
+      "article_id": "article:b73d44139468c8707d656c52",
+      "rule": "DE_COMPOUND_COHERENCY",
+      "message": "Uneinheitliche Verwendung von Bindestrichen. Der Text enthält sowohl 'Netzwerkkamera' als auch 'Netzwerk-Kamera'.",
+      "excerpt": "ungen überprüfen und bei Bedarf anpassen können.\n\nNetzwerkkamera mit einem Funktionstest auswählen\n\nVergleichen Si"
+    },
+    {
+      "article_id": "article:b73d44139468c8707d656c52",
+      "rule": "DE_COMPOUND_COHERENCY",
+      "message": "Uneinheitliche Verwendung von Bindestrichen. Der Text enthält sowohl 'Netzwerkkamera' als auch 'Netzwerk-Kamera'.",
+      "excerpt": "lichen Bedarf entsprechen.\n\nFazit\n\nEine geeignete Netzwerkkamera sollte zum vorhandenen Anschluss und zu den gewün"
+    },
+    {
+      "article_id": "article:1b99f049a901667d46496eca",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "er Menüleiste den Bereich Ablage und anschließend Neues Image sowie Leeres Image. Apple bezeichnet den Me"
+    },
+    {
+      "article_id": "article:1b99f049a901667d46496eca",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "Bereich Ablage und anschließend Neues Image sowie Leeres Image. Apple bezeichnet den Menüpunkt als Blank I"
+    },
+    {
+      "article_id": "article:1b99f049a901667d46496eca",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": " Leeres Image. Apple bezeichnet den Menüpunkt als Blank Image.\n\nGeben Sie einen Dateinamen, den vorgesehe"
+    },
+    {
+      "article_id": "article:57aa8fac0cceb1a82c460d1e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ng BitLocker in den Editionen Pro, Enterprise und Education zur Verfügung. Auf einem Mac beschreibt Apple die"
+    },
+    {
+      "article_id": "article:57aa8fac0cceb1a82c460d1e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rkverschlüsselung für Windows Pro, Enterprise und Education bereit. Öffnen Sie über die Windows-Suche die Bit"
+    },
+    {
+      "article_id": "article:57aa8fac0cceb1a82c460d1e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "sselung schützen. Für Windows Pro, Enterprise und Education beschreibt Microsoft BitLocker. Bei geeigneten ex"
+    },
+    {
+      "article_id": "article:4b72f7bd9088b2e0d2bc7f02",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "ählen Sie dort Dokument schützen und anschließend Mit Kennwort verschlüsseln. Microsoft beschreibt dies"
+    }
+  ],
   "publish_allowed": false
 }
