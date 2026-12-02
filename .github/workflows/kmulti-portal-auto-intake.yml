@@ -11,16 +11,6 @@ on:
       - 'kmulti_approved_rulebooks/*.json'
       - 'kmulti_qa_certificates/*.json'
   workflow_dispatch:
-    inputs:
-      original_wordpress_file:
-        description: 'Existing unchanged kmulti_inbox original file for bounded SAME-batch continuation'
-        type: string
-        required: false
-      auto_attempt:
-        description: 'Original owner continuation number (at most five)'
-        type: string
-        required: false
-        default: '0'
 permissions:
   contents: write
   copilot-requests: write
@@ -51,7 +41,6 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
-          ORIGINAL_WORDPRESS_CONTINUE: ${{ inputs.original_wordpress_file || '' }}
         run: |
           set -euo pipefail
           python - <<'PY' > /tmp/kmulti-current-file.txt
@@ -61,16 +50,7 @@ jobs:
           from kmulti_current_upload import (guard_git_diff,
               select_current_upload, select_author_submission_original)
           if os.environ['EVENT']!='push':
-              filename=os.environ.get('ORIGINAL_WORDPRESS_CONTINUE','')
-              if filename:
-                  candidate=Path(filename)
-                  if (candidate.parent != Path('kmulti_inbox') or
-                          not candidate.name.endswith('.json') or
-                          not candidate.is_file() or candidate.is_symlink()):
-                      raise SystemExit('KMULTI_CONTINUE_MUST_USE_EXISTING_ORIGINAL_INBOX_FILE')
-                  current=str(candidate)
-              else:
-                  current=None
+              current=None
           else:
               before,after=os.environ['BEFORE'],os.environ['GITHUB_SHA']
               current=select_current_upload(guard_git_diff(before,after),Path('.'))
@@ -170,7 +150,7 @@ jobs:
         env:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
           GITHUB_TOKEN: ${{ github.token }}
-          AUTO_ATTEMPT: ${{ inputs.auto_attempt || '0' }}
+          AUTO_ATTEMPT: '0'
         run: |
           set -euo pipefail
           cat > /tmp/kmulti_original_owner_cycle.sh <<'KMULTI_ORIGINAL_SCRIPT'
@@ -214,7 +194,7 @@ jobs:
             0|1|2|3|4) ;;
             *) echo '::error::KMULTI_AUTONOMOUS_ORIGINAL_OWNER_BOUNDED_LIMIT'; exit 1 ;;
           esac
-          npm install -g @github/copilot
+          if ! command -v copilot >/dev/null 2>&1; then npm install -g @github/copilot; fi
           export COPILOT_AUTO_UPDATE=false
           if [ "$PHASE" = research ]; then
             OWNER_PROMPT="You ARE the existing original K-Multi neutral researcher for Hobby Depot. Read @${CURRENT_UPLOAD} and @KMULTI_SHARED_RESEARCH_ORDER.json and @offline_writer_dev/portal_auto/kmulti_source_owner_policy.py. For EACH article in the exact original order, find genuine official publisher or recognized authority pages on the actual subject, using web_fetch and READ only. Create the JSON file ${RESEARCH} with contract KMULTI_COMMON_ORIGINAL_CHAT_RESEARCH_SUBMISSION_V1, source_batch_sha256 ${BATCH}, research_owner ONE_PORTAL_NEUTRAL_SOURCE_OWNER, source_stage RESEARCHER_EXCERPTS_SUBMITTED_TO_EXISTING_SINGLE_SOURCE_CAPTURE, verification_status PENDING_NATIVE_ORIGINAL_SOURCE_CAPTURE, portal_text_rules_loaded false, article_metadata_redecided false, publish_allowed false, and evidence_by_position array. Each position must have facts array of at least two DIFFERENT credible HTTPS publisher URLs, with fact fields statement, source_url, evidence_text. evidence_text MUST be a short EXACT text excerpt genuinely found on that particular source page, NOT paraphrase. Never invent quotes or sources. Do NOT alter any other file or approve QA. The native original GitHub source owner will independently verify every excerpt. Write ONLY ${RESEARCH}. No questions."
@@ -398,7 +378,7 @@ jobs:
           CURRENT_SOURCE_BEFORE: ${{ github.event.before }}
           AUTO_ORIGINAL_RESEARCH_SUBMITTED: ${{ steps.hobby_auto.outputs.research_submitted }}
           GITHUB_TOKEN: ${{ github.token }}
-          AUTO_ATTEMPT: ${{ inputs.auto_attempt || '0' }}
+          AUTO_ATTEMPT: '0'
         run: |
           set -euo pipefail
           original_hobby_owner_cycle() {
