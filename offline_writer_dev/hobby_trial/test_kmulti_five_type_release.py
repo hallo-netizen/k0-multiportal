@@ -67,6 +67,21 @@ def hypothetical_draft(original):
             "articles":articles}
 
 
+def simulated_category_content_review(row, linked, article, portal):
+    """Synthetic transport fixture only: never an actual semantic approval."""
+    import re
+    from html import unescape
+    plain=" ".join(unescape(re.sub(r"<[^>]*>", " ", article["html"])).split())
+    return {"status":"PASS","portal_id":portal,"article_id":linked["article_id"],
+            "article_html_sha256":digest_bytes(article["html"]),
+            "title":row["title"],"target_keyword":row["target_keyword"],
+            "search_intent":linked.get("search_intent"),"category_slug":row["category"],
+            "category_name":row["category"],"category_path":["TEST-ONLY",row["category"]],
+            "category_parent_reference":"TEST-ONLY","taxonomy_source":"TEST-ONLY",
+            "subject":row["title"],"reason":"Synthetic transport evidence only, not a content judgment.",
+            "leaf":True,"best_fit":True,"article_excerpt":plain[:80].strip()}
+
+
 def hypothetical_evidence(original,draft,book):
     rules=json.loads(CATALOG_PATH.read_text(encoding="utf-8"))["rules"]
     items=[]
@@ -86,6 +101,10 @@ def hypothetical_evidence(original,draft,book):
                      "results":[{"rule_id":rule["id"],"status":"PASS"} for rule in rules]},
             "authoring_approved":True,
         })
+        category=next(r for r in items[-1]["rules"]["results"]
+                      if r["rule_id"]=="wordpress.semantic_category_binding")
+        category["category_content_review"]=simulated_category_content_review(
+            row,linked,article,"hobby_depot")
     return {"contract":"KMULTI_HOBBY_FULL_QA_EVIDENCE_V1",
             "source_batch_sha256":original["k0_intake"]["batch_sha256"],
             "rulebook_sha256":sha(book),"items":items,
@@ -120,6 +139,21 @@ class FiveTypeFinalGateSafety(unittest.TestCase):
                     self.book if book is None else book,
                     self.cert if cert is None else cert,
                     self.pub if pub is None else pub)
+
+    def test_category_existence_and_pass_without_content_review_are_not_approval(self):
+        for mode in ("missing","wrong_slug","refused","not_leaf","not_best"):
+            with self.subTest(mode=mode):
+                evidence=copy.deepcopy(self.evidence)
+                rule=next(r for r in evidence["items"][0]["rules"]["results"]
+                          if r["rule_id"]=="wordpress.semantic_category_binding")
+                proof=rule["category_content_review"]
+                if mode=="missing": rule.pop("category_content_review")
+                elif mode=="wrong_slug": proof["category_slug"]="vanilleeis"
+                elif mode=="refused": proof["status"]="FAIL"
+                elif mode=="not_leaf": proof["leaf"]=False
+                else: proof["best_fit"]=False
+                with self.assertRaisesRegex(KMultiBlocked,"ORIGINAL_CATEGORY_CONTENT_REVIEW"):
+                    quality_payload(self.original,self.draft,evidence,self.book)
 
     def test_01_only_hypothetically_signed_bundle_preserves_all_5_types(self):
         """A pure transport fixture. This is NEVER proof of real approval."""

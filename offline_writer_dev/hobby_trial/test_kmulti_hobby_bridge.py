@@ -361,7 +361,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertFalse(item['authoring_approved'])
             self.assertEqual(item['rules']['status'],
                              'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
-            self.assertEqual(item['failed_rule_ids'],['links.bound_pairs_exact'])
+            self.assertEqual(set(item['failed_rule_ids']),{'links.bound_pairs_exact','wordpress.semantic_category_binding'})
             checked=next(x for x in results
                 if x['rule_id']=='links.bound_pairs_exact')
             self.assertEqual(checked['status'],'FAIL')
@@ -476,7 +476,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertEqual(item['rules']['status'],
                              'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
             self.assertFalse(item['authoring_approved'])
-            self.assertEqual(item['failed_rule_ids'],['links.bound_pairs_exact'])
+            self.assertEqual(set(item['failed_rule_ids']),{'links.bound_pairs_exact','wordpress.semantic_category_binding'})
             self.assertEqual(len(item['pending_hard_rule_ids']),7)
 
     def test_one_original_full_batch_owner_then_unchanged_final_gate_denies_unsupported_approval(self):

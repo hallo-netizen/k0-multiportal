@@ -12,7 +12,7 @@ import json
 import re
 import unicodedata
 from pathlib import Path
-from kmulti_hobby_bridge import open_package, sha, KMultiBlocked
+from kmulti_hobby_bridge import open_package, sha, KMultiBlocked, category_content_review_matches
 
 IMPORT_CONTRACT = "PFERDE_ATELIER_WORDPRESS_IMPORT_V1"  # opaque legacy WP transport ID
 CERT_CONTRACT = "KMULTI_SIGNED_QA_RELEASE_CERTIFICATE_V1"
@@ -277,6 +277,14 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
                for v in byid.values()):
             deny('INVALID_RULE_RESULT_STATUS')
         if qa.get('authoring_approved') is not True:deny('INDEPENDENT_KMULTI_AUTHOR_NOT_APPROVED')
+        if 'wordpress.semantic_category_binding' in hard:
+            category_result=next(r for r in results
+                if r['rule_id']=='wordpress.semantic_category_binding')
+            if not category_content_review_matches(
+                    category_result.get('category_content_review'),orig,
+                    receipt['items'][i],wr['html'],
+                    'hab_und_bewahr' if is_hab else 'hobby_depot'):
+                deny('ORIGINAL_CATEGORY_CONTENT_REVIEW_MISSING_OR_NOT_BOUND_RETURN_TO_CATEGORY')
     payload={'source_batch_sha256':batch['batch_sha256'],'rulebook_sha256':sha(book),
        'draft_sha256':sha(draft),'quality_evidence_sha256':sha(evidence),
        'article_count':len(items),'publish_allowed':False,

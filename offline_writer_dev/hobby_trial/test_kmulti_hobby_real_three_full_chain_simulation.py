@@ -502,11 +502,10 @@ def simulate_current_three_original_batch():
                     'READY_FOR_WORDPRESS_DRAFT_VERIFY'
                 for item in real_qa['items']),
             "CURRENT_GENUINE_121_OWNER_RECEIPT_NOT_PRE_WORDPRESS_APPROVED")
-    genuine=quality_payload(original,draft,real_qa,book)
-    confirm(genuine.get('status')==
-            'PRE_WORDPRESS_QA_BOUND_POST_IMPORT_VERIFICATION_PENDING' and
-            genuine.get('publish_allowed') is False,
-            "CURRENT_GENUINE_QA_TRANSPORT_IDENTITY_INVALID")
+    # The historical owner receipt reported PASS before semantic category
+    # review was required. It must not be silently upgraded to real approval.
+    old_category_gate=blocked(lambda: quality_payload(original,draft,real_qa,book),
+        "ORIGINAL_CATEGORY_CONTENT_REVIEW_MISSING_OR_NOT_BOUND_RETURN_TO_CATEGORY")
     # Negative test: withhold real QA deliberately; final owner must fail closed.
     gate=blocked(lambda: quality_payload(original,draft,{},book),
                  "FULL_QA_EVIDENCE_ABSENT")
@@ -542,7 +541,9 @@ def simulate_current_three_original_batch():
         "old_LT68_PASS_never_reused_for_changed_HTML":True,
         "LT68_rerun_in_this_simulation":False,
         "real_121_rule_ids":121,
-        "real_pre_wordpress_107_hard_pass":True,
+        "real_pre_wordpress_107_hard_pass":False,
+        "historical_107_reported_pass":True,
+        "historical_missing_category_review_blocks":old_category_gate,
         "real_full_114_hard_done":False,
         "real_pending_post_wordpress_rules":7,
         "real_production_release_block":gate,
@@ -573,13 +574,13 @@ def main():
     current=simulate_current_three_original_batch()
     report={
         "contract":"KMULTI_HOBBY_FULL_CHAIN_SIMULATION_EVIDENCE_NOT_IMPORT_V1",
-        "status":"CURRENT_REAL_THREE_FAQ_PRE_WORDPRESS_APPROVED_POST_WORDPRESS_PENDING",
+        "status":"CURRENT_REAL_THREE_FAQ_HISTORICAL_QA_CATEGORY_REVIEW_REQUIRED",
         "real_original_path":actual,
         "synthetic_positive_transport_test":fake,
         "current_three_real_wordpress_articles_full_chain_simulation":current,
         "current_real_quality_gate_not_paper_overridden":True,
         "current_positive_wordpress_transport_simulated_not_published":True,
-        "real_approved_article_count_pre_wordpress":3,
+        "real_approved_article_count_pre_wordpress":0,
         "real_remaining_post_wordpress_rules_per_article":7,
         "real_wordpress_output_file":None,
         "safe_to_publish":False,
@@ -593,7 +594,7 @@ def main():
         "original_sources":10,
         "matched_quotes":16,
         "existing_LT68_passed":3,
-        "107_real_pre_wordpress_QA_owner_passed":True,
+        "107_real_pre_wordpress_QA_owner_passed":False,
         "7_real_post_wordpress_checks_pending":True,
         "actual_WordPress_import_created":False,
         "fake_signed_positive_in_temporary_directory_deleted":True,
