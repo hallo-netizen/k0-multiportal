@@ -242,6 +242,118 @@ jobs:
             echo '::error::KMULTI_ORIGINAL_COPILOT_OWNER_DID_NOT_CREATE_REAL_RECEIPT'
             exit 1
           fi
+          # Rebind exact native publisher evidence and exact manuscript hashes.
+          # The AI must already have explicitly completed real source/editorial
+          # review; this binding is NOT a second quality decision or a fake PASS.
+          if [ -s "$DRAFT" ] && [ -s "$REVIEW" ] && [ -s "$VERIFIED" ]; then
+            python - <<'PY_ORIGINAL_HOBBY_OWNER_BIND'
+          import json,os,hashlib,subprocess,re
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from html import unescape
+          p=json.loads(Path(os.environ['CURRENT_UPLOAD']).read_text(encoding='utf-8'))
+          b=p['k0_intake']['batch_sha256']
+          draft_path=Path('kmulti_author_drafts')/(b+'.json')
+          review_path=Path('kmulti_source_semantic_reviews')/(b+'.json')
+          verified_path=Path('kmulti_research_receipts')/(b+'.json')
+          author=json.loads(draft_path.read_text(encoding='utf-8'))
+          report=json.loads(review_path.read_text(encoding='utf-8'))
+          source=json.loads(verified_path.read_text(encoding='utf-8'))
+          original=p['k0_intake']['items']
+          issuer=p['word_press_order_receipt']['items']
+          originals=author.get('articles')
+          reviewed=report.get('items')
+          if (report.get('contract')!='KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1'
+              or report.get('status')!='FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE'
+              or report.get('source_batch_sha256')!=b or
+              report.get('original_portal_id')!='hobby_depot' or
+              report.get('independent_human_review_claimed') is not False or
+              report.get('unresolved_semantic_findings_within_existing_evidence')!=0 or
+              report.get('actual_full_fact_pack_approved') is not True or
+              not isinstance(originals,list) or len(originals)!=len(original) or
+              not isinstance(reviewed,list) or len(reviewed)!=len(originals)):
+              raise SystemExit('KMULTI_AUTONOMOUS_ORIGINAL_SEMANTIC_REVIEW_NOT_TRULY_COMPLETED')
+          if source.get('status')!='SOURCE_EXCERPTS_MATCHED_OFFLINE_NO_WRITER_RELEASE' or len(source.get('items') or [])!=len(original):
+              raise SystemExit('KMULTI_AUTONOMOUS_SOURCE_CAPTURE_NOT_NATIVE_VERIFIED')
+          total_paragraphs=total_traces=0
+          used_urls=set()
+          for i,(a,r,meta,identity,capture) in enumerate(zip(
+              originals,reviewed,original,issuer,source['items'])):
+              html=a.get('html')
+              if (a.get('article_id')!=identity['article_id'] or
+                  a.get('original_five_fields')!=meta or
+                  r.get('article_id')!=identity['article_id'] or
+                  not isinstance(html,str) or not html.startswith('<article') or
+                  r.get('source_owner_semantic_decision')!='FULL_VERIFIED_FACT_PACK_CERTIFIED' or
+                  r.get('conclusions_restate_reviewed_claims')!=1 or
+                  r.get('new_untraced_numeric_claims')!=[] or
+                  r.get('unsupported_new_official_rules_in_text')!=[] or
+                  r.get('original_editorial_owner_review',{}).get('status')!='PASS'):
+                  raise SystemExit('KMULTI_AUTONOMOUS_ORIGINAL_AUTHOR_EDITORIAL_IDENTITY_OR_REVIEW_INVALID')
+              verified_facts=capture.get('source_checked_facts') or []
+              from_capture={}
+              for f in verified_facts:
+                  from_capture.setdefault(f.get('source_text_sha256'),[]).append(f)
+              if len({x.get('source_url') for x in verified_facts})<2:
+                  raise SystemExit('KMULTI_AUTONOMOUS_AUTHOR_SOURCE_BREADTH_NOT_VERIFIED')
+              if not set(a.get('sources') or []).issubset({f.get('source_url') for f in verified_facts}):
+                  raise SystemExit('KMULTI_AUTONOMOUS_AUTHOR_NEW_UNVERIFIED_SOURCE')
+              paras=list(re.finditer(r'<p(?:\s[^>]*)?>(.*?)</p>',html,re.I|re.S))
+              rows=[]
+              for match in paras:
+                  paragraph=unescape(re.sub(r'<[^>]+>','',match.group(1)))
+                  text=' '.join(paragraph.split())
+                  for marker in re.findall(r'<span\b[^>]*\bclass="ppm-source-trace"[^>]*>',match.group(1),re.I):
+                      attrs=dict(re.findall(r'([\w-]+)="([^"]*)"',marker))
+                      fid=attrs.get('data-fact-id')
+                      candidate=[f for f in from_capture.get(attrs.get('data-source-hash'),[]) if
+                          urlsplit(f['source_url']).hostname==attrs.get('data-source-title')]
+                      if not fid or len(candidate)!=1 or not text:
+                          raise SystemExit('KMULTI_AUTONOMOUS_SOURCE_TRACE_NOT_MATCHED_BY_NATIVE_PUBLISHER')
+                      f=candidate[0];used_urls.add(f['source_url'])
+                      rows.append({
+                          'fact_id':fid,'article_id':a['article_id'],
+                          'original_url':f['source_url'],
+                          'original_capture_sha256':f['source_text_sha256'],
+                          'source_title_from_original_publisher':attrs['data-source-title'],
+                          'original_source_excerpt':f['evidence_text'],
+                          'source_quotation_anchor':text[:40],
+                          'proof_level':'SIGNED_ORIGINAL_FACT_PACK_VERIFIED',
+                          'capture_scope':'ORIGINAL_NATIVE_GITHUB_PUBLISHER_TEXT_CAPTURE',
+                          'review_date':'2026-12-02'})
+              if len(rows)<3 or len({x['fact_id'] for x in rows})!=len(rows):
+                  raise SystemExit('KMULTI_AUTONOMOUS_ORIGINAL_SOURCE_FACT_TRACES_TOO_FEW_OR_DUPLICATE')
+              r['fact_trace_bindings_pre_full_HARD_QA']=rows
+              r['fact_trace_binding_count']=len(rows)
+              r['original_plan_slot']=meta['plan_slot']
+              r['article_title']=meta['title']
+              r['source_urls']=a['sources']
+              r['html_sha256']=hashlib.sha256(html.encode('utf-8')).hexdigest()
+              r['original_paragraphs_semantically_reviewed']=len(paras)
+              edit=r['original_editorial_owner_review']
+              edit['original_batch_sha256']=b
+              edit['article_html_sha256']=r['html_sha256']
+              edit['independent_human_review_claimed']=False
+              r.pop('original_wp_link_registry',None)
+              total_paragraphs+=len(paras)
+              total_traces+=len(rows)
+          report['reviewed_article_count']=len(originals)
+          report['reviewed_paragraph_count']=total_paragraphs
+          report['reviewed_source_quote_count']=total_traces
+          report['original_official_or_club_source_capture_count']=len(used_urls)
+          report['original_author_manuscript_blob_sha']=subprocess.check_output(
+              ['git','hash-object',str(draft_path)],text=True).strip()
+          report['original_source_http_requests_this_review']=0
+          report['new_chat_web_source_verifications']=False
+          report['publish_allowed']=False
+          review_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'owner':'KMULTI_HOBBY_SOURCE_OWNER','articles':len(originals),
+              'publisher_excerpts_native_verified':total_traces,
+              'paragraphs_reviewed':total_paragraphs,
+              'independent_human_review_claimed':False,
+              'native_quality_pass_not_assumed':True}))
+          PY_ORIGINAL_HOBBY_OWNER_BIND
+          fi
           # The original single-file intake checks exact metadata, sources and
           # semantics further downstream; never silently accept wrong batch.
           python - <<'PY_ORIGINAL_OWNER_IDENTITY'
