@@ -11,6 +11,8 @@ from ipaddress import ip_address
 import socket
 import urllib.request
 import urllib.error
+import subprocess
+import shutil
 from urllib.parse import urlsplit
 from kmulti_source_owner_policy import approved_source_url, SourceBlocked
 
@@ -55,6 +57,30 @@ def _same_official_publisher(original_host, target_host):
     return canonical(original_host) == canonical(target_host)
 
 
+def _extract_approved_pdf_text(body):
+    """Read an independently downloaded PDF from an already approved original publisher.
+    
+    No OCR and no guessed PASS: missing converter, broken PDF or empty text block.
+    Keep the same size, DNS and publisher/redirect restrictions as HTML capture.
+    """
+    if not body.startswith(b'%PDF-'):
+        raise CaptureBlocked('SOURCE_PDF_MAGIC_INVALID')
+    pdftotext = shutil.which('pdftotext')
+    if not pdftotext:
+        raise CaptureBlocked('SOURCE_PDF_READER_NOT_AVAILABLE')
+    try:
+        converted = subprocess.run(
+            [pdftotext, '-enc', 'UTF-8', '-nopgbrk', '-', '-'],
+            input=body, capture_output=True, timeout=20, check=False)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise CaptureBlocked('SOURCE_PDF_EXTRACTION_FAILED') from exc
+    if converted.returncode != 0:
+        raise CaptureBlocked('SOURCE_PDF_EXTRACTION_FAILED')
+    result=' '.join(converted.stdout.decode('utf-8','replace').split())
+    if len(result)<60:
+        raise CaptureBlocked('SOURCE_TEXT_NOT_SUBSTANTIVE')
+    return result
+
 def _retrieve_once(approved,portal_id,scope):
     """Network transport after one research-owner suitability decision."""
     class SamePublisher(urllib.request.HTTPRedirectHandler):
@@ -78,13 +104,19 @@ def _retrieve_once(approved,portal_id,scope):
             'Accept':'text/html,text/plain', 'Accept-Encoding':'identity'})
         with urllib.request.build_opener(SamePublisher).open(request,timeout=18) as response:
             if response.status!=200:raise CaptureBlocked('SOURCE_HTTP_NOT_OK')
-            if (response.headers.get_content_type() or '') not in ('text/html','text/plain'):
-                raise CaptureBlocked('SOURCE_NOT_HTML_OR_TEXT')
+            content_type = response.headers.get_content_type() or ''
+            if content_type not in ('text/html','text/plain','application/pdf'):
+                raise CaptureBlocked('SOURCE_NOT_HTML_TEXT_OR_PDF')
             body=response.read(MAX_BYTES+1)
             if len(body)>MAX_BYTES:raise CaptureBlocked('SOURCE_BODY_TOO_LARGE')
-            enc=response.headers.get_content_charset() or 'utf-8'
-            page=body.decode(enc,'replace')
-            parser=_HTMLText();parser.feed(page);text=parser.text()
+            if content_type == 'application/pdf':
+                if not urlsplit(approved['url']).path.lower().endswith('.pdf'):
+                    raise CaptureBlocked('SOURCE_PDF_URL_MISMATCH')
+                text=_extract_approved_pdf_text(body)
+            else:
+                enc=response.headers.get_content_charset() or 'utf-8'
+                page=body.decode(enc,'replace')
+                parser=_HTMLText();parser.feed(page);text=parser.text()
     except CaptureBlocked:raise
     except (OSError,ValueError,UnicodeError) as e:
         # One original source owner: distinguish an unreachable publisher from

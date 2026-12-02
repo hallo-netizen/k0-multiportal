@@ -38,6 +38,13 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
         'Revell-Airbrushausrüstung', 'Airbrushsets', 'Airbrushprodukte'
     }),
     'harderairbrush.com': frozenset({'Harder', 'Steenbeck'}),
+    # Actual first-party product names, not an exemption for ordinary spelling:
+    # official NEONAIL, Vallejo, DSPIAE and Procreate product documentation.
+    'neonail.de': frozenset({'NEONAIL', 'Baby Boomer', 'Babyboomer'}),
+    'acrylicosvallejo.com': frozenset({'Vallejo', 'Model Air', 'Thinner',
+                                    'Airbrush Thinner', 'Flow Improver', 'Airbrush Flow Improver'}),
+    'dspiae.com': frozenset({'DSPIAE', 'PT-AB', 'Wash-Free'}),
+    'help.procreate.com': frozenset({'Procreate', 'Brush', 'Brush Sets', 'Brush Set'}),
 }
 
 # Exact spelling of names in verified original Hab source references.

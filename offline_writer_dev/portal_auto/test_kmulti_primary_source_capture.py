@@ -67,3 +67,24 @@ class RealQuoteOwnerTests(unittest.TestCase):
   bad=self.facts();bad[0]['statement']='24 Ziele'
   with self.assertRaisesRegex(CaptureBlocked,'CLAIM_MUST_NOT_REPEAT_QUOTE_AS_PROOF'):
    verify_excerpts_once('https://dsb.de/test','hobby_depot',bad,retrieve_original=lambda _:self.document())
+
+class OriginalManufacturerPDFTests(unittest.TestCase):
+ def test_original_pdf_text_extraction_positive_and_negative(self):
+  from kmulti_primary_source_capture import _extract_approved_pdf_text
+  from unittest.mock import patch,Mock
+  good=Mock(returncode=0,stdout=b'Model Air is a range of water-based, matte acrylic colors, developed especially for airbrushing. ' * 3)
+  with patch('kmulti_primary_source_capture.shutil.which',return_value='/usr/bin/pdftotext'):
+   with patch('kmulti_primary_source_capture.subprocess.run',return_value=good) as cmd:
+    result=_extract_approved_pdf_text(b'%PDF-1.6 original publisher')
+    self.assertIn('Model Air is a range of water-based',result)
+    self.assertEqual(cmd.call_count,1)
+    self.assertEqual(cmd.call_args.kwargs['input'],b'%PDF-1.6 original publisher')
+   with self.assertRaisesRegex(CaptureBlocked,'SOURCE_PDF_MAGIC_INVALID'):
+    _extract_approved_pdf_text(b'<!DOCTYPE html><html></html>')
+   with patch('kmulti_primary_source_capture.subprocess.run',return_value=Mock(returncode=2,stdout=b'')):
+    with self.assertRaisesRegex(CaptureBlocked,'SOURCE_PDF_EXTRACTION_FAILED'):
+     _extract_approved_pdf_text(b'%PDF-1.6 damaged')
+  with patch('kmulti_primary_source_capture.shutil.which',return_value=None):
+   with self.assertRaisesRegex(CaptureBlocked,'SOURCE_PDF_READER_NOT_AVAILABLE'):
+    _extract_approved_pdf_text(b'%PDF-1.6 genuine but tool missing')
+
