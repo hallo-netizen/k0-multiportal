@@ -343,4 +343,108 @@ class CurrentUploadProofTests(unittest.TestCase):
             self.assertFalse(proof.exists())
             self.assertFalse((temp/'kmulti_author_drafts'/(batch+'.json')).exists())
 
+    def test_existing_hobby_author_repair_auto_reenters_exact_same_workflow(self):
+        """Actual original GitHub handback shell, with mocked GitHub dispatch."""
+        import json
+        import os
+        import shutil
+        import subprocess
+        import textwrap
+        root=Path(__file__).resolve().parents[2]
+        workflow=(root/'.github/workflows/kmulti-portal-auto-intake.yml').read_text(encoding='utf-8')
+        start=workflow.index('          ORIGINAL_AUTHOR_RETURN="kmulti_author_drafts/')
+        end=workflow.index('          if [ -s KMULTI_WORDPRESS_IMPORT.json ]; then',start)
+        script=textwrap.dedent(workflow[start:end])
+        syntax=subprocess.run(['/bin/bash','-n'],input=script,text=True,capture_output=True)
+        self.assertEqual(syntax.returncode,0,syntax.stderr)
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp)
+            bare=base/'remote.git'
+            work=base/'work'
+            binpath=base/'bin'
+            work.mkdir()
+            binpath.mkdir()
+            def git(*args,cwd=work):
+                done=subprocess.run(['git',*args],cwd=cwd,
+                                    capture_output=True,text=True,timeout=15)
+                self.assertEqual(done.returncode,0,done.stderr)
+                return done.stdout.strip()
+            git('init','--bare',str(bare),cwd=base)
+            git('init','-b','k0-offline-rule-bindings-20261027')
+            git('config','user.name','Existing owner test')
+            git('config','user.email','existing-owner@example.invalid')
+            git('remote','add','origin',str(bare))
+            batch='d5a29c664207ad95bf34b978a10d0cc795414db4a896f80b7765db1e6c9acf07'
+            original='kmulti_inbox/Hobby-K0-Export-261202-113010.json'
+            source=work/original
+            source.parent.mkdir()
+            shutil.copyfile(root/original,source)
+            manuscript=work/'kmulti_author_drafts'/(batch+'.json')
+            manuscript.parent.mkdir()
+            manuscript.write_text('{"same_original_author":"before"}')
+            git('add','.')
+            git('commit','-m','Original existing owner receipt')
+            first=git('rev-parse','HEAD')
+            git('push','-u','origin','HEAD')
+            manuscript.write_text('{"same_original_author":"corrected real HTML"}')
+            git('add','.')
+            git('commit','-m','Original author actually repaired manuscript')
+            git('push','origin','HEAD')
+            curl=binpath/'curl'
+            curl.write_text(
+                "#!/usr/bin/env python3\nimport json,os,sys\n"
+                "open(os.environ['FAKE_GITHUB_DISPATCH_FILE'],'w').write(json.dumps(sys.argv[1:]))\n",
+                encoding='utf-8')
+            curl.chmod(0o755)
+            dispatch=base/'dispatch.json'
+            env=dict(os.environ,
+                     GITHUB_SHA=first,
+                     GITHUB_REF_NAME='k0-offline-rule-bindings-20261027',
+                     GITHUB_REPOSITORY='hallo-netizen/k0-multiportal',
+                     ORIGINAL_GITHUB_TOKEN='local-test-only',
+                     ORIGINAL_RESUME_ATTEMPT='0',
+                     CURRENT_UPLOAD=original,
+                     CURRENT_HOBBY_BATCH=batch,
+                     FAKE_GITHUB_DISPATCH_FILE=str(dispatch),
+                     PATH=str(binpath)+os.pathsep+os.environ.get('PATH',''))
+            def invoke():
+                return subprocess.run(['/bin/bash','-e','-o','pipefail','-c',script],
+                                      cwd=work,env=env,capture_output=True,
+                                      text=True,timeout=20)
+            positive=invoke()
+            self.assertEqual(positive.returncode,0,positive.stderr)
+            self.assertTrue(dispatch.is_file())
+            args=json.loads(dispatch.read_text())
+            self.assertIn('https://api.github.com/repos/hallo-netizen/k0-multiportal/actions/workflows/kmulti-portal-auto-intake.yml/dispatches',args)
+            body=json.loads(args[args.index('-d')+1])
+            self.assertEqual(body['inputs'],{'current_upload':original,'resume_attempt':'1'})
+            self.assertEqual(body['ref'],env['GITHUB_REF_NAME'])
+            # No author change: no new dispatch.
+            dispatch.unlink()
+            env['GITHUB_SHA']=git('rev-parse','HEAD')
+            no_change=invoke()
+            self.assertEqual(no_change.returncode,0,no_change.stderr)
+            self.assertFalse(dispatch.exists())
+            # Bounded recursion: a real author modification at attempt 3
+            # never creates another workflow run.
+            env['GITHUB_SHA']=first
+            env['ORIGINAL_RESUME_ATTEMPT']='3'
+            bounded=invoke()
+            self.assertEqual(bounded.returncode,0,bounded.stderr)
+            self.assertFalse(dispatch.exists())
+            # A local update that was not successfully pushed is stale,
+            # and must never dispatch over a newer owner.
+            env['ORIGINAL_RESUME_ATTEMPT']='0'
+            manuscript.write_text('{"same_original_author":"not pushed"}')
+            git('add','.')
+            git('commit','-m','Unpushed correction')
+            stale=invoke()
+            self.assertEqual(stale.returncode,0,stale.stderr)
+            self.assertFalse(dispatch.exists())
+            # A forged attempt counter fails closed.
+            env['ORIGINAL_RESUME_ATTEMPT']='bad'
+            malformed=invoke()
+            self.assertNotEqual(malformed.returncode,0)
+            self.assertFalse(dispatch.exists())
+
 if __name__ == '__main__':unittest.main()
