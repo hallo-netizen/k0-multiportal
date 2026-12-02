@@ -1,0 +1,488 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "c1d496e188d23d5286c4a63800f77fbf092acdfbbbd8de68ff1162117ac4ae9f",
+  "item_count": 10,
+  "total_claims": 32,
+  "distinct_official_sources": 12,
+  "sources": {
+    "https://www.lda.bayern.de/de/thema_videoueberwachung.html": {
+      "source_kind": "VERIFIED_OFFICIAL_BAVARIAN_DATA_PROTECTION_AUTHORITY",
+      "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b",
+      "matched_claim_count": 6
+    },
+    "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8",
+      "matched_claim_count": 2
+    },
+    "https://www.polizei-beratung.de/aktuelles/detailansicht/interaktives-haus-zeigt-einbruchgefaehrdete-stellen/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "8f6c74b7bf44786dfebc1a55cf000a2f5ba64a2ada8e3f709f3be50e7a28e28d",
+      "matched_claim_count": 1
+    },
+    "https://help.axis.com/en-us/axis-p1244": {
+      "source_kind": "VERIFIED_OFFICIAL_PRODUCT_PUBLISHER",
+      "retrieved_original_sha256": "51a5c8e38b84070148b32551804d0d14243d41d9718cd1bf0ca4e04c8c7fd5ce",
+      "matched_claim_count": 4
+    },
+    "https://www.bosch-smarthome.com/de/de/produkte/kameras/eyes-aussenkamera/": {
+      "source_kind": "VERIFIED_OFFICIAL_PRODUCT_PUBLISHER",
+      "retrieved_original_sha256": "a01585e6aec0fe2db1405c2d72325c260035fd2075238e5c6a5621982734e0b3",
+      "matched_claim_count": 2
+    },
+    "https://help.axis.com/en-us/axis-p3228-lve": {
+      "source_kind": "VERIFIED_OFFICIAL_PRODUCT_PUBLISHER",
+      "retrieved_original_sha256": "4191d053ca16a5df6e3c27ec37c2ddaa35b774a55bfd9b8178ce765a54bcb8b5",
+      "matched_claim_count": 1
+    },
+    "https://de.wikipedia.org/wiki/Kanalinspektion": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "6c481e4db9bf982792079a2ab77a9c64f148f73cf178bbd1f8088f4a049bf437",
+      "matched_claim_count": 1
+    },
+    "https://de.wikipedia.org/wiki/Kanalkamera": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4",
+      "matched_claim_count": 8
+    },
+    "https://de.wikipedia.org/wiki/Rohrreinigung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "8bf61dd5e6cc92723258e7d92fd026a92379d6e7e8446723e8a34c1f811d3607",
+      "matched_claim_count": 2
+    },
+    "https://de.wikipedia.org/wiki/Kanalreinigung": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "e16cc3d1f38deb95d997696255adb726c8e33ba7bb792a2d419abecaf4351ddf",
+      "matched_claim_count": 2
+    },
+    "https://support.blinkforhome.com/de_DE/mounting-outdoor4-camera": {
+      "source_kind": "VERIFIED_REVIEWED_MANUFACTURER",
+      "retrieved_original_sha256": "435e7eb92f4167f8461a48eacb1853322a727dbf0f65f9c35104d1400617a2f9",
+      "matched_claim_count": 2
+    },
+    "https://support.blinkforhome.com/de_DE/mounting-your-blink-indoor-and-outdoor-camera": {
+      "source_kind": "VERIFIED_REVIEWED_MANUFACTURER",
+      "retrieved_original_sha256": "b7d5c7a6844b0940b1e9f1ce3a1ccc4f6b4b88091ab6f704b7923c9ea2074bb0",
+      "matched_claim_count": 1
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:0097766d6adb0de12f6f465b",
+      "original_five_fields": {
+        "title": "Kamera für die Baustellenüberwachung auswählen",
+        "target_keyword": "baustellenüberwachung kamera",
+        "category": "einbruch-und-abwesenheit-und-le-private-renovierungsbaust-97",
+        "article_type": "Beratung",
+        "plan_slot": "611b203c6e45a805b0bf8834ce3e0401eeebeade3c3566e3f0170afb80b1239c"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "5e6aa803a35d337b",
+          "statement": "Die Überwachung öffentlicher Wege und fremder Grundstücke ist laut BayLDA in den meisten Fällen unzulässig.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "fb584324d70b4fb7",
+          "statement": "Für vernetzte Kameras empfiehlt die Polizei, voreingestellte Kennwörter zu ändern.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "86937be01a75c6ee",
+          "statement": "Die Polizei stellt mechanische Sicherung an die erste Stelle des Einbruchschutzes.",
+          "source_url": "https://www.polizei-beratung.de/aktuelles/detailansicht/interaktives-haus-zeigt-einbruchgefaehrdete-stellen/",
+          "evidence_text": "eine mechanische Sicherung an erster Stelle",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8f6c74b7bf44786dfebc1a55cf000a2f5ba64a2ada8e3f709f3be50e7a28e28d"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:b795cc86b2bc7ac257fe80a6",
+      "original_five_fields": {
+        "title": "Darf man eine Kamera auf einem Privatgrundstück installieren?",
+        "target_keyword": "kamera auf privatgrundstück",
+        "category": "einbruch-und-diebstahl-haus-und-wohnung-kameras-und-datenschutz-101",
+        "article_type": "FAQ",
+        "plan_slot": "e6354ea2baa08534365632fc6ed4fd72bf109a2df809fea78dd9fd4a62321b3d"
+      },
+      "portal_rulebook_id_after_research": "HAB_FAQ",
+      "fact_rows": [
+        {
+          "fact_id": "864012bfab186538",
+          "statement": "Auch privat betriebene Videoüberwachungsanlagen können dem Datenschutzrecht unterliegen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "Vorschriften der DS-GVO können auch für privat betriebene Videoüberwachungsanlagen gelten",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "b7d77a484649b1f1",
+          "statement": "Eigentumsschutz und Hausrecht können berechtigte Interessen für Videoüberwachung darstellen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "das Hausrecht sind zwar berechtigte Interessen für eine Videoüberwachung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "073a68e8b00273d7",
+          "statement": "Der Eigentumsschutz allein reicht meist nicht aus, um öffentliche Wege oder fremde Grundstücke zu überwachen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "5ebf1821db4647c8",
+          "statement": "Nicht mehr für den Zweck benötigte Aufnahmen sind zu löschen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "nicht mehr notwendig sind",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:5ad237aaa1bc7b60697d9993",
+      "original_five_fields": {
+        "title": "Überwachungskameras nach Aufnahmefunktion und Bedienung auswählen",
+        "target_keyword": "überwachungskameras kamera",
+        "category": "einbruch-und-haus-und-wohnung-alarm-und-uberwachung-2",
+        "article_type": "Beratung",
+        "plan_slot": "33152171e34e1a57ff30472ed2174141c71ced0079eb09472925b3d821dde93b"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "2b1db657badaa56b",
+          "statement": "Axis beschreibt für die P1244 die Wahl zwischen Netzwerkspeicher und Speicherkarte.",
+          "source_url": "https://help.axis.com/en-us/axis-p1244",
+          "evidence_text": "have an SD card installed",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "51a5c8e38b84070148b32551804d0d14243d41d9718cd1bf0ca4e04c8c7fd5ce"
+        },
+        {
+          "fact_id": "f98d19ffb5da059c",
+          "statement": "Für die P1244 dokumentiert Axis ereignisbezogene Aufzeichnung auf der lokalen Karte.",
+          "source_url": "https://help.axis.com/en-us/axis-p1244",
+          "evidence_text": "start recording to the SD card",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "51a5c8e38b84070148b32551804d0d14243d41d9718cd1bf0ca4e04c8c7fd5ce"
+        },
+        {
+          "fact_id": "0647fc4976137ca4",
+          "statement": "Teilen sich mehrere Bewohner eine smarte Anlage, empfiehlt die Polizei getrennte Nutzerprofile mit nur den erforderlichen Rechten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "nur mit den notwendigsten Rechten ein",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:18943c4e410d5fdb5b1a6a7e",
+      "original_five_fields": {
+        "title": "Kamera für Grundstücksgrenzen und Zufahrten auswählen",
+        "target_keyword": "kamera grundstück",
+        "category": "r3-grenzueberwachung-im-garten-e9b136c0",
+        "article_type": "Beratung",
+        "plan_slot": "3e9962cc543d0d0ea50a92137831f51777eb2c4e75637037f6ad82367df84822"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "623b91acf407c414",
+          "statement": "Die Überwachung öffentlicher Wege und fremder Grundstücke ist laut BayLDA in den meisten Fällen unzulässig.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "1ed485e219a8d182",
+          "statement": "Das Außenmodell verfügt über eine Maskierungsfunktion für Bildbereiche.",
+          "source_url": "https://www.bosch-smarthome.com/de/de/produkte/kameras/eyes-aussenkamera/",
+          "evidence_text": "verfügt Ihre Outdoor-Kamera über eine Maskierungsfunktion",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a01585e6aec0fe2db1405c2d72325c260035fd2075238e5c6a5621982734e0b3"
+        },
+        {
+          "fact_id": "b1723dad305cc54f",
+          "statement": "Bosch beschreibt die Eyes Außenkamera II als Kombination von Kamera und Außenleuchte.",
+          "source_url": "https://www.bosch-smarthome.com/de/de/produkte/kameras/eyes-aussenkamera/",
+          "evidence_text": "Sicherheits-Kamera mit Außenleuchte",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a01585e6aec0fe2db1405c2d72325c260035fd2075238e5c6a5621982734e0b3"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:fefbadc637a06f71ee5dce65",
+      "original_five_fields": {
+        "title": "Außenkameras ohne WLAN nach Anschlussart auswählen",
+        "target_keyword": "outdoor-kamera ohne wlan",
+        "category": "technik-und-a-alarm-internet-und-offline-sicherheitssystem-90",
+        "article_type": "Beratung",
+        "plan_slot": "514978d6b3c5da0d3133c743f3fd6ce33e4fea5e34ab71283eff33ceb58dab2a"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "0308945d1e0e74f3",
+          "statement": "Das Netzwerkkameramodell P3228-LVE besitzt einen Ethernetanschluss mit Stromversorgung über das Netzwerkkabel.",
+          "source_url": "https://help.axis.com/en-us/axis-p3228-lve",
+          "evidence_text": "RJ45 Ethernet connector with Power over Ethernet (PoE)",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "4191d053ca16a5df6e3c27ec37c2ddaa35b774a55bfd9b8178ce765a54bcb8b5"
+        },
+        {
+          "fact_id": "921b05ee70a0664d",
+          "statement": "Axis beschreibt für die P1244 die Wahl zwischen Netzwerkspeicher und Speicherkarte.",
+          "source_url": "https://help.axis.com/en-us/axis-p1244",
+          "evidence_text": "have an SD card installed",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "51a5c8e38b84070148b32551804d0d14243d41d9718cd1bf0ca4e04c8c7fd5ce"
+        },
+        {
+          "fact_id": "8343498477c87d01",
+          "statement": "Die P1244 ermöglicht die Auswahl gespeicherter Aufnahmen über ihre Bedienoberfläche.",
+          "source_url": "https://help.axis.com/en-us/axis-p1244",
+          "evidence_text": "Select your recording in the list",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "51a5c8e38b84070148b32551804d0d14243d41d9718cd1bf0ca4e04c8c7fd5ce"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:7336bddaeea233efc67de487",
+      "original_five_fields": {
+        "title": "Rohrinspektionskamera für enge Abwasserleitungen im Haus",
+        "target_keyword": "kamera für rohrinspektion",
+        "category": "wetter-und-na-starkregen-und-hoc-grundstucksentwasserung-99",
+        "article_type": "Beratung",
+        "plan_slot": "17ad478db025d15c54c593dd6985ea7adc3bf4b139cf244e4a9f8e3aff890b38"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "0b0b28e36535e572",
+          "statement": "Bei kleineren Entwässerungsrohren kommen geschobene Kameras zum Einsatz.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalinspektion",
+          "evidence_text": "Satellitenkamera durch die Leitung geschoben",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "6c481e4db9bf982792079a2ab77a9c64f148f73cf178bbd1f8088f4a049bf437"
+        },
+        {
+          "fact_id": "bb7b034ef5299b0b",
+          "statement": "Kanalkameras dienen dazu, sichtbare Schadstellen und Verstopfungen in Rohren zu lokalisieren.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalkamera",
+          "evidence_text": "Schadstellen und Blockierungen innerhalb eines Rohres",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4"
+        },
+        {
+          "fact_id": "3e4ad04e6d4fe351",
+          "statement": "Eine Beleuchtung am Objektiv dient zur Ausleuchtung des Rohrinneren.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalkamera",
+          "evidence_text": "damit der zu untersuchende Gegenstand ausgeleuchtet werden kann",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:1c25a5f8ddf37b44a70268f7",
+      "original_five_fields": {
+        "title": "Rohrreiniger mit Kamera für private Abwasserleitungen",
+        "target_keyword": "rohrreiniger mit kamera",
+        "category": "wetter-und-na-starkregen-und-hoc-grundstucksentwasserung-99",
+        "article_type": "Beratung",
+        "plan_slot": "440db69549f5ab80312050ec52583e548674c1b9525ff4ffcac95b190d6ac814"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "e6577e806427e3e6",
+          "statement": "Bei häuslichen Abwasserrohren ist eine rotierende flexible Rohrreinigungsspirale ein mechanisches Reinigungsverfahren.",
+          "source_url": "https://de.wikipedia.org/wiki/Rohrreinigung",
+          "evidence_text": "mit einer sich drehenden biegsamen Welle",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8bf61dd5e6cc92723258e7d92fd026a92379d6e7e8446723e8a34c1f811d3607"
+        },
+        {
+          "fact_id": "39459d84a0c7bbc4",
+          "statement": "Bei der Hochdruckreinigung von Kanälen wird Wasser über eine Reinigungsdüse an die Kanalwand geleitet.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalreinigung",
+          "evidence_text": "durch eine Reinigungsdüse an die Kanalwand gespritzt",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "e16cc3d1f38deb95d997696255adb726c8e33ba7bb792a2d419abecaf4351ddf"
+        },
+        {
+          "fact_id": "738fa84c2df30e05",
+          "statement": "Kanalkameras dienen dazu, sichtbare Schadstellen und Verstopfungen in Rohren zu lokalisieren.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalkamera",
+          "evidence_text": "Schadstellen und Blockierungen innerhalb eines Rohres",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:5bdd73e2d203c83f457ff806",
+      "original_five_fields": {
+        "title": "Wie funktioniert eine Rohrreinigung mit Kamera?",
+        "target_keyword": "rohrreinigung mit kamera",
+        "category": "wetter-und-na-starkregen-und-hoc-grundstucksentwasserung-99",
+        "article_type": "FAQ",
+        "plan_slot": "76e64a09dacb96b14ef6f8b33661a7c8f5d8ccf635644c5ed5f23fec675b7ba7"
+      },
+      "portal_rulebook_id_after_research": "HAB_FAQ",
+      "fact_rows": [
+        {
+          "fact_id": "68ba3033f86dcced",
+          "statement": "Bei häuslichen Abwasserrohren ist eine rotierende flexible Rohrreinigungsspirale ein mechanisches Reinigungsverfahren.",
+          "source_url": "https://de.wikipedia.org/wiki/Rohrreinigung",
+          "evidence_text": "mit einer sich drehenden biegsamen Welle",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8bf61dd5e6cc92723258e7d92fd026a92379d6e7e8446723e8a34c1f811d3607"
+        },
+        {
+          "fact_id": "ebe47332149b4139",
+          "statement": "Kanalkameras dienen dazu, sichtbare Schadstellen und Verstopfungen in Rohren zu lokalisieren.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalkamera",
+          "evidence_text": "Schadstellen und Blockierungen innerhalb eines Rohres",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4"
+        },
+        {
+          "fact_id": "33498814d1f74463",
+          "statement": "Für Kanalinspektionen stehen neben Kameras auch Druckprüfsysteme zur Verfügung.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalkamera",
+          "evidence_text": "sondern auch Druckprüfsysteme verwendet",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4"
+        },
+        {
+          "fact_id": "047628a13bc85b5b",
+          "statement": "Bei der Hochdruckreinigung von Kanälen wird Wasser über eine Reinigungsdüse an die Kanalwand geleitet.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalreinigung",
+          "evidence_text": "durch eine Reinigungsdüse an die Kanalwand gespritzt",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "e16cc3d1f38deb95d997696255adb726c8e33ba7bb792a2d419abecaf4351ddf"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:5544ab5860f753a50e1ddfb8",
+      "original_five_fields": {
+        "title": "Kamera zur Sichtkontrolle bei der Rohrreinigung auswählen",
+        "target_keyword": "kamera für rohrreinigung",
+        "category": "wetter-und-na-starkregen-und-hoc-grundstucksentwasserung-99",
+        "article_type": "Beratung",
+        "plan_slot": "93c7b270b5a1569834aa450d1e7e496319759310d8834d0b57245f92fa2ca1a0"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "8c2f800b5f696d26",
+          "statement": "Kanalkameras dienen dazu, sichtbare Schadstellen und Verstopfungen in Rohren zu lokalisieren.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalkamera",
+          "evidence_text": "Schadstellen und Blockierungen innerhalb eines Rohres",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4"
+        },
+        {
+          "fact_id": "afce09bc9b0092c7",
+          "statement": "Eine Beleuchtung am Objektiv dient zur Ausleuchtung des Rohrinneren.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalkamera",
+          "evidence_text": "damit der zu untersuchende Gegenstand ausgeleuchtet werden kann",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4"
+        },
+        {
+          "fact_id": "eda2a6f381565c0b",
+          "statement": "Für Kanalinspektionen stehen neben Kameras auch Druckprüfsysteme zur Verfügung.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalkamera",
+          "evidence_text": "sondern auch Druckprüfsysteme verwendet",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:cd0a26f85ff6b548d4c1ad59",
+      "original_five_fields": {
+        "title": "Eine Halterung für Kameras von Blink auswählen",
+        "target_keyword": "blink-kamera halterung",
+        "category": "einbruch-und-haus-und-wohnung-alarm-und-uberwachung-2",
+        "article_type": "Beratung",
+        "plan_slot": "63d9e2d78f9f2704d7828b541ca87a75fc1ebf546789fba3d036beadb13fdf18"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "7a73c39b44f422fd",
+          "statement": "Die mitgelieferte Halterung der Blink Outdoor 4 ist nur für dieses Modell vorgesehen.",
+          "source_url": "https://support.blinkforhome.com/de_DE/mounting-outdoor4-camera",
+          "evidence_text": "Die mitgelieferte Halterung ist nur mit der Outdoor 4 kompatibel",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "435e7eb92f4167f8461a48eacb1853322a727dbf0f65f9c35104d1400617a2f9"
+        },
+        {
+          "fact_id": "67629f40ab89ff22",
+          "statement": "Bei horizontaler Montage der Outdoor 4 beschreibt Blink einen rechtwinkligen Adapter.",
+          "source_url": "https://support.blinkforhome.com/de_DE/mounting-outdoor4-camera",
+          "evidence_text": "verwenden Sie den rechtwinkligen Adapter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "435e7eb92f4167f8461a48eacb1853322a727dbf0f65f9c35104d1400617a2f9"
+        },
+        {
+          "fact_id": "c58ef7a585590dcb",
+          "statement": "Bei senkrechter Montage der Outdoor und Indoor der dritten Generation rastet die Kamera direkt in die Halterung ein.",
+          "source_url": "https://support.blinkforhome.com/de_DE/mounting-your-blink-indoor-and-outdoor-camera",
+          "evidence_text": "Die Kameraöffnung rastet direkt auf der Halterung ein",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "b7d5c7a6844b0940b1e9f1ce3a1ccc4f6b4b88091ab6f704b7923c9ea2074bb0"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
