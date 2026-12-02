@@ -212,15 +212,16 @@ jobs:
           # excerpt matching is NOT a semantic / full-QA approval.
           ORIGINAL_RESEARCH="kmulti_research_requests/${CURRENT_HOBBY_BATCH}.json"
           VERIFIED_RESEARCH="kmulti_research_receipts/${CURRENT_HOBBY_BATCH}.json"
-          # An AUTHOR-only edit must NEVER repeat a blocked publisher request.
-          # The original source owner executes once for its own new/revised
-          # research submission (or on a deliberate manual original-workflow run).
-          # Transport retry and content approval remain separate.
+          # The same source owner must run when a REAL original WordPress
+          # intake arrives with research evidence already present, exactly as
+          # when the research submission itself arrives. An AUTHOR-only edit
+          # never repeats publisher retrieval. Research and factual QA remain
+          # separate original owners; neither is approved by this routing fix.
           if [ -s "$ORIGINAL_RESEARCH" ] && [ ! -e "$VERIFIED_RESEARCH" ] && {
               [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || {
                 [ -n "$CURRENT_SOURCE_BEFORE" ] &&
-                git diff --name-only "$CURRENT_SOURCE_BEFORE" HEAD -- "$ORIGINAL_RESEARCH" |
-                  grep -Fqx "$ORIGINAL_RESEARCH";
+                git diff --name-only "$CURRENT_SOURCE_BEFORE" HEAD -- "$ORIGINAL_RESEARCH" "$CURRENT_UPLOAD" |
+                  grep -Fxq -e "$ORIGINAL_RESEARCH" -e "$CURRENT_UPLOAD";
               }
             }; then
             python - <<'PY_ORIGINAL_SHARED_SOURCE_OWNER'
