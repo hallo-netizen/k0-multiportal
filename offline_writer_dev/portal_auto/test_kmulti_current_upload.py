@@ -275,4 +275,72 @@ class CurrentUploadProofTests(unittest.TestCase):
             self.assertNotEqual(bad.returncode,0,rejected)
             self.assertEqual(bad.stdout.strip(),'')
 
+    def test_existing_hobby_source_capture_returns_real_owner_repair_without_fake_pass(self):
+        """Run actual original workflow capture block with offline source owner stubs."""
+        import os
+        import re
+        import shutil
+        import subprocess
+        import sys
+        import textwrap
+        root=Path(__file__).resolve().parents[2]
+        workflow=(root/'.github/workflows/kmulti-portal-auto-intake.yml').read_text(encoding='utf-8')
+        match=re.search(
+            r"python - <<'PY_ORIGINAL_SHARED_SOURCE_OWNER'\n(.*?)\n          PY_ORIGINAL_SHARED_SOURCE_OWNER",
+            workflow,re.S)
+        self.assertIsNotNone(match)
+        script=textwrap.dedent(match.group(1))
+        batch='d5a29c664207ad95bf34b978a10d0cc795414db4a896f80b7765db1e6c9acf07'
+        with tempfile.TemporaryDirectory() as work:
+            temp=Path(work)
+            files=[
+                'kmulti_inbox/Hobby-K0-Export-261202-113010.json',
+                'kmulti_research_orders/'+batch+'.json',
+                'kmulti_research_requests/'+batch+'.json']
+            for rel in files:
+                (temp/rel).parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(root/rel,temp/rel)
+            (temp/'offline_writer_dev/portal_auto').mkdir(parents=True)
+            source=temp/'offline_writer_dev/kmulti_shared_research_evidence.py'
+            source.write_text(
+                "class ResearchBlocked(ValueError): pass\n"
+                "def document_evidence(*args, **kwargs):\n"
+                "    raise ResearchBlocked('SOURCE_OWNER_RESEARCH_EXCERPT_MISMATCH')\n",
+                encoding='utf-8')
+            (temp/'offline_writer_dev/portal_auto/kmulti_primary_source_capture.py').write_text(
+                "class CaptureBlocked(ValueError): pass\n"
+                "def _retrieve_once(*args, **kwargs): return ''\n",encoding='utf-8')
+            (temp/'offline_writer_dev/portal_auto/kmulti_source_owner_policy.py').write_text(
+                "class SourceBlocked(ValueError): pass\n"
+                "def approved_source_url(*args, **kwargs): return {}\n",encoding='utf-8')
+            env=dict(os.environ,CURRENT_UPLOAD=files[0])
+            blocked=subprocess.run([sys.executable,'-c',script],cwd=temp,env=env,
+                                   capture_output=True,text=True,timeout=20)
+            self.assertEqual(blocked.returncode,0,blocked.stderr)
+            self.assertIn('KMULTI_ORIGINAL_SOURCE_OWNER_REPAIR_QUEUED_NO_AUTHOR_OR_QA_PASS',blocked.stdout)
+            proof=temp/'kmulti_author_repairs'/(batch+'.json')
+            self.assertTrue(proof.is_file())
+            data=__import__('json').loads(proof.read_text(encoding='utf-8'))
+            self.assertEqual(data['owner'],'KMULTI_HOBBY_SOURCE_OWNER')
+            self.assertFalse(data['quality_approved'])
+            self.assertFalse(data['publish_allowed'])
+            self.assertFalse((temp/'kmulti_research_receipts'/(batch+'.json')).exists())
+            self.assertFalse((temp/'kmulti_author_drafts'/(batch+'.json')).exists())
+            # Positive owner handoff creates only a source excerpt receipt, not
+            # an approved writer, QA or WordPress release.
+            proof.unlink()
+            source.write_text(
+                "class ResearchBlocked(ValueError): pass\n"
+                "def document_evidence(order, facts, **kwargs):\n"
+                "    return {'status':'SOURCE_EXCERPTS_MATCHED_OFFLINE_NO_WRITER_RELEASE',"
+                "'writer_can_run':False,'publish_allowed':False,'items':[{} for _ in facts]}\n",
+                encoding='utf-8')
+            success=subprocess.run([sys.executable,'-c',script],cwd=temp,env=env,
+                                   capture_output=True,text=True,timeout=20)
+            self.assertEqual(success.returncode,0,success.stderr)
+            self.assertIn('KMULTI_ORIGINAL_SOURCE_OWNER_ACTUAL_EXCERPTS_MATCHED_SINGLE_CAPTURE',success.stdout)
+            self.assertTrue((temp/'kmulti_research_receipts'/(batch+'.json')).is_file())
+            self.assertFalse(proof.exists())
+            self.assertFalse((temp/'kmulti_author_drafts'/(batch+'.json')).exists())
+
 if __name__ == '__main__':unittest.main()
