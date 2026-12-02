@@ -224,7 +224,8 @@ jobs:
           assert current['current_fact_source_trace_count']==sum(x['fact_trace_binding_count'] for x in current_source['items'])
           assert current['current_source_review_paragraphs']==51
           assert current['current_existing_onefile_positive_transport_SIMULATED_ONLY']['draft_wordpress_article_count_in_temp']==3
-          assert current['real_pre_wordpress_107_hard_pass'] is True
+          assert current['real_pre_wordpress_107_hard_pass'] is False
+          assert 'ORIGINAL_CATEGORY_CONTENT_REVIEW' in current['historical_missing_category_review_blocks']
           assert current['real_full_114_hard_done'] is False
           assert current['real_pending_post_wordpress_rules']==7
           assert current['real_import_file_created'] is False
