@@ -186,4 +186,66 @@ class CurrentUploadProofTests(unittest.TestCase):
         self.assertEqual(actual,"kmulti_inbox/current.json")
         print("KMULTI_ORIGINAL_HANDOFF_CERTIFICATE_TRANSPORT_ONLY_PASS")
 
+    def test_real_hobby_author_return_ignores_invalid_negative_replay(self):
+        """Real 02 Dec originals: a forged test cannot block the good batch."""
+        import json
+        root=Path(__file__).resolve().parents[2]
+        batch="d4aa08dcd21f2b9fb387de8ed6c4aff8ba919ef6ce6d064baf176b82bdbcf23c"
+        real=root/"kmulti_inbox/20261202-kmulti-e2e-positive-existing-six-realproof.json"
+        tampered=root/"kmulti_inbox/20261202-kmulti-e2e-negative-tampered-metadata.json"
+        valid=json.loads(real.read_text(encoding="utf-8"))
+        invalid=json.loads(tampered.read_text(encoding="utf-8"))
+        self.assertEqual(valid["k0_intake"]["batch_sha256"],batch)
+        self.assertEqual(invalid["k0_intake"]["batch_sha256"],batch)
+        self.assertNotEqual(real.read_bytes(),tampered.read_bytes())
+        (self.root/"kmulti_inbox/real.json").write_bytes(real.read_bytes())
+        (self.root/"kmulti_inbox/falsified.json").write_bytes(tampered.read_bytes())
+        (self.root/"kmulti_author_drafts").mkdir()
+        rel="kmulti_author_drafts/"+batch+".json"
+        (self.root/rel).write_bytes((root/rel).read_bytes())
+        class GitResult:
+            returncode=0
+            stdout=rel+"\\n"
+        with patch("subprocess.run",return_value=GitResult()):
+            chosen=select_author_submission_original("a"*40,"b"*40,self.root)
+        self.assertEqual(chosen,"kmulti_inbox/real.json")
+
+    def test_only_falsified_original_is_never_authorized(self):
+        """The correction must not turn a negative fixture into a source."""
+        root=Path(__file__).resolve().parents[2]
+        batch="d4aa08dcd21f2b9fb387de8ed6c4aff8ba919ef6ce6d064baf176b82bdbcf23c"
+        tampered=root/"kmulti_inbox/20261202-kmulti-e2e-negative-tampered-metadata.json"
+        (self.root/"kmulti_inbox/falsified.json").write_bytes(tampered.read_bytes())
+        (self.root/"kmulti_author_drafts").mkdir()
+        rel="kmulti_author_drafts/"+batch+".json"
+        (self.root/rel).write_bytes((root/rel).read_bytes())
+        class GitResult:
+            returncode=0
+            stdout=rel+"\\n"
+        with patch("subprocess.run",return_value=GitResult()):
+            with self.assertRaisesRegex(UploadBlocked,"CURRENT_AUTHOR_ORIGINAL_WORDPRESS_FILE_MISSING"):
+                select_author_submission_original("a"*40,"b"*40,self.root)
+
+    def test_two_valid_but_differently_serialized_originals_remain_ambiguous(self):
+        """Keep the original fail-closed ambiguity protection."""
+        import json
+        root=Path(__file__).resolve().parents[2]
+        batch="d4aa08dcd21f2b9fb387de8ed6c4aff8ba919ef6ce6d064baf176b82bdbcf23c"
+        real=root/"kmulti_inbox/20261202-kmulti-e2e-positive-existing-six-realproof.json"
+        (self.root/"kmulti_inbox/original-a.json").write_bytes(real.read_bytes())
+        obj=json.loads(real.read_text(encoding="utf-8"))
+        (self.root/"kmulti_inbox/original-b.json").write_text(
+            json.dumps(obj,ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
+        self.assertNotEqual((self.root/"kmulti_inbox/original-a.json").read_bytes(),
+                            (self.root/"kmulti_inbox/original-b.json").read_bytes())
+        (self.root/"kmulti_author_drafts").mkdir()
+        rel="kmulti_author_drafts/"+batch+".json"
+        (self.root/rel).write_bytes((root/rel).read_bytes())
+        class GitResult:
+            returncode=0
+            stdout=rel+"\\n"
+        with patch("subprocess.run",return_value=GitResult()):
+            with self.assertRaisesRegex(UploadBlocked,"CURRENT_AUTHOR_BATCH_AMBIGUOUS_ORIGINAL"):
+                select_author_submission_original("a"*40,"b"*40,self.root)
+
 if __name__ == '__main__':unittest.main()
