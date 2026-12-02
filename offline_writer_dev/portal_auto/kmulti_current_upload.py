@@ -72,7 +72,7 @@ def select_author_submission_original(before, after, repo_root):
     if len(changed) == 2:
         paired={}
         for rel in changed:
-            m=re.fullmatch(r"(kmulti_research_requests|kmulti_author_drafts)/([0-9a-f]{64})\\.json",rel)
+            m=re.fullmatch(r"(kmulti_research_requests|kmulti_author_drafts)/([0-9a-f]{64})\.json",rel)
             if m:
                 paired[m.group(1)]=(m.group(2),rel)
         if set(paired)=={"kmulti_research_requests","kmulti_author_drafts"}:
