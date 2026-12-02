@@ -205,7 +205,7 @@ class CurrentUploadProofTests(unittest.TestCase):
         (self.root/rel).write_bytes((root/rel).read_bytes())
         class GitResult:
             returncode=0
-            stdout=rel+"\\n"
+            stdout=rel+"\n"
         with patch("subprocess.run",return_value=GitResult()):
             chosen=select_author_submission_original("a"*40,"b"*40,self.root)
         self.assertEqual(chosen,"kmulti_inbox/real.json")
@@ -221,7 +221,7 @@ class CurrentUploadProofTests(unittest.TestCase):
         (self.root/rel).write_bytes((root/rel).read_bytes())
         class GitResult:
             returncode=0
-            stdout=rel+"\\n"
+            stdout=rel+"\n"
         with patch("subprocess.run",return_value=GitResult()):
             with self.assertRaisesRegex(UploadBlocked,"CURRENT_AUTHOR_ORIGINAL_WORDPRESS_FILE_MISSING"):
                 select_author_submission_original("a"*40,"b"*40,self.root)
@@ -235,7 +235,7 @@ class CurrentUploadProofTests(unittest.TestCase):
         (self.root/"kmulti_inbox/original-a.json").write_bytes(real.read_bytes())
         obj=json.loads(real.read_text(encoding="utf-8"))
         (self.root/"kmulti_inbox/original-b.json").write_text(
-            json.dumps(obj,ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
+            json.dumps(obj,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
         self.assertNotEqual((self.root/"kmulti_inbox/original-a.json").read_bytes(),
                             (self.root/"kmulti_inbox/original-b.json").read_bytes())
         (self.root/"kmulti_author_drafts").mkdir()
@@ -243,7 +243,7 @@ class CurrentUploadProofTests(unittest.TestCase):
         (self.root/rel).write_bytes((root/rel).read_bytes())
         class GitResult:
             returncode=0
-            stdout=rel+"\\n"
+            stdout=rel+"\n"
         with patch("subprocess.run",return_value=GitResult()):
             with self.assertRaisesRegex(UploadBlocked,"CURRENT_AUTHOR_BATCH_AMBIGUOUS_ORIGINAL"):
                 select_author_submission_original("a"*40,"b"*40,self.root)
