@@ -1,0 +1,21 @@
+{
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
+  "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "source_batch_sha256": "c1d496e188d23d5286c4a63800f77fbf092acdfbbbd8de68ff1162117ac4ae9f",
+  "original_article_ids": [
+    "article:0097766d6adb0de12f6f465b",
+    "article:b795cc86b2bc7ac257fe80a6",
+    "article:5ad237aaa1bc7b60697d9993",
+    "article:18943c4e410d5fdb5b1a6a7e",
+    "article:fefbadc637a06f71ee5dce65",
+    "article:7336bddaeea233efc67de487",
+    "article:1c25a5f8ddf37b44a70268f7",
+    "article:5bdd73e2d203c83f457ff806",
+    "article:5544ab5860f753a50e1ddfb8",
+    "article:cd0a26f85ff6b548d4c1ad59"
+  ],
+  "owner": "KMULTI_HAB_AUTHOR",
+  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:b795cc86b2bc7ac257fe80a6\",\"findings\":[{\"evidence\":{\"max\":900,\"min\":750,\"total\":916},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"e6354ea2baa08534365632fc6ed4fd72bf109a2df809fea78dd9fd4a62321b3d\",\"rule_ids\":[\"words.hard_total_range\"]},{\"article_id\":\"article:5ad237aaa1bc7b60697d9993\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"überwachungskamera anhand eines tests festlegen\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"33152171e34e1a57ff30472ed2174141c71ced0079eb09472925b3d821dde93b\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]},{\"article_id\":\"article:7336bddaeea233efc67de487\",\"findings\":[{\"evidence\":{\"duplicate_sentence_count\":1},\"rule_id\":\"surface.repetition_forbidden\"},{\"evidence\":{},\"rule_id\":\"structure.title_not_repeated_in_body\"}],\"plan_slot\":\"17ad478db025d15c54c593dd6985ea7adc3bf4b139cf244e4a9f8e3aff890b38\",\"rule_ids\":[\"surface.repetition_forbidden\",\"structure.title_not_repeated_in_body\"]},{\"article_id\":\"article:5bdd73e2d203c83f457ff806\",\"findings\":[{\"evidence\":{\"significant_target_counts\":{\"kamera\":2,\"rohrreinigung\":4}},\"rule_id\":\"heading.keyword_staccato_forbidden\"},{\"evidence\":{\"heading_leads\":{\"aufgaben\":1,\"kann\":1,\"was\":1,\"wie\":3}},\"rule_id\":\"heading.phrase_family_repetition_forbidden\"},{\"evidence\":{\"duplicate_sentence_count\":1},\"rule_id\":\"surface.repetition_forbidden\"}],\"plan_slot\":\"76e64a09dacb96b14ef6f8b33661a7c8f5d8ccf635644c5ed5f23fec675b7ba7\",\"rule_ids\":[\"heading.keyword_staccato_forbidden\",\"heading.phrase_family_repetition_forbidden\",\"surface.repetition_forbidden\"]},{\"article_id\":\"article:5544ab5860f753a50e1ddfb8\",\"findings\":[{\"evidence\":{\"significant_target_counts\":{\"kamera\":3,\"rohrreinigung\":2}},\"rule_id\":\"heading.keyword_staccato_forbidden\"},{\"evidence\":{\"headings_not_supported_by_section\":[\"sichtkontrolle nach der reinigung planen\"]},\"rule_id\":\"heading.natural_concrete_section_language\"},{\"evidence\":{\"max\":900,\"min\":750,\"total\":911},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"93c7b270b5a1569834aa450d1e7e496319759310d8834d0b57245f92fa2ca1a0\",\"rule_ids\":[\"heading.keyword_staccato_forbidden\",\"heading.natural_concrete_section_language\",\"words.hard_total_range\"]},{\"article_id\":\"article:cd0a26f85ff6b548d4c1ad59\",\"findings\":[{\"evidence\":{\"significant_target_counts\":{\"blink\":2,\"halterung\":4,\"kamera\":2}},\"rule_id\":\"heading.keyword_staccato_forbidden\"},{\"evidence\":{\"duplicate_sentence_count\":1},\"rule_id\":\"surface.repetition_forbidden\"}],\"plan_slot\":\"63d9e2d78f9f2704d7828b541ca87a75fc1ebf546789fba3d036beadb13fdf18\",\"rule_ids\":[\"heading.keyword_staccato_forbidden\",\"surface.repetition_forbidden\"]}]",
+  "attempt": 1,
+  "publish_allowed": false
+}
