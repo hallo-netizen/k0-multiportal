@@ -48,6 +48,8 @@ OFFICIAL_PRODUCT_PUBLISHER_HOSTS = frozenset((
     'harderairbrush.com', 'www.harderairbrush.com',
     'iwata-airbrush.com', 'www.iwata-airbrush.com',
     'createxcolors.com', 'www.createxcolors.com',
+    # Revell official manufacturer shop verified from its own legal notice 2026-12-02; own-product evidence only.
+    'revell.com', 'www.revell.com',
 ))
 
 
