@@ -258,7 +258,7 @@ class CurrentUploadProofTests(unittest.TestCase):
         root=Path(__file__).resolve().parents[2]
         workflow=(root/'.github/workflows/kmulti-portal-auto-intake.yml').read_text(encoding='utf-8')
         match=re.search(
-            r"python - <<'PY' > /tmp/kmulti-current-file\\.txt\\n(.*?)\\n          PY\\n",
+            r"python - <<'PY' > /tmp/kmulti-current-file\.txt\n(.*?)\n          PY\n",
             workflow,re.S)
         self.assertIsNotNone(match,"The original workflow input selector must still exist")
         script=textwrap.dedent(match.group(1))
