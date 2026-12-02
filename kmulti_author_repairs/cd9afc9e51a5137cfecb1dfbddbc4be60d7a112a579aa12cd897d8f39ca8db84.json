@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "cd9afc9e51a5137cfecb1dfbddbc4be60d7a112a579aa12cd897d8f39ca8db84",
   "original_article_ids": [
     "article:0779326279df5fa0856bf10e",
@@ -9,8 +10,50 @@
     "article:d4d1522d013355fe1e310f5a",
     "article:9eb9c80f3ccdbded1e305dfe"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:0779326279df5fa0856bf10e\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"auswählen\",\"kamera\",\"türöffner\",\"zutritt\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"20619f9c696ed2f19ad8a37ee207891e1b9bb0550f4c52ffbfe13d34bced5fb8\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:d4d1522d013355fe1e310f5a\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"auswählen\",\"kamera\",\"kanalbefahrung\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"a04070e958f882586480de18fe5157ab9718ef24580797ca9eced66590a6120a\",\"rule_ids\":[\"heading.intent_binding\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:11f9765ab33af49425706a95",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " die benötigten Funktionen vor Ort bereitstellen. Axis beschreibt beispielsweise für seine Netzwerkkamer"
+    },
+    {
+      "article_id": "article:11f9765ab33af49425706a95",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "unterschiedliche Anforderungen an die Bedienung.\n\nAxis beschreibt in seinem Handbuch für das Modell P124"
+    },
+    {
+      "article_id": "article:11f9765ab33af49425706a95",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "reten Geräts vorführen.\n\nFür die P1244 beschreibt Axis eine ereignisbezogene Aufzeichnung direkt auf der"
+    },
+    {
+      "article_id": "article:11f9765ab33af49425706a95",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ausfall\n\nModellabhängig\n\nVerbleibende Funktionen\n\nAxis dokumentiert für die P1244 lokale Speicherung auf"
+    },
+    {
+      "article_id": "article:11f9765ab33af49425706a95",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Speichertechnik. Im Handbuch der P1244 erläutert Axis die Auswahl gespeicherter Aufnahmen aus einer Lis"
+    },
+    {
+      "article_id": "article:11f9765ab33af49425706a95",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " eine kurze Liste der unverzichtbaren Funktionen. Axis nennt für die P1244 die Speicherung im Netzwerk o"
+    },
+    {
+      "article_id": "article:11f9765ab33af49425706a95",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ie entscheidenden Auswahlfragen. Das Handbuch der Axis P1244 zeigt beispielsweise, wie eine Aufzeichnung"
+    }
+  ],
   "publish_allowed": false
 }
