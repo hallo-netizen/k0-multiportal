@@ -1,0 +1,16 @@
+{
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
+  "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "source_batch_sha256": "8c1fb0ff317a6e23dbc30d5063feed3a75b22d0eb9d98f720ceffd51f7796278",
+  "original_article_ids": [
+    "article:08bcf5bc3ccd597c659ed1e5",
+    "article:c6e726f1d95c75fb8feffad7",
+    "article:be5e7ea5192599d00081a17b",
+    "article:71efa3b006a115ddd06c34c0",
+    "article:d47b661bc0b803031d88a7d9"
+  ],
+  "owner": "KMULTI_HAB_AUTHOR",
+  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:08bcf5bc3ccd597c659ed1e5\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"innenkameras für den eigenen wohnbereich\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"0aad7f093c1eedbca02c84257f21b75cb944bf0882c6161f503ab24f73f8bf9e\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]},{\"article_id\":\"article:c6e726f1d95c75fb8feffad7\",\"findings\":[{\"evidence\":{\"first_column\":[\"Besuch vor der Tür\",\"Gemeinsamer Flur\",\"Gespeicherte Bilder\",\"Zusatzfunktionen\"],\"headers\":[\"Situation\",\"Fragestellung\",\"Vor Nutzung\"]},\"rule_id\":\"table.compact_labels\"},{\"evidence\":{\"max\":900,\"min\":750,\"total\":910},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"3947964ddfecd90f56fc432c815daa55b67162440f40771b6dee22102990f133\",\"rule_ids\":[\"table.compact_labels\",\"words.hard_total_range\"]},{\"article_id\":\"article:be5e7ea5192599d00081a17b\",\"findings\":[{\"evidence\":{\"first_column\":[\"G4 Doorbell Pro PoE Kit\",\"Eufy Video Doorbell E340\",\"Metzler XDM10\",\"Metzler IP Serie\"],\"headers\":[\"Modell oder Test\",\"Einordnung\",\"Prüfpunkt\"]},\"rule_id\":\"table.compact_labels\"},{\"evidence\":{\"max\":900,\"min\":750,\"total\":901},\"rule_id\":\"words.hard_total_range\"},{\"evidence\":{\"actual\":3,\"minimum\":4},\"rule_id\":\"structure.list_minimum_items\"}],\"plan_slot\":\"88950705a38f1b8c704370629010dd8a773ba198132a17d001bad598460f35bb\",\"rule_ids\":[\"table.compact_labels\",\"words.hard_total_range\",\"structure.list_minimum_items\"]},{\"article_id\":\"article:71efa3b006a115ddd06c34c0\",\"findings\":[{\"evidence\":{},\"rule_id\":\"structure.title_not_repeated_in_body\"}],\"plan_slot\":\"36b45bb474bb012a7ba9c93486576318aa466eda15204a10fbb022caaf0a4cc9\",\"rule_ids\":[\"structure.title_not_repeated_in_body\"]},{\"article_id\":\"article:d47b661bc0b803031d88a7d9\",\"findings\":[{\"evidence\":{\"max\":900,\"min\":750,\"total\":901},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"2a0d2d40c68974d54d30d624a1419b5d208b5d0af88315b597276a9447e0231b\",\"rule_ids\":[\"words.hard_total_range\"]}]",
+  "attempt": 1,
+  "publish_allowed": false
+}
