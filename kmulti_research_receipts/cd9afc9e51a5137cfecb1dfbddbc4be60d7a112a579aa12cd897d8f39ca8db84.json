@@ -1,0 +1,270 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "cd9afc9e51a5137cfecb1dfbddbc4be60d7a112a579aa12cd897d8f39ca8db84",
+  "item_count": 5,
+  "total_claims": 16,
+  "distinct_official_sources": 9,
+  "sources": {
+    "https://de.wikipedia.org/wiki/T%C3%BCr%C3%B6ffner": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "cc074b61b33fa778e346d1277ce0b2c95474cbe2fa2ca064cc63ebc78d8a4b57",
+      "matched_claim_count": 2
+    },
+    "https://katalog.gira.de/de-DE/datenblatt/4010337288008": {
+      "source_kind": "VERIFIED_OFFICIAL_PRODUCT_PUBLISHER",
+      "retrieved_original_sha256": "a624616fb8e52f8fcb4c49d6107106079c7d94b33930c78c3e887d7dd6617edb",
+      "matched_claim_count": 2
+    },
+    "https://de.wikipedia.org/wiki/Attrappe": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "444955b66bfe9b67c1686fe7e65c4e599cfa311d8f6046cecdcbe60a0d83fba9",
+      "matched_claim_count": 1
+    },
+    "https://www.polizei-beratung.de/aktuelles/detailansicht/interaktives-haus-zeigt-einbruchgefaehrdete-stellen/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "8f6c74b7bf44786dfebc1a55cf000a2f5ba64a2ada8e3f709f3be50e7a28e28d",
+      "matched_claim_count": 1
+    },
+    "https://www.polizei-beratung.de/medienangebot/detail/1-sicher-wohnen": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "1a3fffb78e127a621754272ad2e973b2d49223334751ecaf0f73d843968ff773",
+      "matched_claim_count": 1
+    },
+    "https://help.axis.com/en-us/axis-p1244": {
+      "source_kind": "VERIFIED_OFFICIAL_PRODUCT_PUBLISHER",
+      "retrieved_original_sha256": "51a5c8e38b84070148b32551804d0d14243d41d9718cd1bf0ca4e04c8c7fd5ce",
+      "matched_claim_count": 3
+    },
+    "https://de.wikipedia.org/wiki/Kanalinspektion": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "6c481e4db9bf982792079a2ab77a9c64f148f73cf178bbd1f8088f4a049bf437",
+      "matched_claim_count": 1
+    },
+    "https://de.wikipedia.org/wiki/Kanalkamera": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4",
+      "matched_claim_count": 3
+    },
+    "https://www.gira.de/loesungen/tuerkommunikation": {
+      "source_kind": "VERIFIED_OFFICIAL_PRODUCT_PUBLISHER",
+      "retrieved_original_sha256": "8f7c8fee9e7075abfc795a610f0c849713e9a42147c6fd21924f549107d355ac",
+      "matched_claim_count": 2
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:0779326279df5fa0856bf10e",
+      "original_five_fields": {
+        "title": "Türöffner mit Kamera für den Zutritt auswählen",
+        "target_keyword": "türöffner mit kamera",
+        "category": "c22-tueroeffner-und-zutrittssteuerung-8ff1a622e3",
+        "article_type": "Beratung",
+        "plan_slot": "20619f9c696ed2f19ad8a37ee207891e1b9bb0550f4c52ffbfe13d34bced5fb8"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "0cc7a05b0889e993",
+          "statement": "Ein elektrischer Türöffner gibt die Schlossfalle auf ein Steuersignal frei.",
+          "source_url": "https://de.wikipedia.org/wiki/T%C3%BCr%C3%B6ffner",
+          "evidence_text": "die Sperre der Falle des Türöffners aufgehoben",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "cc074b61b33fa778e346d1277ce0b2c95474cbe2fa2ca064cc63ebc78d8a4b57"
+        },
+        {
+          "fact_id": "705793c94c937e70",
+          "statement": "Der elektrische Türöffner ersetzt keine Verriegelung mit dem Schlossriegel.",
+          "source_url": "https://de.wikipedia.org/wiki/T%C3%BCr%C3%B6ffner",
+          "evidence_text": "ersetzt nicht den Verschluss der Tür",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "cc074b61b33fa778e346d1277ce0b2c95474cbe2fa2ca064cc63ebc78d8a4b57"
+        },
+        {
+          "fact_id": "d7d15eea6f84f93c",
+          "statement": "Das Gira Steuergerät Video besitzt einen Relaisausgang für einen separat versorgten Türöffner.",
+          "source_url": "https://katalog.gira.de/de-DE/datenblatt/4010337288008",
+          "evidence_text": "Relaisausgang zum Schalten eines Türöffners mit eigener Spannungsversorgung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a624616fb8e52f8fcb4c49d6107106079c7d94b33930c78c3e887d7dd6617edb"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:a44a88cf168579e68fc7957d",
+      "original_five_fields": {
+        "title": "Kameraattrappe für außen auswählen",
+        "target_keyword": "kamera attrappe außen",
+        "category": "einbruch-und-haus-und-wohnung-alarm-und-uberwachung-2",
+        "article_type": "Beratung",
+        "plan_slot": "8d0be6a0eea0796f7a57b4b9501da4fe3aa4cd723737ac460ebd35b7d855bef5"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "d53590dfa0c9da6e",
+          "statement": "Kameraattrappen imitieren Überwachungstechnik mit einem funktionslosen Gehäuse.",
+          "source_url": "https://de.wikipedia.org/wiki/Attrappe",
+          "evidence_text": "Attrappen oder Leergehäuse von Überwachungskameras",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "444955b66bfe9b67c1686fe7e65c4e599cfa311d8f6046cecdcbe60a0d83fba9"
+        },
+        {
+          "fact_id": "133e3593a47dafbe",
+          "statement": "Die Polizei stellt mechanische Sicherung an die erste Stelle des Einbruchschutzes.",
+          "source_url": "https://www.polizei-beratung.de/aktuelles/detailansicht/interaktives-haus-zeigt-einbruchgefaehrdete-stellen/",
+          "evidence_text": "eine mechanische Sicherung an erster Stelle",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8f6c74b7bf44786dfebc1a55cf000a2f5ba64a2ada8e3f709f3be50e7a28e28d"
+        },
+        {
+          "fact_id": "9cf8b582c66a5f2e",
+          "statement": "Die Polizei beschreibt Videoüberwachung als mögliche Ergänzung des mechanischen Schutzes.",
+          "source_url": "https://www.polizei-beratung.de/medienangebot/detail/1-sicher-wohnen",
+          "evidence_text": "eine mögliche Begleitmaßnahme zu mechanischer Sicherungstechnik",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "1a3fffb78e127a621754272ad2e973b2d49223334751ecaf0f73d843968ff773"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:11f9765ab33af49425706a95",
+      "original_five_fields": {
+        "title": "Kamera ohne Internet für die Überwachung auswählen",
+        "target_keyword": "kamera ohne internet",
+        "category": "technik-und-a-alarm-internet-und-offline-sicherheitssystem-90",
+        "article_type": "Beratung",
+        "plan_slot": "d3e9b224e6858134ccb4c830ef91d509e0988087f1a13d159b936062e4f8f77f"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "accf9609e1d65bcf",
+          "statement": "Axis beschreibt für die P1244 die Wahl zwischen Netzwerkspeicher und Speicherkarte.",
+          "source_url": "https://help.axis.com/en-us/axis-p1244",
+          "evidence_text": "have an SD card installed",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "51a5c8e38b84070148b32551804d0d14243d41d9718cd1bf0ca4e04c8c7fd5ce"
+        },
+        {
+          "fact_id": "f52d89d5ef072b0f",
+          "statement": "Für die P1244 dokumentiert Axis ereignisbezogene Aufzeichnung auf der lokalen Karte.",
+          "source_url": "https://help.axis.com/en-us/axis-p1244",
+          "evidence_text": "start recording to the SD card",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "51a5c8e38b84070148b32551804d0d14243d41d9718cd1bf0ca4e04c8c7fd5ce"
+        },
+        {
+          "fact_id": "c3cd39ef27968316",
+          "statement": "Die P1244 ermöglicht die Auswahl gespeicherter Aufnahmen über ihre Bedienoberfläche.",
+          "source_url": "https://help.axis.com/en-us/axis-p1244",
+          "evidence_text": "Select your recording in the list",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "51a5c8e38b84070148b32551804d0d14243d41d9718cd1bf0ca4e04c8c7fd5ce"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:d4d1522d013355fe1e310f5a",
+      "original_five_fields": {
+        "title": "Kamera für die Kanalbefahrung auswählen",
+        "target_keyword": "kanalbefahrung kamera",
+        "category": "wetter-und-na-starkregen-und-hoc-grundstucksentwasserung-99",
+        "article_type": "Beratung",
+        "plan_slot": "a04070e958f882586480de18fe5157ab9718ef24580797ca9eced66590a6120a"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "091d644818d16644",
+          "statement": "Bei kleineren Entwässerungsrohren kommen geschobene Kameras zum Einsatz.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalinspektion",
+          "evidence_text": "Satellitenkamera durch die Leitung geschoben",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "6c481e4db9bf982792079a2ab77a9c64f148f73cf178bbd1f8088f4a049bf437"
+        },
+        {
+          "fact_id": "1959e50a11fdccb3",
+          "statement": "Kanalkameras dienen dazu, sichtbare Schadstellen und Verstopfungen in Rohren zu lokalisieren.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalkamera",
+          "evidence_text": "Schadstellen und Blockierungen innerhalb eines Rohres",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4"
+        },
+        {
+          "fact_id": "4af886ebd17af7e7",
+          "statement": "Eine Beleuchtung am Objektiv dient zur Ausleuchtung des Rohrinneren.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalkamera",
+          "evidence_text": "damit der zu untersuchende Gegenstand ausgeleuchtet werden kann",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4"
+        },
+        {
+          "fact_id": "0389f646175024b5",
+          "statement": "Für Kanalinspektionen stehen neben Kameras auch Druckprüfsysteme zur Verfügung.",
+          "source_url": "https://de.wikipedia.org/wiki/Kanalkamera",
+          "evidence_text": "sondern auch Druckprüfsysteme verwendet",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f0537d89b1b24819da1978406662a2891915627bb82664c2e782d8bfbecb83d4"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:9eb9c80f3ccdbded1e305dfe",
+      "original_five_fields": {
+        "title": "Gira Türsprechanlage mit Kamera für den Hauseingang",
+        "target_keyword": "gira türsprechanlage mit kamera",
+        "category": "c22-video-tuersprechanlage-auswahl-beratung-01c1d7a9d9",
+        "article_type": "Beratung",
+        "plan_slot": "86099b8f82e538ca857abb21bb197ce8e6ef331afbfb533471a5176ce672d0b2"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "daa1863e4ff216e6",
+          "statement": "Gira nennt für sein Zweidrahtsystem 106 die mögliche Weiterverwendung vorhandener Klingelleitungen.",
+          "source_url": "https://www.gira.de/loesungen/tuerkommunikation",
+          "evidence_text": "das vorhandene Leitungsnetz einer einfachen Klingelanlage",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8f7c8fee9e7075abfc795a610f0c849713e9a42147c6fd21924f549107d355ac"
+        },
+        {
+          "fact_id": "75c79c917af610c7",
+          "statement": "Das Gira Steuergerät Video versorgt die Audio- und Videokomponenten des Türkommunikationsbusses.",
+          "source_url": "https://katalog.gira.de/de-DE/datenblatt/4010337288008",
+          "evidence_text": "Steuergerät zur Versorgung der Audio- und Videokomponenten",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a624616fb8e52f8fcb4c49d6107106079c7d94b33930c78c3e887d7dd6617edb"
+        },
+        {
+          "fact_id": "9a99ee704de25d66",
+          "statement": "Gira beschreibt für die IP-Türkommunikation Besucherbild, Gespräch und Türöffnung.",
+          "source_url": "https://www.gira.de/loesungen/tuerkommunikation",
+          "evidence_text": "sprechen mit Besuchern und öffnen die Tür",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8f7c8fee9e7075abfc795a610f0c849713e9a42147c6fd21924f549107d355ac"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
