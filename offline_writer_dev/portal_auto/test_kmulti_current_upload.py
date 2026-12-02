@@ -60,7 +60,7 @@ class CurrentUploadProofTests(unittest.TestCase):
             dest.write_bytes((root/rel).read_bytes())
         class GitResult:
             returncode=0
-            stdout="\\n".join(rels)+"\\n"
+            stdout="\n".join(rels)+"\n"
         with patch("subprocess.run",return_value=GitResult()):
             self.assertEqual(select_author_submission_original("a"*40,"b"*40,self.root),
                              "kmulti_inbox/current.json")
