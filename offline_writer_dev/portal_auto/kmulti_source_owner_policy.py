@@ -9,6 +9,8 @@ from __future__ import annotations
 from urllib.parse import urlsplit, unquote
 from ipaddress import ip_address
 import re
+import json
+from pathlib import Path
 
 OWN = ('pferde-atelier.de','hobbydepot.de','hobby-depot.de','hab-und-bewahr.de')
 HOBBY_PRIMARY = frozenset(('dsb.de','dfbv.de','bssb.de','bsc-heidelberg.de','bsv-erlangen.de','bsc-karlsruhe.de','tsv-jahn-freising.de'))
@@ -52,6 +54,66 @@ OFFICIAL_PRODUCT_PUBLISHER_HOSTS = frozenset((
     'revell.com', 'www.revell.com',
 ))
 
+
+
+# The same research owner records a justified publisher decision once.
+# This is a data registry, not a second editorial or QA authority.
+# A previously unknown host is eligible after the owner has checked the
+# evidence. Arbitrary research requests cannot grant themselves admission.
+SOURCE_REVIEW_REGISTRY = Path(__file__).with_name('KMULTI_REVIEWED_SOURCE_PUBLISHERS.json')
+REVIEW_SCOPES = {
+    'AUTHORITY': frozenset(('LAW','OFFICIAL_RECOMMENDATION','GENERAL_SAFETY')),
+    'SCIENCE': frozenset(('OWN_RESEARCH','SCIENTIFIC_RESULT')),
+    'MANUFACTURER': frozenset(('OWN_PRODUCT','OWN_DOCUMENTATION','OWN_PRODUCT_SPECIFICATION')),
+    'ASSOCIATION': frozenset(('OWN_FIELD','OWN_EVENT','OWN_FACILITY','OWN_FIRST_HAND_RULES')),
+    'TEST_PUBLISHER': frozenset(('OWN_TEST','COMPARATIVE_SUPERIORITY')),
+    'SPECIALIST_MEDIA': frozenset(('OWN_FIELD','DOCUMENTED_EXPERT_INFORMATION','OWN_TEST')),
+}
+def _reviewed_publisher(host, path, portal_id, scope):
+    if portal_id not in ('hab_und_bewahr','hobby_depot'):
+        return None
+    if not SOURCE_REVIEW_REGISTRY.is_file():
+        return None
+    try:
+        data=json.loads(SOURCE_REVIEW_REGISTRY.read_text(encoding='utf-8'))
+    except (OSError,ValueError) as exc:
+        raise SourceBlocked('SOURCE_REVIEW_REGISTRY_INVALID') from exc
+    if data.get('contract')!='KMULTI_SHARED_SOURCE_OWNER_REVIEW_V1' or not isinstance(data.get('decisions'),list):
+        raise SourceBlocked('SOURCE_REVIEW_REGISTRY_INVALID')
+    for row in data['decisions']:
+        if not isinstance(row,dict) or host not in row.get('hosts',[]):
+            continue
+        category=row.get('source_type')
+        if row.get('decision')!='ADMITTED' or category not in REVIEW_SCOPES:
+            continue
+        # All three KISS criteria require a documented observation and an
+        # actual evidence URL, not a score, domain-name inference or checkbox.
+        criteria=row.get('criteria',{})
+        if not all(isinstance(criteria.get(key),dict) and
+                   isinstance(criteria[key].get('finding'),str) and
+                   len(criteria[key]['finding'].strip())>=20 and
+                   isinstance(criteria[key].get('evidence_url'),str) and
+                   urlsplit(criteria[key]['evidence_url']).scheme=='https' and
+                   urlsplit(criteria[key]['evidence_url']).hostname in row['hosts']
+                   for key in ('origin','competence','traceability')):
+            raise SourceBlocked('SOURCE_OWNER_REVIEW_EVIDENCE_INCOMPLETE')
+        scopes=row.get('scopes')
+        if not isinstance(scopes,list) or not scopes or not set(scopes)<=REVIEW_SCOPES[category]:
+            raise SourceBlocked('SOURCE_OWNER_REVIEW_SCOPE_INVALID')
+        if scope is not None and scope not in scopes:
+            raise SourceBlocked('SOURCE_OWNER_REVIEW_SCOPE_MISMATCH')
+        if category=='TEST_PUBLISHER' or 'OWN_TEST' in scopes:
+            # Publisher identity is reusable. Every new test document still
+            # needs its own real method/result/conflict disclosure reviewed.
+            tests=row.get('reviewed_tests',{})
+            test=tests.get(path) if isinstance(tests,dict) else None
+            if not isinstance(test,dict):
+                continue
+            if not all(isinstance(test.get(k),str) and len(test[k].strip())>=20
+                       for k in ('own_test','method_and_results','interests')):
+                raise SourceBlocked('SOURCE_TEST_EVIDENCE_INCOMPLETE')
+        return 'VERIFIED_REVIEWED_'+category
+    return None
 
 class SourceBlocked(ValueError):
     pass
@@ -115,6 +177,10 @@ def approved_source_url(url: str, portal_id: str, *, factual_claim_scope: str | 
             raise SourceBlocked('MANUFACTURER_SOURCE_ONLY_FOR_OWN_PRODUCT_FACTS')
         kind='VERIFIED_OFFICIAL_PRODUCT_PUBLISHER'
     else:
-        raise SourceBlocked('SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS')
+        kind=_reviewed_publisher(host,p.path,portal_id,factual_claim_scope)
+        if kind is None:
+            # Keep fail-closed safety; this is a repair request for the same
+            # research owner, not a permanent domain ban or user permission.
+            raise SourceBlocked('SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS:SOURCE_OWNER_REVIEW_REQUIRED')
     return {'status':'URL_POLICY_APPROVED_NOT_FACT_CHECKED','owner':'SHARED_RESEARCH_OWNER',
             'source_kind':kind,'portal_id':portal_id,'url':url}

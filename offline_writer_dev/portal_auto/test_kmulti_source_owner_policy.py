@@ -92,4 +92,40 @@ class SourcePolicy(unittest.TestCase):
             self.reject(url,'SOURCE_HTTPS_OR_IDENTITY_INVALID',
                         portal='hab_und_bewahr')
 
+
+    def test_reviewed_test_publishers_both_portals(self):
+        for portal in ('hab_und_bewahr','hobby_depot'):
+            for url in ('https://www.test.de/Smarte-Tuerklingeln-im-Test-Guck-mal-wer-da-klingelt-6334627-0/',
+                        'https://www.computerbild.de/bestenlisten/Tuerklingel-mit-Kamera-Test-26478139.html',
+                        'https://www.faz.net/kaufkompass/test/die-beste-video-tuerklingel/'):
+                with self.subTest(portal=portal,url=url):
+                    x=approved_source_url(url,portal,factual_claim_scope='OWN_TEST')
+                    self.assertEqual(x['source_kind'],'VERIFIED_REVIEWED_TEST_PUBLISHER')
+                    self.assertEqual(x['status'],'URL_POLICY_APPROVED_NOT_FACT_CHECKED')
+                    self.assertNotIn('facts_checked',x)
+    def test_reviewed_publisher_does_not_whitelist_arbitrary_article(self):
+        for portal in ('hab_und_bewahr','hobby_depot'):
+            self.reject('https://www.test.de/unknown-test/','SOURCE_OWNER_REVIEW_REQUIRED',portal)
+            self.reject('https://www.test.de.evil.example/Smarte-Tuerklingeln-im-Test-Guck-mal-wer-da-klingelt-6334627-0/','SOURCE_OWNER_REVIEW_REQUIRED',portal)
+            self.reject('https://www.test.de/Smarte-Tuerklingeln-im-Test-Guck-mal-wer-da-klingelt-6334627-0/','SOURCE_OWNER_REVIEW_SCOPE_MISMATCH',portal,'LAW')
+    def test_new_publisher_with_documented_review_not_fixed_host_list(self):
+        from unittest.mock import patch
+        from pathlib import Path
+        import tempfile,json
+        with tempfile.TemporaryDirectory() as d:
+            f=Path(d)/'review.json'
+            record={'publisher':'Fixture University','hosts':['science.example'],
+              'decision':'ADMITTED','source_type':'SCIENCE','scopes':['OWN_RESEARCH'],
+              'criteria':{k:{'finding':'Documented fixture observation for unit testing only.',
+                             'evidence_url':'https://science.example/evidence'} for k in
+                             ('origin','competence','traceability')}}
+            f.write_text(json.dumps({'contract':'KMULTI_SHARED_SOURCE_OWNER_REVIEW_V1','decisions':[record]}))
+            with patch('kmulti_source_owner_policy.SOURCE_REVIEW_REGISTRY',f):
+                for portal in ('hab_und_bewahr','hobby_depot'):
+                    self.assertEqual(approved_source_url('https://science.example/paper',portal,
+                        factual_claim_scope='OWN_RESEARCH')['source_kind'],'VERIFIED_REVIEWED_SCIENCE')
+                del record['criteria']['competence']
+                f.write_text(json.dumps({'contract':'KMULTI_SHARED_SOURCE_OWNER_REVIEW_V1','decisions':[record]}))
+                self.reject('https://science.example/paper','SOURCE_OWNER_REVIEW_EVIDENCE_INCOMPLETE')
+
 if __name__=='__main__':unittest.main()
