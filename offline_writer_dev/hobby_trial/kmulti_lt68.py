@@ -40,6 +40,21 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
     'harderairbrush.com': frozenset({'Harder', 'Steenbeck'}),
 }
 
+# Exact spelling of names in verified original Hab source references.
+# Keep the normal spelling rule active for all unrelated words and sources.
+HAB_SOURCE_PRODUCT_SPELLINGS = {
+    'https://www.bosch-smarthome.com/de/de/produkte/kameras/eyes-aussenkamera/': frozenset({'Eyes'}),
+    'https://www.test.de/Video-Tuerklingeln-im-Test-Wer-schellt-denn-da-5530143-0/': frozenset({'Doorbell', 'PoE'}),
+    'https://www.computerbild.de/bestenlisten/Tuerklingel-mit-Kamera-Test-26478139.html': frozenset({'Eufy', 'Doorbell'}),
+    'https://finexhome.com/de/products/intelligenter-turgriff-v2-turklingel': frozenset({'Finex'}),
+}
+
+def _original_hab_product_term(article, token):
+    for url in article.get('source_reference_urls') or []:
+        if token in HAB_SOURCE_PRODUCT_SPELLINGS.get(url, ()):
+            return url
+    return None
+
 def _first_party_hobby_term(article, token):
     from urllib.parse import urlsplit
     frozen = article.get('original_five_fields') or {}
@@ -197,6 +212,9 @@ def check_language(jar,articles):
                and not after.isalpha()
             else None
         )
+        if (original_hobby_source is None and rule_id == 'GERMAN_SPELLER_RULE'
+                and not before.isalpha() and not after.isalpha()):
+            original_hobby_source = _original_hab_product_term(articles[owner], token)
         if original_hobby_source is not None:
             recognized[owner].append({
                 'term':token,
