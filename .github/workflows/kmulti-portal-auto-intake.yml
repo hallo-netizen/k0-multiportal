@@ -118,7 +118,7 @@ jobs:
           )
           echo "portal_id=$PORTAL_ID" >> "$GITHUB_OUTPUT"
       - name: Preserve the existing one-time research order for the ChatGPT researcher
-        if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hab_und_bewahr'
+        if: steps.select.outputs.has_upload == 'true' && (steps.route.outputs.portal_id == 'hab_und_bewahr' || steps.route.outputs.portal_id == 'hobby_depot')
         env:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
         run: |
