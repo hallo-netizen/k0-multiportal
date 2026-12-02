@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "bcb959a31df1e98e442917fc1bd71211402561d7a18e547cd0aba703ac1c7abe",
   "original_article_ids": [
     "article:d7c5e1f176ffbe943468dd14",
@@ -10,8 +11,56 @@
     "article:599948969f5aea51d9d09b46",
     "article:b8b5461f62e20ca512c04b7f"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:88b2b5991b6221a186a6b755\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"einem\",\"passwort\",\"schützen\",\"speicher\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"bedef7ac3e777f41107ff5665af2944559f37358279e183945629b74713cd060\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:87275180b8d9184213ec401e\",\"findings\":[{\"evidence\":{\"prose_units\":22,\"untraced_unit_samples\":[\"Rufen Sie im Archivprogramm die Funktion zum Erstellen eines Archivs auf. W\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"}],\"plan_slot\":\"a0e7ee75760720f14449e55641b281a6b5eb4dc03463389ffd4f3e949960f2f0\",\"rule_ids\":[\"facts.visible_unit_fact_refs\"]},{\"article_id\":\"article:63516e436cb12ecb67b4e60e\",\"findings\":[{\"evidence\":{\"missing_blocks\":[\"criteria\"]},\"rule_id\":\"facts.trace_required_blocks\"}],\"plan_slot\":\"6a8be5a70cefc9e9c3d6d43dfd52525a457a9a42faa72cdbd008cbb0768a3820\",\"rule_ids\":[\"facts.trace_required_blocks\"]},{\"article_id\":\"article:599948969f5aea51d9d09b46\",\"findings\":[{\"evidence\":{\"max\":900,\"min\":750,\"total\":910},\"rule_id\":\"words.hard_total_range\"},{\"evidence\":{},\"rule_id\":\"structure.title_not_repeated_in_body\"}],\"plan_slot\":\"63f67236dbb082ec7173ea6df618db19a24cf90d82d2f4d2c06e3ca520cb5fcf\",\"rule_ids\":[\"words.hard_total_range\",\"structure.title_not_repeated_in_body\"]},{\"article_id\":\"article:b8b5461f62e20ca512c04b7f\",\"findings\":[{\"evidence\":{\"minimum\":0.1,\"ratio\":0.09836065573770492},\"rule_id\":\"conclusion.type_minimum_ratio\"},{\"evidence\":{\"max\":900,\"min\":750,\"total\":915},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"6d9aa1b48de86f518f0e78e4692f10d341bb9fd5473cf0ea2271b737414ed480\",\"rule_ids\":[\"conclusion.type_minimum_ratio\",\"words.hard_total_range\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:63516e436cb12ecb67b4e60e",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "Wand und Tür abstimmen\n\nPrüfen Sie bei der Planung insbesondere die Übergänge zwischen Bodenfläche, Fassade und T"
+    },
+    {
+      "article_id": "article:599948969f5aea51d9d09b46",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "die Sie regelmäßig ernten können. Bei nur wenigen angepickten Früchten kann es ausreichen, reife Erdbeeren häuf"
+    },
+    {
+      "article_id": "article:599948969f5aea51d9d09b46",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erenkulturen vor einer vollständigen engmaschigen Einnetzung, weil dadurch Bestäuber von den Blüten ferngehalt"
+    },
+    {
+      "article_id": "article:599948969f5aea51d9d09b46",
+      "rule": "COMPOUND_INFINITIV_RULE",
+      "message": "Wenn der erweiterte Infinitiv von dem Verb 'liegenlassen' abgeleitet ist, sollte er zusammengeschrieben werden.",
+      "excerpt": "ne defekte Abdeckung, statt sie lose auf dem Beet liegen zu lassen.\n\nKontrollieren Sie die Konstruktion mehrmals täg"
+    },
+    {
+      "article_id": "article:599948969f5aea51d9d09b46",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " nach Angaben des Umweltbundesamts eine geringere Verfangungsgefahr auf. Berücksichtigen Sie bei einer geschlossenen "
+    },
+    {
+      "article_id": "article:599948969f5aea51d9d09b46",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rden. Das Umweltbundesamt weist auf die geringere Verfangungsgefahr bei engmaschigeren Netzen hin. Gleichzeitig kann "
+    },
+    {
+      "article_id": "article:b8b5461f62e20ca512c04b7f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eschädigt werden. Prüfen Sie, ob einzelne Früchte angepickt werden oder ein erheblicher Teil der Ernte verlor"
+    },
+    {
+      "article_id": "article:b8b5461f62e20ca512c04b7f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": ".\n\nDas Umweltbundesamt rät bei Kirschen wegen der Verfangungsgefahr von Vogelabwehrnetzen ab. Prüfen Sie deshalb zuer"
+    }
+  ],
   "publish_allowed": false
 }
