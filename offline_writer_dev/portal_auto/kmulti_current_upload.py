@@ -66,6 +66,53 @@ def select_author_submission_original(before, after, repo_root):
     changed = run.stdout.splitlines()
     if not changed:
         return None
+    # One original WordPress batch may return a real research correction and
+    # a real author manuscript together. They are two original owners of ONE
+    # immutable batch, not two competing user orders. Both get validated below.
+    if len(changed) == 2:
+        paired={}
+        for rel in changed:
+            m=re.fullmatch(r"(kmulti_research_requests|kmulti_author_drafts)/([0-9a-f]{64})\\.json",rel)
+            if m:
+                paired[m.group(1)]=(m.group(2),rel)
+        if set(paired)=={"kmulti_research_requests","kmulti_author_drafts"}:
+            research_sha,research_rel=paired["kmulti_research_requests"]
+            author_sha,author_rel=paired["kmulti_author_drafts"]
+            if research_sha!=author_sha:
+                raise UploadBlocked("CURRENT_RESEARCH_AUTHOR_DIFFERENT_BATCH")
+            for rel in (research_rel,author_rel):
+                path=Path(repo_root)/rel
+                if not path.is_file() or path.is_symlink():
+                    raise UploadBlocked("CURRENT_RESEARCH_AUTHOR_NOT_REGULAR_FILE")
+            try:
+                research=json.loads((Path(repo_root)/research_rel).read_text(encoding="utf-8"))
+                author=json.loads((Path(repo_root)/author_rel).read_text(encoding="utf-8"))
+            except (OSError,ValueError,UnicodeError) as exc:
+                raise UploadBlocked("CURRENT_RESEARCH_AUTHOR_INVALID_JSON") from exc
+            facts=research.get("evidence_by_position")
+            articles=author.get("articles")
+            if (research.get("contract")!="KMULTI_COMMON_ORIGINAL_CHAT_RESEARCH_SUBMISSION_V1"
+                    or research.get("source_batch_sha256")!=research_sha
+                    or research.get("research_owner")!="ONE_PORTAL_NEUTRAL_SOURCE_OWNER"
+                    or research.get("portal_text_rules_loaded") is not False
+                    or research.get("article_metadata_redecided") is not False
+                    or research.get("publish_allowed") is not False
+                    or author.get("contract")!="KMULTI_HOBBY_AUTHOR_DRAFT_V1"
+                    or author.get("source_batch_sha256")!=research_sha
+                    or author.get("publish_allowed") is not False
+                    or not isinstance(facts,list) or not facts
+                    or not isinstance(articles,list) or len(articles)!=len(facts)
+                    or any(not isinstance(item,dict) or
+                           item.get("position")!=i or not isinstance(item.get("facts"),list)
+                           or not item["facts"] for i,item in enumerate(facts))
+                    or any(not isinstance(item,dict) or
+                           not isinstance(item.get("article_id"),str) or
+                           not isinstance(item.get("html"),str) or not item["html"]
+                           for item in articles)):
+                raise UploadBlocked("CURRENT_RESEARCH_AUTHOR_SAME_BATCH_INVALID")
+            # Leave source evidence for its one native real-source verifier and
+            # author manuscript for the original author/LT/QA owner. No PASS.
+            changed=[research_rel]
     # One original author correction may atomically update BOTH its
     # manuscript and its corresponding original source owner's proof. That is
     # ONE batch and ONE correction, not two different author submissions.

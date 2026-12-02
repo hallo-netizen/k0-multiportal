@@ -46,6 +46,39 @@ class CurrentUploadProofTests(unittest.TestCase):
         with patch('subprocess.run',return_value=Result()):
             with self.assertRaisesRegex(UploadBlocked,'CURRENT_GITHUB_DIFF_NOT_AVAILABLE'):
                 guard_git_diff('a'*40,'b'*40)
+    def test_actual_six_article_research_and_author_same_batch_pair(self):
+        import json
+        root=Path(__file__).resolve().parents[2]
+        batch="d5a29c664207ad95bf34b978a10d0cc795414db4a896f80b7765db1e6c9acf07"
+        real=root/"kmulti_inbox/Hobby-K0-Export-261202-113010.json"
+        (self.root/"kmulti_inbox/current.json").write_bytes(real.read_bytes())
+        rels=[f"kmulti_author_drafts/{batch}.json",
+              f"kmulti_research_requests/{batch}.json"]
+        for rel in rels:
+            dest=self.root/rel
+            dest.parent.mkdir(exist_ok=True)
+            dest.write_bytes((root/rel).read_bytes())
+        class GitResult:
+            returncode=0
+            stdout="\\n".join(rels)+"\\n"
+        with patch("subprocess.run",return_value=GitResult()):
+            self.assertEqual(select_author_submission_original("a"*40,"b"*40,self.root),
+                             "kmulti_inbox/current.json")
+            author=self.root/rels[0]
+            modified=json.loads(author.read_text(encoding="utf-8"))
+            modified["source_batch_sha256"]="f"*64
+            author.write_text(json.dumps(modified),encoding="utf-8")
+            with self.assertRaisesRegex(UploadBlocked,"SAME_BATCH_INVALID"):
+                select_author_submission_original("a"*40,"b"*40,self.root)
+        author.write_bytes((root/rels[0]).read_bytes())
+        fake=self.root/rels[1]
+        modified=json.loads(fake.read_text(encoding="utf-8"))
+        modified["evidence_by_position"][2]["position"]=99
+        fake.write_text(json.dumps(modified),encoding="utf-8")
+        with patch("subprocess.run",return_value=GitResult()):
+            with self.assertRaisesRegex(UploadBlocked,"SAME_BATCH_INVALID"):
+                select_author_submission_original("a"*40,"b"*40,self.root)
+
     def test_atomic_original_author_and_source_pair_reenters_same_batch(self):
         import json,hashlib
         from unittest.mock import patch
