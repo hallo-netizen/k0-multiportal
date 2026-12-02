@@ -1,0 +1,299 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "8c1fb0ff317a6e23dbc30d5063feed3a75b22d0eb9d98f720ceffd51f7796278",
+  "item_count": 5,
+  "total_claims": 19,
+  "distinct_official_sources": 10,
+  "sources": {
+    "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8",
+      "matched_claim_count": 4
+    },
+    "https://www.lda.bayern.de/de/thema_videoueberwachung.html": {
+      "source_kind": "VERIFIED_OFFICIAL_BAVARIAN_DATA_PROTECTION_AUTHORITY",
+      "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b",
+      "matched_claim_count": 5
+    },
+    "https://www.bosch-smarthome.com/de/de/produkte/kameras/eyes-aussenkamera/": {
+      "source_kind": "VERIFIED_OFFICIAL_PRODUCT_PUBLISHER",
+      "retrieved_original_sha256": "a01585e6aec0fe2db1405c2d72325c260035fd2075238e5c6a5621982734e0b3",
+      "matched_claim_count": 2
+    },
+    "https://www.test.de/Smarte-Tuerklingeln-im-Test-Guck-mal-wer-da-klingelt-6334627-0/": {
+      "source_kind": "VERIFIED_REVIEWED_TEST_PUBLISHER",
+      "retrieved_original_sha256": "325a28e71d65ecdc4fdbd11c9c64c469511a47914603699bdc4b8ee6a92352da",
+      "matched_claim_count": 1
+    },
+    "https://www.test.de/Video-Tuerklingeln-im-Test-Wer-schellt-denn-da-5530143-0/": {
+      "source_kind": "VERIFIED_REVIEWED_TEST_PUBLISHER",
+      "retrieved_original_sha256": "1a04ad2cf9201641faf1c9aead995b7037c2b8f52cef95aa61a22b80be518a2a",
+      "matched_claim_count": 1
+    },
+    "https://www.computerbild.de/bestenlisten/Tuerklingel-mit-Kamera-Test-26478139.html": {
+      "source_kind": "VERIFIED_REVIEWED_TEST_PUBLISHER",
+      "retrieved_original_sha256": "d203dae5a6778505bac5afe03722a974ddc829ff8ca320807e2d1c4053686271",
+      "matched_claim_count": 1
+    },
+    "https://edelstahl-tuerklingel.de/video-tuersprechanlagen": {
+      "source_kind": "VERIFIED_OFFICIAL_PRODUCT_PUBLISHER",
+      "retrieved_original_sha256": "1795dc1bc976ee794915e3acb71148a5635a95bcedc44815b3dec1576dfc7c8d",
+      "matched_claim_count": 2
+    },
+    "https://de.wikipedia.org/wiki/Sprechanlage": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "f9a6a4a53680d18e7cb2debb4e308ddf2c76b9ce1a88f72ab98cedb2ec5f0064",
+      "matched_claim_count": 1
+    },
+    "https://www.gira.de/produkte/tuersprechanlagen/gira-tks-mobil-app": {
+      "source_kind": "VERIFIED_OFFICIAL_PRODUCT_PUBLISHER",
+      "retrieved_original_sha256": "0d147e2d89e207300d7c58f56a0cdf82e957598519eb0d29e58c8683df75d81d",
+      "matched_claim_count": 1
+    },
+    "https://finexhome.com/de/products/intelligenter-turgriff-v2-turklingel": {
+      "source_kind": "VERIFIED_OFFICIAL_PRODUCT_PUBLISHER",
+      "retrieved_original_sha256": "e12aae166f0310ec7ef7a040339c5c937bf6ac9a45fa84e444885a8b4dbb5287",
+      "matched_claim_count": 1
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:08bcf5bc3ccd597c659ed1e5",
+      "original_five_fields": {
+        "title": "Kamera für die Sicherheit im ganzen Haus auswählen",
+        "target_keyword": "kamera für haus",
+        "category": "c23-einbruchalarm-und-kameraueberwachung-sinnvoll-planen-c8800d2262",
+        "article_type": "Beratung",
+        "plan_slot": "0aad7f093c1eedbca02c84257f21b75cb944bf0882c6161f503ab24f73f8bf9e"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "380a53913fb5cc46",
+          "statement": "Für vernetzte Kameras empfiehlt die Polizei, voreingestellte Kennwörter zu ändern.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Ändern Sie vorher eingestellte Passwörter",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "4c8488769a2dcd5d",
+          "statement": "Die Überwachung öffentlicher Wege und fremder Grundstücke ist laut BayLDA in den meisten Fällen unzulässig.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "9b8b5070a6b25770",
+          "statement": "Bosch beschreibt die Eyes Außenkamera II als Kombination von Kamera und Außenleuchte.",
+          "source_url": "https://www.bosch-smarthome.com/de/de/produkte/kameras/eyes-aussenkamera/",
+          "evidence_text": "Sicherheits-Kamera mit Außenleuchte",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a01585e6aec0fe2db1405c2d72325c260035fd2075238e5c6a5621982734e0b3"
+        },
+        {
+          "fact_id": "19a321ca0cd89e2a",
+          "statement": "Das Außenmodell verfügt über eine Maskierungsfunktion für Bildbereiche.",
+          "source_url": "https://www.bosch-smarthome.com/de/de/produkte/kameras/eyes-aussenkamera/",
+          "evidence_text": "verfügt Ihre Outdoor-Kamera über eine Maskierungsfunktion",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a01585e6aec0fe2db1405c2d72325c260035fd2075238e5c6a5621982734e0b3"
+        },
+        {
+          "fact_id": "8167e1441a4358f1",
+          "statement": "Teilen sich mehrere Bewohner eine smarte Anlage, empfiehlt die Polizei getrennte Nutzerprofile mit nur den erforderlichen Rechten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "nur mit den notwendigsten Rechten ein",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:c6e726f1d95c75fb8feffad7",
+      "original_five_fields": {
+        "title": "Ist ein Türspion mit Kamera erlaubt?",
+        "target_keyword": "türspion-kamera erlaubt",
+        "category": "einbruch-und-diebstahl-haus-und-wohnung-kameras-und-datenschutz-101",
+        "article_type": "FAQ",
+        "plan_slot": "3947964ddfecd90f56fc432c815daa55b67162440f40771b6dee22102990f133"
+      },
+      "portal_rulebook_id_after_research": "HAB_FAQ",
+      "fact_rows": [
+        {
+          "fact_id": "fd162da9abbd37e8",
+          "statement": "Der Eigentumsschutz allein reicht meist nicht aus, um öffentliche Wege oder fremde Grundstücke zu überwachen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "b9f93f2888a22e82",
+          "statement": "Nicht mehr für den Zweck benötigte Aufnahmen sind zu löschen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "nicht mehr notwendig sind",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "7d250edfc1a36ad5",
+          "statement": "Die Polizei empfiehlt, Kameraeinstellungen bei smarten Geräten zu überprüfen.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Überprüfen Sie die Einstellungen für Spracheingabe und Kamera",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "original_five_fields": {
+        "title": "Türsprechanlagen mit Kamera und ihre Testsieger im Vergleich",
+        "target_keyword": "türsprechanlage mit kamera testsieger",
+        "category": "c22-video-tuersprechanlagen-vergleichen-b60901b9e2",
+        "article_type": "Vergleich",
+        "plan_slot": "88950705a38f1b8c704370629010dd8a773ba198132a17d001bad598460f35bb"
+      },
+      "portal_rulebook_id_after_research": "HAB_VERGLEICH",
+      "fact_rows": [
+        {
+          "fact_id": "9fbaa8316f8c39f0",
+          "statement": "Stiftung Warentest berichtet in ihrer Untersuchung smarter Türklingeln über acht gut bewertete Modelle; die einzelnen Resultate sind kostenpflichtig.",
+          "source_url": "https://www.test.de/Smarte-Tuerklingeln-im-Test-Guck-mal-wer-da-klingelt-6334627-0/",
+          "evidence_text": "Acht Modelle sind gut",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "325a28e71d65ecdc4fdbd11c9c64c469511a47914603699bdc4b8ee6a92352da"
+        },
+        {
+          "fact_id": "a278396ff3b7ef17",
+          "statement": "In dem von Stiftung Warentest veröffentlichten historischen Partnertest wird das G4 Doorbell Pro PoE Kit als Testsieger genannt.",
+          "source_url": "https://www.test.de/Video-Tuerklingeln-im-Test-Wer-schellt-denn-da-5530143-0/",
+          "evidence_text": "Testsieger G4 Doorbell Pro PoE Kit",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "1a04ad2cf9201641faf1c9aead995b7037c2b8f52cef95aa61a22b80be518a2a"
+        },
+        {
+          "fact_id": "cf01e3c4e8bf8d59",
+          "statement": "COMPUTER BILD bezeichnet die Eufy Video Doorbell E340 in seinem eigenen Vergleich als Testsieger.",
+          "source_url": "https://www.computerbild.de/bestenlisten/Tuerklingel-mit-Kamera-Test-26478139.html",
+          "evidence_text": "Testsieger bei COMPUTER BILD ist die Eufy Video Doorbell E340",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "d203dae5a6778505bac5afe03722a974ddc829ff8ca320807e2d1c4053686271"
+        },
+        {
+          "fact_id": "7f1fc9f717fd49a0",
+          "statement": "Metzler beschreibt die XDM10 zur Nachrüstung an vorhandenen zweiadrigen Klingelleitungen.",
+          "source_url": "https://edelstahl-tuerklingel.de/video-tuersprechanlagen",
+          "evidence_text": "vorhandene 2-adrige Klingelleitung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "1795dc1bc976ee794915e3acb71148a5635a95bcedc44815b3dec1576dfc7c8d"
+        },
+        {
+          "fact_id": "b0198dc6da49315d",
+          "statement": "Für die IP-Serie beschreibt Metzler den Anschluss über Netzwerkkabel.",
+          "source_url": "https://edelstahl-tuerklingel.de/video-tuersprechanlagen",
+          "evidence_text": "wird per Netzwerkkabel angeschlossen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "1795dc1bc976ee794915e3acb71148a5635a95bcedc44815b3dec1576dfc7c8d"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:71efa3b006a115ddd06c34c0",
+      "original_five_fields": {
+        "title": "Gegensprechanlage mit Kamera und Türöffner",
+        "target_keyword": "gegensprechanlage mit kamera und türöffner",
+        "category": "c22-tueroeffner-zutritt-5e307afa8d",
+        "article_type": "Beratung",
+        "plan_slot": "36b45bb474bb012a7ba9c93486576318aa466eda15204a10fbb022caaf0a4cc9"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "adedc803311815e7",
+          "statement": "Bei einer Klingelanlage mit echter Gegensprechfunktion ist gleichzeitiges Hören und Sprechen möglich, anders als bei einer klassischen Wechselsprechanlage.",
+          "source_url": "https://de.wikipedia.org/wiki/Sprechanlage",
+          "evidence_text": "bei Gegensprechanlagen beide gleichzeitig",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "f9a6a4a53680d18e7cb2debb4e308ddf2c76b9ce1a88f72ab98cedb2ec5f0064"
+        },
+        {
+          "fact_id": "430219d402259b22",
+          "statement": "In der TKS mobil App ist Kommunikation mit Besuchern möglich.",
+          "source_url": "https://www.gira.de/produkte/tuersprechanlagen/gira-tks-mobil-app",
+          "evidence_text": "mit Ihrem Besuch sprechen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "0d147e2d89e207300d7c58f56a0cdf82e957598519eb0d29e58c8683df75d81d"
+        },
+        {
+          "fact_id": "42dd7074994bf07c",
+          "statement": "Die Kameraposition darf öffentliche Wege oder Nachbarflächen nicht ohne ausreichende Rechtsgrundlage erfassen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:d47b661bc0b803031d88a7d9",
+      "original_five_fields": {
+        "title": "Kamera für die Wohnungstür auswählen",
+        "target_keyword": "wohnungstür kamera",
+        "category": "c22-datenschutz-speicherfunktionen-0f8f1b7f67",
+        "article_type": "Beratung",
+        "plan_slot": "2a0d2d40c68974d54d30d624a1419b5d208b5d0af88315b597276a9447e0231b"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "c45aee4e58903fab",
+          "statement": "Finex bietet einen intelligenten Türgriff zusammen mit einer separaten Videotürklingel an.",
+          "source_url": "https://finexhome.com/de/products/intelligenter-turgriff-v2-turklingel",
+          "evidence_text": "Intelligenter Türgriff + Video-Türklingel V2",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "e12aae166f0310ec7ef7a040339c5c937bf6ac9a45fa84e444885a8b4dbb5287"
+        },
+        {
+          "fact_id": "3fa5db9137e7b794",
+          "statement": "Auch bei einer HomeKit-Türklingel ist das Erfassen öffentlicher Bereiche datenschutzrechtlich besonders zu prüfen.",
+          "source_url": "https://www.lda.bayern.de/de/thema_videoueberwachung.html",
+          "evidence_text": "die Videoüberwachung des Gehwegs, der Straße",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a80b0fb25ee2500b2ce008e18e66c2769010ad0ba09274c0560fcde908afc28b"
+        },
+        {
+          "fact_id": "af26c0bce27675b6",
+          "statement": "Für Kamera- und App-Verbindungen sind Verschlüsselungsfunktionen zu beachten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Aktivieren Sie die Verschlüsselung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
