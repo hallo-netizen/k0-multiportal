@@ -438,12 +438,18 @@ jobs:
                       or evidence.get('source_batch_sha256')!=sha
                       or evidence.get('publish_allowed') is not False):
                   raise SystemExit('KMULTI_SUBMITTED_ORIGINAL_QA_IDENTITY_INVALID')
-              # A prior repair file is historical. Do not let it conceal the
-              # actual submitted original QA evidence when resuming this batch.
-              (root/'KMULTI_EXISTING_QA_OWNER_SUBMITTED_RECEIPT_SELECTED').write_text(
-                  sha+'\n',encoding='utf-8')
-              print('KMULTI_EXISTING_QA_OWNER_RECEIPT_REUSED_NO_SECOND_QUALITY_DECISION')
-              raise SystemExit(0)
+              # Old identity-only approval is not actual category approval.
+              # Resume the same QA owner with its original manuscript/research.
+              if evidence.get('items') and all(
+                    any(row.get('rule_id')=='wordpress.semantic_category_binding'
+                        and isinstance(row.get('category_content_review'),dict)
+                        for row in item.get('rules',{}).get('results',[]))
+                    for item in evidence['items']):
+                  (root/'KMULTI_EXISTING_QA_OWNER_SUBMITTED_RECEIPT_SELECTED').write_text(
+                      sha+'\n',encoding='utf-8')
+                  print('KMULTI_EXISTING_QA_OWNER_RECEIPT_REUSED_NO_SECOND_QUALITY_DECISION')
+                  raise SystemExit(0)
+              print('KMULTI_HISTORICAL_CATEGORY_PROOF_MISSING_RESUME_ORIGINAL_QA')
           draft=load('KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json')
           research=load('KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json')
           pre=load('KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json')
