@@ -68,6 +68,8 @@ jobs:
           else
             echo 'has_upload=false' >> "$GITHUB_OUTPUT"
             echo 'NO NEW WordPress or author submission: no production run is started.' >> "$GITHUB_STEP_SUMMARY"
+            echo '::error::KMULTI_NO_CURRENT_ORIGINAL_INPUT - This run did not process an original WordPress file or a same-owner submission. It cannot be reported as a successful K-Multi completion.'
+            exit 1
           fi
       - name: Route the genuine current WordPress upload (NO fallback, NO writing)
         id: route
