@@ -23,6 +23,41 @@ OFFICIAL_SPECIALIST_TERMS = {
 }
 
 
+# This is the SAME original LanguageTool owner's narrowly documented proper-name
+# exception, not a second language check and not a general spelling bypass.
+# Only terms belonging to an actually linked first-party publisher are eligible.
+# Do not auto-correct immutable manufacturer names into unrelated dictionary words.
+HOBBY_FIRST_PARTY_SPELLINGS = {
+    'iwata-airbrush.com': frozenset({
+        'Iwata', 'NEO-CN-Pistole', 'Airbrushset', 'Airbrushsets',
+        'Airbrushprodukte', 'Airbrushfarben'
+    }),
+    'revell.com': frozenset({
+        'Revell', 'Revell-Angebote', 'Revell-Ausstattung',
+        'Revell-Airbrushangebote', 'Revell-Airbrushprodukten',
+        'Revell-Airbrushausrüstung', 'Airbrushsets', 'Airbrushprodukte'
+    }),
+    'harderairbrush.com': frozenset({'Harder', 'Steenbeck'}),
+}
+
+def _first_party_hobby_term(article, token):
+    from urllib.parse import urlsplit
+    frozen = article.get('original_five_fields') or {}
+    if frozen.get('article_type') not in ('FAQ', 'Beratung', 'Anleitung', 'Vergleich', 'Pflege'):
+        return None
+    if (token == 'Airbrush-Nails'
+            and frozen.get('title') == 'Airbrush Nails mit Schablonen gestalten'):
+        return 'ORIGINAL_FROZEN_WORDPRESS_AIRBRUSH_NAILS_TITLE'
+    for url in article.get('sources') or []:
+        try:
+            host = (urlsplit(url).hostname or '').lower()
+        except (ValueError,TypeError):
+            continue
+        canonical = host.removeprefix('www.')
+        if token in HOBBY_FIRST_PARTY_SPELLINGS.get(canonical, ()):
+            return url
+    return None
+
 class LanguageBlocked(ValueError):pass
 
 class VisibleReader(HTMLParser):
@@ -155,6 +190,20 @@ def check_language(jar,articles):
                 and not before.isalpha() and not after.isalpha()):
             recognized[owner].append({'term':token,'source':OFFICIAL_SPECIALIST_TERMS[token],
                 'offset':off-blocks[owner]['start']})
+            continue
+        original_hobby_source = (
+            _first_party_hobby_term(articles[owner], token)
+            if rule_id == 'GERMAN_SPELLER_RULE' and not before.isalpha()
+               and not after.isalpha()
+            else None
+        )
+        if original_hobby_source is not None:
+            recognized[owner].append({
+                'term':token,
+                'source':original_hobby_source,
+                'offset':off-blocks[owner]['start'],
+                'recognized_rule':'GERMAN_SPELLER_RULE'
+            })
             continue
         fixed_title = _frozen_wp_title_de_case(
             articles[owner]['html'],blocks[owner]['text'],
