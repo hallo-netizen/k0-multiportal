@@ -67,16 +67,31 @@ def _extract_approved_pdf_text(body):
         raise CaptureBlocked('SOURCE_PDF_MAGIC_INVALID')
     pdftotext = shutil.which('pdftotext')
     if not pdftotext:
-        raise CaptureBlocked('SOURCE_PDF_READER_NOT_AVAILABLE')
-    try:
-        converted = subprocess.run(
-            [pdftotext, '-enc', 'UTF-8', '-nopgbrk', '-', '-'],
-            input=body, capture_output=True, timeout=20, check=False)
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        raise CaptureBlocked('SOURCE_PDF_EXTRACTION_FAILED') from exc
-    if converted.returncode != 0:
-        raise CaptureBlocked('SOURCE_PDF_EXTRACTION_FAILED')
-    result=' '.join(converted.stdout.decode('utf-8','replace').split())
+        # GitHub's ubuntu-latest image does not consistently include poppler.
+        # The SAME native research owner uses a pinned pure-Python PDF reader.
+        # This is not a second researcher and grants no source/QA PASS.
+        try:
+            from io import BytesIO
+            from pypdf import PdfReader
+            reader=PdfReader(BytesIO(body),strict=True)
+            if len(reader.pages)>80:
+                raise CaptureBlocked('SOURCE_PDF_TOO_MANY_PAGES')
+            result=' '.join(' '.join((page.extract_text() or '').split())
+                            for page in reader.pages)
+        except CaptureBlocked:
+            raise
+        except (ImportError,ValueError,TypeError,RuntimeError,KeyError,IndexError) as exc:
+            raise CaptureBlocked('SOURCE_PDF_EXTRACTION_FAILED') from exc
+    else:
+        try:
+            converted = subprocess.run(
+                [pdftotext, '-enc', 'UTF-8', '-nopgbrk', '-', '-'],
+                input=body, capture_output=True, timeout=20, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise CaptureBlocked('SOURCE_PDF_EXTRACTION_FAILED') from exc
+        if converted.returncode != 0:
+            raise CaptureBlocked('SOURCE_PDF_EXTRACTION_FAILED')
+        result=' '.join(converted.stdout.decode('utf-8','replace').split())
     if len(result)<60:
         raise CaptureBlocked('SOURCE_TEXT_NOT_SUBSTANTIVE')
     return result

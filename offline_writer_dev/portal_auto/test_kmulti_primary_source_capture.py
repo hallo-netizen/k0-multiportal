@@ -85,6 +85,15 @@ class OriginalManufacturerPDFTests(unittest.TestCase):
     with self.assertRaisesRegex(CaptureBlocked,'SOURCE_PDF_EXTRACTION_FAILED'):
      _extract_approved_pdf_text(b'%PDF-1.6 damaged')
   with patch('kmulti_primary_source_capture.shutil.which',return_value=None):
-   with self.assertRaisesRegex(CaptureBlocked,'SOURCE_PDF_READER_NOT_AVAILABLE'):
+   import sys,types
+   fake=types.ModuleType('pypdf')
+   class FakeReader:
+    def __init__(self,body,strict=True):
+     self.pages=[type('Page',(),{'extract_text':lambda self:'Manufacturer verified independent fact excerpt. '+ 'Vallejo Model Air is matte acrylic. '*3})()]
+   fake.PdfReader=FakeReader
+   with patch.dict(sys.modules,{'pypdf':fake}):
+    out=_extract_approved_pdf_text(b'%PDF-1.6 valid manufacturer')
+    self.assertIn('Manufacturer verified independent fact excerpt.',out)
+   with self.assertRaisesRegex(CaptureBlocked,'SOURCE_PDF_EXTRACTION_FAILED'):
     _extract_approved_pdf_text(b'%PDF-1.6 genuine but tool missing')
 

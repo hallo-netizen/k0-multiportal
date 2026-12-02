@@ -245,6 +245,7 @@ jobs:
                   grep -Fxq -e "$ORIGINAL_RESEARCH" -e "$CURRENT_UPLOAD";
               }
             }; then
+            python -m pip install --quiet 'pypdf==5.9.0'
             python - <<'PY_ORIGINAL_SHARED_SOURCE_OWNER'
           import json,os,sys
           from pathlib import Path
