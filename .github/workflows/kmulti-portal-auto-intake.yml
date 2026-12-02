@@ -1252,8 +1252,8 @@ jobs:
                   "${PERSIST_PATHS[@]}"; do
                   # Resolve the original commit's path exactly (no
                   # re-evaluation of any original article or QA rule).
-                  base_blob=$(git rev-parse "${PERSIST_BASE}:$file" 2>/dev/null || true)
-                  fresh_blob=$(git rev-parse "FETCH_HEAD:$file" 2>/dev/null || true)
+                  base_blob=$(git rev-parse --verify "${PERSIST_BASE}:$file" 2>/dev/null || true)
+                  fresh_blob=$(git rev-parse --verify "FETCH_HEAD:$file" 2>/dev/null || true)
                   if [ "$base_blob" != "$fresh_blob" ]; then
                     # A concurrently produced identical receipt is safe.
                     if [ ! -f "$PERSIST_SAVE_DIR/$file" ] || \
