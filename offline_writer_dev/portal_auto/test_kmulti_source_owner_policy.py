@@ -128,4 +128,32 @@ class SourcePolicy(unittest.TestCase):
                 f.write_text(json.dumps({'contract':'KMULTI_SHARED_SOURCE_OWNER_REVIEW_V1','decisions':[record]}))
                 self.reject('https://science.example/paper','SOURCE_OWNER_REVIEW_EVIDENCE_INCOMPLETE')
 
+
+    def test_real_hobby_original_manufacturer_and_documentation_host_identity(self):
+        for url in (
+            'https://neonail.de/manikure-pedikure/nail-art/airbrush/5609-baby-boomer-airbrush-5g-white.html',
+            'https://help.procreate.com/procreate/handbook/brushes/brush-library',
+            'https://acrylicosvallejo.com/wp-content/uploads/2019/02/model-air-vallejo-CC071-Rev20.pdf',
+            'https://dspiae.com/productinfo/1519037.html'):
+            with self.subTest(url=url):
+                result=approved_source_url(url,'hobby_depot',factual_claim_scope='OWN_DOCUMENTATION')
+                self.assertEqual(result['status'],'URL_POLICY_APPROVED_NOT_FACT_CHECKED')
+                self.assertEqual(result['source_kind'],'VERIFIED_OFFICIAL_PRODUCT_PUBLISHER')
+                self.assertNotIn('facts_checked',result)
+
+    def test_dealer_sources_are_not_silently_trusted_as_first_party(self):
+        for url in (
+            'https://www.createx.de/en_GB/shop?category=77',
+            'https://www.eltallerdelmodelista.com/en/tools-for-model-building/airbrush/airbruschs/60981-wash-free-airbrush-dspiae-pt-ab.html',
+            'https://neonail.de.attacker.invalid/fake',
+            'https://www.help.procreate.com/fake',
+            'https://shop.dspiae.com/fake'):
+            with self.subTest(url=url):
+                self.reject(url,'SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS')
+
+    def test_hobby_original_manufacturers_not_a_general_safety_authority(self):
+        for url in ('https://neonail.de/','https://dspiae.com/','https://help.procreate.com/'):
+            self.reject(url,'MANUFACTURER_SOURCE_ONLY_FOR_OWN_PRODUCT_FACTS',
+                        portal='hobby_depot',scope='GENERAL_SAFETY')
+
 if __name__=='__main__':unittest.main()

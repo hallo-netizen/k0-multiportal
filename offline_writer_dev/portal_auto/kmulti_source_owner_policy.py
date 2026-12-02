@@ -52,6 +52,14 @@ OFFICIAL_PRODUCT_PUBLISHER_HOSTS = frozenset((
     'createxcolors.com', 'www.createxcolors.com',
     # Revell official manufacturer shop verified from its own legal notice 2026-12-02; own-product evidence only.
     'revell.com', 'www.revell.com',
+    # First-party original product documentation checked 2026-12-02:
+    # NEONAIL Baby Boomer own product instructions; Procreate own handbook;
+    # Vallejo Model Air own documentation; DSPIAE PT-AB own product page.
+    # This admits a publisher for source capture, not its factual claims.
+    'neonail.de', 'www.neonail.de',
+    'help.procreate.com',
+    'acrylicosvallejo.com', 'www.acrylicosvallejo.com',
+    'dspiae.com', 'www.dspiae.com',
 ))
 
 
