@@ -279,7 +279,16 @@ jobs:
               admitted=approved_source_url(url,"hobby_depot")
               print("KMULTI_ORIGINAL_SOURCE_CAPTURE_ATTEMPT:"+admitted["url"])
               try:
-                  return _retrieve_once(admitted,"hobby_depot",None)
+                  actual_source=_retrieve_once(admitted,"hobby_depot",None)
+                  if admitted["url"]=="https://dspiae.com/newsinfo/1073364.html":
+                      targets=[f["evidence_text"] for group in facts.values()
+                               for f in group if f["source_url"]==admitted["url"]]
+                      flattened=" ".join(actual_source.split())
+                      print("KMULTI_DSPIAE_ACTUAL_SOURCE_LENGTH:"+str(len(flattened)))
+                      print("KMULTI_DSPIAE_SOURCE_EXCERPTS_MATCH:"+json.dumps(
+                          [int(" ".join(q.split()) in flattened) for q in targets]))
+                      print("KMULTI_DSPIAE_ACTUAL_SOURCE_EXCERPT:"+flattened[:900])
+                  return actual_source
               except CaptureBlocked as failure:
                   raise CaptureBlocked(str(failure)+":ORIGINAL_URL:"+admitted["url"]) from failure
           try:
