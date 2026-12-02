@@ -143,6 +143,65 @@
           "finding": "Getrennte Anleitung für die dritte Generation mit Lieferumfang, Adapter und Befestigung; Aussagen bleiben auf eigene Produkte begrenzt."
         }
       }
+    },
+    {
+      "publisher": "Microsoft",
+      "hosts": [
+        "support.microsoft.com"
+      ],
+      "decision": "ADMITTED",
+      "source_type": "MANUFACTURER",
+      "scopes": [
+        "OWN_PRODUCT",
+        "OWN_DOCUMENTATION",
+        "OWN_PRODUCT_SPECIFICATION"
+      ],
+      "reviewed_on": "2026-12-02",
+      "reviewed_by": "Existing shared research owner (ChatGPT); no independent human review claimed",
+      "criteria": {
+        "origin": {
+          "evidence_url": "https://support.microsoft.com/de-de/word/protect-a-word-document-with-a-password",
+          "finding": "Offizielle Microsoft-Supportseite mit Microsoft-Fußzeile und eigener Produktdokumentation."
+        },
+        "competence": {
+          "evidence_url": "https://support.microsoft.com/de-de/windows/security/encryption/bitlocker-drive-encryption",
+          "finding": "Hersteller dokumentiert die Laufwerkverschlüsselung und unterstützte Windows-Editionen."
+        },
+        "traceability": {
+          "evidence_url": "https://support.microsoft.com/de-de/word/protect-a-word-document-with-a-password",
+          "finding": "Konkrete Word-Menüpfade für Windows, macOS und die Einschränkung der Webversion."
+        }
+      }
+    },
+    {
+      "publisher": "7-Zip (Igor Pavlov)",
+      "hosts": [
+        "www.7-zip.org",
+        "7-zip.org"
+      ],
+      "decision": "ADMITTED",
+      "source_type": "MANUFACTURER",
+      "scopes": [
+        "OWN_PRODUCT",
+        "OWN_DOCUMENTATION",
+        "OWN_PRODUCT_SPECIFICATION"
+      ],
+      "reviewed_on": "2026-12-02",
+      "reviewed_by": "Existing shared research owner (ChatGPT); no independent human review claimed",
+      "criteria": {
+        "origin": {
+          "evidence_url": "https://www.7-zip.org/faq.html",
+          "finding": "Originalprojektseite verweist auf eigenen Quellcode, Lizenz und Programmdokumentation."
+        },
+        "competence": {
+          "evidence_url": "https://www.7-zip.org/7z.html",
+          "finding": "Projekt dokumentiert das eigene Archivformat und dessen Verschlüsselungsverfahren."
+        },
+        "traceability": {
+          "evidence_url": "https://www.7-zip.org/7z.html",
+          "finding": "Die technischen Merkmale des 7z-Formats nennen ausdrücklich AES-256-Verschlüsselung."
+        }
+      }
     }
   ]
 }
