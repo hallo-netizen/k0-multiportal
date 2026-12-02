@@ -248,4 +248,31 @@ class CurrentUploadProofTests(unittest.TestCase):
             with self.assertRaisesRegex(UploadBlocked,"CURRENT_AUTHOR_BATCH_AMBIGUOUS_ORIGINAL"):
                 select_author_submission_original("a"*40,"b"*40,self.root)
 
+    def test_existing_workflow_dispatch_selects_real_current_hobby_without_reupload(self):
+        """Execute the production workflow's actual manual-selection Python."""
+        import os
+        import re
+        import subprocess
+        import sys
+        import textwrap
+        root=Path(__file__).resolve().parents[2]
+        workflow=(root/'.github/workflows/kmulti-portal-auto-intake.yml').read_text(encoding='utf-8')
+        match=re.search(
+            r"python - <<'PY' > /tmp/kmulti-current-file\\.txt\\n(.*?)\\n          PY\\n",
+            workflow,re.S)
+        self.assertIsNotNone(match,"The original workflow input selector must still exist")
+        script=textwrap.dedent(match.group(1))
+        actual='kmulti_inbox/Hobby-K0-Export-261202-113010.json'
+        env=dict(os.environ,EVENT='workflow_dispatch',DISPATCH_CURRENT_UPLOAD=actual)
+        good=subprocess.run([sys.executable,'-c',script],cwd=root,env=env,
+                            capture_output=True,text=True,timeout=20)
+        self.assertEqual(good.returncode,0,good.stderr)
+        self.assertEqual(good.stdout.strip(),actual)
+        for rejected in ('','kmulti_inbox/../unsafe.json','kmulti_inbox/does-not-exist.json'):
+            env['DISPATCH_CURRENT_UPLOAD']=rejected
+            bad=subprocess.run([sys.executable,'-c',script],cwd=root,env=env,
+                               capture_output=True,text=True,timeout=20)
+            self.assertNotEqual(bad.returncode,0,rejected)
+            self.assertEqual(bad.stdout.strip(),'')
+
 if __name__ == '__main__':unittest.main()
