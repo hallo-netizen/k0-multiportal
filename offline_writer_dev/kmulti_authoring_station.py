@@ -36,7 +36,7 @@ def repair_hobby_author_from_existing_language_owner(draft, language_receipt):
     """
     from copy import deepcopy
     import re
-    from hobby_trial.kmulti_lt68 import JAR_SHA256, visible_text
+    from hobby_trial.kmulti_lt68 import JAR_SHA256, visible_text, _first_party_hobby_term
 
     articles = draft.get("articles") if isinstance(draft, dict) else None
     proofs = language_receipt.get("items") if isinstance(language_receipt, dict) else None
@@ -92,6 +92,11 @@ def repair_hobby_author_from_existing_language_owner(draft, language_receipt):
                 continue
             original = visible[offset:offset + length]
             if not word.fullmatch(original):
+                continue
+            # Never turn an independently documented manufacturer or a frozen
+            # WordPress search term into the nearest German dictionary word.
+            # This is the original author's edit guard, not a QA exemption.
+            if _first_party_hobby_term(article, original) is not None:
                 continue
             if len(proposals)==1:
                 replacement=proposals[0]
