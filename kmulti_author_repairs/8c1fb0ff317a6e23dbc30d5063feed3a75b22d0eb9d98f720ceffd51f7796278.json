@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "8c1fb0ff317a6e23dbc30d5063feed3a75b22d0eb9d98f720ceffd51f7796278",
   "original_article_ids": [
     "article:08bcf5bc3ccd597c659ed1e5",
@@ -9,8 +10,164 @@
     "article:71efa3b006a115ddd06c34c0",
     "article:d47b661bc0b803031d88a7d9"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:71efa3b006a115ddd06c34c0\",\"findings\":[{\"evidence\":{\"first_words\":19,\"target_overlap\":false},\"rule_id\":\"intro.orientation_sentence\"}],\"plan_slot\":\"36b45bb474bb012a7ba9c93486576318aa466eda15204a10fbb022caaf0a4cc9\",\"rule_ids\":[\"intro.orientation_sentence\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:08bcf5bc3ccd597c659ed1e5",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "chtung gemeinsam betrachten. Bosch bietet mit der Eyes Außenkamera II ein Gerät an, das eine Sicherheits"
+    },
+    {
+      "article_id": "article:c6e726f1d95c75fb8feffad7",
+      "rule": "DE_REPEATEDWORDS_MEIST",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "ür Datenschutzaufsicht reicht der Eigentumsschutz meist nicht aus, um öffentliche Wege oder fremde Grunds"
+    },
+    {
+      "article_id": "article:c6e726f1d95c75fb8feffad7",
+      "rule": "DE_REPEATEDWORDS_MEIST",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "wachung öffentlicher Wege und fremder Grundstücke meist nicht rechtfertigt. Beurteilen Sie deshalb die ta"
+    },
+    {
+      "article_id": "article:c6e726f1d95c75fb8feffad7",
+      "rule": "DE_REPEATEDWORDS_MEIST",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "reicht nach den Hinweisen der Datenschutzaufsicht meist nicht aus, um öffentliche Wege oder fremde Grunds"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "MPUTER BILD nennt in seinem eigenen Vergleich die Eufy Video Doorbell E340 als Testsieger. Für die Auswa"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " nennt in seinem eigenen Vergleich die Eufy Video Doorbell E340 als Testsieger. Für die Auswahl kommt es neb"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ber den Test ihrer belgischen Partner wird das G4 Doorbell Pro PoE Kit als Testsieger genannt. Das ist eine "
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ihrer belgischen Partner wird das G4 Doorbell Pro PoE Kit als Testsieger genannt. Das ist eine Aussage "
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "verfügbaren Geräte.\n\nCOMPUTER BILD bezeichnet die Eufy Video Doorbell E340 im eigenen Vergleich als Test"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Geräte.\n\nCOMPUTER BILD bezeichnet die Eufy Video Doorbell E340 im eigenen Vergleich als Testsieger. Betrach"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "sbeispiele\n\nModell\n\nEinordnung\n\nPrüfpunkt\n\nG4 Pro PoE\n\nÄlterer Partnertestsieger\n\nAnschluss prüfen\n\nEuf"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "PoE\n\nÄlterer Partnertestsieger\n\nAnschluss prüfen\n\nEufy E340\n\nSieger COMPUTER BILD\n\nFunktionen prüfen\n\nMe"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "htspunkte für Ihre Entscheidung wichtig sind. Die Eufy Video Doorbell E340 ist beispielsweise im Verglei"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ür Ihre Entscheidung wichtig sind. Die Eufy Video Doorbell E340 ist beispielsweise im Vergleich von COMPUTER"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e Partnertest der Stiftung Warentest nennt das G4 Doorbell Pro PoE Kit, während COMPUTER BILD die Eufy Video"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " der Stiftung Warentest nennt das G4 Doorbell Pro PoE Kit, während COMPUTER BILD die Eufy Video Doorbel"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "4 Doorbell Pro PoE Kit, während COMPUTER BILD die Eufy Video Doorbell E340 auszeichnet. Führen Sie die E"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Pro PoE Kit, während COMPUTER BILD die Eufy Video Doorbell E340 auszeichnet. Führen Sie die Ergebnisse getre"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e Partnertest der Stiftung Warentest nennt das G4 Doorbell Pro PoE Kit, COMPUTER BILD die Eufy Video Doorbel"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " der Stiftung Warentest nennt das G4 Doorbell Pro PoE Kit, COMPUTER BILD die Eufy Video Doorbell E340 a"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nt das G4 Doorbell Pro PoE Kit, COMPUTER BILD die Eufy Video Doorbell E340 als Sieger. Aus dem neueren W"
+    },
+    {
+      "article_id": "article:be5e7ea5192599d00081a17b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "oorbell Pro PoE Kit, COMPUTER BILD die Eufy Video Doorbell E340 als Sieger. Aus dem neueren Warentest mit ac"
+    },
+    {
+      "article_id": "article:71efa3b006a115ddd06c34c0",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "teilen. Berücksichtigen Sie bei der Kameraposition insbesondere die rechtlichen Anforderungen an die Erfassung öf"
+    },
+    {
+      "article_id": "article:d47b661bc0b803031d88a7d9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n Angebot kann aus mehreren Komponenten bestehen. Finex bietet beispielsweise einen intelligenten Türgrif"
+    },
+    {
+      "article_id": "article:d47b661bc0b803031d88a7d9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "estandteile kombiniert.\n\nDas beschriebene Set von Finex verbindet einen intelligenten Türgriff mit einer "
+    },
+    {
+      "article_id": "article:d47b661bc0b803031d88a7d9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "esehene Befestigung anhand der Unterlagen klären; Finex beschreibt beispielsweise einen Türgriff mit sepa"
+    }
+  ],
   "publish_allowed": false
 }
