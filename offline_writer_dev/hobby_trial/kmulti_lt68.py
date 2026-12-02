@@ -35,14 +35,14 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
     'revell.com': frozenset({
         'Revell', 'Revell-Angebote', 'Revell-Ausstattung',
         'Revell-Airbrushangebote', 'Revell-Airbrushprodukten',
-        'Revell-Airbrushausrüstung', 'Airbrushsets', 'Airbrushprodukte'
+        'Revell-Airbrushausrüstung', 'Airbrushsets', 'Airbrushprodukte', 'Revell-Sets', 'Revell-Airbrushsets'
     }),
     'harderairbrush.com': frozenset({'Harder', 'Steenbeck'}),
     # Actual first-party product names, not an exemption for ordinary spelling:
     # official NEONAIL, Vallejo, DSPIAE and Procreate product documentation.
     'neonail.de': frozenset({'NEONAIL', 'Baby Boomer', 'Babyboomer'}),
-    'acrylicosvallejo.com': frozenset({'Vallejo', 'Model Air', 'Thinner',
-                                    'Airbrush Thinner', 'Flow Improver', 'Airbrush Flow Improver'}),
+    'acrylicosvallejo.com': frozenset({'Vallejo', 'Model Air', 'Air', 'Thinner',
+                                    'Airbrush Thinner', 'Flow Improver', 'Improver', 'Airbrush Flow Improver'}),
     'dspiae.com': frozenset({'DSPIAE', 'PT-AB', 'Wash-Free'}),
     'help.procreate.com': frozenset({'Procreate', 'Brush', 'Brush Sets', 'Brush Set'}),
 }
@@ -215,7 +215,7 @@ def check_language(jar,articles):
             continue
         original_hobby_source = (
             _first_party_hobby_term(articles[owner], token)
-            if rule_id == 'GERMAN_SPELLER_RULE' and not before.isalpha()
+            if rule_id in ('GERMAN_SPELLER_RULE', 'DE_COMPOUNDS') and not before.isalpha()
                and not after.isalpha()
             else None
         )
@@ -227,7 +227,7 @@ def check_language(jar,articles):
                 'term':token,
                 'source':original_hobby_source,
                 'offset':off-blocks[owner]['start'],
-                'recognized_rule':'GERMAN_SPELLER_RULE'
+                'recognized_rule':rule_id
             })
             continue
         fixed_title = _frozen_wp_title_de_case(
