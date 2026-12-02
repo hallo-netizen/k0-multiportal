@@ -271,6 +271,10 @@ jobs:
             echo "KMULTI_ORIGINAL_SOURCE_RESEARCH_WAITING_FOR_SAME_SOURCE_OWNER_REPAIR"
             echo "No duplicate publisher fetch on author-only changes."
           fi
+          # A new batch has no manuscript yet: preserve the original author job
+          # below without downloading LanguageTool for an unwritten article.
+          # On a real author submission the SAME original LanguageTool check runs.
+          if [ -s "kmulti_author_drafts/${CURRENT_HOBBY_BATCH}.json" ]; then
           # Reuse the existing REAL LanguageTool result only for the exact
           # unchanged original WordPress batch AND byte-identical manuscripts.
           # Any difference falls back to the unchanged actual LT68 owner.
@@ -305,6 +309,9 @@ jobs:
             echo '6a7f6b67b779ae9505f7579f0c41453ea8d1bd72ae750bdc2c55ba974281467d  /tmp/kmulti-lt68/LanguageTool-6.8.zip' | sha256sum -c -
             unzip -q /tmp/kmulti-lt68/LanguageTool-6.8.zip -d /tmp/kmulti-lt68
             echo '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8  /tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar' | sha256sum -c -
+          fi
+          else
+            echo 'KMULTI_HOBBY_WAITING_ORIGINAL_AUTHOR: LanguageTool download and run deferred until genuine manuscript exists.'
           fi
           # One active authority: the existing K-Multi Hobby 121-rule
           # quality owner below. No historic second article validator runs.
