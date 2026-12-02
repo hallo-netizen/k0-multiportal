@@ -253,3 +253,18 @@ jobs:
                      for p in ("hab_und_bewahr","pferdeatelier"))
           print("PASS: real Hobby draft workflow active; QA and publishing remain protected")
           PY
+      - name: Export exact original K-Multi sources for independent local full-chain reproduction
+        run: |
+          tar -czf hobby-kmulti-source-local-replay.tar.gz \
+            offline_writer_dev offline_rules \
+            .github/workflows/kmulti-portal-auto-intake.yml \
+            kmulti_inbox kmulti_research_requests kmulti_research_orders \
+            kmulti_author_jobs kmulti_author_drafts kmulti_source_semantic_reviews \
+            kmulti_qa_evidence kmulti_approved_rulebooks kmulti_qa_certificates \
+            kmulti_research_receipts kmulti_author_repairs kmulti_qa_owner_repairs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-HOBBY-ORIGINAL-LOCAL-REPLAY-SOURCE
+          path: hobby-kmulti-source-local-replay.tar.gz
+          if-no-files-found: error
+          retention-days: 1
