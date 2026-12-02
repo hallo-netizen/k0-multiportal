@@ -277,7 +277,11 @@ jobs:
               facts[position]=item["facts"]
           def source_text(url):
               admitted=approved_source_url(url,"hobby_depot")
-              return _retrieve_once(admitted,"hobby_depot",None)
+              print("KMULTI_ORIGINAL_SOURCE_CAPTURE_ATTEMPT:"+admitted["url"])
+              try:
+                  return _retrieve_once(admitted,"hobby_depot",None)
+              except CaptureBlocked as failure:
+                  raise CaptureBlocked(str(failure)+":ORIGINAL_URL:"+admitted["url"]) from failure
           try:
               receipt=document_evidence(original,facts,retrieve_original=source_text)
           except (ResearchBlocked, CaptureBlocked, SourceBlocked) as exc:
