@@ -375,8 +375,8 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.package,self.author,result,self.catalog)
         self.assertEqual(grouped['status'],'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
         self.assertEqual([x['original_rule_owner'] for x in grouped['groups']],
-                         ['structural_checker'])
-        self.assertEqual(grouped['next_original_owner'],'KMULTI_HOBBY_AUTHOR')
+                         ['structural_checker','original_category_content_owner'])
+        self.assertEqual(grouped['next_original_owner'],'KMULTI_HOBBY_SOURCE_OWNER')
         self.assertEqual(len(grouped['groups'][0]['findings']),3)
         self.assertEqual(len(grouped['pending_quality_owner_groups']),0)
         self.assertEqual(len(grouped['deferred_post_wordpress_rule_ids']),7)
@@ -685,7 +685,12 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         missing_links=k.handoff_existing_hobby_qa_repairs(
             data.package,data.author,simulated,data.catalog)
         self.assertEqual(missing_links['next_original_owner'],
-                         'KMULTI_HOBBY_AUTHOR')
+                         'KMULTI_HOBBY_SOURCE_OWNER')
+        # Test-only category approval routing: only then may text repair proceed.
+        for item in simulated['items']:
+            for finding in item['rules']['results']:
+                if finding['rule_id']=='wordpress.semantic_category_binding':
+                    finding['status']='PASS'
         # TEST-ONLY: when only the original verified link proof is supplied,
         # remaining genuine author-owned content issues route back to author.
         for item in simulated['items']:

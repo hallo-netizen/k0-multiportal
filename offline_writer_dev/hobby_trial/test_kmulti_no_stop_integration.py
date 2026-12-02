@@ -37,26 +37,17 @@ class RealKMultiEndToEndRegression(unittest.TestCase):
         self.assertTrue(self.positive.is_file())
         self.assertTrue(self.negative.is_file())
 
-    def test_positive_real_four_article_qa_to_wp_json(self):
+    def test_historical_four_article_qa_requires_actual_category_review(self):
         draft, qa, book, cert = originals(POSITIVE_BATCH)
         self.assertTrue(all(p.is_file() for p in (draft, qa, book)))
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "KMULTI_WORDPRESS_IMPORT.json"
-            result = finalize_from_current_file(
-                str(self.positive), str(draft), str(qa), str(book), str(cert),
-                str(out), env={})
-            saved = json.loads(out.read_text(encoding="utf-8"))
-            wp = json.loads(self.positive.read_text(encoding="utf-8"))
-            self.assertEqual(result["article_count"], 4)
-            self.assertEqual(saved["contract"], "PFERDE_ATELIER_WORDPRESS_IMPORT_V1")
-            self.assertEqual(len(saved["articles"]), 4)
-            self.assertIs(saved["publish_allowed"], False)
-            self.assertEqual(result["publish_allowed"], False)
-            self.assertEqual(result["status"],
-                             "PRE_WORDPRESS_QUALITY_CHECKED_FILE_POST_IMPORT_VERIFY_PENDING")
-            expected = [x["article_id"] for x in wp["word_press_order_receipt"]["items"]]
-            self.assertEqual([x["article_id"] for x in saved["articles"]], expected)
-        print("ORIGINAL_KMULTI_POSITIVE_4_ARTICLES_REAL_QA_TO_WORDPRESS_PASS")
+            with self.assertRaisesRegex(KMultiBlocked,"ORIGINAL_CATEGORY_CONTENT_REVIEW"):
+                finalize_from_current_file(
+                    str(self.positive), str(draft), str(qa), str(book), str(cert),
+                    str(out), env={})
+            self.assertFalse(out.exists())
+        print("ORIGINAL_KMULTI_HISTORICAL_4_ARTICLES_CATEGORY_REVIEW_REQUIRED")
 
     def test_negative_missing_original_ten_article_writer_is_not_release(self):
         _, _, book, cert = originals(NEGATIVE_BATCH)
