@@ -618,6 +618,12 @@ def _hobby_title_matches_keyword_intent(title, target_keyword, article_type, sto
             # German closed compounds can join directly without -n/-s,
             # e.g. Airbrushpistolen or Airbrushfarben. The OTHER meaningful
             # original keyword terms still must match in this one owner.
+            # WordPress froze "Airbrushsets" for the two-word keyword
+            # "airbrush set". Recognize the complete German noun compound,
+            # without changing any original WordPress field or rule value.
+            if (word == 'set' and title_word.endswith('sets')
+                    and len(title_word) >= len('sets') + 5):
+                return True
             if (len(word) >= 5 and title_word.startswith(word)
                     and len(title_word) - len(word) >= 4):
                 return True
