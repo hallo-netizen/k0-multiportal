@@ -242,9 +242,9 @@ jobs:
           from pathlib import Path
           sys.path.insert(0,"offline_writer_dev")
           sys.path.insert(0,"offline_writer_dev/portal_auto")
-          from kmulti_shared_research_evidence import document_evidence
-          from kmulti_primary_source_capture import _retrieve_once
-          from kmulti_source_owner_policy import approved_source_url
+          from kmulti_shared_research_evidence import document_evidence, ResearchBlocked
+          from kmulti_primary_source_capture import _retrieve_once, CaptureBlocked
+          from kmulti_source_owner_policy import approved_source_url, SourceBlocked
           package=json.loads(Path(os.environ["CURRENT_UPLOAD"]).read_text(encoding="utf-8"))
           batch=package["k0_intake"]["batch_sha256"]
           root=Path("kmulti_research_requests")/(batch+".json")
@@ -269,17 +269,37 @@ jobs:
           def source_text(url):
               admitted=approved_source_url(url,"hobby_depot")
               return _retrieve_once(admitted,"hobby_depot",None)
-          receipt=document_evidence(original,facts,retrieve_original=source_text)
-          if (receipt.get("status")!="SOURCE_EXCERPTS_MATCHED_OFFLINE_NO_WRITER_RELEASE" or
-              receipt.get("writer_can_run") is not False or
-              receipt.get("publish_allowed") is not False or
-              len(receipt.get("items",[]))!=len(facts)):
-              raise SystemExit("KMULTI_ORIGINAL_SOURCE_CAPTURE_NO_VERIFIED_RECEIPT")
-          out=Path("kmulti_research_receipts")/(batch+".json")
-          out.parent.mkdir(exist_ok=True)
-          out.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print("KMULTI_ORIGINAL_SOURCE_OWNER_ACTUAL_EXCERPTS_MATCHED_SINGLE_CAPTURE")
-          print("KMULTI_SOURCE_SEMANTIC_EDITORIAL_AND_QA_REMAIN_OPEN")
+          try:
+              receipt=document_evidence(original,facts,retrieve_original=source_text)
+          except (ResearchBlocked, CaptureBlocked, SourceBlocked) as exc:
+              # A blocked original research owner must return a durable task
+              # through the EXISTING same-batch owner handback, not drop work.
+              # Neither author readiness nor a source/QA PASS is invented.
+              task={'contract':'KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1',
+                    'portal_id':'hobby_depot',
+                    'source_batch_sha256':batch,
+                    'owner':'KMULTI_HOBBY_SOURCE_OWNER',
+                    'status':'LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER',
+                    'reason':'ORIGINAL_RESEARCH_OWNER_REPAIR_REQUIRED:'+str(exc),
+                    'next_submission_same_existing_file':str(root),
+                    'rewrite_original_five_fields_allowed':False,
+                    'quality_approved':False,'publish_allowed':False}
+              target=Path('kmulti_author_repairs')/(batch+'.json')
+              target.parent.mkdir(exist_ok=True)
+              target.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding='utf-8')
+              print('KMULTI_ORIGINAL_SOURCE_OWNER_REPAIR_QUEUED_NO_AUTHOR_OR_QA_PASS')
+              print(str(exc))
+          else:
+              if (receipt.get("status")!="SOURCE_EXCERPTS_MATCHED_OFFLINE_NO_WRITER_RELEASE" or
+                  receipt.get("writer_can_run") is not False or
+                  receipt.get("publish_allowed") is not False or
+                  len(receipt.get("items",[]))!=len(facts)):
+                  raise SystemExit("KMULTI_ORIGINAL_SOURCE_CAPTURE_NO_VERIFIED_RECEIPT")
+              out=Path("kmulti_research_receipts")/(batch+".json")
+              out.parent.mkdir(exist_ok=True)
+              out.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+              print("KMULTI_ORIGINAL_SOURCE_OWNER_ACTUAL_EXCERPTS_MATCHED_SINGLE_CAPTURE")
+              print("KMULTI_SOURCE_SEMANTIC_EDITORIAL_AND_QA_REMAIN_OPEN")
           PY_ORIGINAL_SHARED_SOURCE_OWNER
           elif [ -s "$ORIGINAL_RESEARCH" ] && [ ! -e "$VERIFIED_RESEARCH" ]; then
             echo "KMULTI_ORIGINAL_SOURCE_RESEARCH_WAITING_FOR_SAME_SOURCE_OWNER_REPAIR"
