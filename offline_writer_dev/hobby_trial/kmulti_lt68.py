@@ -50,6 +50,9 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
 # Exact spelling of names in verified original Hab source references.
 # Keep the normal spelling rule active for all unrelated words and sources.
 HAB_SOURCE_PRODUCT_SPELLINGS = {
+    'https://help.axis.com/en-us/axis-p3228-lve': frozenset({'LVE'}),
+    'https://support.blinkforhome.com/de_DE/mounting-outdoor4-camera': frozenset({'Blink'}),
+    'https://support.blinkforhome.com/de_DE/mounting-your-blink-indoor-and-outdoor-camera': frozenset({'Blink'}),
     'https://www.bosch-smarthome.com/de/de/produkte/kameras/eyes-aussenkamera/': frozenset({'Eyes'}),
     'https://www.test.de/Video-Tuerklingeln-im-Test-Wer-schellt-denn-da-5530143-0/': frozenset({'Doorbell', 'PoE'}),
     'https://www.computerbild.de/bestenlisten/Tuerklingel-mit-Kamera-Test-26478139.html': frozenset({'Eufy', 'Doorbell'}),
