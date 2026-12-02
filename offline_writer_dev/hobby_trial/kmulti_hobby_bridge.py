@@ -400,9 +400,50 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
             found.append({'href':href,'role':role,'slug':slug})
         by_article.append(found)
     if not wanted or any(len(x)!=3 for x in by_article):
+        # The SAME original WordPress link owner can offer real categories
+        # when this author manuscript lacks the required links. Never guess
+        # category slugs; proposal remains UNAPPROVED until the normal exact
+        # per-slug live WordPress readback verifies all three link roles.
+        actual_repair_choices={}
+        for index,links in enumerate(by_article):
+            if len(links)==3:
+                continue
+            current_slug=batch['items'][index]['category']
+            search_term=current_slug.split('-')[0]
+            options=[]
+            if len(search_term)>=4:
+                try:
+                    api='https://'+host+'/wp-json/wp/v2/categories?'+urlencode({
+                        'search':search_term,'per_page':100})
+                    req=Request(api,headers={
+                        'User-Agent':'K-Multi-original-WordPress-category-readback/1.0',
+                        'Accept':'application/json'})
+                    with urlopen(req,timeout=12) as result:
+                        final=urlparse(result.geturl())
+                        if (result.status!=200 or final.scheme!='https'
+                                or final.hostname!=host):
+                            raise ValueError('Untrusted original WordPress response')
+                        candidates=json.loads(result.read(262144))
+                    if isinstance(candidates,list):
+                        for item in candidates:
+                            if not isinstance(item,dict):
+                                continue
+                            dest=urlparse(item.get('link',''))
+                            if (isinstance(item.get('slug'),str) and
+                                    re.fullmatch(r'[a-z0-9-]+',item['slug']) and
+                                    isinstance(item.get('id'),int) and item['id']>0 and
+                                    isinstance(item.get('name'),str) and
+                                    dest.scheme=='https' and dest.hostname==host):
+                                options.append({'slug':item['slug'],
+                                    'id':item['id'],'name':item['name'],
+                                    'canonical_path':dest.path})
+                except Exception:
+                    pass
+            actual_repair_choices[str(index)]=options
         return {'status':'ORIGINAL_WORDPRESS_LINK_ROLES_INCOMPLETE',
                 'verified':False,'source_receipt':source_receipt,
-                'reason':'Expected three existing links per original article'}
+                'reason':'Expected three existing links per original article',
+                'actual_wordpress_category_repair_choices_by_position':actual_repair_choices}
 
     # The SAME original WordPress source owner can read all distinct slugs
     # in one native WordPress REST request. This prevents a large original
