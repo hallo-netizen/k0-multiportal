@@ -406,6 +406,7 @@ class CurrentUploadProofTests(unittest.TestCase):
                      CURRENT_UPLOAD=original,
                      CURRENT_HOBBY_BATCH=batch,
                      FAKE_GITHUB_DISPATCH_FILE=str(dispatch),
+                     GITHUB_STEP_SUMMARY=str(base / "step_summary"),
                      PATH=str(binpath)+os.pathsep+os.environ.get('PATH',''))
             def invoke():
                 return subprocess.run(['/bin/bash','-e','-o','pipefail','-c',script],
