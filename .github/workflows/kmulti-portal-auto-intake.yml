@@ -30,7 +30,7 @@ concurrency:
 jobs:
   validate-original-wordpress-file:
     runs-on: ubuntu-latest
-    timeout-minutes: 13
+    timeout-minutes: 25
     outputs:
       has_upload: ${{ steps.select.outputs.has_upload }}
       current_upload: ${{ steps.select.outputs.path }}
@@ -172,6 +172,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           AUTO_ATTEMPT: ${{ inputs.auto_attempt || '0' }}
         run: |
+          set -euo pipefail
+          cat > /tmp/kmulti_original_owner_cycle.sh <<'KMULTI_ORIGINAL_SCRIPT'
           set -euo pipefail
           BATCH=$(python - <<'PY_OWNER_BATCH'
           import json,os
@@ -385,6 +387,9 @@ jobs:
             echo "research_submitted=true" >> "$GITHUB_OUTPUT"
           fi
           echo "Original K-Multi ${PHASE} owner executed with narrow file permissions, no silent QA bypass." >> "$GITHUB_STEP_SUMMARY"
+          KMULTI_ORIGINAL_SCRIPT
+          chmod 700 /tmp/kmulti_original_owner_cycle.sh
+          bash /tmp/kmulti_original_owner_cycle.sh
       - name: Connect the EXISTING Hobby research owner and drafted articles for this exact WP batch
         id: hobby_live
         if: steps.select.outputs.has_upload == 'true' && steps.route.outputs.portal_id == 'hobby_depot'
@@ -392,8 +397,11 @@ jobs:
           CURRENT_UPLOAD: ${{ steps.select.outputs.path }}
           CURRENT_SOURCE_BEFORE: ${{ github.event.before }}
           AUTO_ORIGINAL_RESEARCH_SUBMITTED: ${{ steps.hobby_auto.outputs.research_submitted }}
+          GITHUB_TOKEN: ${{ github.token }}
+          AUTO_ATTEMPT: ${{ inputs.auto_attempt || '0' }}
         run: |
           set -euo pipefail
+          original_hobby_owner_cycle() {
           # ORIGINAL final owner: when the CURRENT original QA owner has
           # already completed all PRE-WordPress rules for this exact batch,
           # consume those unchanged receipts ONCE. Do not re-research, rerun
@@ -1486,6 +1494,20 @@ jobs:
           else
             echo "release_ready=false" >> "$GITHUB_OUTPUT"
           fi
+          }
+          for KMULTI_ORIGINAL_CYCLE in 1 2 3 4 5; do
+            original_hobby_owner_cycle
+            if [ -s KMULTI_WORDPRESS_IMPORT.json ]; then
+              echo 'Original Hobby owner reached the verified WordPress import in this SINGLE GitHub job.'
+              exit 0
+            fi
+            if [ "$KMULTI_ORIGINAL_CYCLE" -ge 5 ]; then
+              echo '::error::KMULTI_ORIGINAL_AUTHOR_REPAIR_LIMIT_REACHED - five complete existing owner cycles without verified WordPress import.'
+              exit 1
+            fi
+            export AUTO_ATTEMPT="$KMULTI_ORIGINAL_CYCLE"
+            bash /tmp/kmulti_original_owner_cycle.sh
+          done
       - uses: actions/upload-artifact@v4
         if: steps.select.outputs.has_upload == 'true'
         with:
