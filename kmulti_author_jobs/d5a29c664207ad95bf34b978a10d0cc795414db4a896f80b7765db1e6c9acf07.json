@@ -4,29 +4,15 @@
   "source_batch_sha256": "d5a29c664207ad95bf34b978a10d0cc795414db4a896f80b7765db1e6c9acf07",
   "owner": "KMULTI_HOBBY_AUTHOR",
   "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
   "actual_qa_owner_failure_groups": [
-    {
-      "article_id": "article:c0ad3e730fdac4f3a3b80ccc",
-      "findings": [
-        {
-          "rule_id": "KOMMA_VOR_ERLAEUTERUNG",
-          "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
-          "offset": 5965,
-          "length": 15,
-          "replacements": [
-            ", einschließlich"
-          ]
-        }
-      ]
-    },
     {
       "article_id": "article:9cc5b7c35dc53ef13735ba10",
       "findings": [
         {
           "rule_id": "AUFFORDERUNG_SIE",
           "message": "Meinten Sie die großgeschriebene Höflichkeitsform \"Sie\"? Sollte es sich bei diesem Satz um eine Frage handeln, verwenden Sie bitte ein Fragezeichen am Satzende.",
-          "offset": 5200,
+          "offset": 5281,
           "length": 3,
           "replacements": [
             "Sie"
