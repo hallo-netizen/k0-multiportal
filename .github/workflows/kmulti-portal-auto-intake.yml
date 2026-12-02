@@ -10,7 +10,14 @@ on:
       - 'kmulti_qa_evidence/*.json'
       - 'kmulti_approved_rulebooks/*.json'
       - 'kmulti_qa_certificates/*.json'
+  # Resume an EXISTING, immutable WordPress batch without creating
+  # another inbox upload or replaying a different batch.
   workflow_dispatch:
+    inputs:
+      current_upload:
+        description: 'Exact existing kmulti_inbox/*.json original WordPress file'
+        required: true
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -40,6 +47,7 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
+          DISPATCH_CURRENT_UPLOAD: ${{ inputs.current_upload }}
         run: |
           set -euo pipefail
           python - <<'PY' > /tmp/kmulti-current-file.txt
@@ -48,8 +56,13 @@ jobs:
           sys.path.insert(0,'offline_writer_dev/portal_auto')
           from kmulti_current_upload import (guard_git_diff,
               select_current_upload, select_author_submission_original)
-          if os.environ['EVENT']!='push':
-              current=None
+          if os.environ['EVENT']=='workflow_dispatch':
+              # The existing original entry validates this exact file below;
+              # the dispatcher may not select any older batch implicitly.
+              proposed=os.environ.get('DISPATCH_CURRENT_UPLOAD','')
+              if not proposed:
+                  raise SystemExit('KMULTI_MANUAL_RESUME_REQUIRES_EXACT_ORIGINAL_SOURCE')
+              current=select_current_upload([proposed],Path('.'))
           else:
               before,after=os.environ['BEFORE'],os.environ['GITHUB_SHA']
               current=select_current_upload(guard_git_diff(before,after),Path('.'))
