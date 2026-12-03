@@ -1,0 +1,87 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "fcb1a2a18e52a26bf03ad8d0b94847156f7066163daa7b0b4a28205a5cd6037b",
+  "item_count": 1,
+  "total_claims": 5,
+  "distinct_official_sources": 2,
+  "sources": {
+    "https://de.wikipedia.org/wiki/Dachrinne": {
+      "source_kind": "WIKIPEDIA_ENCYCLOPEDIA_ARTICLE",
+      "retrieved_original_sha256": "875a0b3ef9beb830fb76e20243dc7bdbc6f91511930df2c9d7ce3dfa181bdf7e",
+      "matched_claim_count": 4
+    },
+    "https://www.bbk.bund.de/DE/Themen/Risikomanagement/Baulicher-Bevoelkerungsschutz/Schutz-vor-Naturgefahren/Starkregen/starkregen_node.html": {
+      "source_kind": "OFFICIAL_AUTHORITY",
+      "retrieved_original_sha256": "a1e3776ddf676594ee47c0b2e100434a50495cad119da5f08a30287276624074",
+      "matched_claim_count": 1
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:755c7a46eb518cfec38b43e8",
+      "original_five_fields": {
+        "title": "Dachrinnen mit Laubschutz vor Verstopfung schützen",
+        "target_keyword": "dachrinnen vor laub schützen",
+        "category": "c22-schutz-nachruestung-e9b94d0cec",
+        "article_type": "Beratung",
+        "plan_slot": "2fb2b866d4c340cab7fb729fa4f4f925c482c44226c7e2c6e472b1030eac0735"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "caf72108d65980da",
+          "statement": "Abdeckungen mit Gittern oder anderen Schutzelementen dienen der Vorbeugung gegen Verunreinigung und Verstopfung durch Laub.",
+          "source_url": "https://de.wikipedia.org/wiki/Dachrinne",
+          "evidence_text": "werden Regenrinnen mit verschiedenen Typen von Gittern oder anderen Elementen (Gutter Guards) abgedeckt.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "875a0b3ef9beb830fb76e20243dc7bdbc6f91511930df2c9d7ce3dfa181bdf7e"
+        },
+        {
+          "fact_id": "0cebef0e96bd10d4",
+          "statement": "Ein Laubfangkorb kann bei einem besonders verstopfungsanfälligen Fallrohr sinnvoll sein.",
+          "source_url": "https://de.wikipedia.org/wiki/Dachrinne",
+          "evidence_text": "wenn das Fallrohr aufgrund einer Querschnittsreduktion oder interner Obstruktionen zur Verstopfung neigt.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "875a0b3ef9beb830fb76e20243dc7bdbc6f91511930df2c9d7ce3dfa181bdf7e"
+        },
+        {
+          "fact_id": "34138354e604ed8c",
+          "statement": "Laubfangkörbe und andere Geometrieeinflüsse können die Abflussleistung verringern.",
+          "source_url": "https://de.wikipedia.org/wiki/Dachrinne",
+          "evidence_text": "Laubfangkörben und Fallleitungsverziehungen, die zur Reduzierung des Abflussvermögens führen können",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "875a0b3ef9beb830fb76e20243dc7bdbc6f91511930df2c9d7ce3dfa181bdf7e"
+        },
+        {
+          "fact_id": "30c9648f8a58491c",
+          "statement": "Lichtschächte unter Dachrinnen sollten zusätzlich vor Wasser vom Dach geschützt werden.",
+          "source_url": "https://www.bbk.bund.de/DE/Themen/Risikomanagement/Baulicher-Bevoelkerungsschutz/Schutz-vor-Naturgefahren/Starkregen/starkregen_node.html",
+          "evidence_text": "Wenn sich Dachrinnen oberhalb von Lichtschächten befinden, decken Sie diese zusätzlich ab",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "a1e3776ddf676594ee47c0b2e100434a50495cad119da5f08a30287276624074"
+        },
+        {
+          "fact_id": "5e55e85533528956",
+          "statement": "Die erforderliche Größe von Rinnen und Fallrohren richtet sich nach Dachfläche und örtlichem Regen.",
+          "source_url": "https://de.wikipedia.org/wiki/Dachrinne",
+          "evidence_text": "hängen von der zugehörigen Dachfläche sowie der Stärke eines ortsüblichen Gewitterregens ab.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "875a0b3ef9beb830fb76e20243dc7bdbc6f91511930df2c9d7ce3dfa181bdf7e"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
