@@ -1,100 +1,471 @@
 {
-  "contract": "KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1",
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "f5df27d222f67f8ee814050429cbfd6f0e0217176942a9c83fddd76af574851d",
-  "status": "WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_wordpress_identity": "CURRENT_VERIFIED_BATCH",
-  "item_count": 6,
-  "items": [
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:49fc0d846b00fde07e3f391e",
-      "original_five_fields": {
-        "title": "Helme mit Airbrush gestalten und die Sicherheit beachten",
-        "target_keyword": "helmet airbrush",
-        "category": "airbrush-techniken-gestaltung",
-        "article_type": "Anleitung",
-        "plan_slot": "927587f3e1a7301d32b25e8a782c153069f3dd8996fbaa3d20c2b18e65c5a0d8"
-      },
-      "search_intent_from_original_wordpress": "Wie lassen sich Helme mit Airbrush-Motiven gestalten, welche Materialien kommen infrage und welche Herstellerhinweise zu Schutzwirkung und Materialverträglichkeit sind vorher zu beachten?",
-      "existing_research_order": "kmulti_research_orders/f5df27d222f67f8ee814050429cbfd6f0e0217176942a9c83fddd76af574851d.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 13,
+          "length": 13,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 858,
+          "length": 7,
+          "replacements": [
+            "Zelltyp",
+            "Filmtyp",
+            "Feldtyp",
+            "Felltyp",
+            "Hecktyp",
+            "Teletyp",
+            "Zelttyp",
+            "Hermatyp"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1628,
+          "length": 18,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6221,
+          "length": 17,
+          "replacements": []
+        }
+      ]
     },
     {
       "article_id": "article:55c1e91ea701dc58347a0ceb",
-      "original_five_fields": {
-        "title": "Lacke für Airbrusharbeiten passend auswählen",
-        "target_keyword": "airbrush lack",
-        "category": "airbrush-farben-medien",
-        "article_type": "Beratung",
-        "plan_slot": "392568e34e656216834f5540b325f89698d8789d4e60c78208596f2dd023f52b"
-      },
-      "search_intent_from_original_wordpress": "Welcher Lack eignet sich zum Airbrushen unterschiedlicher Hobbyoberflächen, und worauf sollte man bei Lackart, Untergrund, Verdünnung und Schutz achten?",
-      "existing_research_order": "kmulti_research_orders/f5df27d222f67f8ee814050429cbfd6f0e0217176942a9c83fddd76af574851d.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 13,
+          "length": 16,
+          "replacements": [
+            "Airbrush arbeiten"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 618,
+          "length": 16,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 759,
+          "length": 12,
+          "replacements": [
+            "Spürbarkeit",
+            "Sprühbargeld",
+            "Sprühbauzeit",
+            "Sprühbankett",
+            "Sprühparkett",
+            "Sprühbarke",
+            "Sprühbarwert",
+            "Sprühbarken",
+            "Sprühkargheit",
+            "Sprühbackzeit",
+            "Sprühbargelds",
+            "Sprühbarkredit",
+            "Sprühbarset",
+            "Sprühbaugeld",
+            "Sprühblockzeit",
+            "Sprühparkzeit",
+            "Sprühbarzeit",
+            "Sprühbarkent",
+            "Sprühbarkeil",
+            "Sprühbarneid"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2054,
+          "length": 14,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2129,
+          "length": 12,
+          "replacements": [
+            "Spürbarkeit",
+            "Sprühbargeld",
+            "Sprühbauzeit",
+            "Sprühbankett",
+            "Sprühparkett",
+            "Sprühbarke",
+            "Sprühbarwert",
+            "Sprühbarken",
+            "Sprühkargheit",
+            "Sprühbackzeit",
+            "Sprühbargelds",
+            "Sprühbarkredit",
+            "Sprühbarset",
+            "Sprühbaugeld",
+            "Sprühblockzeit",
+            "Sprühparkzeit",
+            "Sprühbarzeit",
+            "Sprühbarkent",
+            "Sprühbarkeil",
+            "Sprühbarneid"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2295,
+          "length": 11,
+          "replacements": [
+            "sprüh fertig",
+            "sprachfertig",
+            "sprühfähig"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3172,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3205,
+          "length": 12,
+          "replacements": [
+            "Spürbarkeit",
+            "Sprühbargeld",
+            "Sprühbauzeit",
+            "Sprühbankett",
+            "Sprühparkett",
+            "Sprühbarke",
+            "Sprühbarwert",
+            "Sprühbarken",
+            "Sprühkargheit",
+            "Sprühbackzeit",
+            "Sprühbargelds",
+            "Sprühbarkredit",
+            "Sprühbarset",
+            "Sprühbaugeld",
+            "Sprühblockzeit",
+            "Sprühparkzeit",
+            "Sprühbarzeit",
+            "Sprühbarkent",
+            "Sprühbarkeil",
+            "Sprühbarneid"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3507,
+          "length": 12,
+          "replacements": [
+            "Pro besprühen",
+            "Probe sprühen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4277,
+          "length": 13,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5452,
+          "length": 12,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5615,
+          "length": 15,
+          "replacements": []
+        }
+      ]
     },
     {
       "article_id": "article:8ebea5dc85b11a313949a06b",
-      "original_five_fields": {
-        "title": "Acrylmalerei Startersets für Anfänger auswählen",
-        "target_keyword": "acryl starter set",
-        "category": "malen-ausruestung-kosten",
-        "article_type": "Beratung",
-        "plan_slot": "173895666069cdb1619657adf80a992bb6f47289e62977982cc48090fc78d43d"
-      },
-      "search_intent_from_original_wordpress": "Welche Grundausstattung sollte ein Acrylmalerei-Starterset für Hobbyanfänger enthalten, und woran erkennt man ein passendes Set ohne unnötige Extras?",
-      "existing_research_order": "kmulti_research_orders/f5df27d222f67f8ee814050429cbfd6f0e0217176942a9c83fddd76af574851d.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "DE_AGREEMENT",
+          "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+          "offset": 0,
+          "length": 27,
+          "replacements": [
+            "Ein Acrylmalerei-Starterset"
+          ]
+        },
+        {
+          "rule_id": "DE_AGREEMENT",
+          "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+          "offset": 5129,
+          "length": 27,
+          "replacements": [
+            "ein Acrylmalerei-Starterset"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:d0cf8be3b0097acb4db31c2d",
-      "original_five_fields": {
-        "title": "Airbrushfarben für verschiedene Untergründe auswählen",
-        "target_keyword": "airbrush farben",
-        "category": "airbrush-farben-medien",
-        "article_type": "Beratung",
-        "plan_slot": "5ba7304d1d41202a9882472baa8c8abe3b1a729e844bbdc248646e719130dadc"
-      },
-      "search_intent_from_original_wordpress": "Welche Airbrushfarben passen zu Modellbau, Papier und weiteren Untergründen, und welche Unterschiede sind bei Farbart, Deckkraft und Verträglichkeit wichtig?",
-      "existing_research_order": "kmulti_research_orders/f5df27d222f67f8ee814050429cbfd6f0e0217176942a9c83fddd76af574851d.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 615,
+          "length": 13,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1944,
+          "length": 16,
+          "replacements": [
+            "Airbrush arbeiten"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3825,
+          "length": 12,
+          "replacements": [
+            "Airbrush kauf"
+          ]
+        },
+        {
+          "rule_id": "FEHLERHAFTES_KOMMA_ALLG",
+          "message": "Wenn es sich hier um keinen Haupt- und Nebensatz handelt, wird in der Regel kein Komma gesetzt.",
+          "offset": 5868,
+          "length": 4,
+          "replacements": [
+            " zu"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:6fd4ccdef76c9ac818c04823",
-      "original_five_fields": {
-        "title": "Airbrush Tattoo Sets für temporäre Motive auswählen",
-        "target_keyword": "airbrush tattoo set",
-        "category": "airbrush-ausruestung",
-        "article_type": "Beratung",
-        "plan_slot": "feedb618e5afb1a05dfd7e71f21caa6bb0826bbd019c583f1a34f09a92c2d4d9"
-      },
-      "search_intent_from_original_wordpress": "Welches Airbrush-Tattoo-Set ist für zeitlich begrenzte Motive geeignet, welche Bestandteile braucht es und worauf ist bei ausdrücklich hautgeeigneten Produkten zu achten?",
-      "existing_research_order": "kmulti_research_orders/f5df27d222f67f8ee814050429cbfd6f0e0217176942a9c83fddd76af574851d.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "FEHLERHAFTES_KOMMA_ALLG",
+          "message": "Wenn es sich hier um keinen Haupt- und Nebensatz handelt, wird in der Regel kein Komma gesetzt.",
+          "offset": 985,
+          "length": 12,
+          "replacements": [
+            " bestimmten"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1661,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4015,
+          "length": 14,
+          "replacements": [
+            "Rückstandesarme",
+            "Rückstandarme"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5799,
+          "length": 15,
+          "replacements": []
+        }
+      ]
     },
     {
       "article_id": "article:2e7856ec6b302a9df64b8a5d",
-      "original_five_fields": {
-        "title": "Airbrushstifte für Hobbyarbeiten auswählen",
-        "target_keyword": "airbrush stifte",
-        "category": "airbrush-ausruestung",
-        "article_type": "Beratung",
-        "plan_slot": "73fbbe5754130d3e4fbd15eb1c43c910082cb9f4be230f4554bdf122cbfa0550"
-      },
-      "search_intent_from_original_wordpress": "Was ist mit Airbrushstiften für Hobbyarbeiten gemeint und wie unterscheiden sich sprühende Airbrushstifte von Farbstiften und klassischen Airbrushpistolen bei der Auswahl?",
-      "existing_research_order": "kmulti_research_orders/f5df27d222f67f8ee814050429cbfd6f0e0217176942a9c83fddd76af574851d.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 12,
+          "length": 14,
+          "replacements": [
+            "Airbrush stifte"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 303,
+          "length": 13,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 572,
+          "length": 14,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 682,
+          "length": 11,
+          "replacements": [
+            "Baggertypen",
+            "Markttypen",
+            "Morgentypen",
+            "Männertypen",
+            "Märchentypen",
+            "Machertypen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 845,
+          "length": 13,
+          "replacements": [
+            "Airbrush gerät"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1527,
+          "length": 18,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1797,
+          "length": 14,
+          "replacements": [
+            "Marker basierte",
+            "Marktbasierte"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1812,
+          "length": 16,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3137,
+          "length": 13,
+          "replacements": [
+            "Marktraumsatz",
+            "Marktkaufsatz",
+            "Markenkaufsatz",
+            "Marktlaufsatz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3511,
+          "length": 12,
+          "replacements": [
+            "Markensystem",
+            "Markers-ödem",
+            "Marktsystem",
+            "Maskensystem",
+            "Mastersystem"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4444,
+          "length": 13,
+          "replacements": [
+            "Marktraumsatz",
+            "Marktkaufsatz",
+            "Markenkaufsatz",
+            "Marktlaufsatz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4877,
+          "length": 14,
+          "replacements": [
+            "Airbrush stifte"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4971,
+          "length": 13,
+          "replacements": [
+            "Marktraumsatz",
+            "Marktkaufsatz",
+            "Markenkaufsatz",
+            "Marktlaufsatz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5297,
+          "length": 12,
+          "replacements": [
+            "Markensystem",
+            "Markers-ödem",
+            "Marktsystem",
+            "Maskensystem",
+            "Mastersystem"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5656,
+          "length": 15,
+          "replacements": []
+        }
+      ]
     }
   ],
-  "source_owner_must_verify_original_facts": true,
-  "writer_must_return_to_existing_inbox": "kmulti_author_drafts/f5df27d222f67f8ee814050429cbfd6f0e0217176942a9c83fddd76af574851d.json",
+  "next_submission_same_existing_file": "kmulti_author_drafts/f5df27d222f67f8ee814050429cbfd6f0e0217176942a9c83fddd76af574851d.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
-  "writer_allowed_before_source_review": false,
   "publish_allowed": false
 }
