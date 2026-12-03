@@ -32,6 +32,15 @@ class CurrentHabDrafts(unittest.TestCase):
         with self.assertRaises(AuthoringBlocked) as c:
             validate_current_hab_author_draft_preflight(p,d,s,registry_path=REG, require_editorial_style=False, enforce_hab_hard_subset=False)
         self.assertIn(code,str(c.exception))
+    def test_invalid_link_is_decided_by_existing_owner_once(self):
+        from unittest.mock import patch
+        import kmulti_authoring_station as owner
+        with patch.object(owner,'inspect_hab_original_hard_subset',
+                          wraps=owner.inspect_hab_original_hard_subset) as check:
+            self.blocked(lambda a:a['articles'][0].update(
+                html=a['articles'][0]['html']+'<a href="/category/other/">test</a>'),
+                code='THREE_INTERNAL_LINKS_INVALID')
+            self.assertEqual(check.call_count,1)
     def test_extra_article_rejected(self):self.blocked(lambda a:a['articles'].append(copy.deepcopy(a['articles'][0])),code='COUNT_INCOMPLETE')
     def test_missing_article_rejected(self):self.blocked(lambda a:a['articles'].pop(),code='COUNT_INCOMPLETE')
     def test_changed_keyword_rejected(self):self.blocked(lambda a:a['articles'][0]['original_five_fields'].update(target_keyword='anders'),code='IDENTITY_MISMATCH')

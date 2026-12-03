@@ -338,6 +338,16 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
     max_list = max([(len(re.findall(r"<li\b", x.group(1), re.I))) for x in lists] or [0])
     links = list(re.finditer(r"<a\b([^>]*)>(.*?)</a>", body, re.S | re.I))
     link_roles = re.findall(r'data-kmulti-link-role="([^"]+)"', body)
+    # The selected original rulebook alone sets cardinality and required roles.
+    # Assess once; all existing receipts reuse these observations.
+    required_link_count=values["global"]["visible_links_exact"]
+    required_link_roles=values["global"]["required_link_roles"]
+    link_count_ok=(len(links)==required_link_count and
+        len(re.findall(r'<a\b[^>]*>',body,re.I))==len(links))
+    link_roles_ok=sorted(link_roles)==sorted(required_link_roles)
+    link_paths_ok=all(
+        (m:=re.search(r'\bhref="(/category/[^"]+)"',a.group(0))) is not None
+        and '://' not in m.group(1) and '..' not in m.group(1) for a in links)
     observed_blocks = re.findall(r'data-kmulti-block="([^"]+)"', body)
     observed_lists = re.findall(r'<ul\b[^>]*data-kmulti-list="([^"]+)"', body)
     sect_ids = re.findall(r'<section\b[^>]*\bid="([^"]+)"', body)
@@ -502,13 +512,9 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
         "conclusion.minimum_paragraphs":check(
             bool(conclusion) and len(re.findall(r"<p\b",conclusion.group(1)))>=2,
             {"actual":len(re.findall(r"<p\b",conclusion.group(1))) if conclusion else 0,"minimum":2}),
-        "links.visible_exact":check(len(links)==values["global"]["visible_links_exact"],{"actual":len(links)}),
-        "links.required_roles":check(
-            sorted(link_roles)==sorted(values["global"]["required_link_roles"]),
-            {"roles":sorted(link_roles)}),
-        "links.relative_internal_only":check(all(re.search(r'href="/category/[^"]+"',a.group(0)) and
-               "://" not in a.group(0).split("href=",1)[-1].split('"',2)[1]
-               for a in links), {"count":len(links)}),
+        "links.visible_exact":check(link_count_ok,{"actual":len(links),"required":required_link_count}),
+        "links.required_roles":check(link_roles_ok,{"roles":sorted(link_roles)}),
+        "links.relative_internal_only":check(link_paths_ok,{"count":len(links)}),
         "structure.body_h1_forbidden":check(not re.search(r"<h1\b",body,re.I),{"h1":len(re.findall(r"<h1\b",body,re.I))}),
         "structure.h2_floor":check(len(h2s)>=settings["content"]["minimum_h2"],{"count":len(h2s)}),
         "structure.duplicate_block_names_forbidden":check(
@@ -614,10 +620,10 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
         "structure.section_order":check(observed_blocks==wanted_order,
             {"observed":observed_blocks,"expected":wanted_order}),
         "links.distributed_across_blocks":check(
-            len(link_sections)==3 and None not in link_sections and
-            len(set(link_sections))==3,{"actual":link_sections}),
+            link_count_ok and None not in link_sections and
+            len(set(link_sections))==required_link_count,{"actual":link_sections}),
         "links.not_clustered_at_end":check(
-            len(links)==3 and
+            link_count_ok and
             all(section!="further_information" for section,role in zip(link_sections,link_roles)
                 if role!="further_information") and
             all(section=="further_information" for section,role in zip(link_sections,link_roles)
@@ -938,7 +944,7 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
                                                re.S|re.I)):
             placement_bad.append("detached:"+role)
     add_original("links.section_placement",
-        not placement_bad and len(links)==len(link_roles)==3,
+        not placement_bad and link_count_ok and len(links)==len(link_roles),
         {"misplaced_roles":placement_bad,"actual_blocks":link_sections})
 
 
@@ -960,11 +966,10 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
                              "wp_id":bound["term_id"] if bound else None,
                              "canonical_label":bound["name"] if bound else None,
                              "exact":bool(bound) and label==bound["name"]})
-    exact_pairs=(len(parsed_links)==3 and
-                  all(x["exact"] for x in parsed_links))
-    recorded_roles=set(wp_category_readback.get("roles",[
-        "parent_category","semantic_related","further_information"]))
-    roles_bound=(len(parsed_links)==3 and
+    exact_pairs=(link_count_ok and all(x["exact"] for x in parsed_links))
+    recorded_roles=set(required_link_roles)
+    snapshot_roles_match=set(wp_category_readback.get("roles",required_link_roles))==recorded_roles
+    roles_bound=(link_count_ok and link_roles_ok and snapshot_roles_match and
         {x["role"] for x in parsed_links}==recorded_roles and
         all(x["wp_id"] is not None for x in parsed_links))
     parent=[x for x in parsed_links if x["role"]=="parent_category"]
@@ -1472,9 +1477,7 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
             raise AuthoringBlocked('AUTHOR_DRAFT_BASIC_STRUCTURE_UNSUITABLE:'+str(i))
         if not 750<=s.total()<=900:
             raise AuthoringBlocked('AUTHOR_DRAFT_WORD_RANGE_750_TO_900_NOT_MET:'+str(i)+':'+str(s.total()))
-        if len(s.internal_links)!=3 or any(not v.startswith('/category/') or
-              '://' in v or '..' in v for v in s.internal_links):
-            raise AuthoringBlocked('AUTHOR_DRAFT_THREE_INTERNAL_LINKS_INVALID:'+str(i))
+        # Link structure is checked only by the original rule owner below.
         # Current Hab rulebooks require one metadata schema, explicit section
         # blocks and lists for the preselected type. These are authoring-owner
         # checks, NOT the full 110 independent hard-rule content/WordPress gate.
@@ -1515,9 +1518,6 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
                     raise AuthoringBlocked('HAB_AUTHOR_TYPE_LIST_INVALID:'+key+':'+str(i))
             else:
                 raise AuthoringBlocked('HAB_AUTHOR_TYPE_RULES_MISSING:'+str(i))
-        role_ids=re.findall(r'data-kmulti-link-role="([^"]+)"',body)
-        if sorted(role_ids)!=sorted(('parent_category','semantic_related','further_information')):
-            raise AuthoringBlocked('HAB_AUTHOR_ORIGINAL_THREE_LINK_ROLES_MISSING:'+str(i))
         required_blocks=set(type_rules.get('required_blocks',[])) | {'table'}
         required_lists=set(type_rules.get('required_lists',[]))
         if not required_blocks or not required_lists:
@@ -1565,6 +1565,15 @@ def validate_current_hab_author_draft_preflight(package, author_draft,
         actual_hard=inspect_hab_original_hard_subset(
             row,source_row,rulebook=rulebook,required_blocks=required_blocks,
             required_lists=required_lists,wp_category_readback=readback)
+        # Retain mandatory ingress refusals using the central receipts,
+        # including historical partial-QA tests. Do not evaluate links again.
+        link_results={r['id']:r['status'] for r in actual_hard['rules']
+                      if r['id'].startswith('links.')}
+        if any(link_results.get(k)!='PASS' for k in
+                ('links.visible_exact','links.relative_internal_only')):
+            raise AuthoringBlocked('AUTHOR_DRAFT_THREE_INTERNAL_LINKS_INVALID:'+str(i))
+        if link_results.get('links.required_roles')!='PASS':
+            raise AuthoringBlocked('HAB_AUTHOR_ORIGINAL_THREE_LINK_ROLES_MISSING:'+str(i))
         # The original author is the ONE repair owner. Accumulate ALL article
         # issues from the SAME content pass before requesting one correction.
         if enforce_hab_hard_subset and actual_hard['failed']>0:

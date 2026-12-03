@@ -383,6 +383,25 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
         self.assertTrue(all(g['original_rule_owner'] for g in grouped['pending_quality_owner_groups']))
         self.assertEqual(grouped['rules_executed_here'],0)
 
+    def test_missing_link_rejected_by_existing_quality_owner(self):
+        import hashlib,re
+        author=copy.deepcopy(self.author)
+        semantic=copy.deepcopy(self.semantic)
+        language=copy.deepcopy(self.synthetic_language_test_only)
+        article=author['articles'][0]
+        article['html']=re.sub(r'<a\b[^>]*>(.*?)</a>',r'\1',article['html'],count=1,flags=re.I|re.S)
+        html_sha=hashlib.sha256(article['html'].encode('utf-8')).hexdigest()
+        semantic['items'][0]['html_sha256']=html_sha
+        language['items'][0]['article_html_sha256']=html_sha
+        result=k.run_existing_hobby_quality_owner(
+            self.package,author,self.catalog,self.book,semantic,language)
+        row=result['items'][0]
+        rules=[x for x in row['rules']['results'] if x['rule_id']=='links.visible_exact']
+        self.assertEqual(len(rules),1)
+        self.assertEqual(rules[0]['status'],'FAIL')
+        self.assertFalse(result['all_107_pre_wordpress_hard_pass'])
+        self.assertFalse(result['wordpress_import_created'])
+
     def test_canonical_duplicate_links_and_distinct_internal_targets(self):
         canonical=k._canonical_internal_link_target
         self.assertEqual(canonical('/category/Bogen/'),
