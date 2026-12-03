@@ -630,6 +630,9 @@ def _hobby_title_matches_keyword_intent(title, target_keyword, article_type, sto
     meaningful = {x for x in re.findall(r'\w+', target_keyword.casefold())
                   if x not in stop and x not in grammar}
     in_title = set(re.findall(r'\w+', title.casefold()))
+    # English indefinite articles are grammar, not subject terms, after a verb.
+    if re.search(r'\b(?:design|draw|create|choose|select|make)\s+an?\s+\w+', target_keyword.casefold()):
+        meaningful.difference_update({'a', 'an'})
     if article_type == 'Vergleich' and (in_title & {'vergleichen', 'vergleich'}):
         meaningful.difference_update({'besser', 'bessere', 'besseren', 'besseres'})
     # The SAME original title/keyword gate recognises German inflections
@@ -646,6 +649,15 @@ def _hobby_title_matches_keyword_intent(title, target_keyword, article_type, sto
         if word == 'helmet' and bool(in_title & {'helm', 'helme', 'helmen'}):
             return True
         if word == 'lack' and bool(in_title & {'lacke', 'lacken'}):
+            return True
+        # Original semantic title owner: German inflection and translation.
+        if word in {'leiser', 'leise', 'leisen', 'leises', 'leisem'} and in_title & {'leiser', 'leise', 'leisen', 'leises', 'leisem'}:
+            return True
+        if word == 'kompressor' and 'kompressoren' in in_title:
+            return True
+        if word == 'design' and in_title & {'entwurf', 'entwürfe', 'entwerfen', 'gestalten', 'zeichnen'}:
+            return True
+        if word in {'brush', 'brushes'} and any(t == 'pinsel' or t.endswith('pinsel') for t in in_title):
             return True
         # Equivalente Wortformen aus der ursprünglichen Leserfrage.
         if word in ('selber', 'selbst') and ({'selber', 'selbst'} & in_title):
