@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "4f2ae8bcb102520b3bf4a71681d74b0155f0bf876ef3dac5f97a723932c29226",
   "original_article_ids": [
     "article:cc0a1372aec9add751dd8683",
@@ -9,8 +10,86 @@
     "article:0d73cbbeff68a13522d58184",
     "article:f76decb455505acde160c6a0"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:cc0a1372aec9add751dd8683\",\"findings\":[{\"evidence\":{},\"rule_id\":\"structure.title_not_repeated_in_body\"}],\"plan_slot\":\"e7cb930e5c810320c387a097aa1d8f4c3af5be64807366d0f53e8cc5a81694d9\",\"rule_ids\":[\"structure.title_not_repeated_in_body\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:cc0a1372aec9add751dd8683",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "m Reiter Schutz. Entfernen Sie dort den Haken bei Gesperrt.\n\nKontrollieren Sie, dass die Berechnungsfelder w"
+    },
+    {
+      "article_id": "article:af02647e216511acf4b11bd0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en Kriterien für Ihre Entscheidung.\n\nBauweise und Entnehmbarkeit des Akkus\n\nGeeignete zusätzliche Sicherung\n\nDauer"
+    },
+    {
+      "article_id": "article:946da456751c9e6e57783042",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "t beschreibt das wiederverwendbare Vorlagenformat POTX. Zusätzlich stehen in der Desktopanwendung Kennwo"
+    },
+    {
+      "article_id": "article:946da456751c9e6e57783042",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rn einer Präsentation als Vorlagendatei im Format POTX, damit sie erneut genutzt werden kann. Speichern "
+    },
+    {
+      "article_id": "article:0d73cbbeff68a13522d58184",
+      "rule": "DE_AGREEMENT",
+      "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
+      "excerpt": "hränkung der Bearbeitung verwechseln.\n\nÖffnen Sie die gespeicherte PDF erneut und kontrollieren Sie die Passwortabfrage."
+    },
+    {
+      "article_id": "article:0d73cbbeff68a13522d58184",
+      "rule": "DE_AGREEMENT",
+      "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
+      "excerpt": "PDF und Passwort vorbereiten\n\nWählen Sie zunächst die PDF aus, die Sie schützen möchten. Prüfen Sie, ob sie"
+    },
+    {
+      "article_id": "article:0d73cbbeff68a13522d58184",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eitergegeben werden soll. Nutzen Sie zunächst ein unvertrauliches Testdokument.\n\nIn der Vorschau auf dem Mac können"
+    },
+    {
+      "article_id": "article:0d73cbbeff68a13522d58184",
+      "rule": "DE_AGREEMENT",
+      "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
+      "excerpt": "m Mac können Sie ein Passwort für den Zugriff auf eine PDF vergeben. Vergewissern Sie sich, dass die Anwendu"
+    },
+    {
+      "article_id": "article:0d73cbbeff68a13522d58184",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rgänzende Hinweise. Wählen Sie ein eigenes schwer erratbares Passwort und legen Sie es für den vorgesehenen Em"
+    },
+    {
+      "article_id": "article:0d73cbbeff68a13522d58184",
+      "rule": "DE_AGREEMENT",
+      "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
+      "excerpt": "n.\n\nVersenden Sie das Passwort nicht zusammen mit der PDF im selben Nachrichtenverlauf, wenn Sie einen getr"
+    },
+    {
+      "article_id": "article:0d73cbbeff68a13522d58184",
+      "rule": "DE_AGREEMENT",
+      "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
+      "excerpt": "\nDie Passwortabfrage kontrollieren\n\nSchließen Sie die exportierte PDF und öffnen Sie sie erneut. Laut Apple wird die ge"
+    },
+    {
+      "article_id": "article:0d73cbbeff68a13522d58184",
+      "rule": "DE_AGREEMENT",
+      "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
+      "excerpt": "en Sie die Exportoptionen.\n\nFazit\n\nFür den Schutz einer PDF auf dem Mac wählen Sie in Vorschau den Export und"
+    },
+    {
+      "article_id": "article:0d73cbbeff68a13522d58184",
+      "rule": "EINES_GENITIV",
+      "message": "Hier sollte vermutlich der Genitiv benutzt werden.",
+      "excerpt": " die Exportoptionen.\n\nFazit\n\nFür den Schutz einer PDF auf dem Mac wählen Sie in Vorschau den Export und"
+    }
+  ],
   "publish_allowed": false
 }
