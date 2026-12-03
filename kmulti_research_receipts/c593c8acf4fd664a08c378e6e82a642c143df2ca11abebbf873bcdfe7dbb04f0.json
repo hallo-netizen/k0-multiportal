@@ -1,0 +1,168 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "c593c8acf4fd664a08c378e6e82a642c143df2ca11abebbf873bcdfe7dbb04f0",
+  "item_count": 2,
+  "total_claims": 12,
+  "distinct_official_sources": 4,
+  "sources": {
+    "https://support.microsoft.com/de-de/onedrive/share-files-and-folders-in-microsoft-onedrive": {
+      "source_kind": "VERIFIED_REVIEWED_MANUFACTURER",
+      "retrieved_original_sha256": "e5cbf1420c61168ff23e79dda6a326e97ca5b500a0b59ee6a4520103d75d5592",
+      "matched_claim_count": 3
+    },
+    "https://support.microsoft.com/de-de/onedrive/protect-your-onedrive-files-in-personal-vault": {
+      "source_kind": "VERIFIED_REVIEWED_MANUFACTURER",
+      "retrieved_original_sha256": "ee1c3e76a26ddee32396f815822ad0af817f37aa7d1a0ffb6ae031eef3af21fc",
+      "matched_claim_count": 3
+    },
+    "https://www.lwg.bayern.de/gartenakademie/gartendokumente/wochentipps/407458/index.php": {
+      "source_kind": "VERIFIED_REVIEWED_AUTHORITY",
+      "retrieved_original_sha256": "3f1b050f03fa23d2bbc7372fd0267650d54bdb30444a86dff452e57607a3b2cb",
+      "matched_claim_count": 3
+    },
+    "https://www.lwg.bayern.de/gartenakademie/gartendokumente/infoschriften/081254/index.php": {
+      "source_kind": "VERIFIED_REVIEWED_AUTHORITY",
+      "retrieved_original_sha256": "8166baf59dccffb650dbc0e727e3d998fc2d91157ee1125655b9fd573e928339",
+      "matched_claim_count": 3
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:66c9763e38cf6a47d3b56efe",
+      "original_five_fields": {
+        "title": "Kann man einen OneDrive-Ordner mit einem Passwort schützen?",
+        "target_keyword": "onedrive-ordner passwort schützen",
+        "category": "einbruch-und-diebstahl-haus-und-wohnung-dokumente-und-datentrage-102",
+        "article_type": "FAQ",
+        "plan_slot": "ce6e69d83a277df221494894a3e3c411a32a64bf1d69819c35ec2a148a8c997e"
+      },
+      "portal_rulebook_id_after_research": "HAB_FAQ",
+      "fact_rows": [
+        {
+          "fact_id": "9c9fa41afa3f2b89",
+          "statement": "Ein Kennwort für einen Freigabelink wird beim Zugriff über diesen Link abgefragt.",
+          "source_url": "https://support.microsoft.com/de-de/onedrive/share-files-and-folders-in-microsoft-onedrive",
+          "evidence_text": "wird er aufgefordert, ein Passwort einzugeben",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "e5cbf1420c61168ff23e79dda6a326e97ca5b500a0b59ee6a4520103d75d5592"
+        },
+        {
+          "fact_id": "151158a0d245d923",
+          "statement": "Kennwortgeschützte Ordnerfreigaben sind Microsoft-365-Abonnenten für den Linktyp Jeder vorbehalten.",
+          "source_url": "https://support.microsoft.com/de-de/onedrive/share-files-and-folders-in-microsoft-onedrive",
+          "evidence_text": "Sie können Kennwörter nur für OneDrive-Ordner auf",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "e5cbf1420c61168ff23e79dda6a326e97ca5b500a0b59ee6a4520103d75d5592"
+        },
+        {
+          "fact_id": "7e6a38aea3f87f82",
+          "statement": "Der Eigentümer kann vorhandene Berechtigungen ändern oder entfernen.",
+          "source_url": "https://support.microsoft.com/de-de/onedrive/share-files-and-folders-in-microsoft-onedrive",
+          "evidence_text": "können Sie Berechtigungen auch ändern oder entfernen.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "e5cbf1420c61168ff23e79dda6a326e97ca5b500a0b59ee6a4520103d75d5592"
+        },
+        {
+          "fact_id": "b281a166547e412b",
+          "statement": "Der persönliche Tresor bietet eine zusätzliche Identitätsüberprüfung.",
+          "source_url": "https://support.microsoft.com/de-de/onedrive/protect-your-onedrive-files-in-personal-vault",
+          "evidence_text": "einen zweiten Schritt zur Identitätsüberprüfung",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "ee1c3e76a26ddee32396f815822ad0af817f37aa7d1a0ffb6ae031eef3af21fc"
+        },
+        {
+          "fact_id": "221a023973890b17",
+          "statement": "Der persönliche Tresor sperrt sich bei Inaktivität automatisch.",
+          "source_url": "https://support.microsoft.com/de-de/onedrive/protect-your-onedrive-files-in-personal-vault",
+          "evidence_text": "nach einer bestimmten Zeit der Inaktivität automatisch gesperrt.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "ee1c3e76a26ddee32396f815822ad0af817f37aa7d1a0ffb6ae031eef3af21fc"
+        },
+        {
+          "fact_id": "e4fa036054f5f9e7",
+          "statement": "Dateien im persönlichen Tresor können nicht direkt geteilt werden.",
+          "source_url": "https://support.microsoft.com/de-de/onedrive/protect-your-onedrive-files-in-personal-vault",
+          "evidence_text": "Sie müssen die Datei aus dem Personal Vault verschieben",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "ee1c3e76a26ddee32396f815822ad0af817f37aa7d1a0ffb6ae031eef3af21fc"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    },
+    {
+      "article_id": "article:aa1b53d40c2b31e099190883",
+      "original_five_fields": {
+        "title": "Rosen vor Frost schützen",
+        "target_keyword": "rosen vor frost schützen",
+        "category": "c22-winterschutz-64ca849c1a",
+        "article_type": "Beratung",
+        "plan_slot": "f5e579a9dbf56d93be60c457ce98d2d835bd4d782679213ac1dd6d6d115c7b51"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "2315ae4d4791ee13",
+          "statement": "Die Veredlungsstelle unter der Erdoberfläche wird vor Frost und Austrocknung geschützt.",
+          "source_url": "https://www.lwg.bayern.de/gartenakademie/gartendokumente/wochentipps/407458/index.php",
+          "evidence_text": "Dies schützt die Veredlung vor Frost und Austrocknung.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "3f1b050f03fa23d2bbc7372fd0267650d54bdb30444a86dff452e57607a3b2cb"
+        },
+        {
+          "fact_id": "5bc4a8466f19e45c",
+          "statement": "Erde oder Laub an der Basis bieten zusätzlichen Winterschutz.",
+          "source_url": "https://www.lwg.bayern.de/gartenakademie/gartendokumente/wochentipps/407458/index.php",
+          "evidence_text": "das Anhäufeln mit Erde oder Laub.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "3f1b050f03fa23d2bbc7372fd0267650d54bdb30444a86dff452e57607a3b2cb"
+        },
+        {
+          "fact_id": "97f21622b343f91b",
+          "statement": "Nadelgehölzzweige schützen vor Wintersonne und damit verbundenen Schäden.",
+          "source_url": "https://www.lwg.bayern.de/gartenakademie/gartendokumente/wochentipps/407458/index.php",
+          "evidence_text": "schützt die Triebe vor der Wintersonne",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "3f1b050f03fa23d2bbc7372fd0267650d54bdb30444a86dff452e57607a3b2cb"
+        },
+        {
+          "fact_id": "c3fc40714e8ba4b6",
+          "statement": "In den ersten Jahren ist Anhäufeln mit Erde empfehlenswert.",
+          "source_url": "https://www.lwg.bayern.de/gartenakademie/gartendokumente/infoschriften/081254/index.php",
+          "evidence_text": "Das Anhäufeln der Rosen mit Erde als Winterschutz ist in den ersten Jahren zu empfehlen.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8166baf59dccffb650dbc0e727e3d998fc2d91157ee1125655b9fd573e928339"
+        },
+        {
+          "fact_id": "ecc5b2e3700950de",
+          "statement": "Bei älteren unempfindlichen Sorten kann eine Abdeckung mit Fichtenzweigen genügen.",
+          "source_url": "https://www.lwg.bayern.de/gartenakademie/gartendokumente/infoschriften/081254/index.php",
+          "evidence_text": "Bei älteren, unempfindlichen Rosensorten reicht dann ein Abdecken mit Fichtenzweigen.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8166baf59dccffb650dbc0e727e3d998fc2d91157ee1125655b9fd573e928339"
+        },
+        {
+          "fact_id": "05fa05823f4b4d82",
+          "statement": "Die Krone einer Stammrose wird zum Winterschutz mit Vlies umhüllt.",
+          "source_url": "https://www.lwg.bayern.de/gartenakademie/gartendokumente/infoschriften/081254/index.php",
+          "evidence_text": "Als Winterschutz wird die Krone mit Vlies eingepackt",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "8166baf59dccffb650dbc0e727e3d998fc2d91157ee1125655b9fd573e928339"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
