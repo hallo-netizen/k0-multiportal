@@ -1,0 +1,85 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 2,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Kann man einen OneDrive-Ordner mit einem Passwort schützen?",
+                "target_keyword": "onedrive-ordner passwort schützen",
+                "category": "einbruch-und-diebstahl-haus-und-wohnung-dokumente-und-datentrage-102",
+                "article_type": "FAQ",
+                "plan_slot": "ce6e69d83a277df221494894a3e3c411a32a64bf1d69819c35ec2a148a8c997e"
+            },
+            {
+                "title": "Rosen vor Frost schützen",
+                "target_keyword": "rosen vor frost schützen",
+                "category": "c22-winterschutz-64ca849c1a",
+                "article_type": "Beratung",
+                "plan_slot": "f5e579a9dbf56d93be60c457ce98d2d835bd4d782679213ac1dd6d6d115c7b51"
+            }
+        ],
+        "batch_sha256": "c593c8acf4fd664a08c378e6e82a642c143df2ca11abebbf873bcdfe7dbb04f0"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "hab-und-bewahr.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 2,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Kann man einen OneDrive-Ordner mit einem Passwort schützen?",
+                    "target_keyword": "onedrive-ordner passwort schützen",
+                    "category": "einbruch-und-diebstahl-haus-und-wohnung-dokumente-und-datentrage-102",
+                    "article_type": "FAQ",
+                    "plan_slot": "ce6e69d83a277df221494894a3e3c411a32a64bf1d69819c35ec2a148a8c997e"
+                },
+                {
+                    "title": "Rosen vor Frost schützen",
+                    "target_keyword": "rosen vor frost schützen",
+                    "category": "c22-winterschutz-64ca849c1a",
+                    "article_type": "Beratung",
+                    "plan_slot": "f5e579a9dbf56d93be60c457ce98d2d835bd4d782679213ac1dd6d6d115c7b51"
+                }
+            ],
+            "batch_sha256": "c593c8acf4fd664a08c378e6e82a642c143df2ca11abebbf873bcdfe7dbb04f0"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Kann man einen OneDrive-Ordner mit einem Passwort schützen?",
+                    "target_keyword": "onedrive-ordner passwort schützen",
+                    "category": "einbruch-und-diebstahl-haus-und-wohnung-dokumente-und-datentrage-102",
+                    "article_type": "FAQ",
+                    "plan_slot": "ce6e69d83a277df221494894a3e3c411a32a64bf1d69819c35ec2a148a8c997e"
+                },
+                "order_id": "TXE-8bb86afcbfd28f1eb443c92311b90e2b",
+                "article_id": "article:66c9763e38cf6a47d3b56efe",
+                "search_intent": "Klären, welche Möglichkeiten und Grenzen ein Passwortschutz für einen OneDrive-Ordner einschließlich einer kennwortgeschützten Freigabe hat."
+            },
+            {
+                "metadata_binding": {
+                    "title": "Rosen vor Frost schützen",
+                    "target_keyword": "rosen vor frost schützen",
+                    "category": "c22-winterschutz-64ca849c1a",
+                    "article_type": "Beratung",
+                    "plan_slot": "f5e579a9dbf56d93be60c457ce98d2d835bd4d782679213ac1dd6d6d115c7b51"
+                },
+                "order_id": "TXE-f058e585b724efb9e00fad223f06cece",
+                "article_id": "article:aa1b53d40c2b31e099190883",
+                "search_intent": "Geeignete Maßnahmen zum Schutz von Rosen vor Frostschäden auswählen."
+            }
+        ],
+        "manifest_sha256": "44ef503fee70bd3ebe47d7fbdf5eaab61353ed6e68622f505509bca3d832cdf6"
+    }
+}
