@@ -1,0 +1,59 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 1,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Dachrinnen mit Laubschutz vor Verstopfung schützen",
+                "target_keyword": "dachrinnen vor laub schützen",
+                "category": "c22-schutz-nachruestung-e9b94d0cec",
+                "article_type": "Beratung",
+                "plan_slot": "2fb2b866d4c340cab7fb729fa4f4f925c482c44226c7e2c6e472b1030eac0735"
+            }
+        ],
+        "batch_sha256": "fcb1a2a18e52a26bf03ad8d0b94847156f7066163daa7b0b4a28205a5cd6037b"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "hab-und-bewahr.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 1,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Dachrinnen mit Laubschutz vor Verstopfung schützen",
+                    "target_keyword": "dachrinnen vor laub schützen",
+                    "category": "c22-schutz-nachruestung-e9b94d0cec",
+                    "article_type": "Beratung",
+                    "plan_slot": "2fb2b866d4c340cab7fb729fa4f4f925c482c44226c7e2c6e472b1030eac0735"
+                }
+            ],
+            "batch_sha256": "fcb1a2a18e52a26bf03ad8d0b94847156f7066163daa7b0b4a28205a5cd6037b"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Dachrinnen mit Laubschutz vor Verstopfung schützen",
+                    "target_keyword": "dachrinnen vor laub schützen",
+                    "category": "c22-schutz-nachruestung-e9b94d0cec",
+                    "article_type": "Beratung",
+                    "plan_slot": "2fb2b866d4c340cab7fb729fa4f4f925c482c44226c7e2c6e472b1030eac0735"
+                },
+                "order_id": "TXE-5047b36626f4a4c8a0e86006b63734fb",
+                "article_id": "article:755c7a46eb518cfec38b43e8",
+                "search_intent": "Passende Schutz- und Nachrüstmethoden für Dachrinnen gegen Laub beurteilen und auswählen."
+            }
+        ],
+        "manifest_sha256": "db1a597c3d04309664b8e591c61a6bbae19343957d88c502cf50cd0c2da5c563"
+    }
+}
