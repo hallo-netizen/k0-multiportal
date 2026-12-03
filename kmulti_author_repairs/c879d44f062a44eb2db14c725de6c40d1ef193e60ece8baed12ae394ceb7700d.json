@@ -1,14 +1,57 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "c879d44f062a44eb2db14c725de6c40d1ef193e60ece8baed12ae394ceb7700d",
   "original_article_ids": [
     "article:0040246448f29c46f88acdd9",
     "article:0031e4b2c556c75d80115dcc",
     "article:6cb8dc5ed6ab2e3f721aeb80"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:0040246448f29c46f88acdd9\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"rasensamen\",\"schützen\",\"vogelfrass\",\"vögel\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"2b7b4038593ee3a2019fc9ab8fd2aa78ba143e2fc40be94f74cd0c07f96b3c5b\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:0031e4b2c556c75d80115dcc\",\"findings\":[{\"evidence\":{\"missing_blocks\":[\"verification\"]},\"rule_id\":\"facts.trace_required_blocks\"},{\"evidence\":{\"prose_units\":21,\"untraced_unit_samples\":[\"Schließen Sie die gespeicherte Präsentation und öffnen Sie genau diese Date\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"},{\"evidence\":{\"first_words\":13,\"target_overlap\":false},\"rule_id\":\"intro.orientation_sentence\"}],\"plan_slot\":\"c53cb9a072ef320518a9b4da19d78f09ef94e8c08dafb01900a5631e741db5ee\",\"rule_ids\":[\"facts.trace_required_blocks\",\"facts.visible_unit_fact_refs\",\"intro.orientation_sentence\"]},{\"article_id\":\"article:6cb8dc5ed6ab2e3f721aeb80\",\"findings\":[{\"evidence\":{\"minimum\":0.1,\"ratio\":0.096},\"rule_id\":\"conclusion.type_minimum_ratio\"},{\"evidence\":{\"missing_blocks\":[\"criteria\"]},\"rule_id\":\"facts.trace_required_blocks\"},{\"evidence\":{\"first_words\":20,\"target_overlap\":false},\"rule_id\":\"intro.orientation_sentence\"}],\"plan_slot\":\"e3ce0de2f7e9425c30a7be65f453322a2f342f65977bf1706baab41a4d0a6035\",\"rule_ids\":[\"conclusion.type_minimum_ratio\",\"facts.trace_required_blocks\",\"intro.orientation_sentence\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:0040246448f29c46f88acdd9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Weinbau und Gartenbau empfiehlt, Rasensaat flach einzurechen und anzuwalzen. Berücksichtigen Sie diese Vorbere"
+    },
+    {
+      "article_id": "article:0040246448f29c46f88acdd9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tenbau empfiehlt, Rasensaat flach einzurechen und anzuwalzen. Berücksichtigen Sie diese Vorbereitung auch dann"
+    },
+    {
+      "article_id": "article:0040246448f29c46f88acdd9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "twa einem halben Zentimeter und das anschließende Anwalzen. Vermeiden Sie es, die Samen unter einer dicken E"
+    },
+    {
+      "article_id": "article:0040246448f29c46f88acdd9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ation\n\nMaßnahme\n\nKontrolle\n\nKleine Nachsaat\n\nSaat einrechen\n\nGleichmäßige Verteilung\n\nWiederholter Vogelfraß\n"
+    },
+    {
+      "article_id": "article:0031e4b2c556c75d80115dcc",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "t aufbewahrt wird.\n\nWählen Sie ein eigenes schwer erratbares Kennwort und entscheiden Sie, welche Personen die"
+    },
+    {
+      "article_id": "article:0031e4b2c556c75d80115dcc",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "as offene Präsentationsformat mit der Dateiendung ODP. Unter Dokumente & Datenträger schützen finden Si"
+    },
+    {
+      "article_id": "article:6cb8dc5ed6ab2e3f721aeb80",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "Belastungen auftreten können. Berücksichtigen Sie außerdem die Nutzung mit eingesteckten Geräten.\n\nPrüfen Si"
+    }
+  ],
   "publish_allowed": false
 }
