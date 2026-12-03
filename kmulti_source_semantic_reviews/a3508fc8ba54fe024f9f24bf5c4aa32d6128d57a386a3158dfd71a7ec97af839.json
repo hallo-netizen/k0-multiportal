@@ -120,6 +120,42 @@
           "leaf": true,
           "best_fit": true
         }
+      },
+      "original_wp_link_registry": {
+        "site_host": "www.hobby-depot.de",
+        "source_batch_sha256": "a3508fc8ba54fe024f9f24bf5c4aa32d6128d57a386a3158dfd71a7ec97af839",
+        "verified": true,
+        "verification_method": "LIVE_ORIGINAL_WORDPRESS_REST_CATEGORY_READBACK",
+        "word_press_category_ids": {
+          "bier-brauen-ausruestung-kosten": 5626,
+          "bier-brauen-einstieg-rezept": 4136,
+          "bier-brauen-laeutern-kochen": 4138
+        },
+        "word_press_category_names": {
+          "bier-brauen-ausruestung-kosten": "Anschaffung Bier brauen",
+          "bier-brauen-einstieg-rezept": "Einstieg &amp; Rezept",
+          "bier-brauen-laeutern-kochen": "Läutern &amp; Kochen"
+        },
+        "word_press_category_parents": {
+          "bier-brauen-ausruestung-kosten": 0,
+          "bier-brauen-einstieg-rezept": 0,
+          "bier-brauen-laeutern-kochen": 0
+        },
+        "pairs": [
+          {
+            "href": "/category/bier-brauen-ausruestung-kosten/",
+            "role": "parent_category"
+          },
+          {
+            "href": "/category/bier-brauen-einstieg-rezept/",
+            "role": "semantic_related"
+          },
+          {
+            "href": "/category/bier-brauen-laeutern-kochen/",
+            "role": "further_information"
+          }
+        ],
+        "registry_sha256": "fc34804f84fa5ac2bc789689c8eb607bf425b7f48cd1ffb25fa95014a5c1a061"
       }
     },
     {
@@ -230,6 +266,42 @@
           "leaf": true,
           "best_fit": true
         }
+      },
+      "original_wp_link_registry": {
+        "site_host": "www.hobby-depot.de",
+        "source_batch_sha256": "a3508fc8ba54fe024f9f24bf5c4aa32d6128d57a386a3158dfd71a7ec97af839",
+        "verified": true,
+        "verification_method": "LIVE_ORIGINAL_WORDPRESS_REST_CATEGORY_READBACK",
+        "word_press_category_ids": {
+          "holzwerken-einstieg-werkstatt": 5092,
+          "holzwerken-holz-verbindungen": 5094,
+          "holzwerken-werkzeuge-maschinen": 5096
+        },
+        "word_press_category_names": {
+          "holzwerken-einstieg-werkstatt": "Einstieg Holzwerken",
+          "holzwerken-holz-verbindungen": "Holz &amp; Verbindungen",
+          "holzwerken-werkzeuge-maschinen": "Werkstatt Holzwerken"
+        },
+        "word_press_category_parents": {
+          "holzwerken-einstieg-werkstatt": 0,
+          "holzwerken-holz-verbindungen": 0,
+          "holzwerken-werkzeuge-maschinen": 0
+        },
+        "pairs": [
+          {
+            "href": "/category/holzwerken-werkzeuge-maschinen/",
+            "role": "parent_category"
+          },
+          {
+            "href": "/category/holzwerken-einstieg-werkstatt/",
+            "role": "semantic_related"
+          },
+          {
+            "href": "/category/holzwerken-holz-verbindungen/",
+            "role": "further_information"
+          }
+        ],
+        "registry_sha256": "d2b29fe39adf72dd42abb0734940455b8e5da4b5c6b4421e9941bc9493180756"
       }
     }
   ]

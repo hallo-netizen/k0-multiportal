@@ -2,187 +2,174 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "a3508fc8ba54fe024f9f24bf5c4aa32d6128d57a386a3158dfd71a7ec97af839",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:05a226ee209876dab899d2b4",
+    "article:4ab1fcc6af9c4ae1035ceb30"
+  ],
+  "current_original_wordpress_articles": [
     {
       "article_id": "article:05a226ee209876dab899d2b4",
+      "original_five_fields": {
+        "title": "Bierbrauanlage für das Hobbybrauen auswählen",
+        "target_keyword": "hobby bierbrauanlage",
+        "category": "bier-brauen-ausruestung-kosten",
+        "article_type": "Beratung",
+        "plan_slot": "8ddeafb4916955ed3ac6e74b113f4b99a8410dca6542b9cfae83663f354aedf0"
+      },
+      "current_html_sha256": "fc91ff779a4d5b63a89a7c0092309426e42d49f1bd6d19c586f0503c8c43938b"
+    },
+    {
+      "article_id": "article:4ab1fcc6af9c4ae1035ceb30",
+      "original_five_fields": {
+        "title": "Hobelmaschinen für die Hobbywerkstatt kaufen",
+        "target_keyword": "hobelmaschine hobby",
+        "category": "holzwerken-werkzeuge-maschinen",
+        "article_type": "Beratung",
+        "plan_slot": "c3599daf1e8f1db8ab56c4ccb6522a41cc3d31ea2a087d208da2669341caf53e"
+      },
+      "current_html_sha256": "14df4e470046fa8d0dc6bfdfe17bc24d9ca10c16881adcb6d29dee804e6ee8ab"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "balance_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 626,
-          "length": 8,
-          "replacements": [
-            "Sud menge",
-            "Südhänge",
-            "Zutränke",
-            "Südenge",
-            "Sitzenge",
-            "Südende",
-            "Satzenge",
-            "Iodmenge",
-            "Turmenge",
-            "Summende",
-            "Sturmenge",
-            "Zudenke",
-            "Hutenge",
-            "Sandmenge",
-            "Zutrinke",
-            "Wutenge",
-            "Satzmenge",
-            "Zutränken",
-            "Güteenge",
-            "Südberge"
-          ]
+          "article_id": "article:05a226ee209876dab899d2b4",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0905,
+            "original_type_minimum": 0.1
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1206,
-          "length": 8,
-          "replacements": [
-            "Maulkorb",
-            "Aalkorb",
-            "Ballkorb",
-            "Holzkorb",
-            "Pilzkorb",
-            "Maiskorn",
-            "Salzkorn",
-            "Mastkorb",
-            "Müllkorb",
-            "Mannkorb"
-          ]
+          "article_id": "article:4ab1fcc6af9c4ae1035ceb30",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0859,
+            "original_type_minimum": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "fact_trace_checker",
+      "findings": [
+        {
+          "article_id": "article:05a226ee209876dab899d2b4",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "fc91ff779a4d5b63a89a7c0092309426e42d49f1bd6d19c586f0503c8c43938b"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:05a226ee209876dab899d2b4",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "fc91ff779a4d5b63a89a7c0092309426e42d49f1bd6d19c586f0503c8c43938b"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2952,
-          "length": 16,
-          "replacements": [
-            "Maische verfahren",
-            "Maigärverfahren",
-            "Mischverfahren",
-            "Maigießverfahren",
-            "Maischätzverfahren",
-            "Maisuchverfahren",
-            "Maiechoverfahren",
-            "Maigerbverfahren",
-            "Maigärverfahrens",
-            "Maigüteverfahren",
-            "Maischauverfahren",
-            "Maischeinverfahren",
-            "Maischießverfahren",
-            "Maigefäßfahren",
-            "Maigeberfahren",
-            "Maischülerfahren",
-            "Maigüterfahren",
-            "Maischädelfahren",
-            "Maigelderfahren",
-            "Maigewehrfahren"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3327,
-          "length": 11,
-          "replacements": [
-            "Würze kochen",
-            "Vorzukochen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5089,
-          "length": 5,
-          "replacements": [
-            "Süden",
-            "Guten",
-            "Zudem",
-            "Juden",
-            "Sudan",
-            "Duden",
-            "Süßen",
-            "Sünden",
-            "Hüten",
-            "Luden",
-            "Zünden",
-            "Buden",
-            "Nuten",
-            "Ruten",
-            "Suren",
-            "Tüten",
-            "Muten",
-            "Müden",
-            "Rüden",
-            "Jüten"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5769,
-          "length": 8,
-          "replacements": [
-            "Maischen",
-            "zeigen",
-            "magischen",
-            "Bauschen",
-            "neigen",
-            "haschen",
-            "mischen",
-            "Ratschen",
-            "Reigen",
-            "barschen",
-            "feigen",
-            "tatschen",
-            "manischen",
-            "naschen",
-            "geigen",
-            "rauschen",
-            "feilschen",
-            "lauschen",
-            "Feigen",
-            "Barschen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5911,
-          "length": 8,
-          "replacements": [
-            "Sud menge",
-            "Südhänge",
-            "Zutränke",
-            "Südenge",
-            "Sitzenge",
-            "Südende",
-            "Satzenge",
-            "Iodmenge",
-            "Turmenge",
-            "Summende",
-            "Sturmenge",
-            "Zudenke",
-            "Hutenge",
-            "Sandmenge",
-            "Zutrinke",
-            "Wutenge",
-            "Satzmenge",
-            "Zutränken",
-            "Güteenge",
-            "Südberge"
-          ]
+          "article_id": "article:4ab1fcc6af9c4ae1035ceb30",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "14df4e470046fa8d0dc6bfdfe17bc24d9ca10c16881adcb6d29dee804e6ee8ab"
+          }
         }
       ]
     }
   ],
+  "category_repair_instruction": null,
   "next_submission_same_existing_file": "kmulti_author_drafts/a3508fc8ba54fe024f9f24bf5c4aa32d6128d57a386a3158dfd71a7ec97af839.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:05a226ee209876dab899d2b4",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0905,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:4ab1fcc6af9c4ae1035ceb30",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0859,
+            "original_type_minimum": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "fact_trace_checker",
+      "findings": [
+        {
+          "article_id": "article:05a226ee209876dab899d2b4",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "fc91ff779a4d5b63a89a7c0092309426e42d49f1bd6d19c586f0503c8c43938b"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:05a226ee209876dab899d2b4",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "fc91ff779a4d5b63a89a7c0092309426e42d49f1bd6d19c586f0503c8c43938b"
+          }
+        },
+        {
+          "article_id": "article:4ab1fcc6af9c4ae1035ceb30",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "14df4e470046fa8d0dc6bfdfe17bc24d9ca10c16881adcb6d29dee804e6ee8ab"
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
