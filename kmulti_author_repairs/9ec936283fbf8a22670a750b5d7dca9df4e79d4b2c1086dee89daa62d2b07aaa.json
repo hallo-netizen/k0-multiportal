@@ -2,10 +2,300 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "9ec936283fbf8a22670a750b5d7dca9df4e79d4b2c1086dee89daa62d2b07aaa",
-  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
-  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
-  "reason": "ORIGINAL_RESEARCH_OWNER_REPAIR_REQUIRED:SOURCE_HTTP_NOT_OK:ORIGINAL_URL:https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32013D0674",
-  "next_submission_same_existing_file": "kmulti_research_requests/9ec936283fbf8a22670a750b5d7dca9df4e79d4b2c1086dee89daa62d2b07aaa.json",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
+    {
+      "article_id": "article:57ced217b90cbc9d3b330b92",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 529,
+          "length": 8,
+          "replacements": [
+            "Motiv maß",
+            "Votivmesse"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2716,
+          "length": 11,
+          "replacements": [
+            "Maskenfilm",
+            "Maibierfilm",
+            "Masttierfilm"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2821,
+          "length": 11,
+          "replacements": [
+            "Maskenfilm",
+            "Maibierfilm",
+            "Masttierfilm"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:75d2d5afd258934fdbaaaa33",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2544,
+          "length": 13,
+          "replacements": [
+            "Airbrush gerät"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:71f0d39c1f5865abda015f6b",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 0,
+          "length": 20,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1881,
+          "length": 3,
+          "replacements": [
+            "CEO",
+            "NEC",
+            "NGO",
+            "NEOS",
+            "SEO",
+            "NEW",
+            "EU",
+            "NHL",
+            "EC",
+            "EG",
+            "EM",
+            "ISO",
+            "NBA",
+            "NDR",
+            "NRW",
+            "SED",
+            "AEG",
+            "NPD",
+            "NT",
+            "NVA"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1952,
+          "length": 3,
+          "replacements": [
+            "CEO",
+            "NEC",
+            "NGO",
+            "NEOS",
+            "SEO",
+            "NEW",
+            "EU",
+            "NHL",
+            "EC",
+            "EG",
+            "EM",
+            "ISO",
+            "NBA",
+            "NDR",
+            "NRW",
+            "SED",
+            "AEG",
+            "NPD",
+            "NT",
+            "NVA"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5813,
+          "length": 20,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5915,
+          "length": 3,
+          "replacements": [
+            "CEO",
+            "NEC",
+            "NGO",
+            "NEOS",
+            "SEO",
+            "NEW",
+            "EU",
+            "NHL",
+            "EC",
+            "EG",
+            "EM",
+            "ISO",
+            "NBA",
+            "NDR",
+            "NRW",
+            "SED",
+            "AEG",
+            "NPD",
+            "NT",
+            "NVA"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:7ae425e19e1a4bb25ee19a6d",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2260,
+          "length": 14,
+          "replacements": [
+            "weiter gesprüht",
+            "weitergeprüft"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5386,
+          "length": 12,
+          "replacements": [
+            "Dezibel werte",
+            "Dezimalwerte"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:f833c30f69471551a9f95b97",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3941,
+          "length": 15,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:7fd78f8b5c99737ed3db8c1c",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 23,
+          "length": 16,
+          "replacements": [
+            "Airbrush arbeiten"
+          ]
+        },
+        {
+          "rule_id": "DE_SUBJECT_VERB_AGREEMENT",
+          "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
+          "offset": 2502,
+          "length": 3,
+          "replacements": [
+            "sind"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5475,
+          "length": 16,
+          "replacements": [
+            "Airbrush arbeiten"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:a5485f7d7afdef524c521f28",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2434,
+          "length": 12,
+          "replacements": [
+            "Tusche pinsel",
+            "Tuschpinsel",
+            "Tuschinsel",
+            "Augenpinsel",
+            "Tuscheckinsel",
+            "Tuscheinzel",
+            "Tuschepithel",
+            "Tuschspindel",
+            "Tuschspitzel",
+            "Tuscheinsen",
+            "Tuscheinser",
+            "Tuscheisinsel",
+            "Tuschelbinsel",
+            "Tuschepistel",
+            "Augeninsel",
+            "Hügelinsel",
+            "Tagesinsel",
+            "Kugelinsel",
+            "Fugeninsel",
+            "Tascheninsel"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:7318f1c558e5a642929ec118",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5004,
+          "length": 9,
+          "replacements": [
+            "Pinsels et",
+            "Pinselst",
+            "Pinsels",
+            "Pinseltet",
+            "Einzeljet",
+            "Einzelsee",
+            "Einzelzeit",
+            "Einzelzelt",
+            "Pinkelst",
+            "Pinkeltet",
+            "Winselst",
+            "Pinsele",
+            "Winseltet",
+            "Pinselt",
+            "Einsetzet",
+            "Pinselte",
+            "Pinselten",
+            "Pinseltest"
+          ]
+        }
+      ]
+    }
+  ],
+  "next_submission_same_existing_file": "kmulti_author_drafts/9ec936283fbf8a22670a750b5d7dca9df4e79d4b2c1086dee89daa62d2b07aaa.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
   "publish_allowed": false
