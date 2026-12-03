@@ -2,301 +2,242 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "9ec936283fbf8a22670a750b5d7dca9df4e79d4b2c1086dee89daa62d2b07aaa",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:57ced217b90cbc9d3b330b92",
+    "article:75d2d5afd258934fdbaaaa33",
+    "article:71f0d39c1f5865abda015f6b",
+    "article:7ae425e19e1a4bb25ee19a6d",
+    "article:f833c30f69471551a9f95b97",
+    "article:7fd78f8b5c99737ed3db8c1c",
+    "article:a5485f7d7afdef524c521f28",
+    "article:7318f1c558e5a642929ec118"
+  ],
+  "current_original_wordpress_articles": [
     {
       "article_id": "article:57ced217b90cbc9d3b330b92",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 529,
-          "length": 8,
-          "replacements": [
-            "Motiv maß",
-            "Votivmesse"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2716,
-          "length": 11,
-          "replacements": [
-            "Maskenfilm",
-            "Maibierfilm",
-            "Masttierfilm"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2821,
-          "length": 11,
-          "replacements": [
-            "Maskenfilm",
-            "Maibierfilm",
-            "Masttierfilm"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Airbrush-Schablonen für Hobbyprojekte auswählen",
+        "target_keyword": "airbrush schablonen",
+        "category": "airbrush-ausruestung",
+        "article_type": "Beratung",
+        "plan_slot": "16d8c7bc579ce67f56066bb653fe28438adc5797a175b30f8ff20c3f3325f2c0"
+      },
+      "current_html_sha256": "f1e8faeb4497cb64e731b022e15889b7d8b68195dc751fcdfe0053f52511db2b"
     },
     {
       "article_id": "article:75d2d5afd258934fdbaaaa33",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2544,
-          "length": 13,
-          "replacements": [
-            "Airbrush gerät"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Airbrush-Tattoos für Kinder sicher gestalten",
+        "target_keyword": "airbrush tattoo kinder",
+        "category": "airbrush-techniken-gestaltung",
+        "article_type": "Anleitung",
+        "plan_slot": "a463321b9cf361b10dab514e6a8ecb753de7d2506b099d3360e1c86aed163247"
+      },
+      "current_html_sha256": "096304c0e9a70c89ce6a31ebfad42583214d44f26cb02e8b49bdbdefcdd9bfaa"
     },
     {
       "article_id": "article:71f0d39c1f5865abda015f6b",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 0,
-          "length": 20,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1881,
-          "length": 3,
-          "replacements": [
-            "CEO",
-            "NEC",
-            "NGO",
-            "NEOS",
-            "SEO",
-            "NEW",
-            "EU",
-            "NHL",
-            "EC",
-            "EG",
-            "EM",
-            "ISO",
-            "NBA",
-            "NDR",
-            "NRW",
-            "SED",
-            "AEG",
-            "NPD",
-            "NT",
-            "NVA"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1952,
-          "length": 3,
-          "replacements": [
-            "CEO",
-            "NEC",
-            "NGO",
-            "NEOS",
-            "SEO",
-            "NEW",
-            "EU",
-            "NHL",
-            "EC",
-            "EG",
-            "EM",
-            "ISO",
-            "NBA",
-            "NDR",
-            "NRW",
-            "SED",
-            "AEG",
-            "NPD",
-            "NT",
-            "NVA"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5813,
-          "length": 20,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5915,
-          "length": 3,
-          "replacements": [
-            "CEO",
-            "NEC",
-            "NGO",
-            "NEOS",
-            "SEO",
-            "NEW",
-            "EU",
-            "NHL",
-            "EC",
-            "EG",
-            "EM",
-            "ISO",
-            "NBA",
-            "NDR",
-            "NRW",
-            "SED",
-            "AEG",
-            "NPD",
-            "NT",
-            "NVA"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Iwata-Airbrushgeräte für Hobbyarbeiten auswählen",
+        "target_keyword": "iwata airbrush",
+        "category": "airbrush-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "4948687ca3bbfedc9d3adf20ec225deeb4163c6b82ef809ee93fab86df082380"
+      },
+      "current_html_sha256": "94ad1fc84065bf817ca6b2e78211356b6a6eeb47919fc219eed4d1697cece4e4"
     },
     {
       "article_id": "article:7ae425e19e1a4bb25ee19a6d",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2260,
-          "length": 14,
-          "replacements": [
-            "weiter gesprüht",
-            "weitergeprüft"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5386,
-          "length": 12,
-          "replacements": [
-            "Dezibel werte",
-            "Dezimalwerte"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Leise Airbrush-Kompressoren auswählen",
+        "target_keyword": "leiser airbrush kompressor",
+        "category": "airbrush-ausruestung",
+        "article_type": "Beratung",
+        "plan_slot": "6f6bedbd02fdf4c63db25314d17e4456523f4c50d46846fdee1aa8649b8f3c82"
+      },
+      "current_html_sha256": "d5c263d1fc4026b544359c65bc5f1b1114a70fb1dad6124244e6a7ef2320e7cf"
     },
     {
       "article_id": "article:f833c30f69471551a9f95b97",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3941,
-          "length": 15,
-          "replacements": []
-        }
-      ]
+      "original_five_fields": {
+        "title": "Den passenden Kompressor für die Airbrush finden",
+        "target_keyword": "kompressor für airbrush",
+        "category": "airbrush-ausruestung",
+        "article_type": "Beratung",
+        "plan_slot": "ea442ede122cab1be1b2433e51c08a4b6fced5c34e2ed79bcbdbee334c9f9c75"
+      },
+      "current_html_sha256": "09ac074b2fe3f36e7f643d5c3813908b4760f3916a9c91d327e2042b04ff64d7"
     },
     {
       "article_id": "article:7fd78f8b5c99737ed3db8c1c",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 23,
-          "length": 16,
-          "replacements": [
-            "Airbrush arbeiten"
-          ]
-        },
-        {
-          "rule_id": "DE_SUBJECT_VERB_AGREEMENT",
-          "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
-          "offset": 2502,
-          "length": 3,
-          "replacements": [
-            "sind"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5475,
-          "length": 16,
-          "replacements": [
-            "Airbrush arbeiten"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Sinnvolles Zubehör für Airbrusharbeiten auswählen",
+        "target_keyword": "zubehör airbrush",
+        "category": "airbrush-ausruestung",
+        "article_type": "Beratung",
+        "plan_slot": "3e52be53d66763d16b0b44bb9ac5b114536353f05c1bc60e61b650e54b836f4d"
+      },
+      "current_html_sha256": "89019e36825eb6cc81635ae2e37b4829380186fbf68ca7f9e7d1abef559fb7df"
     },
     {
       "article_id": "article:a5485f7d7afdef524c521f28",
+      "original_five_fields": {
+        "title": "Eigene Tattoo-Motive zeichnen",
+        "target_keyword": "design a tattoo",
+        "category": "zeichnen-motive-praxis",
+        "article_type": "Anleitung",
+        "plan_slot": "0c030a4244c8acbe3f934e2752ab56b2ebc9c421a98959ca749a1fba9d1f7205"
+      },
+      "current_html_sha256": "85031e20246fdfbeb56ace8030001cb4ce856c6f72635c0541461915ca1774ac"
+    },
+    {
+      "article_id": "article:7318f1c558e5a642929ec118",
+      "original_five_fields": {
+        "title": "Procreate-Pinsel für Tattoo-Entwürfe auswählen",
+        "target_keyword": "procreate tattoo brushes",
+        "category": "zeichnen-material-werkzeuge",
+        "article_type": "Beratung",
+        "plan_slot": "4af4000a178678f25249ef93b685df9a3a9b9853319052b4c29b50174ac186d9"
+      },
+      "current_html_sha256": "6504c525f78d8ffebe77fac62eba5e639a937877ac8aa91946ff9e04bee35902"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2434,
-          "length": 12,
-          "replacements": [
-            "Tusche pinsel",
-            "Tuschpinsel",
-            "Tuschinsel",
-            "Augenpinsel",
-            "Tuscheckinsel",
-            "Tuscheinzel",
-            "Tuschepithel",
-            "Tuschspindel",
-            "Tuschspitzel",
-            "Tuscheinsen",
-            "Tuscheinser",
-            "Tuscheisinsel",
-            "Tuschelbinsel",
-            "Tuschepistel",
-            "Augeninsel",
-            "Hügelinsel",
-            "Tagesinsel",
-            "Kugelinsel",
-            "Fugeninsel",
-            "Tascheninsel"
-          ]
+          "article_id": "article:71f0d39c1f5865abda015f6b",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "94ad1fc84065bf817ca6b2e78211356b6a6eeb47919fc219eed4d1697cece4e4"
+          }
+        },
+        {
+          "article_id": "article:7ae425e19e1a4bb25ee19a6d",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "d5c263d1fc4026b544359c65bc5f1b1114a70fb1dad6124244e6a7ef2320e7cf"
+          }
+        },
+        {
+          "article_id": "article:7fd78f8b5c99737ed3db8c1c",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "89019e36825eb6cc81635ae2e37b4829380186fbf68ca7f9e7d1abef559fb7df"
+          }
+        },
+        {
+          "article_id": "article:a5485f7d7afdef524c521f28",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "85031e20246fdfbeb56ace8030001cb4ce856c6f72635c0541461915ca1774ac"
+          }
         }
       ]
     },
     {
-      "article_id": "article:7318f1c558e5a642929ec118",
+      "original_rule_owner": "balance_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5004,
-          "length": 9,
-          "replacements": [
-            "Pinsels et",
-            "Pinselst",
-            "Pinsels",
-            "Pinseltet",
-            "Einzeljet",
-            "Einzelsee",
-            "Einzelzeit",
-            "Einzelzelt",
-            "Pinkelst",
-            "Pinkeltet",
-            "Winselst",
-            "Pinsele",
-            "Winseltet",
-            "Pinselt",
-            "Einsetzet",
-            "Pinselte",
-            "Pinselten",
-            "Pinseltest"
-          ]
+          "article_id": "article:7318f1c558e5a642929ec118",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0994,
+            "original_type_minimum": 0.1
+          }
         }
       ]
     }
   ],
+  "category_repair_instruction": null,
   "next_submission_same_existing_file": "kmulti_author_drafts/9ec936283fbf8a22670a750b5d7dca9df4e79d4b2c1086dee89daa62d2b07aaa.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:71f0d39c1f5865abda015f6b",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "94ad1fc84065bf817ca6b2e78211356b6a6eeb47919fc219eed4d1697cece4e4"
+          }
+        },
+        {
+          "article_id": "article:7ae425e19e1a4bb25ee19a6d",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "d5c263d1fc4026b544359c65bc5f1b1114a70fb1dad6124244e6a7ef2320e7cf"
+          }
+        },
+        {
+          "article_id": "article:7fd78f8b5c99737ed3db8c1c",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "89019e36825eb6cc81635ae2e37b4829380186fbf68ca7f9e7d1abef559fb7df"
+          }
+        },
+        {
+          "article_id": "article:a5485f7d7afdef524c521f28",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "85031e20246fdfbeb56ace8030001cb4ce856c6f72635c0541461915ca1774ac"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:7318f1c558e5a642929ec118",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0994,
+            "original_type_minimum": 0.1
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
