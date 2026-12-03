@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "41f02eae37861454cea8f8c4b44747ac331ee1dc40ab6ae23ffa9f5ad6f28e6c",
   "original_article_ids": [
     "article:36a1ace2f338e616df3541e4",
@@ -9,8 +10,56 @@
     "article:da092a866b2933ebf70fa7e4",
     "article:c2037dffc8f55f9b2ad3a82d"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:f5be13062241a3565023fc15\",\"findings\":[{\"evidence\":{\"counts\":[99,137,144,132,114]},\"rule_id\":\"words.section_range\"}],\"plan_slot\":\"85e45f2526fd064c0cba58cfe28529be30bf0759e360a292aa79fcbb9a0468c0\",\"rule_ids\":[\"words.section_range\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:039f3cf3fbec325ea92c3b77",
+      "rule": "DE_REPEATEDWORDS_INSBESONDERE",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "lich eingefasst werden soll.\n\nBerücksichtigen Sie insbesondere Ecken, Verbindungen und den Zugang für die Garten"
+    },
+    {
+      "article_id": "article:f5be13062241a3565023fc15",
+      "rule": "FRITZ_BOX",
+      "message": "Meinten Sie \"Fritz!Box\" oder \"FRITZ!Box\" (= Router)?",
+      "excerpt": "griff auf private Dateien im Netzwerkspeicher der Fritzbox lässt sich über ein persönliches Benutzerkonto mi"
+    },
+    {
+      "article_id": "article:f5be13062241a3565023fc15",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n Ordnerrechten absichern. Eine Fachanleitung von PC-WELT beschreibt genau dieses Vorgehen. Sie richten als"
+    },
+    {
+      "article_id": "article:f5be13062241a3565023fc15",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Dateien ansehen oder auch verändern dürfen. Laut PC-WELT können die Rechte für jeden Benutzer auf bestimmt"
+    },
+    {
+      "article_id": "article:f5be13062241a3565023fc15",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "zwerksicherheit. Die Menüfolge orientiert sich an PC-WELT und kann je nach Softwarestand abweichen.\n\nEin Be"
+    },
+    {
+      "article_id": "article:f5be13062241a3565023fc15",
+      "rule": "FRITZ_BOX",
+      "message": "Meinten Sie \"Fritz!Box\" oder \"FRITZ!Box\" (= Router)?",
+      "excerpt": "nrichten\n\nÖffnen Sie die Benutzeroberfläche Ihrer Fritzbox im Browser und melden Sie sich mit dem administra"
+    },
+    {
+      "article_id": "article:f5be13062241a3565023fc15",
+      "rule": "FRITZ_BOX",
+      "message": "Meinten Sie \"Fritz!Box\" oder \"FRITZ!Box\" (= Router)?",
+      "excerpt": "\nUm einen privaten Ordner im Netzwerkspeicher der Fritzbox zu schützen, richten Sie ein separates Benutzerko"
+    },
+    {
+      "article_id": "article:c2037dffc8f55f9b2ad3a82d",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "onen zum vorbereiteten Verhalten finden Sie unter Sicheres Verhalten und Vorbereitung bei Einbruch. Beauftra"
+    }
+  ],
   "publish_allowed": false
 }
