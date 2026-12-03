@@ -1,0 +1,63 @@
+{
+  "contract": "KMULTI_EXISTING_QA_OWNER_REPAIR_REQUEST_V1",
+  "status": "RETURN_MISSING_EVIDENCE_TO_ORIGINAL_QA_OWNERS",
+  "source_batch_sha256": "fcb1a2a18e52a26bf03ad8d0b94847156f7066163daa7b0b4a28205a5cd6037b",
+  "responsible_original_owners": {
+    "original_category_content_owner": [
+      {
+        "article_id": "article:755c7a46eb518cfec38b43e8",
+        "rule_id": "wordpress.semantic_category_binding",
+        "actual_status": "NOT_EXECUTED"
+      }
+    ]
+  },
+  "deferred_post_wordpress_owner": {
+    "wordpress_verify_adapter": [
+      {
+        "article_id": "article:755c7a46eb518cfec38b43e8",
+        "rule_id": "wordpress.final_verify",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:755c7a46eb518cfec38b43e8",
+        "rule_id": "wordpress.rendered_h1_integrity",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:755c7a46eb518cfec38b43e8",
+        "rule_id": "wordpress.rendered_duplicate_heading_integrity",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:755c7a46eb518cfec38b43e8",
+        "rule_id": "wordpress.rendered_adjacent_heading_integrity",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:755c7a46eb518cfec38b43e8",
+        "rule_id": "integrity.rendered_evidence_class",
+        "actual_status": "NOT_EXECUTED"
+      }
+    ]
+  },
+  "deferred_original_finalization_owner": {
+    "endstempel_adapter": [
+      {
+        "article_id": "article:755c7a46eb518cfec38b43e8",
+        "rule_id": "endstempel.signature",
+        "actual_status": "NOT_EXECUTED"
+      }
+    ],
+    "integrity_guard": [
+      {
+        "article_id": "article:755c7a46eb518cfec38b43e8",
+        "rule_id": "integrity.internal_marker_bound",
+        "actual_status": "NOT_EXECUTED"
+      }
+    ]
+  },
+  "independent_semantic_source_approval": false,
+  "human_independent_review_claimed": false,
+  "trusted_quality_certificate_present": false,
+  "manual_publishing_allowed": false
+}
