@@ -409,14 +409,13 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
             wanted.add(slug)
             found.append({'href':href,'role':role,'slug':slug})
         by_article.append(found)
-    if not wanted or any(len(x)!=3 for x in by_article):
-        # The SAME original WordPress link owner can offer real categories
-        # when this author manuscript lacks the required links. Never guess
-        # category slugs; proposal remains UNAPPROVED until the normal exact
-        # per-slug live WordPress readback verifies all three link roles.
+    if not wanted or any(not x for x in by_article):
+        # The source owner proves supplied destinations, not link count.
+        # With no supplied destination, provide existing category candidates.
+        # Cardinality and required roles belong to the original content QA.
         actual_repair_choices={}
         for index,links in enumerate(by_article):
-            if len(links)==3:
+            if links:
                 continue
             current_slug=batch['items'][index]['category']
             search_term=current_slug.split('-')[0]
@@ -452,7 +451,7 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
             actual_repair_choices[str(index)]=options
         return {'status':'ORIGINAL_WORDPRESS_LINK_ROLES_INCOMPLETE',
                 'verified':False,'source_receipt':source_receipt,
-                'reason':'Expected three existing links per original article',
+                'reason':'No existing category link supplied for original WordPress readback',
                 'actual_wordpress_category_repair_choices_by_position':actual_repair_choices}
 
     # The SAME original WordPress source owner can read all distinct slugs
@@ -842,8 +841,22 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         headings=[' '.join(unescape(re.sub(r'<[^>]*>',' ',x)).split()) for x in sections]
         paragraphs=re.findall(r'<p(?:\s[^>]*)?>(.*?)</p>',html,re.I|re.S)
         para_texts=[' '.join(unescape(re.sub(r'<[^>]*>',' ',x)).split()) for x in paragraphs]
-        links=re.findall(r'<a\b[^>]*\bhref=["\x27]([^"\x27]+)',html,re.I)
-        link_roles=re.findall(r'<a\b[^>]*\bdata-link-role=["\x27]([^"\x27]+)',html,re.I)
+        # One original structural observation and one policy source.
+        link_defs=[dict(re.findall(r'([\w-]+)=["\x27]([^"\x27]+)',tag,re.I))
+                   for tag in re.findall(r'<a\b[^>]*>',html,re.I)]
+        links=[x['href'] for x in link_defs if x.get('href')]
+        link_roles=[x['data-link-role'] for x in link_defs if x.get('data-link-role')]
+        required_link_count=values['global']['visible_links_exact']
+        required_link_roles=set(values['global']['required_link_roles'])
+        link_count_ok=len(link_defs)==required_link_count and len(links)==len(link_defs)
+        link_paths_ok=bool(links) and len(links)==len(link_defs) and all(
+            url.startswith('/') and not url.startswith('//') for url in links)
+        observed_link_roles=set(link_roles)
+        link_roles_ok=required_link_roles.issubset(observed_link_roles)
+        runtime_roles_ok=(len(link_roles)==required_link_count and
+                          link_roles_ok and observed_link_roles==required_link_roles)
+        canonical_roles_ok={x.get('data-kmulti-link-role') for x in link_defs}==required_link_roles
+        valid_links=link_count_ok and link_paths_ok and canonical_roles_ok
         traces=re.findall(r'<span\b[^>]*\bclass=["\x27][^"\x27]*\bppm-source-trace\b[^"\x27]*["\x27][^>]*>',html,re.I)
         wc=lambda txt:len(re.findall(r'[\wÄÖÜäöüß]+(?:-[\wÄÖÜäöüß]+)*',txt))
         wordcount=text_word_count(html)
@@ -942,15 +955,12 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         decide('type.question_mark_policy',
                original['article_type']!='FAQ' or original['title'].endswith('?'),
                {'article_type':original['article_type'],'title':original['title']})
-        decide('links.visible_exact',len(links)==values['global']['visible_links_exact'],
-               {'visible_links':len(links),'required':values['global']['visible_links_exact']})
-        decide('links.relative_internal_only',
-               bool(links) and all(url.startswith('/') and
-                    not url.startswith('//') for url in links),
+        decide('links.visible_exact',link_count_ok,
+               {'visible_links':len(links),'required':required_link_count})
+        decide('links.relative_internal_only',link_paths_ok,
                {'hrefs':links,'original_policy':'INTERNAL_RELATIVE_ONLY'})
-        decide('links.required_roles',set(values['global']['required_link_roles'])
-               .issubset(set(link_roles)),
-               {'roles_found':link_roles,'required':values['global']['required_link_roles']})
+        decide('links.required_roles',link_roles_ok,
+               {'roles_found':link_roles,'required':sorted(required_link_roles)})
         decide('structure.list_minimum_items',
                len(re.findall(r'<li\b',html,re.I))>=
                values['ppm_parity']['known_error_minimum_list_items'],
@@ -1035,9 +1045,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                bool(further) and bool(re.search(r'<a\b',further,re.I)),
                {'further_information_has_visible_link':bool(
                    re.search(r'<a\b',further,re.I))})
-        decide('links.runtime_roles_bound',
-               len(link_roles)==values['global']['visible_links_exact'] and
-               set(values['global']['required_link_roles'])==set(link_roles),
+        decide('links.runtime_roles_bound',runtime_roles_ok,
                {'assigned_link_roles':link_roles})
         decide('links.section_placement',
                bool(further) and bool(re.search(
@@ -1209,16 +1217,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
             bool(source_rows) and
             all(x.get('proof_level')=='SIGNED_ORIGINAL_FACT_PACK_VERIFIED'
                 for x in source_rows))
-        link_tags=re.findall(r'<a\b[^>]*>',html,re.I)
-        link_defs=[]
-        for tag in link_tags:
-            attrs=dict(re.findall(r'([\w-]+)=["\x27]([^"\x27]+)',tag,re.I))
-            link_defs.append(attrs)
-        valid_links=(len(link_defs)==values['global']['visible_links_exact'] and
-            all(x.get('href','').startswith('/') and
-                not x.get('href','').startswith('//') for x in link_defs) and
-            {x.get('data-kmulti-link-role') for x in link_defs}==
-                set(values['global']['required_link_roles']))
+        # Reuse the link observations and verdicts from the original QA above.
         # The SAME original structural checker enforces three DIFFERENT
         # destinations. Identical internal pages with different slash/case/
         # percent-encoding also count as one destination. No new QA station.
@@ -1612,9 +1611,9 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                         proof['actual_distinct_destination_count']=len(
                             set(x for x in link_destinations if x is not None))
                         proof['expected_distinct_destination_count']=(
-                            values['global']['visible_links_exact'])
+                            required_link_count)
                         proof['repair_requirement']=(
-                            'Use exactly three different existing and WordPress-'
+                            f'Use exactly {required_link_count} different existing and WordPress-'
                             'verified internal pages; no external links; return '
                             'to the original author/source owner if impossible')
                     decide(rule_id,actual_pass,proof)
