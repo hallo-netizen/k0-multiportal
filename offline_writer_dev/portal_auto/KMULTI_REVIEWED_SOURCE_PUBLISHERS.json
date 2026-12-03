@@ -425,6 +425,64 @@
           "finding": "Konkrete Hinweise zu Fehlerstromschutz, geeigneten Außenleitungen und Abschaltung von innen."
         }
       }
+    },
+    {
+      "publisher": "Ring LLC",
+      "hosts": [
+        "ring.com"
+      ],
+      "source_type": "MANUFACTURER",
+      "scopes": [
+        "OWN_PRODUCT",
+        "OWN_DOCUMENTATION",
+        "OWN_PRODUCT_SPECIFICATION"
+      ],
+      "decision": "ADMITTED",
+      "reviewed_on": "2026-12-03",
+      "reviewed_by": "Existing shared research owner (ChatGPT); no independent human review claimed",
+      "criteria": {
+        "origin": {
+          "evidence_url": "https://ring.com/de/de/support/articles/8i61o/fixing-device-setup-issues",
+          "finding": "Offizielles Ring-Hilfezentrum mit Copyright Ring LLC und eigenen Produktanleitungen."
+        },
+        "competence": {
+          "evidence_url": "https://ring.com/de/de/support/articles/lc4kn/reset-or-power-cycle-your-ring-device",
+          "finding": "Hersteller beschreibt Einrichtungstaste, Position und Rücksetzung für eigene Kameras."
+        },
+        "traceability": {
+          "evidence_url": "https://ring.com/de/de/support/articles/9iatk/troubleshooting-battery-performance",
+          "finding": "Originale Herstellerhilfe dokumentiert Ladezustand, Bewegungsereignisse, Kälte und WLAN als Einflussfaktoren."
+        }
+      }
+    },
+    {
+      "publisher": "BURG-WÄCHTER GmbH & Co. KG",
+      "hosts": [
+        "burg.biz"
+      ],
+      "source_type": "MANUFACTURER",
+      "scopes": [
+        "OWN_PRODUCT",
+        "OWN_DOCUMENTATION",
+        "OWN_PRODUCT_SPECIFICATION"
+      ],
+      "decision": "ADMITTED",
+      "reviewed_on": "2026-12-03",
+      "reviewed_by": "Existing shared research owner (ChatGPT); no independent human review claimed",
+      "criteria": {
+        "origin": {
+          "evidence_url": "https://burg.biz/products/burgcam-dome-3030",
+          "finding": "Die Produktseite nennt Unternehmen und Anschrift Altenhofer Weg 15, Wetter."
+        },
+        "competence": {
+          "evidence_url": "https://burg.biz/products/burgcam-dome-3030",
+          "finding": "Produktspezifische technische Daten zu Einsatzort, Speicherung und Schutzart."
+        },
+        "traceability": {
+          "evidence_url": "https://burg.biz/products/burgcam-bullet-3040",
+          "finding": "Separate Produktunterlage zur Bullet-Kamera mit benannten Eigenschaften."
+        }
+      }
     }
   ]
 }
