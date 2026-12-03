@@ -639,6 +639,14 @@ def _hobby_title_matches_keyword_intent(title, target_keyword, article_type, sto
     def matches_title_word(word):
         if word in in_title:
             return True
+        # Original TITLE owner: preserve reader intent for an English source
+        # keyword and a regular German noun plural. This is not a keyword
+        # omission: every OTHER meaningful term still has to match. Neither
+        # frozen WordPress metadata nor the 121 original rules are changed.
+        if word == 'helmet' and bool(in_title & {'helm', 'helme', 'helmen'}):
+            return True
+        if word == 'lack' and bool(in_title & {'lacke', 'lacken'}):
+            return True
         # Equivalente Wortformen aus der ursprünglichen Leserfrage.
         if word in ('selber', 'selbst') and ({'selber', 'selbst'} & in_title):
             return True
