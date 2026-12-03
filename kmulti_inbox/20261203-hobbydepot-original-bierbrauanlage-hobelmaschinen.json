@@ -1,0 +1,85 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 2,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Bierbrauanlage für das Hobbybrauen auswählen",
+                "target_keyword": "hobby bierbrauanlage",
+                "category": "bier-brauen-ausruestung-kosten",
+                "article_type": "Beratung",
+                "plan_slot": "8ddeafb4916955ed3ac6e74b113f4b99a8410dca6542b9cfae83663f354aedf0"
+            },
+            {
+                "title": "Hobelmaschinen für die Hobbywerkstatt kaufen",
+                "target_keyword": "hobelmaschine hobby",
+                "category": "holzwerken-werkzeuge-maschinen",
+                "article_type": "Beratung",
+                "plan_slot": "c3599daf1e8f1db8ab56c4ccb6522a41cc3d31ea2a087d208da2669341caf53e"
+            }
+        ],
+        "batch_sha256": "a3508fc8ba54fe024f9f24bf5c4aa32d6128d57a386a3158dfd71a7ec97af839"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "www.hobby-depot.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 2,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Bierbrauanlage für das Hobbybrauen auswählen",
+                    "target_keyword": "hobby bierbrauanlage",
+                    "category": "bier-brauen-ausruestung-kosten",
+                    "article_type": "Beratung",
+                    "plan_slot": "8ddeafb4916955ed3ac6e74b113f4b99a8410dca6542b9cfae83663f354aedf0"
+                },
+                {
+                    "title": "Hobelmaschinen für die Hobbywerkstatt kaufen",
+                    "target_keyword": "hobelmaschine hobby",
+                    "category": "holzwerken-werkzeuge-maschinen",
+                    "article_type": "Beratung",
+                    "plan_slot": "c3599daf1e8f1db8ab56c4ccb6522a41cc3d31ea2a087d208da2669341caf53e"
+                }
+            ],
+            "batch_sha256": "a3508fc8ba54fe024f9f24bf5c4aa32d6128d57a386a3158dfd71a7ec97af839"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Bierbrauanlage für das Hobbybrauen auswählen",
+                    "target_keyword": "hobby bierbrauanlage",
+                    "category": "bier-brauen-ausruestung-kosten",
+                    "article_type": "Beratung",
+                    "plan_slot": "8ddeafb4916955ed3ac6e74b113f4b99a8410dca6542b9cfae83663f354aedf0"
+                },
+                "order_id": "TXE-5e1e3ffe70c11f05158d358205153c02",
+                "article_id": "article:05a226ee209876dab899d2b4",
+                "search_intent": "Welche Bierbrauanlage eignet sich für gelegentliches Bierbrauen zu Hause und welche Ausstattung ist nötig?"
+            },
+            {
+                "metadata_binding": {
+                    "title": "Hobelmaschinen für die Hobbywerkstatt kaufen",
+                    "target_keyword": "hobelmaschine hobby",
+                    "category": "holzwerken-werkzeuge-maschinen",
+                    "article_type": "Beratung",
+                    "plan_slot": "c3599daf1e8f1db8ab56c4ccb6522a41cc3d31ea2a087d208da2669341caf53e"
+                },
+                "order_id": "TXE-547d7f06886a3013beed958ce797b093",
+                "article_id": "article:4ab1fcc6af9c4ae1035ceb30",
+                "search_intent": "Welche Hobelmaschine eignet sich für Holzarbeiten in einer privaten Hobbywerkstatt?"
+            }
+        ],
+        "manifest_sha256": "675f03542e9b1c7630f40b992e2295a0bd846396c41cc6c23a0a5f8c2bfc8576"
+    }
+}
