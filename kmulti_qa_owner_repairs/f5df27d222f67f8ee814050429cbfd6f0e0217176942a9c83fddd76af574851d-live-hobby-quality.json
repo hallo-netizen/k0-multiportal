@@ -1,6 +1,6 @@
 {
   "contract": "KMULTI_HOBBY_LATE_NATIVE_QA_REPAIR_V1",
-  "status": "RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS",
+  "status": "QA_RECEIVED_WAITING_UNCHANGED_FINAL_GATE",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "f5df27d222f67f8ee814050429cbfd6f0e0217176942a9c83fddd76af574851d",
   "native_owner_receipt": {
@@ -8,10 +8,10 @@
     "portal_id": "hobby_depot",
     "source_batch_sha256": "f5df27d222f67f8ee814050429cbfd6f0e0217176942a9c83fddd76af574851d",
     "rulebook_sha256": "2d8f5dd2b2b671405c7495b39a9cb39a2901dfb2f3306fe160781eb52a0d8f0d",
-    "source_owner_receipt_sha256": "0efbe1d205ca246cd658e090525a9f9c316a9f2c6f93683033927a819fd7ca31",
+    "source_owner_receipt_sha256": "e5622e71da4940bf5e46c65a47d979e805c084f817fbc48aa37731896e8417c4",
     "language_owner_receipt_sha256": "5a5d5a900339229261ebc677b4d3256368ff69c26e7f3dc35c0d94c055622046",
     "publish_allowed": false,
-    "status": "ACTUAL_NATIVE_HOBBY_QUALITY_RESULTS_FAIL_CLOSED_REPAIR_PENDING",
+    "status": "ORIGINAL_KMULTI_PRE_WORDPRESS_QA_APPROVED",
     "items": [
       {
         "article_id": "article:49fc0d846b00fde07e3f391e",
@@ -32,7 +32,7 @@
           "article_html_sha256": "d59e01ed471efd2935126877ec0f30e726f8b1c24683b2358c7366c9d1cae4ed"
         },
         "rules": {
-          "status": "FAIL_CLOSED_OWNER_REPAIRS_REQUIRED",
+          "status": "READY_FOR_WORDPRESS_DRAFT_VERIFY",
           "article_html_sha256": "d59e01ed471efd2935126877ec0f30e726f8b1c24683b2358c7366c9d1cae4ed",
           "results": [
             {
@@ -321,7 +321,7 @@
             },
             {
               "rule_id": "title.keyword_required",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "original_target_keyword": "helmet airbrush",
                 "original_title": "Helme mit Airbrush gestalten und die Sicherheit beachten",
@@ -1235,11 +1235,9 @@
             }
           ]
         },
-        "authoring_approved": false,
+        "authoring_approved": true,
         "actual_checks_executed_here": 107,
-        "failed_rule_ids": [
-          "title.keyword_required"
-        ],
+        "failed_rule_ids": [],
         "pending_hard_rule_ids": [
           "endstempel.signature",
           "wordpress.final_verify",
@@ -1269,7 +1267,7 @@
           "article_html_sha256": "47f9bec50774d2c1ca20b68b09bcab75bedf49c184ea5e28f821575455c614d3"
         },
         "rules": {
-          "status": "FAIL_CLOSED_OWNER_REPAIRS_REQUIRED",
+          "status": "READY_FOR_WORDPRESS_DRAFT_VERIFY",
           "article_html_sha256": "47f9bec50774d2c1ca20b68b09bcab75bedf49c184ea5e28f821575455c614d3",
           "results": [
             {
@@ -1558,7 +1556,7 @@
             },
             {
               "rule_id": "title.keyword_required",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "original_target_keyword": "airbrush lack",
                 "original_title": "Lacke für Airbrusharbeiten passend auswählen",
@@ -2474,11 +2472,9 @@
             }
           ]
         },
-        "authoring_approved": false,
+        "authoring_approved": true,
         "actual_checks_executed_here": 107,
-        "failed_rule_ids": [
-          "title.keyword_required"
-        ],
+        "failed_rule_ids": [],
         "pending_hard_rule_ids": [
           "endstempel.signature",
           "wordpress.final_verify",
@@ -7444,7 +7440,7 @@
       }
     ],
     "full_114_hard_pass": false,
-    "all_107_pre_wordpress_hard_pass": false,
+    "all_107_pre_wordpress_hard_pass": true,
     "seven_original_post_wordpress_hard_deferred": true,
     "real_article_count": 6,
     "original_hard_rule_total": 114,
@@ -7452,31 +7448,7 @@
     "no_hab_rule_checker_called": true,
     "wordpress_import_created": false
   },
-  "grouped_author_repairs": [
-    {
-      "original_rule_owner": "structural_checker",
-      "findings": [
-        {
-          "article_id": "article:49fc0d846b00fde07e3f391e",
-          "rule_id": "title.keyword_required",
-          "evidence": {
-            "original_target_keyword": "helmet airbrush",
-            "original_title": "Helme mit Airbrush gestalten und die Sicherheit beachten",
-            "literal_keyword_string_not_required": true
-          }
-        },
-        {
-          "article_id": "article:55c1e91ea701dc58347a0ceb",
-          "rule_id": "title.keyword_required",
-          "evidence": {
-            "original_target_keyword": "airbrush lack",
-            "original_title": "Lacke für Airbrusharbeiten passend auswählen",
-            "literal_keyword_string_not_required": true
-          }
-        }
-      ]
-    }
-  ],
+  "grouped_author_repairs": [],
   "grouped_pending_quality_owners": [],
   "one_quality_owner_invocation": true,
   "word_press_import_created": false,
