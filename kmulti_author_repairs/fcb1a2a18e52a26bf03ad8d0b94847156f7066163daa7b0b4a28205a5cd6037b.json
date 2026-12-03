@@ -1,12 +1,19 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "fcb1a2a18e52a26bf03ad8d0b94847156f7066163daa7b0b4a28205a5cd6037b",
   "original_article_ids": [
     "article:755c7a46eb518cfec38b43e8"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:755c7a46eb518cfec38b43e8\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"dachrinnen\",\"laub\",\"laubschutz\",\"schützen\",\"verstopfung\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"2fb2b866d4c340cab7fb729fa4f4f925c482c44226c7e2c6e472b1030eac0735\",\"rule_ids\":[\"heading.intent_binding\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:755c7a46eb518cfec38b43e8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "in Laubfangkorb kommt dagegen vor allem bei einem verstopfungsanfälligen Fallrohr infrage. Bei beiden Lösungen sollten Sie"
+    }
+  ],
   "publish_allowed": false
 }
