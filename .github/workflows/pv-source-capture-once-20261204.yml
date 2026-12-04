@@ -20,12 +20,10 @@ jobs:
           python - <<'PY'
           import urllib.request, json, hashlib, pathlib, concurrent.futures, datetime
           urls={
-            'aqara-specs':'https://www.aqara.com/de/product/water-sensor/specs/',
-            'aqara-faq':'https://kinsta-demo.aqara.com/eu/product/water-sensor/faq/',
-            'aqara-shop':'https://eu.aqara.com/products/aqara-water-leak-sensor.js',
-            'aqara-technical':'https://manuals.plus/m/ebaedfe05219151acd57ff41de1d8cbe295fab9942928786befba2481ca30132',
-            'aqara-exact-review':'https://www.thinkdifferent.blog/blog/aqara-water-leak-sensor-review/',
-            'tapo-specs':'https://www.tp-link.com/de/smart-home/smart-sensor/tapo-t300/',
+            'aqara-model-support':'https://selorahomes.com/docs/how-to/integrations/aqara-water-leak-sensor-setup/',
+            'aqara-technical-manual':'https://www.aqara.com/wp-content/uploads/2023/06/Water-Leak-Sensor_Manuals_EU.pdf',
+            'aqara-original-product':'https://www.aqara.com/de/product/water-sensor/',
+            'aqara-original-review':'https://homekitnews.com/2019/01/01/aqara-water-leak-sensor-review/',
           }
           out=pathlib.Path('source-capture')
           def read(pair):
