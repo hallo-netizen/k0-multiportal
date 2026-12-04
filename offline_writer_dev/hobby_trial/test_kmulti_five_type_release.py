@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TRIAL = Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/"offline_writer_dev"/"portal_auto"))
 from test_hobby_all_five_typebooks import build_five_synthetic_orders, TYPES, IDS
-from kmulti_hobby_bridge import KMultiBlocked, sha
+from kmulti_hobby_bridge import KMultiBlocked, sha, LINK_TEXT_RULE_REVISION
 from kmulti_single_release import (
     quality_payload, release, canonical, digest_bytes, LT68_JAR_SHA,
     CERT_CONTRACT, FIVE_TYPE_APPROVED_BUNDLE, IMPORT_CONTRACT
@@ -101,6 +101,9 @@ def hypothetical_evidence(original,draft,book):
                      "results":[{"rule_id":rule["id"],"status":"PASS"} for rule in rules]},
             "authoring_approved":True,
         })
+        # Synthetic transport proof only, never a production receipt.
+        link=next(r for r in items[-1]["rules"]["results"] if r["rule_id"]=="links.bound_pairs_exact")
+        link["evidence"]={"link_text_rule_revision":LINK_TEXT_RULE_REVISION}
         category=next(r for r in items[-1]["rules"]["results"]
                       if r["rule_id"]=="wordpress.semantic_category_binding")
         category["category_content_review"]=simulated_category_content_review(
