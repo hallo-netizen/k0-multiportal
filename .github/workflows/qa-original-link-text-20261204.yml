@@ -1,0 +1,24 @@
+name: Original link rule regression 20261204
+on:
+  push:
+    branches: [qa/linktext-original-owner-20261204]
+    paths: [.github/workflows/qa-original-link-text-20261204.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay exact original incident and positive negative link decisions
+        run: |
+          python offline_writer_dev/hobby_trial/test_original_link_text_owner_20261204.py
+          python -m py_compile offline_writer_dev/hobby_trial/kmulti_hobby_bridge.py offline_writer_dev/hobby_trial/kmulti_single_release.py
+      - name: Verify unchanged Hab original link owner
+        run: |
+          cd offline_writer_dev
+          python -m unittest test_kmulti_hab_authored_drafts test_kmulti_hab_repair_loop
