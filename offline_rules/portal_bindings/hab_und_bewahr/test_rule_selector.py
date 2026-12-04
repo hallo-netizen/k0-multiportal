@@ -8,9 +8,12 @@ from offline_rule_selector import select_rulebook, BindingBlocked
 ROOT = Path(__file__).resolve().parent
 
 class HabSelectTests(unittest.TestCase):
-    def test_all_five_types_readable(self):
+    def test_all_six_types_readable(self):
         manifest = json.loads((ROOT / "BINDING_MANIFEST.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(manifest["accepted_types"]), 5)
+        self.assertEqual(len(manifest["accepted_types"]), 6)
+        self.assertEqual({entry["type_id"] for entry in manifest["accepted_types"]},
+                         {"HAB_FAQ", "HAB_RATGEBER", "HAB_VERGLEICH", "HAB_ANLEITUNG",
+                          "HAB_BERICHT", "HAB_PRODUKTVERGLEICH"})
         for entry in manifest["accepted_types"]:
             got = select_rulebook("hab_und_bewahr", entry["type_id"])
             self.assertEqual(got["typ_id"], entry["type_id"])

@@ -437,6 +437,8 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
                      'decision','conclusion','further_information'],
         "Vergleich": ['intro','options','body-2','table','body-3','body-4',
                       'comparison','conclusion','further_information'],
+        "Produktvergleich": ['intro','options','body-2','table','body-3','body-4',
+                      'comparison','conclusion','further_information'],
         "Anleitung": ['intro','preparation','steps','table','risks','mistakes',
                       'verification','conclusion','further_information'],
         # Original Hab FAQ has its own frozen rules; only this previously
@@ -602,7 +604,7 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
         "heading.duplicate_normalized_forbidden":check(
             len(heading_normalized)==len(set(heading_normalized)),
             {"headings":len(heading_normalized)}),
-        "table.required_for_comparison":check(valid_type!="Vergleich" or len(tables)==1,
+        "table.required_for_comparison":check(valid_type not in ("Vergleich", "Produktvergleich") or len(tables)==1,
             {"article_type":valid_type,"tables":len(tables)}),
         "table.structure":check(len(tables)==1 and
             len(headings)>=settings['table']['minimum_columns'] and len(cells)>=
@@ -919,14 +921,14 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
     table_decision=article.get("table_decision")
     # Comparison tables are always required; an optional table additionally
     # needs the pre-writer's ORIGINAL explicit choice and rationale.
-    optional_documented=(valid_type=="Vergleich" or (
+    optional_documented=(valid_type in ("Vergleich", "Produktvergleich") or (
         isinstance(table_decision,dict) and
         table_decision.get("choice")==table_cfg["optional_decision"]["include_value"]
         and isinstance(table_decision.get("rationale"),str)
         and len(table_decision["rationale"])>=
             table_cfg["optional_decision"]["rationale_minimum_chars"]))
     add_original("table.optional_decision_documented",optional_documented,
-        {"table_required_by_type":valid_type=="Vergleich",
+        {"table_required_by_type":valid_type in ("Vergleich", "Produktvergleich"),
          "optional_original_decision_present":isinstance(table_decision,dict)})
     placement_bad=[]
     for link,role,block in zip(links,link_roles,link_sections):
@@ -1183,6 +1185,11 @@ def prepare_authoring_jobs(batch, *, root=None, research_documents_by_slot=None,
             "writer_can_run":False,
             "publish_allowed":False
         })
+        if book["rulebook_id"] == "HAB_PRODUKTVERGLEICH":
+            jobs[-1]["product_package"] = facts["product_package"]
+            jobs[-1]["type_metadata"] = {
+                "comparison_targets": [m["name"] for m in facts["product_package"]["products"]],
+                "comparison_criteria": list(facts["product_package"]["criteria"])}
     return {
         "contract":"KMULTI_HAB_AUTHORING_BATCH_V1",
         "status":"EXISTING_AUTHOR_TASKS_ATTACHED_TO_REAL_RESEARCH_NOT_RELEASED",

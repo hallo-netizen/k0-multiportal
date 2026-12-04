@@ -113,10 +113,10 @@ class TestAutoPortal(unittest.TestCase):
         changed=copy.deepcopy(receipt);changed['manifest_sha256']='bad'
         self.assertNotEqual(scope,original_title_handoff_results(catalog,changed,issuer))
 
-  def test_all_five_real_hab_catalogs_already_omit_mini_title_rules(self):
+  def test_all_six_real_hab_catalogs_already_omit_mini_title_rules(self):
     directory=ROOT.parents[1]/'offline_rules'/'portal_bindings'/'hab_und_bewahr'/'rulebooks'
     books=sorted(directory.glob('*.json'))
-    self.assertEqual(len(books),5)
+    self.assertEqual(len(books),6)
     receipt=BASE['word_press_order_receipt']
     for path in books:
       rules=json.loads(path.read_text(encoding='utf-8'))[

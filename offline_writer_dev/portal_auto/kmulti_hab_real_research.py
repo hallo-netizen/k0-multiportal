@@ -60,7 +60,53 @@ def run(package:dict, request:dict, *, registry_path:Path,
     # the existing shared source owner, never by a new downstream QA stage.
     grouped=defaultdict(list)
     facts_by_article=[]
+    source_result={}
     for pos,entry in enumerate(entries):
+        worker=workers['workers'][pos]
+        if worker['portal_rulebook_id_after_research']=='HAB_PRODUKTVERGLEICH':
+            check(set(entry)=={'article_id','target_keyword'},'PRODUCT_PACKAGE_NO_NEW_RESEARCH')
+            packet=json.loads(worker['product_package'])
+            editorial=packet.get('editorial',{})
+            check(packet.get('portal')=='hab_und_bewahr' and
+                  editorial.get('requested_article_type')=='Produktvergleich' and
+                  editorial.get('target_keyword')==entry['target_keyword'] and
+                  editorial.get('handoff_allowed') is True and editorial.get('blocking_reasons')==[],
+                  'ORIGINAL_PRODUCT_PACKAGE_NOT_RELEASED_OR_BOUND')
+            facts=[];fact_ids=set()
+            for model in packet['products']:
+                for criterion in packet['criteria']:
+                    fact=model['facts'].get(criterion)
+                    if fact is None:continue
+                    # Copy only the original proof already established by the
+                    # product-knowledge owner. A URL alone is not that proof.
+                    proof=fact.get('source_evidence')
+                    url=model['sources'][fact['source']]
+                    check(isinstance(proof,dict) and proof.get('source_url')==url and
+                          proof.get('source_retrieval_confirmed') is True and
+                          isinstance(proof.get('retrieved_original_sha256'),str) and
+                          len(proof['retrieved_original_sha256'])==64 and
+                          all(isinstance(proof.get(k),str) and proof[k].strip() for k in ('statement','evidence_text','source_kind')),
+                          'ORIGINAL_PRODUCT_SOURCE_EVIDENCE_MISSING')
+                    quote=proof['evidence_text']
+                    fid=hashlib.sha256((entry['article_id']+'|'+url+'|'+quote).encode()).hexdigest()[:16]
+                    check(fid not in fact_ids,'RESEARCH_FACT_DUPLICATE')
+                    fact_ids.add(fid)
+                    # The normal source receipt keeps its original fields.
+                    facts.append({'fact_id':fid,'statement':proof['statement'],'source_url':url,
+                                  'evidence_text':quote,'source_retrieval_confirmed':True,
+                                  'retrieved_original_sha256':proof['retrieved_original_sha256']})
+                    source=source_result.setdefault(url,{'source_kind':proof['source_kind'],
+                         'retrieved_original_sha256':proof['retrieved_original_sha256'],'matched_claim_count':0})
+                    check(source['retrieved_original_sha256']==proof['retrieved_original_sha256'] and
+                          source['source_kind']==proof['source_kind'],'ORIGINAL_PRODUCT_SOURCE_RECEIPT_CONFLICT')
+                    source['matched_claim_count']+=1
+            check(3<=len(facts)<=20,'RESEARCH_FACT_COUNT_INCOMPLETE')
+            facts_by_article.append({'article_id':entry['article_id'],
+                'original_five_fields':worker['original_five_fields'],
+                'portal_rulebook_id_after_research':worker['portal_rulebook_id_after_research'],
+                'fact_rows':facts,'fact_owner_semantic_approval':False,'writer_allowed':False,
+                'product_package':packet})
+            continue
         check(set(entry)=={'article_id','target_keyword','claims'},'RESEARCH_ITEM_FIELDS_INVALID')
         claims=entry['claims']
         check(isinstance(claims,list) and 3<=len(claims)<=20,'RESEARCH_FACT_COUNT_INCOMPLETE')
@@ -86,8 +132,7 @@ def run(package:dict, request:dict, *, registry_path:Path,
                 'portal_rulebook_id_after_research'],
             'fact_rows':facts,'fact_owner_semantic_approval':False,
             'writer_allowed':False})
-    check(len(grouped)>=2,'RESEARCH_PUBLISHERS_TOO_FEW')
-    source_result={}
+    check(len(set(grouped)|set(source_result))>=2,'RESEARCH_PUBLISHERS_TOO_FEW')
     for url,claims in grouped.items():
         try:
             result=verify_excerpts_once(url,'hab_und_bewahr',claims,
@@ -98,11 +143,16 @@ def run(package:dict, request:dict, *, registry_path:Path,
         check(result['status']=='EXCERPTS_MATCHED_SEMANTIC_RESEARCH_APPROVAL_OPEN' and
               result['excerpt_count']==len(claims) and
               result['research_complete'] is False,'ORIGINAL_RESEARCH_SOURCE_NOT_VERIFIED')
+        previous=source_result.get(url)
+        if previous is not None:
+            check(previous['retrieved_original_sha256']==result['retrieved_original_sha256'] and
+                  previous['source_kind']==result['source_kind'],'ORIGINAL_PRODUCT_SOURCE_RECEIPT_CONFLICT')
         source_result[url]={'source_kind':result['source_kind'],
             'retrieved_original_sha256':result['retrieved_original_sha256'],
-            'matched_claim_count':result['excerpt_count']}
+            'matched_claim_count':result['excerpt_count']+(previous['matched_claim_count'] if previous else 0)}
     check(package==original,'ORIGINAL_WORDPRESS_INPUT_CHANGED')
     for article in facts_by_article:
+        if 'product_package' in article:continue
         for row in article['fact_rows']:
             row['source_retrieval_confirmed']=True
             row['retrieved_original_sha256']=source_result[row['source_url']][

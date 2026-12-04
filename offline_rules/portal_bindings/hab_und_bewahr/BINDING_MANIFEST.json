@@ -50,6 +50,15 @@
       "source_repo": "hallo-netizen/affiliate-pferdeportal",
       "source_ref": "work/texterstellung-hobby-hab-arbeitskopien-20261116",
       "source_rule_status": "FACHREGELN_FREIGEGEBEN_WRITER_NOCH_NICHT_GETESTET"
+    },
+    {
+      "type_id": "HAB_PRODUKTVERGLEICH",
+      "label": "Produktvergleich",
+      "file": "rulebooks/60_PRODUKTVERGLEICH.json",
+      "source_blob_sha": "78ba5e499cdb65641ad8ae21247545218f3df6e1",
+      "source_repo": "hallo-netizen/affiliate-pferdeportal",
+      "source_ref": "campus/produktvergleich-universal-20261202",
+      "source_rule_status": "KANDIDAT_NICHT_FREIGEGEBEN"
     }
   ],
   "usage": "Caller must pass already-verified portal_id and already-selected article_type_id. No type reinterpretation in selector. One book per request. Unknown values => hard block. No cross-portal fallback.",

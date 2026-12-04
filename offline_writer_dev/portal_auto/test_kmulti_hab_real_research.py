@@ -161,4 +161,80 @@ class PartialSourceReviewTests(unittest.TestCase):
         self.blocked(lambda r:r['claims'][0].update(scope_comment='n'),
                      'QUALIFICATION_MISSING')
 
+
+# Product comparison: attachment tests only, no real source/QA approval.
+class ProductAttachmentTests(unittest.TestCase):
+    def fixture(self, with_proof=False, approved=True):
+        import hashlib
+        from kmulti_portal_entry import stable_sha
+        p=copy.deepcopy(SOURCE)
+        b=p['k0_intake'];r=p['word_press_order_receipt']
+        b['items']=b['items'][1:2];b['item_count']=1
+        r['items']=r['items'][1:2]
+        row=b['items'][0];row['article_type']='Produktvergleich'
+        r['items'][0]['metadata_binding']=copy.deepcopy(row)
+        packet={'portal':'hab_und_bewahr','editorial':{'requested_article_type':'Produktvergleich',
+            'target_keyword':row['target_keyword'],'handoff_allowed':approved,
+            'blocking_reasons':[] if approved else ['TEST_NOT_APPROVED']},
+            'products':[],'criteria':{'test_a':{},'test_b':{}},'recommendations':[]}
+        for name in ('Fixture A','Fixture B'):
+            url='https://example.invalid/'+name[-1];facts={}
+            for k in packet['criteria']:
+                f={'value':k,'source':'test'}
+                if with_proof:
+                    f['source_evidence']={'source_url':url,'source_kind':'SIMULATED_TEST_ONLY',
+                        'statement':name+' '+k,'evidence_text':name+' simulated '+k,
+                        'retrieved_original_sha256':hashlib.sha256(name.encode()).hexdigest(),
+                        'source_retrieval_confirmed':True}
+                facts[k]=f
+            packet['products'].append({'name':name,'sources':{'test':url},'facts':facts})
+        r['items'][0]['product_package']=json.dumps(packet,ensure_ascii=False)
+        b['batch_sha256']=stable_sha({k:v for k,v in b.items() if k!='batch_sha256'})
+        r['next_textmachine_metadata_batch']=copy.deepcopy(b)
+        r['manifest_sha256']=stable_sha({k:v for k,v in r.items() if k!='manifest_sha256'})
+        req={'contract':REQUEST['contract'],'source_batch_sha256':b['batch_sha256'],
+             'items':[{'article_id':r['items'][0]['article_id'],'target_keyword':row['target_keyword']}]}
+        return p,req,packet
+
+    def nofetch(self,*args,**kwargs):
+        self.fail('The already provided product package must not cause another fetch')
+
+    def test_product_source_attachment_missing_original_proof(self):
+        p,req,_=self.fixture()
+        with self.assertRaisesRegex(ResearchBlocked,'ORIGINAL_PRODUCT_SOURCE_EVIDENCE_MISSING'):
+            run(p,req,registry_path=REG,retrieve_original=self.nofetch)
+
+    def test_product_source_attachment_held(self):
+        p,req,_=self.fixture(with_proof=True,approved=False)
+        with self.assertRaisesRegex(ResearchBlocked,'ORIGINAL_PRODUCT_PACKAGE_NOT_RELEASED_OR_BOUND'):
+            run(p,req,registry_path=REG,retrieve_original=self.nofetch)
+
+    def test_product_attachment_existing_author_and_final_type(self):
+        import sys
+        sys.path.insert(0,str(ROOT/'offline_writer_dev'))
+        sys.path.insert(0,str(ROOT/'offline_writer_dev/hobby_trial'))
+        from kmulti_portal_entry import verify_source,load_registry
+        from kmulti_authoring_station import prepare_authoring_jobs
+        from kmulti_single_release import _hab_final_rulebook_binding
+        p,req,packet=self.fixture(with_proof=True)
+        original=copy.deepcopy(p)
+        route=verify_source(p,load_registry(REG))
+        self.assertEqual(route['items'][0]['article_type_id'],'HAB_PRODUKTVERGLEICH')
+        self.assertFalse(route['portal_rulebooks_loaded'])
+        receipt=run(p,req,registry_path=REG,retrieve_original=self.nofetch)
+        self.assertEqual(receipt['items'][0]['product_package'],packet)
+        self.assertEqual(receipt['total_claims'],4)
+        jobs=prepare_authoring_jobs(p['k0_intake'],research_documents_by_slot=receipt,verified_current_route=route)
+        self.assertEqual(jobs['jobs'][0]['product_package'],packet)
+        self.assertEqual(jobs['jobs'][0]['source_fact_rows'],receipt['items'][0]['fact_rows'])
+        self.assertFalse(jobs['writer_can_run']);self.assertFalse(jobs['publish_allowed'])
+        book=jobs['jobs'][0]['rulebook']
+        bundle={'contract':'KMULTI_HAB_APPROVED_RULEBOOK_BUNDLE_V1','portal_id':'hab_und_bewahr',
+            'status':'KMULTI_HAB_RULEBOOKS_APPROVED_AND_VERIFIED','books':{'HAB_PRODUKTVERGLEICH':book}}
+        # Only the existing final type binding, NOT a real QA or WordPress release.
+        batch,details,catalogs=_hab_final_rulebook_binding(p,bundle)
+        self.assertEqual(batch,p['k0_intake']);self.assertEqual(details,p['word_press_order_receipt'])
+        self.assertEqual(len(catalogs[0]['rules']),117)
+        self.assertEqual(p,original)
+
 if __name__=='__main__':unittest.main()
