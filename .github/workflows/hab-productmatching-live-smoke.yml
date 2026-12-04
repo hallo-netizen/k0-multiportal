@@ -1,0 +1,29 @@
+name: Hab Produktzuordnung – erster isolierter GitHub-Livetest
+on:
+  push:
+    branches:
+      - test/hab-productmatch-20261204
+    paths:
+      - 'tests/test_hab_productmatching_live_smoke.py'
+      - '.github/workflows/hab-productmatching-live-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  hab-live-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Exakten Testbranch laden (keine Produktivdateien verändern)
+        uses: actions/checkout@v4
+      - name: Originaldaten und Produktentscheidungen prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tests/test_hab_productmatching_live_smoke.py
+      - name: Tatsächlichen Testnachweis auf GitHub ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: HAB-ERSTER-GITHUB-LIVETEST-NACHWEIS
+          path: HAB_ERSTER_GITHUB_LIVETEST_NACHWEIS.json
+          if-no-files-found: error
+          retention-days: 7
