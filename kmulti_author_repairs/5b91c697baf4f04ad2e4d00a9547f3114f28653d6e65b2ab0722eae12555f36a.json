@@ -1,0 +1,14 @@
+{
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
+  "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "source_batch_sha256": "5b91c697baf4f04ad2e4d00a9547f3114f28653d6e65b2ab0722eae12555f36a",
+  "original_article_ids": [
+    "article:e2c3d7bab75e53ea42e993dc",
+    "article:4b85b8fe475ec5ac6c0397ff",
+    "article:f958bd9256affafbcdcb9dec"
+  ],
+  "owner": "KMULTI_HAB_AUTHOR",
+  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:e2c3d7bab75e53ea42e993dc\",\"findings\":[{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"1020\",\"unit\":\"Das grüne Blinken der LED kennzeichnet bei der PPIC31020 den Begi\"},{\"number\":\"1020\",\"unit\":\"Bei fehlendem Kamerabild empfiehlt ABUS für die PPIC31020 unter a\"}]},\"rule_id\":\"facts.numeric_claim_supported\"}],\"plan_slot\":\"c10e65d05aa6895ef6f2314d391526a4275507a4db5bebc3e3d00e5b6396af1f\",\"rule_ids\":[\"facts.numeric_claim_supported\"]},{\"article_id\":\"article:4b85b8fe475ec5ac6c0397ff\",\"findings\":[{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"7\",\"unit\":\"Beim DVT67 erscheint das Kamerabild am Monitor, sobald jemand kli\"},{\"number\":\"7\",\"unit\":\"Wähle die Anlage anhand deiner wichtigsten Anforderungen. Wenn du\"},{\"number\":\"7\",\"unit\":\"Eine Funkklingel mit Kamera und eigenständigem Monitor sollte zu \"}]},\"rule_id\":\"facts.numeric_claim_supported\"}],\"plan_slot\":\"e2ed6b32fc51fb1fbb2f6dc23f945bea1af2c731067a0bfd97e890966b0fb32f\",\"rule_ids\":[\"facts.numeric_claim_supported\"]},{\"article_id\":\"article:f958bd9256affafbcdcb9dec\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"zwei wassermelder mit unterschiedlicher anbindung\"]},\"rule_id\":\"heading.natural_concrete_section_language\"},{\"evidence\":{\"max\":900,\"min\":750,\"total\":909},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"9107ce94ee47d924805c28e9c4980f7e62afd39cea7f31f306925bdb22f53723\",\"rule_ids\":[\"heading.natural_concrete_section_language\",\"words.hard_total_range\"]}]",
+  "attempt": 1,
+  "publish_allowed": false
+}
