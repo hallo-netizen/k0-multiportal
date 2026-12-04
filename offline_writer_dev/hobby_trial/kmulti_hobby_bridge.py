@@ -50,6 +50,39 @@ def _canonical_internal_link_target(value):
     return unquote(parsed.path).rstrip('/').casefold() or '/'
 
 
+
+LINK_TEXT_RULE_REVISION = 'CANONICAL_CATEGORY_LINK_TEXT_20261204'
+
+def _original_link_label_pairs(html, registry):
+    """Existing structural owner: exact actual link text vs verified WP name."""
+    from html import unescape
+    from urllib.parse import unquote, urlsplit
+    normalize=lambda value:' '.join(unescape(str(value or '')).split())
+    names=(registry or {}).get('word_press_category_names') or {}
+    ids=(registry or {}).get('word_press_category_ids') or {}
+    result=[]
+    for match in re.finditer(r'<a\b([^>]*)>(.*?)</a\s*>',html,re.I|re.S):
+        attrs=dict(re.findall(r'([\w-]+)=["\x27]([^"\x27]+)',match.group(1),re.I))
+        href=attrs.get('href','')
+        slug=unquote(urlsplit(href).path).rstrip('/').split('/')[-1]
+        anchor=normalize(re.sub(r'<[^>]+>',' ',match.group(2)))
+        official=normalize(names.get(slug))
+        valid=(bool(official) and isinstance(ids.get(slug),int)
+               and ids[slug]>0 and anchor==official)
+        result.append({'href':href,'role':attrs.get('data-kmulti-link-role'),
+            'actual_link_text':anchor,'expected_wordpress_category_name':official,
+            'category_slug':slug,'exact':valid})
+    return result
+
+def original_link_text_receipt_current(proof):
+    """Receipt version only. Never re-evaluate text at transport boundary."""
+    if not isinstance(proof,dict):
+        return False
+    return any(r.get('rule_id')=='links.bound_pairs_exact' and
+        (r.get('evidence') or {}).get('link_text_rule_revision')==LINK_TEXT_RULE_REVISION
+        for r in (proof.get('rules') or {}).get('results',[]) if isinstance(r,dict))
+
+
 def exact_object(v, names, code):
     if not isinstance(v, dict) or set(v) != set(names):
         fail(code)
@@ -983,11 +1016,21 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                    re.search(r'<a\b',further,re.I))})
         decide('links.runtime_roles_bound',runtime_roles_ok,
                {'assigned_link_roles':link_roles})
-        decide('links.section_placement',
-               bool(further) and bool(re.search(
-                   r'<a\b[^>]*data-link-role=["\x27]further_information',further,re.I)),
-               {'further_information_role_link_in_section':bool(
-                   re.search(r'<a\b[^>]*data-link-role=["\x27]further_information',further,re.I))})
+        # Existing placement decision: every link belongs in running text.
+        inline_links=[]
+        for paragraph in paragraphs:
+            outside=re.sub(r'<a\b[^>]*>.*?</a\s*>',' ',paragraph,flags=re.I|re.S)
+            outside=' '.join(unescape(re.sub(r'<[^>]+>',' ',outside)).split())
+            if wc(outside)>=5:
+                inline_links.extend(re.findall(r'<a\b[^>]*>.*?</a\s*>',paragraph,re.I|re.S))
+        all_inline=(len(inline_links)==len(link_defs))
+        further_position=bool(further) and bool(re.search(
+            r'<a\b[^>]*data-link-role=["\x27]further_information',further,re.I))
+        decide('links.section_placement',all_inline and further_position,
+               {'further_information_role_link_in_section':further_position,
+                'all_links_in_meaningful_running_paragraphs':all_inline,
+                'inline_link_count':len(inline_links),
+                'repair_requirement':'Write complete natural sentences around the exact category anchors, not detached or empty navigation phrases.'})
         generic_headings=values['ppm_parity']['headings']['generic_or_technical_headings']
         banned_fragments=values['ppm_parity']['headings']['forbidden_fragments']
         decide('surface.known_regression_patterns_forbidden',not any(
@@ -1172,6 +1215,11 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
             all(x.get('href')==y.get('href') and
                 x.get('data-kmulti-link-role')==y.get('role')
                 for x,y in zip(link_defs,link_registry['pairs'])))
+        actual_link_label_pairs=_original_link_label_pairs(html,link_registry)
+        canonical_link_labels_ok=(
+            len(actual_link_label_pairs)==len(link_defs) and
+            bool(actual_link_label_pairs) and all(
+                pair['exact'] for pair in actual_link_label_pairs))
         table_tags=re.findall(r'<table\b[^>]*>',html,re.I)
         table_bodies=re.findall(r'<table\b[^>]*>(.*?)</table>',html,re.I|re.S)
         rows_in_table=[len(re.findall(r'<tr\b',b,re.I)) for b in table_bodies]
@@ -1384,8 +1432,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                     'no_exact_topic_branch_in_original_hobby_checker'),
                 'links.bound_pairs_exact':(
                     valid_links and verified_link_registry and
-                    all_link_destinations_distinct,
-                    'three_distinct_original_wordpress_destination_paths'),
+                    all_link_destinations_distinct and canonical_link_labels_ok,
+                    'three_distinct_original_wordpress_paths_and_exact_canonical_link_text'),
                 'links.registry_active':(
                     verified_link_registry,'original_wp_link_registry_verified'),
                 'links.distributed_across_blocks':(
@@ -1542,10 +1590,16 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                             set(x for x in link_destinations if x is not None))
                         proof['expected_distinct_destination_count']=(
                             required_link_count)
+                        proof['link_text_rule_revision']=LINK_TEXT_RULE_REVISION
+                        proof['actual_link_text_pairs']=actual_link_label_pairs
                         proof['repair_requirement']=(
-                            f'Use exactly {required_link_count} different existing and WordPress-'
-                            'verified internal pages; no external links; return '
-                            'to the original author/source owner if impossible')
+                            f'Use exactly {required_link_count} distinct verified internal categories; '
+                            'each visible anchor must equal its exact official WordPress category name. '
+                            'Rewrite the complete surrounding sentence in natural grammatical German '
+                            'with a meaningful thematic connection to the target, not a generic filler '
+                            'such as den passenden Themenbereich. Return to the original author; '
+                            'retain the verified href and original assignment. The existing editorial '
+                            'reviewer assesses thematic fit and natural wording in the same review.')
                     decide(rule_id,actual_pass,proof)
         # The original seven AFTER-WordPress checks stay unexecuted until
         # that artifact exists. None is waived and no publication is allowed.
