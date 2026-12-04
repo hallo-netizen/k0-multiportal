@@ -2,63 +2,11 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "805b71fc36bd12f1c68fb363213e67e90afb469b281039010b392c80ad8d0ee4",
-  "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
-    {
-      "article_id": "article:d196d539e53c7a268367d2cd",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3342,
-          "length": 5,
-          "replacements": [
-            "Servos",
-            "Hervor",
-            "Werft",
-            "Serie",
-            "Nervös",
-            "Server",
-            "Gero",
-            "Nerv",
-            "Sergio",
-            "Verve",
-            "Ergo",
-            "Seriös",
-            "Zerrt",
-            "Seife",
-            "Nervt",
-            "Senf",
-            "Werfe",
-            "Särge",
-            "Surft",
-            "Nervs"
-          ]
-        }
-      ]
-    },
-    {
-      "article_id": "article:3ddc6800c9a301899800497e",
-      "findings": [
-        {
-          "rule_id": "DE_REPEATEDWORDS_AUSSERDEM",
-          "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
-          "offset": 4536,
-          "length": 8,
-          "replacements": [
-            "zudem",
-            "obendrein",
-            "überdies",
-            "zusätzlich",
-            "ebenso"
-          ]
-        }
-      ]
-    }
-  ],
-  "next_submission_same_existing_file": "kmulti_author_drafts/805b71fc36bd12f1c68fb363213e67e90afb469b281039010b392c80ad8d0ee4.json",
+  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
+  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
+  "reason": "ORIGINAL_SOURCE_OWNER_RECEIPT_NOT_SUBMITTED",
+  "actual_qa_owner_failure_groups": [],
+  "next_submission_same_existing_file": "kmulti_source_semantic_reviews/805b71fc36bd12f1c68fb363213e67e90afb469b281039010b392c80ad8d0ee4.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
