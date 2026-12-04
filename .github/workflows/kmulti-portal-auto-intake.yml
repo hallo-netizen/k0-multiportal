@@ -200,6 +200,10 @@ jobs:
           assert len(qa.get('items') or [])==qa['real_article_count']
           assert all(a.get('rules',{}).get('status')=='READY_FOR_WORDPRESS_DRAFT_VERIFY'
                      for a in qa['items'])
+          import sys
+          sys.path.insert(0,'offline_writer_dev/hobby_trial')
+          from kmulti_hobby_bridge import original_link_text_receipt_current
+          assert all(original_link_text_receipt_current(a) for a in qa['items'])
           PYREADY
           then
             # This is the EXISTING original final WordPress output owner, NOT
@@ -728,7 +732,8 @@ jobs:
                   # A submitted complete original QA receipt is reused, never
                   # overwritten or subjected to a duplicate content decision.
                   from hobby_trial.kmulti_hobby_bridge import (
-                      handoff_existing_hobby_qa_repairs,run_existing_hobby_quality_owner)
+                      handoff_existing_hobby_qa_repairs,run_existing_hobby_quality_owner,
+                      original_link_text_receipt_current)
                   actual_hobby_qa=None
                   owner_receipt=None
                   if qa_file.is_file():
@@ -738,7 +743,8 @@ jobs:
                           submitted.get('source_owner_receipt_sha256')==sha(source_owner) and
                           submitted.get('language_owner_receipt_sha256')==sha(lt) and
                           len(submitted.get('items') or [])==len(author['articles']) and
-                          all(proof.get('article_id')==art['article_id'] and
+                          all(original_link_text_receipt_current(proof) and
+                              proof.get('article_id')==art['article_id'] and
                               proof.get('html_sha256')==
                                 hashlib.sha256(art['html'].encode('utf-8')).hexdigest() and
                               any(rule.get('rule_id')=='wordpress.semantic_category_binding' and

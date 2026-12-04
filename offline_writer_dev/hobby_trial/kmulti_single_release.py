@@ -12,7 +12,8 @@ import json
 import re
 import unicodedata
 from pathlib import Path
-from kmulti_hobby_bridge import open_package, sha, KMultiBlocked, category_content_review_matches
+from kmulti_hobby_bridge import (open_package, sha, KMultiBlocked,
+    category_content_review_matches, original_link_text_receipt_current)
 from kmulti_portal_entry import original_title_handoff_results
 
 IMPORT_CONTRACT = "PFERDE_ATELIER_WORDPRESS_IMPORT_V1"  # opaque legacy WP transport ID
@@ -288,6 +289,10 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
         if any(v not in ('PASS','FAIL','NOT_EXECUTED','NOT_APPLICABLE')
                for v in byid.values()):
             deny('INVALID_RULE_RESULT_STATUS')
+        if not is_hab and not original_link_text_receipt_current(qa):
+            # Receipt freshness, not another text check. Older QA did not
+            # test the canonical visible labels; only the original owner may.
+            deny('ORIGINAL_LINK_TEXT_RULE_RECEIPT_STALE_RETURN_TO_ORIGINAL_QA')
         if qa.get('authoring_approved') is not True:deny('INDEPENDENT_KMULTI_AUTHOR_NOT_APPROVED')
         if 'wordpress.semantic_category_binding' in hard:
             category_result=next(r for r in results

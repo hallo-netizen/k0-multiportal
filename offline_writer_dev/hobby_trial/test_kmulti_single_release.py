@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives import serialization
-from kmulti_hobby_bridge import KMultiBlocked, sha
+from kmulti_hobby_bridge import KMultiBlocked, sha, LINK_TEXT_RULE_REVISION
 from kmulti_single_release import (
     quality_payload, verify_signed_cert, release, canonical, digest_bytes,
     CERT_CONTRACT, IMPORT_CONTRACT, LT68_JAR_SHA,
@@ -28,7 +28,7 @@ class IndependentOneFileReleaseTests(unittest.TestCase):
                 'status':'KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED',
                 'shared_quality_tools_canonical_complete_COPY_NOT_RUNNABLE':{
                    'full_rule_catalog_v2':{'rules':[
-                       {'id':f'hard.test_{i}','classification':'HARD'} for i in range(114)]
+                       {'id':('links.bound_pairs_exact' if i==0 else f'hard.test_{i}'),'classification':'HARD'} for i in range(114)]
                        +[{'id':f'target.test_{i}','classification':'TARGET'} for i in range(7)]}}}
         self.key=Ed25519PrivateKey.generate()
         self.pub=self.key.public_key().public_bytes(encoding=serialization.Encoding.Raw,format=serialization.PublicFormat.Raw).hex()
@@ -47,6 +47,9 @@ class IndependentOneFileReleaseTests(unittest.TestCase):
               'rules':{'status':'PASS','article_html_sha256':html_digest,'results':[
                   {'rule_id':r['id'],'status':'PASS'} for r in self.book['shared_quality_tools_canonical_complete_COPY_NOT_RUNNABLE']['full_rule_catalog_v2']['rules']]},
               'authoring_approved':True})
+            # Synthetic transport proof only, never persisted or used as real QA.
+            link=next(r for r in items[-1]['rules']['results'] if r['rule_id']=='links.bound_pairs_exact')
+            link['evidence']={'link_text_rule_revision':LINK_TEXT_RULE_REVISION}
         return {'contract':'KMULTI_HOBBY_FULL_QA_EVIDENCE_V1','source_batch_sha256':self.original['k0_intake']['batch_sha256'],
             'rulebook_sha256':sha(self.book),'items':items}
 
@@ -63,6 +66,12 @@ class IndependentOneFileReleaseTests(unittest.TestCase):
                     self.book if book is None else book,
                     self.cert if cert is None else cert,
                     self.pub if pub is None else pub)
+
+    def test_obsolete_link_receipt_refused_before_transport(self):
+        e=copy.deepcopy(self.evidence)
+        link=next(r for r in e['items'][0]['rules']['results'] if r['rule_id']=='links.bound_pairs_exact')
+        link.pop('evidence')
+        self.assert_block('ORIGINAL_LINK_TEXT_RULE_RECEIPT_STALE_RETURN_TO_ORIGINAL_QA',evidence=e)
 
     def test_hypothetical_fully_signed_fixture_one_file(self):
         value=release(self.original,self.draft,self.evidence,self.book,self.cert,self.pub)
