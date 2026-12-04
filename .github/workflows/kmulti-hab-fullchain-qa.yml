@@ -1,7 +1,7 @@
 name: K-Multi Hab original full-chain QA and source audit
 on:
   push:
-    branches: [k0-offline-rule-bindings-20261027]
+    branches: [test/hab-produktvergleich-anschluss-20261204]
     paths:
       - '.github/workflows/kmulti-hab-fullchain-qa.yml'
       - 'offline_writer_dev/**'
