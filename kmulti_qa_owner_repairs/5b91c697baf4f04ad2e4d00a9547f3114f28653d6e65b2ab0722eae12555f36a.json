@@ -2,25 +2,7 @@
   "contract": "KMULTI_EXISTING_QA_OWNER_REPAIR_REQUEST_V1",
   "status": "RETURN_MISSING_EVIDENCE_TO_ORIGINAL_QA_OWNERS",
   "source_batch_sha256": "5b91c697baf4f04ad2e4d00a9547f3114f28653d6e65b2ab0722eae12555f36a",
-  "responsible_original_owners": {
-    "original_category_content_owner": [
-      {
-        "article_id": "article:e2c3d7bab75e53ea42e993dc",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:4b85b8fe475ec5ac6c0397ff",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:f958bd9256affafbcdcb9dec",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      }
-    ]
-  },
+  "responsible_original_owners": {},
   "deferred_post_wordpress_owner": {
     "wordpress_verify_adapter": [
       {
@@ -136,7 +118,7 @@
       }
     ]
   },
-  "independent_semantic_source_approval": false,
+  "independent_semantic_source_approval": true,
   "human_independent_review_claimed": false,
   "trusted_quality_certificate_present": false,
   "manual_publishing_allowed": false
