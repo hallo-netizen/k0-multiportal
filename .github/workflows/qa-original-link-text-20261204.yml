@@ -27,5 +27,6 @@ jobs:
           python -m unittest test_kmulti_hab_authored_drafts test_kmulti_hab_repair_loop
       - name: Existing Hobby quality and final transport regression
         run: |
+          python -m pip install 'cryptography==46.0.3'
           cd offline_writer_dev/hobby_trial
           python -m unittest test_kmulti_hobby_bridge test_kmulti_single_release test_kmulti_safe_delivery test_kmulti_five_type_release
