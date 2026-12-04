@@ -28,6 +28,19 @@ OFFICIAL_SPECIALIST_TERMS = {
 # Only terms belonging to an actually linked first-party publisher are eligible.
 # Do not auto-correct immutable manufacturer names into unrelated dictionary words.
 HOBBY_FIRST_PARTY_SPELLINGS = {
+    # Original publisher names and exact local names confirmed in the
+    # shared research receipt of the 4 December 2026 twelve-article order.
+    'bogensport-beier.de': frozenset({'Beier'}),
+    'bearpaw-products.de': frozenset({'Bearpaw', 'Franzbogen'}),
+    'rctech.de': frozenset({'RCTech'}),
+    'fpv24.com': frozenset({'meilon'}),
+    'bowhunter-bergstrasse.de': frozenset({'Bowhunter'}),
+    'bogen.info': frozenset({'Grafenwald', 'Artemis-Rußbachtal'}),
+    'st-andrae-woerdern.gv.at': frozenset({'Andrä-Wördern'}),
+    'ifaa-archery.org': frozenset({'IFAA'}),
+    'kkb-koeln.de': frozenset({'Lengersdorf', 'Recurve'}),
+    'sexau.de': frozenset({'Staudenhöfen', 'Staudenhöfe'}),
+    'jagsthausen.de': frozenset({'OX-BoW'}),
     'iwata-airbrush.com': frozenset({
         'Iwata', 'NEO-CN-Pistole', 'Airbrushset', 'Airbrushsets',
         'Airbrushprodukte', 'Airbrushfarben'
