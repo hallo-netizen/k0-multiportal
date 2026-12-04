@@ -2,7 +2,10 @@ name: Original link rule regression 20261204
 on:
   push:
     branches: [qa/linktext-original-owner-20261204]
-    paths: [.github/workflows/qa-original-link-text-20261204.yml]
+    paths:
+      - .github/workflows/qa-original-link-text-20261204.yml
+      - offline_writer_dev/hobby_trial/test_original_link_text_owner_20261204.py
+      - offline_writer_dev/hobby_trial/kmulti_hobby_bridge.py
 permissions:
   contents: read
 jobs:
