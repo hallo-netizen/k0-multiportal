@@ -2,316 +2,59 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2",
-  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_article_ids": [
-    "article:90b182b81d222bac2ff56f91",
-    "article:04581b11c76899ebdde44419",
-    "article:276f2a2608937e276f01f3ae",
-    "article:d54ce03a606d35b6344d0efc",
-    "article:6e60b34e0341d3c5bdc54403",
-    "article:00d46f88e1a219ed97e4ad10"
-  ],
-  "current_original_wordpress_articles": [
-    {
-      "article_id": "article:90b182b81d222bac2ff56f91",
-      "original_five_fields": {
-        "title": "Faller Modellbau in H0 - Gebäude und Zubehör auswählen",
-        "target_keyword": "faller modellbau h0",
-        "category": "modellbahn-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "154123214d5a318a47dc8b0201501b9c2995e7af98fcbf4404e02906599cad2b"
-      },
-      "current_html_sha256": "abaad29888dd53f9afce5aa5f6a5b2636799c48f0df86187fdbe3d819fc47847"
-    },
-    {
-      "article_id": "article:04581b11c76899ebdde44419",
-      "original_five_fields": {
-        "title": "Modellautos im Maßstab 1 zu 18 für die Sammlung auswählen",
-        "target_keyword": "modellautos 1:18",
-        "category": "modellautos-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "08c2df5ac22af4fd754345677cfb6f7fd000b73bfda2f258860ffb6059e03578"
-      },
-      "current_html_sha256": "63d54212e2038690d1c2e1f94fd441f549dad7b91de50066bc63dac593e7da64"
-    },
-    {
-      "article_id": "article:276f2a2608937e276f01f3ae",
-      "original_five_fields": {
-        "title": "Flugzeuge im Modellbau - passende Bausätze auswählen",
-        "target_keyword": "modellbau flugzeuge",
-        "category": "flugzeugmodellbau-bausaetze-und-planung",
-        "article_type": "Beratung",
-        "plan_slot": "30d19fb9149463e62ecee264491cb2b490f433e0600c3bf0e78952127e8238aa"
-      },
-      "current_html_sha256": "663ed03e968874ed0f1ee4b6267106203379b5c63a08a7b246610e4a6c560da2"
-    },
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:d54ce03a606d35b6344d0efc",
-      "original_five_fields": {
-        "title": "Automodellbau im Maßstab 1 zu 16 planen",
-        "target_keyword": "automodellbau 1 16",
-        "category": "automodellbau-einstieg-und-massstab",
-        "article_type": "Beratung",
-        "plan_slot": "56c54b31a211db87fae405024203c186521126f2f6a33ca50116c3afab492db1"
-      },
-      "current_html_sha256": "f4cd46db998846688a590568da4454d50597e9edae0a4949e0c950317f976480"
-    },
-    {
-      "article_id": "article:6e60b34e0341d3c5bdc54403",
-      "original_five_fields": {
-        "title": "JP Performance Modellauto für die Sammlung auswählen",
-        "target_keyword": "jp performance modellauto",
-        "category": "modellautos-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "6c39af69e4650cb04477ed70199a9b30cf79a583e4e615f359a39610de27cebf"
-      },
-      "current_html_sha256": "0ff0db5e36417235f75fa52655dcd7ecd81aa45f4d7880be9d020604f93a286e"
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6037,
+          "length": 7,
+          "replacements": [
+            "Gefällt",
+            "Gefälle",
+            "Reelle",
+            "Befällt",
+            "Befehls",
+            "Rebell",
+            "Gefälles",
+            "Reell",
+            "Befalls",
+            "Gebells",
+            "Reelles",
+            "Levels",
+            "Novells",
+            "Revers",
+            "Ravels",
+            "Breyells",
+            "Regelns",
+            "Frevelns",
+            "Remels",
+            "Frevels"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:00d46f88e1a219ed97e4ad10",
-      "original_five_fields": {
-        "title": "Ein Diorama im Modellbau planen und gestalten",
-        "target_keyword": "diorama modellbau",
-        "category": "dioramenbau-planung-und-komposition",
-        "article_type": "Anleitung",
-        "plan_slot": "092e22be386ea76442a3d48e28a89f2bfcf0dd52d3c640293be7edde9b2182f3"
-      },
-      "current_html_sha256": "5156a6b95e3ecf1cd13785f4c71c5f615b1500cf3b7213580c7bf852b6e12209"
-    }
-  ],
-  "actual_qa_owner_failure_groups": [
-    {
-      "original_rule_owner": "fact_trace_checker",
       "findings": [
         {
-          "article_id": "article:90b182b81d222bac2ff56f91",
-          "rule_id": "facts.trace_required_blocks",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "abaad29888dd53f9afce5aa5f6a5b2636799c48f0df86187fdbe3d819fc47847"
-          }
-        },
-        {
-          "article_id": "article:04581b11c76899ebdde44419",
-          "rule_id": "facts.trace_required_blocks",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "63d54212e2038690d1c2e1f94fd441f549dad7b91de50066bc63dac593e7da64"
-          }
-        },
-        {
-          "article_id": "article:276f2a2608937e276f01f3ae",
-          "rule_id": "facts.trace_required_blocks",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "663ed03e968874ed0f1ee4b6267106203379b5c63a08a7b246610e4a6c560da2"
-          }
-        },
-        {
-          "article_id": "article:d54ce03a606d35b6344d0efc",
-          "rule_id": "facts.trace_required_blocks",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "f4cd46db998846688a590568da4454d50597e9edae0a4949e0c950317f976480"
-          }
-        },
-        {
-          "article_id": "article:6e60b34e0341d3c5bdc54403",
-          "rule_id": "facts.trace_required_blocks",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "0ff0db5e36417235f75fa52655dcd7ecd81aa45f4d7880be9d020604f93a286e"
-          }
-        },
-        {
-          "article_id": "article:00d46f88e1a219ed97e4ad10",
-          "rule_id": "facts.trace_required_blocks",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "5156a6b95e3ecf1cd13785f4c71c5f615b1500cf3b7213580c7bf852b6e12209"
-          }
-        }
-      ]
-    },
-    {
-      "original_rule_owner": "balance_checker",
-      "findings": [
-        {
-          "article_id": "article:04581b11c76899ebdde44419",
-          "rule_id": "conclusion.type_minimum_ratio",
-          "evidence": {
-            "actual_ratio": 0.0988,
-            "original_type_minimum": 0.1
-          }
-        }
-      ]
-    },
-    {
-      "original_rule_owner": "editorial_checker",
-      "findings": [
-        {
-          "article_id": "article:276f2a2608937e276f01f3ae",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "663ed03e968874ed0f1ee4b6267106203379b5c63a08a7b246610e4a6c560da2"
-          }
-        },
-        {
-          "article_id": "article:d54ce03a606d35b6344d0efc",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "f4cd46db998846688a590568da4454d50597e9edae0a4949e0c950317f976480"
-          }
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 335,
+          "length": 11,
+          "replacements": []
         }
       ]
     }
   ],
-  "category_repair_instruction": null,
   "next_submission_same_existing_file": "kmulti_author_drafts/fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
-  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false,
-  "full_original_qa_failure_groups": [
-    {
-      "original_rule_owner": "fact_trace_checker",
-      "findings": [
-        {
-          "article_id": "article:90b182b81d222bac2ff56f91",
-          "rule_id": "facts.trace_required_blocks",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "abaad29888dd53f9afce5aa5f6a5b2636799c48f0df86187fdbe3d819fc47847"
-          }
-        },
-        {
-          "article_id": "article:04581b11c76899ebdde44419",
-          "rule_id": "facts.trace_required_blocks",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "63d54212e2038690d1c2e1f94fd441f549dad7b91de50066bc63dac593e7da64"
-          }
-        },
-        {
-          "article_id": "article:276f2a2608937e276f01f3ae",
-          "rule_id": "facts.trace_required_blocks",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "663ed03e968874ed0f1ee4b6267106203379b5c63a08a7b246610e4a6c560da2"
-          }
-        },
-        {
-          "article_id": "article:d54ce03a606d35b6344d0efc",
-          "rule_id": "facts.trace_required_blocks",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "f4cd46db998846688a590568da4454d50597e9edae0a4949e0c950317f976480"
-          }
-        },
-        {
-          "article_id": "article:6e60b34e0341d3c5bdc54403",
-          "rule_id": "facts.trace_required_blocks",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "0ff0db5e36417235f75fa52655dcd7ecd81aa45f4d7880be9d020604f93a286e"
-          }
-        },
-        {
-          "article_id": "article:00d46f88e1a219ed97e4ad10",
-          "rule_id": "facts.trace_required_blocks",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "fact_trace_checker",
-            "proof_kind": "source_traces_in_factual_blocks",
-            "actual_pass": false,
-            "article_html_sha256": "5156a6b95e3ecf1cd13785f4c71c5f615b1500cf3b7213580c7bf852b6e12209"
-          }
-        }
-      ]
-    },
-    {
-      "original_rule_owner": "balance_checker",
-      "findings": [
-        {
-          "article_id": "article:04581b11c76899ebdde44419",
-          "rule_id": "conclusion.type_minimum_ratio",
-          "evidence": {
-            "actual_ratio": 0.0988,
-            "original_type_minimum": 0.1
-          }
-        }
-      ]
-    },
-    {
-      "original_rule_owner": "editorial_checker",
-      "findings": [
-        {
-          "article_id": "article:276f2a2608937e276f01f3ae",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "663ed03e968874ed0f1ee4b6267106203379b5c63a08a7b246610e4a6c560da2"
-          }
-        },
-        {
-          "article_id": "article:d54ce03a606d35b6344d0efc",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "f4cd46db998846688a590568da4454d50597e9edae0a4949e0c950317f976480"
-          }
-        }
-      ]
-    }
-  ],
-  "missing_original_qa_owner_groups": []
+  "publish_allowed": false
 }
