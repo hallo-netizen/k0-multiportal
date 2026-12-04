@@ -2,1236 +2,428 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "00e815423c4a278d4ae7f310c580969441ed803015c7b2f81f67632dd88181df",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:6a237702124fb9275fdecc96",
+    "article:edc18aa6fd93197414660e8c",
+    "article:d7efa2f672b7dce5aa66c5e0",
+    "article:3a06f0d5f386b556d4fae661",
+    "article:9db03ea6d09cda0cacc7eb40",
+    "article:61a2a9d645659f4a20064d4c",
+    "article:2f09a5d0c00bcb4096dca8a8",
+    "article:565c5c25be65f44c3f201de7",
+    "article:ad86db78a4cfa1c231b2b775",
+    "article:2c64993543467d49c03fe43a",
+    "article:db9bbc4b420cc800ad8899ba",
+    "article:514fe2f2164501af7aa07367"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:6a237702124fb9275fdecc96",
+      "original_five_fields": {
+        "title": "Wo gibt es in Kärnten Bogenparcours mit dreidimensionalen Zielen?",
+        "target_keyword": "3d bogenschießen kärnten",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "4717317efdc823b9d570f7cec994f7515cec6c61350a218297edac691f6bd793"
+      },
+      "current_html_sha256": "074f5a67393fcf414e0eb04b86e1f549016f90ef8948a35ddd6879af90f935f0"
+    },
     {
       "article_id": "article:edc18aa6fd93197414660e8c",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 129,
-          "length": 5,
-          "replacements": [
-            "Bei er",
-            "Beyer",
-            "Beider",
-            "Baier",
-            "Meyer",
-            "Feier",
-            "Bayer",
-            "Maier",
-            "Bier",
-            "Meier",
-            "Geier",
-            "Weyer",
-            "Bäder",
-            "Leier",
-            "Beiger",
-            "Beyers",
-            "Baien",
-            "Bei",
-            "Baiser",
-            "Einer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 200,
-          "length": 10,
-          "replacements": [
-            "Schelmerei",
-            "Schäferei",
-            "Schaumfrei",
-            "Gerberei",
-            "Scheuere",
-            "Schwärmerei",
-            "Gaunerei",
-            "Scheuerem",
-            "Schererei",
-            "Schluderei",
-            "Scheueren",
-            "Schäkerei",
-            "Schärferei",
-            "Scheuerer",
-            "Glüherei",
-            "Scheueres"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 216,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "DE_SUBJECT_VERB_AGREEMENT",
-          "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
-          "offset": 780,
-          "length": 3,
-          "replacements": [
-            "sind"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 947,
-          "length": 5,
-          "replacements": [
-            "Bei er",
-            "Beyer",
-            "Beider",
-            "Baier",
-            "Meyer",
-            "Feier",
-            "Bayer",
-            "Maier",
-            "Bier",
-            "Meier",
-            "Geier",
-            "Weyer",
-            "Bäder",
-            "Leier",
-            "Beiger",
-            "Beyers",
-            "Baien",
-            "Bei",
-            "Baiser",
-            "Einer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1292,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1322,
-          "length": 16,
-          "replacements": [
-            "Franz Bogen-Tiere",
-            "Fransigen-Tiere",
-            "Franzosen-Tiere",
-            "Ranzogen-Tiere"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3131,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5630,
-          "length": 5,
-          "replacements": [
-            "Bei er",
-            "Beyer",
-            "Beider",
-            "Baier",
-            "Meyer",
-            "Feier",
-            "Bayer",
-            "Maier",
-            "Bier",
-            "Meier",
-            "Geier",
-            "Weyer",
-            "Bäder",
-            "Leier",
-            "Beiger",
-            "Beyers",
-            "Baien",
-            "Bei",
-            "Baiser",
-            "Einer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5640,
-          "length": 7,
-          "replacements": []
-        }
-      ]
+      "original_five_fields": {
+        "title": "Dreidimensionale Ziele für das Bogenschießen nach Material und Einsatz auswählen",
+        "target_keyword": "bogenschießen 3d ziele",
+        "category": "3d-bogenschiessen-bogen-ausruestung",
+        "article_type": "Beratung",
+        "plan_slot": "9ce92b66f24887c87c27bcf8fc2bdcf5ee68f75babc77b2b9d422e5f31411f7f"
+      },
+      "current_html_sha256": "1505f424e5f0a222a32bc2ef5ad27f281a009c108341596f3beef03281edea46"
+    },
+    {
+      "article_id": "article:d7efa2f672b7dce5aa66c5e0",
+      "original_five_fields": {
+        "title": "Wo kann man in und um München 3D Bogenschießen betreiben?",
+        "target_keyword": "3d bogenschießen münchen",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "bbd0d3d5f48d0b7ada85b6a5d36caa51f93d146e61ff3bb1cc10f4491062d6cd"
+      },
+      "current_html_sha256": "3cc53bcd0fe37badf95a95c9a51ee95ca6e371db40c5851b7e6f7c6ea30b7ad2"
     },
     {
       "article_id": "article:3a06f0d5f386b556d4fae661",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 17,
-          "length": 11,
-          "replacements": [
-            "FUSS-Drohnen",
-            "PFAD-Drohnen",
-            "VOR-Drohnen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 100,
-          "length": 6,
-          "replacements": [
-            "Czech",
-            "Rutsch",
-            "HCLTech",
-            "Tech",
-            "Azteke",
-            "Erdpech",
-            "Sketch",
-            "Stech"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 162,
-          "length": 6,
-          "replacements": [
-            "Ceylon",
-            "Mailohn",
-            "mailen",
-            "Saison",
-            "mein",
-            "meinen",
-            "teilen",
-            "Meilen",
-            "Zeilen",
-            "heilen",
-            "meiden",
-            "Brilon",
-            "eilen",
-            "Saigon",
-            "Teflon",
-            "weilen",
-            "Beilen",
-            "feilen",
-            "Teilton",
-            "seilen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 195,
-          "length": 6,
-          "replacements": [
-            "Czech",
-            "Rutsch",
-            "HCLTech",
-            "Tech",
-            "Azteke",
-            "Erdpech",
-            "Sketch",
-            "Stech"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 674,
-          "length": 6,
-          "replacements": [
-            "Ceylon",
-            "Mailohn",
-            "mailen",
-            "Saison",
-            "mein",
-            "meinen",
-            "teilen",
-            "Meilen",
-            "Zeilen",
-            "heilen",
-            "meiden",
-            "Brilon",
-            "eilen",
-            "Saigon",
-            "Teflon",
-            "weilen",
-            "Beilen",
-            "feilen",
-            "Teilton",
-            "seilen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1906,
-          "length": 11,
-          "replacements": [
-            "FUSS-Drohnen",
-            "PFAD-Drohnen",
-            "VOR-Drohnen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1920,
-          "length": 6,
-          "replacements": [
-            "Czech",
-            "Rutsch",
-            "HCLTech",
-            "Tech",
-            "Azteke",
-            "Erdpech",
-            "Sketch",
-            "Stech"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1964,
-          "length": 6,
-          "replacements": [
-            "Czech",
-            "Rutsch",
-            "HCLTech",
-            "Tech",
-            "Azteke",
-            "Erdpech",
-            "Sketch",
-            "Stech"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2044,
-          "length": 12,
-          "replacements": [
-            "FUSS-Modellen",
-            "PFAD-Modellen",
-            "VOR-Modellen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2575,
-          "length": 6,
-          "replacements": [
-            "Czech",
-            "Rutsch",
-            "HCLTech",
-            "Tech",
-            "Azteke",
-            "Erdpech",
-            "Sketch",
-            "Stech"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5313,
-          "length": 10,
-          "replacements": [
-            "FUSS-Drohne",
-            "PFAD-Drohne",
-            "VOR-Drohne"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5559,
-          "length": 6,
-          "replacements": [
-            "Czech",
-            "Rutsch",
-            "HCLTech",
-            "Tech",
-            "Azteke",
-            "Erdpech",
-            "Sketch",
-            "Stech"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5619,
-          "length": 17,
-          "replacements": [
-            "FUSS-Fachangeboten",
-            "PFAD-Fachangeboten",
-            "VOR-Fachangeboten"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5733,
-          "length": 6,
-          "replacements": [
-            "Czech",
-            "Rutsch",
-            "HCLTech",
-            "Tech",
-            "Azteke",
-            "Erdpech",
-            "Sketch",
-            "Stech"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6374,
-          "length": 11,
-          "replacements": [
-            "FUSS-Drohnen",
-            "PFAD-Drohnen",
-            "VOR-Drohnen"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Fachgeschäfte für FPV in Deutschland finden",
+        "target_keyword": "fpv shop deutschland",
+        "category": "fpv-drohnen-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "0b879e7113e91908ee102b4cba525fea64266ea61709268bfbc3c3741e908137"
+      },
+      "current_html_sha256": "b1344d539a3c7b82f631dc0154530575b88aa8b4399d90bf7e07faf3840f8376"
     },
     {
       "article_id": "article:9db03ea6d09cda0cacc7eb40",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 90,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1871,
-          "length": 9,
-          "replacements": [
-            "Pochender",
-            "Powernder"
-          ]
-        },
-        {
-          "rule_id": "VERB_FEM_SUBST",
-          "message": "Bitte prüfen Sie, ob \"Frage\" hier als Nomen gebraucht wird und daher großgeschrieben werden muss.",
-          "offset": 2727,
-          "length": 5,
-          "replacements": [
-            "Frage"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5632,
-          "length": 9,
-          "replacements": [
-            "Pochender",
-            "Powernder"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Wo kann man im Gebiet von Rhein und Main 3D Bogenschießen?",
+        "target_keyword": "3d bogenschießen rhein-main",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "17847fc7caded90178adaa1799a2ab794f4bb2446e677e28aa1ebb2a129b80aa"
+      },
+      "current_html_sha256": "62a819703831ac4e3d8cf2de4a2684c219df4768fea76ed473eb3b10a2369f35"
     },
     {
       "article_id": "article:61a2a9d645659f4a20064d4c",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 106,
-          "length": 9,
-          "replacements": [
-            "Pochender",
-            "Powernder"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 247,
-          "length": 9,
-          "replacements": [
-            "Pochender",
-            "Powernder"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 451,
-          "length": 17,
-          "replacements": [
-            "Gastparcours runde",
-            "Gashaarkursrunde"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 538,
-          "length": 9,
-          "replacements": [
-            "Pochender",
-            "Powernder"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 567,
-          "length": 9,
-          "replacements": [
-            "Pochender",
-            "Powernder"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4804,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5630,
-          "length": 9,
-          "replacements": [
-            "Pochender",
-            "Powernder"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Welche Bogenparcours mit dreidimensionalen Zielen gibt es rund um Darmstadt?",
+        "target_keyword": "3d bogenschießen darmstadt",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "6db3d3484eb0737b02565668da04a33cc82d73ed3b1c2ad29ce2c540f461346f"
+      },
+      "current_html_sha256": "4759b35cd10cdc8b9093139be94fe0b2f750852287ff0a56404c1e97c032a1d7"
+    },
+    {
+      "article_id": "article:2f09a5d0c00bcb4096dca8a8",
+      "original_five_fields": {
+        "title": "Was ist ein Bogenparcours?",
+        "target_keyword": "Was ist ein Bogenparcour?",
+        "category": "bogenschiessen-faq",
+        "article_type": "FAQ",
+        "plan_slot": "2c1a75adb458d0ac4c332f09c546495f582f5b00257329040d5addc49eb4ad71"
+      },
+      "current_html_sha256": "2d4281021ee760ef55f66bf21a160b2b78c2c8d62d798ef266005830039c5d32"
+    },
+    {
+      "article_id": "article:565c5c25be65f44c3f201de7",
+      "original_five_fields": {
+        "title": "Welche Parcours für 3D Bogenschießen gibt es in Bayern?",
+        "target_keyword": "bogenschießen 3d parcour bayern",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "e5718d648b62d79b57fbc0aa07772f204b64bcc8947c6a619f5b9cdc98c0aa3e"
+      },
+      "current_html_sha256": "8cb4e9a8ea77677d5cecff5f616de226dba78e1ce68f70a2b7f8f79bee40cde4"
     },
     {
       "article_id": "article:ad86db78a4cfa1c231b2b775",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 87,
-          "length": 19,
-          "replacements": [
-            "Frauenwald-Parcours",
-            "Grabenwand-Parcours"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 115,
-          "length": 18,
-          "replacements": [
-            "Artemis-Fußbachtal",
-            "Artemis-Messbachtal",
-            "Artemis-Süßbachtal",
-            "Artemis-Eisbachtal",
-            "Artemis-Messbuchtal"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 168,
-          "length": 13,
-          "replacements": [
-            "Andre-Wörtern",
-            "Andre-Fördern",
-            "Andre-Voerdern",
-            "Andre-Mördern",
-            "Andre-Wärtern"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 410,
-          "length": 13,
-          "replacements": [
-            "Andre-Wörtern",
-            "Andre-Fördern",
-            "Andre-Voerdern",
-            "Andre-Mördern",
-            "Andre-Wärtern"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1884,
-          "length": 19,
-          "replacements": [
-            "Frauenwald-Parcours",
-            "Grabenwand-Parcours"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1927,
-          "length": 18,
-          "replacements": [
-            "Artemis-Fußbachtal",
-            "Artemis-Messbachtal",
-            "Artemis-Süßbachtal",
-            "Artemis-Eisbachtal",
-            "Artemis-Messbuchtal"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1964,
-          "length": 19,
-          "replacements": [
-            "Frauenwald-Parcours",
-            "Grabenwand-Parcours"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3025,
-          "length": 13,
-          "replacements": [
-            "Andre-Wörtern",
-            "Andre-Fördern",
-            "Andre-Voerdern",
-            "Andre-Mördern",
-            "Andre-Wärtern"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3057,
-          "length": 13,
-          "replacements": [
-            "Andre-Wörtern",
-            "Andre-Fördern",
-            "Andre-Voerdern",
-            "Andre-Mördern",
-            "Andre-Wärtern"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4764,
-          "length": 19,
-          "replacements": [
-            "Frauenwald-Parcours",
-            "Grabenwand-Parcours"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5702,
-          "length": 19,
-          "replacements": [
-            "Frauenwald-Parcours",
-            "Grabenwand-Parcours"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5827,
-          "length": 13,
-          "replacements": [
-            "Andre-Wörtern",
-            "Andre-Fördern",
-            "Andre-Voerdern",
-            "Andre-Mördern",
-            "Andre-Wärtern"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Wo findet man in Wien und Umgebung Parcours für 3D Bogenschießen?",
+        "target_keyword": "3d bogenschießen wien",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "ad6140c255d4b3368a4f057cbe7a6fb9f5c96f19465ac1259a34882828c09442"
+      },
+      "current_html_sha256": "a6a4440abb8908837847f6c93ff68a65cabf4b0bb3318064f821a1963c5259df"
     },
     {
       "article_id": "article:2c64993543467d49c03fe43a",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 198,
-          "length": 5,
-          "replacements": [
-            "Bei er",
-            "Beyer",
-            "Beider",
-            "Baier",
-            "Meyer",
-            "Feier",
-            "Bayer",
-            "Maier",
-            "Bier",
-            "Meier",
-            "Geier",
-            "Weyer",
-            "Bäder",
-            "Leier",
-            "Beiger",
-            "Beyers",
-            "Baien",
-            "Bei",
-            "Baiser",
-            "Einer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 245,
-          "length": 10,
-          "replacements": [
-            "Schelmerei",
-            "Schäferei",
-            "Schaumfrei",
-            "Gerberei",
-            "Scheuere",
-            "Schwärmerei",
-            "Gaunerei",
-            "Scheuerem",
-            "Schererei",
-            "Schluderei",
-            "Scheueren",
-            "Schäkerei",
-            "Schärferei",
-            "Scheuerer",
-            "Glüherei",
-            "Scheueres"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1147,
-          "length": 5,
-          "replacements": [
-            "Bei er",
-            "Beyer",
-            "Beider",
-            "Baier",
-            "Meyer",
-            "Feier",
-            "Bayer",
-            "Maier",
-            "Bier",
-            "Meier",
-            "Geier",
-            "Weyer",
-            "Bäder",
-            "Leier",
-            "Beiger",
-            "Beyers",
-            "Baien",
-            "Bei",
-            "Baiser",
-            "Einer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1207,
-          "length": 10,
-          "replacements": [
-            "Schelmerei",
-            "Schäferei",
-            "Schaumfrei",
-            "Gerberei",
-            "Scheuere",
-            "Schwärmerei",
-            "Gaunerei",
-            "Scheuerem",
-            "Schererei",
-            "Schluderei",
-            "Scheueren",
-            "Schäkerei",
-            "Schärferei",
-            "Scheuerer",
-            "Glüherei",
-            "Scheueres"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2084,
-          "length": 7,
-          "replacements": []
-        }
-      ]
+      "original_five_fields": {
+        "title": "Dreidimensionale Ziele für das Bogenschießen selbst bauen",
+        "target_keyword": "bogenschießen 3d ziele selber bauen",
+        "category": "3d-bogenschiessen-bogen-ausruestung",
+        "article_type": "Anleitung",
+        "plan_slot": "81b3b8f8f9a1b01ad0e110a2f72d470d1d19cdceda9d45909d2be42e0fdb18cd"
+      },
+      "current_html_sha256": "574ee7e5523be7b6c14ffabf28a9d6e4ba7620fca2648020a3d23b9afe1bdc7b"
     },
     {
       "article_id": "article:db9bbc4b420cc800ad8899ba",
+      "original_five_fields": {
+        "title": "Welche Ergebnisse gab es bei der Europameisterschaft 2026 im 3D Bogenschießen?",
+        "target_keyword": "europameisterschaft 3d bogenschießen 2026 ergebnisse",
+        "category": "3d-bogenschiessen-faq",
+        "article_type": "FAQ",
+        "plan_slot": "75a8b798012c8f3347c643dedb957de6f5485be71adf2d18b03e7e4caae703fd"
+      },
+      "current_html_sha256": "b3060a01eb9e27d9a0c14ce346752f69a335eab9c9a858ce67da04af6dd6ad69"
+    },
+    {
+      "article_id": "article:514fe2f2164501af7aa07367",
+      "original_five_fields": {
+        "title": "Wo gibt es in Baden und Württemberg Bogenparcours mit dreidimensionalen Zielen?",
+        "target_keyword": "3d bogenschießen parcours baden-württemberg",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "f3a9018df0ee411a2352a9d26f290a940d74e52cd8e2897872f0b4e861abad68"
+      },
+      "current_html_sha256": "43ec5399d56c10c5611eb58d0b766c4259a9ddb2f96d5f3635edd1ff5d35d8c4"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "fact_trace_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 324,
-          "length": 4,
-          "replacements": [
-            "IRA",
-            "NVA",
-            "FAZ",
-            "FIA",
-            "IATA",
-            "IPA",
-            "JVA",
-            "OVA",
-            "IAU",
-            "ISAF",
-            "EFTA",
-            "MFA",
-            "FAQ",
-            "IMAP",
-            "AA",
-            "BAFA",
-            "EVGA",
-            "HVAC",
-            "IBAN",
-            "IFOR"
-          ]
+          "article_id": "article:6a237702124fb9275fdecc96",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "074f5a67393fcf414e0eb04b86e1f549016f90ef8948a35ddd6879af90f935f0"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 493,
-          "length": 11,
-          "replacements": [
-            "Junkersdorf",
-            "Länderdorf",
-            "Leutersdorf",
-            "Müngersdorf",
-            "Neugersdorf",
-            "Längendorf",
-            "Lenkwerkdorf",
-            "Leobersdorf",
-            "Lenkwerksdorf",
-            "Längsdorf"
-          ]
+          "article_id": "article:3a06f0d5f386b556d4fae661",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "b1344d539a3c7b82f631dc0154530575b88aa8b4399d90bf7e07faf3840f8376"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 523,
-          "length": 7,
-          "replacements": [
-            "Rekurse",
-            "Bedürfe",
-            "Rekorde",
-            "Rekursive",
-            "Gekürte",
-            "Rekurs",
-            "Erzürne",
-            "Rekursen",
-            "Gekurvt",
-            "Rekurses",
-            "Gekurvte",
-            "Reserve",
-            "Umkurve",
-            "Retoure",
-            "Erküre"
-          ]
+          "article_id": "article:9db03ea6d09cda0cacc7eb40",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "62a819703831ac4e3d8cf2de4a2684c219df4768fea76ed473eb3b10a2369f35"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1384,
-          "length": 4,
-          "replacements": [
-            "IRA",
-            "NVA",
-            "FAZ",
-            "FIA",
-            "IATA",
-            "IPA",
-            "JVA",
-            "OVA",
-            "IAU",
-            "ISAF",
-            "EFTA",
-            "MFA",
-            "FAQ",
-            "IMAP",
-            "AA",
-            "BAFA",
-            "EVGA",
-            "HVAC",
-            "IBAN",
-            "IFOR"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1686,
-          "length": 18,
-          "replacements": [
-            "IRA-Veranstaltung",
-            "NVA-Veranstaltung",
-            "FAZ-Veranstaltung",
-            "FIA-Veranstaltung",
-            "IATA-Veranstaltung"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1863,
-          "length": 7,
-          "replacements": [
-            "Rekurse",
-            "Bedürfe",
-            "Rekorde",
-            "Rekursive",
-            "Gekürte",
-            "Rekurs",
-            "Erzürne",
-            "Rekursen",
-            "Gekurvt",
-            "Rekurses",
-            "Gekurvte",
-            "Reserve",
-            "Umkurve",
-            "Retoure",
-            "Erküre"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1967,
-          "length": 11,
-          "replacements": [
-            "Junkersdorf",
-            "Länderdorf",
-            "Leutersdorf",
-            "Müngersdorf",
-            "Neugersdorf",
-            "Längendorf",
-            "Lenkwerkdorf",
-            "Leobersdorf",
-            "Lenkwerksdorf",
-            "Längsdorf"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1997,
-          "length": 7,
-          "replacements": [
-            "Rekurse",
-            "Bedürfe",
-            "Rekorde",
-            "Rekursive",
-            "Gekürte",
-            "Rekurs",
-            "Erzürne",
-            "Rekursen",
-            "Gekurvt",
-            "Rekurses",
-            "Gekurvte",
-            "Reserve",
-            "Umkurve",
-            "Retoure",
-            "Erküre"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2328,
-          "length": 14,
-          "replacements": [
-            "Junioren klasse",
-            "Seniorenklasse",
-            "Junioberklasse",
-            "Juniehrenklasse",
-            "Juniordensklasse",
-            "Juniortsklasse",
-            "Juniwarenklasse",
-            "Juniohrenklasse",
-            "Juniofenklasse",
-            "Junidreiklasse",
-            "Junifreiklasse",
-            "Juniartenklasse",
-            "Junigrünklasse",
-            "Junikernklasse",
-            "Juniorgelklasse",
-            "Juniarmenklasse",
-            "Junibärenklasse",
-            "Juniopernklasse",
-            "Juniorganklasse",
-            "Juniozeanklasse"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3125,
-          "length": 4,
-          "replacements": [
-            "IRA",
-            "NVA",
-            "FAZ",
-            "FIA",
-            "IATA",
-            "IPA",
-            "JVA",
-            "OVA",
-            "IAU",
-            "ISAF",
-            "EFTA",
-            "MFA",
-            "FAQ",
-            "IMAP",
-            "AA",
-            "BAFA",
-            "EVGA",
-            "HVAC",
-            "IBAN",
-            "IFOR"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3237,
-          "length": 7,
-          "replacements": [
-            "restlos",
-            "Mesuts"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3504,
-          "length": 7,
-          "replacements": [
-            "restlos",
-            "Mesuts"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4892,
-          "length": 7,
-          "replacements": [
-            "Rekurse",
-            "Bedürfe",
-            "Rekursen",
-            "Rekorde",
-            "Rekurses",
-            "Rekursive",
-            "Gekürte",
-            "Rekurs",
-            "Erzürne",
-            "Gekurvt",
-            "Gekurvte",
-            "Reserve",
-            "Retoure",
-            "Umkurve",
-            "Erküre"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5094,
-          "length": 4,
-          "replacements": [
-            "IRA",
-            "NVA",
-            "FAZ",
-            "FIA",
-            "IATA",
-            "IPA",
-            "JVA",
-            "OVA",
-            "IAU",
-            "ISAF",
-            "EFTA",
-            "MFA",
-            "FAQ",
-            "IMAP",
-            "AA",
-            "BAFA",
-            "EVGA",
-            "HVAC",
-            "IBAN",
-            "IFOR"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5877,
-          "length": 4,
-          "replacements": [
-            "IRA",
-            "NVA",
-            "FAZ",
-            "FIA",
-            "IATA",
-            "IPA",
-            "JVA",
-            "OVA",
-            "IAU",
-            "ISAF",
-            "EFTA",
-            "MFA",
-            "FAQ",
-            "IMAP",
-            "AA",
-            "BAFA",
-            "EVGA",
-            "HVAC",
-            "IBAN",
-            "IFOR"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6016,
-          "length": 12,
-          "replacements": [
-            "Junkersdorfs",
-            "Länderdorfs",
-            "Leutersdorfs",
-            "Müngersdorfs",
-            "Neugersdorfs",
-            "Längendorfs",
-            "Lenkwerkdorfs",
-            "Leobersdorfs",
-            "Lenkwerksdorfs",
-            "Längsdorfs"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6064,
-          "length": 7,
-          "replacements": [
-            "Rekurse",
-            "Bedürfe",
-            "Rekursen",
-            "Rekorde",
-            "Rekurses",
-            "Rekursive",
-            "Gekürte",
-            "Rekurs",
-            "Erzürne",
-            "Gekurvt",
-            "Gekurvte",
-            "Reserve",
-            "Retoure",
-            "Umkurve",
-            "Erküre"
-          ]
+          "article_id": "article:61a2a9d645659f4a20064d4c",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "4759b35cd10cdc8b9093139be94fe0b2f750852287ff0a56404c1e97c032a1d7"
+          }
         }
       ]
     },
     {
-      "article_id": "article:514fe2f2164501af7aa07367",
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 190,
-          "length": 12,
-          "replacements": [
-            "Stadthöfen",
-            "Staatenöfen",
-            "Stättenöfen"
-          ]
+          "article_id": "article:edc18aa6fd93197414660e8c",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "1505f424e5f0a222a32bc2ef5ad27f281a009c108341596f3beef03281edea46"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 244,
-          "length": 6,
-          "replacements": [
-            "ORT-BMW",
-            "ORT-Bot",
-            "ORT-Bob",
-            "ORT-Dow",
-            "ORT-Boot"
-          ]
+          "article_id": "article:d7efa2f672b7dce5aa66c5e0",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "3cc53bcd0fe37badf95a95c9a51ee95ca6e371db40c5851b7e6f7c6ea30b7ad2"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 562,
-          "length": 12,
-          "replacements": [
-            "Stadthöfen",
-            "Staatenöfen",
-            "Stättenöfen"
-          ]
+          "article_id": "article:3a06f0d5f386b556d4fae661",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "b1344d539a3c7b82f631dc0154530575b88aa8b4399d90bf7e07faf3840f8376"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 756,
-          "length": 12,
-          "replacements": [
-            "Stadthöfen",
-            "Staatenöfen",
-            "Stättenöfen"
-          ]
+          "article_id": "article:9db03ea6d09cda0cacc7eb40",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "62a819703831ac4e3d8cf2de4a2684c219df4768fea76ed473eb3b10a2369f35"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1814,
-          "length": 6,
-          "replacements": [
-            "ORT-BMW",
-            "ORT-Bot",
-            "ORT-Bob",
-            "ORT-Dow",
-            "ORT-Boot"
-          ]
+          "article_id": "article:ad86db78a4cfa1c231b2b775",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "a6a4440abb8908837847f6c93ff68a65cabf4b0bb3318064f821a1963c5259df"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5574,
-          "length": 11,
-          "replacements": []
+          "article_id": "article:2c64993543467d49c03fe43a",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "574ee7e5523be7b6c14ffabf28a9d6e4ba7620fca2648020a3d23b9afe1bdc7b"
+          }
+        },
+        {
+          "article_id": "article:db9bbc4b420cc800ad8899ba",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "b3060a01eb9e27d9a0c14ce346752f69a335eab9c9a858ce67da04af6dd6ad69"
+          }
         }
       ]
     }
   ],
+  "category_repair_instruction": null,
   "next_submission_same_existing_file": "kmulti_author_drafts/00e815423c4a278d4ae7f310c580969441ed803015c7b2f81f67632dd88181df.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "fact_trace_checker",
+      "findings": [
+        {
+          "article_id": "article:6a237702124fb9275fdecc96",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "074f5a67393fcf414e0eb04b86e1f549016f90ef8948a35ddd6879af90f935f0"
+          }
+        },
+        {
+          "article_id": "article:3a06f0d5f386b556d4fae661",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "b1344d539a3c7b82f631dc0154530575b88aa8b4399d90bf7e07faf3840f8376"
+          }
+        },
+        {
+          "article_id": "article:9db03ea6d09cda0cacc7eb40",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "62a819703831ac4e3d8cf2de4a2684c219df4768fea76ed473eb3b10a2369f35"
+          }
+        },
+        {
+          "article_id": "article:61a2a9d645659f4a20064d4c",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "4759b35cd10cdc8b9093139be94fe0b2f750852287ff0a56404c1e97c032a1d7"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:edc18aa6fd93197414660e8c",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "1505f424e5f0a222a32bc2ef5ad27f281a009c108341596f3beef03281edea46"
+          }
+        },
+        {
+          "article_id": "article:d7efa2f672b7dce5aa66c5e0",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "3cc53bcd0fe37badf95a95c9a51ee95ca6e371db40c5851b7e6f7c6ea30b7ad2"
+          }
+        },
+        {
+          "article_id": "article:3a06f0d5f386b556d4fae661",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "b1344d539a3c7b82f631dc0154530575b88aa8b4399d90bf7e07faf3840f8376"
+          }
+        },
+        {
+          "article_id": "article:9db03ea6d09cda0cacc7eb40",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "62a819703831ac4e3d8cf2de4a2684c219df4768fea76ed473eb3b10a2369f35"
+          }
+        },
+        {
+          "article_id": "article:ad86db78a4cfa1c231b2b775",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "a6a4440abb8908837847f6c93ff68a65cabf4b0bb3318064f821a1963c5259df"
+          }
+        },
+        {
+          "article_id": "article:2c64993543467d49c03fe43a",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "574ee7e5523be7b6c14ffabf28a9d6e4ba7620fca2648020a3d23b9afe1bdc7b"
+          }
+        },
+        {
+          "article_id": "article:db9bbc4b420cc800ad8899ba",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "b3060a01eb9e27d9a0c14ce346752f69a335eab9c9a858ce67da04af6dd6ad69"
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
