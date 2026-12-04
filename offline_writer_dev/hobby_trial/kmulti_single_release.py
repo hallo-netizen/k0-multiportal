@@ -14,7 +14,7 @@ import unicodedata
 from pathlib import Path
 from kmulti_hobby_bridge import (open_package, sha, KMultiBlocked,
     category_content_review_matches, original_link_text_receipt_current)
-from kmulti_portal_entry import original_title_handoff_results
+from kmulti_portal_entry import original_title_handoff_results, original_table_receipt_current
 
 IMPORT_CONTRACT = "PFERDE_ATELIER_WORDPRESS_IMPORT_V1"  # opaque legacy WP transport ID
 CERT_CONTRACT = "KMULTI_SIGNED_QA_RELEASE_CERTIFICATE_V1"
@@ -302,6 +302,10 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
                     receipt['items'][i],wr['html'],
                     'hab_und_bewahr' if is_hab else 'hobby_depot'):
                 deny('ORIGINAL_CATEGORY_CONTENT_REVIEW_MISSING_OR_NOT_BOUND_RETURN_TO_CATEGORY')
+        if 'table.value_required_if_present' in hard and not original_table_receipt_current(qa):
+            # Identity of the already executed original table-owner receipt,
+            # not a new content decision at final release.
+            deny('ORIGINAL_TABLE_CONTENT_RECEIPT_STALE_RETURN_TO_ORIGINAL_QA')
     payload={'source_batch_sha256':batch['batch_sha256'],'rulebook_sha256':sha(book),
        'draft_sha256':sha(draft),'quality_evidence_sha256':sha(evidence),
        'article_count':len(items),'publish_allowed':False,

@@ -429,6 +429,9 @@ jobs:
           load=lambda p:json.loads(Path(p).read_text(encoding='utf-8'))
           package=load(os.environ['CURRENT_UPLOAD'])
           sha=package['k0_intake']['batch_sha256']
+          import sys
+          sys.path.insert(0,'offline_writer_dev/portal_auto')
+          from kmulti_portal_entry import original_table_receipt_current
           # The exact original QA owner can resume with a submitted final
           # evidence receipt. Do not overwrite it with this provisional report.
           # The existing final release validates the full receipt once.
@@ -442,6 +445,7 @@ jobs:
               # Old identity-only approval is not actual category approval.
               # Resume the same QA owner with its original manuscript/research.
               if evidence.get('items') and all(
+                    original_table_receipt_current(item) and
                     any(row.get('rule_id')=='wordpress.semantic_category_binding'
                         and isinstance(row.get('category_content_review'),dict)
                         for row in item.get('rules',{}).get('results',[]))
@@ -813,7 +817,9 @@ jobs:
                             if rule['id'] in technical_evidence else {}),
                          **({'category_content_review':category_proof,
                              'repair_requirement':'Original CATEGORY/WordPress correction, never rewrite article to fit wrong category'}
-                            if rule['id']==category_rule else {})}
+                            if rule['id']==category_rule else {}),
+                         **({'evidence':byoriginal[rule['id']]['evidence']}
+                            if rule['id']=='table.value_required_if_present' else {})}
                        for rule in catalog]
               # Exact original author and language outcomes, not hard-coded
               # count. One owner makes the decision; QA merely binds it.

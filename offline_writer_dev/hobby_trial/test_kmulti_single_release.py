@@ -50,6 +50,10 @@ class IndependentOneFileReleaseTests(unittest.TestCase):
             # Synthetic transport proof only, never persisted or used as real QA.
             link=next(r for r in items[-1]['rules']['results'] if r['rule_id']=='links.bound_pairs_exact')
             link['evidence']={'link_text_rule_revision':LINK_TEXT_RULE_REVISION}
+            from kmulti_portal_entry import TABLE_CONTENT_RULE_REVISION
+            for row in items[-1]['rules']['results']:
+                if row['rule_id']=='table.value_required_if_present':
+                    row['evidence']={'table_content_rule_revision':TABLE_CONTENT_RULE_REVISION}
         return {'contract':'KMULTI_HOBBY_FULL_QA_EVIDENCE_V1','source_batch_sha256':self.original['k0_intake']['batch_sha256'],
             'rulebook_sha256':sha(self.book),'items':items}
 
@@ -235,6 +239,9 @@ class HabOriginalTwoPhaseQualityContractTests(unittest.TestCase):
                           ("NOT_EXECUTED" if rule["id"] in deferred else "PASS")}
                           for rule in catalog]},
                 "authoring_approved":True})
+            from kmulti_portal_entry import TABLE_CONTENT_RULE_REVISION
+            table=next(r for r in items[-1]["rules"]["results"] if r["rule_id"]=="table.value_required_if_present")
+            table["evidence"]={"table_content_rule_revision":TABLE_CONTENT_RULE_REVISION}
             from test_kmulti_five_type_release import simulated_category_content_review
             category=next(r for r in items[-1]["rules"]["results"]
                           if r["rule_id"]=="wordpress.semantic_category_binding")

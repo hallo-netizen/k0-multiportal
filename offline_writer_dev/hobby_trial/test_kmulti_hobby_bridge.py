@@ -1143,20 +1143,21 @@ class OriginalMiniTitleOwnerRegressionTests(unittest.TestCase):
         from kmulti_single_release import release
         self.assertEqual(len(self.qa['items']),7)
         for item in self.qa['items']:
-            self.assertEqual(item['failed_rule_ids'],[])
+            self.assertEqual(set(item['failed_rule_ids']),{'table.presence_policy','table.optional_decision_documented'})
             self.assertEqual(item['actual_checks_executed_here'],104)
             self.assertEqual(item['title_semantic_rechecks_here'],0)
             self.assertEqual(set(item['upstream_title_rule_ids']),k.UPSTREAM_TITLE_RULE_IDS)
             self.assertEqual(len(item['pending_hard_rule_ids']),7)
-            self.assertTrue(item['authoring_approved'])
-        out=release(self.package,self.draft,self.qa,self.book,None,'')
-        self.assertEqual(len(out['articles']),7)
-        self.assertFalse(out['publish_allowed'])
-        for original,result,article in zip(self.package['k0_intake']['items'],
-                                            out['articles'],self.draft['articles']):
-            self.assertTrue(all(result[field]==original[field] for field in k.ORIGINAL_ITEMS))
-            self.assertEqual(result['body'],article['html'])
-        print('REAL_SEVEN_PRE_WORDPRESS_104_QA_PLUS_3_UPSTREAM_TITLE_NO_SECOND_DECISION')
+            self.assertFalse(item['authoring_approved'])
+        # Real historical author/LT/source data remain unchanged. The new
+        # table proof is absent, so a new release must be refused.
+        handoff=k.handoff_existing_hobby_qa_repairs(self.package,self.draft,self.qa,self.catalog)
+        self.assertEqual(handoff['next_original_owner'],'KMULTI_HOBBY_SOURCE_OWNER')
+        with self.assertRaises(k.KMultiBlocked):
+            release(self.package,self.draft,self.qa,self.book,None,'')
+        for original,article in zip(self.package['k0_intake']['items'],self.draft['articles']):
+            self.assertEqual(original,article['original_five_fields'])
+        print('REAL_SEVEN_TITLE_NO_SECOND_DECISION_AND_HISTORICAL_TABLE_PROOF_MISSING')
 
     def test_changed_title_or_keyword_and_missing_proof_still_block(self):
         from kmulti_single_release import release

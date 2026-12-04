@@ -124,4 +124,88 @@ class TestAutoPortal(unittest.TestCase):
       self.assertEqual(len(rules),117)
       self.assertEqual(original_title_handoff_results(rules,receipt,receipt['items'][0]),{})
 
+
+class TestSharedOriginalTableRule(unittest.TestCase):
+    """Actual archived manuscripts, isolated test-only changes, no WP writes."""
+    @classmethod
+    def setUpClass(cls):
+        import hashlib
+        cls.repo=ROOT.parents[1]
+        cls.config=json.loads((cls.repo/'offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json').read_text())['table']
+        def articles(batch):
+            return json.loads((cls.repo/'kmulti_author_drafts'/(batch+'.json')).read_text())['articles']
+        cls.hobby=articles('1cdc0359cf6e414d807657870b328b5cc5e282431e670476db831c8355470e8c')
+        cls.revell=next(a for a in articles('d5a29c664207ad95bf34b978a10d0cc795414db4a896f80b7765db1e6c9acf07') if 'Revell' in a['original_five_fields']['title'])
+        cls.hab=articles('1223e3c7f472ae69745fedf1e31c2ab0f4cbfb734a181b286fbb7c86d9c31cc3')
+        cls.insurance=articles('b3db5169b0dfa16132374e75264e514b6f5e5890762219106797884a13d16a05')[0]
+        cls.malta=cls.hobby[8]
+        cls.review={'status':'PASS','article_id':cls.malta['article_id'],
+            'article_html_sha256':hashlib.sha256(cls.malta['html'].encode()).hexdigest(),
+            'exception_code':'NUANCE_LOSS','candidate_adds_reader_value':False,
+            'candidate':{'headers':['Anlage','3D-Angebot','Gastzugang'],
+                         'rows':[['Außenanlage','',''],['Sporthalle','','']]},
+            'reason':'Die beiden belegten allgemeinen Trainingsanlagen sind keine zwei bestätigten 3D-Angebote. Diese unbestätigten Zugänge bilden keine sinnvolle Vergleichsmatrix.',
+            'article_excerpt':'Ein öffentlich zugänglicher 3D-Bogenparcours ist durch diese Angaben jedoch nicht bestätigt.'}
+    def observed(self,art):
+        import re
+        from kmulti_portal_entry import original_table_value_observations,_table_text
+        tb=re.search(r'<table\b[^>]*>(.*?)</table>',art['html'],re.S|re.I).group(1)
+        headers=[_table_text(x) for x in re.findall(r'<th\b[^>]*>(.*?)</th>',tb,re.S|re.I)]
+        rows=[[_table_text(x) for x in re.findall(r'<td\b[^>]*>(.*?)</td>',r,re.S|re.I)]
+              for r in re.findall(r'<tr\b[^>]*>(.*?)</tr>',tb,re.S|re.I)]
+        return original_table_value_observations(headers,[r for r in rows if r],
+            self.config['minimum_unique_content_token_ratio'])
+    def omission(self,art,review):
+        import re
+        from kmulti_portal_entry import original_table_omission_observations,_table_text
+        return original_table_omission_observations(art,review,self.config,
+            _table_text(art['html']),[_table_text(x) for x in re.findall(
+                r'<(?:ul|ol)\b[^>]*>(.*?)</(?:ul|ol)>',art['html'],re.S|re.I)])
+    def test_twelve_actual_old_omissions_without_content_review_are_not_approval(self):
+        for a in self.hobby:
+            with self.subTest(article=a['article_id']):
+                proof=self.omission(a,None)
+                self.assertFalse(proof['actual_pass'])
+                self.assertEqual(proof['repair_owner'],'KMULTI_HOBBY_SOURCE_OWNER')
+    def test_actual_revell_and_hab_insurance_placeholder_rows_fail(self):
+        self.assertEqual(self.observed(self.revell)['rows_without_information'],[3,4])
+        self.assertFalse(self.observed(self.revell)['actual_pass'])
+        self.assertEqual(self.observed(self.insurance)['rows_without_information'],[4])
+        self.assertFalse(self.observed(self.insurance)['actual_pass'])
+    def test_three_actual_hab_tables_with_concrete_values_remain_valid(self):
+        for a in self.hab:
+            with self.subTest(article=a['article_id']):
+                self.assertTrue(self.observed(a)['actual_pass'])
+    def test_positive_table_for_real_points_article(self):
+        from kmulti_portal_entry import original_table_value_observations
+        self.assertIn('elf, zehn, acht und fünf Punkten',self.hobby[2]['html'])
+        proof=original_table_value_observations(['Trefferzone','Punkte','Bedeutung'],
+              [['Innenring','11','kleinster Ring'],['Innerer Ring','10','größerer Ring'],
+               ['Außenzone','8','Vitalbereich'],['Körper','5','gewerteter Treffer']],
+              self.config['minimum_unique_content_token_ratio'])
+        self.assertTrue(proof['actual_pass'])
+    def test_real_malta_valid_exception_and_five_invalid_mutations(self):
+        self.assertTrue(self.omission(self.malta,self.review)['actual_pass'])
+        for key,value in [('article_html_sha256','0'*64),('candidate_adds_reader_value',True),
+                ('article_excerpt','Eine frei erfundene nicht vorhandene Textstelle.'),
+                ('reason',self.malta['original_table_decision']['rationale']),('candidate',None)]:
+            with self.subTest(key=key):
+                bad=copy.deepcopy(self.review);bad[key]=value
+                self.assertFalse(self.omission(self.malta,bad)['actual_pass'])
+        bad=copy.deepcopy(self.review);bad['candidate_adds_reader_value']=True
+        self.assertEqual(self.omission(self.malta,bad)['repair_owner'],'KMULTI_HOBBY_AUTHOR')
+    def test_candidate_with_4_by_3_dimensions_cannot_use_insufficient_dimensions(self):
+        a=copy.deepcopy(self.malta);a['original_table_decision']['exception_code']='INSUFFICIENT_RELATIONAL_DIMENSIONS'
+        proof=copy.deepcopy(self.review);proof['exception_code']='INSUFFICIENT_RELATIONAL_DIMENSIONS'
+        proof['candidate']={'headers':['Kriterium','Folge','Kontrolle'],
+            'rows':[['Kälte','Entladung','Witterung'],['WLAN','Laufzeit','Verbindung'],
+                    ['Video','Energie','Dauer'],['Bewegung','Laden','Meldungen']]}
+        self.assertIn('CANDIDATE_HAS_MEANINGFUL_DIMENSIONS',self.omission(a,proof)['errors'])
+    def test_final_receipt_only_binds_current_existing_owner_revision(self):
+        from kmulti_portal_entry import original_table_receipt_current,TABLE_CONTENT_RULE_REVISION
+        row={'rules':{'results':[{'rule_id':'table.value_required_if_present','evidence':{}}]}}
+        self.assertFalse(original_table_receipt_current(row))
+        row['rules']['results'][0]['evidence']['table_content_rule_revision']=TABLE_CONTENT_RULE_REVISION
+        self.assertTrue(original_table_receipt_current(row))
+
 if __name__=='__main__':unittest.main()

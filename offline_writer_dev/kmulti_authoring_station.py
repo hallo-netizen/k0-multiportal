@@ -764,15 +764,12 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
     # A non-FAQ article has no FAQ direct-answer requirement. This follows
     # the already selected type, without changing the type or doing new SEO.
     table_cfg=values["table"]
-    compact_data=[normalize_heading(x) for row in cells for x in row]
-    distinct_tokens=set(" ".join(compact_data).split())
-    table_token_ratio=(len(distinct_tokens)/sum(len(x.split()) for x in compact_data)
-                       if compact_data else 0.0)
-    observed_table_value=(
-        len(headings)>=settings["table"]["minimum_columns"] and
-        len(cells)>=settings["table"]["minimum_body_rows"] and
-        table_token_ratio>=table_cfg["minimum_unique_content_token_ratio"] and
-        all(len(row)==len(headings) for row in cells))
+    # Same existing table-value rule as all K-Multi portals; structural limits
+    # remain the responsibility of the existing structure/minimum-rows rules.
+    from portal_auto.kmulti_portal_entry import original_table_value_observations
+    table_value_observations=original_table_value_observations(
+        headings,cells,table_cfg["minimum_unique_content_token_ratio"])
+    observed_table_value=table_value_observations["actual_pass"]
     # One frozen author submission already contains a unique type metadata
     # schema decision, validated by this author's transport entry.
     meta=article.get("type_metadata") or {}
@@ -917,7 +914,7 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
         {"relevant_headings":relevant_headings,"title_tokens":sorted(intent_tokens)})
     add_original("table.value_required_if_present",observed_table_value,
         {"table_rows":len(cells),"table_columns":len(headings),
-         "distinct_word_ratio":table_token_ratio})
+         **table_value_observations})
     table_decision=article.get("table_decision")
     # Comparison tables are always required; an optional table additionally
     # needs the pre-writer's ORIGINAL explicit choice and rationale.

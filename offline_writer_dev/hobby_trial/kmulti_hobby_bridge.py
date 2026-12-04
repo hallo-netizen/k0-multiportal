@@ -22,7 +22,9 @@ import sys
 _entry_dir = Path(__file__).resolve().parents[1] / "portal_auto"
 if str(_entry_dir) not in sys.path:
     sys.path.insert(0, str(_entry_dir))
-from kmulti_portal_entry import UPSTREAM_TITLE_RULE_IDS, original_title_handoff_results
+from kmulti_portal_entry import (UPSTREAM_TITLE_RULE_IDS, original_title_handoff_results,
+    TABLE_CONTENT_RULE_REVISION, original_table_value_observations,
+    original_table_omission_observations)
 
 
 class KMultiBlocked(ValueError):
@@ -312,6 +314,10 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
         rules = (proof.get("rules") or {}).get("results")
         if not isinstance(rules, list):
             fail("HOBBY_REPAIR_ORIGINAL_RULE_OWNER_RESULTS_MISSING")
+        table_owner_result=next((x for x in rules if isinstance(x,dict) and
+            x.get('rule_id')=='table.optional_decision_documented'),{})
+        omission_repair_owner=((table_owner_result.get('evidence') or {}).get(
+            'original_table_omission_observations') or {}).get('repair_owner')
         seen = set()
         for finding in rules:
             if not isinstance(finding, dict):
@@ -326,6 +332,8 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
                 # Wrong category metadata is not an author-text repair.
                 owner = ('original_category_content_owner' if rule_id ==
                          'wordpress.semantic_category_binding' else by_id[rule_id])
+                if rule_id in ('table.presence_policy','table.optional_decision_documented') and omission_repair_owner=='KMULTI_HOBBY_SOURCE_OWNER':
+                    owner='original_table_content_owner'
                 grouped.setdefault(owner, []).append({
                     "article_id": authored["article_id"],
                     "rule_id": rule_id,
@@ -364,7 +372,7 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
                 "Existing editorial reviewer must supply an actual category review. "
                 "If content does not fit, return immutable assignment to CATEGORY/WordPress; "
                 "never change the article to fit the wrong category.")
-        elif any((item.get("research") or {}).get("status") != "PASS"
+        elif 'original_table_content_owner' in grouped or any((item.get("research") or {}).get("status") != "PASS"
                for item in qa_receipt["items"]):
             result["next_original_owner"] = "KMULTI_HOBBY_SOURCE_OWNER"
             result["next_original_owner_receipt"] = (
@@ -1226,14 +1234,38 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         heading_cells=re.findall(r'<th\b[^>]*>(.*?)</th>',html,re.I|re.S)
         data_cells=re.findall(r'<td\b[^>]*>(.*?)</td>',html,re.I|re.S)
         cell_text=lambda x:' '.join(unescape(re.sub(r'<[^>]*>',' ',x)).split())
-        table_decision=article.get('original_table_decision') or {}
-        omitted_correctly=(not table_tags and
-            table_decision.get('decision')=='OMIT_NO_ADDED_VALUE' and
-            table_decision.get('exception_code') in
-                values['table']['omission_exception']['allowed_codes'] and
-            len(str(table_decision.get('rationale',''))) >=
-                values['table']['omission_exception']['rationale_minimum_chars'])
+        # Reuse the already existing editorial owner's specific decision on
+        # table usefulness. A writer's exception code and prose alone are not proof.
+        editorial_table_receipt=(semantic.get('original_editorial_owner_review') or {})
+        table_omission=None
+        if not table_tags:
+            table_omission=original_table_omission_observations(
+                article,editorial_table_receipt.get('table_content_review'),
+                values['table'],body,
+                [cell_text(x) for x in re.findall(
+                    r'<(?:ul|ol)\b[^>]*>(.*?)</(?:ul|ol)>',html,re.I|re.S)])
+        omitted_correctly=bool(table_omission and table_omission['actual_pass'] and
+            editorial_table_receipt.get('status')=='PASS' and
+            editorial_table_receipt.get('article_html_sha256')==html_sha and
+            editorial_table_receipt.get('original_batch_sha256')==batch['batch_sha256'])
+        if table_omission is not None and not omitted_correctly and table_omission['actual_pass']:
+            table_omission['repair_owner']='KMULTI_HOBBY_SOURCE_OWNER'
+            table_omission['actual_pass']=False
+            table_omission['errors'].append('EXISTING_EDITORIAL_OWNER_RECEIPT_UNBOUND')
         table_policy_ok=bool(table_tags) or omitted_correctly
+        table_value_observations=[]
+        for tb in table_bodies:
+            header=[cell_text(x) for x in re.findall(
+                r'<th\b[^>]*>(.*?)</th>',tb,re.I|re.S)]
+            content_rows=[[cell_text(x) for x in re.findall(
+                r'<td\b[^>]*>(.*?)</td>',row,re.I|re.S)]
+                for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>',tb,re.I|re.S)]
+            table_value_observations.append(original_table_value_observations(
+                header,[row for row in content_rows if row],
+                values['table']['minimum_unique_content_token_ratio']))
+        table_value_ok=(not table_tags or (bool(table_value_observations) and
+            len(table_value_observations)==len(table_tags) and
+            all(x['actual_pass'] for x in table_value_observations)))
         table_markup_ok=all(
             any(cls in tag for cls in values['global']['canonical_table_classes'])
             for tag in table_tags)
@@ -1487,13 +1519,9 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                         r'</table>\s*<p\b',html,re.I)),
                     'post_table_summary_after_any_present_table'),
                 'table.value_required_if_present':(
-                    not table_bodies or all(
-                        any(cell_text(c) for c in re.findall(
-                            r'<td\b[^>]*>(.*?)</td>',tb,re.I|re.S))
-                        for tb in table_bodies),
-                    'present_table_has_real_cell_values'),
+                    table_value_ok,'actual_information_in_rows_and_columns'),
                 'table.presence_policy':(table_policy_ok,
-                    'table_present_or_documented_original_faq_exception'),
+                    'table_present_or_original_editorial_candidate_exception'),
                 'table.minimum_rows':(
                     not table_bodies or all(n>=5 for n in rows_in_table),
                     'original_four_content_rows_plus_header_if_present'),
@@ -1600,6 +1628,13 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                             'such as den passenden Themenbereich. Return to the original author; '
                             'retain the verified href and original assignment. The existing editorial '
                             'reviewer assesses thematic fit and natural wording in the same review.')
+                    if rule_id=='table.value_required_if_present':
+                        proof['table_content_rule_revision']=TABLE_CONTENT_RULE_REVISION
+                        proof['actual_table_values']=table_value_observations
+                        proof['repair_requirement']='Replace empty/generic-only rows and columns with concrete reader information from the existing researched material.'
+                    if rule_id=='table.optional_decision_documented' and table_omission is not None:
+                        proof['original_table_omission_observations']=table_omission
+                        proof['repair_requirement']='The existing editorial owner must consider an actual candidate matrix and bind its justified decision to the article. If a matrix helps the reader, the original author must write it.'
                     decide(rule_id,actual_pass,proof)
         # The original seven AFTER-WordPress checks stay unexecuted until
         # that artifact exists. None is waived and no publication is allowed.

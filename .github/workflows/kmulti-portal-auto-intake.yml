@@ -734,6 +734,7 @@ jobs:
                   from hobby_trial.kmulti_hobby_bridge import (
                       handoff_existing_hobby_qa_repairs,run_existing_hobby_quality_owner,
                       original_link_text_receipt_current)
+                  from kmulti_portal_entry import original_table_receipt_current
                   actual_hobby_qa=None
                   owner_receipt=None
                   if qa_file.is_file():
@@ -744,6 +745,7 @@ jobs:
                           submitted.get('language_owner_receipt_sha256')==sha(lt) and
                           len(submitted.get('items') or [])==len(author['articles']) and
                           all(original_link_text_receipt_current(proof) and
+                              original_table_receipt_current(proof) and
                               proof.get('article_id')==art['article_id'] and
                               proof.get('html_sha256')==
                                 hashlib.sha256(art['html'].encode('utf-8')).hexdigest() and

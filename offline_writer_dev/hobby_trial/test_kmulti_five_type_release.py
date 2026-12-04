@@ -104,6 +104,10 @@ def hypothetical_evidence(original,draft,book):
         # Synthetic transport proof only, never a production receipt.
         link=next(r for r in items[-1]["rules"]["results"] if r["rule_id"]=="links.bound_pairs_exact")
         link["evidence"]={"link_text_rule_revision":LINK_TEXT_RULE_REVISION}
+        # TEST ONLY: the final transport must bind the current table receipt.
+        from kmulti_portal_entry import TABLE_CONTENT_RULE_REVISION
+        table=next(r for r in items[-1]["rules"]["results"] if r["rule_id"]=="table.value_required_if_present")
+        table["evidence"]={"table_content_rule_revision":TABLE_CONTENT_RULE_REVISION}
         category=next(r for r in items[-1]["rules"]["results"]
                       if r["rule_id"]=="wordpress.semantic_category_binding")
         category["category_content_review"]=simulated_category_content_review(

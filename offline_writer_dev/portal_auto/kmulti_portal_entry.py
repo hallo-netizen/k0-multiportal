@@ -50,6 +50,117 @@ def original_title_handoff_results(rules, receipt, issuer):
             for r in rules if r['id'] in UPSTREAM_TITLE_RULE_IDS}
 
 
+# Shared rule application, not an additional quality station.
+import hashlib
+import re
+from html import unescape
+
+TABLE_CONTENT_RULE_REVISION = 'ORIGINAL_TABLE_CONTENT_20261204'
+
+
+def _table_text(value):
+    return ' '.join(unescape(re.sub(r'<[^>]+>', ' ', str(value or ''))).split())
+
+
+def original_table_value_observations(headers, rows, minimum_ratio):
+    """Use actual values, not the mere existence of populated HTML cells."""
+    norm = lambda s: _table_text(s).casefold().strip(' .;:–—-')
+    empty = {'', 'k. a.', 'k.a.', 'k. a', 'k.a', 'n/a', 'unbekannt', 'nicht angegeben',
+             'nicht bekannt', 'keine angabe', 'je nach modell', 'variiert'}
+    filler = re.compile(r'(?:(?:angaben|ausführung|packliste|details|bedarf|daten|herstellerangaben|vertrag|unterlagen|informationen)\s+)?(?:prüfen|abgleichen|erfragen|klären|beachten|vergleichen|kontrollieren)\Z')
+    def meaningful(s):
+        x = norm(s)
+        return x not in empty and not filler.fullmatch(x)
+    cells = [[norm(c) for c in row] for row in rows]
+    tokens = [w for row in cells for c in row for w in c.split()]
+    ratio = len(set(tokens)) / len(tokens) if tokens else 0.0
+    missing_rows = [i+1 for i, row in enumerate(rows)
+                    if len(row) < 2 or not meaningful(row[0]) or
+                    not any(meaningful(c) for c in row[1:])]
+    missing_columns = [j+1 for j in range(1, len(headers))
+                       if not any(j < len(row) and meaningful(row[j]) for row in rows)]
+    labels = [r[0] for r in cells if r]
+    duplicate_labels = len(labels) != len(set(labels))
+    passed = bool(headers and rows and len(headers) >= 3 and
+                  all(len(r) == len(headers) for r in rows) and
+                  len({norm(h) for h in headers}) == len(headers) and
+                  all(meaningful(h) for h in headers) and
+                  not missing_rows and not missing_columns and not duplicate_labels and
+                  ratio >= minimum_ratio)
+    return {'table_content_rule_revision': TABLE_CONTENT_RULE_REVISION,
+            'actual_pass': passed, 'rows_without_information': missing_rows,
+            'columns_without_information': missing_columns,
+            'duplicate_row_labels': duplicate_labels,
+            'distinct_word_ratio': ratio}
+
+
+def original_table_omission_observations(article, review, config, body, list_texts):
+    """Bind the original editorial owner's concrete candidate assessment once.
+
+    This is evidence validation, not a second semantic decision. The owner
+    assesses the actual reader benefit using the already researched content.
+    """
+    decision = article.get('original_table_decision') or {}
+    review = review if isinstance(review, dict) else {}
+    cfg = config['omission_exception']
+    code = decision.get('exception_code')
+    candidate = review.get('candidate')
+    candidate = candidate if isinstance(candidate, dict) else {}
+    headers, rows = candidate.get('headers'), candidate.get('rows')
+    candidate_valid = (isinstance(headers, list) and all(isinstance(h, str) and h.strip() for h in headers)
+                       and isinstance(rows, list) and all(isinstance(r, list) and len(r) == len(headers)
+                           and all(isinstance(c, str) for c in r) for r in rows))
+    candidate_value = (original_table_value_observations(headers, rows, config['minimum_unique_content_token_ratio'])
+                       if candidate_valid else {})
+    candidate_limits = config['selection_guidance']['candidate_test']
+    viable = bool(candidate_valid and len(headers) >= candidate_limits['minimum_meaningful_columns']
+                  and len(rows) >= candidate_limits['minimum_meaningful_rows'] and candidate_value.get('actual_pass'))
+    excerpt = _table_text(review.get('article_excerpt'))
+    reason = review.get('reason')
+    errors = []
+    if (decision.get('decision') != 'OMIT_NO_ADDED_VALUE' or code not in cfg['allowed_codes'] or
+        not isinstance(decision.get('rationale'), str) or len(decision['rationale'].strip()) < cfg['rationale_minimum_chars']):
+        errors.append('ORIGINAL_AUTHOR_EXCEPTION_MISSING')
+    if (review.get('status') != 'PASS' or review.get('article_id') != article.get('article_id') or
+        review.get('article_html_sha256') != hashlib.sha256(article['html'].encode('utf-8')).hexdigest() or
+        review.get('exception_code') != code or review.get('candidate_adds_reader_value') is not False):
+        errors.append('EXISTING_EDITORIAL_TABLE_REVIEW_MISSING_OR_UNBOUND')
+    if not candidate_valid:
+        errors.append('CONCRETE_CANDIDATE_MISSING')
+    elif not headers and rows:
+        errors.append('INVALID_CANDIDATE')
+    if viable and code == 'INSUFFICIENT_RELATIONAL_DIMENSIONS':
+        errors.append('CANDIDATE_HAS_MEANINGFUL_DIMENSIONS')
+    if not isinstance(reason, str) or len(reason.strip()) < cfg['rationale_minimum_chars'] or _table_text(reason) == _table_text(decision.get('rationale')):
+        errors.append('CONCRETE_INDEPENDENT_REASON_MISSING')
+    if len(excerpt) < 20 or excerpt not in body:
+        errors.append('ACTUAL_ARTICLE_EVIDENCE_MISSING')
+    if code == 'EXISTING_CHECKLIST_EQUIVALENT' and (not excerpt or not any(excerpt in item for item in list_texts)):
+        errors.append('EQUIVALENT_CHECKLIST_NOT_IDENTIFIED')
+    if code in ('EXISTING_CHECKLIST_EQUIVALENT', 'NUANCE_LOSS') and candidate_valid and (len(headers) < 2 or not rows):
+        errors.append('ACTUAL_RELATION_CANDIDATE_MISSING')
+    repair_owner = None
+    if errors:
+        repair_owner = ('KMULTI_HOBBY_AUTHOR'
+                        if 'ORIGINAL_AUTHOR_EXCEPTION_MISSING' in errors or
+                        review.get('status') == 'FAIL' or
+                        review.get('candidate_adds_reader_value') is True or
+                        'CANDIDATE_HAS_MEANINGFUL_DIMENSIONS' in errors
+                        else 'KMULTI_HOBBY_SOURCE_OWNER')
+    return {'table_content_rule_revision': TABLE_CONTENT_RULE_REVISION,
+            'actual_pass': not errors, 'errors': errors, 'exception_code': code,
+            'repair_owner': repair_owner,
+            'candidate_viable_4_by_3': viable, 'original_editorial_table_review': review}
+
+
+def original_table_receipt_current(proof):
+    """Receipt identity only; no new content evaluation in final transport."""
+    return isinstance(proof, dict) and any(
+        isinstance(row, dict) and row.get('rule_id') == 'table.value_required_if_present' and
+        (row.get('evidence') or {}).get('table_content_rule_revision') == TABLE_CONTENT_RULE_REVISION
+        for row in (proof.get('rules') or {}).get('results', []))
+
+
 class EntryBlocked(ValueError):
     pass
 
