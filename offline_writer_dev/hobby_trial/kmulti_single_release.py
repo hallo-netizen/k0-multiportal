@@ -12,7 +12,9 @@ import json
 import re
 import unicodedata
 from pathlib import Path
-from kmulti_hobby_bridge import open_package, sha, KMultiBlocked, category_content_review_matches
+from kmulti_hobby_bridge import (open_package, sha, KMultiBlocked,
+    category_content_review_matches, UPSTREAM_TITLE_RULE_IDS,
+    original_title_handoff_evidence)
 
 IMPORT_CONTRACT = "PFERDE_ATELIER_WORDPRESS_IMPORT_V1"  # opaque legacy WP transport ID
 CERT_CONTRACT = "KMULTI_SIGNED_QA_RELEASE_CERTIFICATE_V1"
@@ -248,6 +250,19 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
                 bound.get('original_batch_sha256')!=batch['batch_sha256'] or
                 bound.get('original_five_fields')!=orig):
                 deny('ORIGINAL_QA_QUALITY_BINDING_HASH_OR_IDENTITY_INVALID')
+        # Only the three explicitly transferred title-only rules may be N/A
+        # in live Hobby. The original source identity is already validated;
+        # compare its carried receipt, never evaluate title meaning again.
+        upstream_title=set()
+        if is_five:
+            expected=original_title_handoff_evidence(receipt,receipt['items'][i])
+            for result in results:
+                rule_id=result['rule_id']
+                if (rule_id in UPSTREAM_TITLE_RULE_IDS and
+                    result.get('status')=='NOT_APPLICABLE'):
+                    if result.get('evidence')!=expected:
+                        deny('UPSTREAM_TITLE_DECISION_BINDING_INVALID')
+                    upstream_title.add(rule_id)
         # Only HARD is a mandatory owner decision. TARGET and DESCRIPTIVE
         # belong to author guidance and may remain unexecuted or fail their
         # recommendation without blocking a verified WordPress export.
@@ -267,11 +282,11 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
             if (len(rendered)!=5 or len(later)!=7 or
                     not later.issubset(hard)):
                 deny('WORDPRESS_STAGE_RULE_CATALOG_DRIFT')
-            if any(byid[k]!='PASS' for k in hard-later):
+            if any(byid[k]!='PASS' for k in hard-later-upstream_title):
                 deny('HARD_PRE_WORDPRESS_RULE_NOT_PASSED')
             if any(byid[k]!='NOT_EXECUTED' for k in later):
                 deny('POST_WORDPRESS_CHECK_PREMATURELY_DECIDED')
-        elif any(byid[k]!='PASS' for k in hard):
+        elif any(byid[k]!='PASS' for k in hard-upstream_title):
             deny('HARD_RULE_NOT_PASSED')
         if any(v not in ('PASS','FAIL','NOT_EXECUTED','NOT_APPLICABLE')
                for v in byid.values()):

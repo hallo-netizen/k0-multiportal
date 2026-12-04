@@ -17,6 +17,24 @@ BATCH_KEYS = {"contract", "status", "item_count", "publish_allowed", "content_or
 TRIAL_CONTRACT = "KMULTI_HOBBY_INDEPENDENT_TRIAL_V1"
 WRITER_CONTRACT = "KMULTI_HOBBY_AUTHOR_DRAFT_V1"
 ALLOWED_DOMAIN_ENDINGS = ("dsb.de", "dfbv.de", "bssb.de", "bsc-heidelberg.de", "bsv-erlangen.de", "bsc-karlsruhe.de", "tsv-jahn-freising.de")
+# The three title-only decisions belong to MINI TITLE, not the writer QA.
+# Retain the original catalog IDs for traceability; no semantic PASS is fabricated.
+UPSTREAM_TITLE_RULE_IDS = frozenset((
+    "title.colon_forbidden", "title.keyword_required", "type.question_mark_policy"))
+
+
+def original_title_handoff_evidence(receipt, issuer):
+    """Transport identity only, from the already validated original WP order.
+
+    This is not a new title decision or a cryptographic issuer signature.
+    No lexical, grammatical or punctuation rule is evaluated here.
+    """
+    return {"decision_owner": "MINI_TITLE",
+            "authority": "ORIGINAL_WORDPRESS_ORDER_REGISTRY",
+            "semantic_rechecked_here": False,
+            "original_wp_manifest_sha256": receipt["manifest_sha256"],
+            "article_id": issuer["article_id"],
+            "original_five_fields": dict(issuer["metadata_binding"])}
 
 class KMultiBlocked(ValueError):
     pass
@@ -620,96 +638,6 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
             'verified_article_link_count':sum(map(len,by_article))}
 
 
-def _hobby_title_matches_keyword_intent(title, target_keyword, article_type, stop):
-    """Original Hobby check: same reader subject, not exact grammar/wording.
-
-    Original WordPress title/keyword are never changed. A missing topic still fails.
-    """
-    grammar = {'dem', 'den', 'des', 'bei', 'womit', 'worüber', 'wodurch',
-               'wofür', 'welchem', 'welchen', 'welcher', 'welches'}
-    meaningful = {x for x in re.findall(r'\w+', target_keyword.casefold())
-                  if x not in stop and x not in grammar}
-    in_title = set(re.findall(r'\w+', title.casefold()))
-    # English indefinite articles are grammar, not subject terms, after a verb.
-    if re.search(r'\b(?:design|draw|create|choose|select|make)\s+an?\s+\w+', target_keyword.casefold()):
-        meaningful.difference_update({'a', 'an'})
-    if article_type == 'Vergleich' and (in_title & {'vergleichen', 'vergleich'}):
-        meaningful.difference_update({'besser', 'bessere', 'besseren', 'besseres'})
-    # The SAME original title/keyword gate recognises German inflections
-    # and closed compounds, without changing the five frozen WP fields.
-    # A shared substring alone is not enough: other meaningful terms must
-    # still be present in the title, and only whole-word compounds qualify.
-    def matches_title_word(word):
-        if word in in_title:
-            return True
-        # Original TITLE owner: preserve reader intent for an English source
-        # keyword and a regular German noun plural. This is not a keyword
-        # omission: every OTHER meaningful term still has to match. Neither
-        # frozen WordPress metadata nor the 121 original rules are changed.
-        if word == 'helmet' and bool(in_title & {'helm', 'helme', 'helmen'}):
-            return True
-        if word == 'lack' and bool(in_title & {'lacke', 'lacken'}):
-            return True
-        # Original semantic title owner: German inflection and translation.
-        if word in {'leiser', 'leise', 'leisen', 'leises', 'leisem'} and in_title & {'leiser', 'leise', 'leisen', 'leises', 'leisem'}:
-            return True
-        if word == 'kompressor' and 'kompressoren' in in_title:
-            return True
-        if word == 'design' and in_title & {'entwurf', 'entwürfe', 'entwerfen', 'gestalten', 'zeichnen'}:
-            return True
-        if word in {'brush', 'brushes'} and any(t == 'pinsel' or t.endswith('pinsel') for t in in_title):
-            return True
-        # Equivalente Wortformen aus der ursprünglichen Leserfrage.
-        if word in ('selber', 'selbst') and ({'selber', 'selbst'} & in_title):
-            return True
-        # Same modelmaking subject: an explicitly RC model is a physical
-        # Modellbau model, not a keyword string omission. Require BOTH RC
-        # and a genuine model noun. The other keyword terms still must match.
-        if (word == 'modellbau' and
-                bool({'modell', 'modelle', 'modellen'} & in_title)):
-            # Normal German noun forms preserve the WordPress reader subject
-            # "physical models". All OTHER keyword tokens must still match.
-            # E.g. "KM1 Modelle" is the frozen WP title for "km1 modellbau".
-            return True
-        forms = {word}
-        # Only the existing ORIGINAL title/keyword owner evaluates German
-        # plurals and closed compounds; WordPress metadata remains immutable.
-        if len(word) >= 3:
-            forms.add(word + 's')
-        if len(word) >= 4:
-            forms.add(word + 'n')
-        if word.endswith('satz'):
-            forms.update({word[:-4] + 'sätze', word[:-4] + 'sätzen'})
-        for title_word in in_title:
-            if title_word in forms or (
-                    len(word) >= 5 and any(
-                        title_word.endswith(form) for form in forms)):
-                return True
-            # German closed compounds can join directly without -n/-s,
-            # e.g. Airbrushpistolen or Airbrushfarben. The OTHER meaningful
-            # original keyword terms still must match in this one owner.
-            # WordPress froze "Airbrushsets" for the two-word keyword
-            # "airbrush set". Recognize the complete German noun compound,
-            # without changing any original WordPress field or rule value.
-            if (word == 'set' and title_word.endswith('sets')
-                    and len(title_word) >= len('sets') + 5):
-                return True
-            if (len(word) >= 5 and title_word.startswith(word)
-                    and len(title_word) - len(word) >= 4):
-                return True
-            # Standard German linking -n/-s for compound first elements,
-            # or the complete word as a compound's final element.
-            if len(word) >= 5 and (
-                title_word.startswith(word + 'n') or
-                title_word.startswith(word + 's') or
-                title_word.endswith(word)
-            ):
-                return True
-        return False
-    return bool(meaningful) and all(matches_title_word(word) for word in meaningful)
-
-
-
 def category_content_review_matches(review, original, issuer, html, portal_id, identity=None):
     """Check binding of the EXISTING content owner's genuine category judgment.
 
@@ -892,7 +820,12 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         further=section('Weiterführende Informationen')
         concl_text=' '.join(unescape(re.sub(r'<[^>]*>',' ',conclusion)).split())
         further_text=' '.join(unescape(re.sub(r'<[^>]*>',' ',further)).split())
-        checked={}
+        # open_package and the unchanged author metadata guard above have already
+        # bound the original title, keyword, type, category and slot. The title
+        # owner is upstream; do not make a second decision on those values.
+        title_handoff=original_title_handoff_evidence(receipt,issuer)
+        checked={key:('NOT_APPLICABLE',dict(title_handoff))
+                 for key in UPSTREAM_TITLE_RULE_IDS}
         def decide(key,passed,proof):
             if key not in ids or key in checked:
                 fail('HOBBY_ACTUAL_QA_DUPLICATE_OR_FOREIGN_DECISION:'+key)
@@ -970,11 +903,6 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         decide('heading.duplicate_normalized_forbidden',
                len(normalized)==len(set(normalized)),
                {'heading_count':len(headings)})
-        decide('title.colon_forbidden',':' not in original['title'],
-               {'title':original['title']})
-        decide('type.question_mark_policy',
-               original['article_type']!='FAQ' or original['title'].endswith('?'),
-               {'article_type':original['article_type'],'title':original['title']})
         decide('links.visible_exact',link_count_ok,
                {'visible_links':len(links),'required':required_link_count})
         decide('links.relative_internal_only',link_paths_ok,
@@ -1127,12 +1055,6 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                not sentences or duplicates/len(sentences)<=
                values['ppm_parity']['content']['maximum_duplicate_sentence_ratio'],
                {'sentences':len(sentences),'exact_duplicates':duplicates})
-        decide('title.keyword_required',
-               _hobby_title_matches_keyword_intent(original['title'],
-                   original['target_keyword'], original['article_type'], stop),
-               {'original_target_keyword':original['target_keyword'],
-                'original_title':original['title'],
-                'literal_keyword_string_not_required':True})
         decide('table.required_for_comparison',original['article_type']!='Vergleich'
                or bool(re.search(r'<table\b',html,re.I)),
                {'original_type':original['article_type'],
@@ -1678,8 +1600,12 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                                 if key=='wordpress.semantic_category_binding' else {})})
         # The original rule catalog, not a second checker, establishes the
         # pre-/post-WordPress gate. Never mark deferred render checks PASS.
+        # Three upstream title-only rules are explicitly not applicable here;
+        # every remaining pre-WordPress HARD still requires actual PASS.
         pre_passed=(source_pack_certified and
-            all(r['status']=='PASS' for r in statuses if
+            all(r['status']=='PASS' or
+                (r['rule_id'] in UPSTREAM_TITLE_RULE_IDS and
+                 r['status']=='NOT_APPLICABLE') for r in statuses if
                 r['rule_id'] in pre_hard))
         failures=[r for r in statuses if r['status']=='FAIL']
         pending=[r for r in statuses if r['status']=='NOT_EXECUTED'
@@ -1703,7 +1629,9 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                      'article_html_sha256':html_sha,
                      'results':statuses},
             'authoring_approved':pre_passed,
-            'actual_checks_executed_here':len(checked),
+            'actual_checks_executed_here':len(checked)-len(UPSTREAM_TITLE_RULE_IDS),
+            'upstream_title_rule_ids':sorted(UPSTREAM_TITLE_RULE_IDS),
+            'title_semantic_rechecks_here':0,
             'failed_rule_ids':[r['rule_id'] for r in failures],
             'pending_hard_rule_ids':[r['rule_id'] for r in pending]
         })
@@ -1722,7 +1650,11 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                   'ACTUAL_NATIVE_HOBBY_QUALITY_RESULTS_FAIL_CLOSED_REPAIR_PENDING'),
         'items':evidence_items,
         'full_114_hard_pass':False,
+        # Legacy field name retained for the existing intake contract: all
+        # 107 pre-WP obligations settled (104 actual QA + 3 upstream title).
         'all_107_pre_wordpress_hard_pass':batch_preapproved,
+        'upstream_title_decision_owner':'MINI_TITLE',
+        'upstream_title_rule_ids':sorted(UPSTREAM_TITLE_RULE_IDS),
         'seven_original_post_wordpress_hard_deferred':True,
         'real_article_count':len(evidence_items),
         'original_hard_rule_total':114,

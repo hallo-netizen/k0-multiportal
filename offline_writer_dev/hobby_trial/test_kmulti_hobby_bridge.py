@@ -15,27 +15,19 @@ class OriginalIntakeTests(unittest.TestCase):
     def test_real_three_articles(self):
         v=k.prepare(self.p);self.assertEqual(len(v['items']),3);self.assertFalse(v['writer_can_run']);self.assertFalse(v['publish_allowed'])
         self.assertTrue(all(x['own_rulebook']=='HOBBY_FAQ' for x in v['items']))
-    def test_original_title_keyword_accepts_german_plural_and_compound(self):
-        stop={'der','die','das','ein','eine','für','nach'}
-        matcher=k._hobby_title_matches_keyword_intent
-        self.assertTrue(matcher('Modellauto Bausätze für Kinder nach Alter auswählen',
-                                'modellauto bausatz kinder','Beratung',stop))
-        self.assertTrue(matcher('Drohnenbausatz für ein eigenes Bauprojekt auswählen',
-                                'drohne bausatz','Beratung',stop))
-        self.assertTrue(matcher('Modellauto Bausatz für den Eigenbau auswählen',
-                                'modellauto bausatz','Beratung',stop))
-        self.assertFalse(matcher('Drohnenbausatz für ein Bauprojekt auswählen',
-                                 'modellauto bausatz','Beratung',stop))
-        self.assertFalse(matcher('Modellauto Bausätze für Kinder auswählen',
-                                 'modellauto bausatz flugzeug','Beratung',stop))
-        # This is the EXACT original Hobby WordPress decision, not a
-        # new title or category decision. Same model subject, real KM1 word.
-        self.assertTrue(matcher('KM1 Modelle für die Spur 1 auswählen',
-                                'km1 modellbau','Beratung',stop))
-        self.assertFalse(matcher('Andere Modelle für die Spur 1 auswählen',
-                                 'km1 modellbau','Beratung',stop))
-        self.assertFalse(matcher('KM1 Zubehör für Spur 1 auswählen',
-                                 'km1 modellbau','Beratung',stop))
+    def test_original_seven_mini_title_assignments_are_frozen(self):
+        root=Path(__file__).resolve().parents[2]
+        package=json.loads((root/'kmulti_inbox/Hobby-K0-Export-261204-100429.json').read_text())
+        result=k.prepare(package)
+        self.assertEqual([x['original_five_fields'] for x in result['items']],
+                         package['k0_intake']['items'])
+        self.assertEqual(len(result['items']),7)
+        self.assertFalse(hasattr(k,'_hobby_title_matches_keyword_intent'))
+        for field in ('title','target_keyword','article_type','category'):
+            bad=copy.deepcopy(package)
+            bad['k0_intake']['items'][0][field]+=' changed'
+            with self.assertRaises(k.KMultiBlocked):
+                k.prepare(bad)
 
     def test_signed_metadata_immutable(self):
         self.p['k0_intake']['items'][0]['title']='Falscher Titel'
@@ -342,8 +334,10 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertEqual(len(later),7)
             self.assertEqual(set(item['pending_hard_rule_ids']),later)
             self.assertEqual({decisions[i] for i in hard-later}
-                             <= {'PASS','FAIL'},True)
-            self.assertEqual(item['actual_checks_executed_here'],107)
+                             <= {'PASS','FAIL','NOT_APPLICABLE'},True)
+            self.assertEqual({i for i in hard-later if decisions[i]=='NOT_APPLICABLE'},
+                             k.UPSTREAM_TITLE_RULE_IDS)
+            self.assertEqual(item['actual_checks_executed_here'],104)
             # THIS test reads the CURRENT real authors, not 21 Nov fixtures.
             # Required structures and the three previously self-contradictory
             # owner controls must pass; unavailable independent proof must fail.
@@ -422,7 +416,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.package,self.author,self.catalog,self.book,
             self.semantic,self.synthetic_language_test_only)
         self.assertEqual([x['actual_checks_executed_here']
-                          for x in original['items']],[107,107,107])
+                          for x in original['items']],[104,104,104])
         # Fail closed if the frozen original 121/114 authority changes;
         # this is a negative QA guard, not a new checking stage.
         damaged=copy.deepcopy(self.catalog)
@@ -588,7 +582,7 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
         self.assertEqual(actual['real_article_count'],3)
         self.assertEqual(
             [x['actual_checks_executed_here'] for x in actual['items']],
-            [107,107,107])
+            [104,104,104])
         self.assertEqual(
             [len(x['pending_hard_rule_ids']) for x in actual['items']],
             [7,7,7])
@@ -630,7 +624,7 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
                          'KMULTI_HOBBY_SOURCE_OWNER')
         self.assertEqual(routed['next_original_owner_receipt'],name)
         self.assertEqual([x['actual_checks_executed_here']
-                          for x in actual['items']],[107,107,107])
+                          for x in actual['items']],[104,104,104])
         self.assertFalse(actual['all_107_pre_wordpress_hard_pass'])
         portal=Path(__file__).resolve().parents[1]/'portal_auto'
         sys.path.insert(0,str(portal))
@@ -824,7 +818,7 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
             self.assertEqual(rerun['items'][0]['html_sha256'],new_html_sha)
             self.assertEqual(
                 [x['actual_checks_executed_here'] for x in rerun['items']],
-                [107,107,107])
+                [104,104,104])
             self.assertEqual(
                 [len(x['pending_hard_rule_ids']) for x in rerun['items']],
                 [7,7,7])
@@ -1118,5 +1112,70 @@ class OriginalCommonAuthorRealTextRepairTests(unittest.TestCase):
         self.assertIn('"kmulti_author_drafts/${CURRENT_HOBBY_BATCH}.json"',code)
         self.assertIn("'original_author_repair_executed']=True",code)
 
+
+
+class OriginalMiniTitleOwnerRegressionTests(unittest.TestCase):
+    """Use the exact seven real texts and their existing GitHub LT receipt.
+
+    No new source HTTP, no LanguageTool rerun, no synthetic production PASS.
+    The actual native K-Multi quality and final transport functions run here.
+    """
+    @classmethod
+    def setUpClass(cls):
+        import hashlib
+        root=Path(__file__).resolve().parents[2]
+        batch='805b71fc36bd12f1c68fb363213e67e90afb469b281039010b392c80ad8d0ee4'
+        def load(path):
+            return json.loads((root/path).read_text(encoding='utf-8'))
+        cls.package=load('kmulti_inbox/Hobby-K0-Export-261204-100429.json')
+        cls.draft=load('kmulti_author_drafts/'+batch+'.json')
+        cls.semantic=load('kmulti_source_semantic_reviews/'+batch+'.json')
+        cls.book=load('kmulti_approved_rulebooks/'+batch+'.json')
+        cls.catalog=load('offline_rules/shared/RULE_CATALOG.json')
+        path=root/'kmulti_review/HOBBY_7_ORIGINAL_LT68_RUN_47307312981.json'
+        assert hashlib.sha256(path.read_bytes()).hexdigest()=='2d19080f6dd1e577a262a272294159c39fbdaf704829437820bb6c7df6d56ac7'
+        cls.lt=json.loads(path.read_text(encoding='utf-8'))
+        cls.qa=k.run_existing_hobby_quality_owner(
+            cls.package,cls.draft,cls.catalog,cls.book,cls.semantic,cls.lt)
+
+    def test_real_seven_original_articles_no_second_title_decision(self):
+        from kmulti_single_release import release
+        self.assertEqual(len(self.qa['items']),7)
+        for item in self.qa['items']:
+            self.assertEqual(item['failed_rule_ids'],[])
+            self.assertEqual(item['actual_checks_executed_here'],104)
+            self.assertEqual(item['title_semantic_rechecks_here'],0)
+            self.assertEqual(set(item['upstream_title_rule_ids']),k.UPSTREAM_TITLE_RULE_IDS)
+            self.assertEqual(len(item['pending_hard_rule_ids']),7)
+            self.assertTrue(item['authoring_approved'])
+        out=release(self.package,self.draft,self.qa,self.book,None,'')
+        self.assertEqual(len(out['articles']),7)
+        self.assertFalse(out['publish_allowed'])
+        for original,result,article in zip(self.package['k0_intake']['items'],
+                                            out['articles'],self.draft['articles']):
+            self.assertTrue(all(result[field]==original[field] for field in k.ORIGINAL_ITEMS))
+            self.assertEqual(result['body'],article['html'])
+        print('REAL_SEVEN_PRE_WORDPRESS_104_QA_PLUS_3_UPSTREAM_TITLE_NO_SECOND_DECISION')
+
+    def test_changed_title_or_keyword_and_missing_proof_still_block(self):
+        from kmulti_single_release import release
+        for field in ('title','target_keyword','category','article_type'):
+            bad=copy.deepcopy(self.draft)
+            bad['articles'][0]['original_five_fields'][field]+=' changed'
+            with self.assertRaises(k.KMultiBlocked):
+                release(self.package,bad,self.qa,self.book,None,'')
+        for rule_id in ('title.keyword_required','facts.trace_binding',
+                        'lt68.language_zero_unresolved'):
+            bad=copy.deepcopy(self.qa)
+            proof=next(x for x in bad['items'][0]['rules']['results'] if x['rule_id']==rule_id)
+            if rule_id=='title.keyword_required':
+                proof['evidence']['original_wp_manifest_sha256']='wrong'
+            elif rule_id=='facts.trace_binding':
+                proof['status']='NOT_APPLICABLE'
+            else:
+                proof['status']='FAIL'
+            with self.assertRaises(k.KMultiBlocked):
+                release(self.package,self.draft,bad,self.book,None,'')
+        print('NEGATIVE_TAMPER_AND_NON_TITLE_HARD_FAILURES_STILL_BLOCK')
 
 if __name__=='__main__':unittest.main(verbosity=2)
