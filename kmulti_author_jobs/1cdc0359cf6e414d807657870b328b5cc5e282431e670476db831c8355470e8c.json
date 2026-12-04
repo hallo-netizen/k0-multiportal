@@ -2,62 +2,350 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "1cdc0359cf6e414d807657870b328b5cc5e282431e670476db831c8355470e8c",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:73d1c96258ae4cb50bbb9d28",
+    "article:7c6def76c56b30fcedf4d577",
+    "article:9cc623bae70d3c9f3293f113",
+    "article:a516921b4677d86497eb941f",
+    "article:0d75071b3980a203c40e4d1b",
+    "article:0f8358c1adb03730b492b524",
+    "article:db59cacdeb9ee7c687cdc877",
+    "article:b71c1c0c0d3c806d21190e33",
+    "article:112a56292c3894fa1290c223",
+    "article:cc5714de0ef96ec69f7e865a",
+    "article:82e7ad63b77abd02c0df0514",
+    "article:ae633e3955cc3883d4cc35a3"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:73d1c96258ae4cb50bbb9d28",
+      "original_five_fields": {
+        "title": "Wo kann man in Sachsen 3D-Bogenschießen?",
+        "target_keyword": "3d bogenschießen sachsen",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "c7e70681e2cb2a6b4ab34c08c41e9e8bb11fdad69484f215ec42e36c543e826f"
+      },
+      "current_html_sha256": "f685f9717375738d6baff980f0a11ced59c9ebd74902f4e038fa1bb1b50ff71d"
+    },
+    {
+      "article_id": "article:7c6def76c56b30fcedf4d577",
+      "original_five_fields": {
+        "title": "Wo kann man in Leipzig 3D-Bogenschießen?",
+        "target_keyword": "3d-bogenschießen leipzig",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "71e83da0e8d171bf285f7b3b1c8496c77972a44a87a244eeea2c2dcd7a01d1b2"
+      },
+      "current_html_sha256": "dc8571e24a5bf42085136b2c9a112578f8e47f575310feb44a48225e8c29cfdc"
+    },
+    {
+      "article_id": "article:9cc623bae70d3c9f3293f113",
+      "original_five_fields": {
+        "title": "Wie funktioniert die Punktewertung beim 3D-Bogenschießen?",
+        "target_keyword": "3d-bogenschießen punktewertung",
+        "category": "3d-bogenschiessen-regeln-wertung",
+        "article_type": "FAQ",
+        "plan_slot": "33dae4f5e60a920599e3671a2740a3d7f6b1afb2f7b6bafa04f74125cec315dc"
+      },
+      "current_html_sha256": "eb5d31bc74b2d2c174312aa11ab83775b637e9b3abea21be28a63b3fef28defa"
+    },
+    {
+      "article_id": "article:a516921b4677d86497eb941f",
+      "original_five_fields": {
+        "title": "Wie weit schießt ein Bogen mit 20 lbs?",
+        "target_keyword": "Wie weit schießt ein Bogen mit 20 lbs?",
+        "category": "bogenschiessen-faq",
+        "article_type": "FAQ",
+        "plan_slot": "53d01f72de9e08fd23dca728a9ac6c0100541f1a8189454f952be1cf47fbb3d8"
+      },
+      "current_html_sha256": "22aba3ec793e8f983012fd613fc13a6c7e6a8f0be9155acd269300b02a12e70e"
+    },
     {
       "article_id": "article:0d75071b3980a203c40e4d1b",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5750,
-          "length": 10,
-          "replacements": [
-            "Entwertung",
-            "Entwerten",
-            "Endwertunke",
-            "Entwendung",
-            "Endwertenge",
-            "Enthärtung",
-            "Entwerfung",
-            "Endwertunna",
-            "Entwertend",
-            "Endwertunix",
-            "Endwertunze",
-            "Endwertinka",
-            "Entwertungen",
-            "Endwertulk",
-            "Endwertulks",
-            "Endwertungar",
-            "Endwertunken"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Was ist über die Europameisterschaft im 3D-Bogenschießen 2025 bekannt?",
+        "target_keyword": "europameisterschaft 3d bogenschießen 2025",
+        "category": "3d-bogenschiessen-faq",
+        "article_type": "FAQ",
+        "plan_slot": "3bba80089b03dec1651f9d13bf1ef91397e51ae1235ef0b235fb30b923cae220"
+      },
+      "current_html_sha256": "663b75fade3baeea78045496e031bcade734021d65fdbeb7b2e87a1872a3a955"
     },
     {
       "article_id": "article:0f8358c1adb03730b492b524",
+      "original_five_fields": {
+        "title": "Wo kann man rund um Nürnberg 3D-Bogenschießen?",
+        "target_keyword": "3d bogenschießen nürnberg",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "ee3dd61d777ecab60102b9dcbb505b200ce52dd3fc28e3fc7170810e649a6c2d"
+      },
+      "current_html_sha256": "8310351c56b12a7991d330bbea207acea822bbb8a7a148569029849debe30704"
+    },
+    {
+      "article_id": "article:db59cacdeb9ee7c687cdc877",
+      "original_five_fields": {
+        "title": "Welche 3D-Bogenparcours gibt es rund um Pfronten?",
+        "target_keyword": "3d bogenschießen pfronten",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "b6e028162e526a44a6d54ae9ae573efcc13a618decd87727c2760068b5213d8b"
+      },
+      "current_html_sha256": "f12855bf61ead1444017cac9ab34fec1ea4629fa8c883e946e96635edd366db6"
+    },
+    {
+      "article_id": "article:b71c1c0c0d3c806d21190e33",
+      "original_five_fields": {
+        "title": "Wie sieht ein Schießzettel für das 3D-Bogenschießen aus?",
+        "target_keyword": "schießzettel 3d bogenschießen",
+        "category": "3d-bogenschiessen-regeln-wertung",
+        "article_type": "FAQ",
+        "plan_slot": "18e6694ac2579c39f5fd03fa724487330cb8264efa755f51dce6396087306440"
+      },
+      "current_html_sha256": "30ac9c6ea838cc2de7cb87edfe268bf6a568e5254627def641fb3b69a29d2838"
+    },
+    {
+      "article_id": "article:112a56292c3894fa1290c223",
+      "original_five_fields": {
+        "title": "Wo kann man auf Malta 3D-Bogenschießen?",
+        "target_keyword": "malta 3d bogenschießen",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "e3ddd60b72f9f07cc9a030ede03419ee0089b353739a8d2999964898a512afe0"
+      },
+      "current_html_sha256": "7b3e5bd5bc152481ec0ed06b9b8144fb8e00dde1bb42134e9d34a49b824d09f5"
+    },
+    {
+      "article_id": "article:cc5714de0ef96ec69f7e865a",
+      "original_five_fields": {
+        "title": "Wo findet man 3D-Bogenparcours in Berlin und Umgebung?",
+        "target_keyword": "3d bogenschießen berlin",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "e632e8e473eea2612f95849186db3f1cc650d8f8a8c5adc2870482b989b4ea09"
+      },
+      "current_html_sha256": "46faacde644d194264d0d08a96b047e23a98f5ff51273c22f24394786c738bdc"
+    },
+    {
+      "article_id": "article:82e7ad63b77abd02c0df0514",
+      "original_five_fields": {
+        "title": "Welche 3D-Bogenparcours gibt es in Rheinland-Pfalz?",
+        "target_keyword": "3d bogenschießen parcours rheinland pfalz",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "52526f4739b28f1789db7a32f7c7f1d21e78548af010a652555548bd466b933b"
+      },
+      "current_html_sha256": "372353c315227fe7e398e4a4209225bb2a05fd196812b667eb08cd34b25a5264"
+    },
+    {
+      "article_id": "article:ae633e3955cc3883d4cc35a3",
+      "original_five_fields": {
+        "title": "Wo kann man im Raum Augsburg 3D-Bogenschießen?",
+        "target_keyword": "3d-bogenschießen augsburg",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "dbbd155d1abebcde38636373824422cffc6338a961c8682bf94c69254b5b5fb9"
+      },
+      "current_html_sha256": "bec12a9f6453964534f35315b69dd36573b1a7f41eb9f545870e1c095a2ede19"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "DE_REPEATEDWORDS_AUSSERDEM",
-          "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
-          "offset": 751,
-          "length": 8,
-          "replacements": [
-            "zudem",
-            "obendrein",
-            "überdies",
-            "zusätzlich",
-            "ebenso"
-          ]
+          "article_id": "article:73d1c96258ae4cb50bbb9d28",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "f685f9717375738d6baff980f0a11ced59c9ebd74902f4e038fa1bb1b50ff71d"
+          }
+        },
+        {
+          "article_id": "article:7c6def76c56b30fcedf4d577",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "dc8571e24a5bf42085136b2c9a112578f8e47f575310feb44a48225e8c29cfdc"
+          }
+        },
+        {
+          "article_id": "article:a516921b4677d86497eb941f",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "22aba3ec793e8f983012fd613fc13a6c7e6a8f0be9155acd269300b02a12e70e"
+          }
+        },
+        {
+          "article_id": "article:0d75071b3980a203c40e4d1b",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "663b75fade3baeea78045496e031bcade734021d65fdbeb7b2e87a1872a3a955"
+          }
+        },
+        {
+          "article_id": "article:0f8358c1adb03730b492b524",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8310351c56b12a7991d330bbea207acea822bbb8a7a148569029849debe30704"
+          }
+        },
+        {
+          "article_id": "article:112a56292c3894fa1290c223",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "7b3e5bd5bc152481ec0ed06b9b8144fb8e00dde1bb42134e9d34a49b824d09f5"
+          }
+        },
+        {
+          "article_id": "article:cc5714de0ef96ec69f7e865a",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "46faacde644d194264d0d08a96b047e23a98f5ff51273c22f24394786c738bdc"
+          }
+        },
+        {
+          "article_id": "article:cc5714de0ef96ec69f7e865a",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 5,
+            "original_title_subject_overlap": [
+              "berlin"
+            ]
+          }
         }
       ]
     }
   ],
+  "category_repair_instruction": null,
   "next_submission_same_existing_file": "kmulti_author_drafts/1cdc0359cf6e414d807657870b328b5cc5e282431e670476db831c8355470e8c.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:73d1c96258ae4cb50bbb9d28",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "f685f9717375738d6baff980f0a11ced59c9ebd74902f4e038fa1bb1b50ff71d"
+          }
+        },
+        {
+          "article_id": "article:7c6def76c56b30fcedf4d577",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "dc8571e24a5bf42085136b2c9a112578f8e47f575310feb44a48225e8c29cfdc"
+          }
+        },
+        {
+          "article_id": "article:a516921b4677d86497eb941f",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "22aba3ec793e8f983012fd613fc13a6c7e6a8f0be9155acd269300b02a12e70e"
+          }
+        },
+        {
+          "article_id": "article:0d75071b3980a203c40e4d1b",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "663b75fade3baeea78045496e031bcade734021d65fdbeb7b2e87a1872a3a955"
+          }
+        },
+        {
+          "article_id": "article:0f8358c1adb03730b492b524",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8310351c56b12a7991d330bbea207acea822bbb8a7a148569029849debe30704"
+          }
+        },
+        {
+          "article_id": "article:112a56292c3894fa1290c223",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "7b3e5bd5bc152481ec0ed06b9b8144fb8e00dde1bb42134e9d34a49b824d09f5"
+          }
+        },
+        {
+          "article_id": "article:cc5714de0ef96ec69f7e865a",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "46faacde644d194264d0d08a96b047e23a98f5ff51273c22f24394786c738bdc"
+          }
+        },
+        {
+          "article_id": "article:cc5714de0ef96ec69f7e865a",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 5,
+            "original_title_subject_overlap": [
+              "berlin"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
