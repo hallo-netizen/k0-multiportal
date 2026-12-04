@@ -24,6 +24,12 @@ Die erste sichtbare Antwort ist ausschließlich:
 2. ein **echter terminaler Blocker**, der intern nicht lösbar ist.
 
 
+## 04.12.2026 – Portalübergreifend: genau eine Titelentscheidung (MINI)
+
+MINI TITLE entscheidet abschließend über Titel, Keyword-Übereinstimmung, Doppelpunkt und Fragezeichen. Die gemeinsame K-Multi-Eingangsschiene `offline_writer_dev/portal_auto/kmulti_portal_entry.py` ist **die einzige Quelle für die Abgrenzung dieser drei Titel-only-Regeln**. Die existierende Hobby-QA und die gemeinsame finale Ausgabefunktion beziehen die Abgrenzung ausschließlich daraus. K-Multi bewertet die übernommenen Titel niemals nochmals fachlich, sondern bindet die unveränderten fünf WordPress-Auftragsfelder und prüft den neu erstellten Text. Betroffene historische Katalog-IDs erhalten nur einen gebundenen Nicht-anwendbar-Vermerk (kein erfundenes PASS). Alle fünf bestehenden Hab-Regelbücher enthalten diese drei IDs bereits nicht; deshalb keine Änderung an den Hab-Fachregeln oder dem Hab-Workflow erforderlich. Auch zukünftige Portale dürfen nur die gemeinsame Abgrenzung nutzen, keine eigene Titelprüfung einbauen. K0 bleibt unberührt. Keine Änderung der Textregeln, der WordPress-Importdatei oder der MINI-Entscheidungslogik.
+
+Vor Umsetzung: lokale Abgrenzungssimulation mit den sieben Original-Metadatensätzen, drei simulierten Portalzuordnungen und jeweils sechs positiven/negativen Bedingungen: 126/126 erfüllt. Dies ist eine Abgrenzungssimulation, kein vollständiger Artikellauf. Die bestehenden GitHub-Tests prüfen die gemeinsame Regel, alle fünf Hab-Bücher und die unveränderten sieben Originalartikel (echter bereits vorhandener LT-Beleg), einschließlich negativer Manipulationsfälle. Noch nicht angebundene zukünftige Portaladapter müssen den gemeinsamen Vertrag verwenden; deren Live-Ausführung kann heute nicht belegt werden.
+
 ## Verbindliche inhaltliche Kategorieprüfung – 02.12.2026 (Hab und Bewahr UND Hobbydepot)
 
 Die vorhandene HARD-Regel `wordpress.semantic_category_binding` bedeutet fachliche Eignung, nicht nur Identität oder Existenz der Kategorie. Der vorhandene Qualitätsbearbeiter prüft einmalig den tatsächlichen Gegenstand, die Original-Suchabsicht, den fertigen Text und die Bedeutung der zugewiesenen untersten Kategorie im vollständigen originalen Kategoriebaum (auch Elternpfade und engere Produktfamilien). Eine echte passende Fachkategorie hat Vorrang; Magazin ist kein Auffangbecken. Bloße gleiche Wörter, eine korrekte ID, ein passender Link oder ein passender Artikeltyp sind KEIN fachliches PASS.

@@ -2,7 +2,8 @@ import copy
 import json
 import unittest
 from pathlib import Path
-from kmulti_portal_entry import verify_source,load_registry,stable_sha,EntryBlocked,build_worker_handoff
+from kmulti_portal_entry import (verify_source,load_registry,stable_sha,EntryBlocked,build_worker_handoff,
+    UPSTREAM_TITLE_RULE_IDS,original_title_handoff_results)
 ROOT=Path(__file__).parent
 BASE=json.loads((ROOT/'fixtures/original_wordpress_hobby_3.json').read_text())
 REG=load_registry(ROOT/'KMULTI_PORTAL_REGISTRY.json')
@@ -87,5 +88,40 @@ class TestAutoPortal(unittest.TestCase):
     self.assertIn('NOT_ISSUER_SIGNATURE',verify_source(BASE,REG)['source_authentication_note'])
   def test_one_result_same_file_idempotent(self):
     self.assertEqual(verify_source(BASE,REG),verify_source(copy.deepcopy(BASE),REG))
+
+  def test_shared_title_scope_does_not_depend_on_portal_or_article_type(self):
+    # Real original metadata through existing verified ingress; use a test-only
+    # prospective catalog to prove the same scope applies to any registered or
+    # future portal. No content/LanguageTool/source approval asserted.
+    catalog=[{'id':i} for i in sorted(UPSTREAM_TITLE_RULE_IDS)]+[
+        {'id':'facts.trace_binding'},{'id':'lt68.language_zero_unresolved'}]
+    for host in ('www.hobby-depot.de','www.hab-und-bewahr.de','pferde-atelier.de'):
+      p=copy.deepcopy(BASE)
+      p['word_press_order_receipt']['site_host']=host
+      resign(p)
+      verify_source(p,REG)
+      receipt=p['word_press_order_receipt']
+      for issuer in receipt['items']:
+        scope=original_title_handoff_results(catalog,receipt,issuer)
+        self.assertEqual(set(scope),UPSTREAM_TITLE_RULE_IDS)
+        self.assertTrue(all(v[0]=='NOT_APPLICABLE' and
+            v[1]['decision_owner']=='MINI_TITLE' and
+            v[1]['semantic_rechecked_here'] is False for v in scope.values()))
+        self.assertEqual(original_title_handoff_results(catalog[-2:],receipt,issuer),{})
+        changed=copy.deepcopy(issuer);changed['metadata_binding']['title']+=' changed'
+        self.assertNotEqual(scope,original_title_handoff_results(catalog,receipt,changed))
+        changed=copy.deepcopy(receipt);changed['manifest_sha256']='bad'
+        self.assertNotEqual(scope,original_title_handoff_results(catalog,changed,issuer))
+
+  def test_all_five_real_hab_catalogs_already_omit_mini_title_rules(self):
+    directory=ROOT.parents[1]/'offline_rules'/'portal_bindings'/'hab_und_bewahr'/'rulebooks'
+    books=sorted(directory.glob('*.json'))
+    self.assertEqual(len(books),5)
+    receipt=BASE['word_press_order_receipt']
+    for path in books:
+      rules=json.loads(path.read_text(encoding='utf-8'))[
+          'grundregeln_original_unveraendert']['regelkatalog_vollkopie']['rules']
+      self.assertEqual(len(rules),117)
+      self.assertEqual(original_title_handoff_results(rules,receipt,receipt['items'][0]),{})
 
 if __name__=='__main__':unittest.main()

@@ -21,6 +21,35 @@ ARTICLE_ID = re.compile(r'article:[0-9a-f]{24}\Z')
 HOBBY_RULEBOOK_DIRECTORY = 'offline_rules/portal_bindings/hobby_depot/regelbuecher'
 HOBBY_SHARED_RULES_PATH = HOBBY_RULEBOOK_DIRECTORY + '/05_GEMEINSAME_REGELN.json'
 
+# ALL K-Multi portals: MINI TITLE alone owns the original title decisions.
+# Retain the original catalog IDs for traceability; no semantic PASS is fabricated.
+UPSTREAM_TITLE_RULE_IDS = frozenset((
+    "title.colon_forbidden", "title.keyword_required", "type.question_mark_policy"))
+
+
+def original_title_handoff_evidence(receipt, issuer):
+    """Transport identity only, from the already validated original WP order.
+
+    This is not a new title decision or a cryptographic issuer signature.
+    No lexical, grammatical or punctuation rule is evaluated here.
+    """
+    return {"decision_owner": "MINI_TITLE",
+            "authority": "ORIGINAL_WORDPRESS_ORDER_REGISTRY",
+            "semantic_rechecked_here": False,
+            "original_wp_manifest_sha256": receipt["manifest_sha256"],
+            "article_id": issuer["article_id"],
+            "original_five_fields": dict(issuer["metadata_binding"])}
+
+def original_title_handoff_results(rules, receipt, issuer):
+    """Single portal-neutral scope policy, applied only to already bound WP orders.
+
+    No rule for article content is excluded. Historical catalogs which do not
+    include these title-only obligations receive no extra rule or result.
+    """
+    return {r['id']: ('NOT_APPLICABLE', original_title_handoff_evidence(receipt, issuer))
+            for r in rules if r['id'] in UPSTREAM_TITLE_RULE_IDS}
+
+
 class EntryBlocked(ValueError):
     pass
 

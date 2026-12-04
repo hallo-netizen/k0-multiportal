@@ -17,24 +17,13 @@ BATCH_KEYS = {"contract", "status", "item_count", "publish_allowed", "content_or
 TRIAL_CONTRACT = "KMULTI_HOBBY_INDEPENDENT_TRIAL_V1"
 WRITER_CONTRACT = "KMULTI_HOBBY_AUTHOR_DRAFT_V1"
 ALLOWED_DOMAIN_ENDINGS = ("dsb.de", "dfbv.de", "bssb.de", "bsc-heidelberg.de", "bsv-erlangen.de", "bsc-karlsruhe.de", "tsv-jahn-freising.de")
-# The three title-only decisions belong to MINI TITLE, not the writer QA.
-# Retain the original catalog IDs for traceability; no semantic PASS is fabricated.
-UPSTREAM_TITLE_RULE_IDS = frozenset((
-    "title.colon_forbidden", "title.keyword_required", "type.question_mark_policy"))
+# Shared K-Multi entry is the single authority for title scope.
+import sys
+_entry_dir = Path(__file__).resolve().parents[1] / "portal_auto"
+if str(_entry_dir) not in sys.path:
+    sys.path.insert(0, str(_entry_dir))
+from kmulti_portal_entry import UPSTREAM_TITLE_RULE_IDS, original_title_handoff_results
 
-
-def original_title_handoff_evidence(receipt, issuer):
-    """Transport identity only, from the already validated original WP order.
-
-    This is not a new title decision or a cryptographic issuer signature.
-    No lexical, grammatical or punctuation rule is evaluated here.
-    """
-    return {"decision_owner": "MINI_TITLE",
-            "authority": "ORIGINAL_WORDPRESS_ORDER_REGISTRY",
-            "semantic_rechecked_here": False,
-            "original_wp_manifest_sha256": receipt["manifest_sha256"],
-            "article_id": issuer["article_id"],
-            "original_five_fields": dict(issuer["metadata_binding"])}
 
 class KMultiBlocked(ValueError):
     pass
@@ -823,9 +812,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         # open_package and the unchanged author metadata guard above have already
         # bound the original title, keyword, type, category and slot. The title
         # owner is upstream; do not make a second decision on those values.
-        title_handoff=original_title_handoff_evidence(receipt,issuer)
-        checked={key:('NOT_APPLICABLE',dict(title_handoff))
-                 for key in UPSTREAM_TITLE_RULE_IDS}
+        checked=original_title_handoff_results(rows,receipt,issuer)
+        upstream_title_ids=set(checked)
         def decide(key,passed,proof):
             if key not in ids or key in checked:
                 fail('HOBBY_ACTUAL_QA_DUPLICATE_OR_FOREIGN_DECISION:'+key)
@@ -1604,7 +1592,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
         # every remaining pre-WordPress HARD still requires actual PASS.
         pre_passed=(source_pack_certified and
             all(r['status']=='PASS' or
-                (r['rule_id'] in UPSTREAM_TITLE_RULE_IDS and
+                (r['rule_id'] in upstream_title_ids and
                  r['status']=='NOT_APPLICABLE') for r in statuses if
                 r['rule_id'] in pre_hard))
         failures=[r for r in statuses if r['status']=='FAIL']
@@ -1629,8 +1617,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                      'article_html_sha256':html_sha,
                      'results':statuses},
             'authoring_approved':pre_passed,
-            'actual_checks_executed_here':len(checked)-len(UPSTREAM_TITLE_RULE_IDS),
-            'upstream_title_rule_ids':sorted(UPSTREAM_TITLE_RULE_IDS),
+            'actual_checks_executed_here':len(checked)-len(upstream_title_ids),
+            'upstream_title_rule_ids':sorted(upstream_title_ids),
             'title_semantic_rechecks_here':0,
             'failed_rule_ids':[r['rule_id'] for r in failures],
             'pending_hard_rule_ids':[r['rule_id'] for r in pending]
