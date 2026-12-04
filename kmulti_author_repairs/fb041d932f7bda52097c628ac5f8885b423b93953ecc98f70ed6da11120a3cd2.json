@@ -2,10 +2,189 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2",
-  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
-  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
-  "reason": "ORIGINAL_RESEARCH_OWNER_REPAIR_REQUIRED:SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS:SOURCE_OWNER_REVIEW_REQUIRED",
-  "next_submission_same_existing_file": "kmulti_research_requests/fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2.json",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
+    {
+      "article_id": "article:04581b11c76899ebdde44419",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2405,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "DE_COMPOUNDS",
+          "message": "Dieses Wort wird mit Bindestrich geschrieben.",
+          "offset": 2420,
+          "length": 11,
+          "replacements": [
+            "Monte-Carlo"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2770,
+          "length": 6,
+          "replacements": [
+            "Kramer",
+            "Grauem",
+            "Krems",
+            "Creme",
+            "Kreml",
+            "Gram",
+            "Krämer",
+            "Crem",
+            "Kram",
+            "Cremt",
+            "Kramen",
+            "Garem",
+            "Krams",
+            "Gräme",
+            "Kredo",
+            "Grämen",
+            "Kreme",
+            "Grämt",
+            "Krewo",
+            "Krame"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3728,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3739,
+          "length": 13,
+          "replacements": [
+            "anmontierte",
+            "endmontierte",
+            "halbmontierte",
+            "hart-montierte"
+          ]
+        },
+        {
+          "rule_id": "ICH_GLAUBE_FUER_EUCH",
+          "message": "Hier scheint ein Komma zu fehlen.",
+          "offset": 6259,
+          "length": 4,
+          "replacements": [
+            ", für"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:276f2a2608937e276f01f3ae",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3085,
+          "length": 14,
+          "replacements": [
+            "Klarsicht teile"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:6e60b34e0341d3c5bdc54403",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1006,
+          "length": 6,
+          "replacements": [
+            "Kramer",
+            "Grauem",
+            "Krems",
+            "Creme",
+            "Kreml",
+            "Gram",
+            "Krämer",
+            "Crem",
+            "Kram",
+            "Cremt",
+            "Kramen",
+            "Garem",
+            "Krams",
+            "Gräme",
+            "Kredo",
+            "Grämen",
+            "Kreme",
+            "Grämt",
+            "Krewo",
+            "Krame"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1352,
+          "length": 4,
+          "replacements": [
+            "März",
+            "Warze",
+            "Wärs",
+            "Warst",
+            "Harz",
+            "War",
+            "Wärst",
+            "Mars",
+            "Was",
+            "Lars",
+            "Walz",
+            "Wäre",
+            "Wärme",
+            "Wals",
+            "Waren",
+            "Warf",
+            "Wams",
+            "Warna",
+            "Bars",
+            "Wurst",
+            "Warb",
+            "Darß",
+            "Karst",
+            "Warm",
+            "Warum",
+            "Sars",
+            "Waise",
+            "Varus",
+            "Wären",
+            "Ward"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:00d46f88e1a219ed97e4ad10",
+      "findings": [
+        {
+          "rule_id": "SENT_START_PLU_SIN",
+          "message": "Bitte prüfen Sie, ob hier die Pluralform des Verbs benutzt werden muss.",
+          "offset": 562,
+          "length": 4,
+          "replacements": [
+            "losen"
+          ]
+        }
+      ]
+    }
+  ],
+  "next_submission_same_existing_file": "kmulti_author_drafts/fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
   "publish_allowed": false

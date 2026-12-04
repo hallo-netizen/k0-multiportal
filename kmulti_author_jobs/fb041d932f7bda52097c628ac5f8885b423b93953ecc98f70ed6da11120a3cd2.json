@@ -1,100 +1,191 @@
 {
-  "contract": "KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1",
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2",
-  "status": "WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_wordpress_identity": "CURRENT_VERIFIED_BATCH",
-  "item_count": 6,
-  "items": [
-    {
-      "article_id": "article:90b182b81d222bac2ff56f91",
-      "original_five_fields": {
-        "title": "Faller Modellbau in H0 - Gebäude und Zubehör auswählen",
-        "target_keyword": "faller modellbau h0",
-        "category": "modellbahn-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "154123214d5a318a47dc8b0201501b9c2995e7af98fcbf4404e02906599cad2b"
-      },
-      "search_intent_from_original_wordpress": "Welche Faller-Modellbauprodukte in H0 passen zu einer Modellbahnanlage, insbesondere Gebäude, Ausstattungsdetails und Zubehör, und worauf kommt es bei Maßstab, Platzbedarf und Montage an? Markenspezifische H0-Auswahl statt allgemeiner Modellbahnberatung.",
-      "existing_research_order": "kmulti_research_orders/fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:04581b11c76899ebdde44419",
-      "original_five_fields": {
-        "title": "Modellautos im Maßstab 1 zu 18 für die Sammlung auswählen",
-        "target_keyword": "modellautos 1:18",
-        "category": "modellautos-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "08c2df5ac22af4fd754345677cfb6f7fd000b73bfda2f258860ffb6059e03578"
-      },
-      "search_intent_from_original_wordpress": "Welche Modellautos im Maßstab 1 zu 18 passen zur Sammlung, insbesondere nach Vorbild, Modellqualität, Ausführung und Platzbedarf? Der vorhandene Beitrag zu 1 zu 24 betrifft einen anderen ausdrücklich bezeichneten Maßstab.",
-      "existing_research_order": "kmulti_research_orders/fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2405,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "DE_COMPOUNDS",
+          "message": "Dieses Wort wird mit Bindestrich geschrieben.",
+          "offset": 2420,
+          "length": 11,
+          "replacements": [
+            "Monte-Carlo"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2770,
+          "length": 6,
+          "replacements": [
+            "Kramer",
+            "Grauem",
+            "Krems",
+            "Creme",
+            "Kreml",
+            "Gram",
+            "Krämer",
+            "Crem",
+            "Kram",
+            "Cremt",
+            "Kramen",
+            "Garem",
+            "Krams",
+            "Gräme",
+            "Kredo",
+            "Grämen",
+            "Kreme",
+            "Grämt",
+            "Krewo",
+            "Krame"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3728,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3739,
+          "length": 13,
+          "replacements": [
+            "anmontierte",
+            "endmontierte",
+            "halbmontierte",
+            "hart-montierte"
+          ]
+        },
+        {
+          "rule_id": "ICH_GLAUBE_FUER_EUCH",
+          "message": "Hier scheint ein Komma zu fehlen.",
+          "offset": 6259,
+          "length": 4,
+          "replacements": [
+            ", für"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:276f2a2608937e276f01f3ae",
-      "original_five_fields": {
-        "title": "Flugzeuge im Modellbau - passende Bausätze auswählen",
-        "target_keyword": "modellbau flugzeuge",
-        "category": "flugzeugmodellbau-bausaetze-und-planung",
-        "article_type": "Beratung",
-        "plan_slot": "30d19fb9149463e62ecee264491cb2b490f433e0600c3bf0e78952127e8238aa"
-      },
-      "search_intent_from_original_wordpress": "Welche Flugzeugmodelle und Bausätze eignen sich für den klassischen Flugzeugmodellbau, abhängig von Vorbild, Maßstab, Material, Bauaufwand und Erfahrung? Auswahl von Flugzeugbausätzen, nicht RC-Motoren oder Fernsteuerung.",
-      "existing_research_order": "kmulti_research_orders/fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:d54ce03a606d35b6344d0efc",
-      "original_five_fields": {
-        "title": "Automodellbau im Maßstab 1 zu 16 planen",
-        "target_keyword": "automodellbau 1 16",
-        "category": "automodellbau-einstieg-und-massstab",
-        "article_type": "Beratung",
-        "plan_slot": "56c54b31a211db87fae405024203c186521126f2f6a33ca50116c3afab492db1"
-      },
-      "search_intent_from_original_wordpress": "Was ist bei einem Automodellbauprojekt im Maßstab 1 zu 16 hinsichtlich Platzbedarf, Bausatzwahl, Bauaufwand und Ausstattung zu berücksichtigen? Maßstabsspezifische Planung getrennt von vorhandenen Beiträgen zu 1 zu 43 und 1 zu 12.",
-      "existing_research_order": "kmulti_research_orders/fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3085,
+          "length": 14,
+          "replacements": [
+            "Klarsicht teile"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:6e60b34e0341d3c5bdc54403",
-      "original_five_fields": {
-        "title": "JP Performance Modellauto für die Sammlung auswählen",
-        "target_keyword": "jp performance modellauto",
-        "category": "modellautos-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "6c39af69e4650cb04477ed70199a9b30cf79a583e4e615f359a39610de27cebf"
-      },
-      "search_intent_from_original_wordpress": "Worauf achten Sammler bei der Auswahl eines JP Performance Modellautos, insbesondere bei Vorbild, Maßstab, Ausführung und Modellqualität? Eigenständige markenbezogene Sammlerberatung ohne unbelegte Aussagen über aktuelle Verfügbarkeit.",
-      "existing_research_order": "kmulti_research_orders/fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1006,
+          "length": 6,
+          "replacements": [
+            "Kramer",
+            "Grauem",
+            "Krems",
+            "Creme",
+            "Kreml",
+            "Gram",
+            "Krämer",
+            "Crem",
+            "Kram",
+            "Cremt",
+            "Kramen",
+            "Garem",
+            "Krams",
+            "Gräme",
+            "Kredo",
+            "Grämen",
+            "Kreme",
+            "Grämt",
+            "Krewo",
+            "Krame"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1352,
+          "length": 4,
+          "replacements": [
+            "März",
+            "Warze",
+            "Wärs",
+            "Warst",
+            "Harz",
+            "War",
+            "Wärst",
+            "Mars",
+            "Was",
+            "Lars",
+            "Walz",
+            "Wäre",
+            "Wärme",
+            "Wals",
+            "Waren",
+            "Warf",
+            "Wams",
+            "Warna",
+            "Bars",
+            "Wurst",
+            "Warb",
+            "Darß",
+            "Karst",
+            "Warm",
+            "Warum",
+            "Sars",
+            "Waise",
+            "Varus",
+            "Wären",
+            "Ward"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:00d46f88e1a219ed97e4ad10",
-      "original_five_fields": {
-        "title": "Ein Diorama im Modellbau planen und gestalten",
-        "target_keyword": "diorama modellbau",
-        "category": "dioramenbau-planung-und-komposition",
-        "article_type": "Anleitung",
-        "plan_slot": "092e22be386ea76442a3d48e28a89f2bfcf0dd52d3c640293be7edde9b2182f3"
-      },
-      "search_intent_from_original_wordpress": "Wie plant und gestaltet man ein Diorama im Modellbau, von der Wahl des Themas und Maßstabs über die Anordnung der Modelle bis zum Untergrund und den Details? Praktische Schrittfolge für den Dioramenbau statt eines allgemeinen Modellbau-Einstiegs.",
-      "existing_research_order": "kmulti_research_orders/fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "SENT_START_PLU_SIN",
+          "message": "Bitte prüfen Sie, ob hier die Pluralform des Verbs benutzt werden muss.",
+          "offset": 562,
+          "length": 4,
+          "replacements": [
+            "losen"
+          ]
+        }
+      ]
     }
   ],
-  "source_owner_must_verify_original_facts": true,
-  "writer_must_return_to_existing_inbox": "kmulti_author_drafts/fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2.json",
+  "next_submission_same_existing_file": "kmulti_author_drafts/fb041d932f7bda52097c628ac5f8885b423b93953ecc98f70ed6da11120a3cd2.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
-  "writer_allowed_before_source_review": false,
   "publish_allowed": false
 }
