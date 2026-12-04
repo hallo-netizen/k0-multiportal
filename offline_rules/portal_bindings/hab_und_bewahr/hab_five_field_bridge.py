@@ -71,7 +71,14 @@ def bind_hab_batch(batch, *, root=None, include_rulebooks=False, verified_curren
                     or linked.get("position") != position
                     or linked.get("original_five_fields") != row
                     or linked.get("portal_id") != "hab_und_bewahr"
-                    or linked.get("article_type_id") not in TYPE_MAP.values()):
+                    or linked.get("article_type_id") not in (*TYPE_MAP.values(), "HAB_PRODUKTVERGLEICH")):
+                raise BindingBlocked("CURRENT_WORDPRESS_ORIGINAL_ROW_MISMATCH:" + str(position))
+            # The original intake alone assigns the new type. Bind only its
+            # already accepted pointer; do not choose a product or check facts.
+            if ((row.get("article_type") == "Produktvergleich") !=
+                    (linked.get("article_type_id") == "HAB_PRODUKTVERGLEICH")
+                    or (linked.get("article_type_id") == "HAB_PRODUKTVERGLEICH"
+                        and not linked.get("product_package"))):
                 raise BindingBlocked("CURRENT_WORDPRESS_ORIGINAL_ROW_MISMATCH:" + str(position))
         categories = {row["category"] for row in items}
         historical_categories_only = False
@@ -101,7 +108,8 @@ def bind_hab_batch(batch, *, root=None, include_rulebooks=False, verified_curren
         if item["category"] not in categories:
             raise BindingBlocked("CATEGORY_NOT_IN_HAB_OFFLINE_REGISTRY:" + str(i))
         input_type = item["article_type"]
-        if input_type not in TYPE_MAP:
+        if input_type not in TYPE_MAP and not (verified_current_route is not None
+                                                and input_type == "Produktvergleich"):
             raise BindingBlocked("SOURCE_ARTICLE_TYPE_UNSUPPORTED:" + input_type)
         # CURRENT route: the original K-Multi entrance has decided exactly once.
         # Only reuse its type ID; do not make or repeat a later editorial decision.

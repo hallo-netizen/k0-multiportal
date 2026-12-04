@@ -130,6 +130,7 @@ def _hab_final_rulebook_binding(package: dict, bundle: dict):
     identifiers={x["article_type_id"] for x in route["items"]}
     files={"HAB_FAQ":"10_FAQ.json","HAB_RATGEBER":"20_RATGEBER_WISSEN.json",
            "HAB_VERGLEICH":"30_VERGLEICH.json",
+           "HAB_PRODUKTVERGLEICH":"60_PRODUKTVERGLEICH.json",
            "HAB_ANLEITUNG":"40_ANLEITUNG_CHECKLISTE.json",
            "HAB_BERICHT":"50_BERICHT_PRAXISFALL.json"}
     if not isinstance(books,dict) or set(books)!=identifiers:

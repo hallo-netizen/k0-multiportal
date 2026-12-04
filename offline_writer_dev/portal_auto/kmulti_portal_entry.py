@@ -120,6 +120,12 @@ def verify_source(package, registry):
             'existing_search_intent':r.get('search_intent'),
             'rulebook_application':'AFTER_SHARED_RESEARCH_ONLY',
             'writer_allowed':False, 'publish_allowed':False})
+        if kind=='HAB_PRODUKTVERGLEICH':
+            require(isinstance(r.get('product_package'),str) and 0<len(r['product_package'].encode('utf-8'))<=131072,
+                    'ORIGINAL_PRODUCT_PACKAGE_MISSING_OR_TOO_LARGE')
+            articles[-1]['product_package']=r['product_package']
+        elif 'product_package' in r:
+            raise EntryBlocked('ORIGINAL_PRODUCT_PACKAGE_WRONG_TYPE')
     return {'contract':'KMULTI_AUTO_PORTAL_INTAKE_V1',
             'status':'VALIDATED_WAITING_SHARED_RESEARCH',
             'original_envelope_contract':package['contract'],
@@ -165,6 +171,7 @@ def _handoff_worker(item):
               'research_worker': 'SHARED_FACTS_OWNER',
               'rulebook_load_allowed': False,
               'writer_allowed': False}
+    if item['article_type_id']=='HAB_PRODUKTVERGLEICH':worker['product_package']=item['product_package']
     if item['portal_id'] == 'hobby_depot':
         kind = item['article_type_id']
         require(isinstance(kind, str) and
