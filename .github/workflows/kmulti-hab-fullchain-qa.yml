@@ -1,46 +1,320 @@
-name: Bounded manufacturer identity source test (isolated branch)
+name: K-Multi Hab original full-chain QA and source audit
 on:
   push:
-    branches: [test/hab-produktvergleich-anschluss-20261204]
-    paths: ['.github/workflows/kmulti-hab-fullchain-qa.yml']
+    branches: [k0-offline-rule-bindings-20261027]
+    paths:
+      - '.github/workflows/kmulti-hab-fullchain-qa.yml'
+      - 'offline_writer_dev/**'
+      - 'offline_rules/**'
+      - 'kmulti_inbox/20261121-hab-3-current-original-upload-1940.json'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  official-shop-source-test:
+  inspect-and-test-existing-original:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 13
     steps:
-      - name: Read four public manufacturer documents without credentials
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Original current K-Multi tests
         shell: bash
         run: |
+          set -euo pipefail
+          python -m compileall -q offline_writer_dev offline_rules
+          cd offline_writer_dev
+          python -m unittest -v test_kmulti_authoring_station.py test_kmulti_existing_research_handoff.py test_kmulti_shared_research_evidence.py test_kmulti_hab_authored_drafts.py test_kmulti_hab_repair_loop.py
+          cd portal_auto
+          python -m unittest -v test_kmulti_portal_entry.py test_kmulti_current_upload.py test_kmulti_source_owner_policy.py test_kmulti_primary_source_capture.py test_kmulti_hab_real_research.py
+          cd ../../offline_rules/portal_bindings/hab_und_bewahr
+          python -m unittest -v test_hab_five_field_bridge.py test_rule_selector.py
+      - name: Verify complete Hab three-order K-Multi chain without synthetic PASS
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev/portal_auto
+          python -m unittest -v test_kmulti_hab_fullchain_audit.py
+          cd ../..
+          python offline_writer_dev/portal_auto/kmulti_hab_fullchain_audit.py \
+            kmulti_inbox/20261121-hab-3-current-original-upload-1940.json \
+            --output KMULTI_HAB_CURRENT_FULLCHAIN_AUDIT_NOT_IMPORT.json
           python - <<'PY'
-          import urllib.request, json, concurrent.futures, hashlib, pathlib
-          urls={
-            'tapo-json':'https://de.store.tapo.com/products/tapo-t300-wasserlecksensor.js',
-            'aqara-json':'https://eu.aqara.com/products/aqara-water-leak-sensor.js',
-            'tapo-page':'https://de.store.tapo.com/products/tapo-t300-wasserlecksensor',
-            'aqara-page':'https://eu.aqara.com/de-eu/products/aqara-water-leak-sensor'
-          }
-          p=pathlib.Path('source-test')
-          p.mkdir()
-          def get(item):
-            name,url=item
-            try:
-              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; ProductEvidenceTest/1.0)','Accept':'application/json,text/html'}),timeout=10) as r:
-                body=r.read(2000001)
-                if len(body)>2000000: raise ValueError('size limit')
-                if urllib.parse.urlparse(r.geturl()).hostname!=urllib.parse.urlparse(url).hostname: raise ValueError('host changed')
-                (p/(name+'.body')).write_bytes(body)
-                return dict(name=name,url=url,final=r.geturl(),status=r.status,bytes=len(body),sha256=hashlib.sha256(body).hexdigest())
-            except Exception as e:
-              return dict(name=name,url=url,error=str(e))
-          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-            result=list(pool.map(get,urls.items()))
-          (p/'receipt.json').write_text(json.dumps(result,indent=2))
-          print(json.dumps(result,indent=2))
+          import json
+          from pathlib import Path
+          r=json.loads(Path('KMULTI_HAB_CURRENT_FULLCHAIN_AUDIT_NOT_IMPORT.json').read_text())
+          assert r['item_count']==3 and r['all_five_original_fields_unchanged']
+          assert r['stages'][0]['result']=='PASS' and r['stages'][-1]['result']=='NOT_CREATED'
+          hard=r['stages'][7]
+          assert hard['executed_checks']>=70
+          assert all(0<=left<=40 for left in hard['remaining_checks_per_article'])
+          assert all(done+open_==110 for done,open_ in zip(
+              hard['executed_checks_per_article'],
+              hard['remaining_checks_per_article']))
+          assert all(failed>0 for failed in hard['failed_checks_per_article'])
+          assert not hard['full_hab_110_approved']
+          assert r['central_vs_hab_catalog']['central_rule_count']==121
+          assert r['central_vs_hab_catalog']['hab_rule_count']==117
+          assert not r['verified_wordpress_import_exists']
+          assert not Path('KMULTI_WORDPRESS_IMPORT.json').exists()
+          print('PASS: full stage inventory checked. Release is BLOCKED, no fictitious WP import.')
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: PV-OFFICIAL-SHOP-IDENTITY-TEST
-          path: source-test/
+          name: KMULTI-HAB-THREE-ORIGINAL-FULLCHAIN-RECEIPT-NOT-IMPORT
+          path: KMULTI_HAB_CURRENT_FULLCHAIN_AUDIT_NOT_IMPORT.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Original independent LT68 and signed release gates reject missing QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check 'cryptography==46.0.3'
+          cd offline_writer_dev/hobby_trial
+          python -m unittest -v test_kmulti_lt68.py test_kmulti_single_release.py test_kmulti_safe_delivery.py
+
+      - name: Preserve the proven prior ORIGINAL source-owner receipt without re-query
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          path=Path('offline_writer_dev/portal_auto/hab_current/real_source_receipt_20261121.json')
+          assert hashlib.sha256(path.read_bytes()).hexdigest()=='fbb129c0388c435f83f3102a57ab6d929e4d356ddb4c678ccb616b035236e990'
+          r=json.loads(path.read_text())
+          assert r['item_count']==3 and r['total_claims']==12 and r['distinct_official_sources']==5
+          assert not r['semantic_fact_approval'] and not r['research_complete']
+          assert not r['writer_allowed'] and not r['wordpress_import_created']
+          import sys
+          sys.path.insert(0,'offline_writer_dev/portal_auto')
+          from kmulti_hab_real_research import bind_reviewed_claim_context
+          review=json.loads(Path(
+              'offline_writer_dev/portal_auto/hab_current/'
+              'HAB_12_CLAIMS_OFFICIAL_CONTEXT_REVIEW_PARTIAL_20261122.json'
+          ).read_text())
+          partial=bind_reviewed_claim_context(r,review)
+          assert partial['reviewed_claim_contexts']==12
+          assert partial['sources_present_in_frozen_receipt']==5
+          assert partial['full_article_semantic_approval'] is False
+          assert partial['all_110_hab_rules_verified'] is False
+          assert partial['publish_allowed'] is False
+          Path('KMULTI_HAB_12_CONTEXT_REVIEW_NOT_RELEASE.json').write_text(
+              json.dumps(partial,ensure_ascii=False,indent=2)+chr(10))
+          print('Original Hab source-owner 12/12 context claims bound to 5 verified sources; full article semantic approval stays BLOCKED. No extra HTTP.')
+
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-HAB-12-OFFICIAL-CONTEXT-PARTIAL-NOT-RELEASE
+          path: KMULTI_HAB_12_CONTEXT_REVIEW_NOT_RELEASE.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Execute ORIGINAL independent Hab author draft binding and source-trace preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from kmulti_authoring_station import validate_current_hab_author_draft_preflight
+          root=Path('..')
+          pkg=json.loads((root/'kmulti_inbox/20261121-hab-3-current-original-upload-1940.json').read_text())
+          draft=json.loads(Path('portal_auto/hab_current/hab_3_original_authored_drafts_NOT_RELEASED.json').read_text())
+          sources=json.loads(Path('portal_auto/hab_current/real_source_receipt_20261121.json').read_text())
+          from kmulti_authoring_station import AuthoringBlocked
+          registry=Path('portal_auto/KMULTI_PORTAL_REGISTRY.json')
+          try:
+              validate_current_hab_author_draft_preflight(
+                  pkg,draft,sources,registry_path=registry)
+          except AuthoringBlocked as exc:
+              assert 'HAB_EDITORIAL_MERKSATZ_REQUIRED' in str(exc), str(exc)
+          else:
+              raise AssertionError('OLD_HAB_ARTICLES_MUST_NOT_PASS_NEW_EDITORIAL_GATE')
+          result=validate_current_hab_author_draft_preflight(
+              pkg,draft,sources,registry_path=registry,
+              require_editorial_style=False, enforce_hab_hard_subset=False)
+          candidate=json.loads(Path(
+              'portal_auto/hab_current/hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json'
+          ).read_text())
+          upgraded=validate_current_hab_author_draft_preflight(
+              pkg,candidate,sources,registry_path=registry,
+              enforce_hab_hard_subset=False)
+          assert any(row['original_hab_110_partial']['failed']>0
+                     for row in upgraded['items']), 'New original QA must reject outdated prose'
+          assert upgraded['article_count']==3
+          assert [x['editorial_safety_style_format_only']['merksatz_count']
+                  for x in upgraded['items']]==[1,1,1]
+          assert [x['editorial_safety_style_format_only']['warning_count']
+                  for x in upgraded['items']]==[1,0,0]
+          assert not upgraded['fact_owner_semantic_approval']
+          assert not upgraded['full_hab_quality_approved']
+          assert result['article_count']==3
+          assert not result['fact_owner_semantic_approval'] and not result['full_hab_quality_approved']
+          assert not result['word_press_import_file_created']
+          (root/'KMULTI_HAB_REAL_THREE_AUTHOR_DRAFT_PREFLIGHT_NOT_RELEASE.json').write_text(
+              json.dumps({'original_baseline_only':result,'editorial_candidate_gate':upgraded,'original_now_blocked_for_editorial':True},indent=2,ensure_ascii=False)+chr(10))
+          print('Original Hab source and identity baseline PASS, old draft blocked by new Merksatz rule; editorial candidate PASS, still NO RELEASE')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-HAB-THREE-REAL-AUTHOR-DRAFTS-PREFLIGHT-NOT-RELEASED
+          path: KMULTI_HAB_REAL_THREE_AUTHOR_DRAFT_PREFLIGHT_NOT_RELEASE.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch exact pinned original LanguageTool 6.8
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kmulti-lt68
+          curl --fail --location --retry 3 --connect-timeout 25 --max-time 240 'https://github.com/jxmorris12/language_tool_python/releases/download/LanguageTool-6.8/LanguageTool-6.8.zip' -o /tmp/kmulti-lt68/LanguageTool-6.8.zip
+          echo '6a7f6b67b779ae9505f7579f0c41453ea8d1bd72ae750bdc2c55ba974281467d  /tmp/kmulti-lt68/LanguageTool-6.8.zip' | sha256sum -c -
+          unzip -q /tmp/kmulti-lt68/LanguageTool-6.8.zip -d /tmp/kmulti-lt68
+          echo '2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8  /tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar' | sha256sum -c -
+      - name: REAL LanguageTool 6.8 on original three Hab draft texts
+        id: hablt
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev/hobby_trial
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from kmulti_lt68 import check_language
+          drafts=json.loads(Path('../portal_auto/hab_current/hab_3_original_authored_drafts_NOT_RELEASED.json').read_text())
+          rows=drafts['articles']
+          report=check_language('/tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar',rows)
+          report['source_batch_sha256']=drafts['source_batch_sha256']
+          report['run_kind']='REAL_LT68_ON_REAL_HAB_DRAFTS_NOT_FULL_HAB_QA'
+          report['full_110_rule_QA_passed']=False
+          report['word_press_import_created']=False
+          Path('../../KMULTI_HAB_REAL_3_LT68_FINDINGS_NOT_RELEASED.json').write_text(
+              json.dumps(report,ensure_ascii=False,indent=2)+chr(10))
+          print(json.dumps({'real_engine':report['engine'],'status':report['status'],
+              'counts':[x['unresolved_findings'] for x in report['items']],
+              'articles':report['article_count'],'full_qa_passed':False},ensure_ascii=False))
+          if report['status']!='PASS':
+              raise SystemExit('ACTUAL_HAB_LANGUAGE_ERRORS_BLOCK_RELEASE')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KMULTI-HAB-REAL-3-LANGUAGE-TOOL-68-FINDINGS-NOT-RELEASED
+          path: KMULTI_HAB_REAL_3_LT68_FINDINGS_NOT_RELEASED.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Stop on actual Hab LT68 findings; NEVER fake a green full article release
+        if: steps.hablt.outcome == 'failure'
+        run: exit 1
+      - name: REAL LT68 on three Hab editorial safety-style candidates
+        id: habstylelt
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev/hobby_trial
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from kmulti_lt68 import check_language
+          original=json.loads(Path('../portal_auto/hab_current/hab_3_original_authored_drafts_NOT_RELEASED.json').read_text())
+          candidate=json.loads(Path('../portal_auto/hab_current/hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json').read_text())
+          assert candidate['source_batch_sha256']==original['source_batch_sha256']
+          assert candidate['publish_allowed'] is False
+          assert candidate['editorial_safety_style_trial']['wordpress_import_allowed'] is False
+          report=check_language('/tmp/kmulti-lt68/LanguageTool-6.8/languagetool-commandline.jar',
+                                candidate['articles'])
+          report['run_kind']='REAL_LT68_ON_THREE_HAB_EDITORIAL_STYLE_CANDIDATES_NOT_RELEASED'
+          report['source_batch_sha256']=candidate['source_batch_sha256']
+          report['full_hab_110_hard_rules_verified']=False
+          report['semantic_fact_approval']=False
+          report['warning_severity_semantic_approval']=False
+          report['wordpress_import_allowed']=False
+          Path('../../KMULTI_HAB_EDITORIAL_3_REAL_LT68_NOT_RELEASED.json').write_text(
+              json.dumps(report,ensure_ascii=False,indent=2)+chr(10))
+          print(json.dumps({'status':report['status'],
+                            'real_engine':report['engine'],
+                            'actual_new_html_count':report['article_count'],
+                            'findings':[x['unresolved_findings'] for x in report['items']],
+                            'release':False},ensure_ascii=False))
+          if report['status']!='PASS':
+              raise SystemExit('HAB_EDITORIAL_CANDIDATE_LANGUAGE_FIX_REQUIRED')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KMULTI-HAB-EDITORIAL-3-REAL-LT68-NOT-RELEASED
+          path: KMULTI_HAB_EDITORIAL_3_REAL_LT68_NOT_RELEASED.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Stop on real candidate text errors; no false K-Multi release
+        if: steps.habstylelt.outcome == 'failure'
+        run: exit 1
+      - name: REAL owner merge - 57 of 110 Hab rules per current article
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd offline_writer_dev/hobby_trial
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from kmulti_lt68 import bind_hab_original_hard_language_receipt
+          root=Path('../..')
+          candidates=json.loads(Path('../portal_auto/hab_current/hab_3_editorial_safety_style_CANDIDATE_NOT_RELEASED.json').read_text())
+          original_receipt=json.loads((root/'KMULTI_HAB_REAL_THREE_AUTHOR_DRAFT_PREFLIGHT_NOT_RELEASE.json').read_text())
+          author=original_receipt['editorial_candidate_gate']
+          real_lt=json.loads((root/'KMULTI_HAB_EDITORIAL_3_REAL_LT68_NOT_RELEASED.json').read_text())
+          merged=bind_hab_original_hard_language_receipt(candidates,author,real_lt)
+          assert merged['article_count']==3
+          for before,after in zip(author['items'],merged['items']):
+              previous=before['original_hab_110_partial']
+              current=after['original_hab_110_partial']
+              assert current['passed']==previous['passed']+1
+              assert current['not_executed']==previous['not_executed']-1
+              assert current['failed']==previous['failed']
+              assert (current['passed']+current['failed']+
+                      current['not_executed'])==110
+              assert current['failed']>0
+              assert not current['full_110_hard_rules_verified']
+          assert not merged['full_hab_quality_approved']
+          assert not merged['fact_owner_semantic_approval']
+          assert not merged['word_press_import_file_created']
+          assert not merged['publish_allowed']
+          (root/'KMULTI_HAB_REAL_3_HARD_57_PLUS_REAL_LT68_NOT_IMPORT.json').write_text(
+              json.dumps(merged,ensure_ascii=False,indent=2)+chr(10))
+          print('PASS: independently executed pinned language receipt joined with real rule PASS/FAIL; all still-unexecuted rules and author repairs retained, release BLOCKED')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-HAB-REAL-57-OF-110-HARD-RECEIPTS-NOT-IMPORT
+          path: KMULTI_HAB_REAL_3_HARD_57_PLUS_REAL_LT68_NOT_IMPORT.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Snapshot exact original sources for full multi-stage code audit
+        shell: bash
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          roots=['offline_writer_dev','offline_rules','kmulti_inbox','.github/workflows']
+          with zipfile.ZipFile('KMULTI_ORIGINAL_SOURCE_FOR_FULLCHAIN_AUDIT.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for r in roots:
+                  for p in sorted(Path(r).rglob('*')):
+                      if p.is_file() and '__pycache__' not in p.parts:
+                          z.write(p,arcname=str(p))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KMULTI-ORIGINAL-SOURCE-FULLCHAIN-QA
+          path: KMULTI_ORIGINAL_SOURCE_FOR_FULLCHAIN_AUDIT.zip
+          if-no-files-found: error
           retention-days: 5
