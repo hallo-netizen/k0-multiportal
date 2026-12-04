@@ -63,6 +63,7 @@ jobs:
             exit 0
           fi
           echo "source_ready=true" >> "$GITHUB_OUTPUT"
+          python -m pip install --quiet 'pypdf==5.9.0'
           python offline_writer_dev/portal_auto/kmulti_hab_real_research.py \
             "$CURRENT_UPLOAD" \
             "$RESEARCH_REQUEST" \
