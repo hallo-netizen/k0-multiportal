@@ -1,14 +1,267 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "5b91c697baf4f04ad2e4d00a9547f3114f28653d6e65b2ab0722eae12555f36a",
   "original_article_ids": [
     "article:e2c3d7bab75e53ea42e993dc",
     "article:4b85b8fe475ec5ac6c0397ff",
     "article:f958bd9256affafbcdcb9dec"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:4b85b8fe475ec5ac6c0397ff\",\"findings\":[{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"7\",\"unit\":\"Eine Funkklingel mit Kamera und eigenständigem Monitor sollte zu \"}]},\"rule_id\":\"facts.numeric_claim_supported\"}],\"plan_slot\":\"e2ed6b32fc51fb1fbb2f6dc23f945bea1af2c731067a0bfd97e890966b0fb32f\",\"rule_ids\":[\"facts.numeric_claim_supported\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:e2c3d7bab75e53ea42e993dc",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ses Modell unter anderem, die Signalstärke in der Liveansicht zu prüfen. Gehe bei Problemen schrittweise vor un"
+    },
+    {
+      "article_id": "article:4b85b8fe475ec5ac6c0397ff",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "dienung an. Als Beispiel bietet das Set DVT67 von Indexa einen separaten Monitor mit sieben Zoll Bildschir"
+    },
+    {
+      "article_id": "article:4b85b8fe475ec5ac6c0397ff",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "sitionen müssen gemeinsam betrachtet werden. Eine Reichweitenangabe allein hilft wenig, wenn der konkrete Weg durch T"
+    },
+    {
+      "article_id": "article:4b85b8fe475ec5ac6c0397ff",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " sollte nicht erst nach dem Kauf geklärt werden.\n\nIndexa sieht beim DVT67 standardmäßig ein mitgeliefertes"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " wenn du nicht direkt neben dem Gerät stehst. Der Tapo T300 und der Aqara Water Leak Sensor benötigen fü"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ekt neben dem Gerät stehst. Der Tapo T300 und der Aqara Water Leak Sensor benötigen für ihre vernetzten F"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ben dem Gerät stehst. Der Tapo T300 und der Aqara Water Leak Sensor benötigen für ihre vernetzten Funktio"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rhandenes System und die belegten Eigenschaften.\n\nTapo und Aqara im Vergleich\n\nBeim Tapo T300 ist nach H"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " System und die belegten Eigenschaften.\n\nTapo und Aqara im Vergleich\n\nBeim Tapo T300 ist nach Herstellera"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Eigenschaften.\n\nTapo und Aqara im Vergleich\n\nBeim Tapo T300 ist nach Herstellerangabe für die Funktionen"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "stellerangabe für die Funktionen der Zentrale ein Tapo H100 oder H200 erforderlich. Besitzt du bereits e"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "it dem konkreten Modell zusammenpasst.\n\nAuch beim Aqara Water Leak Sensor ist eine Zentrale von Aqara erf"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " konkreten Modell zusammenpasst.\n\nAuch beim Aqara Water Leak Sensor ist eine Zentrale von Aqara erforderl"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eim Aqara Water Leak Sensor ist eine Zentrale von Aqara erforderlich. Die hier betrachtete Ausführung trä"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "idest.\n\nAlarm und Schutzart im Vergleich\n\nFür den Tapo T300 nennt der Hersteller einen eigenen akustisch"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Erkennung sinnvoll genutzt werden kann.\n\nFür den Aqara-Sensor liegen in diesem Vergleich keine ausreichend abge"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "der Einordnung solcher Anforderungen.\n\nKriterium\n\nTapo T300\n\nAqara SJCGQ11LM\n\nAkustischer Alarm\n\nEigener"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ung solcher Anforderungen.\n\nKriterium\n\nTapo T300\n\nAqara SJCGQ11LM\n\nAkustischer Alarm\n\nEigener Alarm\n\nNich"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "schließend belegt\n\nApp-Anbindung\n\nH100 oder H200\n\nAqara-Zentrale erforderlich\n\nBatterielaufzeit\n\nBetriebsabhängige"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\n\nBatterielaufzeit und laufender Betrieb\n\nFür den Tapo T300 nennt der Hersteller je nach Betriebsart unt"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wechseltermin als sicher vorauszusetzen.\n\nFür den Aqara-Sensor wird hier keine vergleichbare Laufzeit angegeben,"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "legte Vorteile und offene Fragen\n\nEin Vorteil des Tapo-Modells ist die dokumentierte Kombination aus eigenem Ala"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ter allen Bedingungen die bessere Wahl ist.\n\nBeim Aqara-Modell ist die erforderliche Aqara-Zentrale dokumentiert"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ahl ist.\n\nBeim Aqara-Modell ist die erforderliche Aqara-Zentrale dokumentiert. Wenn du bereits passende Geräte die"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ollständigen Rangliste wäre deshalb irreführend.\n\nTapo: dokumentierter eigener Alarm\n\nTapo: dokumentiert"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "irreführend.\n\nTapo: dokumentierter eigener Alarm\n\nTapo: dokumentierte Schutzart\n\nTapo: benannte passende"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ter eigener Alarm\n\nTapo: dokumentierte Schutzart\n\nTapo: benannte passende Zentralen\n\nAqara: dokumentiert"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rte Schutzart\n\nTapo: benannte passende Zentralen\n\nAqara: dokumentierte Systemanbindung\n\nBeide: passende Z"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "anbindung\n\nBeide: passende Zentrale erforderlich\n\nAqara: offene Angaben zu Alarm und Schutzart\n\nKeine ver"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "pp-Warnung möchtest und bereits einen kompatiblen Tapo H100 oder H200 besitzt, ist der Tapo T300 die nah"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " kompatiblen Tapo H100 oder H200 besitzt, ist der Tapo T300 die naheliegende Option. In dieser Situation"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erein.\n\nWenn du stattdessen schon eine kompatible Aqara-Zentrale verwendest und Meldungen in diesem System erhalte"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ungen in diesem System erhalten möchtest, ist der Aqara Water Leak Sensor eine passende Option. Diese Emp"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "in diesem System erhalten möchtest, ist der Aqara Water Leak Sensor eine passende Option. Diese Empfehlun"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rstellerunterlagen.\n\nFazit\n\nDie Wahl zwischen dem Tapo T300 und dem Aqara Water Leak Sensor hängt vor al"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": ".\n\nFazit\n\nDie Wahl zwischen dem Tapo T300 und dem Aqara Water Leak Sensor hängt vor allem von deiner vorh"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "it\n\nDie Wahl zwischen dem Tapo T300 und dem Aqara Water Leak Sensor hängt vor allem von deiner vorhandene"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ng ab. Für die vernetzten Funktionen benötigt der Tapo-Sensor einen H100 oder H200, während beim Aqara-Modell e"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "er Tapo-Sensor einen H100 oder H200, während beim Aqara-Modell eine passende Aqara-Zentrale erforderlich ist. Wä"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "der H200, während beim Aqara-Modell eine passende Aqara-Zentrale erforderlich ist. Wähle deshalb das Gerät, dessen"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te Voraussetzungen zu deinem System passen.\n\nBeim Tapo T300 sind darüber hinaus der eigene akustische Al"
+    },
+    {
+      "article_id": "article:f958bd9256affafbcdcb9dec",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ne akustische Alarm und die Schutzart belegt. Für Aqara bleiben diese Kriterien in diesem Vergleich offen"
+    }
+  ],
   "publish_allowed": false
 }
