@@ -63,6 +63,10 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
 # Exact spelling of names in verified original Hab source references.
 # Keep the normal spelling rule active for all unrelated words and sources.
 HAB_SOURCE_PRODUCT_SPELLINGS = {
+    # Exact first-party names and their regular German compounds, confirmed by original source receipt 733 and LT owner findings 736.
+    'https://www.indexa.de/w2/re_funk-tuersprechanlagen_DECT_funk-video-tuersprechanlagen.htm': frozenset({'Indexa'}),
+    'https://www.tp-link.com/de/smart-home/smart-sensor/tapo-t300/': frozenset({'Tapo', 'Tapo-Modells', 'Tapo-Sensor'}),
+    'https://www.aqara.com/de/product/water-sensor/': frozenset({'Aqara', 'Water', 'Aqara-Zentrale', 'Aqara-Sensor', 'Aqara-Modell'}),
     'https://help.axis.com/en-us/axis-p3228-lve': frozenset({'LVE'}),
     'https://support.blinkforhome.com/de_DE/mounting-outdoor4-camera': frozenset({'Blink'}),
     'https://support.blinkforhome.com/de_DE/mounting-your-blink-indoor-and-outdoor-camera': frozenset({'Blink'}),
