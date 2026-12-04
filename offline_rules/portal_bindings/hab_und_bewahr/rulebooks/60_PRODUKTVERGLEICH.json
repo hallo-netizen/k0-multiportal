@@ -2133,7 +2133,7 @@
       "technischer_hinweis": "Externe zusätzliche Links werden NICHT auf die drei bisherigen internen Links angerechnet. Umsetzung im neuen Writer noch nicht bestätigt; alte formale Linkregeln bleiben als vollständige Ausgangskopie unverändert."
     }
   ],
-  "verbindliche_typausrichtung": "Vorgegebene konkrete Modelle anhand der festgelegten Kriterien vergleichen. Empfehlungen und Quellen aus dem Fachpaket unverändert übernehmen; kein pauschaler Sieger.",
+  "verbindliche_typausrichtung": "Konkrete, leserorientierte Kaufentscheidung zwischen den im freigegebenen Fachpaket ausgewählten Modellen. Jedes Produkt als eigenständige Option verständlich vorstellen, tatsächlich belegte Gemeinsamkeiten und Unterschiede gegenüberstellen, ihren praktischen Nutzen und Grenzen erklären und die vorhandenen bedarfsbezogenen Empfehlungen klar begründen. Keine erneute Fachentscheidung, kein pauschaler Sieger.",
   "verbindliche_typregeln": {
     "schema": "HAB_EIGENSTAENDIGE_ARTIKELART_V1",
     "portal": "hab_und_bewahr",
@@ -2143,18 +2143,21 @@
     "id": "HAB_PRODUKTVERGLEICH",
     "article_type": "Produktvergleich",
     "datei": "60_PRODUKTVERGLEICH.json",
-    "leserziel": "Konkrete Kaufentscheidung aus dem vorhandenen Fachpaket.",
-    "nur_dann": "Nur bei fachlich bereits freigegebenem Vergleichspaket.",
+    "leserziel": "Der Leser versteht, worum es geht, was jedes konkrete Produkt auszeichnet, worin sich die Modelle unterscheiden und welches Produkt für seinen Bedarf warum geeignet oder weniger geeignet ist.",
+    "nur_dann": "Ausschließlich ein vom ursprünglichen Produktvergleichs-Owner freigegebenes Fachpaket. Keine neue Recherche, Kriterienwahl, Modellwahl, Eignungsentscheidung oder Freigabe durch den Writer.",
     "nicht_dann": [
-      "Ohne Freigabe beim Produktvergleich offen lassen.",
-      "Allgemeiner Vergleich bleibt Vergleich."
+      "Kein freigegebenes Fachpaket: beim zuständigen Produktvergleichs-Owner offen lassen.",
+      "Allgemeiner Lösungs- oder Maßnahmenvergleich bleibt Vergleich."
     ],
     "aufbau": [
-      "Modellauswahl und Einsatzbereich aus dem Paket",
-      "Kompakte Tabelle der vorgegebenen Kriterien",
-      "Belegte Unterschiede und Grenzen",
-      "Bedingte Empfehlungen unverändert wiedergeben",
-      "Quellen und Prüfdatum"
+      "1. Einleitung: Gegenstand, konkreter Einsatzbereich, Kaufanlass und alle tatsächlich verglichenen Modelle benennen. Ohne Fachvorkenntnisse verständlich machen, worum es geht; die wichtigsten belegten Unterschiede knapp einführen.",
+      "2. Produktvorstellung: Jedes Modell einzeln und angemessen gleichwertig mit korrektem Produktnamen, typischen Merkmalen, Besonderheiten, Einsatzbereich und relevanten Voraussetzungen aus dem Fachpaket vorstellen. Keine bloßen Namensnennungen und keine Werbesprache.",
+      "3. Vergleichstabelle: Eine kompakte direkte Gegenüberstellung sämtlicher freigegebener kaufrelevanter Kriterien mit konkreten Werten oder eindeutig beschriebenen Eigenschaften für jedes Modell. Gleiche Definitionen, Einheiten, Betriebsbedingungen und Vergleichsebene verwenden. Vorhandene Standardregeln zur Tabelle einschließlich mindestens vier sinnvoll belegter Zeilen bleiben verbindlich; keine Füllzeilen oder künstlich geteilten Kriterien. Kein unbekannter Wert als vermeintlicher Produktnachteil.",
+      "4. Praktische Unterschiede: Die entscheidenden Gemeinsamkeiten, Unterschiede und deren tatsächliche Bedeutung für den Alltag erläutern. Funktionsumfang, Bedienung, Platzbedarf, Voraussetzungen, Kompatibilität, Einsatzgrenzen und notwendiges Zubehör dort aufnehmen, wo sie kaufrelevant und im Paket belegt sind. Technische Kennzahlen verständlich machen, nicht die Tabelle zeilenweise wiederholen.",
+      "5. Stärken und Schwächen: Für jedes Produkt getrennt konkrete, relevante und aus den belegten Merkmalen und Grenzen ableitbare Stärken und Schwächen darstellen. Bezug zum Vergleich und zum Einsatzbedarf herstellen. Keine künstlich gleich langen Listen, erfundenen Nachteile oder Aussagen wie 'nicht belegt' als Ersatz für einen Nachteil.",
+      "6. Für wen geeignet: Für jedes Modell nachvollziehbar darstellen, welche Anwender, Einsatzbedingungen und Prioritäten zu ihm passen und unter welchen Bedingungen es weniger geeignet ist. Die bedingten Empfehlungen des Fachpakets verständlich wiedergeben, nicht neu entscheiden.",
+      "7. Fazit: Die wichtigsten Unterschiede zu einer konkreten Entscheidungshilfe verdichten, passend zu den vorliegenden bedingten Empfehlungen. Keine neuen Fakten, kein erzwungener Gesamtsieger, keine bloße Wiederholung der Tabelle.",
+      "8. Quellen und Prüfdatum: Vorliegende Herkunft, Bedingungen und Stand der Angaben gemäß Standard-Quellenregeln kenntlich machen. Herstellerangaben und eigene Tests klar unterscheiden; keine nicht durchgeführten Tests behaupten. Exakte Angebote und aktuelle Preise nur aus der bestehenden Affiliate-Zentrale, soweit verfügbar."
     ],
     "k0_uebernahme": [
       "Mindestens zwei echte Optionen, mindestens zwei unabhängige Vergleichskriterien",
@@ -2163,20 +2166,33 @@
       "Quellen, verständliches Deutsch und qualifizierte Schlussfolgerung"
     ],
     "kritisch_anpassen": [
-      "Vorhandene Produkte, Kriterien und Empfehlungen aus dem Fachpaket unverändert verwenden. Keine neue Fachentscheidung oder Recherche. Bestehende Textregeln und Reparaturschleife beibehalten. Keine Füllwerte oder erfundenen Vor- und Nachteile."
+      "Informationsqualität vor Wiederholung: Jeder Absatz hat einen konkreten Lesermehrwert. Keine Fülltexte, defensiven Floskeln, künstlichen Merksätze, wiederholten Hinweise auf Dokumentation oder unklare Aussagen als Ersatz für Produktinformationen. Ein nach Standardregeln vorgesehener Merksatz muss eine konkrete kauf- oder anwendungsrelevante Erkenntnis vermitteln.",
+      "Anschaffungs- und Folgekosten, notwendige Zusatzgeräte, Verbrauchsmaterial, Wartung und laufende Verpflichtungen berücksichtigen, wenn kaufrelevant und durch das Fachpaket beziehungsweise bei konkreten Angeboten durch die Affiliate-Zentrale belegt. Keine ausgedachten Preise oder pauschalen Wirtschaftlichkeitsversprechen.",
+      "Produktdaten korrekt und vergleichbar wiedergeben. Herstellerwerte, Messbedingungen und Varianten unterscheiden; eine Angabe 'bis zu' ist keine garantierte Laufzeit. Keine pauschalen Schutzversprechen oder vermeintlichen Testergebnisse.",
+      "Alle Modelle angemessen gleichwertig behandeln. Die vorliegenden Produkte, Kriterien und Empfehlungen aus dem Fachpaket vollständig und unverändert übernehmen; kein Weglassen entscheidender Kriterien zur Herstellung einer scheinbar vollständigen Tabelle. Fehlende oder widersprüchliche entscheidende Angaben gehören vor der Freigabe an Produktwissen und den ursprünglichen Produktvergleichs-Owner. Der Autor erfindet keine Ersatzwerte, wählt keine neuen Kriterien und trifft keine zweite fachliche Freigabeentscheidung.",
+      "Keine Provision, Markenpräferenz oder fehlende Information als sachlichen Vorteil oder Nachteil verwenden. Keine Ersatzprodukte, keine neu erfundenen Ranglisten. Bestehende genaue Angebotszuordnung bleibt Aufgabe der Affiliate-Zentrale.",
+      "Standardregeln unverändert anwenden. Keine künstliche Verlängerung zur Erfüllung von Wortzahlen; bei einem unauflösbaren Konflikt zwischen nutzbarer Informationsmenge und Standard-Mindestumfang an den bestehenden Regelverantwortlichen zurückgeben. Keine eigenmächtige Ausnahme."
     ],
     "beispiele": {
       "geeignet": [
-        "Zwei oder mehrere konkret benannte, vergleichbare Modelle mit belegten Eigenschaften und bedingten Empfehlungen."
+        "Zwei bis fünf konkrete Modelle mit vollständig belegten kaufrelevanten Kriterien, individueller Produktvorstellung, konkreten Stärken und Schwächen und bedingten Empfehlungen."
       ],
       "ungeeignet": [
-        "Allgemeine Technikoptionen ohne konkrete Modelle oder Fachpaket."
+        "Allgemeiner Ratgeber ohne konkrete Produktauswahl.",
+        "Vergleich mit überwiegend fehlenden Angaben, ausgedachten Nachteilen, wiederholten Quellenfloskeln oder einem nichtssagenden Merksatz."
       ]
     },
     "prueffragen": [
-      "Stimmt die Textdarstellung mit dem Fachpaket überein?"
+      "Erklärt die Einleitung Gegenstand, Modelle und konkreten Kaufbedarf?",
+      "Wird jedes Modell mit eigenen typischen Merkmalen und Besonderheiten verständlich vorgestellt?",
+      "Erhält der Leser eine konkrete, einheitliche und vollständige Gegenüberstellung aller im Fachpaket freigegebenen Kriterien, ohne Füllwerte oder falsche Vergleiche?",
+      "Erklärt der Text die praktischen Auswirkungen der Unterschiede, statt Tabellenwerte zu wiederholen?",
+      "Sind Stärken, Schwächen und Eignung pro Modell konkret aus den bereits freigegebenen Fakten und Empfehlungen dargestellt?",
+      "Sind kaufrelevante Voraussetzungen, Kompatibilität, Grenzen sowie belegte Zusatz- und Folgekosten verständlich berücksichtigt?",
+      "Erfüllt der Schluss die gebundene Kaufentscheidungshilfe ohne erfundenen Gesamtsieger? Sind Quellen, Stand und Aussagegrenzen korrekt wiedergegeben?",
+      "Sind Sprache und Struktur nach den bestehenden Standardregeln erfüllt, ohne Fülltext oder künstliche Merksätze?"
     ],
-    "offener_technischer_nachweis": "Originalautor, LanguageTool, Voll-QA und WordPress-Entwurf."
+    "offener_technischer_nachweis": "Diese fachlichen Sonderregeln sind vom Nutzer zur Ergänzung der Beitragsart beauftragt. Originalautor und bestehender redaktioneller/QA-Owner prüfen die Darstellung am unveränderten Fachpaket im bestehenden Ablauf; keine neue Prüfstation und keine zweite Fachentscheidung. Die technische Umsetzung und ein echter positiver und negativer Gesamttest mit vollständigen Fachpaketen stehen noch aus; keine Produktions- oder Installationsfreigabe."
   },
   "formale_bestandsgarantie": "Unveränderte gemeinsame und strukturelle Originalregeln; eigene Fachanweisungen nur für Produktvergleich. Kein zusätzliches Prüfsystem."
 }
