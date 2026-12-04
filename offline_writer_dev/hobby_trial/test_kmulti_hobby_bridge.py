@@ -1133,6 +1133,7 @@ class OriginalMiniTitleOwnerRegressionTests(unittest.TestCase):
         cls.book=load('kmulti_approved_rulebooks/'+batch+'.json')
         cls.catalog=load('offline_rules/shared/RULE_CATALOG.json')
         path=root/'kmulti_review/HOBBY_7_ORIGINAL_LT68_RUN_47307312981.json'
+        # Exact byte hash from the downloaded original Actions artifact.
         assert hashlib.sha256(path.read_bytes()).hexdigest()=='2d19080f6dd1e577a262a272294159c39fbdaf704829437820bb6c7df6d56ac7'
         cls.lt=json.loads(path.read_text(encoding='utf-8'))
         cls.qa=k.run_existing_hobby_quality_owner(
