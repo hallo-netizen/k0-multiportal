@@ -505,7 +505,7 @@ def simulate_current_three_original_batch():
     # The historical owner receipt reported PASS before semantic category
     # review was required. It must not be silently upgraded to real approval.
     old_category_gate=blocked(lambda: quality_payload(original,draft,real_qa,book),
-        "ORIGINAL_CATEGORY_CONTENT_REVIEW_MISSING_OR_NOT_BOUND_RETURN_TO_CATEGORY")
+        "ORIGINAL_LINK_TEXT_RULE_RECEIPT_STALE_RETURN_TO_ORIGINAL_QA")
     # Negative test: withhold real QA deliberately; final owner must fail closed.
     gate=blocked(lambda: quality_payload(original,draft,{},book),
                  "FULL_QA_EVIDENCE_ABSENT")

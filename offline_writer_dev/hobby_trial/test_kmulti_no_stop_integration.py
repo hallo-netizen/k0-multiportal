@@ -37,17 +37,17 @@ class RealKMultiEndToEndRegression(unittest.TestCase):
         self.assertTrue(self.positive.is_file())
         self.assertTrue(self.negative.is_file())
 
-    def test_historical_four_article_qa_requires_actual_category_review(self):
+    def test_historical_four_article_qa_requires_current_original_link_and_category_review(self):
         draft, qa, book, cert = originals(POSITIVE_BATCH)
         self.assertTrue(all(p.is_file() for p in (draft, qa, book)))
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "KMULTI_WORDPRESS_IMPORT.json"
-            with self.assertRaisesRegex(KMultiBlocked,"ORIGINAL_CATEGORY_CONTENT_REVIEW"):
+            with self.assertRaisesRegex(KMultiBlocked,"ORIGINAL_LINK_TEXT_RULE_RECEIPT_STALE_RETURN_TO_ORIGINAL_QA"):
                 finalize_from_current_file(
                     str(self.positive), str(draft), str(qa), str(book), str(cert),
                     str(out), env={})
             self.assertFalse(out.exists())
-        print("ORIGINAL_KMULTI_HISTORICAL_4_ARTICLES_CATEGORY_REVIEW_REQUIRED")
+        print("ORIGINAL_KMULTI_HISTORICAL_4_ARTICLES_CURRENT_LINK_AND_CATEGORY_REVIEW_REQUIRED")
 
     def test_negative_missing_original_ten_article_writer_is_not_release(self):
         _, _, book, cert = originals(NEGATIVE_BATCH)
@@ -146,6 +146,13 @@ class RealKMultiEndToEndRegression(unittest.TestCase):
             with self.subTest(worker_negative=label):
                 docs=copy.deepcopy(originals_by_role)
                 modify(docs)
+                if label=="author_owner_approval_missing":
+                    # Test-only current link receipt identity isolates the
+                    # original author-approval guard from an older link revision.
+                    from kmulti_hobby_bridge import LINK_TEXT_RULE_REVISION
+                    for item in docs["qa"]["items"]:
+                        link=next(r for r in item["rules"]["results"] if r["rule_id"]=="links.bound_pairs_exact")
+                        link.setdefault("evidence",{})["link_text_rule_revision"]=LINK_TEXT_RULE_REVISION
                 with tempfile.TemporaryDirectory() as folder:
                     td=Path(folder)
                     paths={}

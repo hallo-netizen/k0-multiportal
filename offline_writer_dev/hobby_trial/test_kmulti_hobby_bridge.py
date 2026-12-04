@@ -355,7 +355,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertFalse(item['authoring_approved'])
             self.assertEqual(item['rules']['status'],
                              'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
-            self.assertEqual(set(item['failed_rule_ids']),{'links.bound_pairs_exact','wordpress.semantic_category_binding'})
+            self.assertEqual(set(item['failed_rule_ids']),{'links.bound_pairs_exact','wordpress.semantic_category_binding','table.presence_policy','table.optional_decision_documented'})
             checked=next(x for x in results
                 if x['rule_id']=='links.bound_pairs_exact')
             self.assertEqual(checked['status'],'FAIL')
@@ -368,10 +368,11 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
         grouped=k.handoff_existing_hobby_qa_repairs(
             self.package,self.author,result,self.catalog)
         self.assertEqual(grouped['status'],'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
-        self.assertEqual([x['original_rule_owner'] for x in grouped['groups']],
-                         ['structural_checker','original_category_content_owner'])
+        by_owner={x['original_rule_owner']:x for x in grouped['groups']}
+        self.assertEqual(set(by_owner),{'structural_checker','original_category_content_owner','original_table_content_owner'})
         self.assertEqual(grouped['next_original_owner'],'KMULTI_HOBBY_SOURCE_OWNER')
-        self.assertEqual(len(grouped['groups'][0]['findings']),3)
+        self.assertEqual(len(by_owner['structural_checker']['findings']),3)
+        self.assertEqual(len(by_owner['original_table_content_owner']['findings']),6)
         self.assertEqual(len(grouped['pending_quality_owner_groups']),0)
         self.assertEqual(len(grouped['deferred_post_wordpress_rule_ids']),7)
         self.assertTrue(all(g['original_rule_owner'] for g in grouped['pending_quality_owner_groups']))
@@ -489,7 +490,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertEqual(item['rules']['status'],
                              'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
             self.assertFalse(item['authoring_approved'])
-            self.assertEqual(set(item['failed_rule_ids']),{'links.bound_pairs_exact','wordpress.semantic_category_binding'})
+            self.assertEqual(set(item['failed_rule_ids']),{'links.bound_pairs_exact','wordpress.semantic_category_binding','table.presence_policy','table.optional_decision_documented'})
             self.assertEqual(len(item['pending_hard_rule_ids']),7)
 
     def test_one_original_full_batch_owner_then_unchanged_final_gate_denies_unsupported_approval(self):
@@ -710,6 +711,15 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
             for finding in item['rules']['results']:
                 if finding['rule_id'] in ('links.registry_active',
                         'links.bound_pairs_exact','integrity.link_registry_hash'):
+                    finding['status']='PASS'
+        still_table=k.handoff_existing_hobby_qa_repairs(
+            data.package,data.author,simulated,data.catalog)
+        self.assertEqual(still_table['next_original_owner'],'KMULTI_HOBBY_SOURCE_OWNER')
+        # TEST ONLY: route after the already existing editorial table proof
+        # has been supplied; no production proof or manuscript is altered.
+        for item in simulated['items']:
+            for finding in item['rules']['results']:
+                if finding['rule_id'] in ('table.presence_policy','table.optional_decision_documented'):
                     finding['status']='PASS'
         author=k.handoff_existing_hobby_qa_repairs(
             data.package,data.author,simulated,data.catalog)
