@@ -2,28 +2,153 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "805b71fc36bd12f1c68fb363213e67e90afb469b281039010b392c80ad8d0ee4",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:d196d539e53c7a268367d2cd",
+    "article:28457029a98fc0bb0ae06f97",
+    "article:28b224adedf7319f8ab60ca5",
+    "article:b73bef420431d88a130eb8e3",
+    "article:eb16cebf1878a4238d4734e7",
+    "article:4496a6a9717b605fb7d934b5",
+    "article:3ddc6800c9a301899800497e"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:d196d539e53c7a268367d2cd",
+      "original_five_fields": {
+        "title": "Ferngesteuerte Modellautos als Bausatz auswählen",
+        "target_keyword": "rc modellbau autos zum selber bauen",
+        "category": "automodellbau-bausaetze-und-planung",
+        "article_type": "Beratung",
+        "plan_slot": "1f8563e896120de67765e80ea6737a55141bbd8ddff4a93d313bcad3217f5fcd"
+      },
+      "current_html_sha256": "4b4ca727d5d70092334cbd0ab5452b6111b4cd8304a0d8193600c52e95edd00b"
+    },
+    {
+      "article_id": "article:28457029a98fc0bb0ae06f97",
+      "original_five_fields": {
+        "title": "Mini LEDs für den Modellbau auswählen",
+        "target_keyword": "mini led modellbau",
+        "category": "elektronikbasteln-bauteile-schaltungen",
+        "article_type": "Beratung",
+        "plan_slot": "d55494472029fa781ff933302bbadcaddf7a465e4a2b691f5d21772c5bfb4b89"
+      },
+      "current_html_sha256": "98ae0942e6d9cc7f0e0ceb22825836b737459cbf2d330c5b87a7c1dc1d27d144"
+    },
+    {
+      "article_id": "article:28b224adedf7319f8ab60ca5",
+      "original_five_fields": {
+        "title": "Worauf es beim Kauf von Modellautos ankommt",
+        "target_keyword": "modellautos kaufen",
+        "category": "modellautos-kaufen-tauschen-dokumentieren",
+        "article_type": "Beratung",
+        "plan_slot": "193c2fa247af25e10ea83bae6daaa7043e2a2771748ab80e8e50f06882c267f8"
+      },
+      "current_html_sha256": "a0460799112e63eded9be6e2b87cad23404060ae72d5330a65450f5ab8306d97"
+    },
+    {
+      "article_id": "article:b73bef420431d88a130eb8e3",
+      "original_five_fields": {
+        "title": "Ferngesteuerte Modellautos passend zum Einsatz auswählen",
+        "target_keyword": "modellbau autos ferngesteuert",
+        "category": "automodellbau-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "dba88c42ad4ce33985302dc620c1e407996dc318bc29c7126d175b8e6654ecf6"
+      },
+      "current_html_sha256": "460d210c07b69f3ec20d776fa56718e9b8d46ad6d24c99b2a3b6a8495b088f09"
+    },
+    {
+      "article_id": "article:eb16cebf1878a4238d4734e7",
+      "original_five_fields": {
+        "title": "Wo kann man in Brandenburg 3D-Bogenschießen?",
+        "target_keyword": "3d parcour bogenschießen brandenburg",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "c142c5b8e59ee0dc75b8b7d0e10d172d36bce8b01d7db1da4fb12f1ae070bcc0"
+      },
+      "current_html_sha256": "6a03f83e2323b0ac019b65323f58bb8a60ae83e64bdcbf54cbe964bce150f25e"
+    },
     {
       "article_id": "article:4496a6a9717b605fb7d934b5",
+      "original_five_fields": {
+        "title": "Wo kann man im Allgäu 3D-Bogenschießen?",
+        "target_keyword": "3d bogenschießen allgäu",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "bde5983bdc4fe5582c26199a4153dc811821f3c17129c395a2d09b095807a331"
+      },
+      "current_html_sha256": "a068dafa6955023a27b94cfc80924d2632b8345b5b9ec6be7a94418aba916b97"
+    },
+    {
+      "article_id": "article:3ddc6800c9a301899800497e",
+      "original_five_fields": {
+        "title": "Wo kann man 3D-Bogenschießen in der Halle betreiben?",
+        "target_keyword": "3d indoor bogenschießen",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "2f2c250afd89df2ed97c9d77e25c0bbb4cfba0a688690db42a6c9c64ba3da2ab"
+      },
+      "current_html_sha256": "f9c7b95945b3e4af809320c37cf2c88eb68820dbc9adaf102e20e721e20efebd"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "structural_checker",
       "findings": [
         {
-          "rule_id": "VERB_FEM_SUBST",
-          "message": "Bitte prüfen Sie, ob \"Suche\" hier als Nomen gebraucht wird und daher großgeschrieben werden muss.",
-          "offset": 5879,
-          "length": 5,
-          "replacements": [
-            "Suche"
-          ]
+          "article_id": "article:d196d539e53c7a268367d2cd",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "rc modellbau autos zum selber bauen",
+            "original_title": "Ferngesteuerte Modellautos als Bausatz auswählen",
+            "literal_keyword_string_not_required": true
+          }
+        },
+        {
+          "article_id": "article:28b224adedf7319f8ab60ca5",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "modellautos kaufen",
+            "original_title": "Worauf es beim Kauf von Modellautos ankommt",
+            "literal_keyword_string_not_required": true
+          }
+        },
+        {
+          "article_id": "article:b73bef420431d88a130eb8e3",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "modellbau autos ferngesteuert",
+            "original_title": "Ferngesteuerte Modellautos passend zum Einsatz auswählen",
+            "literal_keyword_string_not_required": true
+          }
+        },
+        {
+          "article_id": "article:eb16cebf1878a4238d4734e7",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "3d parcour bogenschießen brandenburg",
+            "original_title": "Wo kann man in Brandenburg 3D-Bogenschießen?",
+            "literal_keyword_string_not_required": true
+          }
+        },
+        {
+          "article_id": "article:3ddc6800c9a301899800497e",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "3d indoor bogenschießen",
+            "original_title": "Wo kann man 3D-Bogenschießen in der Halle betreiben?",
+            "literal_keyword_string_not_required": true
+          }
         }
       ]
     }
   ],
+  "category_repair_instruction": null,
   "next_submission_same_existing_file": "kmulti_author_drafts/805b71fc36bd12f1c68fb363213e67e90afb469b281039010b392c80ad8d0ee4.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
   "publish_allowed": false
 }
