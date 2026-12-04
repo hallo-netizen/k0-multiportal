@@ -2,13 +2,253 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "805b71fc36bd12f1c68fb363213e67e90afb469b281039010b392c80ad8d0ee4",
-  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
-  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
-  "reason": "ORIGINAL_SOURCE_OWNER_RECEIPT_NOT_SUBMITTED",
-  "actual_qa_owner_failure_groups": [],
-  "next_submission_same_existing_file": "kmulti_source_semantic_reviews/805b71fc36bd12f1c68fb363213e67e90afb469b281039010b392c80ad8d0ee4.json",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "original_article_ids": [
+    "article:d196d539e53c7a268367d2cd",
+    "article:28457029a98fc0bb0ae06f97",
+    "article:28b224adedf7319f8ab60ca5",
+    "article:b73bef420431d88a130eb8e3",
+    "article:eb16cebf1878a4238d4734e7",
+    "article:4496a6a9717b605fb7d934b5",
+    "article:3ddc6800c9a301899800497e"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:d196d539e53c7a268367d2cd",
+      "original_five_fields": {
+        "title": "Ferngesteuerte Modellautos als Bausatz auswählen",
+        "target_keyword": "rc modellbau autos zum selber bauen",
+        "category": "automodellbau-bausaetze-und-planung",
+        "article_type": "Beratung",
+        "plan_slot": "1f8563e896120de67765e80ea6737a55141bbd8ddff4a93d313bcad3217f5fcd"
+      },
+      "current_html_sha256": "7c1d7752a0dc96b89bcc83cdedc1fbd924386ec0d9c498f7f4eff495c69c48b6"
+    },
+    {
+      "article_id": "article:28457029a98fc0bb0ae06f97",
+      "original_five_fields": {
+        "title": "Mini LEDs für den Modellbau auswählen",
+        "target_keyword": "mini led modellbau",
+        "category": "elektronikbasteln-bauteile-schaltungen",
+        "article_type": "Beratung",
+        "plan_slot": "d55494472029fa781ff933302bbadcaddf7a465e4a2b691f5d21772c5bfb4b89"
+      },
+      "current_html_sha256": "0a38070c19ebc2be80dec998a5d4e75e11b110c4fd2b4eef46d5c23347d5f792"
+    },
+    {
+      "article_id": "article:28b224adedf7319f8ab60ca5",
+      "original_five_fields": {
+        "title": "Worauf es beim Kauf von Modellautos ankommt",
+        "target_keyword": "modellautos kaufen",
+        "category": "modellautos-kaufen-tauschen-dokumentieren",
+        "article_type": "Beratung",
+        "plan_slot": "193c2fa247af25e10ea83bae6daaa7043e2a2771748ab80e8e50f06882c267f8"
+      },
+      "current_html_sha256": "a0460799112e63eded9be6e2b87cad23404060ae72d5330a65450f5ab8306d97"
+    },
+    {
+      "article_id": "article:b73bef420431d88a130eb8e3",
+      "original_five_fields": {
+        "title": "Ferngesteuerte Modellautos passend zum Einsatz auswählen",
+        "target_keyword": "modellbau autos ferngesteuert",
+        "category": "automodellbau-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "dba88c42ad4ce33985302dc620c1e407996dc318bc29c7126d175b8e6654ecf6"
+      },
+      "current_html_sha256": "955c4f33cc48f5113c99fd5178e303ba9dd6d32ea3aec4730a61b12fe41bc4f0"
+    },
+    {
+      "article_id": "article:eb16cebf1878a4238d4734e7",
+      "original_five_fields": {
+        "title": "Wo kann man in Brandenburg 3D-Bogenschießen?",
+        "target_keyword": "3d parcour bogenschießen brandenburg",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "c142c5b8e59ee0dc75b8b7d0e10d172d36bce8b01d7db1da4fb12f1ae070bcc0"
+      },
+      "current_html_sha256": "cf77acd04bb6922b9d0728aea69ae9e780e993bd2cf898c3e77c029cdc0b44ad"
+    },
+    {
+      "article_id": "article:4496a6a9717b605fb7d934b5",
+      "original_five_fields": {
+        "title": "Wo kann man im Allgäu 3D-Bogenschießen?",
+        "target_keyword": "3d bogenschießen allgäu",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "bde5983bdc4fe5582c26199a4153dc811821f3c17129c395a2d09b095807a331"
+      },
+      "current_html_sha256": "52b1bfc88ecfb2ebedeb11d45e42bda9afa2883bb4d4d2e9963c6d0c1571432b"
+    },
+    {
+      "article_id": "article:3ddc6800c9a301899800497e",
+      "original_five_fields": {
+        "title": "Wo kann man 3D-Bogenschießen in der Halle betreiben?",
+        "target_keyword": "3d indoor bogenschießen",
+        "category": "3d-bogenschiessen-einstieg-parcours",
+        "article_type": "FAQ",
+        "plan_slot": "2f2c250afd89df2ed97c9d77e25c0bbb4cfba0a688690db42a6c9c64ba3da2ab"
+      },
+      "current_html_sha256": "1da15e8fad27a84581aedf6dc8f03b2c39a64c125b2aa6a9b7c75dd493dfa508"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "structural_checker",
+      "findings": [
+        {
+          "article_id": "article:d196d539e53c7a268367d2cd",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "rc modellbau autos zum selber bauen",
+            "original_title": "Ferngesteuerte Modellautos als Bausatz auswählen",
+            "literal_keyword_string_not_required": true
+          }
+        },
+        {
+          "article_id": "article:28b224adedf7319f8ab60ca5",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "modellautos kaufen",
+            "original_title": "Worauf es beim Kauf von Modellautos ankommt",
+            "literal_keyword_string_not_required": true
+          }
+        },
+        {
+          "article_id": "article:b73bef420431d88a130eb8e3",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "modellbau autos ferngesteuert",
+            "original_title": "Ferngesteuerte Modellautos passend zum Einsatz auswählen",
+            "literal_keyword_string_not_required": true
+          }
+        },
+        {
+          "article_id": "article:eb16cebf1878a4238d4734e7",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "3d parcour bogenschießen brandenburg",
+            "original_title": "Wo kann man in Brandenburg 3D-Bogenschießen?",
+            "literal_keyword_string_not_required": true
+          }
+        },
+        {
+          "article_id": "article:3ddc6800c9a301899800497e",
+          "rule_id": "title.keyword_required",
+          "evidence": {
+            "original_target_keyword": "3d indoor bogenschießen",
+            "original_title": "Wo kann man 3D-Bogenschießen in der Halle betreiben?",
+            "literal_keyword_string_not_required": true
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:d196d539e53c7a268367d2cd",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "7c1d7752a0dc96b89bcc83cdedc1fbd924386ec0d9c498f7f4eff495c69c48b6"
+          }
+        },
+        {
+          "article_id": "article:d196d539e53c7a268367d2cd",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 13,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:28457029a98fc0bb0ae06f97",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "0a38070c19ebc2be80dec998a5d4e75e11b110c4fd2b4eef46d5c23347d5f792"
+          }
+        },
+        {
+          "article_id": "article:b73bef420431d88a130eb8e3",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "955c4f33cc48f5113c99fd5178e303ba9dd6d32ea3aec4730a61b12fe41bc4f0"
+          }
+        },
+        {
+          "article_id": "article:eb16cebf1878a4238d4734e7",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "cf77acd04bb6922b9d0728aea69ae9e780e993bd2cf898c3e77c029cdc0b44ad"
+          }
+        },
+        {
+          "article_id": "article:4496a6a9717b605fb7d934b5",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "52b1bfc88ecfb2ebedeb11d45e42bda9afa2883bb4d4d2e9963c6d0c1571432b"
+          }
+        },
+        {
+          "article_id": "article:3ddc6800c9a301899800497e",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "1da15e8fad27a84581aedf6dc8f03b2c39a64c125b2aa6a9b7c75dd493dfa508"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:eb16cebf1878a4238d4734e7",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0791,
+            "original_type_minimum": 0.08
+          }
+        },
+        {
+          "article_id": "article:4496a6a9717b605fb7d934b5",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.074,
+            "original_type_minimum": 0.08
+          }
+        }
+      ]
+    }
+  ],
+  "category_repair_instruction": null,
+  "next_submission_same_existing_file": "kmulti_author_drafts/805b71fc36bd12f1c68fb363213e67e90afb469b281039010b392c80ad8d0ee4.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
   "publish_allowed": false
 }
