@@ -56,7 +56,8 @@ class OriginalLinkOwnerRegression(unittest.TestCase):
         self.assertEqual(rule(new,'links.registry_active')['status'],'PASS')
         self.assertFalse(self.after['all_107_pre_wordpress_hard_pass'])
         self.assertFalse(self.after['wordpress_import_created'])
-        self.assertEqual(new['actual_checks_executed_here'],old['actual_checks_executed_here'])
+        self.assertEqual(new['actual_checks_executed_here']+len(new['upstream_title_rule_ids']),old['actual_checks_executed_here'])
+        self.assertEqual(len(new['rules']['results']),len(old['rules']['results']))
         print('ORIGINAL AIRBRUSH RECEIPT BEFORE PASS; CURRENT ORIGINAL QA FAILS EXACT 3 LABELS AND PLACEMENT; NO NEW RULE')
     def test_positive_and_negative_real_category_pairs(self):
         registry=self.source['items'][self.idx]['original_wp_link_registry']
