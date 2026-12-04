@@ -1,0 +1,189 @@
+{
+  "contract": "KMULTI_HOBBY_APPROVED_FIVE_TYPE_RULEBOOK_BUNDLE_V1",
+  "portal_id": "hobby_depot",
+  "status": "KMULTI_HOBBY_RULEBOOKS_APPROVED_AND_VERIFIED",
+  "shared_catalog_sha256": "747276597c8088eb2b4d5ab1fe5d65affd1c9122ce54cfd7b3b699162adb368c",
+  "shared_hobby_rules": {
+    "contract": "HOBBYDEPOT_EINMALIGE_GEMEINSAME_REDAKTIONSREGELN_V1",
+    "status": "KMULTI_HOBBY_SHARED_RULES_APPROVED_AND_VERIFIED",
+    "portal_id": "hobby_depot",
+    "applies_to_exact_original_types": [
+      "Beratung",
+      "FAQ",
+      "Pflege",
+      "Vergleich",
+      "Anleitung"
+    ],
+    "owner": "HOBBYDEPOT_EDITORIAL_RULES_ONCE",
+    "application": "EINMAL je Inhaltspunkt durch zuständige vorhandene Station, keine zusätzliche Prüfstation oder Entscheidung",
+    "origin": "Zwölf in fünf Hobbydepot-Arbeitsentwürfen identische Regeln ohne Textänderung zentralisiert; K0/K-Multi bleibt unberührt",
+    "shared_rules": [
+      {
+        "id": "H01_PORTAL_EINMALIG",
+        "owner": "WORDPRESS_MINI",
+        "rule": "Nur die bereits festgelegte Hobbydepot-Portalidentität aus dem unveränderten WordPress-Beleg übernehmen; keine zusätzliche Portalentscheidung oder neue Datei."
+      },
+      {
+        "id": "H02_TYP_EINMALIG",
+        "owner": "WORDPRESS_MINI",
+        "rule": "Kategorie, Keyword, Titel und Beitragsart vor der Übergabe einmalig festlegen; Kategoriebezeichnung oder Menü-Rubrik bestimmen nicht automatisch die Beitragsart."
+      },
+      {
+        "id": "H03_FAKTEN_EINMALIG",
+        "owner": "SHARED_RESEARCH",
+        "rule": "Veränderliche Preise, Bestimmungen, Sicherheitsangaben und Leistungsversprechen mit aktuellen geeigneten Originalquellen prüfen; ungeklärte Angaben offenlassen statt erfinden."
+      },
+      {
+        "id": "H04_SPRACHE_EINMALIG",
+        "owner": "SINGLE_QUALITY",
+        "rule": "Korrektes, verständliches Deutsch; Tätigkeitsnamen natürlich beugen, etwa 'Münzen sammeln' statt 'Münzen ausüben'; keine Keyword-Ketten."
+      },
+      {
+        "id": "H05_KONKRETER_NUTZEN",
+        "owner": "ARTICLE_AUTHOR",
+        "rule": "Absätze beantworten die jeweilige Leserabsicht konkret. Keine Wiederholungen, Füllabschnitte oder frei erfundenen Beispiele. Eine einzelne wichtige Entscheidung oder praktische Erkenntnis darf als kurzer, klarer Merksatz hervorgehoben werden, aber nur bei wirklichem Mehrwert; denselben Satz nicht nochmals im Fließtext wiederholen."
+      },
+      {
+        "id": "H06_SICHERHEIT",
+        "owner": "ARTICLE_AUTHOR",
+        "rule": "Bei Werkzeugen, Elektrik, Chemie, Feuer, Bewegung, Tieren und Umwelt passende reale Risiken und sichere Grenzen erläutern; keine gefährliche Anleitung. Wenn Leser unmittelbar mit einer Tätigkeit beginnen sollen, die wesentlichen Sicherheitsgrenzen vor den Arbeitsschritten verständlich nennen. Ein eigener Sicherheitsabschnitt ist nur bei echten themenspezifischen Risiken sinnvoll."
+      },
+      {
+        "id": "H07_KEINE_ERFINDUNGEN",
+        "owner": "SHARED_RESEARCH",
+        "rule": "Keine erfundenen eigenen Tests, Vereinsangebote, Kurse, Ortsangaben, Ereignisse, Zitate, Bewertungen oder Erfahrungsberichte."
+      },
+      {
+        "id": "H08_LINKS_EXISTIEREND",
+        "owner": "ARTICLE_AUTHOR",
+        "rule": "Interne Links nur auf wirklich existierende, thematisch passende WordPress-Ziele mit korrektem sichtbarem Titel; keine erfundenen Linkziele. Die unveränderten allgemeinen Link- und Strukturregeln gelten vollständig."
+      },
+      {
+        "id": "H09_WERBUNG_GETRENNT",
+        "owner": "ARTICLE_AUTHOR",
+        "rule": "Affiliate-Links und Produktangebote sind keine fachlichen Beweise, keine erkauften Sieger und keine Grundlage für unbelegte Preise."
+      },
+      {
+        "id": "H10_ABSCHLUSS",
+        "owner": "ARTICLE_AUTHOR",
+        "rule": "Schluss fasst die geprüften Aussagen und praktische Konsequenzen zusammen und enthält keine neuen unbewiesenen Tatsachen."
+      },
+      {
+        "id": "H11_QUALITAET_NUR_EINMAL",
+        "owner": "SINGLE_QUALITY",
+        "rule": "Die zuständige gemeinsame Qualitätsstelle prüft jeden Inhaltspunkt einmal; Korrekturen gehen an dieselbe Schreibstelle, keine nachgeschaltete zweite Redaktion."
+      },
+      {
+        "id": "H12_NUR_ENTWURF",
+        "owner": "WORDPRESS_IMPORT",
+        "rule": "Nur freigegebene Entwurfsdatei für die originale WordPress-Zielkategorie; keine automatische Veröffentlichung, kein Fantasie-Magazin-Ziel."
+      }
+    ],
+    "scope": "Hobbydepot-Büro; nur Redaktionsvorschlag, nicht produktiv aktiv",
+    "single_owner_nonrule_context": {
+      "common_status": "HOBBY_EDITORIAL_DRAFT_NOT_RUNTIME_APPROVED",
+      "original_wordpress_type_capabilities": [
+        "Beratung",
+        "FAQ",
+        "Pflege",
+        "Vergleich",
+        "Anleitung"
+      ],
+      "no_runtime_dependency_on_k0_or_other_portals": true,
+      "source_read_only": "Hobbydepot plugin 0.4.24.18; actual WP package contract; K0 only reference, no copying",
+      "no_wordpress_plugin_change": true,
+      "no_auto_publication": true,
+      "single_quality_owner_only": true,
+      "read_once_at_hobby_rulebook_owner": true,
+      "no_duplicate_checkers": true,
+      "optional_reader_elements": {
+        "authority": "ARTICLE_AUTHOR for content; HD003_DESIGN_TEMPLATE_KIT exclusively for appearance; SINGLE_QUALITY for once-only QA",
+        "reference_article": "[DESIGNTEST] Zweileiner oder Vierleiner – welcher Lenkdrachen passt zu dir?",
+        "reference_wordpress_post_id": 904015,
+        "reference_confirmed_headings": [
+          "Auf einen Blick",
+          "Für wen ist welcher Drachen sinnvoll?",
+          "Vor dem ersten Flug: kurze Checkliste",
+          "Wichtig für die Sicherheit",
+          "Häufige Fragen"
+        ],
+        "historic_merksatz_colored_box": "USER_REPORTED_VISUAL_EXAMPLE_NOT_INDEPENDENTLY_VERIFIED_FROM_WP_BODY",
+        "merksatz": "Optional 1–2 kurze sachliche Sätze mit eigenständiger Erkenntnis. Redaktionelle Markierung einmalig; dezenter farbiger Kasten ausschließlich aus dem vorhandenen Hobbydepot-Design. Keine Inline-Farben/HTML-Gestaltung aus der Textmaschine.",
+        "summary_at_a_glance": "Optionales 'Auf einen Blick' bei längeren Beratungen, Vergleichen oder Anleitungen, sofern 2–4 konkrete Punkte Orientierung geben. Nicht als neue Pflichtüberschrift für jeden Artikel.",
+        "safety": "Bereits H06_SICHERHEIT; keine duplizierte Sicherheitsregel in jedem Typ.",
+        "checklist": "Nur dort, wo es wirklich eine sinnvolle Vorbereitung, Kontrolle oder Startentscheidung gibt; keine künstlichen Kästchen.",
+        "short_followup_questions": "Optional für Beratung, Vergleich, Anleitung und Pflege: nur neue konkrete Restfragen, nicht die gleichen Sätze noch einmal. Die Beitragsart FAQ bleibt selbst eine einzige Frage; dort kein zweiter FAQ-Fragenblock.",
+        "same_single_editorial_owner": true,
+        "does_not_change_wordpress_type": true,
+        "old_design_plugin_not_modified": true,
+        "does_not_activate_wordpress_publication": true
+      }
+    },
+    "general_text_rule_inheritance": {
+      "contract": "KMULTI_UNCHANGED_GENERAL_TEXT_RULES_INHERIT_V1",
+      "values_path": "offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json",
+      "values_git_blob_sha": "ed5e058ffd76571b94c739dd1d85b482d24e4a65",
+      "catalog_path": "offline_rules/shared/RULE_CATALOG.json",
+      "catalog_git_blob_sha": "0c66a8589eac6081bbcb54bb0a1eb34e2de0d6ee",
+      "scope": "COMMON_TEXT_FORMAT_AND_QUALITY_VALUES_NOT_FOREIGN_PORTAL_FACHREGELN",
+      "k0_runtime_called": false,
+      "portal_specific_format_override_allowed": false
+    }
+  },
+  "books": {
+    "FAQ": {
+      "contract": "HOBBYDEPOT_EIGENSTAENDIGES_BEITRAGSREGELBUCH_V1",
+      "status": "KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED",
+      "portal_id": "hobby_depot",
+      "original_wordpress_type_is_authority": true,
+      "wordpress_article_type": "FAQ",
+      "hobby_rulebook_id": "HOBBY_FAQ",
+      "intent": "Eine einzelne abgegrenzte konkrete Frage lässt sich mit klarer, belastbarer Antwort lösen.",
+      "not_this_type": "Keine mehrteilige Kaufberatung, keine komplette Bau- oder Arbeitsanleitung, kein systematischer Vergleich.",
+      "article_structure": [
+        "Frage exakt als natürliche Überschrift.",
+        "Direkte Antwort bereits im ersten Absatz.",
+        "Nur notwendige Gründe, Bedingungen, Verbands-/Ortsunterschiede und passende Praxisbeispiele.",
+        "Bei einer zentralen, leicht missverständlichen Antwort optional ein kurzer Merksatz nach H05; keine künstlichen Kästen und keine zweite Sammlung 'Häufige Fragen'.",
+        "Die unveränderten allgemeinen Fazit- und Gliederungspflichten erfüllen; im Fazit eine kurze praktische Handlung nennen."
+      ],
+      "additional_type_rules": [
+        {
+          "id": "F01_ANTWORT_DIREKT",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Die Hauptfrage im Einstieg wirklich beantworten; nicht mit 'Das kommt darauf an' ohne anschließende Erklärung abwimmeln."
+        },
+        {
+          "id": "F02_EINE_FRAGE",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Keine zusätzlichen, nur lose verwandten Fragen sammeln, um Länge zu erzeugen."
+        },
+        {
+          "id": "F03_REGELN_STAND",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Bei Bestimmungen den zuständigen Verband/Betreiber und Stand trennen; Turnier- und Freizeitregeln nicht vermischen."
+        },
+        {
+          "id": "F04_KEINE_FAKE_WERTE",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Keine erfundenen Preise, Entfernungen, Öffnungszeiten oder durchschnittlichen Jahreskosten."
+        },
+        {
+          "id": "F05_KURZE_HANDLUNG",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Wo sinnvoll, eine unmittelbar hilfreiche nächste Handlung geben. Mehrere notwendige Schritte als sinnvolle Checkliste; die allgemeinen Listen-, Abschnitts- und Fazitpflichten bleiben unverändert. Kein zweiter lose verwandter FAQ-Fragenblock."
+        }
+      ],
+      "format_guidance": {
+        "values_are": "SHARED_GENERAL_HARD_TEXT_RULES_INHERITED_UNCHANGED",
+        "general_text_rule_inheritance": "05_GEMEINSAME_REGELN.json#general_text_rule_inheritance",
+        "no_hobby_word_heading_link_list_table_or_conclusion_override": true
+      },
+      "examples_from_hobby_topics": [
+        "Welche Regeln gelten beim 3D-Bogenschießen?",
+        "Wie finde ich einen 3D-Bogenparcours?"
+      ],
+      "shared_hobby_policy_ref": "05_GEMEINSAME_REGELN.json"
+    }
+  }
+}
