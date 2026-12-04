@@ -456,45 +456,55 @@ class OriginalHobbyRulesIntoOneCatalog(unittest.TestCase):
 
 
 class ExistingHobbyTitleKeywordIntentRegression(unittest.TestCase):
-    """Regression of original Hobby title-keyword QA; no second article checker."""
+    """The original title decision is upstream, not another K-Multi matcher."""
 
     @classmethod
     def setUpClass(cls):
-        from hobby_trial.kmulti_hobby_bridge import _hobby_title_matches_keyword_intent
-        cls.match = staticmethod(_hobby_title_matches_keyword_intent)
+        from portal_auto.kmulti_portal_entry import (verify_source, load_registry,
+            original_title_handoff_results, UPSTREAM_TITLE_RULE_IDS, EntryBlocked)
+        cls.verify = staticmethod(verify_source)
+        cls.handoff = staticmethod(original_title_handoff_results)
+        cls.blocked = EntryBlocked
+        cls.title_ids = UPSTREAM_TITLE_RULE_IDS
         root = Path(__file__).resolve().parents[1]
-        cls.batch = load(root / 'kmulti_inbox' /
-            '20261130-hobbydepot-12-user-original-wordpress.json')['k0_intake']['items']
-        cls.stop = set(load(root / 'offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json')
-            ['heading']['significant_keyword_stop_tokens'])
+        cls.package = load(root / 'kmulti_inbox' /
+            '20261130-hobbydepot-12-user-original-wordpress.json')
+        cls.registry = load_registry(root / 'offline_writer_dev/portal_auto/KMULTI_PORTAL_REGISTRY.json')
+        cls.rules = load(root / 'offline_rules/shared/RULE_CATALOG.json')['rules']
 
-    def test_all_twelve_real_original_hobby_titles_match_original_keywords(self):
-        self.assertEqual(len(self.batch), 12)
-        for row in self.batch:
-            with self.subTest(title=row['title']):
-                self.assertTrue(self.match(row['title'], row['target_keyword'],
-                                           row['article_type'], self.stop))
-    
-    def test_fernglas_dative_same_reader_question(self):
-        self.assertTrue(self.match(
-            'Kann man den Mond mit einem Fernglas beobachten?',
-            'Kann man den Mond mit dem Fernglas beobachten?', 'FAQ', self.stop))
+    def test_all_twelve_real_original_hobby_titles_remain_unchanged(self):
+        routed=self.verify(self.package,self.registry)
+        self.assertEqual(len(routed['items']),12)
+        self.assertEqual([x['original_five_fields'] for x in routed['items']],
+                         self.package['k0_intake']['items'])
+        receipt=self.package['word_press_order_receipt']
+        for issuer in receipt['items']:
+            result=self.handoff(self.rules,receipt,issuer)
+            self.assertEqual(set(result),self.title_ids)
+            for status,proof in result.values():
+                self.assertEqual(status,'NOT_APPLICABLE')
+                self.assertEqual(proof['original_five_fields'],issuer['metadata_binding'])
+                self.assertFalse(proof['semantic_rechecked_here'])
 
-    def test_comparison_keyword_besser_matches_vergleichen_title(self):
-        self.assertTrue(self.match(
-            'Fernrohr oder Fernglas für die Sternbeobachtung vergleichen',
-            'Was ist besser, Fernrohr oder Fernglas?', 'Vergleich', self.stop))
+    def test_changed_title_still_rejected(self):
+        changed=copy.deepcopy(self.package)
+        changed['k0_intake']['items'][0]['title']+=' verändert'
+        with self.assertRaises(self.blocked):
+            self.verify(changed,self.registry)
 
-    def test_different_subject_and_missing_subject_are_still_rejected(self):
-        self.assertFalse(self.match(
-            'Kann man den Saturn mit einem Fernglas beobachten?',
-            'Kann man den Mond mit dem Fernglas beobachten?', 'FAQ', self.stop))
-        self.assertFalse(self.match(
-            'Kann man den Mond beobachten?',
-            'Kann man den Mond mit dem Fernglas beobachten?', 'FAQ', self.stop))
-        self.assertFalse(self.match(
-            'Fernrohr oder Fernglas vergleichen',
-            'Wird die Jupitersonde wiedergefunden?', 'Vergleich', self.stop))
+    def test_changed_keyword_still_rejected(self):
+        changed=copy.deepcopy(self.package)
+        changed['k0_intake']['items'][0]['target_keyword']+=' verändert'
+        with self.assertRaises(self.blocked):
+            self.verify(changed,self.registry)
+
+    def test_non_title_rules_still_require_quality_owner(self):
+        receipt=self.package['word_press_order_receipt']
+        result=self.handoff(self.rules,receipt,receipt['items'][0])
+        self.assertEqual(set(result),self.title_ids)
+        self.assertNotIn('facts.trace_binding',result)
+        self.assertNotIn('lt68.language_zero_unresolved',result)
+        self.assertNotIn('wordpress.semantic_category_binding',result)
 
 if __name__=="__main__":
     unittest.main(verbosity=2)
