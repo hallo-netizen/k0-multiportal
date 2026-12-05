@@ -135,3 +135,75 @@ Vor einer WordPress-Schreiboperation müssen noch zwei Dinge belegt werden:
 **Verbindungsstatus am 05.12.2026:** Die WordPress-App ist verfügbar, aber nicht verbunden. Deshalb gab es keinen WordPress-Schreibzugriff und keine Produktkartenänderung. Der nächste Live-Test ist vorbereitet, aber noch nicht ausgeführt.
 
 **Getrenntes Parallelereignis:** Während dieses Prüfauftrags hat die eigenständige K-Multi-Automation auf dem Originalzweig einen Hobby-Auftrag gespeichert (Commit `b13ffa80edac904e5c5c776df970ae6ee6f826e4`, Autor `kmulti-original-hobby-live-intake`, Dateien unter `kmulti_approved_rulebooks/` und `kmulti_author_jobs/`). Dieser Commit stammt nicht aus dem Produktzuordnungstest. Unsere Produktzuordnungsänderungen liegen ausschließlich im Zweig `test/hab-productmatch-20261204`; `main` blieb unverändert.
+
+
+## 12. Original RC58-Entscheidungsliste und Korrektur – 05.12.2026
+
+**Wichtige Korrektur der bisherigen Arbeitsannahme:** Das Originalplugin RC58 besitzt bereits den offiziellen iPN-Produktfeed-Abruf. Es gibt keinen fehlenden Importweg und keinen Grund, einen neuen zu bauen. Die Diagnose enthält die Rohfelder nicht; RC58 ruft sie über die vorhandene iPN-API für die Hab-Werbefläche ab. Ein echter Abruf wurde in diesem Auftrag noch nicht ausgeführt, weil die aktuelle authentifizierte WordPress-/iPN-Verbindung nicht verfügbar ist.
+
+### 12.1 Tatsächlicher Stand der bestehenden Artikel
+
+Aus dem Originalarchiv `HAB-Affiliate-0.1.55-rc58-KI-AUSWAHL-UND-IDEALO-ABDECKUNG.zip`:
+
+- 149 Artikelentscheidungen im Manifest.
+- 149/149 Artikelnummern und Titel stimmen mit dem Original-WordPress-Export überein.
+- 16 Artikel hatten konkrete Produktauswahlen mit insgesamt 27 Produktverweisen.
+- Alle 27 Produkt-IDs, Titel und Quellen stimmen mit konkreten Produkten im gespeicherten Bestand überein.
+- 64 Artikelentscheidungen enthalten zusätzlich einen erkannten Produktbedarf; zwei dieser Artikel haben zugleich bereits ein konkretes Angebot.
+- Statusverteilung im Originalmanifest: 16 `prepared`, 62 `feed_gap`, 71 `not_commercial`.
+- 61 Produktfamilien mit 70 Artikelverknüpfungen.
+
+Das ist die vorhandene einmalige fachliche Entscheidung für den 149er-Bestand. Es muss nicht erneut jeder Artikel von vorn entschieden werden.
+
+### 12.2 Nachweisbarer Fehler im Original-PHP-Feedmatcher
+
+Der bisherige 28-Fälle-Holdout prüfte den allgemeinen Kategorienübersetzer, nicht den vollständigen RC58-Artikelplan. Deshalb wurde zusätzlich die originale PHP-Methode `PPAR_Idealo_Trait::idealo_match_feed_row_to_concept` lokal ausgeführt.
+
+- 29 reale Produkttitel (28 vorhandene Holdout-Fälle plus E-Bike-Akkuschließzylinder).
+- Sechs Produktfamilien mit den Originalbezeichnungen aus dem Hab-Bridge-Code: Alarmanlage, Bewegungsmelder, Video-Türsprechanlage, Rauchmelder, Kohlenmonoxidmelder und Schließzylinder.
+- Anbieter-Kategorien waren Testwerte, weil sie im Diagnoseexport fehlen.
+- Ergebnis: **11 falsche Zuordnungen, 0 übersehene Positivfälle**.
+- Falsch zugeordnet wurden unter anderem: Rauch-/CO-Kombigeräte als reine CO-Melder, Warn-Aufkleber als Alarmanlage, Auto-/Wohnmobilalarmanlagen als allgemeine Alarmanlagen, Bewegungsmelder-Module, eine Türsprechanlagen-Außeneinheit und ein E-Bike-Akkuschließzylinder als Türschließzylinder.
+- Der originale Hab-Bridge-Katalog liefert derzeit keine negativen Ausschlussmarker (`hard_negative_markers` ist leer).
+
+**Folge:** Der allgemeine Produkt-Feedmatcher ist für eine pauschale Produktfreigabe noch nicht sicher. Die bestehende Artikelauswahl ist enger, aber auch dort wurde ein konkreter Fehler gefunden. Kein Live-Release.
+
+### 12.3 Korrektur der sechs betroffenen Artikelentscheidungen
+
+Das Produkt `990318 – Philips WelcomeHive Pro 2 Video-Türsprechanlage WLAN Außeneinheit Aluminium` ist eine Außeneinheit, kein vollständiges Türsprechanlagen-Set. RC58 hatte es in sechs Beiträgen als vollständiges Angebot ausgewählt.
+
+Im isolierten Korrekturkandidaten wurde es aus allen sechs Entscheidungen entfernt:
+
+- `990608`, `990710`, `990712`, `990822` und `990950` behalten das konkrete vollständige Balter-Angebot `990313`.
+- `990888` hat danach kein vollständiges Angebot mehr. Der Beitrag wird korrekt als `feed_gap` geführt und verwendet die bereits vorhandene Produktfamilie `hab-ai-wlan-video-tuerklingel`. Keine neue Produktfamilie, kein neuer Importweg.
+- Das falsche Produkt `990318` ist in keiner der korrigierten Produktauswahlen mehr enthalten.
+
+Korrigierte Zahlen:
+- 149 Artikel, 149/149 Titelgleichheit.
+- 15 Artikel mit konkreten Angeboten, 21 konkrete Produktverweise.
+- 65 Artikel mit erfasstem Produktbedarf.
+- Status: 15 `prepared`, 63 `feed_gap`, 71 `not_commercial`.
+- 61 bestehende Produktfamilien mit 71 Artikelverknüpfungen.
+
+### 12.4 Original-PHP-Artikelauswahl nach Korrektur
+
+Der originale Artikel-Auswahlpfad `PPAR_Article_Plans_Trait::hab_semantic_candidates_for_article` wurde lokal mit Testkampagnen ausgeführt:
+
+- **8/8 Prüfungen bestanden.**
+- Das falsche Produkt `990318` wird keinem der sechs betroffenen Artikel mehr zugeordnet.
+- Die fünf passenden Balter-Auswahlen und die Siedle-Auswahl bleiben erhalten.
+- Der WLAN-Beitrag kann ein künftig vollständiges Produkt über seine bereits vorhandene, spezifische Produktfamilie erhalten.
+- Die sechs zuvor beanstandeten alten generischen Zuordnungen erzeugen in dieser Artikelauswahl keine Produktkandidaten.
+
+Das ist ein lokaler PHP-Test mit nachgebildeten Kampagnen und kleinem Katalog, kein echter WordPress-Lauf und kein Nachweis der Händlerfreigabe oder Frontend-Ausgabe.
+
+### 12.5 Dauerhafte Ablage und Freigabestatus
+
+- Vollständiger Korrektur- und Prüfpack in der persönlichen Library: `/hab und bewahr/HAB-RC58-KORREKTUR-UND-PRUEFUNG-20261205.zip`.
+- Korrekturdatensatz und Testprüfer liegen zusätzlich im GitHub-Testzweig `test/hab-productmatch-20261204`.
+- Quellprüfsummen: RC58-ZIP `37d894dd4061c39da85cd3f785aecd601033e8e9524db8b7c27f555f6b4fd7c7`; ursprüngliches Entscheidungsmanifest `356679a8ea5a624df7b824a04dd643dc4ee8d0585ff600a5b452031faa925b88`; korrigierter Kandidat `773686377955157e3d94d2d7745138706160edf8f7134dfaf8a9414f80149dc9`.
+- Die frühere 29/29-Bestandsprüfung bleibt nur eine Prüfung der gespeicherten Bestandszahlen und Sperrregeln; sie ist kein Produktmatching-Nachweis.
+- Die 11 Fehlzuordnungen im Feedmatcher sind der aktuelle Hauptblocker. Der neue Korrekturkandidat ist **nicht** installiert.
+- Kein iPN-Livefeed abgerufen. Keine WordPress-Schreiboperation. Kein Produktivplugin geändert. K0 und K-Multi unverändert.
+
+**Nächster Schritt:** Die echten iPN-Feedfelder über den vorhandenen RC58-Abruf einmalig auf einer Testumgebung auslesen. Danach müssen die nachgewiesenen Fehltypen im bestehenden Matcher sicher ausgeschlossen oder die Artikelausgabe auf belegte Artikelentscheidungen begrenzt werden. Erst danach erneuter Ende-zu-Ende-Test. Keine Freigabe vorher.
