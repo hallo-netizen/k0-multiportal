@@ -104,3 +104,10 @@ Das sind Kandidaten aus realen Titeln und vorhandenen WordPress-Produkt-IDs. **K
 **Bedeutung des PASS:** Die Originalzahlen, die vorhandenen Altzuordnungen, die bekannten Fehlzuordnungen und die Sperrregeln sind reproduzierbar geprüft. Es ist **kein** Nachweis für eine Live-Produktkarte oder eine automatische semantische KI-Verarbeitung.
 
 **Nächster Blocker für den ersten WordPress-Livetest:** Der Original-idealo-Feed muss seine tatsächlichen Kategorie-/GTIN-/Trackingfelder liefern, und es wird ein authentifizierter WordPress-Testzugriff benötigt. Die Diagnoseflags `has_url` und `has_image` ersetzen diese Originalfelder nicht. Bis dahin bleibt jede neue Zuordnung nur Kandidat; die zwei falschen und drei unklaren Altzuordnungen bleiben gesperrt.
+
+## 9. Erweiterung des Bestands-Audits – 05.12.2026
+
+- Ergänzt wurden echte Negativfälle zum CO-Melder-Beitrag: Prüf-/Montagezubehör und reine Rauchmelder werden ausgeschlossen; Rauch-/CO-Kombigeräte bleiben bedingt.
+- Ergänzt wurden direkte Titelprüfungen für CO-Melder, Dummy-Kamera, Siedle-Video-Türsprechanlage und Mehrfamilienanlage.
+- Ein Zwischenlauf scheiterte ausschließlich an einem Syntaxfehler im neu ergänzten Python-Berichtsschreiber (wörtlicher Zeilenumbruch). Ursache behoben in Commit `cc1b237075ee195913e0188a089386b04d927401`; dies war kein Produkt- oder WordPress-Fehler.
+- Der endgültige Lauf wird nach dieser Korrektur einmalig abgewartet und im Anschluss hier eingetragen.
