@@ -207,3 +207,13 @@ Das ist ein lokaler PHP-Test mit nachgebildeten Kampagnen und kleinem Katalog, k
 - Kein iPN-Livefeed abgerufen. Keine WordPress-Schreiboperation. Kein Produktivplugin geändert. K0 und K-Multi unverändert.
 
 **Nächster Schritt:** Die echten iPN-Feedfelder über den vorhandenen RC58-Abruf einmalig auf einer Testumgebung auslesen. Danach müssen die nachgewiesenen Fehltypen im bestehenden Matcher sicher ausgeschlossen oder die Artikelausgabe auf belegte Artikelentscheidungen begrenzt werden. Erst danach erneuter Ende-zu-Ende-Test. Keine Freigabe vorher.
+
+### 12.6 Abschlusskontrolle des Korrekturpakets
+
+- Lokaler Prüflauf des gespeicherten Korrekturdatensatzes: **14/14 Prüfungen bestanden**.
+- Originaler PHP-Feedmatcher-Replay: **11 falsche Zuordnungen in 29 Fällen**.
+- Originaler PHP-Artikelauswahl-Replay nach Korrektur: **8/8 Prüfungen bestanden**.
+- Beide Original-PHP-Dateien bestanden `php -l`; das Korrektur-ZIP bestand den vollständigen ZIP-Integritätstest.
+- Paket in der Library: `/hab und bewahr/HAB-RC58-KORREKTUR-UND-PRUEFUNG-20261205.zip`.
+- Paket-SHA256: `7a94c48d280d3dc460c62ebd5f50017a4c5fd7a86d01a580a73969c573818cba`.
+- GitHub-Testdateien und Korrekturdatensatz liegen im Testzweig. **Für die neu hinzugefügten API-Commits ist kein neuer GitHub-Actions-Lauf nachgewiesen**; der ältere Lauf 47500270743 ist ausschließlich der frühere Bestandsaudit und darf nicht als Lauf dieser Korrektur ausgegeben werden.
