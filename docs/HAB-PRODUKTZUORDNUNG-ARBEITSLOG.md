@@ -306,3 +306,18 @@ Die GitHub-Actions-Läufe 47504230739 und 47504251291 scheiterten an einem falsc
 ## 16. Klarstellung zur Beitragsart Produktvergleich
 
 Der Hab-MINI-Export vom 04.12. enthält bei einem Produktvergleichsauftrag bereits das Feld product_package mit requested_article_type=Produktvergleich und konkreten Modell-IDs. Die separate Texterstellung-Diagnose vom 30.11. listet die K0-freigegebenen Artikeltypen jedoch nur als FAQ, Beratung, Vergleich, Anleitung und Bericht. Deshalb ist die vollständige Verarbeitung der Beitragsart Produktvergleich noch nicht Ende-zu-Ende nachgewiesen. Nicht mit der normalen Artikel-Produkt-Zuordnung vermischen.
+
+
+## 17. RC58-Ereignisse und WordPress-Rückweg im Originalcode geprüft – 05.12.2026
+
+- Nach einem normalen WordPress-Beitragsspeichern läuft bereits der Hook save_post_post → handle_article_plan_post_save. Er baut den gespeicherten Artikelplan, startet aber keine ChatGPT-Aufgabe.
+- Nach neuen/aktualisierten idealo-Kampagnen wird article_plan_bump_campaign_revision aufgerufen. Das aktualisiert die bestehenden Artikelpläne, startet aber keine ChatGPT-Aufgabe.
+- Das semantische Manifest wird derzeit ausschließlich über admin_post_ppar_hab_semantic_import per manuellem Administrator-JSON-Upload geschrieben.
+- Es gibt keine REST-Route und keine GitHub-Anbindung für dieses Manifest. Die vorhandenen REST-Routen im RC58-Code betreffen eBay und werden nicht zweckentfremdet.
+- Der manuelle Import verlangt den vollständigen bisherigen Artikelbestand und baut alle enthaltenen Artikelpläne neu auf. Für den Zielbetrieb braucht es einen authentifizierten, idempotenten Rückweg, der nur geänderte Artikelpläne neu aufbaut.
+- Neue Artikel werden erst nach dem normalen MINI/K-Multi-Import anhand ihrer echten WordPress-ID zugeordnet. Kein neues MINI-Feld, kein pool_key und keine zusätzliche MINI-Datei nötig.
+- Der bestehende iPN-Remote-Feed bleibt beim Zwölf-Stunden-Zeitplan. Kein zweiter Feedjob.
+
+Zentraler Vorschlag: https://github.com/hallo-netizen/affiliate-pferdeportal/blob/campus/produktvergleich-universal-20261202/protocol/PROJECT_MEMORY/KONZEPTENTWICKLUNG/ARTIKEL_PRODUKTZUORDNUNG/TECHNISCHER_MINIMALBRUECKENPLAN.md
+
+Dieser Brückenplan ist nur dokumentiert. Keine REST-Route, kein GitHub-Callback und keine WordPress-Schreiboperation wurden implementiert.
