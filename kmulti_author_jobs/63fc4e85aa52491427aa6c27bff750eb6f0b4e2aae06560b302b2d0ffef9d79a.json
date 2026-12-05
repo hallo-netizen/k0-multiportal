@@ -1,58 +1,693 @@
 {
-  "contract": "KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1",
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "63fc4e85aa52491427aa6c27bff750eb6f0b4e2aae06560b302b2d0ffef9d79a",
-  "status": "WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_wordpress_identity": "CURRENT_VERIFIED_BATCH",
-  "item_count": 3,
-  "items": [
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:5489c06de8469818ebdca60f",
-      "original_five_fields": {
-        "title": "Was ist über die Deutsche Meisterschaft 2023 im Bogenschießen auf dreidimensionale Ziele bekannt?",
-        "target_keyword": "deutsche meisterschaft 3d bogenschießen 2023",
-        "category": "3d-bogenschiessen-faq",
-        "article_type": "FAQ",
-        "plan_slot": "18da7aab6ec178f9f301a97d6ab277526fee69002756503ce7fdd346bc01e9e3"
-      },
-      "search_intent_from_original_wordpress": "Informationen zur Deutschen Meisterschaft im 3D-Bogenschießen 2023 finden, nach Wettbewerb und Veranstalter unterscheiden und die Jahresangabe beibehalten.",
-      "existing_research_order": "kmulti_research_orders/63fc4e85aa52491427aa6c27bff750eb6f0b4e2aae06560b302b2d0ffef9d79a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 174,
+          "length": 9,
+          "replacements": [
+            "Lebemann",
+            "Glücksmann",
+            "Lückenmann",
+            "Langemann",
+            "Düngemann",
+            "Liegemann",
+            "Würgemann"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 192,
+          "length": 8,
+          "replacements": [
+            "Rekurse",
+            "Reserve-",
+            "Rekursen",
+            "Rekurses"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 394,
+          "length": 9,
+          "replacements": [
+            "Pochender",
+            "Powernder"
+          ]
+        },
+        {
+          "rule_id": "DE_SUBJECT_VERB_AGREEMENT",
+          "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
+          "offset": 1578,
+          "length": 3,
+          "replacements": [
+            "sind"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1913,
+          "length": 9,
+          "replacements": [
+            "Lebemann",
+            "Glücksmann",
+            "Lückenmann",
+            "Langemann",
+            "Düngemann",
+            "Liegemann",
+            "Würgemann"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1994,
+          "length": 9,
+          "replacements": [
+            "Lebemann",
+            "Glücksmann",
+            "Lückenmann",
+            "Langemann",
+            "Düngemann",
+            "Liegemann",
+            "Würgemann"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3245,
+          "length": 5,
+          "replacements": [
+            "Black",
+            "Fleck",
+            "Blick",
+            "Flick",
+            "Glück",
+            "Flöz",
+            "Flach",
+            "Flöze",
+            "Blöcke",
+            "Pflock",
+            "Pflöcke",
+            "Flink",
+            "Fluch",
+            "Block",
+            "Flöte",
+            "Leck",
+            "Frick",
+            "Flieg",
+            "Flak",
+            "Flößt"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3442,
+          "length": 9,
+          "replacements": [
+            "Lebemann",
+            "Glücksmann",
+            "Langemann",
+            "Lückenmann",
+            "Düngemann",
+            "Liegemann",
+            "Würgemann"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3543,
+          "length": 9,
+          "replacements": [
+            "Pochender",
+            "Powernder"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5502,
+          "length": 9,
+          "replacements": [
+            "Lebemann",
+            "Glücksmann",
+            "Lückenmann",
+            "Langemann",
+            "Düngemann",
+            "Liegemann",
+            "Würgemann"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5539,
+          "length": 9,
+          "replacements": [
+            "Lebemann",
+            "Glücksmann",
+            "Lückenmann",
+            "Langemann",
+            "Düngemann",
+            "Liegemann",
+            "Würgemann"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5605,
+          "length": 5,
+          "replacements": [
+            "Black",
+            "Fleck",
+            "Blick",
+            "Flick",
+            "Glück",
+            "Flöz",
+            "Flach",
+            "Flöze",
+            "Blöcke",
+            "Pflock",
+            "Pflöcke",
+            "Flink",
+            "Fluch",
+            "Block",
+            "Flöte",
+            "Leck",
+            "Frick",
+            "Flieg",
+            "Flak",
+            "Flößt"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5961,
+          "length": 9,
+          "replacements": [
+            "Lebemann",
+            "Glücksmann",
+            "Lückenmann",
+            "Langemann",
+            "Düngemann",
+            "Liegemann",
+            "Würgemann"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:54631d88c52150435d7ec36d",
-      "original_five_fields": {
-        "title": "Wo kann man in Deggendorf auf dreidimensionale Bogenziele schießen?",
-        "target_keyword": "3d bogenschießen deggendorf",
-        "category": "3d-bogenschiessen-einstieg-parcours",
-        "article_type": "FAQ",
-        "plan_slot": "e6af1177804c8fb8772873b1ccd9c9385ca69e6e8727d4d01b0107e3a3260f01"
-      },
-      "search_intent_from_original_wordpress": "Konkrete Anlaufstellen für 3D-Bogenschießen in Deggendorf und unmittelbarer Umgebung finden.",
-      "existing_research_order": "kmulti_research_orders/63fc4e85aa52491427aa6c27bff750eb6f0b4e2aae06560b302b2d0ffef9d79a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 45,
+          "length": 9,
+          "replacements": [
+            "Donau Wald",
+            "Donauwald",
+            "Donautal",
+            "Donaufeld",
+            "Donauland",
+            "Donautals",
+            "Donaubad",
+            "Donaumast"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 62,
+          "length": 21,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 598,
+          "length": 21,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5451,
+          "length": 8,
+          "replacements": [
+            "Armbund",
+            "Commune",
+            "Notbund"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5790,
+          "length": 18,
+          "replacements": [
+            "Donau Wald-Parcours",
+            "Donauwald-Parcours",
+            "Donautal-Parcours",
+            "Donaufeld-Parcours",
+            "Donauland-Parcours"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:8ca975e92fd49e98848ce898",
-      "original_five_fields": {
-        "title": "Unimog von Toucan Hobby nach Ausstattung auswählen",
-        "target_keyword": "toucan hobby unimog",
-        "category": "rc-lkw-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "278e74c22f2ee36bc81bbccbfa7bcb4e7fd08dd4e4c04747a571428b1cf80b93"
-      },
-      "search_intent_from_original_wordpress": "Informationen zu Unimog-Modellen von Toucan Hobby finden und die passende RC-Modellausführung nach Ausstattung und Lieferumfang auswählen.",
-      "existing_research_order": "kmulti_research_orders/63fc4e85aa52491427aa6c27bff750eb6f0b4e2aae06560b302b2d0ffef9d79a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 12,
+          "length": 6,
+          "replacements": [
+            "Tukan",
+            "Duzen",
+            "Touran",
+            "Tukane",
+            "Tun",
+            "Tukans",
+            "Juan",
+            "Tufan",
+            "Lucas",
+            "Sudan",
+            "Turin",
+            "Luca",
+            "Lukas",
+            "Susan",
+            "Yukon",
+            "Quoten",
+            "Human",
+            "Thurn",
+            "Touren",
+            "Toskana"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 210,
+          "length": 4,
+          "replacements": [
+            "Liste",
+            "Litt",
+            "Liter",
+            "Live",
+            "Lido",
+            "Elite",
+            "Lise",
+            "Leite",
+            "Lidl",
+            "Lade",
+            "Lifte",
+            "Litte",
+            "Litze",
+            "Lote",
+            "Byte",
+            "Eide",
+            "Tide",
+            "Lid",
+            "Lider",
+            "Like"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 599,
+          "length": 4,
+          "replacements": [
+            "Liste",
+            "Litt",
+            "Liter",
+            "Live",
+            "Lido",
+            "Elite",
+            "Lise",
+            "Leite",
+            "Lidl",
+            "Lade",
+            "Lifte",
+            "Litte",
+            "Litze",
+            "Lote",
+            "Byte",
+            "Eide",
+            "Tide",
+            "Lid",
+            "Lider",
+            "Like"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 610,
+          "length": 6,
+          "replacements": [
+            "Tukan",
+            "Duzen",
+            "Touran",
+            "Tukane",
+            "Tun",
+            "Tukans",
+            "Juan",
+            "Tufan",
+            "Lucas",
+            "Sudan",
+            "Turin",
+            "Luca",
+            "Lukas",
+            "Susan",
+            "Yukon",
+            "Quoten",
+            "Human",
+            "Thurn",
+            "Touren",
+            "Toskana"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1423,
+          "length": 4,
+          "replacements": [
+            "Liste",
+            "Liter",
+            "Litt",
+            "Ltd",
+            "Lider",
+            "Live",
+            "Ließ",
+            "Lido",
+            "Lides",
+            "Elite",
+            "Titel",
+            "Lise",
+            "Leitet",
+            "Leite",
+            "Lyder",
+            "Lidl",
+            "Lief",
+            "Lade",
+            "Lifte",
+            "Leiter",
+            "Litte",
+            "Video",
+            "Litze",
+            "Lote",
+            "Leiten",
+            "Byte",
+            "Lied",
+            "Eide",
+            "Tide",
+            "Wider",
+            "Lid",
+            "Luther",
+            "Laden",
+            "Like",
+            "Leder"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2861,
+          "length": 4,
+          "replacements": [
+            "Liste",
+            "Litt",
+            "Liter",
+            "Live",
+            "Lido",
+            "Elite",
+            "Lise",
+            "Leite",
+            "Lidl",
+            "Lade",
+            "Lifte",
+            "Litte",
+            "Litze",
+            "Lote",
+            "Byte",
+            "Eide",
+            "Tide",
+            "Lid",
+            "Lider",
+            "Like"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2880,
+          "length": 4,
+          "replacements": [
+            "Liste",
+            "Litt",
+            "Liter",
+            "Live",
+            "Lido",
+            "Elite",
+            "Lise",
+            "Leite",
+            "Lidl",
+            "Lade",
+            "Lifte",
+            "Litte",
+            "Litze",
+            "Lote",
+            "Byte",
+            "Eide",
+            "Tide",
+            "Lid",
+            "Lider",
+            "Like"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2891,
+          "length": 6,
+          "replacements": [
+            "Tukan",
+            "Duzen",
+            "Touran",
+            "Tukane",
+            "Tun",
+            "Tukans",
+            "Juan",
+            "Tufan",
+            "Lucas",
+            "Sudan",
+            "Turin",
+            "Luca",
+            "Lukas",
+            "Susan",
+            "Yukon",
+            "Quoten",
+            "Human",
+            "Thurn",
+            "Touren",
+            "Toskana"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5076,
+          "length": 3,
+          "replacements": [
+            "PHP",
+            "PPP",
+            "PGP",
+            "PNG",
+            "PDP",
+            "PS",
+            "FDP",
+            "ÖVP",
+            "DNA",
+            "PC",
+            "PDS",
+            "ATP",
+            "BIP",
+            "BP",
+            "DNVP",
+            "DVP",
+            "HP",
+            "IP",
+            "MVP",
+            "NPD"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5086,
+          "length": 3,
+          "replacements": [
+            "RTL",
+            "RTS",
+            "RTW",
+            "RTC",
+            "RTU",
+            "RR",
+            "RT",
+            "RTF",
+            "RTX",
+            "DDR",
+            "ROM",
+            "TV",
+            "RAT",
+            "RUF",
+            "MTV",
+            "NDR",
+            "RIO",
+            "WDR",
+            "ATP",
+            "BR"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5096,
+          "length": 4,
+          "replacements": [
+            "Liste",
+            "Litt",
+            "Liter",
+            "Live",
+            "Lido",
+            "Elite",
+            "Lise",
+            "Leite",
+            "Lidl",
+            "Lade",
+            "Lifte",
+            "Litte",
+            "Litze",
+            "Lote",
+            "Byte",
+            "Eide",
+            "Tide",
+            "Lid",
+            "Lider",
+            "Like"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5355,
+          "length": 4,
+          "replacements": [
+            "Liste",
+            "Litt",
+            "Liter",
+            "Live",
+            "Lido",
+            "Elite",
+            "Lise",
+            "Leite",
+            "Lidl",
+            "Lade",
+            "Lifte",
+            "Litte",
+            "Litze",
+            "Lote",
+            "Byte",
+            "Eide",
+            "Tide",
+            "Lid",
+            "Lider",
+            "Like"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5442,
+          "length": 6,
+          "replacements": [
+            "Tukan",
+            "Duzen",
+            "Touran",
+            "Tukane",
+            "Tun",
+            "Tukans",
+            "Juan",
+            "Tufan",
+            "Lucas",
+            "Sudan",
+            "Turin",
+            "Luca",
+            "Lukas",
+            "Susan",
+            "Yukon",
+            "Quoten",
+            "Human",
+            "Thurn",
+            "Touren",
+            "Toskana"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5737,
+          "length": 4,
+          "replacements": [
+            "Liste",
+            "Litt",
+            "Liter",
+            "Live",
+            "Lido",
+            "Elite",
+            "Lise",
+            "Leite",
+            "Lidl",
+            "Lade",
+            "Lifte",
+            "Litte",
+            "Litze",
+            "Lote",
+            "Byte",
+            "Eide",
+            "Tide",
+            "Lid",
+            "Lider",
+            "Like"
+          ]
+        }
+      ]
     }
   ],
-  "source_owner_must_verify_original_facts": true,
-  "writer_must_return_to_existing_inbox": "kmulti_author_drafts/63fc4e85aa52491427aa6c27bff750eb6f0b4e2aae06560b302b2d0ffef9d79a.json",
+  "next_submission_same_existing_file": "kmulti_author_drafts/63fc4e85aa52491427aa6c27bff750eb6f0b4e2aae06560b302b2d0ffef9d79a.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
-  "writer_allowed_before_source_review": false,
   "publish_allowed": false
 }
