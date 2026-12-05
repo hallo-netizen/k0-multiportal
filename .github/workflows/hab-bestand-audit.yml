@@ -8,6 +8,8 @@ on:
       - 'tests/test_hab_existing_inventory_review.py'
       - 'tests/fixtures/hab-rc58-correction-20261205.json'
       - 'tests/test_hab_rc58_correction.py'
+      - 'tests/fixtures/hab-heading-audit-20261205.json'
+      - 'tests/test_hab_heading_audit.py'
       - '.github/workflows/hab-bestand-audit.yml'
 permissions:
   contents: read
@@ -28,6 +30,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 tests/test_hab_rc58_correction.py
+      - name: Artikel-Produkt-Zuordnung gegen echte WordPress-Überschriften prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tests/test_hab_heading_audit.py
       - name: Prüfberichte dauerhaft als GitHub-Artefakt ablegen
         uses: actions/upload-artifact@v4
         with:
@@ -35,5 +42,6 @@ jobs:
           path: |
             HAB_BESTAND_AUDIT_RESULT.json
             HAB_RC58_CORRECTION_AUDIT_RESULT.json
+            HAB_HEADING_AUDIT_RESULT.json
           if-no-files-found: error
           retention-days: 90
