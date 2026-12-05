@@ -111,3 +111,15 @@ Das sind Kandidaten aus realen Titeln und vorhandenen WordPress-Produkt-IDs. **K
 - Ergänzt wurden direkte Titelprüfungen für CO-Melder, Dummy-Kamera, Siedle-Video-Türsprechanlage und Mehrfamilienanlage.
 - Ein Zwischenlauf scheiterte ausschließlich an einem Syntaxfehler im neu ergänzten Python-Berichtsschreiber (wörtlicher Zeilenumbruch). Ursache behoben in Commit `cc1b237075ee195913e0188a089386b04d927401`; dies war kein Produkt- oder WordPress-Fehler.
 - Der endgültige Lauf wird nach dieser Korrektur einmalig abgewartet und im Anschluss hier eingetragen.
+
+## 10. Abschließender Lauf des erweiterten Bestands-Audits – 05.12.2026
+
+- Endgültiger Workflow-Lauf: **47500270743**, Ergebnis **success**.
+- **29/29 Prüfungen bestanden.** Darin enthalten: echte Bestandszahlen, zehn Altzuordnungen, vier starke Kandidaten, zwei bedingte Kandidaten sowie Ausschluss von CO-Prüfgas, Befestigungszubehör und reinen Rauchmeldern beim CO-Melder-Beitrag.
+- Fachliche Sichtprüfung der Altzuordnungen bleibt: **5 wahrscheinlich passend, 3 unklar, 2 falsch**.
+- Prüfbericht-Artefakt: `HAB-BESTAND-AUDIT-20261205`, 90 Tage aufbewahrt.
+- Laufprotokoll: https://github.com/hallo-netizen/k0-multiportal/actions/runs/47500270743
+- Ergebnisdatei: `HAB_BESTAND_AUDIT_RESULT.json`.
+- Das Workflow-Filter wurde so angepasst, dass reine Dokumentationsänderungen keine erneuten Tests auslösen. Dadurch bleiben Prüfungen auf tatsächliche Code-/Testdatenänderungen beschränkt.
+
+**Abschluss dieser Etappe:** Bestandsaufnahme und fachliche Erstprüfung sind dauerhaft protokolliert. Die automatische WordPress-Übernahme ist noch nicht live getestet. Kein Produktivplugin, kein WordPress-Beitrag, kein K0-/K-Multi-Ablauf wurde geändert.
