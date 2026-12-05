@@ -1,0 +1,651 @@
+{
+  "schema": "HAB_ARTICLE_PRODUCT_HEADING_AUDIT_V1",
+  "created_on": "2026-12-05",
+  "status": "PRELIMINARY_SEMANTIC_REVIEW_NO_LIVE_RELEASE",
+  "sources": {
+    "wordpress_mini_export": "HB-Mini-Export-261204-151021.json",
+    "wordpress_mini_export_sha256": "aeb4a32eca7021556399c72325780727bb85b60f7ab29dca69055fe2d5806362",
+    "original_diagnosis": "hab-und-bewahr-artikelprodukte-diagnose-20261204(1).json",
+    "original_diagnosis_sha256": "093cbf659dafb3613f4849711eb7b9408a0c2f7a5d18cc19417e13cadee4588b",
+    "corrected_rc58_manifest": "hab-chatgpt-product-decisions-corrected-20261205.json",
+    "corrected_manifest_sha256": "773686377955157e3d94d2d7745138706160edf8f7134dfaf8a9414f80149dc9"
+  },
+  "inventory": {
+    "articles_reviewed": 15,
+    "product_pairs_reviewed": 21,
+    "campaign_ids_found": 21,
+    "campaigns_active_flag": 21,
+    "campaigns_url_flag": 21,
+    "campaigns_image_flag": 21
+  },
+  "review_counts": {
+    "candidate": 11,
+    "hold": 10
+  },
+  "siedle_evidence": {
+    "product_id": 990314,
+    "title": "Siedle A 180-21 S IP-Video-Türsprechanlage",
+    "official_manufacturer_description": "Siedle Axiom zur Tischaufstellung mit Hörer; multifunktionale IP-Video-Innenstation.",
+    "idealo_product_type": "Video-Innenstation",
+    "idealo_delivery": "Video-Inneneinheit",
+    "official_source": "https://www.siedle.com/doc/de/de/did.93653/A-180-21-S_210006508_Datenblatt_AT--de.pdf",
+    "idealo_source": "https://www.idealo.de/preisvergleich/OffersOfProduct/202165600_-a-180-21-s-ip-video-tuersprechanlage-siedle.html"
+  },
+  "limitations": [
+    "The WordPress export contains titles, headings and categories, but not article body text or a content fingerprint for these articles.",
+    "The diagnostic export contains product titles and flags, but not original provider categories, GTIN/EAN or actual tracking URLs.",
+    "CANDIDATE means preliminary semantic relevance only; it is not partner-feed validation or live-release approval.",
+    "All pairs, including candidates, remain blocked from live output until original feed fields and the complete article context are verified."
+  ],
+  "articles": [
+    {
+      "article_id": 990019,
+      "article_title": "CO-Melder zu Hause – die wichtigsten Fragen",
+      "category_names": [
+        "Kohlenmonoxidwarnung"
+      ],
+      "headings": [
+        "Brauche ich zusätzlich zum Rauchmelder einen CO-Melder?",
+        "Welche Geräte können Kohlenmonoxid verursachen?",
+        "Woran erkenne ich einen geeigneten CO-Melder?",
+        "Wo soll der Melder angebracht werden?",
+        "Was tue ich bei Alarm oder Beschwerden?",
+        "Fazit"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990129,
+          "product_title": "Alecto Kohlenmonoxidmelder mit 10 Jahren Sensorlaufzeit und Display",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "CANDIDATE",
+          "live_release": false,
+          "reason": "The article headings explicitly cover CO detectors; product title explicitly identifies a carbon-monoxide detector."
+        },
+        {
+          "product_id": 990126,
+          "product_title": "FireAngel NM-CO10X Kohlenmonoxidmelder",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "CANDIDATE",
+          "live_release": false,
+          "reason": "The article headings explicitly cover CO detectors; product title explicitly identifies a carbon-monoxide detector."
+        },
+        {
+          "product_id": 990135,
+          "product_title": "Kidde 2030-DCR Kohlenmonoxidmelder, kompakt, weiß (2030-DSCR)",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "CANDIDATE",
+          "live_release": false,
+          "reason": "The article headings explicitly cover CO detectors; product title explicitly identifies a carbon-monoxide detector."
+        }
+      ]
+    },
+    {
+      "article_id": 990608,
+      "article_title": "Kamera mit Gegensprechanlage für zu Hause auswählen",
+      "category_names": [
+        "Gegensprechanlage: Auswahl &amp; Beratung"
+      ],
+      "headings": [
+        "Welche Funktionen werden wirklich benötigt?",
+        "Bild und Gegensprechen gemeinsam prüfen",
+        "Sichere App und Benutzerrechte wählen",
+        "Aufnahmebereich und Privatsphäre beachten",
+        "Passendes System für den Eingang auswählen",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990313,
+          "product_title": "Balter Era Video-Türsprechanlage",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "CANDIDATE",
+          "live_release": false,
+          "reason": "The article is a selection guide for a home video intercom; product title identifies a Balter Era video intercom. Exact package contents still unverified."
+        }
+      ]
+    },
+    {
+      "article_id": 990710,
+      "article_title": "Klingelanlage mit Kamera für ein Wohnhaus auswählen",
+      "category_names": [
+        "Video-Türsprechanlage: Auswahl &amp; Beratung"
+      ],
+      "headings": [
+        "Außenstation und Klingeltasten planen",
+        "Innenstationen und Gegensprechen verstehen",
+        "Türöffnung sinnvoll einbinden",
+        "Verkabelung und App gemeinsam prüfen",
+        "Die richtige Anlage für das Wohnhaus",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990313,
+          "product_title": "Balter Era Video-Türsprechanlage",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "CANDIDATE",
+          "live_release": false,
+          "reason": "The article selects a camera doorbell/intercom for a house; product title identifies a Balter Era video intercom. Exact package contents still unverified."
+        }
+      ]
+    },
+    {
+      "article_id": 990711,
+      "article_title": "Sprechanlagen mit Kamera nach Bild und Ton vergleichen",
+      "category_names": [
+        "Video-Türsprechanlagen vergleichen"
+      ],
+      "headings": [
+        "Bildfunktionen im Alltag vergleichen",
+        "Gegensprechen und Tonqualität beurteilen",
+        "Innenanzeige und Bedienung bewerten",
+        "Sicherheit und Privatsphäre prüfen",
+        "Welche Sprechanlage eignet sich besser?",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990313,
+          "product_title": "Balter Era Video-Türsprechanlage",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "HOLD",
+          "live_release": false,
+          "reason": "The article is a comparison of video intercom systems. Only one sufficiently complete product candidate remains; the second original pick is an indoor station, so the comparison set is incomplete."
+        },
+        {
+          "product_id": 990314,
+          "product_title": "Siedle A 180-21 S IP-Video-Türsprechanlage",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "HOLD",
+          "live_release": false,
+          "reason": "Siedle A 180-21 S is a video indoor station, not a complete door-intercom system; it cannot be treated as a full-system comparison product."
+        }
+      ]
+    },
+    {
+      "article_id": 990712,
+      "article_title": "Türklingel mit Kamera für die Haustür auswählen",
+      "category_names": [
+        "Video-Türsprechanlage: Auswahl &amp; Beratung"
+      ],
+      "headings": [
+        "Kamerabild an der Haustür planen",
+        "Benachrichtigung und Bedienung prüfen",
+        "Nachtsicht und Gespräch einschätzen",
+        "Aufnahmen und Datenschutz begrenzen",
+        "Die passende Türklingel auswählen",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990313,
+          "product_title": "Balter Era Video-Türsprechanlage",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "CANDIDATE",
+          "live_release": false,
+          "reason": "The article selects a camera doorbell; product title identifies a Balter Era video intercom. Exact package contents still unverified."
+        }
+      ]
+    },
+    {
+      "article_id": 990714,
+      "article_title": "Siedle Türsprechanlage mit Kamera auswählen",
+      "category_names": [
+        "Video-Türsprechanlage: Auswahl &amp; Beratung"
+      ],
+      "headings": [
+        "Siedle Systemkomponenten zusammenstellen",
+        "Gegensprechen am Hauseingang planen",
+        "Kamera und Innenstation abstimmen",
+        "Anschluss und Datenschutz berücksichtigen",
+        "Wie gelingt die passende Auswahl?",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990314,
+          "product_title": "Siedle A 180-21 S IP-Video-Türsprechanlage",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "HOLD",
+          "live_release": false,
+          "reason": "The article discusses Siedle system components, but the offer is only a video indoor station. Keep blocked until the full article explicitly treats this component as a standalone recommendation and the card label is accurate."
+        }
+      ]
+    },
+    {
+      "article_id": 990822,
+      "article_title": "Türsprechanlage mit Kamera für den Hauseingang auswählen",
+      "category_names": [
+        "Video-Türsprechanlage: Auswahl &amp; Beratung"
+      ],
+      "headings": [
+        "Kamera der Türsprechanlage am Hauseingang",
+        "Gegensprechen mit der Türsprechanlage prüfen",
+        "Wichtige Prüfpunkte",
+        "Montage und Versorgung klären",
+        "Privatsphäre und Zugriffsrechte begrenzen",
+        "Passende Anlage im Alltag testen",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990313,
+          "product_title": "Balter Era Video-Türsprechanlage",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "CANDIDATE",
+          "live_release": false,
+          "reason": "The article selects a camera video intercom for the entrance; product title identifies a Balter Era video intercom. Exact package contents still unverified."
+        }
+      ]
+    },
+    {
+      "article_id": 990886,
+      "article_title": "Wie funktionieren Türsprechanlagen mit Kamera im Alltag?",
+      "category_names": [
+        "Video-Türsprechanlage: Häufige Fragen"
+      ],
+      "headings": [
+        "Wie erscheint das Besucherbild nach dem Klingeln?",
+        "Wie funktioniert das Gegensprechen an der Haustür?",
+        "Wichtige Prüfpunkte",
+        "Wann lassen sich Nachrichten und Aufnahmen nutzen?",
+        "Was müssen Bewohner bei Kamera und Datenschutz beachten?",
+        "Was geschieht bei Störungen oder einem Stromausfall?",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990313,
+          "product_title": "Balter Era Video-Türsprechanlage",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "HOLD",
+          "live_release": false,
+          "reason": "This is an explanatory FAQ about how systems work; headings do not establish purchase intent for a product card."
+        },
+        {
+          "product_id": 990314,
+          "product_title": "Siedle A 180-21 S IP-Video-Türsprechanlage",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "HOLD",
+          "live_release": false,
+          "reason": "Explanatory FAQ with no clear purchase intent; additionally, the product is only a video indoor station."
+        }
+      ]
+    },
+    {
+      "article_id": 990899,
+      "article_title": "Video Gegensprechanlagen für Mehrfamilienhäuser planen",
+      "category_names": [
+        "Video-Türsprechanlage: Auswahl &amp; Beratung"
+      ],
+      "headings": [
+        "Wohneinheiten und Besucherwege erfassen",
+        "Leitungen und Stationen aufeinander abstimmen",
+        "Kamera und Datenschutz im Eingangsbereich",
+        "Alltagstauglichkeit für viele Bewohner",
+        "Anlagen für mehrere Wohnungen auswählen",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990319,
+          "product_title": "Grothe Video-Türsprechanlage 2Voice Comfort für Zweifamilienhaus (1784/782)",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "HOLD",
+          "live_release": false,
+          "reason": "The article concerns multi-family systems; this offer is explicitly a two-family system. Scope fit is not established by the available headings."
+        },
+        {
+          "product_id": 990311,
+          "product_title": "Balter Era Video-Türsprechanlage 3 Familienhaus",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "CANDIDATE",
+          "live_release": false,
+          "reason": "The article concerns multi-family systems; this offer explicitly identifies a three-family video intercom."
+        }
+      ]
+    },
+    {
+      "article_id": 990902,
+      "article_title": "Darf man eine Kameraattrappe auf dem Grundstück aufstellen?",
+      "category_names": [
+        "Kameras &amp; Datenschutz"
+      ],
+      "headings": [
+        "Was eine Kameraattrappe tatsächlich macht",
+        "Warum der Standort wichtig bleibt",
+        "Welche Schutzwirkung realistisch ist",
+        "Rechtliche Grenzen nicht pauschal bewerten",
+        "Praktische Alternativen und Kontrolle",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990170,
+          "product_title": "Renkforce Einbruchschutz Alarmanlage Dummy-Kamera (419706)",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "HOLD",
+          "live_release": false,
+          "reason": "The article is primarily a legal question about placing a dummy camera; headings do not establish a purchase/selection need."
+        }
+      ]
+    },
+    {
+      "article_id": 990950,
+      "article_title": "Digitale Klingel mit Kamera für den Hauseingang",
+      "category_names": [
+        "Video-Türsprechanlage: Auswahl &amp; Beratung"
+      ],
+      "headings": [
+        "Was soll die digitale Klingel leisten?",
+        "Vorhandene Leitung und Einbauort",
+        "Entscheidungspunkte für den Hauseingang",
+        "Touchdisplay und Bedienung im Haus",
+        "Blickrichtung und Eingangssituation",
+        "Die Ausstattung im Angebot bewerten",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990313,
+          "product_title": "Balter Era Video-Türsprechanlage",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "CANDIDATE",
+          "live_release": false,
+          "reason": "The article selects a digital camera doorbell for the entrance; product title identifies a Balter Era video intercom. Exact package contents still unverified."
+        }
+      ]
+    },
+    {
+      "article_id": 990966,
+      "article_title": "Türsprechanlagen mit Kamera und ihre Testsieger im Vergleich",
+      "category_names": [
+        "Video-Türsprechanlagen vergleichen"
+      ],
+      "headings": [
+        "Welche Testsieger sind tatsächlich belegt?",
+        "Testergebnisse für den eigenen Bedarf lesen",
+        "Veröffentlichte Ergebnisse und Anschlussbeispiele",
+        "Klassische Anlage oder smarte Klingel",
+        "Vorteile und Grenzen der Testauswahl",
+        "Vergleich anhand der vorhandenen Installation",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990313,
+          "product_title": "Balter Era Video-Türsprechanlage",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "HOLD",
+          "live_release": false,
+          "reason": "The article title refers to test winners; no independent test evidence establishing this product as a winner is present in the supplied records."
+        },
+        {
+          "product_id": 990314,
+          "product_title": "Siedle A 180-21 S IP-Video-Türsprechanlage",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "HOLD",
+          "live_release": false,
+          "reason": "No test-winner evidence; moreover this is only a video indoor station, not a complete video intercom system."
+        }
+      ]
+    },
+    {
+      "article_id": 990970,
+      "article_title": "Kameraattrappe für außen auswählen",
+      "category_names": [
+        "Alarm &amp; Überwachung"
+      ],
+      "headings": [
+        "Schutzbedarf vor dem Kauf bestimmen",
+        "Gehäuse für den Montageort wählen",
+        "Wichtige Unterschiede bei der Auswahl",
+        "Aussehen und Grenzen berücksichtigen",
+        "Standort und Pflege abstimmen",
+        "Attrappe oder wirksame Schutzmaßnahme",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990170,
+          "product_title": "Renkforce Einbruchschutz Alarmanlage Dummy-Kamera (419706)",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "CANDIDATE",
+          "live_release": false,
+          "reason": "The article is a selection guide for an outdoor dummy camera; product title explicitly identifies a dummy camera."
+        }
+      ]
+    },
+    {
+      "article_id": 991064,
+      "article_title": "Türklingel mit Kamera für ein Zweifamilienhaus auswählen",
+      "category_names": [
+        "Video-Türsprechanlage: Auswahl &amp; Beratung"
+      ],
+      "headings": [
+        "Klingelziele der Türklingel festlegen",
+        "Innenstationen und Bedienorte bestimmen",
+        "Ausstattung für getrennte Haushalte",
+        "Benutzerzugänge getrennt verwalten",
+        "Verkabelung und gemeinsame Versorgung planen",
+        "Türöffnung und Rufzuordnung praktisch prüfen",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990319,
+          "product_title": "Grothe Video-Türsprechanlage 2Voice Comfort für Zweifamilienhaus (1784/782)",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "CANDIDATE",
+          "live_release": false,
+          "reason": "The article is specifically about a two-family camera doorbell; the product title explicitly identifies a two-family video intercom."
+        }
+      ]
+    },
+    {
+      "article_id": 991135,
+      "article_title": "Sich wirksam vor Einbrechern schützen",
+      "category_names": [
+        "Sicheres Verhalten und Vorbereitung bei Einbruch"
+      ],
+      "headings": [
+        "Schutz vor Einbrechern planen",
+        "Sicherungen im Alltag richtig nutzen",
+        "Maßnahmen nach Situation einordnen",
+        "Bei einem vermuteten Einbruch sicher handeln",
+        "Hilfe über Telefon und Nachbarn erreichen",
+        "Mechanische Sicherungen und Notfallplan verbinden",
+        "Fazit",
+        "Weiterführende Informationen"
+      ],
+      "article_type": "not included in this export",
+      "article_body_present": false,
+      "content_fingerprint_present": false,
+      "original_manifest_status": "prepared",
+      "pairs": [
+        {
+          "product_id": 990166,
+          "product_title": "Pentatech GSM-Funk-Alarmanlage System 3000 Komfort (3000SET F4)",
+          "source": "idealo_product_feed_v1",
+          "network": "idealo",
+          "active_flag": true,
+          "has_url_flag": true,
+          "has_image_flag": true,
+          "title_exact_against_campaign": true,
+          "review": "HOLD",
+          "live_release": false,
+          "reason": "The article covers broad burglary prevention; a single GSM alarm is only one possible measure and the supplied headings do not establish it as the article’s intended product focus."
+        }
+      ]
+    }
+  ]
+}
