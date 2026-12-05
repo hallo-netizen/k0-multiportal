@@ -321,3 +321,23 @@ Der Hab-MINI-Export vom 04.12. enthält bei einem Produktvergleichsauftrag berei
 Zentraler Vorschlag: https://github.com/hallo-netizen/affiliate-pferdeportal/blob/campus/produktvergleich-universal-20261202/protocol/PROJECT_MEMORY/KONZEPTENTWICKLUNG/ARTIKEL_PRODUKTZUORDNUNG/TECHNISCHER_MINIMALBRUECKENPLAN.md
 
 Dieser Brückenplan ist nur dokumentiert. Keine REST-Route, kein GitHub-Callback und keine WordPress-Schreiboperation wurden implementiert.
+
+
+## 18. Endgültiger GitHub-Prüflauf der aktualisierten Version – 05.12.2026
+
+Der korrigierte Prüferpfad wurde auf dem Testzweig erneut ausgeführt. Der aktuelle Lauf ist erfolgreich:
+
+- GitHub Actions: **47505160986 – success**
+- Bestandsaudit: **29/29**
+- RC58-Korrekturdatensatz: **14/14**
+- Artikel-/Produkt-Überschriften- und Intent-Audit: **16/16**
+- 21 konkrete Produktpaare: **10 vorläufige Kandidaten, 11 zurückgehalten**
+- Artefakt: `HAB-BESTAND-RC58-AUDIT-20261205`, Aufbewahrung bis 05.03.2027 (90 Tage).
+
+Laufprotokoll: https://github.com/hallo-netizen/k0-multiportal/actions/runs/47505160986
+
+Die vorherigen Fehlerläufe 47504230739, 47504251291 und 47505105108 waren Testskript-/Fixture-Pfadfehler. Der Pfad wurde korrigiert; der neue Lauf beweist die aktualisierte 16/16-Fassung.
+
+Zusätzlicher lokaler Original-PHP-Artikelauswahl-Replay: **13/13 PASS**. Dieser PHP-Replay ist nicht Teil des GitHub-Actions-Laufs. Er ist ebenfalls kein Live-WordPress-Test.
+
+**Freigabe bleibt NO-GO:** Kein echter iPN-Livefeed, kein WordPress-Schreibzugriff, kein Produktivplugin geändert, kein K0-/K-Multi-/MINI-Umbau.
