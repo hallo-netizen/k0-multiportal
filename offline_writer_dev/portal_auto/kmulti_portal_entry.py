@@ -129,8 +129,9 @@ def original_table_omission_observations(article, review, config, body, list_tex
         errors.append('CONCRETE_CANDIDATE_MISSING')
     elif not headers and rows:
         errors.append('INVALID_CANDIDATE')
-    if viable and code == 'INSUFFICIENT_RELATIONAL_DIMENSIONS':
-        errors.append('CANDIDATE_HAS_MEANINGFUL_DIMENSIONS')
+    # A formally complete 4x3 candidate can still be useless. Its format
+    # must not overturn the existing editorial owner's substantive decision.
+    # A positive reader-value verdict already blocks this omission above.
     if not isinstance(reason, str) or len(reason.strip()) < cfg['rationale_minimum_chars'] or _table_text(reason) == _table_text(decision.get('rationale')):
         errors.append('CONCRETE_INDEPENDENT_REASON_MISSING')
     if len(excerpt) < 20 or excerpt not in body:
@@ -144,13 +145,12 @@ def original_table_omission_observations(article, review, config, body, list_tex
         repair_owner = ('KMULTI_HOBBY_AUTHOR'
                         if 'ORIGINAL_AUTHOR_EXCEPTION_MISSING' in errors or
                         review.get('status') == 'FAIL' or
-                        review.get('candidate_adds_reader_value') is True or
-                        'CANDIDATE_HAS_MEANINGFUL_DIMENSIONS' in errors
+                        review.get('candidate_adds_reader_value') is True
                         else 'KMULTI_HOBBY_SOURCE_OWNER')
     return {'table_content_rule_revision': TABLE_CONTENT_RULE_REVISION,
             'actual_pass': not errors, 'errors': errors, 'exception_code': code,
             'repair_owner': repair_owner,
-            'candidate_viable_4_by_3': viable, 'original_editorial_table_review': review}
+            'candidate_formal_4_by_3': viable, 'original_editorial_table_review': review}
 
 
 def original_table_inclusion_observations(article, review, actual_tables):

@@ -194,13 +194,22 @@ class TestSharedOriginalTableRule(unittest.TestCase):
                 self.assertFalse(self.omission(self.malta,bad)['actual_pass'])
         bad=copy.deepcopy(self.review);bad['candidate_adds_reader_value']=True
         self.assertEqual(self.omission(self.malta,bad)['repair_owner'],'KMULTI_HOBBY_AUTHOR')
-    def test_candidate_with_4_by_3_dimensions_cannot_use_insufficient_dimensions(self):
+    def test_formal_matrix_does_not_override_original_omission_content_decision(self):
         a=copy.deepcopy(self.malta);a['original_table_decision']['exception_code']='INSUFFICIENT_RELATIONAL_DIMENSIONS'
         proof=copy.deepcopy(self.review);proof['exception_code']='INSUFFICIENT_RELATIONAL_DIMENSIONS'
-        proof['candidate']={'headers':['Kriterium','Folge','Kontrolle'],
-            'rows':[['Kälte','Entladung','Witterung'],['WLAN','Laufzeit','Verbindung'],
-                    ['Video','Energie','Dauer'],['Bewegung','Laden','Meldungen']]}
-        self.assertIn('CANDIDATE_HAS_MEANINGFUL_DIMENSIONS',self.omission(a,proof)['errors'])
+        proof['candidate']={'headers':['Thema','Aussage','Bedeutung'],
+            'rows':[['Sporthalle','Halle','Hallentraining'],['Außenanlage','Anlage im Freien','Außentraining'],
+                    ['Gastzugang','Zugang für Gäste','Besuch erfragen'],['3D-Parcours','Dreidimensionale Ziele','3D-Bogenschießen']]}
+        proof['reason']='Diese vier Zeilen benennen nur Begriffe und liefern weder bestätigte Gastzugänge noch ein nachgewiesenes 3D-Angebot für Malta; die äußere Form schafft keine sinnvollen Vergleichsdimensionen.'
+        result=self.omission(a,proof)
+        self.assertTrue(result['candidate_formal_4_by_3'])
+        self.assertTrue(result['actual_pass'])
+        # The same original content owner finding real value blocks omission.
+        positive=copy.deepcopy(proof);positive['candidate_adds_reader_value']=True
+        result=self.omission(a,positive)
+        self.assertFalse(result['actual_pass'])
+        self.assertEqual(result['repair_owner'],'KMULTI_HOBBY_AUTHOR')
+        print('FORMAL_4X3_NO_READER_VALUE: permitted omission PASS; useful candidate omission BLOCK')
     def test_final_receipt_only_binds_current_existing_owner_revision(self):
         from kmulti_portal_entry import original_table_receipt_current,TABLE_CONTENT_RULE_REVISION
         row={'rules':{'results':[{'rule_id':'table.value_required_if_present','evidence':{}}]}}
