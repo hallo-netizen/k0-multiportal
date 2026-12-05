@@ -2,10 +2,1588 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "a06c2584310adeb5c83e32a9112c6db5b563780c38897f33e66b97c49dce3728",
-  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
-  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
-  "reason": "ORIGINAL_RESEARCH_OWNER_REPAIR_REQUIRED:SOURCE_REAL_RETRIEVAL_FAILED:HTTPError_403:ORIGINAL_URL:https://www.haefen.bremen.de/unbemannte-luftfahrzeuge-drohnen-55624",
-  "next_submission_same_existing_file": "kmulti_research_requests/a06c2584310adeb5c83e32a9112c6db5b563780c38897f33e66b97c49dce3728.json",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
+    {
+      "article_id": "article:7f877e33502bbc43bb204044",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 105,
+          "length": 5,
+          "replacements": [
+            "Kenne",
+            "Feine",
+            "Henne",
+            "Lenne",
+            "Senne",
+            "Ferne",
+            "Venen",
+            "Venn",
+            "Nenne",
+            "Fände",
+            "Tenne",
+            "Renne",
+            "Penne",
+            "Vene",
+            "Venns",
+            "Flenne",
+            "Ränne",
+            "Sänne",
+            "Eine",
+            "Seine"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 553,
+          "length": 10,
+          "replacements": [
+            "Wetterfeld",
+            "Hühnerfeld",
+            "Wehrfeld"
+          ]
+        },
+        {
+          "rule_id": "DE_CASE",
+          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+          "offset": 594,
+          "length": 2,
+          "replacements": [
+            "an"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1616,
+          "length": 5,
+          "replacements": [
+            "Kenne",
+            "Feine",
+            "Henne",
+            "Lenne",
+            "Senne",
+            "Ferne",
+            "Venen",
+            "Venn",
+            "Nenne",
+            "Fände",
+            "Tenne",
+            "Renne",
+            "Penne",
+            "Vene",
+            "Venns",
+            "Flenne",
+            "Ränne",
+            "Sänne",
+            "Eine",
+            "Seine"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1635,
+          "length": 5,
+          "replacements": [
+            "Kenne",
+            "Feine",
+            "Henne",
+            "Lenne",
+            "Senne",
+            "Ferne",
+            "Venen",
+            "Venn",
+            "Nenne",
+            "Fände",
+            "Tenne",
+            "Renne",
+            "Penne",
+            "Vene",
+            "Venns",
+            "Flenne",
+            "Ränne",
+            "Sänne",
+            "Eine",
+            "Seine"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5445,
+          "length": 10,
+          "replacements": [
+            "Wetterfeld",
+            "Hühnerfeld",
+            "Wehrfeld"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5565,
+          "length": 5,
+          "replacements": [
+            "Kenne",
+            "Feine",
+            "Henne",
+            "Lenne",
+            "Senne",
+            "Ferne",
+            "Venen",
+            "Venn",
+            "Nenne",
+            "Fände",
+            "Tenne",
+            "Renne",
+            "Penne",
+            "Vene",
+            "Venns",
+            "Flenne",
+            "Ränne",
+            "Sänne",
+            "Eine",
+            "Seine"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:f2fe3c394aa0408f3df05f22",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 65,
+          "length": 18,
+          "replacements": [
+            "Donau Wald-Parcours",
+            "Donauwald-Parcours",
+            "Donautal-Parcours",
+            "Donaufeld-Parcours",
+            "Donauland-Parcours"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 255,
+          "length": 14,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 455,
+          "length": 18,
+          "replacements": [
+            "Donau Wald-Parcours",
+            "Donauwald-Parcours",
+            "Donautal-Parcours",
+            "Donaufeld-Parcours",
+            "Donauland-Parcours"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 554,
+          "length": 18,
+          "replacements": [
+            "Donau Wald-Parcours",
+            "Donauwald-Parcours",
+            "Donautal-Parcours",
+            "Donaufeld-Parcours",
+            "Donauland-Parcours"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1735,
+          "length": 10,
+          "replacements": [
+            "Grafenau er",
+            "Grafenau",
+            "Grabenmauer",
+            "Grafenaus"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1814,
+          "length": 16,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1974,
+          "length": 14,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2865,
+          "length": 14,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2925,
+          "length": 18,
+          "replacements": [
+            "Donau Wald-Parcours",
+            "Donauwald-Parcours",
+            "Donautal-Parcours",
+            "Donaufeld-Parcours",
+            "Donauland-Parcours"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5392,
+          "length": 18,
+          "replacements": [
+            "Donau Wald-Parcours",
+            "Donauwald-Parcours",
+            "Donautal-Parcours",
+            "Donaufeld-Parcours",
+            "Donauland-Parcours"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5546,
+          "length": 14,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:63360822a1cbcd82661b03c4",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 199,
+          "length": 7,
+          "replacements": [
+            "Acker",
+            "Arger",
+            "Angers",
+            "Ärger",
+            "Angern",
+            "Ärgere",
+            "Ackers",
+            "Ärgern",
+            "Ärgert",
+            "Argen",
+            "Ackern",
+            "Agger",
+            "Anger",
+            "Arche",
+            "Ackere",
+            "Archen",
+            "Ackert",
+            "Archetyp",
+            "Arge"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 838,
+          "length": 7,
+          "replacements": [
+            "Acker",
+            "Arger",
+            "Angers",
+            "Ärger",
+            "Angern",
+            "Ärgere",
+            "Ackers",
+            "Ärgern",
+            "Ärgert",
+            "Argen",
+            "Ackern",
+            "Agger",
+            "Anger",
+            "Arche",
+            "Ackere",
+            "Archen",
+            "Ackert",
+            "Archetyp",
+            "Arge"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2368,
+          "length": 7,
+          "replacements": [
+            "Acker",
+            "Arger",
+            "Angers",
+            "Ärger",
+            "Angern",
+            "Ärgere",
+            "Ackers",
+            "Ärgern",
+            "Ärgert",
+            "Argen",
+            "Ackern",
+            "Agger",
+            "Anger",
+            "Arche",
+            "Ackere",
+            "Archen",
+            "Ackert",
+            "Archetyp",
+            "Arge"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3017,
+          "length": 4,
+          "replacements": [
+            "Hort",
+            "Hört",
+            "Host",
+            "Holt",
+            "Höft",
+            "Hold",
+            "Dort",
+            "Hobt",
+            "Oft",
+            "Hont",
+            "Höhe",
+            "Hott",
+            "Bot",
+            "Hat",
+            "Fort",
+            "Gott",
+            "Hand",
+            "Hoch",
+            "Hof",
+            "Hohe"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5035,
+          "length": 7,
+          "replacements": [
+            "Acker",
+            "Arger",
+            "Angers",
+            "Ärger",
+            "Angern",
+            "Ärgere",
+            "Ackers",
+            "Ärgern",
+            "Ärgert",
+            "Argen",
+            "Ackern",
+            "Agger",
+            "Anger",
+            "Arche",
+            "Ackere",
+            "Archen",
+            "Ackert",
+            "Archetyp",
+            "Arge"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5123,
+          "length": 4,
+          "replacements": [
+            "Hort",
+            "Hört",
+            "Host",
+            "Holt",
+            "Höft",
+            "Hold",
+            "Dort",
+            "Hobt",
+            "Oft",
+            "Hont",
+            "Höhe",
+            "Hott",
+            "Bot",
+            "Hat",
+            "Fort",
+            "Gott",
+            "Hand",
+            "Hoch",
+            "Hof",
+            "Hohe"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5818,
+          "length": 7,
+          "replacements": [
+            "Acker",
+            "Arger",
+            "Angers",
+            "Ärger",
+            "Angern",
+            "Ärgere",
+            "Ackers",
+            "Ärgern",
+            "Ärgert",
+            "Argen",
+            "Ackern",
+            "Agger",
+            "Anger",
+            "Arche",
+            "Ackere",
+            "Archen",
+            "Ackert",
+            "Archetyp",
+            "Arge"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5986,
+          "length": 4,
+          "replacements": [
+            "Hort",
+            "Hört",
+            "Host",
+            "Holt",
+            "Höft",
+            "Hold",
+            "Dort",
+            "Hobt",
+            "Oft",
+            "Hont",
+            "Höhe",
+            "Hott",
+            "Bot",
+            "Hat",
+            "Fort",
+            "Gott",
+            "Hand",
+            "Hoch",
+            "Hof",
+            "Hohe"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:e8c4ee1aa932044c68b5f7dc",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 253,
+          "length": 9,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 849,
+          "length": 9,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1691,
+          "length": 9,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5661,
+          "length": 9,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:4947b60d4c783d4c4e2af03e",
+      "findings": [
+        {
+          "rule_id": "DE_CASE",
+          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+          "offset": 48,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "ALLE",
+          "message": "Außer in der Redewendung \"Ein und Alles\" wird dieses Wort immer kleingeschrieben.",
+          "offset": 48,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "DE_CASE",
+          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+          "offset": 67,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "ALLE",
+          "message": "Außer in der Redewendung \"Ein und Alles\" wird dieses Wort immer kleingeschrieben.",
+          "offset": 67,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "DE_CASE",
+          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+          "offset": 405,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "ALLE",
+          "message": "Außer in der Redewendung \"Ein und Alles\" wird dieses Wort immer kleingeschrieben.",
+          "offset": 405,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "ALLE",
+          "message": "Außer in der Redewendung \"Ein und Alles\" wird dieses Wort immer kleingeschrieben.",
+          "offset": 1517,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "DE_CASE",
+          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+          "offset": 1651,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "ALLE",
+          "message": "Außer in der Redewendung \"Ein und Alles\" wird dieses Wort immer kleingeschrieben.",
+          "offset": 1651,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "DE_CASE",
+          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+          "offset": 2696,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "ALLE",
+          "message": "Außer in der Redewendung \"Ein und Alles\" wird dieses Wort immer kleingeschrieben.",
+          "offset": 2696,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "ALLE",
+          "message": "Außer in der Redewendung \"Ein und Alles\" wird dieses Wort immer kleingeschrieben.",
+          "offset": 2719,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "ALLE",
+          "message": "Außer in der Redewendung \"Ein und Alles\" wird dieses Wort immer kleingeschrieben.",
+          "offset": 5138,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "DE_CASE",
+          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+          "offset": 5174,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "DE_CASE",
+          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+          "offset": 5334,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        },
+        {
+          "rule_id": "ALLE",
+          "message": "Außer in der Redewendung \"Ein und Alles\" wird dieses Wort immer kleingeschrieben.",
+          "offset": 5334,
+          "length": 4,
+          "replacements": [
+            "alle"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:3aeb50f33aac97632b7c26d1",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4,
+          "length": 11,
+          "replacements": [
+            "FUSS-Drohnen",
+            "PFAD-Drohnen",
+            "VOR-Drohnen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 214,
+          "length": 4,
+          "replacements": [
+            "NASA",
+            "ESA",
+            "USA",
+            "SA",
+            "BASF",
+            "ASV",
+            "EADS",
+            "ETA",
+            "IATA",
+            "SAS",
+            "AES",
+            "ASB",
+            "AStA",
+            "AWA",
+            "NSA",
+            "PSA",
+            "AXA",
+            "EBA",
+            "EFTA",
+            "EWS"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 740,
+          "length": 4,
+          "replacements": [
+            "NASA",
+            "ESA",
+            "USA",
+            "SA",
+            "BASF",
+            "ASV",
+            "EADS",
+            "ETA",
+            "IATA",
+            "SAS",
+            "AES",
+            "ASB",
+            "AStA",
+            "AWA",
+            "NSA",
+            "PSA",
+            "AXA",
+            "EBA",
+            "EFTA",
+            "EWS"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1458,
+          "length": 9,
+          "replacements": [
+            "FUSS-Flugs",
+            "PFAD-Flugs",
+            "VOR-Flugs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1492,
+          "length": 11,
+          "replacements": [
+            "FUSS-Drohnen",
+            "PFAD-Drohnen",
+            "VOR-Drohnen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1635,
+          "length": 4,
+          "replacements": [
+            "NASA",
+            "ESA",
+            "USA",
+            "SA",
+            "BASF",
+            "ASV",
+            "EADS",
+            "ETA",
+            "IATA",
+            "SAS",
+            "AES",
+            "ASB",
+            "AStA",
+            "AWA",
+            "NSA",
+            "PSA",
+            "AXA",
+            "EBA",
+            "EFTA",
+            "EWS"
+          ]
+        },
+        {
+          "rule_id": "DE_CASE",
+          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+          "offset": 2163,
+          "length": 10,
+          "replacements": [
+            "unbemannte"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2643,
+          "length": 21,
+          "replacements": [
+            "FPÖ-Freestyle-Betrieb",
+            "VP-Freestyle-Betrieb",
+            "FPU-Freestyle-Betrieb",
+            "HPV-Freestyle-Betrieb",
+            "VPN-Freestyle-Betrieb"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2700,
+          "length": 4,
+          "replacements": [
+            "NASA",
+            "ESA",
+            "USA",
+            "SA",
+            "BASF",
+            "ASV",
+            "EADS",
+            "ETA",
+            "IATA",
+            "SAS",
+            "AES",
+            "ASB",
+            "AStA",
+            "AWA",
+            "NSA",
+            "PSA",
+            "AXA",
+            "EBA",
+            "EFTA",
+            "EWS"
+          ]
+        },
+        {
+          "rule_id": "DE_CASE",
+          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+          "offset": 2888,
+          "length": 8,
+          "replacements": [
+            "digitale"
+          ]
+        },
+        {
+          "rule_id": "DE_CASE",
+          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+          "offset": 2907,
+          "length": 10,
+          "replacements": [
+            "unbemannte"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3583,
+          "length": 10,
+          "replacements": [
+            "FUSS-Rennen",
+            "PFAD-Rennen",
+            "VOR-Rennen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3739,
+          "length": 4,
+          "replacements": [
+            "NASA",
+            "ESA",
+            "USA",
+            "SA",
+            "BASF",
+            "ASV",
+            "EADS",
+            "ETA",
+            "IATA",
+            "SAS",
+            "AES",
+            "ASB",
+            "AStA",
+            "AWA",
+            "NSA",
+            "PSA",
+            "AXA",
+            "EBA",
+            "EFTA",
+            "EWS"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5056,
+          "length": 4,
+          "replacements": [
+            "NASA",
+            "ESA",
+            "USA",
+            "SA",
+            "BASF",
+            "ASV",
+            "EADS",
+            "ETA",
+            "IATA",
+            "SAS",
+            "AES",
+            "ASB",
+            "AStA",
+            "AWA",
+            "NSA",
+            "PSA",
+            "AXA",
+            "EBA",
+            "EFTA",
+            "EWS"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5965,
+          "length": 8,
+          "replacements": [
+            "FUSS-Flug",
+            "PFAD-Flug",
+            "VOR-Flug"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:303c3f66b343bce5a89afd3e",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4506,
+          "length": 14,
+          "replacements": [
+            "wetter gerechte",
+            "wetter Gerechte",
+            "gendergerechte",
+            "weitergereichte",
+            "wetter-rechte"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:3c23aaf6e82d06264f5bf281",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 64,
+          "length": 13,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 121,
+          "length": 6,
+          "replacements": [
+            "Messing",
+            "Mäßig",
+            "Mering",
+            "Besingt",
+            "Mesisch",
+            "Gesinge",
+            "Bezirk",
+            "Mäßige",
+            "Gering",
+            "Gesang",
+            "Merings",
+            "Peking",
+            "Besinge",
+            "Beging",
+            "Messing-",
+            "Mein",
+            "Gezinkt",
+            "Messung",
+            "Messings",
+            "Meine",
+            "Lesung",
+            "Mesische",
+            "Meint",
+            "Medina",
+            "Mäßigt",
+            "Messina",
+            "Hering",
+            "Lessing",
+            "Mäzen"
+          ]
+        },
+        {
+          "rule_id": "DE_COMPOUND_COHERENCY",
+          "message": "Uneinheitliche Verwendung von Bindestrichen. Der Text enthält sowohl 'Bogensportverbands' als auch 'Bogensport-Verband'.",
+          "offset": 289,
+          "length": 18,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 341,
+          "length": 6,
+          "replacements": [
+            "Messing",
+            "Mäßig",
+            "Mering",
+            "Mesisch",
+            "Bezirk",
+            "Gering",
+            "Gesang",
+            "Peking",
+            "Beging",
+            "Mein",
+            "Messung",
+            "Meine",
+            "Lesung",
+            "Meint",
+            "Medina",
+            "Messina",
+            "Hering",
+            "Lessing",
+            "Mäzen",
+            "Besingt"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 529,
+          "length": 13,
+          "replacements": []
+        },
+        {
+          "rule_id": "DE_COMPOUND_COHERENCY",
+          "message": "Uneinheitliche Verwendung von Bindestrichen. Der Text enthält sowohl 'Bogensportverband' als auch 'Bogensport-Verband'.",
+          "offset": 844,
+          "length": 17,
+          "replacements": [
+            "Bogensport-Verband"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1698,
+          "length": 6,
+          "replacements": [
+            "Messing",
+            "Mäßig",
+            "Mering",
+            "Mesisch",
+            "Bezirk",
+            "Gering",
+            "Gesang",
+            "Peking",
+            "Beging",
+            "Mein",
+            "Messung",
+            "Meine",
+            "Lesung",
+            "Meint",
+            "Medina",
+            "Messina",
+            "Hering",
+            "Lessing",
+            "Mäzen",
+            "Besingt"
+          ]
+        },
+        {
+          "rule_id": "DE_COMPOUND_COHERENCY",
+          "message": "Uneinheitliche Verwendung von Bindestrichen. Der Text enthält sowohl 'Bogensportverband' als auch 'Bogensport-Verband'.",
+          "offset": 2788,
+          "length": 17,
+          "replacements": [
+            "Bogensport-Verband"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2819,
+          "length": 6,
+          "replacements": [
+            "Messing",
+            "Mäßig",
+            "Mering",
+            "Mesisch",
+            "Bezirk",
+            "Gering",
+            "Gesang",
+            "Peking",
+            "Beging",
+            "Mein",
+            "Messung",
+            "Meine",
+            "Lesung",
+            "Meint",
+            "Medina",
+            "Messina",
+            "Hering",
+            "Lessing",
+            "Mäzen",
+            "Besingt"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5333,
+          "length": 6,
+          "replacements": [
+            "Messing",
+            "Mäßig",
+            "Mering",
+            "Mesisch",
+            "Bezirk",
+            "Gering",
+            "Gesang",
+            "Peking",
+            "Beging",
+            "Mein",
+            "Messung",
+            "Meine",
+            "Lesung",
+            "Meint",
+            "Medina",
+            "Messina",
+            "Hering",
+            "Lessing",
+            "Mäzen",
+            "Besingt"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5575,
+          "length": 6,
+          "replacements": [
+            "Messing",
+            "Mäßig",
+            "Mering",
+            "Mesisch",
+            "Bezirk",
+            "Gering",
+            "Gesang",
+            "Peking",
+            "Beging",
+            "Mein",
+            "Messung",
+            "Meine",
+            "Lesung",
+            "Meint",
+            "Medina",
+            "Messina",
+            "Hering",
+            "Lessing",
+            "Mäzen",
+            "Besingt"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:89696096d445fc04f0637b7d",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 44,
+          "length": 9,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 57,
+          "length": 4,
+          "replacements": [
+            "Malz",
+            "Als",
+            "Mal",
+            "März",
+            "Hals",
+            "Salz",
+            "Mars",
+            "Tals",
+            "Malt",
+            "Maas",
+            "Balz",
+            "Maus",
+            "Male",
+            "Walz",
+            "Milz",
+            "Wals",
+            "Manz",
+            "Aals",
+            "Maos",
+            "Falz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 98,
+          "length": 6,
+          "replacements": [
+            "Lachs",
+            "Lang",
+            "Hadsch",
+            "Längs",
+            "Klatsch",
+            "Lötsch",
+            "Lasch",
+            "Matsch",
+            "Latsche",
+            "Laachs",
+            "Lacks",
+            "Latzes",
+            "Latscht",
+            "Ladakh",
+            "Lutsch",
+            "Lauchs",
+            "Platsch",
+            "Tätig",
+            "Lange",
+            "Länge"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 201,
+          "length": 7,
+          "replacements": [
+            "Schlegel",
+            "Schlecht",
+            "Schlägel",
+            "Schlägt",
+            "Schläge",
+            "Schnell",
+            "Schlacht",
+            "Gelegt",
+            "Schlug",
+            "Gelb",
+            "Gleis",
+            "Schlechte",
+            "Schlag",
+            "Schlicht",
+            "Gelege",
+            "Schräg",
+            "Schlucht",
+            "Gen",
+            "Schlägen",
+            "Glich"
+          ]
+        },
+        {
+          "rule_id": "PRP_DAT_AKK",
+          "message": "Kasusfehler: Sollte nach 'in' eine Dativ- oder Akkusativform folgen?",
+          "offset": 460,
+          "length": 2,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 463,
+          "length": 4,
+          "replacements": [
+            "Malz",
+            "Als",
+            "Mal",
+            "März",
+            "Hals",
+            "Salz",
+            "Mars",
+            "Tals",
+            "Malt",
+            "Maas",
+            "Balz",
+            "Maus",
+            "Male",
+            "Walz",
+            "Milz",
+            "Wals",
+            "Manz",
+            "Aals",
+            "Maos",
+            "Falz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 479,
+          "length": 9,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 499,
+          "length": 9,
+          "replacements": [
+            "Thatcher",
+            "Deutscher",
+            "Karthager",
+            "Dänischer",
+            "Arischer",
+            "Tätiger",
+            "Bärtiger",
+            "Dortiger",
+            "Parthischer",
+            "Taktischer",
+            "Harscher",
+            "Pantscher",
+            "Tatschen",
+            "Tratsches",
+            "Dorischer",
+            "Artiger",
+            "Barscher",
+            "Karischer",
+            "Marxscher",
+            "Sardischer"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 520,
+          "length": 4,
+          "replacements": [
+            "Malz",
+            "Als",
+            "Mal",
+            "März",
+            "Hals",
+            "Salz",
+            "Mars",
+            "Tals",
+            "Malt",
+            "Maas",
+            "Balz",
+            "Maus",
+            "Male",
+            "Walz",
+            "Milz",
+            "Wals",
+            "Manz",
+            "Aals",
+            "Maos",
+            "Falz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1623,
+          "length": 6,
+          "replacements": [
+            "Lachs",
+            "Lang",
+            "Hadsch",
+            "Längs",
+            "Klatsch",
+            "Lötsch",
+            "Lasch",
+            "Matsch",
+            "Latsche",
+            "Laachs",
+            "Lacks",
+            "Latzes",
+            "Latscht",
+            "Ladakh",
+            "Lutsch",
+            "Lauchs",
+            "Platsch",
+            "Tätig",
+            "Lange",
+            "Länge"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1655,
+          "length": 7,
+          "replacements": [
+            "Schlegel",
+            "Schlecht",
+            "Schlägel",
+            "Schlägt",
+            "Schläge",
+            "Schnell",
+            "Schlacht",
+            "Gelegt",
+            "Schlug",
+            "Gelb",
+            "Gleis",
+            "Schlechte",
+            "Schlag",
+            "Schlicht",
+            "Gelege",
+            "Schräg",
+            "Schlucht",
+            "Gen",
+            "Schlägen",
+            "Glich"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1701,
+          "length": 8,
+          "replacements": [
+            "Tanger",
+            "Harscher",
+            "Karger",
+            "Barscher",
+            "Target",
+            "Tragen",
+            "Langer",
+            "Täuscher",
+            "Länger",
+            "Bürger",
+            "Sänger",
+            "Forscher",
+            "Dänischer",
+            "Berger",
+            "Träger",
+            "Prager",
+            "Falscher",
+            "Tauschen",
+            "Kargen",
+            "Rascher"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3805,
+          "length": 4,
+          "replacements": [
+            "Malz",
+            "Als",
+            "Mal",
+            "März",
+            "Hals",
+            "Salz",
+            "Mars",
+            "Tals",
+            "Malt",
+            "Maas",
+            "Balz",
+            "Maus",
+            "Male",
+            "Walz",
+            "Milz",
+            "Wals",
+            "Manz",
+            "Aals",
+            "Maos",
+            "Falz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5163,
+          "length": 9,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5177,
+          "length": 4,
+          "replacements": [
+            "Malz",
+            "Als",
+            "Mal",
+            "März",
+            "Hals",
+            "Salz",
+            "Mars",
+            "Tals",
+            "Malt",
+            "Maas",
+            "Balz",
+            "Maus",
+            "Male",
+            "Walz",
+            "Milz",
+            "Wals",
+            "Manz",
+            "Aals",
+            "Maos",
+            "Falz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5248,
+          "length": 6,
+          "replacements": [
+            "Lachs",
+            "Lang",
+            "Hadsch",
+            "Längs",
+            "Klatsch",
+            "Lötsch",
+            "Lasch",
+            "Matsch",
+            "Latsche",
+            "Laachs",
+            "Lacks",
+            "Latzes",
+            "Latscht",
+            "Ladakh",
+            "Lutsch",
+            "Lauchs",
+            "Platsch",
+            "Tätig",
+            "Lange",
+            "Länge"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5271,
+          "length": 7,
+          "replacements": [
+            "Schlegel",
+            "Schlecht",
+            "Schlägel",
+            "Schlägt",
+            "Schläge",
+            "Schnell",
+            "Schlacht",
+            "Gelegt",
+            "Schlug",
+            "Gelb",
+            "Gleis",
+            "Schlechte",
+            "Schlag",
+            "Schlicht",
+            "Gelege",
+            "Schräg",
+            "Schlucht",
+            "Gen",
+            "Schlägen",
+            "Glich"
+          ]
+        }
+      ]
+    }
+  ],
+  "next_submission_same_existing_file": "kmulti_author_drafts/a06c2584310adeb5c83e32a9112c6db5b563780c38897f33e66b97c49dce3728.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
   "publish_allowed": false
