@@ -286,3 +286,23 @@ Der bestehende Auto-Refresh ist bereits auf zwölf Stunden ausgelegt. ETag/Last-
 Nicht live nachgewiesen: aktuelle API-Zugangsdaten/Feed-ID in WordPress, tatsächliche Feedzeilen und Händlerlinks. Ein echter iPN-Download wurde nicht gestartet.
 
 **Zusätzlicher Zielvertragsblocker:** RC58 übernimmt das ChatGPT-Entscheidungsmanifest derzeit über einen manuellen Administrator-JSON-Upload. Das ist keine automatische Rückübernahme und widerspricht dem Ziel „kein zusätzlicher manueller Import“. Der sichere Rückweg aus dem privaten GitHub-/ChatGPT-Work-Auftrag nach WordPress muss separat nachgewiesen werden. Kein manueller Upload als Dauerlösung.
+
+
+## 15. Korrigierter Intent-Audit und finale Kandidatenbegrenzung – 05.12.2026
+
+Die erste Bewertung 11 Kandidaten/10 Holds wurde mit sieben vorhandenen redaktionellen Intent-Angaben aus der Texterstellung-Diagnose 0.4.31.43 ergänzt. Der Artikeltext selbst fehlt weiterhin.
+
+Aktueller Stand:
+- 15 Artikel, 21 konkrete Produktpaare.
+- **10 vorläufige Kandidaten, 11 zurückgehaltene Fälle.**
+- 16/16 lokale Prüfungen im Überschriften-/Intent-Audit bestanden.
+- 13/13 lokale Prüfungen im Original-PHP-Artikelauswahl-Replay bestanden.
+- Der Beitrag 990712 (einzelne Kamera-Türklingel) wird zurückgehalten: Der Produktkandidat 990313 ist als Video-Türsprechanlagen-System benannt; die Gleichwertigkeit ist nicht belegt.
+- Der Siedle-Kandidat 990314 bleibt zurückgehalten, weil er nur eine Video-Innenstation ist.
+- Die zehn Kandidaten sind weiterhin keine Live-Freigaben.
+
+Die GitHub-Actions-Läufe 47504230739 und 47504251291 scheiterten an einem falschen Pfad im aktualisierten Prüfsystem, nicht an der Produktzuordnung. Der Pfad wurde in Commit 5e6df67ef03907ce88bfa3b7b6845c7306c75b16 korrigiert. Ein erfolgreicher GitHub-Actions-Lauf mit dem neuen 16/16-Prüfer ist noch nicht nachgewiesen. Der frühere Lauf 47503594666 gilt für die ältere 14/14-Version.
+
+## 16. Klarstellung zur Beitragsart Produktvergleich
+
+Der Hab-MINI-Export vom 04.12. enthält bei einem Produktvergleichsauftrag bereits das Feld product_package mit requested_article_type=Produktvergleich und konkreten Modell-IDs. Die separate Texterstellung-Diagnose vom 30.11. listet die K0-freigegebenen Artikeltypen jedoch nur als FAQ, Beratung, Vergleich, Anleitung und Bericht. Deshalb ist die vollständige Verarbeitung der Beitragsart Produktvergleich noch nicht Ende-zu-Ende nachgewiesen. Nicht mit der normalen Artikel-Produkt-Zuordnung vermischen.
