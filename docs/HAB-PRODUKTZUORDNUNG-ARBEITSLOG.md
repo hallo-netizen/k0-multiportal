@@ -271,3 +271,18 @@ Das Artefakt enthält die drei maschinenlesbaren Prüfberichte. Der lokale PHP-R
 ### Freigabegrenze bleibt unverändert
 
 Kein iPN-Livefeed abgerufen. Keine WordPress-Schreiboperation. Kein Produktivplugin geändert. K0, K-Multi und MINI unverändert. Kein Plugin-Release.
+
+
+## 14. Vorhandenen iPN-Remote-Import und fehlenden automatischen Ergebnisrückweg geprüft – 05.12.2026
+
+Der Original-RC58-Code enthält bereits einen offiziellen iPN-Remote-Export für die Hab-Werbefläche 568944. Er nutzt den gespeicherten API-Key und die ausgewählte Feed-ID, lädt serverseitig CSV/GZIP und verlangt die originalen Feedfelder:
+- id, product_title, product_deeplink
+- ean, gtins_product, asins_product
+- main_category, sub_category, brand_name
+- image_url oder image_url_1
+
+Der bestehende Auto-Refresh ist bereits auf zwölf Stunden ausgelegt. ETag/Last-Modified und ein Lauf-Lock verhindern unnötige erneute Vollfeed-Downloads bzw. parallele Vollfeed-Läufe. **Kein zweiter Feedjob und kein neuer Importer sind erforderlich.**
+
+Nicht live nachgewiesen: aktuelle API-Zugangsdaten/Feed-ID in WordPress, tatsächliche Feedzeilen und Händlerlinks. Ein echter iPN-Download wurde nicht gestartet.
+
+**Zusätzlicher Zielvertragsblocker:** RC58 übernimmt das ChatGPT-Entscheidungsmanifest derzeit über einen manuellen Administrator-JSON-Upload. Das ist keine automatische Rückübernahme und widerspricht dem Ziel „kein zusätzlicher manueller Import“. Der sichere Rückweg aus dem privaten GitHub-/ChatGPT-Work-Auftrag nach WordPress muss separat nachgewiesen werden. Kein manueller Upload als Dauerlösung.
