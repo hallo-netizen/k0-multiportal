@@ -23,8 +23,10 @@ jobs:
             'ei650-manufacturer-page':'https://www.eielectronics.de/produkte/ei650',
             'ei650-current-series-note':'https://www.eielectronics.de/hinweis-ei650-serie',
             'ei650-official-datasheet-ean':'https://www.eielectronics.pl/wp-content/uploads/2026/01/Karta-produktowa_Ei650.pdf',
+            'abus-official-product-sheet':'https://security.abus.com/index.php?cl=unitmAscPdfProductDataSheet&product=4003318372421',
             'hekatron-genius-plus-manufacturer-page':'https://www.hekatron-brandschutz.de/produkte/rauchmelder/produkte/genius-plus',
             'hekatron-official-product-info':'https://www.hekatron-brandschutz.de/fileadmin/hekatron_elo/eloid/Produktinformation_Genius_Plus_Plus_X_7050610_V3-1_de.pdf',
+          }
           }
           out=pathlib.Path('source-capture')
           def read(pair):
