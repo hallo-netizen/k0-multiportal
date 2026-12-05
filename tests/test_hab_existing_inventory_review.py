@@ -19,6 +19,7 @@ src = data["source"]
 state = data["current_state"]
 assignments = data["current_assignments"]
 candidates = data["new_candidate_pairs"]
+exclusions = data["product_exclusion_examples"]
 
 check("original_snapshot_date_and_version", src["generated_at"] == "2026-12-04T12:38:42+00:00" and src["plugin_version"] == "0.1.54-rc57")
 check("149_real_articles_in_snapshot", src["articles_total"] == 149)
@@ -38,6 +39,12 @@ check("known_wrong_camera_warning_to_smoke_detector", any(x["article_id"] == 990
 check("no_existing_assignment_is_approved_for_live_release", not any(x.get("live_release", False) for x in assignments))
 check("wrong_and_uncertain_assignments_are_blocked", all(not x.get("live_release", False) for x in assignments if x["review"] in ("UNCERTAIN", "WRONG")))
 check("four_strong_title_based_candidate_examples", sum(x["status"] == "STRONG_TITLE_MATCH" for x in candidates) == 4)
+check("CO_detector_candidates_are_explicit_CO_devices", all("Kohlenmonoxidmelder" in name for x in candidates if x["article_id"] == 990019 for name in x["products"]))
+check("dummy_camera_candidate_is_not_a_real_camera", any(x["article_id"] == 990970 and 990170 in x["product_ids"] and "Dummy-Kamera" in x["products"][0] for x in candidates))
+check("brand_specific_Siedle_candidate_matches", any(x["article_id"] == 990714 and 990314 in x["product_ids"] and "Siedle" in x["products"][0] for x in candidates))
+check("multi_family_candidates_match_family_size", any(x["article_id"] == 990899 and set(x["product_ids"]) == {990311, 990319} for x in candidates))
+check("CO_accessories_and_smoke_only_products_are_excluded", sum(x["decision"] == "EXCLUDE" for x in exclusions) == 7)
+check("CO_smoke_combo_devices_are_conditional", sum(x["decision"] == "CONDITIONAL" for x in exclusions) == 2)
 check("two_conditional_candidate_examples", sum(x["status"] == "CONDITIONAL" for x in candidates) == 2)
 check("no_candidate_has_live_release", all(x["live_release"] is False for x in candidates))
 check("live_release_requires_partner_link_and_feed_eligibility", data["test_rules"]["live_release_requires_original_partner_link"] and data["test_rules"]["live_release_requires_confirmed_feed_eligibility"])
@@ -55,7 +62,7 @@ report = {
         "wrong": sum(x["review"] == "WRONG" for x in assignments),
         "wrong_examples": [{"article_id": x["article_id"], "product_id": x["product_id"], "reason": x["reason"]} for x in assignments if x["review"] == "WRONG"]
     },
-    "new_candidate_examples": [
+    "product_exclusion_examples": exclusions,\n    "new_candidate_examples": [
         {"article_id": x["article_id"], "product_ids": x["product_ids"], "status": x["status"], "reason": x["reason"]}
         for x in candidates
     ],
