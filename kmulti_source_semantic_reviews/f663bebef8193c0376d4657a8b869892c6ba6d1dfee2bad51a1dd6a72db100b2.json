@@ -3,7 +3,7 @@
   "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_BY_ORIGINAL_SOURCE_OWNER",
   "source_batch_sha256": "f663bebef8193c0376d4657a8b869892c6ba6d1dfee2bad51a1dd6a72db100b2",
   "original_portal_id": "hab_und_bewahr",
-  "original_author_manuscript_blob_sha": "3795cc00680bac1f6fd9e5a37807fb445d8f377b",
+  "original_author_manuscript_blob_sha": "7b8995e6f2098c07ba4a60bb2c32a036c7e051e6",
   "original_source_receipt_sha256": "124cd52053573d63b587125318f955694e8b42aa80041d17c3ce7d6e8d0aee91",
   "original_official_source_count": 4,
   "reviewed_fact_count": 12,
@@ -51,6 +51,47 @@
         "article_excerpt": "Ein digitaler Türspion mit Kamera und Nachtsicht hilft dabei, Besucher vor dem Öffnen der Wohnungstür zu erkennen.",
         "leaf": true,
         "best_fit": true
+      },
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:9256ec95ff71ce69b12520ec",
+        "article_html_sha256": "6190e7dd51e34caf137c2c16a5c613fa34adf547176161a0af887a60543c3b46",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Prüfbereich",
+                "Beispiel am Modell",
+                "Konkrete Folge"
+              ],
+              "rows": [
+                [
+                  "Türblatt",
+                  "38 bis 110 mm",
+                  "Stärke ausmessen"
+                ],
+                [
+                  "Dunkelheit",
+                  "Infrarotlicht",
+                  "Blick am Abend"
+                ],
+                [
+                  "Bildanzeige",
+                  "Innenbildschirm",
+                  "Ablesbarkeit prüfen"
+                ],
+                [
+                  "Aufnahme",
+                  "Bis 25 Bilder",
+                  "Speicherung abwägen"
+                ]
+              ]
+            },
+            "reader_task": "Bei der Wahl eines digitalen Türspions vier unabhängig prüfbare Merkmale mit konkreten Folgerungen gegenüberstellen: Türstärke, Nachtsicht, Display und Bildspeicherung.",
+            "reason": "Die Tabelle macht die unterschiedliche Bedeutung von Einbaumaß, Bildanzeige, Dunkelheitsfunktion und optionalem Bildspeicher sofort sichtbar. Der Leser erkennt, was er vor dem Kauf konkret ausmessen oder ausprobieren muss."
+          }
+        ]
       }
     },
     {
@@ -91,6 +132,47 @@
         "article_excerpt": "Eine Türklingel mit Kamera über eine vorhandene Zweidrahtleitung zu betreiben, kann eine praktische Modernisierung sein.",
         "leaf": true,
         "best_fit": true
+      },
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:d74c22532d183d51cba00732",
+        "article_html_sha256": "0a54f3c8c901320542a3e3a0c917a879c79e0f931c5fd428e11701c877ba8232",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Systemprüfung",
+                "Herstellerangabe",
+                "Auswahlentscheidung"
+              ],
+              "rows": [
+                [
+                  "Bestandsleitung",
+                  "Eignung erforderlich",
+                  "Leitung prüfen"
+                ],
+                [
+                  "Widerstand",
+                  "Maximal 15 Ohm",
+                  "Messung veranlassen"
+                ],
+                [
+                  "Versorgung",
+                  "Steuergerät nötig",
+                  "Paketumfang klären"
+                ],
+                [
+                  "Innenanzeige",
+                  "Systemabhängig",
+                  "Kompatibilität prüfen"
+                ]
+              ]
+            },
+            "reader_task": "Für die Umrüstung auf eine Kamera-Türklingel die vier Systemvoraussetzungen auf vorhandene Zweidrahtleitungen beziehen und daraus die notwendigen Prüfhandlungen ableiten.",
+            "reason": "Leitungseignung, herstellerspezifischer Schleifenwiderstand, Stromversorgung und Innenanzeige sind verschiedene Anforderungen. Nebeneinander vermeidet die Tabelle den Fehlschluss, zwei vorhandene Drähte reichten allein für die Auswahl."
+          }
+        ]
       }
     },
     {
@@ -131,6 +213,47 @@
         "article_excerpt": "Eine versteckte Kamera für zu Hause wirft andere Fragen auf als eine offen erkennbare Sicherheitskamera.",
         "leaf": true,
         "best_fit": true
+      },
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:8a3276dd3b7d50a752318db0",
+        "article_html_sha256": "34923db6b1f5cf267d8aa08fd2d53cb73ba8f0825c3188fec4ae79ee6f7d672e",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Schutzziel",
+                "Mögliche Alternative",
+                "Wichtige Grenze"
+              ],
+              "rows": [
+                [
+                  "Zutritt",
+                  "Türkontakt",
+                  "Keine Raumaufnahmen"
+                ],
+                [
+                  "Einbruchalarm",
+                  "Bewegungsmelder",
+                  "Kein Personenbild"
+                ],
+                [
+                  "Eingangskontrolle",
+                  "Sichtbare Kamera",
+                  "Blickfeld begrenzen"
+                ],
+                [
+                  "Gerätesicherheit",
+                  "Zugriffsschutz",
+                  "Software pflegen"
+                ]
+              ]
+            },
+            "reader_task": "Bei einem Schutzbedarf zu Hause vier weniger eingreifende technische Lösungen ihren unterschiedlichen Grenzen gegenüberstellen, statt heimliche Kameraaufnahmen pauschal zu empfehlen.",
+            "reason": "Die Tabelle trennt Türkontakt, Bewegungsmelder, sichtbare Kamera und Zugriffsschutz. Sie hilft dem Leser, den Sicherheitszweck ohne unnötige private Bildaufnahmen zu erfüllen, und zeigt bei jeder Maßnahme eine konkrete Einschränkung."
+          }
+        ]
       }
     }
   ]
