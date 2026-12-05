@@ -1,4 +1,4 @@
-name: Hab – echter Bestandsabgleich und Altzuordnungsprüfung
+name: Hab – Bestands- und RC58-Korrekturprüfung
 on:
   push:
     branches:
@@ -6,6 +6,8 @@ on:
     paths:
       - 'tests/fixtures/hab-existing-inventory-review-20261204.json'
       - 'tests/test_hab_existing_inventory_review.py'
+      - 'tests/fixtures/hab-rc58-correction-20261205.json'
+      - 'tests/test_hab_rc58_correction.py'
       - '.github/workflows/hab-bestand-audit.yml'
 permissions:
   contents: read
@@ -16,15 +18,22 @@ jobs:
     steps:
       - name: Testzweig laden – Produktivzweig bleibt unangetastet
         uses: actions/checkout@v4
-      - name: Originalbestand und bestehende Zuordnungen prüfen
+      - name: Originalbestand und alte Zuordnungen prüfen
         shell: bash
         run: |
           set -euo pipefail
           python3 tests/test_hab_existing_inventory_review.py
-      - name: Dauerhaften Prüfbericht als GitHub-Artefakt ablegen
+      - name: RC58-Korrektur und Prüfbelege prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tests/test_hab_rc58_correction.py
+      - name: Prüfberichte dauerhaft als GitHub-Artefakt ablegen
         uses: actions/upload-artifact@v4
         with:
-          name: HAB-BESTAND-AUDIT-20261205
-          path: HAB_BESTAND_AUDIT_RESULT.json
+          name: HAB-BESTAND-RC58-AUDIT-20261205
+          path: |
+            HAB_BESTAND_AUDIT_RESULT.json
+            HAB_RC58_CORRECTION_AUDIT_RESULT.json
           if-no-files-found: error
           retention-days: 90
