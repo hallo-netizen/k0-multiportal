@@ -2,7 +2,7 @@
   "schema": "HAB_ARTICLE_PRODUCT_MATCH_AUDITED_CANDIDATES_V1",
   "portal": "hab_und_bewahr",
   "source_manifest_sha256": "773686377955157e3d94d2d7745138706160edf8f7134dfaf8a9414f80149dc9",
-  "heading_audit_sha256": "073a7b7d00693083c77bb9fa7294b09296ff0dfd3916d438a0bbc729a6f63c11",
+  "heading_audit_sha256": "8f00fd2309b2afc6ae7c6e36d8745986c17227be0f84d2428a6d23fa9946af7e",
   "not_for_live_import": true,
   "articles": [
     {
@@ -27,7 +27,7 @@
       ],
       "held_candidates": [],
       "status": "candidate_only",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 990608,
@@ -41,7 +41,7 @@
       ],
       "held_candidates": [],
       "status": "candidate_only",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 990710,
@@ -55,7 +55,7 @@
       ],
       "held_candidates": [],
       "status": "candidate_only",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 990711,
@@ -74,21 +74,21 @@
         }
       ],
       "status": "hold_no_card",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 990712,
       "article_title": "Türklingel mit Kamera für die Haustür auswählen",
-      "choices": [
+      "choices": [],
+      "held_candidates": [
         {
           "id": 990313,
           "title": "Balter Era Video-Türsprechanlage",
-          "source": "idealo_product_feed_v1"
+          "reason": "The editorial intent is for one individual camera doorbell. Balter Era is titled as a video intercom system; exact equivalence to a single doorbell is not established by the available product feed fields."
         }
       ],
-      "held_candidates": [],
-      "status": "candidate_only",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "status": "hold_no_card",
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 990714,
@@ -102,7 +102,7 @@
         }
       ],
       "status": "hold_no_card",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 990822,
@@ -116,7 +116,7 @@
       ],
       "held_candidates": [],
       "status": "candidate_only",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 990886,
@@ -135,7 +135,7 @@
         }
       ],
       "status": "hold_no_card",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 990899,
@@ -155,7 +155,7 @@
         }
       ],
       "status": "candidate_only",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 990902,
@@ -169,7 +169,7 @@
         }
       ],
       "status": "hold_no_card",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 990950,
@@ -183,7 +183,7 @@
       ],
       "held_candidates": [],
       "status": "candidate_only",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 990966,
@@ -202,7 +202,7 @@
         }
       ],
       "status": "hold_no_card",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 990970,
@@ -216,7 +216,7 @@
       ],
       "held_candidates": [],
       "status": "candidate_only",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 991064,
@@ -230,7 +230,7 @@
       ],
       "held_candidates": [],
       "status": "candidate_only",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     },
     {
       "article_id": 991135,
@@ -244,7 +244,7 @@
         }
       ],
       "status": "hold_no_card",
-      "reason": "Preliminary heading-based candidates only; all live release remains blocked."
+      "reason": "Preliminary heading/intent-based candidates only; all live release remains blocked."
     }
   ]
 }
