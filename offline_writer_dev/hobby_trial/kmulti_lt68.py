@@ -28,12 +28,19 @@ OFFICIAL_SPECIALIST_TERMS = {
 # Only terms belonging to an actually linked first-party publisher are eligible.
 # Do not auto-correct immutable manufacturer names into unrelated dictionary words.
 HOBBY_FIRST_PARTY_SPELLINGS = {
+    # Original research receipt ea790ed3 and actual LT findings from 47547243776 / 47547402474.
+    # Exact official facility and competition spellings, not a general spelling bypass.
+    'gladenbach.de': frozenset({'Dirtpark', 'Dirtparks'}),
+    'landkreis-bamberg.de': frozenset({'Dirtpark', 'Dirtparks'}),
+    'dsb.de': frozenset({'Haidn', 'Latissimus', 'Strelitzer', 'Zilinski', 'Doege', 'Recurve', 'Recurve-Klasse', 'Compound', 'Compound-Klasse', 'Blankbogenklassen'}),
+    'naturbursch.at': frozenset({'Naturbursch'}),
+    'eggenburg.gv.at': frozenset({'Archery'}),
     # Exact first-party names and acronym from original research receipt and LT owner findings 47515339976, 5 December 2026.
     '3d-archers.de': frozenset({'Wehnerfeld'}),
     'volltreffer-venne.de': frozenset({'Venne'}),
     'bayerischer-wald.de': frozenset({'DonauWald-Parcours'}),
     'archery360.com': frozenset({'Archery'}),
-    'hoyt.com': frozenset({'Hoyt'}),
+    'hoyt.com': frozenset({'Hoyt', 'Xceed', 'Grand-Prix-Modelle', 'Recurve', 'Recurvebögen', 'Recurvebogen'}),
     '3dlabprint.com': frozenset({'DLabPrint'}),
     'easa.europa.eu': frozenset({'EASA', 'FPV-Drohnen'}),
     'hillerod-bueskytter.dk': frozenset({'Bueskyttelaug'}),
@@ -42,8 +49,8 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
     'bergbahnen-latsch.com': frozenset({'Latsch', 'Schlegl', 'Tarscher'}),
     # Original publisher names and exact local names confirmed in the
     # shared research receipt of the 4 December 2026 twelve-article order.
-    'bogensport-beier.de': frozenset({'Beier'}),
-    'bearpaw-products.de': frozenset({'Bearpaw', 'Franzbogen'}),
+    'bogensport-beier.de': frozenset({'Beier', 'Bow'}),
+    'bearpaw-products.de': frozenset({'Bearpaw', 'Franzbogen', 'Hero', 'lbs'}),
     'rctech.de': frozenset({'RCTech'}),
     'fpv24.com': frozenset({'meilon'}),
     'bowhunter-bergstrasse.de': frozenset({'Bowhunter'}),
