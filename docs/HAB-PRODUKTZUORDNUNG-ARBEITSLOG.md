@@ -88,3 +88,19 @@ Das sind Kandidaten aus realen Titeln und vorhandenen WordPress-Produkt-IDs. **K
 
 **Freigabestatus: NO-GO für Live-Ausgabe und Plugin-Release.**  
 **Arbeitsstatus: Bestandsprüfung und Testvorbereitung laufen.**
+
+## 8. Laufprotokoll 05.12.2026 – vollständiger Bestandsstatus und Altzuordnungen
+
+- GitHub Actions Lauf: **47500030543**, Status **success**.
+- Workflow: `Hab – echter Bestandsabgleich und Altzuordnungsprüfung`.
+- Prüfzweig: `test/hab-productmatch-20261204`; Produktivzweig `main` und Original-K-Multi-Branch wurden nicht verändert.
+- **23/23 technische Bestands- und Schutzprüfungen bestanden.**
+- Fachliche Sichtprüfung der 10 vorhandenen Zuordnungen: **5 wahrscheinlich passend, 3 unklar, 2 falsch**.
+- Vier starke Kandidaten aus dem echten Bestand dokumentiert (CO-Melder, Kameraattrappe, Siedle-Video-Türsprechanlage, Mehrfamilien-Video-Türsprechanlage); zwei weitere Fälle bewusst nur bedingt vorgemerkt (Bosch-E-Bike-Akku, Thitronik-Fahrzeugalarm).
+- GitHub-Prüfbericht als Artefakt `HAB-BESTAND-AUDIT-20261205`, 90 Tage aufbewahrt.
+- Laufprotokoll: https://github.com/hallo-netizen/k0-multiportal/actions/runs/47500030543
+- Ergebnisdatei: `HAB_BESTAND_AUDIT_RESULT.json`.
+
+**Bedeutung des PASS:** Die Originalzahlen, die vorhandenen Altzuordnungen, die bekannten Fehlzuordnungen und die Sperrregeln sind reproduzierbar geprüft. Es ist **kein** Nachweis für eine Live-Produktkarte oder eine automatische semantische KI-Verarbeitung.
+
+**Nächster Blocker für den ersten WordPress-Livetest:** Der Original-idealo-Feed muss seine tatsächlichen Kategorie-/GTIN-/Trackingfelder liefern, und es wird ein authentifizierter WordPress-Testzugriff benötigt. Die Diagnoseflags `has_url` und `has_image` ersetzen diese Originalfelder nicht. Bis dahin bleibt jede neue Zuordnung nur Kandidat; die zwei falschen und drei unklaren Altzuordnungen bleiben gesperrt.
