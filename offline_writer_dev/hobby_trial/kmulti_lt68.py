@@ -28,11 +28,15 @@ OFFICIAL_SPECIALIST_TERMS = {
 # Only terms belonging to an actually linked first-party publisher are eligible.
 # Do not auto-correct immutable manufacturer names into unrelated dictionary words.
 HOBBY_FIRST_PARTY_SPELLINGS = {
+    # Exact spellings confirmed by shared original source receipt 63fc4e85 and LT findings in run 47552002584.
+    'dfbv.de': frozenset({'Bowhunter'}),
+    'donauwald-parcours.de': frozenset({'DonauWald', 'DonauWald-Parcours', 'Reinprechtingerstraße', 'Compound'}),
+    'toucanhobby.eu': frozenset({'Toucan', 'Lite', 'PNP', 'RTR', 'PNP-Angebot'}),
     # Original research receipt ea790ed3 and actual LT findings from 47547243776 / 47547402474.
     # Exact official facility and competition spellings, not a general spelling bypass.
     'gladenbach.de': frozenset({'Dirtpark', 'Dirtparks'}),
     'landkreis-bamberg.de': frozenset({'Dirtpark', 'Dirtparks'}),
-    'dsb.de': frozenset({'Haidn', 'Latissimus', 'Strelitzer', 'Zilinski', 'Doege', 'Recurve', 'Recurve-Klasse', 'Compound', 'Compound-Klasse', 'Blankbogenklassen'}),
+    'dsb.de': frozenset({'Haidn', 'Latissimus', 'Strelitzer', 'Zilinski', 'Doege', 'Recurve', 'Recurve-Klasse', 'Compound', 'Compound-Klasse', 'Blankbogenklassen', 'Lüpkemann', 'Flöck', 'Recurve-Wertung'}),
     'naturbursch.at': frozenset({'Naturbursch'}),
     'eggenburg.gv.at': frozenset({'Archery'}),
     # Exact first-party names and acronym from original research receipt and LT owner findings 47515339976, 5 December 2026.
