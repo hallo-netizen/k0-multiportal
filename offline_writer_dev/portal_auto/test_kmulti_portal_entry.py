@@ -227,10 +227,10 @@ class TestSharedOriginalTableRule(unittest.TestCase):
     def matrix(self,article):
         import re
         from kmulti_portal_entry import _table_text
-        tb=re.search(r'<table\\b[^>]*>(.*?)</table>',article['html'],re.S|re.I).group(1)
-        headers=[_table_text(x) for x in re.findall(r'<th\\b[^>]*>(.*?)</th>',tb,re.S|re.I)]
-        rows=[[_table_text(x) for x in re.findall(r'<td\\b[^>]*>(.*?)</td>',r,re.S|re.I)]
-              for r in re.findall(r'<tr\\b[^>]*>(.*?)</tr>',tb,re.S|re.I)]
+        tb=re.search(r'<table\b[^>]*>(.*?)</table>',article['html'],re.S|re.I).group(1)
+        headers=[_table_text(x) for x in re.findall(r'<th\b[^>]*>(.*?)</th>',tb,re.S|re.I)]
+        rows=[[_table_text(x) for x in re.findall(r'<td\b[^>]*>(.*?)</td>',r,re.S|re.I)]
+              for r in re.findall(r'<tr\b[^>]*>(.*?)</tr>',tb,re.S|re.I)]
         return {'headers':headers,'rows':[r for r in rows if r]}
 
     def test_positive_real_hab_table_and_negative_editorial_evidence(self):
