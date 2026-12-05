@@ -8,7 +8,16 @@
     "products_total": 254,
     "idealo_product_feed": 228,
     "idealo_family_deeplinks": 26,
-    "note": "Original read-only WordPress diagnosis. No original provider category path, GTIN, or actual tracking URL is present in this diagnosis."
+    "note": "Original read-only WordPress diagnosis. No original provider category path, GTIN, or actual tracking URL is present in this diagnosis.",
+    "networks": [
+      "idealo"
+    ],
+    "all_254_active": true,
+    "all_254_have_image_flag": true,
+    "all_254_have_url_flag": true,
+    "original_provider_category_paths_present": false,
+    "gtin_present": false,
+    "actual_tracking_urls_present": false
   },
   "current_state": {
     "articles_ready": 10,
@@ -22,24 +31,198 @@
     }
   },
   "current_assignments": [
-    {"article_id":990608,"article":"Kamera mit Gegensprechanlage für zu Hause auswählen","product_id":990308,"product":"Video-Türsprechanlage","review":"LIKELY_RELEVANT","reason":"Camera intercom article and video door intercom family link."},
-    {"article_id":990714,"article":"Siedle Türsprechanlage mit Kamera auswählen","product_id":990308,"product":"Video-Türsprechanlage","review":"LIKELY_RELEVANT","reason":"Relevant product family, but generic link rather than the matching Siedle feed product."},
-    {"article_id":990757,"article":"Türspion mit Kamera und Bewegungsmelder auswählen","product_id":990111,"product":"Bewegungsmelder","review":"UNCERTAIN","reason":"Article is primarily about a camera door viewer; generic motion-detector comparison does not prove a matching complete device."},
-    {"article_id":990769,"article":"Verbrennungsluftzufuhr über den Schornstein beurteilen","product_id":990244,"product":"Überspannungsableiter","review":"WRONG","reason":"Combustion-air supply and surge protection are unrelated."},
-    {"article_id":990822,"article":"Türsprechanlage mit Kamera für den Hauseingang auswählen","product_id":990308,"product":"Video-Türsprechanlage","review":"LIKELY_RELEVANT","reason":"Article and product family describe the same system type."},
-    {"article_id":990897,"article":"Braucht eine private Überwachungskamera ein Warnschild?","product_id":990136,"product":"Rauchmelder","review":"WRONG","reason":"A smoke-detector comparison is unrelated to camera warning signs."},
-    {"article_id":990899,"article":"Video Gegensprechanlagen für Mehrfamilienhäuser planen","product_id":990308,"product":"Video-Türsprechanlage","review":"LIKELY_RELEVANT","reason":"Relevant family link, but it does not prove multi-family compatibility."},
-    {"article_id":990948,"article":"Gira Sprechanlage mit Kamera und Fingerprint auswählen","product_id":990308,"product":"Video-Türsprechanlage","review":"UNCERTAIN","reason":"Generic family link does not prove fingerprint support."},
-    {"article_id":990967,"article":"Gegensprechanlage mit Kamera und Türöffner","product_id":990308,"product":"Video-Türsprechanlage","review":"UNCERTAIN","reason":"Generic family link does not prove door-opener function."},
-    {"article_id":990973,"article":"Gira Türsprechanlage mit Kamera für den Hauseingang","product_id":990308,"product":"Video-Türsprechanlage","review":"LIKELY_RELEVANT","reason":"Article and product family describe the same system type; link is not a specific Gira product."}
+    {
+      "article_id": 990608,
+      "article": "Kamera mit Gegensprechanlage für zu Hause auswählen",
+      "product_id": 990308,
+      "product": "Video-Türsprechanlage",
+      "review": "LIKELY_RELEVANT",
+      "reason": "Camera intercom article and video door intercom family link.",
+      "live_release": false
+    },
+    {
+      "article_id": 990714,
+      "article": "Siedle Türsprechanlage mit Kamera auswählen",
+      "product_id": 990308,
+      "product": "Video-Türsprechanlage",
+      "review": "LIKELY_RELEVANT",
+      "reason": "Relevant product family, but generic link rather than the matching Siedle feed product.",
+      "live_release": false
+    },
+    {
+      "article_id": 990757,
+      "article": "Türspion mit Kamera und Bewegungsmelder auswählen",
+      "product_id": 990111,
+      "product": "Bewegungsmelder",
+      "review": "UNCERTAIN",
+      "reason": "Article is primarily about a camera door viewer; generic motion-detector comparison does not prove a matching complete device.",
+      "live_release": false
+    },
+    {
+      "article_id": 990769,
+      "article": "Verbrennungsluftzufuhr über den Schornstein beurteilen",
+      "product_id": 990244,
+      "product": "Überspannungsableiter",
+      "review": "WRONG",
+      "reason": "Combustion-air supply and surge protection are unrelated.",
+      "live_release": false
+    },
+    {
+      "article_id": 990822,
+      "article": "Türsprechanlage mit Kamera für den Hauseingang auswählen",
+      "product_id": 990308,
+      "product": "Video-Türsprechanlage",
+      "review": "LIKELY_RELEVANT",
+      "reason": "Article and product family describe the same system type.",
+      "live_release": false
+    },
+    {
+      "article_id": 990897,
+      "article": "Braucht eine private Überwachungskamera ein Warnschild?",
+      "product_id": 990136,
+      "product": "Rauchmelder",
+      "review": "WRONG",
+      "reason": "A smoke-detector comparison is unrelated to camera warning signs.",
+      "live_release": false
+    },
+    {
+      "article_id": 990899,
+      "article": "Video Gegensprechanlagen für Mehrfamilienhäuser planen",
+      "product_id": 990308,
+      "product": "Video-Türsprechanlage",
+      "review": "LIKELY_RELEVANT",
+      "reason": "Relevant family link, but it does not prove multi-family compatibility.",
+      "live_release": false
+    },
+    {
+      "article_id": 990948,
+      "article": "Gira Sprechanlage mit Kamera und Fingerprint auswählen",
+      "product_id": 990308,
+      "product": "Video-Türsprechanlage",
+      "review": "UNCERTAIN",
+      "reason": "Generic family link does not prove fingerprint support.",
+      "live_release": false
+    },
+    {
+      "article_id": 990967,
+      "article": "Gegensprechanlage mit Kamera und Türöffner",
+      "product_id": 990308,
+      "product": "Video-Türsprechanlage",
+      "review": "UNCERTAIN",
+      "reason": "Generic family link does not prove door-opener function.",
+      "live_release": false
+    },
+    {
+      "article_id": 990973,
+      "article": "Gira Türsprechanlage mit Kamera für den Hauseingang",
+      "product_id": 990308,
+      "product": "Video-Türsprechanlage",
+      "review": "LIKELY_RELEVANT",
+      "reason": "Article and product family describe the same system type; link is not a specific Gira product.",
+      "live_release": false
+    }
   ],
   "new_candidate_pairs": [
-    {"article_id":990019,"article":"CO-Melder zu Hause – die wichtigsten Fragen","product_ids":[990129,990130,990126,990135,990127,990134,990128,990131,990125],"products":["Alecto Kohlenmonoxidmelder mit 10 Jahren Sensorlaufzeit und Display","Alecto Kohlenmonoxidmelder mit Display und 10 Jahren Batterie- und Sensorlaufzeit","FireAngel NM-CO10X Kohlenmonoxidmelder","Kidde 2030-DCR Kohlenmonoxidmelder","Satel Kohlenmonoxidmelder DG-1","Nemaxx CM18 Kohlenmonoxidmelder LCD 85dB EN 50291-1:2018, 4er-Set","Netatmo Smarter Kohlenmonoxidmelder","Xsense Smart-Kohlenmonoxidmelder XC04-WX","Olympia Kohlenmonoxidmelder 85 db"],"status":"STRONG_TITLE_MATCH","reason":"Article heading asks what makes a suitable CO detector; product titles explicitly identify CO detectors.","live_release":false},
-    {"article_id":991122,"article":"Den Akku eines E-Bikes vor Diebstahl schützen","product_ids":[990087],"products":["ABUS Bosch Plus Schließzylinder für Rahmenakku Gen. 2"],"status":"CONDITIONAL","reason":"Specifically a Bosch Gen. 2 frame-battery lock; article is broader and must confirm this model is in scope.","live_release":false},
-    {"article_id":990970,"article":"Kameraattrappe für außen auswählen","product_ids":[990170],"products":["Renkforce Einbruchschutz Alarmanlage Dummy-Kamera (419706)"],"status":"STRONG_TITLE_MATCH","reason":"Article and product titles both explicitly identify an outdoor dummy camera.","live_release":false},
-    {"article_id":990714,"article":"Siedle Türsprechanlage mit Kamera auswählen","product_ids":[990314],"products":["Siedle A 180-21 S IP-Video-Türsprechanlage"],"status":"STRONG_TITLE_MATCH","reason":"Brand and product type match directly.","live_release":false},
-    {"article_id":990899,"article":"Video Gegensprechanlagen für Mehrfamilienhäuser planen","product_ids":[990311,990319],"products":["Balter Era Video-Türsprechanlage 3 Familienhaus","Grothe Video-Türsprechanlage 2Voice Comfort für Zweifamilienhaus (1784/782)"],"status":"STRONG_TITLE_MATCH","reason":"Both product titles explicitly identify multi-family video intercom systems.","live_release":false},
-    {"article_id":991125,"article":"Ein Wohnmobil wirksam vor Einbruch schützen","product_ids":[990169,990171,990172],"products":["Thitronik Funk-Alarmanlage WiPro III für Sprinter/Crafter/V-Klasse/TGE (100753)","Thitronik WiPro III safe.lock Funk-Alarmanlage für Mercedes Sprinter VS30, MAN TGE, VW Crafter II, VW T6.1 (105458)","Thitronik WiPro Easy Funk-Alarmanlage (105237)"],"status":"CONDITIONAL","reason":"Vehicle alarms are relevant only for compatible vehicle bases; article covers motorhomes generally.","live_release":false}
+    {
+      "article_id": 990019,
+      "article": "CO-Melder zu Hause – die wichtigsten Fragen",
+      "product_ids": [
+        990129,
+        990130,
+        990126,
+        990135,
+        990127,
+        990134,
+        990128,
+        990131,
+        990125
+      ],
+      "products": [
+        "Alecto Kohlenmonoxidmelder mit 10 Jahren Sensorlaufzeit und Display",
+        "Alecto Kohlenmonoxidmelder mit Display und 10 Jahren Batterie- und Sensorlaufzeit",
+        "FireAngel NM-CO10X Kohlenmonoxidmelder",
+        "Kidde 2030-DCR Kohlenmonoxidmelder",
+        "Satel Kohlenmonoxidmelder DG-1",
+        "Nemaxx CM18 Kohlenmonoxidmelder LCD 85dB EN 50291-1:2018, 4er-Set",
+        "Netatmo Smarter Kohlenmonoxidmelder",
+        "Xsense Smart-Kohlenmonoxidmelder XC04-WX",
+        "Olympia Kohlenmonoxidmelder 85 db"
+      ],
+      "status": "STRONG_TITLE_MATCH",
+      "reason": "Article heading asks what makes a suitable CO detector; product titles explicitly identify CO detectors.",
+      "live_release": false
+    },
+    {
+      "article_id": 991122,
+      "article": "Den Akku eines E-Bikes vor Diebstahl schützen",
+      "product_ids": [
+        990087
+      ],
+      "products": [
+        "ABUS Bosch Plus Schließzylinder für Rahmenakku Gen. 2"
+      ],
+      "status": "CONDITIONAL",
+      "reason": "Specifically a Bosch Gen. 2 frame-battery lock; article is broader and must confirm this model is in scope.",
+      "live_release": false
+    },
+    {
+      "article_id": 990970,
+      "article": "Kameraattrappe für außen auswählen",
+      "product_ids": [
+        990170
+      ],
+      "products": [
+        "Renkforce Einbruchschutz Alarmanlage Dummy-Kamera (419706)"
+      ],
+      "status": "STRONG_TITLE_MATCH",
+      "reason": "Article and product titles both explicitly identify an outdoor dummy camera.",
+      "live_release": false
+    },
+    {
+      "article_id": 990714,
+      "article": "Siedle Türsprechanlage mit Kamera auswählen",
+      "product_ids": [
+        990314
+      ],
+      "products": [
+        "Siedle A 180-21 S IP-Video-Türsprechanlage"
+      ],
+      "status": "STRONG_TITLE_MATCH",
+      "reason": "Brand and product type match directly.",
+      "live_release": false
+    },
+    {
+      "article_id": 990899,
+      "article": "Video Gegensprechanlagen für Mehrfamilienhäuser planen",
+      "product_ids": [
+        990311,
+        990319
+      ],
+      "products": [
+        "Balter Era Video-Türsprechanlage 3 Familienhaus",
+        "Grothe Video-Türsprechanlage 2Voice Comfort für Zweifamilienhaus (1784/782)"
+      ],
+      "status": "STRONG_TITLE_MATCH",
+      "reason": "Both product titles explicitly identify multi-family video intercom systems.",
+      "live_release": false
+    },
+    {
+      "article_id": 991125,
+      "article": "Ein Wohnmobil wirksam vor Einbruch schützen",
+      "product_ids": [
+        990169,
+        990171,
+        990172
+      ],
+      "products": [
+        "Thitronik Funk-Alarmanlage WiPro III für Sprinter/Crafter/V-Klasse/TGE (100753)",
+        "Thitronik WiPro III safe.lock Funk-Alarmanlage für Mercedes Sprinter VS30, MAN TGE, VW Crafter II, VW T6.1 (105458)",
+        "Thitronik WiPro Easy Funk-Alarmanlage (105237)"
+      ],
+      "status": "CONDITIONAL",
+      "reason": "Vehicle alarms are relevant only for compatible vehicle bases; article covers motorhomes generally.",
+      "live_release": false
+    }
   ],
   "test_rules": {
     "live_release_requires_original_partner_link": true,
