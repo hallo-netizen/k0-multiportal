@@ -123,3 +123,15 @@ Das sind Kandidaten aus realen Titeln und vorhandenen WordPress-Produkt-IDs. **K
 - Das Workflow-Filter wurde so angepasst, dass reine Dokumentationsänderungen keine erneuten Tests auslösen. Dadurch bleiben Prüfungen auf tatsächliche Code-/Testdatenänderungen beschränkt.
 
 **Abschluss dieser Etappe:** Bestandsaufnahme und fachliche Erstprüfung sind dauerhaft protokolliert. Die automatische WordPress-Übernahme ist noch nicht live getestet. Kein Produktivplugin, kein WordPress-Beitrag, kein K0-/K-Multi-Ablauf wurde geändert.
+
+## 11. Vorbereitung des ersten WordPress-Livetests – 05.12.2026
+
+**Ausgewählter Einzeltest:** veröffentlichter Beitrag `990970 – Kameraattrappe für außen auswählen` gegen konkretes Feed-Angebot `990170 – Renkforce Einbruchschutz Alarmanlage Dummy-Kamera (419706)`. Die Bezeichnungen passen unmittelbar zusammen; damit ist der Test einfach und hat wenig Interpretationsspielraum.
+
+Vor einer WordPress-Schreiboperation müssen noch zwei Dinge belegt werden:
+1. Der originale idealo-Import liefert für Produkt 990170 den tatsächlichen freigegebenen Tracking-Link und die nötigen Originaldaten.
+2. Eine authentifizierte WordPress-Testverbindung ist aktiv und erlaubt den Zugriff auf die bestehende Affiliate-Zentrale. Die Verbindung muss zuerst auf eine Test-/Staging-Installation zeigen.
+
+**Verbindungsstatus am 05.12.2026:** Die WordPress-App ist verfügbar, aber nicht verbunden. Deshalb gab es keinen WordPress-Schreibzugriff und keine Produktkartenänderung. Der nächste Live-Test ist vorbereitet, aber noch nicht ausgeführt.
+
+**Getrenntes Parallelereignis:** Während dieses Prüfauftrags hat die eigenständige K-Multi-Automation auf dem Originalzweig einen Hobby-Auftrag gespeichert (Commit `b13ffa80edac904e5c5c776df970ae6ee6f826e4`, Autor `kmulti-original-hobby-live-intake`, Dateien unter `kmulti_approved_rulebooks/` und `kmulti_author_jobs/`). Dieser Commit stammt nicht aus dem Produktzuordnungstest. Unsere Produktzuordnungsänderungen liegen ausschließlich im Zweig `test/hab-productmatch-20261204`; `main` blieb unverändert.
