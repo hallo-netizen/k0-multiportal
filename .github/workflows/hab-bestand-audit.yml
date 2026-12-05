@@ -1,0 +1,31 @@
+name: Hab – echter Bestandsabgleich und Altzuordnungsprüfung
+on:
+  push:
+    branches:
+      - test/hab-productmatch-20261204
+    paths:
+      - 'tests/fixtures/hab-existing-inventory-review-20261204.json'
+      - 'tests/test_hab_existing_inventory_review.py'
+      - 'docs/HAB-PRODUKTZUORDNUNG-ARBEITSLOG.md'
+      - '.github/workflows/hab-bestand-audit.yml'
+permissions:
+  contents: read
+jobs:
+  hab-bestand-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Testzweig laden – Produktivzweig bleibt unangetastet
+        uses: actions/checkout@v4
+      - name: Originalbestand und bestehende Zuordnungen prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tests/test_hab_existing_inventory_review.py
+      - name: Dauerhaften Prüfbericht als GitHub-Artefakt ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: HAB-BESTAND-AUDIT-20261205
+          path: HAB_BESTAND_AUDIT_RESULT.json
+          if-no-files-found: error
+          retention-days: 90
