@@ -1,0 +1,63 @@
+{
+    "status": "LOCAL_ORIGINAL_PHP_ARTICLE_SELECTION_TEST_V2",
+    "manifest_sha256": "e241a861ba49d4d26646e0bbb3c622db85cfe3c7233fecbc61015e050725c58a",
+    "article_candidates": {
+        "990019": [
+            990126,
+            990129,
+            990135
+        ],
+        "990608": [
+            990313
+        ],
+        "990710": [
+            990313
+        ],
+        "990711": [],
+        "990712": [
+            990313
+        ],
+        "990714": [],
+        "990822": [
+            990313
+        ],
+        "990886": [],
+        "990899": [
+            990311
+        ],
+        "990902": [],
+        "990950": [
+            990313
+        ],
+        "990966": [],
+        "990970": [
+            990170
+        ],
+        "991064": [
+            990319
+        ],
+        "991135": []
+    },
+    "checks": {
+        "all_15_article_candidates_match_expected_exact_ids": true,
+        "Siedle_video_indoor_station_never_auto_selected": true,
+        "Philips_outdoor_unit_never_auto_selected": true,
+        "comparison_article_without_two_complete_models_is_held": true,
+        "informational_FAQ_without_purchase_intent_is_held": true,
+        "legal_camera_dummy_article_is_held": true,
+        "testwinner_claim_without_test_proof_is_held": true,
+        "broad_burglary_article_is_held": true,
+        "three_family_product_matches_multi_family_article": true,
+        "two_family_product_matches_two_family_article": true,
+        "only_exact_CO_detectors_match_CO_article": true,
+        "only_dummy_camera_matches_outdoor_dummy_selection": true
+    },
+    "passed": 12,
+    "total": 12,
+    "result": "PASS",
+    "live_release": false,
+    "limitations": [
+        "The PHP selector only consumes the audited candidate manifest; semantic judgments were made separately by ChatGPT from article titles\/headings and product titles.",
+        "No complete article body, original iPN feed fields, actual tracking URLs or live WordPress write was available."
+    ]
+}
