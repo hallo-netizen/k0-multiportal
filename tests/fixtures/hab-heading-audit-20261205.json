@@ -8,7 +8,13 @@
     "original_diagnosis": "hab-und-bewahr-artikelprodukte-diagnose-20261204(1).json",
     "original_diagnosis_sha256": "093cbf659dafb3613f4849711eb7b9408a0c2f7a5d18cc19417e13cadee4588b",
     "corrected_rc58_manifest": "hab-chatgpt-product-decisions-corrected-20261205.json",
-    "corrected_manifest_sha256": "773686377955157e3d94d2d7745138706160edf8f7134dfaf8a9414f80149dc9"
+    "corrected_manifest_sha256": "773686377955157e3d94d2d7745138706160edf8f7134dfaf8a9414f80149dc9",
+    "editorial_intent_source": {
+      "file": "texterstellung-diagnose-20261130-071943.json",
+      "plugin_version": "0.4.31.43",
+      "generated_at": "2026-11-30",
+      "scope": "Editorial intent and article type for seven of the fifteen reviewed articles; no full article body."
+    }
   },
   "inventory": {
     "articles_reviewed": 15,
@@ -662,6 +668,5 @@
         }
       ]
     }
-  ],
-  "audit_revision": "v2-intent-10-candidates-11-holds"
+  ]
 }
