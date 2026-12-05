@@ -231,5 +231,70 @@
     "wrong_assignments_must_be_blocked": true,
     "no_product_may_be_invented": true,
     "no_wordpress_write_performed": true
-  }
+  },
+  "product_exclusion_examples": [
+    {
+      "article_id": 990019,
+      "product_id": 990138,
+      "product": "ABUS Testgas für Rauchmelder 125 ml (43868)",
+      "decision": "EXCLUDE",
+      "reason": "Testgas/Zubehör, kein CO-Melder."
+    },
+    {
+      "article_id": 990019,
+      "product_id": 990141,
+      "product": "Beko TecLine Rauchmelder-Prüfgas, 150 ml",
+      "decision": "EXCLUDE",
+      "reason": "Prüfgas/Zubehör, kein CO-Melder."
+    },
+    {
+      "article_id": 990019,
+      "product_id": 990140,
+      "product": "Hekatron Klebepad für Rauchmelder Genius Plus/Genius Plus X",
+      "decision": "EXCLUDE",
+      "reason": "Montagezubehör, kein CO-Melder."
+    },
+    {
+      "article_id": 990019,
+      "product_id": 990137,
+      "product": "Magnetolink Befestigungsset für Rauchmelder",
+      "decision": "EXCLUDE",
+      "reason": "Befestigungszubehör, kein CO-Melder."
+    },
+    {
+      "article_id": 990019,
+      "product_id": 990139,
+      "product": "Stanger Rauchmelder Tester",
+      "decision": "EXCLUDE",
+      "reason": "Prüfgerät/Zubehör, kein CO-Melder."
+    },
+    {
+      "article_id": 990019,
+      "product_id": 990142,
+      "product": "WEICON Rauchmelder-Testspray 250 ml",
+      "decision": "EXCLUDE",
+      "reason": "Testspray/Zubehör, kein CO-Melder."
+    },
+    {
+      "article_id": 990019,
+      "product_id": 990132,
+      "product": "Xsense SC07-WX Rauch- und Kohlenmonoxidmelder (SC07-WX)",
+      "decision": "CONDITIONAL",
+      "reason": "Kombigerät Rauch+CO; nur passend, wenn Kombigeräte im Artikel ausdrücklich behandelt werden."
+    },
+    {
+      "article_id": 990019,
+      "product_id": 990133,
+      "product": "Alecto SDX10 Rauch- und Kohlenmonoxidmelder-Set, Weiß (SDX10)",
+      "decision": "CONDITIONAL",
+      "reason": "Kombigerät/Set Rauch+CO; nur passend, wenn Kombigeräte im Artikel ausdrücklich behandelt werden."
+    },
+    {
+      "article_id": 990019,
+      "product_id": 990145,
+      "product": "Smartwares Rauchmelder 10x10x3,5 cm weiß (436792)",
+      "decision": "EXCLUDE",
+      "reason": "Rauchmelder ohne ausgewiesene CO-Funktion."
+    }
+  ]
 }
