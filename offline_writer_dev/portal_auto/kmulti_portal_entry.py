@@ -55,7 +55,7 @@ import hashlib
 import re
 from html import unescape
 
-TABLE_CONTENT_RULE_REVISION = 'ORIGINAL_TABLE_CONTENT_20261204'
+TABLE_CONTENT_RULE_REVISION = 'ORIGINAL_TABLE_CONTENT_20261205'
 
 
 def _table_text(value):
@@ -151,6 +151,48 @@ def original_table_omission_observations(article, review, config, body, list_tex
             'actual_pass': not errors, 'errors': errors, 'exception_code': code,
             'repair_owner': repair_owner,
             'candidate_viable_4_by_3': viable, 'original_editorial_table_review': review}
+
+
+def original_table_inclusion_observations(article, review, actual_tables):
+    """Reuse the existing editorial/source owner's ONE substantive decision.
+
+    A populated matrix is not evidence of reader benefit. This function
+    binds the decision to the exact article and matrix; it does not judge
+    meaning again. No additional content checker or new rule ID.
+    """
+    review = review if isinstance(review, dict) else {}
+    errors = []
+    bound = (review.get('article_id') == article.get('article_id') and
+             review.get('article_html_sha256') ==
+             hashlib.sha256(article['html'].encode('utf-8')).hexdigest())
+    if not bound:
+        errors.append('EXISTING_EDITORIAL_TABLE_REVIEW_MISSING_OR_UNBOUND')
+    rejected = bound and (review.get('status') == 'FAIL' or
+                          review.get('candidate_adds_reader_value') is False)
+    if rejected:
+        errors.append('ORIGINAL_EDITORIAL_OWNER_FOUND_NO_READER_VALUE')
+    elif (review.get('status') != 'PASS' or
+          review.get('candidate_adds_reader_value') is not True):
+        errors.append('EXISTING_EDITORIAL_TABLE_CONTENT_DECISION_MISSING')
+    assessments = review.get('tables')
+    def specific_text(v):
+        return isinstance(v, str) and bool(v.strip())
+    if not isinstance(assessments, list) or not actual_tables or len(assessments) != len(actual_tables):
+        errors.append('EXACT_TABLE_ASSESSMENTS_MISSING')
+    else:
+        for i, (assessment, matrix) in enumerate(zip(assessments, actual_tables), 1):
+            if not isinstance(assessment, dict) or assessment.get('candidate') != matrix:
+                errors.append('ACTUAL_TABLE_MATRIX_NOT_BOUND:' + str(i))
+                continue
+            if not all(specific_text(assessment.get(k)) for k in ('reader_task', 'reason')):
+                errors.append('CONCRETE_READER_BENEFIT_MISSING:' + str(i))
+    return {
+        'table_content_rule_revision': TABLE_CONTENT_RULE_REVISION,
+        'actual_pass': not errors, 'errors': errors,
+        'repair_owner': ('ORIGINAL_AUTHOR' if rejected else
+                         'ORIGINAL_EDITORIAL_SOURCE_OWNER' if errors else None),
+        'original_editorial_table_review': review,
+    }
 
 
 def original_table_receipt_current(proof):

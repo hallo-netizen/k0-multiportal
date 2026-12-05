@@ -914,6 +914,8 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
         {"relevant_headings":relevant_headings,"title_tokens":sorted(intent_tokens)})
     add_original("table.value_required_if_present",observed_table_value,
         {"table_rows":len(cells),"table_columns":len(headings),
+         "actual_table_matrices":[{"headers":headings,"rows":cells}],
+         "semantic_reader_value_pending_existing_source_owner":True,
          **table_value_observations})
     table_decision=article.get("table_decision")
     # Comparison tables are always required; an optional table additionally

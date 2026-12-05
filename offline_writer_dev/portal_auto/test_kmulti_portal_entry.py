@@ -208,4 +208,74 @@ class TestSharedOriginalTableRule(unittest.TestCase):
         row['rules']['results'][0]['evidence']['table_content_rule_revision']=TABLE_CONTENT_RULE_REVISION
         self.assertTrue(original_table_receipt_current(row))
 
+    def test_real_nine_formally_valid_tables_old_reviews_do_not_certify_value(self):
+        import re
+        from kmulti_portal_entry import original_table_inclusion_observations,_table_text
+        batch='b7833d9e97f9508cf77a508a5eb40ffbd3fe825e3b2dd2f00e024647d08052dd'
+        draft=json.loads((self.repo/'kmulti_author_drafts'/(batch+'.json')).read_text())
+        reviews=json.loads((self.repo/'kmulti_source_semantic_reviews'/(batch+'.json')).read_text())
+        for article,item in zip(draft['articles'],reviews['items']):
+            with self.subTest(article=article['article_id']):
+                self.assertTrue(self.observed(article)['actual_pass'])
+                matrix=self.matrix(article)
+                review=item['original_editorial_owner_review']['table_content_review']
+                proof=original_table_inclusion_observations(article,review,[matrix])
+                self.assertFalse(proof['actual_pass'])
+                self.assertEqual(proof['repair_owner'],'ORIGINAL_EDITORIAL_SOURCE_OWNER')
+        print('REAL_NINE_TABLES: old formal PASS, new missing concrete content decision BLOCK')
+
+    def matrix(self,article):
+        import re
+        from kmulti_portal_entry import _table_text
+        tb=re.search(r'<table\\b[^>]*>(.*?)</table>',article['html'],re.S|re.I).group(1)
+        headers=[_table_text(x) for x in re.findall(r'<th\\b[^>]*>(.*?)</th>',tb,re.S|re.I)]
+        rows=[[_table_text(x) for x in re.findall(r'<td\\b[^>]*>(.*?)</td>',r,re.S|re.I)]
+              for r in re.findall(r'<tr\\b[^>]*>(.*?)</tr>',tb,re.S|re.I)]
+        return {'headers':headers,'rows':[r for r in rows if r]}
+
+    def test_positive_real_hab_table_and_negative_editorial_evidence(self):
+        import hashlib
+        from kmulti_portal_entry import original_table_inclusion_observations
+        article=next(a for a in self.hab if 'Burg-Wächter' in a['original_five_fields']['title'])
+        matrix=self.matrix(article)
+        # Test-only genuine editorial assessment of the existing concrete table:
+        # IP67 and IK10 are different protection properties; the storage
+        # row gives a concrete capacity rather than 'Angaben prüfen'.
+        review={'status':'PASS','article_id':article['article_id'],
+                'article_html_sha256':hashlib.sha256(article['html'].encode()).hexdigest(),
+                'candidate_adds_reader_value':True,
+                'tables':[{'candidate':matrix,
+                           'reader_task':'Eignung der DOME 3030 für den vorgesehenen Einbauort und die Speicherung einschätzen',
+                           'reason':'IP67 und IK10 unterscheiden Witterungsschutz und mechanische Belastung; Bewegungszonen und microSD bis 256 Gigabyte ergänzen Erfassung und Speicherwahl.'}]}
+        self.assertTrue(self.observed(article)['actual_pass'])
+        self.assertTrue(original_table_inclusion_observations(article,review,[matrix])['actual_pass'])
+        for key,value in [('status','FAIL'),('candidate_adds_reader_value',False),
+                          ('article_html_sha256','0'*64),('tables',[]),('article_id','wrong')]:
+            with self.subTest(key=key):
+                bad=copy.deepcopy(review);bad[key]=value
+                self.assertFalse(original_table_inclusion_observations(article,bad,[matrix])['actual_pass'])
+        bad=copy.deepcopy(review);bad['tables'][0]['candidate']['rows'][0][1]='Unbekannt'
+        self.assertFalse(original_table_inclusion_observations(article,bad,[matrix])['actual_pass'])
+        print('REAL_HAB_TABLE: concrete reviewed benefit PASS, rejected/missing/stale/mismatched review BLOCK')
+
+    def test_actual_hobby_tautology_semantic_fail_returns_to_original_author(self):
+        import hashlib
+        from kmulti_portal_entry import original_table_inclusion_observations
+        batch='b7833d9e97f9508cf77a508a5eb40ffbd3fe825e3b2dd2f00e024647d08052dd'
+        draft=json.loads((self.repo/'kmulti_author_drafts'/(batch+'.json')).read_text())
+        article=next(a for a in draft['articles'] if a['original_five_fields']['title']=='Was ist 3D-Bogenschießen?')
+        matrix=self.matrix(article)
+        self.assertIn(['Wettkampfformat','Ligaformat','Beispiel einer Liga'],matrix['rows'])
+        self.assertTrue(self.observed(article)['actual_pass'])
+        review={'status':'FAIL','article_id':article['article_id'],
+                'article_html_sha256':hashlib.sha256(article['html'].encode()).hexdigest(),
+                'candidate_adds_reader_value':False,
+                'tables':[{'candidate':matrix,'reader_task':'3D-Bogenschießen verstehen',
+                           'reason':'Ligaformat als Beispiel einer Liga erklärt keine Wettkampfregel; die Zeile wiederholt den Begriff ohne Information. Andere Zeilen verbinden keine einheitlichen Vergleichsgrößen.'}]}
+        proof=original_table_inclusion_observations(article,review,[matrix])
+        self.assertFalse(proof['actual_pass'])
+        self.assertEqual(proof['repair_owner'],'ORIGINAL_AUTHOR')
+        self.assertIn('ORIGINAL_EDITORIAL_OWNER_FOUND_NO_READER_VALUE',proof['errors'])
+        print('REAL_HOBBY_TAUTOLOGY: original mechanical PASS, substantive FAIL -> original author')
+
 if __name__=='__main__':unittest.main()

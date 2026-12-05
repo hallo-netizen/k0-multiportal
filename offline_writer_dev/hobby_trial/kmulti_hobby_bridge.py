@@ -24,7 +24,7 @@ if str(_entry_dir) not in sys.path:
     sys.path.insert(0, str(_entry_dir))
 from kmulti_portal_entry import (UPSTREAM_TITLE_RULE_IDS, original_title_handoff_results,
     TABLE_CONTENT_RULE_REVISION, original_table_value_observations,
-    original_table_omission_observations)
+    original_table_omission_observations, original_table_inclusion_observations)
 
 
 class KMultiBlocked(ValueError):
@@ -334,6 +334,11 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
                          'wordpress.semantic_category_binding' else by_id[rule_id])
                 if rule_id in ('table.presence_policy','table.optional_decision_documented') and omission_repair_owner=='KMULTI_HOBBY_SOURCE_OWNER':
                     owner='original_table_content_owner'
+                if rule_id=='table.value_required_if_present':
+                    inclusion=((finding.get('evidence') or {}).get(
+                        'original_table_inclusion_observations') or {})
+                    if inclusion.get('repair_owner')=='ORIGINAL_EDITORIAL_SOURCE_OWNER':
+                        owner='original_table_content_owner'
                 grouped.setdefault(owner, []).append({
                     "article_id": authored["article_id"],
                     "rule_id": rule_id,
@@ -1254,18 +1259,31 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
             table_omission['errors'].append('EXISTING_EDITORIAL_OWNER_RECEIPT_UNBOUND')
         table_policy_ok=bool(table_tags) or omitted_correctly
         table_value_observations=[]
+        actual_tables=[]
         for tb in table_bodies:
             header=[cell_text(x) for x in re.findall(
                 r'<th\b[^>]*>(.*?)</th>',tb,re.I|re.S)]
             content_rows=[[cell_text(x) for x in re.findall(
                 r'<td\b[^>]*>(.*?)</td>',row,re.I|re.S)]
                 for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>',tb,re.I|re.S)]
+            content_rows=[row for row in content_rows if row]
+            actual_tables.append({'headers':header,'rows':content_rows})
             table_value_observations.append(original_table_value_observations(
-                header,[row for row in content_rows if row],
-                values['table']['minimum_unique_content_token_ratio']))
+                header,content_rows,values['table']['minimum_unique_content_token_ratio']))
+        # The existing semantic owner is binding for tables that EXIST as
+        # well as for omissions. A populated matrix alone is not content PASS.
+        table_inclusion=None
+        if table_tags:
+            review_bound=(editorial_table_receipt.get('status')=='PASS' and
+                editorial_table_receipt.get('article_html_sha256')==html_sha and
+                editorial_table_receipt.get('original_batch_sha256')==batch['batch_sha256'])
+            table_inclusion=original_table_inclusion_observations(
+                article,editorial_table_receipt.get('table_content_review') if review_bound else None,
+                actual_tables)
         table_value_ok=(not table_tags or (bool(table_value_observations) and
             len(table_value_observations)==len(table_tags) and
-            all(x['actual_pass'] for x in table_value_observations)))
+            all(x['actual_pass'] for x in table_value_observations) and
+            table_inclusion['actual_pass']))
         table_markup_ok=all(
             any(cls in tag for cls in values['global']['canonical_table_classes'])
             for tag in table_tags)
@@ -1521,7 +1539,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                         r'</table>\s*<p\b',html,re.I)),
                     'post_table_summary_after_any_present_table'),
                 'table.value_required_if_present':(
-                    table_value_ok,'actual_information_in_rows_and_columns'),
+                    table_value_ok,'actual_table_values_and_one_existing_editorial_content_decision'),
                 'table.presence_policy':(table_policy_ok,
                     'table_present_or_original_editorial_candidate_exception'),
                 'table.minimum_rows':(
@@ -1633,7 +1651,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                     if rule_id=='table.value_required_if_present':
                         proof['table_content_rule_revision']=TABLE_CONTENT_RULE_REVISION
                         proof['actual_table_values']=table_value_observations
-                        proof['repair_requirement']='Replace empty/generic-only rows and columns with concrete reader information from the existing researched material.'
+                        proof['original_table_inclusion_observations']=table_inclusion
+                        proof['repair_requirement']='The existing editorial owner must decide real reader benefit of the exact table, not just its format. Remove or rewrite filler, redundant or misleading content at the original author; if no useful table is possible, use the existing permitted omission exception.'
                     if rule_id=='table.optional_decision_documented' and table_omission is not None:
                         proof['original_table_omission_observations']=table_omission
                         proof['repair_requirement']='The existing editorial owner must consider an actual candidate matrix and bind its justified decision to the article. If a matrix helps the reader, the original author must write it.'

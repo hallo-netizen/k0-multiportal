@@ -445,7 +445,7 @@ jobs:
               # Old identity-only approval is not actual category approval.
               # Resume the same QA owner with its original manuscript/research.
               if evidence.get('items') and all(
-                    original_table_receipt_current(item) and
+                    original_table_receipt_current(item) and item.get('authoring_approved') is True and
                     any(row.get('rule_id')=='wordpress.semantic_category_binding'
                         and isinstance(row.get('category_content_review'),dict)
                         for row in item.get('rules',{}).get('results',[]))
@@ -596,6 +596,7 @@ jobs:
           import sys
           sys.path.insert(0,'offline_writer_dev/hobby_trial')
           from kmulti_hobby_bridge import category_content_review_matches
+          from kmulti_portal_entry import original_table_inclusion_observations
           category_snapshot=load('offline_rules/portal_bindings/hab_und_bewahr/HAB_FROZEN_WP_CATEGORY_READBACK.json')
           category_terms={c['slug']:c for c in category_snapshot['categories']}
           rows=[]
@@ -703,6 +704,19 @@ jobs:
               # the already-completed author, source and language owners.
               # A binding proves identity and integrity, not semantic approval.
               byoriginal={row['id']:row for row in original['rules']}
+              # Consume the exact table matrix already read by the author
+              # preflight; the existing semantic owner alone judges content.
+              table_rule='table.value_required_if_present'
+              table_evidence=dict(byoriginal[table_rule]['evidence'] or {})
+              table_review=original_table_inclusion_observations(
+                  article,(reviewed or {}).get('table_content_review') if real_source_approval else None,
+                  table_evidence.get('actual_table_matrices',[]))
+              table_evidence['original_table_inclusion_observations']=table_review
+              table_evidence['semantic_reader_value_pending_existing_source_owner']=False
+              preliminary_table_pass=known.get(table_rule)=='PASS'
+              if preliminary_table_pass and not table_review['actual_pass']:
+                  known[table_rule]=('FAIL' if table_review['repair_owner']=='ORIGINAL_AUTHOR'
+                                     else 'NOT_EXECUTED')
               frozen_link_receipt=byoriginal.get('links.registry_active') or {}
               link_details=frozen_link_receipt.get('evidence') or {}
               frozen_wp_source_sha=link_details.get('frozen_original_snapshot_sha256','')
@@ -818,12 +832,14 @@ jobs:
                          **({'category_content_review':category_proof,
                              'repair_requirement':'Original CATEGORY/WordPress correction, never rewrite article to fit wrong category'}
                             if rule['id']==category_rule else {}),
-                         **({'evidence':byoriginal[rule['id']]['evidence']}
-                            if rule['id']=='table.value_required_if_present' else {})}
+                         **({'evidence':table_evidence}
+                            if rule['id']==table_rule else {})}
                        for rule in catalog]
               # Exact original author and language outcomes, not hard-coded
               # count. One owner makes the decision; QA merely binds it.
-              if sum(x['status']=='PASS' for x in results)<original['passed']:
+              # The provisional table format result is not a semantic PASS.
+              previously_passed_count=original['passed']-int(preliminary_table_pass and not table_review['actual_pass'])
+              if sum(x['status']=='PASS' for x in results)<previously_passed_count:
                   raise SystemExit('KMULTI_QA_OWNER_ALREADY_PASSED_RULE_LOST')
               # The original pre-WordPress owner may approve only when
               # EVERY immediate HARD passed. Five WordPress checks plus
@@ -922,6 +938,10 @@ jobs:
                   if statuses[rule['id']]!='PASS':
                       owner=('original_category_content_owner' if
                              rule['id']=='wordpress.semantic_category_binding' else rule['owner'])
+                      if rule['id']=='table.value_required_if_present':
+                          content=(next(x for x in item['rules']['results'] if x['rule_id']==rule['id']).get('evidence') or {}).get('original_table_inclusion_observations') or {}
+                          if content.get('repair_owner')=='ORIGINAL_EDITORIAL_SOURCE_OWNER':
+                              owner='original_table_content_owner'
                       owners.setdefault(owner,[]).append({
                           'article_id':article['article_id'],
                           'rule_id':rule['id'],'actual_status':statuses[rule['id']]})
