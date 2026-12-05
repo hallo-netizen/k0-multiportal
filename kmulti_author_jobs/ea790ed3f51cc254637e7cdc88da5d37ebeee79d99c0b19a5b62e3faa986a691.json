@@ -1,142 +1,1172 @@
 {
-  "contract": "KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1",
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "ea790ed3f51cc254637e7cdc88da5d37ebeee79d99c0b19a5b62e3faa986a691",
-  "status": "WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_wordpress_identity": "CURRENT_VERIFIED_BATCH",
-  "item_count": 9,
-  "items": [
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:2311a1723389255cebed83e8",
-      "original_five_fields": {
-        "title": "Wie findet man einen Dirtpark in der Nähe?",
-        "target_keyword": "dirtpark in der nähe",
-        "category": "radfahren-faq",
-        "article_type": "FAQ",
-        "plan_slot": "cff7b2f87ec2d6eecf37b0115deafc5d6a59bcc7121868169cdbd375112af82b"
-      },
-      "search_intent_from_original_wordpress": "Einen Dirtpark zum Radfahren mit Sprüngen in der eigenen Umgebung finden und geeignete Suchmöglichkeiten für solche Anlagen kennenlernen.",
-      "existing_research_order": "kmulti_research_orders/ea790ed3f51cc254637e7cdc88da5d37ebeee79d99c0b19a5b62e3faa986a691.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6,
+          "length": 8,
+          "replacements": [
+            "Wildpark",
+            "Diätpark",
+            "Windpark",
+            "Mitpark",
+            "Nordpark",
+            "Artpark",
+            "Bildpark",
+            "Dorfpark",
+            "Wortpark",
+            "Bordpark",
+            "Mordpark",
+            "Hartpark",
+            "Wertpark",
+            "Bartpark",
+            "Darmpark",
+            "Giropark",
+            "Duftpark",
+            "Durstpark",
+            "Gurtpark",
+            "Hirnpark"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 218,
+          "length": 8,
+          "replacements": [
+            "Wildpark",
+            "Diätpark",
+            "Windpark",
+            "Mitpark",
+            "Nordpark",
+            "Artpark",
+            "Bildpark",
+            "Dorfpark",
+            "Wortpark",
+            "Bordpark",
+            "Mordpark",
+            "Hartpark",
+            "Wertpark",
+            "Bartpark",
+            "Darmpark",
+            "Giropark",
+            "Duftpark",
+            "Durstpark",
+            "Gurtpark",
+            "Hirnpark"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 423,
+          "length": 8,
+          "replacements": [
+            "Wildpark",
+            "Diätpark",
+            "Windpark",
+            "Mitpark",
+            "Nordpark",
+            "Artpark",
+            "Bildpark",
+            "Dorfpark",
+            "Wortpark",
+            "Bordpark",
+            "Mordpark",
+            "Hartpark",
+            "Wertpark",
+            "Bartpark",
+            "Darmpark",
+            "Giropark",
+            "Duftpark",
+            "Durstpark",
+            "Gurtpark",
+            "Hirnpark"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 544,
+          "length": 8,
+          "replacements": [
+            "Wildpark",
+            "Diätpark",
+            "Windpark",
+            "Nordpark",
+            "Mitpark",
+            "Artpark",
+            "Bildpark",
+            "Dorfpark",
+            "Wortpark",
+            "Bordpark",
+            "Mordpark",
+            "Hartpark",
+            "Wertpark",
+            "Bartpark",
+            "Darmpark",
+            "Giropark",
+            "Duftpark",
+            "Durstpark",
+            "Gurtpark",
+            "Hirnpark"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1429,
+          "length": 8,
+          "replacements": [
+            "Wildpark",
+            "Diätpark",
+            "Windpark",
+            "Mitpark",
+            "Nordpark",
+            "Artpark",
+            "Bildpark",
+            "Dorfpark",
+            "Wortpark",
+            "Bordpark",
+            "Mordpark",
+            "Hartpark",
+            "Wertpark",
+            "Bartpark",
+            "Darmpark",
+            "Giropark",
+            "Duftpark",
+            "Durstpark",
+            "Gurtpark",
+            "Hirnpark"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2205,
+          "length": 8,
+          "replacements": [
+            "Wildpark",
+            "Diätpark",
+            "Windpark",
+            "Mitpark",
+            "Nordpark",
+            "Artpark",
+            "Bildpark",
+            "Dorfpark",
+            "Wortpark",
+            "Bordpark",
+            "Mordpark",
+            "Hartpark",
+            "Wertpark",
+            "Bartpark",
+            "Darmpark",
+            "Giropark",
+            "Duftpark",
+            "Durstpark",
+            "Gurtpark",
+            "Hirnpark"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2900,
+          "length": 8,
+          "replacements": [
+            "Wildpark",
+            "Diätpark",
+            "Windpark",
+            "Mitpark",
+            "Nordpark",
+            "Artpark",
+            "Bildpark",
+            "Dorfpark",
+            "Wortpark",
+            "Bordpark",
+            "Mordpark",
+            "Hartpark",
+            "Wertpark",
+            "Bartpark",
+            "Darmpark",
+            "Giropark",
+            "Duftpark",
+            "Durstpark",
+            "Gurtpark",
+            "Hirnpark"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4134,
+          "length": 9,
+          "replacements": [
+            "Windparks",
+            "Diätparks",
+            "Wildparks",
+            "Mitparks",
+            "Nordparks",
+            "Artparks",
+            "Bildparks",
+            "Dorfparks",
+            "Wortparks",
+            "Bordparks",
+            "Mordparks",
+            "Hartparks",
+            "Wertparks",
+            "Bartparks",
+            "Darmparks",
+            "Giroparks",
+            "Duftparks",
+            "Durstparks",
+            "Gurtparks",
+            "Hirnparks"
+          ]
+        },
+        {
+          "rule_id": "KOMMA_VOR_ERLAEUTERUNG",
+          "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+          "offset": 4495,
+          "length": 13,
+          "replacements": [
+            ", insbesondere"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5419,
+          "length": 8,
+          "replacements": [
+            "Wildpark",
+            "Diätpark",
+            "Windpark",
+            "Mitpark",
+            "Nordpark",
+            "Artpark",
+            "Bildpark",
+            "Dorfpark",
+            "Wortpark",
+            "Bordpark",
+            "Mordpark",
+            "Hartpark",
+            "Wertpark",
+            "Bartpark",
+            "Darmpark",
+            "Giropark",
+            "Duftpark",
+            "Durstpark",
+            "Gurtpark",
+            "Hirnpark"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:172393bbdc7430188db5cbfb",
-      "original_five_fields": {
-        "title": "Wie wirkt sich Bogenschießen auf den Körper aus?",
-        "target_keyword": "Was macht Bogenschießen mit dem Körper?",
-        "category": "bogenschiessen-faq",
-        "article_type": "FAQ",
-        "plan_slot": "bd5b3d0354a90a130a4aaf3c7d55a2330be6f140524d07983d7d60744b25187d"
-      },
-      "search_intent_from_original_wordpress": "Erfahren, welche körperlichen Belastungen und muskulären Beanspruchungen das Bogenschießen mit sich bringt.",
-      "existing_research_order": "kmulti_research_orders/ea790ed3f51cc254637e7cdc88da5d37ebeee79d99c0b19a5b62e3faa986a691.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:364328463262b7c21c96594c",
-      "original_five_fields": {
-        "title": "Wo gibt es in Surwold einen Bogenparcours mit dreidimensionalen Zielen?",
-        "target_keyword": "3d bogenschießen surwold",
-        "category": "3d-bogenschiessen-einstieg-parcours",
-        "article_type": "FAQ",
-        "plan_slot": "b0a1c7c6933b12bdbf9fa909c531bb520f79ff74d7be2c1de37f32fee4dec784"
-      },
-      "search_intent_from_original_wordpress": "Konkrete Möglichkeiten für Bogenschießen auf dreidimensionale Ziele in Surwold und Umgebung finden.",
-      "existing_research_order": "kmulti_research_orders/ea790ed3f51cc254637e7cdc88da5d37ebeee79d99c0b19a5b62e3faa986a691.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 929,
+          "length": 5,
+          "replacements": [
+            "Haydn",
+            "Heide",
+            "Hatte",
+            "Haiti",
+            "Seit",
+            "Heiden",
+            "Beiden",
+            "Heidi",
+            "Haben",
+            "Haien",
+            "Zeit",
+            "Haydns",
+            "Hatten",
+            "Haida",
+            "Hin",
+            "Hain",
+            "Beide",
+            "HeidIn",
+            "Halten",
+            "Heidin"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:89b20c65769d22077bd83995",
-      "original_five_fields": {
-        "title": "Welche Möglichkeiten zum Bogenschießen auf dreidimensionale Ziele gibt es in Riegersburg?",
-        "target_keyword": "3d bogenschießen riegersburg",
-        "category": "3d-bogenschiessen-einstieg-parcours",
-        "article_type": "FAQ",
-        "plan_slot": "0b1c55079c1d828253c93583478065a723b1958c149025b9c820e92a68674ecc"
-      },
-      "search_intent_from_original_wordpress": "Möglichkeiten für Bogenschießen auf dreidimensionale Ziele in Riegersburg und Umgebung finden.",
-      "existing_research_order": "kmulti_research_orders/ea790ed3f51cc254637e7cdc88da5d37ebeee79d99c0b19a5b62e3faa986a691.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 40,
+          "length": 11,
+          "replacements": [
+            "Naturbursche",
+            "Naturburg",
+            "Naturbuchs",
+            "Naturberg",
+            "Naturparks",
+            "Naturbusch",
+            "Naturbuch",
+            "Naturbergs",
+            "Naturburschen",
+            "Naturbürste",
+            "Naturbuches",
+            "Naturbruchs",
+            "Naturbarsch",
+            "Naturburkas",
+            "Naturlurchs",
+            "Naturwuchs",
+            "Naturbürger",
+            "Naturzürich",
+            "Naturberge",
+            "Naturwunsch"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 445,
+          "length": 11,
+          "replacements": [
+            "Naturbursche",
+            "Naturburg",
+            "Naturbuchs",
+            "Naturberg",
+            "Naturparks",
+            "Naturbusch",
+            "Naturbuch",
+            "Naturbergs",
+            "Naturburschen",
+            "Naturbürste",
+            "Naturbuches",
+            "Naturbruchs",
+            "Naturbarsch",
+            "Naturburkas",
+            "Naturlurchs",
+            "Naturwuchs",
+            "Naturbürger",
+            "Naturzürich",
+            "Naturberge",
+            "Naturwunsch"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 486,
+          "length": 11,
+          "replacements": [
+            "Naturbursche",
+            "Naturburg",
+            "Naturbuchs",
+            "Naturberg",
+            "Naturparks",
+            "Naturbusch",
+            "Naturbuch",
+            "Naturbergs",
+            "Naturburschen",
+            "Naturbürste",
+            "Naturbuches",
+            "Naturbruchs",
+            "Naturbarsch",
+            "Naturburkas",
+            "Naturlurchs",
+            "Naturwuchs",
+            "Naturbürger",
+            "Naturzürich",
+            "Naturberge",
+            "Naturwunsch"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1724,
+          "length": 11,
+          "replacements": [
+            "Naturbursche",
+            "Naturburg",
+            "Naturbuchs",
+            "Naturberg",
+            "Naturparks",
+            "Naturbusch",
+            "Naturbuch",
+            "Naturbergs",
+            "Naturburschen",
+            "Naturbürste",
+            "Naturbuches",
+            "Naturbruchs",
+            "Naturbarsch",
+            "Naturburkas",
+            "Naturlurchs",
+            "Naturwuchs",
+            "Naturbürger",
+            "Naturzürich",
+            "Naturberge",
+            "Naturwunsch"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2942,
+          "length": 11,
+          "replacements": [
+            "Naturbursche",
+            "Naturburg",
+            "Naturbuchs",
+            "Naturberg",
+            "Naturparks",
+            "Naturbusch",
+            "Naturbuch",
+            "Naturbergs",
+            "Naturburschen",
+            "Naturbürste",
+            "Naturbuches",
+            "Naturbruchs",
+            "Naturbarsch",
+            "Naturburkas",
+            "Naturlurchs",
+            "Naturwuchs",
+            "Naturbürger",
+            "Naturzürich",
+            "Naturberge",
+            "Naturwunsch"
+          ]
+        },
+        {
+          "rule_id": "DE_REPEATEDWORDS_AUSSERDEM",
+          "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+          "offset": 3932,
+          "length": 8,
+          "replacements": [
+            "zudem",
+            "obendrein",
+            "überdies",
+            "zusätzlich",
+            "ebenso"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4213,
+          "length": 11,
+          "replacements": [
+            "Naturbursche",
+            "Naturburg",
+            "Naturbuchs",
+            "Naturberg",
+            "Naturparks",
+            "Naturbusch",
+            "Naturbuch",
+            "Naturbergs",
+            "Naturburschen",
+            "Naturbürste",
+            "Naturbuches",
+            "Naturbruchs",
+            "Naturbarsch",
+            "Naturburkas",
+            "Naturlurchs",
+            "Naturwuchs",
+            "Naturbürger",
+            "Naturzürich",
+            "Naturberge",
+            "Naturwunsch"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5332,
+          "length": 11,
+          "replacements": [
+            "Naturbursche",
+            "Naturburg",
+            "Naturbuchs",
+            "Naturberg",
+            "Naturparks",
+            "Naturbusch",
+            "Naturbuch",
+            "Naturbergs",
+            "Naturburschen",
+            "Naturbürste",
+            "Naturbuches",
+            "Naturbruchs",
+            "Naturbarsch",
+            "Naturburkas",
+            "Naturlurchs",
+            "Naturwuchs",
+            "Naturbürger",
+            "Naturzürich",
+            "Naturberge",
+            "Naturwunsch"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:837e0433525a6d589922cb5d",
-      "original_five_fields": {
-        "title": "Was ist über die Deutsche Meisterschaft 2026 im Bogenschießen auf dreidimensionale Ziele bekannt?",
-        "target_keyword": "deutsche meisterschaft 3d bogenschießen 2026",
-        "category": "3d-bogenschiessen-faq",
-        "article_type": "FAQ",
-        "plan_slot": "c64845067da59ef60c4b7eba074480e71ecadfea06110e1973197625a9b4b97f"
-      },
-      "search_intent_from_original_wordpress": "Informationen zur Deutschen Meisterschaft im 3D-Bogenschießen 2026 finden, unter Beibehaltung von Wettbewerb und Jahr.",
-      "existing_research_order": "kmulti_research_orders/ea790ed3f51cc254637e7cdc88da5d37ebeee79d99c0b19a5b62e3faa986a691.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:b70585d28a5f609cedd2a53b",
-      "original_five_fields": {
-        "title": "Wo findet man einen Modellflugplatz in der Nähe?",
-        "target_keyword": "modellflugplatz in der nähe",
-        "category": "rc-flugzeuge-einstieg-flugmodelle",
-        "article_type": "FAQ",
-        "plan_slot": "7a383b3bb1b880819c21938476e78be0146e1e65c77ab4ac7c8b6afb4a8d2002"
-      },
-      "search_intent_from_original_wordpress": "Einen Modellflugplatz für Flugmodelle in der eigenen Nähe finden und Zugangsbedingungen klären.",
-      "existing_research_order": "kmulti_research_orders/ea790ed3f51cc254637e7cdc88da5d37ebeee79d99c0b19a5b62e3faa986a691.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 621,
+          "length": 10,
+          "replacements": [
+            "Strelitz er",
+            "Sträflicher",
+            "Steglitzer",
+            "Streiter",
+            "Strelitz",
+            "Strelitzie",
+            "Strelitzien"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1881,
+          "length": 8,
+          "replacements": [
+            "Zielinski",
+            "Lipinski",
+            "Zeilenski",
+            "Zinnski",
+            "Zielinskis",
+            "Zivilski"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1918,
+          "length": 5,
+          "replacements": [
+            "Dodge",
+            "Träge",
+            "Doge",
+            "Docke",
+            "Dolche",
+            "Diese",
+            "Dogge",
+            "Trägt",
+            "Folge",
+            "Dinge",
+            "Siege",
+            "Wege",
+            "Tiefe",
+            "Diego",
+            "Tötete",
+            "Liege",
+            "Dicke",
+            "Möge",
+            "Rege",
+            "Loge"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1947,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5852,
+          "length": 7,
+          "replacements": [
+            "Rekurse",
+            "Bedürfe",
+            "Rekorde",
+            "Rekursive",
+            "Gekürte",
+            "Rekurs",
+            "Erzürne",
+            "Rekursen",
+            "Gekurvt",
+            "Rekurses",
+            "Gekurvte",
+            "Reserve",
+            "Umkurve",
+            "Retoure",
+            "Erküre"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5868,
+          "length": 8,
+          "replacements": [
+            "Zielinski",
+            "Lipinski",
+            "Zeilenski",
+            "Zinnski",
+            "Zielinskis",
+            "Zivilski"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5886,
+          "length": 5,
+          "replacements": [
+            "Dodge",
+            "Träge",
+            "Doge",
+            "Docke",
+            "Dolche",
+            "Diese",
+            "Dogge",
+            "Trägt",
+            "Folge",
+            "Dinge",
+            "Siege",
+            "Wege",
+            "Tiefe",
+            "Diego",
+            "Tötete",
+            "Liege",
+            "Dicke",
+            "Möge",
+            "Rege",
+            "Loge"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5893,
+          "length": 8,
+          "replacements": [
+            "Armbund",
+            "Commune",
+            "Notbund"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:6bdff8d2205bf0feb2858adf",
-      "original_five_fields": {
-        "title": "Bogenmarken nach Qualität und Einsatzbereich im Vergleich",
-        "target_keyword": "Welche Bogenmarke ist die beste?",
-        "category": "bogenschiessen-vergleich",
-        "article_type": "Vergleich",
-        "plan_slot": "dc98d496d379204f7ca43707a4f70fdaac7acc95c95bb82b9c5a6c1b2a78868f"
-      },
-      "search_intent_from_original_wordpress": "Bogenmarken nach Qualität und Eignung für unterschiedliche Einsatzbereiche vergleichen, um eine Kaufentscheidung zu treffen.",
-      "existing_research_order": "kmulti_research_orders/ea790ed3f51cc254637e7cdc88da5d37ebeee79d99c0b19a5b62e3faa986a691.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:b5a9dd71ad8ed44fff6e9d31",
-      "original_five_fields": {
-        "title": "Wo kann man rund um Moritzburg mit dem Bogen auf dreidimensionale Ziele schießen?",
-        "target_keyword": "3d bogenschießen moritzburg",
-        "category": "3d-bogenschiessen-einstieg-parcours",
-        "article_type": "FAQ",
-        "plan_slot": "85a49010c76422b9ab4d811c6477b6e9f870c7be908c1066ccbd91ca0d0bfdc1"
-      },
-      "search_intent_from_original_wordpress": "Möglichkeiten für Bogenschießen auf dreidimensionale Ziele in Moritzburg und Umgebung finden.",
-      "existing_research_order": "kmulti_research_orders/ea790ed3f51cc254637e7cdc88da5d37ebeee79d99c0b19a5b62e3faa986a691.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 192,
+          "length": 14,
+          "replacements": [
+            "Reservebereich"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 244,
+          "length": 4,
+          "replacements": [
+            "Herr",
+            "Her",
+            "Herz",
+            "Gero",
+            "Herb",
+            "Hera",
+            "Nero",
+            "Herd",
+            "Zero",
+            "Heroe",
+            "Heros",
+            "Der",
+            "Er",
+            "Hier",
+            "März",
+            "Heron",
+            "Werk",
+            "Eher",
+            "Hervor",
+            "Pro"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 490,
+          "length": 14,
+          "replacements": [
+            "Reservebereich"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 602,
+          "length": 5,
+          "replacements": [
+            "Tweed",
+            "Ekelt",
+            "Feed",
+            "Sheet",
+            "Speed",
+            "Tweet",
+            "Fleet",
+            "Gekäst",
+            "Xcode",
+            "Xkcd"
+          ]
+        },
+        {
+          "rule_id": "EINHEITEN_METRISCH",
+          "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+          "offset": 635,
+          "length": 7,
+          "replacements": [
+            "25 Zoll (0,64 m)",
+            "25 Zoll (0,64 Meter)",
+            "25 Zoll (ca. 64 cm)",
+            "25 Zoll (63,5 cm)",
+            "25 Zoll (ca. 64 Zentimeter)",
+            "25 Zoll (63,5 Zentimeter)"
+          ]
+        },
+        {
+          "rule_id": "EINHEITEN_METRISCH",
+          "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+          "offset": 797,
+          "length": 7,
+          "replacements": [
+            "25 Zoll (0,64 m)",
+            "25 Zoll (0,64 Meter)",
+            "25 Zoll (ca. 64 cm)",
+            "25 Zoll (63,5 cm)",
+            "25 Zoll (ca. 64 Zentimeter)",
+            "25 Zoll (63,5 Zentimeter)"
+          ]
+        },
+        {
+          "rule_id": "DE_AGREEMENT",
+          "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
+          "offset": 809,
+          "length": 14,
+          "replacements": [
+            "den Mittelteil",
+            "dem Mittelteil"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1632,
+          "length": 4,
+          "replacements": [
+            "Herr",
+            "Her",
+            "Herz",
+            "Gero",
+            "Herb",
+            "Hera",
+            "Nero",
+            "Herd",
+            "Zero",
+            "Heroe",
+            "Heros",
+            "Der",
+            "Er",
+            "Hier",
+            "März",
+            "Heron",
+            "Werk",
+            "Eher",
+            "Hervor",
+            "Pro"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1666,
+          "length": 4,
+          "replacements": [
+            "Herr",
+            "Her",
+            "Herz",
+            "Gero",
+            "Herb",
+            "Hera",
+            "Nero",
+            "Herd",
+            "Zero",
+            "Heroe",
+            "Heros",
+            "Der",
+            "Er",
+            "Hier",
+            "März",
+            "Heron",
+            "Werk",
+            "Eher",
+            "Hervor",
+            "Pro"
+          ]
+        },
+        {
+          "rule_id": "EINHEITEN_METRISCH",
+          "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+          "offset": 1691,
+          "length": 7,
+          "replacements": [
+            "54 Zoll (1,37 m)",
+            "54 Zoll (1,37 Meter)",
+            "54 Zoll (ca. 137 cm)",
+            "54 Zoll (137,16 cm)",
+            "54 Zoll (ca. 137 Zentimeter)",
+            "54 Zoll (137,16 Zentimeter)"
+          ]
+        },
+        {
+          "rule_id": "EINHEITEN_METRISCH",
+          "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+          "offset": 1778,
+          "length": 8,
+          "replacements": [
+            "26 Pfund (ca. 12 kg)",
+            "26 Pfund (11,79 kg)",
+            "26 Pfund (ca. 12 Kilogramm)",
+            "26 Pfund (11,79 Kilogramm)",
+            "26 Pfund (0,01 t)",
+            "26 Pfund (0,01 Tonnen)"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2023,
+          "length": 14,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2922,
+          "length": 3,
+          "replacements": [
+            "Bob",
+            "Bot",
+            "Boot",
+            "Dow",
+            "Bog",
+            "Bohr",
+            "Löw",
+            "Bös",
+            "Bö",
+            "Wow",
+            "Von",
+            "Boa",
+            "Bei",
+            "Bon",
+            "Bis",
+            "Boom",
+            "So",
+            "Bor",
+            "Vom",
+            "Box"
+          ]
+        },
+        {
+          "rule_id": "EINHEITEN_METRISCH",
+          "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+          "offset": 3023,
+          "length": 7,
+          "replacements": [
+            "68 Zoll (1,73 m)",
+            "68 Zoll (1,73 Meter)",
+            "68 Zoll (ca. 173 cm)",
+            "68 Zoll (172,72 cm)",
+            "68 Zoll (ca. 173 Zentimeter)",
+            "68 Zoll (172,72 Zentimeter)"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3411,
+          "length": 18,
+          "replacements": [
+            "Reserve-Mittelteil"
+          ]
+        },
+        {
+          "rule_id": "UEBER_EIN_MANGEL",
+          "message": "\"um\" erwartet den Akkusativ. Hier scheint \"einen\" der korrekte Artikel zu sein.",
+          "offset": 4469,
+          "length": 3,
+          "replacements": [
+            "einen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5743,
+          "length": 5,
+          "replacements": [
+            "Tweed",
+            "Ekelt",
+            "Feed",
+            "Sheet",
+            "Speed",
+            "Tweet",
+            "Fleet",
+            "Gekäst",
+            "Xcode",
+            "Xkcd"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5766,
+          "length": 4,
+          "replacements": [
+            "Herr",
+            "Her",
+            "Herz",
+            "Gero",
+            "Herb",
+            "Hera",
+            "Nero",
+            "Herd",
+            "Zero",
+            "Heroe",
+            "Heros",
+            "Der",
+            "Er",
+            "Hier",
+            "März",
+            "Heron",
+            "Werk",
+            "Eher",
+            "Hervor",
+            "Pro"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5778,
+          "length": 3,
+          "replacements": [
+            "Bob",
+            "Bot",
+            "Boot",
+            "Dow",
+            "Bog",
+            "Bohr",
+            "Löw",
+            "Bös",
+            "Bö",
+            "Wow",
+            "Von",
+            "Boa",
+            "Bei",
+            "Bon",
+            "Bis",
+            "Boom",
+            "So",
+            "Bor",
+            "Vom",
+            "Box"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5791,
+          "length": 18,
+          "replacements": [
+            "Reserve-Mittelteil"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5811,
+          "length": 17,
+          "replacements": [
+            "Take-down-Rekurse",
+            "Take-down-Bedürfe",
+            "Take-down-Rekorde",
+            "Take-down-Rekursive",
+            "Take-down-Gekürte"
+          ]
+        },
+        {
+          "rule_id": "EINHEITEN_METRISCH",
+          "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+          "offset": 5864,
+          "length": 7,
+          "replacements": [
+            "25 Zoll (0,64 m)",
+            "25 Zoll (0,64 Meter)",
+            "25 Zoll (ca. 64 cm)",
+            "25 Zoll (63,5 cm)",
+            "25 Zoll (ca. 64 Zentimeter)",
+            "25 Zoll (63,5 Zentimeter)"
+          ]
+        },
+        {
+          "rule_id": "EINHEITEN_METRISCH",
+          "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+          "offset": 5884,
+          "length": 7,
+          "replacements": [
+            "54 Zoll (1,37 m)",
+            "54 Zoll (1,37 Meter)",
+            "54 Zoll (ca. 137 cm)",
+            "54 Zoll (137,16 cm)",
+            "54 Zoll (ca. 137 Zentimeter)",
+            "54 Zoll (137,16 Zentimeter)"
+          ]
+        },
+        {
+          "rule_id": "EINHEITEN_METRISCH",
+          "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+          "offset": 5899,
+          "length": 7,
+          "replacements": [
+            "68 Zoll (1,73 m)",
+            "68 Zoll (1,73 Meter)",
+            "68 Zoll (ca. 173 cm)",
+            "68 Zoll (172,72 cm)",
+            "68 Zoll (ca. 173 Zentimeter)",
+            "68 Zoll (172,72 Zentimeter)"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6051,
+          "length": 14,
+          "replacements": []
+        }
+      ]
     },
     {
       "article_id": "article:8fd3be43ed4df16167b15efb",
-      "original_five_fields": {
-        "title": "Welche Bogenparcours mit dreidimensionalen Zielen gibt es in Niederösterreich?",
-        "target_keyword": "bogenschießen 3d parcour niederösterreich",
-        "category": "3d-bogenschiessen-einstieg-parcours",
-        "article_type": "FAQ",
-        "plan_slot": "99e2dfa034e049b255d60fcd0e72ccdaf05657b389d7b65968b7bb61d6148685"
-      },
-      "search_intent_from_original_wordpress": "Geeignete Bogenparcours mit dreidimensionalen Zielen in Niederösterreich finden.",
-      "existing_research_order": "kmulti_research_orders/ea790ed3f51cc254637e7cdc88da5d37ebeee79d99c0b19a5b62e3faa986a691.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "DE_CASE",
+          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+          "offset": 165,
+          "length": 9,
+          "replacements": [
+            "primitive"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 175,
+          "length": 7,
+          "replacements": [
+            "Acker",
+            "Arger",
+            "Angers",
+            "Ärger",
+            "Angern",
+            "Ärgere",
+            "Ackers",
+            "Ärgern",
+            "Ärgert",
+            "Argen",
+            "Ackern",
+            "Agger",
+            "Anger",
+            "Arche",
+            "Ackere",
+            "Archen",
+            "Ackert",
+            "Archetyp",
+            "Arge"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 662,
+          "length": 7,
+          "replacements": [
+            "Acker",
+            "Arger",
+            "Angers",
+            "Ärger",
+            "Angern",
+            "Ärgere",
+            "Ackers",
+            "Ärgern",
+            "Ärgert",
+            "Argen",
+            "Ackern",
+            "Agger",
+            "Anger",
+            "Arche",
+            "Ackere",
+            "Archen",
+            "Ackert",
+            "Archetyp",
+            "Arge"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2267,
+          "length": 9,
+          "replacements": [
+            "Labst Elle",
+            "Lab stelle",
+            "Abstelle",
+            "Anstelle",
+            "Baustelle",
+            "Darstelle",
+            "Kapitelle",
+            "Abstellen",
+            "Grabstelle",
+            "Kastelle",
+            "Abstellt",
+            "Abstellte",
+            "Planstelle",
+            "Ladestelle",
+            "Lötstelle",
+            "Fraßstelle",
+            "Gaszelle",
+            "Marställe",
+            "Salzstelle",
+            "Landstelle"
+          ]
+        }
+      ]
     }
   ],
-  "source_owner_must_verify_original_facts": true,
-  "writer_must_return_to_existing_inbox": "kmulti_author_drafts/ea790ed3f51cc254637e7cdc88da5d37ebeee79d99c0b19a5b62e3faa986a691.json",
+  "next_submission_same_existing_file": "kmulti_author_drafts/ea790ed3f51cc254637e7cdc88da5d37ebeee79d99c0b19a5b62e3faa986a691.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
-  "writer_allowed_before_source_review": false,
   "publish_allowed": false
 }
