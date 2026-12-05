@@ -341,3 +341,36 @@ Die vorherigen Fehlerläufe 47504230739, 47504251291 und 47505105108 waren Tests
 Zusätzlicher lokaler Original-PHP-Artikelauswahl-Replay: **13/13 PASS**. Dieser PHP-Replay ist nicht Teil des GitHub-Actions-Laufs. Er ist ebenfalls kein Live-WordPress-Test.
 
 **Freigabe bleibt NO-GO:** Kein echter iPN-Livefeed, kein WordPress-Schreibzugriff, kein Produktivplugin geändert, kein K0-/K-Multi-/MINI-Umbau.
+
+## 19. Umsetzung: genau ein vorhandener MINI-Reimport – 05.12.2026
+
+**Verbindliche Architektur:** Nutzer fordert seit Beginn einen EINZIGEN MINI-Reimport während der bereits stattfindenden Texterstellung. Der vorher vorgeschlagene zweite Affiliate-JSON-Upload und GitHub-/WordPress-Rückweg wurden verworfen. Ein neuer Fachbearbeiter, neues K0/K-Multi, anderer Dateitransport und eine zweite Entscheidung sind nicht erlaubt.
+
+### Tatsächlich erstellter Teststand
+- Bestehendes Hab-Texterstellungplugin 0.4.31.46 → isolierte Testversion 0.4.31.47-MINI-TEST. Im Originalpaket wurden **nur** `texterstellung.php` und der Versionskopf verändert; alle übrigen **92 Dateien blieben byteidentisch**.
+- Bestehendes Hab-Affiliateplugin 0.1.55-rc58 → isolierte Testversion 0.1.55-rc59-MINI-TEST. Nur `affiliate-portal-router.php` und `includes/trait-ppar-article-plans.php` sowie der Versionskopf wurden geändert; die übrigen **35 Dateien blieben byteidentisch**.
+- Texterstellung exportiert eine kleine, lesende Übersicht vorhandener aktiver Affiliate-Produkte (ID, Titel, Quelle und wenige Eigenschaften); keine zusätzliche Anbieterabfrage, kein neues Bilder-/Linkarchiv.
+- Das ohnehin bestehende MINI-EDITORIAL entscheidet einmalig, welches vorhandene konkrete Produkt zu neuem oder vorhandenem Artikel passt; die ursprünglichen Stufen CATEGORY → EDITORIAL → TITLE bleiben unverändert.
+- Derselbe bereits vorgesehene signierte MINI_SINGLE_FILE_REIMPORT_V1 erhält `product_choices` für neue Themen und `existing_article_products` für vorhandene Beiträge.
+- WordPress speichert beides im selben bisherigen MINI-Reimport. Neue Artikel behalten die Produktwahl bis zur originalen Artikelimport-Zuordnung (post_id). Keine Änderung der fünf K-Multi-Metadatenfelder.
+- Die Affiliate-Zentrale übernimmt die bereits gespeicherten konkreten Produkt-IDs, ohne neue semantische Prüfung; originaler Anbieter-/Affiliate-Link- und Qualitätsschutz bleibt maßgeblich. Unpassende Fälle ohne Karte.
+
+### Tatsächlich ausgeführte Tests
+- **23/23** bestehende Original-Hab-PHP-Prüfungen mit unverändertem MINI-/K-Multi-Metadatenweg bestanden.
+- **35/35** neue lokale PHP-Integrationsprüfungen bestanden: vorhandener Beitrag, drei neue Themen, Wiederholung ohne Duplikate, Sperre fremder Produkt-IDs, falscher Artikeltitel, eingefrorene Entscheidung, Nicht-Kaufabsicht, unklarer Siedle-Fall, Anzeige nur der gespeicherten Produkt-ID.
+- PHP-Syntaxprüfung aller **84 Dateien** der Texterstellung-Testversion und **25 Dateien** der Affiliate-Testversion bestanden.
+- In `aje89/pbone-affiliate-prompts`, separater Branch `test/mini-eindatei-produkte-20261205`, ist die Original-Owner-Sperre im selben EDITORIAL-Schritt erweitert. GitHub-Lauf **47507772948 erfolgreich, 34+24 = 58/58 Tests**. Link: https://github.com/aje89/pbone-affiliate-prompts/actions/runs/47507772948
+- In `hallo-netizen/affiliate-pferdeportal`, separater Branch `test/mini-single-products-20261205`, ist der tatsächlich festgehaltene Original-MINI-Freigabecode erweitert. GitHub-Lauf **47507885804 erfolgreich, 37/37 Tests**. Link: https://github.com/hallo-netizen/affiliate-pferdeportal/actions/runs/47507885804
+- Die beiden GitHub-Testbranches enthalten nur Programmcode und synthetische Proben, keine echten privaten WordPress-Exportdaten.
+- Die Benutzer-Live-Seite und originale Produktivbranches wurden nicht verändert; K0 und K-Multi unverändert.
+
+### Archivierte Testpakete
+- Library: `/hab und bewahr/Produktzuordnung/HAB_MINI_EINDATEI_PRODUKTZUORDNUNG_TESTPAKET_20261205.zip`
+- Paket-SHA256: `58be2a4be4585ecea9a6ef0b4ca4f1152c7ad63d196361e3ccfd99cd5ffb4a6f`
+- Enthält zwei komplette testbare WordPress-Plugin-ZIPs, ein README und den Prüfbericht mit GitHub-Belegen; keine privaten 9,94-MB-MINI-Exporte.
+- `/hab und bewahr/Produktzuordnung/NACHWEIS_MINI_EINDATEI_20261205.json`: maschinenlesbarer Nachweis.
+
+### Unvermeidbare reale Abschlussprüfung
+**Status: Testplugins vollständig gebaut und lokal/in GitHub geprüft; WordPress-Livetest OFFEN.** Eine echte Testinstallation der zwei Testplugins und ein vollständiger Benutzer-Reimport mit sichtbarer Produktkarte und echtem freigegebenem Affiliate-Link sind noch nicht ausgeführt. Keine Freigabe zur produktiven Installation. Die vorhandene Benutzer-WordPress-Umgebung ist hier nicht authentifiziert verbunden; kein realer Import darf behauptet werden.
+
+**KISS-Regel bleibt:** Kein zweiter JSON-Import, keine neue KI-Entscheidungsstelle, kein zusätzlicher Zeitplan, keine zweite technische Prüfstation. Weitere Entscheidungen nur beim zuständigen MINI-EDITORIAL; vorhandene gültige Produkte/Fakten wiederverwenden.
