@@ -1,0 +1,142 @@
+{
+  "record": "HAB_RC58_EXISTING_ARTICLE_CORRECTION_20261205",
+  "status": "TEST_BRANCH_ONLY_NO_LIVE_RELEASE",
+  "source": {
+    "plugin_version": "0.1.55-rc58",
+    "plugin_zip_sha256": "37d894dd4061c39da85cd3f785aecd601033e8e9524db8b7c27f555f6b4fd7c7",
+    "original_decision_manifest_sha256": "356679a8ea5a624df7b824a04dd643dc4ee8d0585ff600a5b452031faa925b88",
+    "original_wordpress_diagnosis_sha256": "093cbf659dafb3613f4849711eb7b9408a0c2f7a5d18cc19417e13cadee4588b",
+    "idealo_trait_sha256": "c052104b72b57e3d59edfa98b474a82ad86f82b2311fb0649955468481fc54e1",
+    "article_plan_trait_sha256": "2c8f22731f1b3c3a78ab612e08c9f26e3b7f56330ad09f9fc34ba0480245362b",
+    "hab_bridge_sha256": "3f80620b833c9ba27de4a8a086479294130ab8eb7b12e5ee90987b3da3331c80",
+    "wordpress_posts": 149,
+    "stored_idealo_campaigns": 254,
+    "idealo_product_feed_campaigns": 228,
+    "idealo_family_deeplink_campaigns": 26
+  },
+  "original_rc58_manifest": {
+    "articles": 149,
+    "article_titles_exact_against_wordpress": 149,
+    "articles_with_choices": 16,
+    "choice_rows": 27,
+    "articles_with_wants": 64,
+    "statuses": {
+      "prepared": 16,
+      "feed_gap": 62,
+      "not_commercial": 71
+    },
+    "families": 61,
+    "family_article_links": 70,
+    "all_27_choice_ids_and_titles_match_existing_feed_campaigns": true
+  },
+  "php_feed_matcher_replay": {
+    "method": "PPAR_Idealo_Trait::idealo_match_feed_row_to_concept",
+    "real_product_titles": true,
+    "synthetic_provider_categories": true,
+    "catalog_concepts": [
+      "Alarmanlage",
+      "Bewegungsmelder",
+      "Video-Türsprechanlage",
+      "Rauchmelder",
+      "Kohlenmonoxidmelder",
+      "Schließzylinder"
+    ],
+    "hard_negative_markers_in_original_hab_bridge": 0,
+    "cases": 29,
+    "false_matches": 11,
+    "misses": 0,
+    "false_match_ids": [
+      990132,
+      990133,
+      990165,
+      990173,
+      990169,
+      990171,
+      990172,
+      990112,
+      990117,
+      990318,
+      990087
+    ],
+    "limits": "Local replay of original PHP method with six exact product-family names from the original Hab bridge. Not a full live WordPress 311-concept run; provider category values are synthetic because they are absent from the export."
+  },
+  "correction": {
+    "excluded_product_id": 990318,
+    "excluded_product_title": "Philips WelcomeHive Pro 2 Video-Türsprechanlage WLAN Außeneinheit Aluminium (531061)",
+    "removed_from_article_ids": [
+      990608,
+      990710,
+      990712,
+      990822,
+      990888,
+      990950
+    ],
+    "remaining_product_choices": {
+      "990608": [
+        990313
+      ],
+      "990710": [
+        990313
+      ],
+      "990712": [
+        990313
+      ],
+      "990822": [
+        990313
+      ],
+      "990888": [],
+      "990950": [
+        990313
+      ]
+    },
+    "new_gap": {
+      "article_id": 990888,
+      "want": "WLAN Video Türklingel",
+      "status": "feed_gap",
+      "reuse_existing_family_id": "hab-ai-wlan-video-tuerklingel",
+      "no_new_family_created": true
+    },
+    "corrected_manifest_sha256": "773686377955157e3d94d2d7745138706160edf8f7134dfaf8a9414f80149dc9",
+    "corrected_counts": {
+      "articles": 149,
+      "article_titles_exact": 149,
+      "articles_with_choices": 15,
+      "choice_rows": 21,
+      "articles_with_wants": 65,
+      "wants_rows": 71,
+      "statuses": {
+        "prepared": 15,
+        "feed_gap": 63,
+        "not_commercial": 71
+      },
+      "families": 61,
+      "family_article_links": 71,
+      "product_990318_remaining_in_choices": 0
+    },
+    "package_library_path": "/hab und bewahr/HAB-RC58-KORREKTUR-UND-PRUEFUNG-20261205.zip"
+  },
+  "article_plan_php_replay": {
+    "method": "PPAR_Article_Plans_Trait::hab_semantic_candidates_for_article plus original idealo feed matcher",
+    "passed": 8,
+    "total": 8,
+    "result": "PASS",
+    "checks": {
+      "product_990318_not_selected_for_any_affected_article": true,
+      "four_existing_articles_keep_exact_Balter_choice": true,
+      "Siedle_article_keeps_exact_Siedle_choice": true,
+      "WLAN_gap_uses_specific_family_not_outdoor_unit": true,
+      "digital_doorbell_article_keeps_complete_Balter_choice": true,
+      "old_wrong_generic_links_have_no_candidate": true,
+      "outdoor_unit_not_mapped_to_WLAN_video_doorbell_family": true,
+      "new_complete_WLAN_doorbell_maps_to_specific_family": true
+    },
+    "limits": "Local PHP replay with mock campaign rows and minimal catalog. It verifies article-level exact-ID/family selection, not live partner eligibility or frontend rendering."
+  },
+  "live_status": {
+    "real_ipn_feed_downloaded": false,
+    "wordpress_test_site_written": false,
+    "production_plugin_changed": false,
+    "k0_or_kmulti_changed": false,
+    "plugin_release_allowed": false
+  }
+}
