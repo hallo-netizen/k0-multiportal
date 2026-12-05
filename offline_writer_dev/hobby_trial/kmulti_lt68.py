@@ -28,6 +28,18 @@ OFFICIAL_SPECIALIST_TERMS = {
 # Only terms belonging to an actually linked first-party publisher are eligible.
 # Do not auto-correct immutable manufacturer names into unrelated dictionary words.
 HOBBY_FIRST_PARTY_SPELLINGS = {
+    # Exact first-party names and acronym from original research receipt and LT owner findings 47515339976, 5 December 2026.
+    '3d-archers.de': frozenset({'Wehnerfeld'}),
+    'volltreffer-venne.de': frozenset({'Venne'}),
+    'bayerischer-wald.de': frozenset({'DonauWald-Parcours'}),
+    'archery360.com': frozenset({'Archery'}),
+    'hoyt.com': frozenset({'Hoyt'}),
+    '3dlabprint.com': frozenset({'DLabPrint'}),
+    'easa.europa.eu': frozenset({'EASA', 'FPV-Drohnen'}),
+    'hillerod-bueskytter.dk': frozenset({'Bueskyttelaug'}),
+    'aabl.memberlink.dk': frozenset({'Mesing'}),
+    'bogenschiessen-vinschgau.com': frozenset({'Venostarc', 'Mals', 'Tartscher'}),
+    'bergbahnen-latsch.com': frozenset({'Latsch', 'Schlegl', 'Tarscher'}),
     # Original publisher names and exact local names confirmed in the
     # shared research receipt of the 4 December 2026 twelve-article order.
     'bogensport-beier.de': frozenset({'Beier'}),
