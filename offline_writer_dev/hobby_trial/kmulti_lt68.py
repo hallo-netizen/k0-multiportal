@@ -18,6 +18,29 @@ ENGINE='LanguageTool 6.8'
 # Exact, independently documented sports term. This is the single LT owner
 # decision, not a later editorial or release re-check.
 OFFICIAL_SPECIALIST_TERMS = {
+    # Exact established horticultural terms, regular German inflections, and SI unit;
+    # verified original sources in receipt e082979d; actual LT findings run 47557489651.
+    'Aeroponik': 'https://extension.missouri.edu/publications/g6986',
+    'Aeroponiksystem': 'https://extension.missouri.edu/publications/g6986',
+    'Aeroponikanlage': 'https://extension.missouri.edu/publications/g6986',
+    'Aeroponikturm': 'https://extension.missouri.edu/publications/g6986',
+    'aeroponisch': 'https://extension.missouri.edu/publications/g6986',
+    'aeroponische': 'https://extension.missouri.edu/publications/g6986',
+    'aeroponischen': 'https://extension.missouri.edu/publications/g6986',
+    'aeroponischer': 'https://extension.missouri.edu/publications/g6986',
+    'aeroponisches': 'https://extension.missouri.edu/publications/g6986',
+    'hydroponisch': 'https://extension.unh.edu/resource/hydroponics-home',
+    'Hydroponisch': 'https://extension.unh.edu/resource/hydroponics-home',
+    'hydroponische': 'https://extension.unh.edu/resource/hydroponics-home',
+    'hydroponischem': 'https://extension.unh.edu/resource/hydroponics-home',
+    'hydroponischen': 'https://extension.unh.edu/resource/hydroponics-home',
+    'erdelos': 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/small-scale-hydroponics',
+    'erdelose': 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/small-scale-hydroponics',
+    'erdelosen': 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/small-scale-hydroponics',
+    'Kilopascal': 'https://urban-gardencenter.de/produkt/aero-grow-19-version-1-v1/',
+    'kPa': 'https://urban-gardencenter.de/produkt/aero-grow-19-version-1-v1/',
+    'Wasserstandsanzeige': 'https://www.hauert-manna.com/produkte-ratgeber/haus-garten/ratgeber/artikel/zimmerpflanzen-in-hydrokultur',
+
     'Blankbogen': 'https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d',
     'Instinktivbogen': 'https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d',
 }
@@ -28,6 +51,13 @@ OFFICIAL_SPECIALIST_TERMS = {
 # Only terms belonging to an actually linked first-party publisher are eligible.
 # Do not auto-correct immutable manufacturer names into unrelated dictionary words.
 HOBBY_FIRST_PARTY_SPELLINGS = {
+    # Verified manufacturer product names and original publishers; LT run 47557489651.
+    'urban-gardencenter.de': frozenset({'Table', 'Dansk', 'Eazy', 'Neoprenring'}),
+    'hydrokultur.de': frozenset({'Rogel'}),
+    'hauert-manna.com': frozenset({'Hauert'}),
+    'cipotato.org': frozenset({'CIP'}),
+    'pubs.ext.vt.edu': frozenset({'Cooperative'}),
+
     # Exact spellings confirmed by shared original source receipt 63fc4e85 and LT findings in run 47552002584.
     'dfbv.de': frozenset({'Bowhunter'}),
     'donauwald-parcours.de': frozenset({'DonauWald', 'DonauWald-Parcours', 'Reinprechtingerstraße', 'Compound'}),
