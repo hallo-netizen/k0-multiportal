@@ -374,3 +374,18 @@ Zusätzlicher lokaler Original-PHP-Artikelauswahl-Replay: **13/13 PASS**. Dieser
 **Status: Testplugins vollständig gebaut und lokal/in GitHub geprüft; WordPress-Livetest OFFEN.** Eine echte Testinstallation der zwei Testplugins und ein vollständiger Benutzer-Reimport mit sichtbarer Produktkarte und echtem freigegebenem Affiliate-Link sind noch nicht ausgeführt. Keine Freigabe zur produktiven Installation. Die vorhandene Benutzer-WordPress-Umgebung ist hier nicht authentifiziert verbunden; kein realer Import darf behauptet werden.
 
 **KISS-Regel bleibt:** Kein zweiter JSON-Import, keine neue KI-Entscheidungsstelle, kein zusätzlicher Zeitplan, keine zweite technische Prüfstation. Weitere Entscheidungen nur beim zuständigen MINI-EDITORIAL; vorhandene gültige Produkte/Fakten wiederverwenden.
+
+### 19.1 Abschließende Kombinationsprüfung – 05.12.2026
+
+Nach der ersten erfolgreichen Original-MINI-Owner-Prüfung wurde zusätzlich die **gesamte Verbindung vom Original-Owner bis zur wirklich freigegebenen EINEN MINI-Importdatei** auf GitHub getestet.
+
+- Neue GitHub-Actions-Laufnummer **47508060063**, Status **success**.
+- 34/34 ursprüngliche technische MINI-Gate- und Ein-Datei-Tests erfolgreich.
+- 25/25 Original-Owner- und Identitätsprüfungen erfolgreich (darunter neuer vollständiger Owner→gepinntes Freigabeskript→eine signierte MINI-Datei).
+- **Zusammen 59/59**, keine zusätzlichen Stufen, keine zweite Importdatei.
+- GitHub-Beleg: https://github.com/aje89/pbone-affiliate-prompts/actions/runs/47508060063
+- Der Original-Freigabecode besteht separat 37/37: https://github.com/hallo-netizen/affiliate-pferdeportal/actions/runs/47507885804.
+- Die beiden WordPress-PHP-Simulationen bleiben 23/23 und 35/35.
+- Das Testpaket in der Library wurde mit der neuesten CI-Laufnummer aktualisiert. Aktueller SHA256: `3c13f533ea3cfb861ebea25870f116494a320c76af8d4f2f3320764d7ec44bcc`.
+
+**Abnahme:** Isolierte vollständige Ein-Datei-Strecke geprüft; keine echte WordPress-Installation durchgeführt, keine Produktivfreigabe. Die GitHub-Testläufe enthalten keine privaten WordPress-Originalexporte.
