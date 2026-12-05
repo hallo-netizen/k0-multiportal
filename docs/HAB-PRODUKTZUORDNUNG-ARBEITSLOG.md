@@ -1,0 +1,90 @@
+# Hab und Bewahr – dauerhaftes Arbeits- und Prüfprotokoll Produktzuordnung
+
+**Arbeitszweig:** `test/hab-productmatch-20261204`  
+**Produktivzweig:** unverändert  
+**Letzte Aktualisierung:** 05.12.2026  
+**Verbindlich:** bestehender Zielvertrag, KISS, keine doppelten Entscheidungen, keine nachgelagerten fachlichen Prüfungen.
+
+## 1. Zielvertrag
+
+- Bestehende 149 Beiträge und vorhandene Produkte einmalig abgleichen.
+- Neue oder tatsächlich geänderte Beiträge/Produkte nur einmal fachlich bewerten.
+- ChatGPT entscheidet nach Bedeutung des Artikels und tatsächlicher Produktfunktion; keine bloße Wort- oder Kategoriegleichheit.
+- Eindeutige Zuordnung speichern; bei Unsicherheit oder fehlenden Nachweisen keine Produktkarte.
+- Keine zusätzlichen manuellen Einzelimporte im späteren Regelbetrieb.
+- Keine Änderung an K0, K-Multi oder der Textmaschine.
+- Bestehende Affiliate-Links, Freigaben, eBay-Steuerung und Frontend-Funktionen nicht beschädigen.
+- Kein Plugin-Release, bevor ein echter Ende-zu-Ende-Test erfolgreich ist.
+- Jeder Test und jede Entscheidung wird in diesem Protokoll und mit GitHub-Laufnachweis festgehalten.
+
+## 2. Tatsächlicher Ausgangsbestand
+
+Quelle: `hab-und-bewahr-artikelprodukte-diagnose-20261204(1).json`, Original-WordPress-Diagnose vom 04.12.2026 12:38:42 UTC, Affiliate-Zentrale 0.1.54-rc57, Artikelschema 1.13.
+
+| Bestand | Nachweis |
+|---|---:|
+| Vorhandene Beiträge | 149 |
+| Gespeicherte idealo-Einträge | 254 |
+| Davon konkrete Produkt-Feed-Einträge | 228 |
+| Davon allgemeine idealo-Vergleichslinks | 26 |
+| Beiträge mit bisheriger Zuordnung | 10 |
+| Beiträge ohne bisherige Zuordnung | 139 |
+| Konkrete Produkt-Feed-Einträge in den 10 Zuordnungen | 0 |
+
+Alle 254 Einträge werden im Diagnoseexport als aktiv und mit Bild-/URL-Vorhandensein geführt. Das ist **kein Beleg**, dass die tatsächliche Partner-URL, GTIN oder Feed-Freigabe in diesem Export vorliegt.
+
+Bei allen 254 Einträgen sind `auto_topic_label` und `match_keywords` leer; `page_id` ist 0. Der Export enthält keine originalen Anbieter-Kategoriepfade, keine GTIN und keine tatsächlichen Tracking-URLs. Im Bestand sind ausschließlich idealo-Einträge enthalten, keine eBay-Angebote.
+
+## 3. Prüfung der zehn bestehenden Zuordnungen
+
+Die zehn vorhandenen Zuordnungen sind sämtlich allgemeine Vergleichslinks (`idealo_family_deeplink_v1`), keine konkreten Einzelprodukte.
+
+Erste fachliche Sichtprüfung anhand der realen Artikel- und Produktbezeichnungen:
+
+- **5 wahrscheinlich passend:** allgemeine Video-Türsprechanlagen-Links bei passenden Sprechanlagen-Beiträgen.
+- **3 unklar:** Türspion-Beitrag mit allgemeinem Bewegungsmelder-Link; Gira/Fingerprint-Beitrag und Türöffner-Beitrag mit einem allgemeinen Video-Türsprechanlagen-Link. Die besonderen Funktionen sind nicht belegt.
+- **2 klar falsch:** Verbrennungsluftzufuhr am Schornstein → Überspannungsableiter; Warnschild für Überwachungskamera → Rauchmelder.
+
+Diese Prüfung ist eine ChatGPT-Fachbewertung der vorhandenen Bezeichnungen, keine unabhängige Experten-Goldstichprobe. Sie zeigt aber, dass die bisherigen zehn Statuswerte `ready` nicht automatisch als fachlich richtig gelten dürfen. Die beiden falschen und drei unklaren Zuordnungen dürfen nicht ungeprüft übernommen werden.
+
+## 4. Erste neue Kandidaten aus dem echten Bestand
+
+| Beitrag | Vorhandene Produktkandidaten | Vorläufige Bewertung |
+|---|---|---|
+| CO-Melder zu Hause (990019) | 9 konkrete CO-Melder (u. a. Alecto, FireAngel, Kidde, Netatmo, Xsense, Olympia) | Starker Titel-/Themen-Treffer |
+| Kameraattrappe für außen (990970) | Renkforce Dummy-Kamera (990170) | Starker Titel-Treffer |
+| Siedle Türsprechanlage mit Kamera (990714) | Siedle IP-Video-Türsprechanlage (990314) | Starker Marken-/Produkttreffer |
+| Video-Gegensprechanlagen für Mehrfamilienhäuser (990899) | Balter 3-Familien- und Grothe 2-Familien-Anlage | Starker Titel-Treffer |
+| E-Bike-Akku vor Diebstahl schützen (991122) | ABUS Bosch-Rahmenakku-Schließzylinder Gen. 2 (990087) | Bedingt: nur für passende Bosch-Akkus |
+| Wohnmobil vor Einbruch schützen (991125) | Thitronik-Fahrzeug-Alarmanlagen (990169/990171/990172) | Bedingt: Fahrzeug-/Modellkompatibilität fehlt |
+
+Das sind Kandidaten aus realen Titeln und vorhandenen WordPress-Produkt-IDs. **Keine dieser Kandidaten ist damit bereits für die Live-Ausgabe freigegeben.** Die konkreten Partnerlinks und Original-Feedfelder müssen aus dem autorisierten Import belegt werden.
+
+## 5. Bisherige Tests und ihre Grenzen
+
+1. Erster isolierter GitHub-Smoke-Test: 14/14 technische Schutzprüfungen bestanden. Er prüfte den Testablauf und das Sperren nicht belegter Karten, nicht die vollständige semantische Qualität und nicht WordPress live.
+2. Die ältere unabhängige Produkt-Stichprobe mit 28 echten Titeln, aber angenommenen Anbieter-Kategorien, ergab 21/28 richtige und 7/28 falsche Zuordnungen. Deshalb ist ein reiner Kategorienübersetzer nicht freigegeben.
+3. Der lokale Steckspiel-Test mit 149 Artikeln und 254 Produktbezeichnungen belegt die technische Grundidee, aber nicht die echten Feed-Felder oder eine Live-Übernahme.
+4. Der Original-MINI-/K-Multi-Übergang und der dauerhafte WordPress-Schreibweg sind noch nicht Ende-zu-Ende nachgewiesen.
+
+## 6. Aktuelle Sperren
+
+- Keine WordPress-Schreiboperation ausgeführt.
+- Keine Live-Produktkarte verändert.
+- Kein Produktivplugin geändert oder installiert.
+- K0 und K-Multi nicht verändert.
+- Kein eBay-Datenbestand vorhanden, der in diesem Lauf geprüft werden könnte.
+- Keine echte WordPress-Testverbindung mit Schreibrecht in diesem Lauf verfügbar.
+- Originale idealo-Feedfelder (Anbieter-Kategorie, GTIN, tatsächlicher Tracking-Link und Freigabe) fehlen im Diagnoseexport.
+
+## 7. Nächste Schritte – in dieser Reihenfolge
+
+1. Originale Feed-Rohfelder aus dem vorhandenen idealo-Importpfad reproduzierbar auslesen; keine öffentliche Suche als Ersatz und keine erfundenen Links.
+2. Bestehende zehn Zuordnungen anhand echter Produkte und Artikelinhalte korrigieren bzw. sperren – nur in der Testumgebung.
+3. Den gesamten Bestand einmalig direkt nach Bedeutung abgleichen: Artikelbedarf gegen Produktfunktion. Keine zusätzliche Produktgruppen-Übersetzung und keine manuelle Synonymliste.
+4. Positiv-, Negativ- und Unsicher-Fälle auf einer vorher festgelegten, nicht zur Entwicklung verwendeten Stichprobe testen.
+5. Erst danach einen echten WordPress-Testbeitrag automatisch mit einer belegten Produktkarte verbinden und die sichtbare Ausgabe prüfen.
+6. Bei unveränderten Daten darf keine neue fachliche Entscheidung entstehen. Erst nach bestandener Ende-zu-Ende-Prüfung über eine Plugin-Version sprechen.
+
+**Freigabestatus: NO-GO für Live-Ausgabe und Plugin-Release.**  
+**Arbeitsstatus: Bestandsprüfung und Testvorbereitung laufen.**
