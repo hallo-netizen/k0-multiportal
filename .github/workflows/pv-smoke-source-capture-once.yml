@@ -1,0 +1,57 @@
+name: Product comparison smoke detector official source capture (one-time, no release)
+on:
+  push:
+    branches:
+      - test/hab-produktvergleich-anschluss-20261204
+    paths:
+      - '.github/workflows/pv-smoke-source-capture-once.yml'
+permissions:
+  contents: read
+jobs:
+  source-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Capture current manufacturer pages and official product documents
+        shell: bash
+        run: |
+          set -eu
+          mkdir source-capture
+          python - <<'PY'
+          import urllib.request, json, hashlib, pathlib, concurrent.futures, datetime
+          urls={
+            'ei650-manufacturer-page':'https://www.eielectronics.de/produkte/ei650',
+            'ei650-current-series-note':'https://www.eielectronics.de/hinweis-ei650-serie',
+            'ei650-official-datasheet-ean':'https://www.eielectronics.pl/wp-content/uploads/2026/01/Karta-produktowa_Ei650.pdf',
+            'abus-rwm150-manufacturer-page':'https://www.abus.com/de/Privat/Brandschutz-Gefahrenmelder/Brandschutz/Rauchwarnmelder/Rauchmelder/RWM150',
+            'abus-rwm150-official-datasheet-ean':'https://www.abus.com/de/abusproductsheet.pdf/203562/ger-DE',
+            'abus-rwm150-official-manual-led':'https://c1.abus.com/akg-pim-assets-01/WEB%20PDF%20Dateien/Bedienungsanleitungen/Haussicherheit/Warnmelder/RWM150_Smoke_alarm_device_Manual_V4.pdf',
+            'hekatron-genius-plus-manufacturer-page':'https://www.hekatron-brandschutz.de/produkte/rauchmelder/produkte/genius-plus',
+            'hekatron-official-2026-catalog-mpn':'https://www.hekatron-brandschutz.de/fileadmin/hekatron_elo/eloid/Katalog_CO-_und_Rauchwarnmelder_2026__7050795-0126_.pdf',
+          }
+          out=pathlib.Path('source-capture')
+          def read(pair):
+              name,url=pair
+              result={'name':name,'requested_url':url}
+              try:
+                  request=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; bounded product source verification)'})
+                  with urllib.request.urlopen(request,timeout=15) as response:
+                      data=response.read(8000001)
+                      result.update(final_url=response.geturl(),http_status=response.status,bytes=len(data),content_type=response.headers.get('Content-Type'),sha256=hashlib.sha256(data).hexdigest())
+                  if len(data)>8000000: result['error']='SIZE_LIMIT'
+                  else: (out/(name+'.body')).write_bytes(data)
+              except Exception as exc:
+                  result['error']=type(exc).__name__+': '+str(exc)
+              return result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              results=list(pool.map(read,urls.items()))
+          receipt={'capture_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'results':results,'scope':'RAW_SOURCE_CAPTURE_ONLY_NOT_PRODUCT_OR_RELEASE_APPROVAL'}
+          (out/'receipt.json').write_text(json.dumps(receipt,indent=2))
+          print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PV-SMOKE-OFFICIAL-SOURCE-CAPTURE-NOT-RELEASED
+          path: source-capture/
+          if-no-files-found: error
+          retention-days: 3
