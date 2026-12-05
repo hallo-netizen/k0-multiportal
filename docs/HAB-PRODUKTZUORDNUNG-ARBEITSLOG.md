@@ -217,3 +217,57 @@ Das ist ein lokaler PHP-Test mit nachgebildeten Kampagnen und kleinem Katalog, k
 - Paket in der Library: `/hab und bewahr/HAB-RC58-KORREKTUR-UND-PRUEFUNG-20261205.zip`.
 - Paket-SHA256: `7a94c48d280d3dc460c62ebd5f50017a4c5fd7a86d01a580a73969c573818cba`.
 - GitHub-Testdateien und Korrekturdatensatz liegen im Testzweig. **Für die neu hinzugefügten API-Commits ist kein neuer GitHub-Actions-Lauf nachgewiesen**; der ältere Lauf 47500270743 ist ausschließlich der frühere Bestandsaudit und darf nicht als Lauf dieser Korrektur ausgegeben werden.
+
+
+## 13. Abgleich der 21 Produktauswahlen mit echten WordPress-Überschriften – 05.12.2026
+
+Ein zusätzlicher MINI-Export vom 04.12.2026 enthält für die betroffenen WordPress-Beiträge Titel, Kategorien und Überschriften. Der vollständige Artikeltext und ein Inhaltsfingerabdruck sind darin nicht enthalten.
+
+- 15 Artikel aus dem korrigierten RC58-Manifest geprüft.
+- 21 konkrete Artikel-/Produktpaare geprüft.
+- Alle 21 Produkt-IDs und Titel stimmen exakt mit vorhandenen idealo-Kampagnen überein.
+- 11 vorläufige Kandidaten, 10 zurückgehaltene Fälle.
+- Alle Kandidaten bleiben ausdrücklich ohne Live-Freigabe; die tatsächlichen iPN-Rohfelder und Händlerlinks fehlen weiterhin.
+
+### Neuer Fehlerfund: Siedle A 180-21 S (Produkt 990314)
+
+Das Herstellerdatenblatt beschreibt A 180-21 S als Video-Innenstation. Die idealo-Produktdaten nennen ebenfalls Produkttyp Video-Innenstation und Lieferumfang Video-Inneneinheit:
+- Hersteller: https://www.siedle.com/doc/de/de/did.93653/A-180-21-S_210006508_Datenblatt_AT--de.pdf
+- idealo: https://www.idealo.de/preisvergleich/OffersOfProduct/202165600_-a-180-21-s-ip-video-tuersprechanlage-siedle.html
+
+Damit ist das Angebot keine vollständige Türsprechanlage. Es wird nicht mehr als Komplettsystem freigegeben. Der Siedle-Beitrag 990714 bleibt ebenfalls gesperrt, bis der vollständige Artikel belegt, dass eine Innenstation als einzelne Komponente empfohlen wird.
+
+Weitere Fälle bleiben bewusst zurückgestellt:
+- 990711: Vergleichsartikel; nur ein vollständiger Systemkandidat übrig, deshalb kein belastbarer Vergleichssatz.
+- 990886: erklärender FAQ-Artikel, Kaufabsicht nicht belegt.
+- 990899: Grothe-Zweifamilienangebot für Mehrfamilienhausartikel unklar; Balter-3-Familienangebot ist der bessere Kandidat.
+- 990902: Rechtsfrage zur Kameraattrappe, Kaufabsicht nicht belegt.
+- 990966: Testsieger-Aussage ohne unabhängigen Testnachweis.
+- 991135: allgemeiner Einbruchschutz, einzelnes Alarmsystem als Produktempfehlung nicht ausreichend begründet.
+
+### Erweiterter Original-PHP-Artikelauswahl-Replay
+
+Der bestehende Original-PHP-Auswahlpfad wurde mit einem vorsichtigen Kandidatenmanifest erneut lokal ausgeführt:
+- 15 Artikel, 11 vorläufige Kandidaten, 10 zurückgehaltene Paare.
+- **12/12 lokale Prüfungen bestanden.**
+- Siedle-Innenstation 990314 und Philips-Außeneinheit 990318 werden nicht automatisch ausgewählt.
+- Unvollständige Vergleichssets, erklärende/rechtliche Beiträge und unbelegte Testsieger-Aussagen bleiben ohne Produktkarte.
+- Die exakten 11 Kandidaten werden an die Original-PHP-Auswahl übergeben; sie bleiben dennoch nur Kandidaten, nicht Live-Freigaben.
+
+Der 12/12-Replay ist ein lokaler Test mit Original-PHP-Dateien und einem geprüften Kandidatenmanifest. Er ist **kein** WordPress-Live-Test und kein GitHub-Actions-Lauf.
+
+### GitHub-Prüflauf und Artefakt
+
+Der GitHub-Actions-Lauf **47503594666** hat die folgenden drei Prüfprogramme erfolgreich ausgeführt:
+- Bestandsaudit: **29/29**
+- RC58-Korrekturdatensatz: **14/14**
+- Artikel-/Produkt-Überschriftenaudit: **14/14**
+
+Laufprotokoll: https://github.com/hallo-netizen/k0-multiportal/actions/runs/47503594666  
+Artefakt: `HAB-BESTAND-RC58-AUDIT-20261205`, 90 Tage aufbewahrt.
+
+Das Artefakt enthält die drei maschinenlesbaren Prüfberichte. Der lokale PHP-Replay 12/12 liegt separat im Korrekturpaket in der Library.
+
+### Freigabegrenze bleibt unverändert
+
+Kein iPN-Livefeed abgerufen. Keine WordPress-Schreiboperation. Kein Produktivplugin geändert. K0, K-Multi und MINI unverändert. Kein Plugin-Release.
