@@ -62,7 +62,8 @@ report = {
         "wrong": sum(x["review"] == "WRONG" for x in assignments),
         "wrong_examples": [{"article_id": x["article_id"], "product_id": x["product_id"], "reason": x["reason"]} for x in assignments if x["review"] == "WRONG"]
     },
-    "product_exclusion_examples": exclusions,\n    "new_candidate_examples": [
+    "product_exclusion_examples": exclusions,
+    "new_candidate_examples": [
         {"article_id": x["article_id"], "product_ids": x["product_ids"], "status": x["status"], "reason": x["reason"]}
         for x in candidates
     ],
