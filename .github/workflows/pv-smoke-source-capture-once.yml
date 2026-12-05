@@ -23,13 +23,10 @@ jobs:
             'ei650-manufacturer-page':'https://www.eielectronics.de/produkte/ei650',
             'ei650-current-series-note':'https://www.eielectronics.de/hinweis-ei650-serie',
             'ei650-official-datasheet-ean':'https://www.eielectronics.pl/wp-content/uploads/2026/01/Karta-produktowa_Ei650.pdf',
-            'abus-rwm150-manufacturer-page':'https://www.abus.com/de/Privat/Brandschutz-Gefahrenmelder/Brandschutz/Rauchwarnmelder/Rauchmelder/RWM150',
-            'abus-rwm150-official-datasheet-ean':'https://www.abus.com/de/abusproductsheet.pdf/203562/ger-DE',
-            'abus-rwm150-official-manual-led':'https://c1.abus.com/akg-pim-assets-01/WEB%20PDF%20Dateien/Bedienungsanleitungen/Haussicherheit/Warnmelder/RWM150_Smoke_alarm_device_Manual_V4.pdf',
             'hekatron-genius-plus-manufacturer-page':'https://www.hekatron-brandschutz.de/produkte/rauchmelder/produkte/genius-plus',
-            'hekatron-official-2026-catalog-mpn':'https://www.hekatron-brandschutz.de/fileadmin/hekatron_elo/eloid/Katalog_CO-_und_Rauchwarnmelder_2026__7050795-0126_.pdf',
+            'hekatron-official-product-info':'https://www.hekatron-brandschutz.de/fileadmin/hekatron_elo/eloid/Produktinformation_Genius_Plus_Plus_X_7050610_V3-1_de.pdf',
           }
-          out=pathlib.Path('source-capture')
+         out=pathlib.Path('source-capture')
           def read(pair):
               name,url=pair
               result={'name':name,'requested_url':url}
