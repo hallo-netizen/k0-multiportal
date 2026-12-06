@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "ee24d622c690389c73a0ffcf60c7b34a6e2a94c59948e0318c1d2142e211e0ba",
   "original_article_ids": [
     "article:951bf29ae98853035f201425",
@@ -11,8 +12,32 @@
     "article:afb8a2817e8ddd3b22cbd8ef",
     "article:fe861b974b4e498fe7de9f82"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:afb8a2817e8ddd3b22cbd8ef\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"häufige fehler bei der rücksetzung\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"9fc20b111438e9ea24ae63ed61ba209fab81eb87ec723ebeba8a298ccd6c1ae7\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:066ba9749f62e4d1772ef533",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n erkennen lassen.\n\nBeim beschriebenen Modell von Axis ist eine Funktion für die Darstellung heller und "
+    },
+    {
+      "article_id": "article:066ba9749f62e4d1772ef533",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Auswahlmerkmal\n\nZiel\n\nHelligkeitswechsel\n\nWDR bei Axis\n\nHelle und dunkle Bildbereiche\n\nFremde Flächen\n\nM"
+    },
+    {
+      "article_id": "article:066ba9749f62e4d1772ef533",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "d dunkle Bildbereiche\n\nFremde Flächen\n\nMasken bei Axis\n\nUnnötige Bildbereiche ausblenden\n\nUngeschützter "
+    },
+    {
+      "article_id": "article:066ba9749f62e4d1772ef533",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Fahrzeug den relevanten Bereich verdecken kann.\n\nAxis beschreibt für dieses Modell die Möglichkeit, pri"
+    }
+  ],
   "publish_allowed": false
 }
