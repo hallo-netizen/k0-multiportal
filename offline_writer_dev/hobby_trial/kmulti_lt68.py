@@ -21,6 +21,13 @@ OFFICIAL_SPECIALIST_TERMS = {
     # Exact established horticultural terms, regular German inflections, and SI unit;
     # verified original sources in receipt e082979d; actual LT findings run 47557489651.
     'Aeroponik': 'https://extension.missouri.edu/publications/g6986',
+    # Original LT findings 47641955440, regular technical inflections.
+    'Aeroponiksystemen': 'https://extension.missouri.edu/publications/g6986',
+    'Aeroponiksystems': 'https://extension.missouri.edu/publications/g6986',
+    'Aeroponikgeräts': 'https://extension.missouri.edu/publications/g6986',
+    'hydroponisches': 'https://extension.unh.edu/resource/hydroponics-home',
+    'hydroponischer': 'https://extension.unh.edu/resource/hydroponics-home',
+    'Hydroponische': 'https://extension.unh.edu/resource/hydroponics-home',
     'Aeroponiksystem': 'https://extension.missouri.edu/publications/g6986',
     'Aeroponikanlage': 'https://extension.missouri.edu/publications/g6986',
     'Aeroponikturm': 'https://extension.missouri.edu/publications/g6986',
@@ -52,6 +59,11 @@ OFFICIAL_SPECIALIST_TERMS = {
 # Do not auto-correct immutable manufacturer names into unrelated dictionary words.
 HOBBY_FIRST_PARTY_SPELLINGS = {
     # Verified manufacturer product names and original publishers; LT run 47557489651.
+    # Actual source-bound names, original research receipt 5ebdb717, LT run 47641955440.
+    'terraaquatica.com': frozenset({'GHE', 'Aquatica', 'HydroCloner-Geräte', 'CultiMate', 'Aero', 'HydroCloner', 'Neoprenscheiben', 'GrowStream', 'HydroCloner-Modelle', 'Neoprenringen', 'Neoprenscheibe', 'GrowStream-System'}),
+    'agris.fao.org': frozenset({'Horticulturae'}),
+    'feey-pflanzen.de': frozenset({'feey'}),
+    'hortipendium.de': frozenset({'Hortipendium'}),
     'urban-gardencenter.de': frozenset({'Table', 'Dansk', 'Eazy', 'Neoprenring'}),
     'hydrokultur.de': frozenset({'Rogel'}),
     'hauert-manna.com': frozenset({'Hauert'}),
