@@ -128,6 +128,11 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
 # Exact spelling of names in verified original Hab source references.
 # Keep the normal spelling rule active for all unrelated words and sources.
 HAB_SOURCE_PRODUCT_SPELLINGS = {
+    # Exact first-party model names and compounds from original LT68 findings, run 47676018670.
+    'https://ritto.de/': frozenset({'Ritto', 'Comelit-Gruppe', 'Ritto-Türsprechanlage', 'Ritto-Katalog', 'Ritto-Anlage'}),
+    'https://ritto.de/produkt/rge2094150': frozenset({'Listo-Set', 'Listo-Sets'}),
+    'https://reolink.com/de/product/rlc-820a/': frozenset({'Reolink', 'RLC', 'PoE-Kamera', 'PoE-Versorgungen'}),
+    'https://reolink.com/de/product/rlc-540a/': frozenset({'Reolink', 'RLC'}),
     # Actual spelling findings of original LT68 run 47647907392, exact names/compounds from this batch's captured first-party sources.
     'https://www.siedle.de/de-de/home/produkte/tuersprechanlagen/video-tuersprechanlagen-mit-kamera/': frozenset({'Vario', 'Vario-Anlage'}),
     'https://help.axis.com/de-de/axis-a8207-ve': frozenset({'Axis', 'Axis-Lösung'}),
