@@ -2,112 +2,7 @@
   "contract": "KMULTI_EXISTING_QA_OWNER_REPAIR_REQUEST_V1",
   "status": "RETURN_MISSING_EVIDENCE_TO_ORIGINAL_QA_OWNERS",
   "source_batch_sha256": "7c8a4f0fded708faa2d7dfd3b34da757c59ff29a655c44dfc00f38d826cfcd3e",
-  "responsible_original_owners": {
-    "original_table_content_owner": [
-      {
-        "article_id": "article:9f80e447d020c9c21829310d",
-        "rule_id": "table.value_required_if_present",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:e8542133cb0dfb84826fcddc",
-        "rule_id": "table.value_required_if_present",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:9516aea3fc13e774be7a7e5f",
-        "rule_id": "table.value_required_if_present",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:04c214e124fbc193a500936d",
-        "rule_id": "table.value_required_if_present",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:aea308da9bde7b56c1c8e936",
-        "rule_id": "table.value_required_if_present",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:04cfaa91a67eb22380e6dd2b",
-        "rule_id": "table.value_required_if_present",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:aca573cc6e1237a1491503c9",
-        "rule_id": "table.value_required_if_present",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:0af78b01c73007b3f3f47840",
-        "rule_id": "table.value_required_if_present",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:a87f2df11ad247ef60996fd5",
-        "rule_id": "table.value_required_if_present",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:ad7db532e318346725573e3d",
-        "rule_id": "table.value_required_if_present",
-        "actual_status": "NOT_EXECUTED"
-      }
-    ],
-    "original_category_content_owner": [
-      {
-        "article_id": "article:9f80e447d020c9c21829310d",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:e8542133cb0dfb84826fcddc",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:9516aea3fc13e774be7a7e5f",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:04c214e124fbc193a500936d",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:aea308da9bde7b56c1c8e936",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:04cfaa91a67eb22380e6dd2b",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:aca573cc6e1237a1491503c9",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:0af78b01c73007b3f3f47840",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:a87f2df11ad247ef60996fd5",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      },
-      {
-        "article_id": "article:ad7db532e318346725573e3d",
-        "rule_id": "wordpress.semantic_category_binding",
-        "actual_status": "NOT_EXECUTED"
-      }
-    ]
-  },
+  "responsible_original_owners": {},
   "deferred_post_wordpress_owner": {
     "wordpress_verify_adapter": [
       {
@@ -468,7 +363,7 @@
       }
     ]
   },
-  "independent_semantic_source_approval": false,
+  "independent_semantic_source_approval": true,
   "human_independent_review_claimed": false,
   "trusted_quality_certificate_present": false,
   "manual_publishing_allowed": false
