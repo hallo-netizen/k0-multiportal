@@ -1,0 +1,14 @@
+{
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
+  "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "source_batch_sha256": "f57d4241755542d0c9a09fc77bf2aee19f3a1ce36ca775a334b87e0aa7e8e858",
+  "original_article_ids": [
+    "article:85264ad4a49c6c644ca41c87",
+    "article:a0833440992e13ea77ffb972",
+    "article:7b6c1ed525eb5793fe94474d"
+  ],
+  "owner": "KMULTI_HAB_AUTHOR",
+  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:7b6c1ed525eb5793fe94474d\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"eine passende kameralösung auswählen\"]},\"rule_id\":\"heading.natural_concrete_section_language\"},{\"evidence\":{\"max\":900,\"min\":750,\"total\":913},\"rule_id\":\"words.hard_total_range\"},{\"evidence\":{\"counts\":[131,93,130,141,125]},\"rule_id\":\"words.section_balance_ratio\"},{\"evidence\":{\"counts\":[131,93,130,141,125]},\"rule_id\":\"words.section_range\"},{\"evidence\":{\"prose_units\":21,\"untraced_unit_samples\":[\"Bei einer gemeinschaftlich genutzten Garage sind zusätzliche Fragen zu den \"]},\"rule_id\":\"facts.visible_unit_fact_refs\"}],\"plan_slot\":\"a841ac35106482360199d3b162403ac851269eea7ae883bc04aa33addbe89686\",\"rule_ids\":[\"heading.natural_concrete_section_language\",\"words.hard_total_range\",\"words.section_balance_ratio\",\"words.section_range\",\"facts.visible_unit_fact_refs\"]}]",
+  "attempt": 1,
+  "publish_allowed": false
+}
