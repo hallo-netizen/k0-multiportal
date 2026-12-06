@@ -1,0 +1,44 @@
+name: PV one-time source format evidence
+on:
+  push:
+    branches: [test/hab-produktvergleich-anschluss-20261204]
+    paths: ['.github/workflows/pv-source-formats-capture-20261206.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Capture the three existing source URLs, no paid requests
+        shell: bash
+        run: |
+          mkdir -p capture
+          python - <<'PY'
+          import urllib.request, json, hashlib, concurrent.futures, pathlib
+          sources={
+            "steinel":"https://www.steinel.de/out/media/datasheet/67049_Datenblatt%20-%204007841603212%20-%20BEWEGUNGSMELDER%20IS%20180-2%20WS.pdf",
+            "theben-html":"https://www.theben.de/de/theluxa-s180-bk-1010506",
+            "theben-pdf":"https://www.theben.de/produkt/1010201/datenblatt"}
+          def capture(item):
+            key,url=item
+            result={"url":url}
+            try:
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"text/html, application/pdf"}),timeout=10) as r:
+                body=r.read(4000001)
+                result.update(status=r.status,final_url=r.url,content_type=r.headers.get("Content-Type"),length=len(body))
+                if len(body)>4000000:raise ValueError("size limit")
+                pathlib.Path("capture",key+".body").write_bytes(body)
+                result["sha256"]=hashlib.sha256(body).hexdigest()
+            except Exception as e:result["error"]=str(e)
+            return key,result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+            result=dict(pool.map(capture,sources.items()))
+          pathlib.Path("capture/receipt.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PV-source-formats-originals
+          path: capture/
+          retention-days: 1
