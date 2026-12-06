@@ -1,86 +1,149 @@
 {
-  "contract": "KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1",
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "f75096a77d8691c60a6799372b59213474ff7283b7cefc4c8f9a544faea93752",
-  "status": "WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_wordpress_identity": "CURRENT_VERIFIED_BATCH",
-  "item_count": 5,
-  "items": [
-    {
-      "article_id": "article:3d1df265fb63a7770a5bf072",
-      "original_five_fields": {
-        "title": "Wie funktioniert die Bewässerung bei Aeroponik?",
-        "target_keyword": "aeroponik bewässerung",
-        "category": "aeroponik-duesen-pumpe-bewaesserung",
-        "article_type": "FAQ",
-        "plan_slot": "cbc7c8af16728f047d721012b673af4ecba2fedba34cd266f573053d3ee4207c"
-      },
-      "search_intent_from_original_wordpress": "Verstehen, wie die Bewässerung der Wurzeln in einer Aeroponikanlage funktioniert, insbesondere das Zusammenspiel von Sprühversorgung und Bewässerungsintervallen. Der Schwerpunkt ist die Bewässerung selbst, nicht die Auswahl einer Pumpe oder der allgemeine Anlagenaufbau.",
-      "existing_research_order": "kmulti_research_orders/f75096a77d8691c60a6799372b59213474ff7283b7cefc4c8f9a544faea93752.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:4011a60d43e1066192a74eec",
-      "original_five_fields": {
-        "title": "Aero Grow Table L für den eigenen Pflanzenanbau beurteilen",
-        "target_keyword": "aeroponik systems aero grow table l",
-        "category": "aeroponik-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "d4dc2d84bc2b2a5151933dd40da867705d09b2e8e50a4839f9623efa5e0d86e1"
-      },
-      "search_intent_from_original_wordpress": "Die konkret gesuchte Ausführung Aero Grow Table L von Aeroponik Systems hinsichtlich ihrer Eignung für den eigenen Pflanzenanbau beurteilen. Die Modellgröße L bleibt erhalten; keine Produktdaten aus der Suchanfrage ableiten.",
-      "existing_research_order": "kmulti_research_orders/f75096a77d8691c60a6799372b59213474ff7283b7cefc4c8f9a544faea93752.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 413,
+          "length": 18,
+          "replacements": [
+            "Ära-Grog-Modellen",
+            "Ära-Groß-Modellen",
+            "Ära-Grob-Modellen",
+            "Ära-Groove-Modellen",
+            "Ära-Gröl-Modellen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 877,
+          "length": 5,
+          "replacements": [
+            "Sicke",
+            "Zicke",
+            "Sitze",
+            "Dicke",
+            "Eicke",
+            "Silke",
+            "Wicke",
+            "Sinke",
+            "Syke",
+            "Zinke",
+            "Säcke",
+            "Ricke",
+            "Socke",
+            "Kicke",
+            "Nicke",
+            "Picke",
+            "Sacke",
+            "Sickre",
+            "Sieze"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5658,
+          "length": 5,
+          "replacements": [
+            "Sicke",
+            "Zicke",
+            "Sitze",
+            "Dicke",
+            "Eicke",
+            "Silke",
+            "Wicke",
+            "Sinke",
+            "Syke",
+            "Zinke",
+            "Säcke",
+            "Ricke",
+            "Socke",
+            "Kicke",
+            "Nicke",
+            "Picke",
+            "Sacke",
+            "Sickre",
+            "Sieze"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6294,
+          "length": 5,
+          "replacements": [
+            "Sicke",
+            "Zicke",
+            "Sitze",
+            "Dicke",
+            "Eicke",
+            "Silke",
+            "Wicke",
+            "Sinke",
+            "Syke",
+            "Zinke",
+            "Säcke",
+            "Ricke",
+            "Socke",
+            "Kicke",
+            "Nicke",
+            "Picke",
+            "Sacke",
+            "Sickre",
+            "Sieze"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:2fd95bb3395aa4ccc113e0c8",
-      "original_five_fields": {
-        "title": "Was zeichnet Hochdruck-Aeroponik aus?",
-        "target_keyword": "hochdruck aeroponik",
-        "category": "aeroponik-einstieg-system",
-        "article_type": "FAQ",
-        "plan_slot": "8f3aa3ba0184b55c1f12b050d6db4cee66d0b2b11623fa6c9f0b8db6c5bdd33f"
-      },
-      "search_intent_from_original_wordpress": "Verstehen, was Hochdruck-Aeroponik auszeichnet und wie sich ihre Sprühversorgung grundsätzlich von anderen aeroponischen Systemen unterscheidet. Der Schwerpunkt ist die Hochdrucktechnik.",
-      "existing_research_order": "kmulti_research_orders/f75096a77d8691c60a6799372b59213474ff7283b7cefc4c8f9a544faea93752.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:06184bc07674ed822ebe44a5",
-      "original_five_fields": {
-        "title": "Welche Vorteile hat Aeroponik?",
-        "target_keyword": "aeroponik vorteile",
-        "category": "aeroponik-faq",
-        "article_type": "FAQ",
-        "plan_slot": "b037471a979b29071b05f8aca398239892e886690ca0a18386a8fe27166cb0fb"
-      },
-      "search_intent_from_original_wordpress": "Die Vorteile der Aeroponik für den eigenen Pflanzenanbau verstehen. Der Schwerpunkt sind mögliche Vorteile und deren Voraussetzungen, nicht der bereits vorhandene Artikel zu Nachteilen oder ein erneuter Vergleich mit Hydroponik.",
-      "existing_research_order": "kmulti_research_orders/f75096a77d8691c60a6799372b59213474ff7283b7cefc4c8f9a544faea93752.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:144e81e9feb621d0a0c42978",
-      "original_five_fields": {
-        "title": "Kann man stilles Wasser zum Blumengießen nehmen?",
-        "target_keyword": "Kann man stilles Wasser zum Blumengießen nehmen?",
-        "category": "gaertnern-faq",
-        "article_type": "FAQ",
-        "plan_slot": "51e0e08b41cec54a9b60df7d33e5a7d1a12c93e605fa81961c0a0bc83461a239"
-      },
-      "search_intent_from_original_wordpress": "Klären, ob sich stilles Wasser zum Gießen von Blumen eignet. Der Schwerpunkt ist die Eignung dieser Wasserart zum Blumengießen.",
-      "existing_research_order": "kmulti_research_orders/f75096a77d8691c60a6799372b59213474ff7283b7cefc4c8f9a544faea93752.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 0,
+          "length": 19,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2482,
+          "length": 21,
+          "replacements": []
+        },
+        {
+          "rule_id": "KOMMA_VOR_ERLAEUTERUNG",
+          "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+          "offset": 3183,
+          "length": 13,
+          "replacements": [
+            ", insbesondere"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6025,
+          "length": 19,
+          "replacements": []
+        }
+      ]
     }
   ],
-  "source_owner_must_verify_original_facts": true,
-  "writer_must_return_to_existing_inbox": "kmulti_author_drafts/f75096a77d8691c60a6799372b59213474ff7283b7cefc4c8f9a544faea93752.json",
+  "next_submission_same_existing_file": "kmulti_author_drafts/f75096a77d8691c60a6799372b59213474ff7283b7cefc4c8f9a544faea93752.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
-  "writer_allowed_before_source_review": false,
   "publish_allowed": false
 }
