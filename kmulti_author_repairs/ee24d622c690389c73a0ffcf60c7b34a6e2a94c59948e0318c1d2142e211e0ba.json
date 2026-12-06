@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "ee24d622c690389c73a0ffcf60c7b34a6e2a94c59948e0318c1d2142e211e0ba",
   "original_article_ids": [
     "article:951bf29ae98853035f201425",
@@ -11,8 +12,230 @@
     "article:afb8a2817e8ddd3b22cbd8ef",
     "article:fe861b974b4e498fe7de9f82"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:fe861b974b4e498fe7de9f82\",\"findings\":[{\"evidence\":{\"ratio\":0.7692307692307693,\"scored_units\":13},\"rule_id\":\"facts.trace_lexical_support\"},{\"evidence\":{\"first_words\":15,\"target_overlap\":false},\"rule_id\":\"intro.orientation_sentence\"}],\"plan_slot\":\"57cded68585f9d7173e448c483b48e5c204886aaf1e02d9a2f228b12af9128ff\",\"rule_ids\":[\"facts.trace_lexical_support\",\"intro.orientation_sentence\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:951bf29ae98853035f201425",
+      "rule": "KOMMA_ZWISCHEN_HAUPT_UND_NEBENSATZ",
+      "message": "Hier sollte ein Komma eingefügt werden, wenn es sich bei dem hinteren Satzteil um einen Nebensatz handelt.",
+      "excerpt": " Mehrfamilienanlagen und kleinen Komplettpaketen. Siedle Basic bietet Video-Sets mit Versorgung für eine oder zwei Wohn"
+    },
+    {
+      "article_id": "article:066ba9749f62e4d1772ef533",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "vorhandenen Bedingungen erkennen lassen.\n\nBei der Axis Q1798-LE ist eine Funktion für die Darstellung he"
+    },
+    {
+      "article_id": "article:066ba9749f62e4d1772ef533",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Auswahlmerkmal\n\nZiel\n\nHelligkeitswechsel\n\nWDR bei Axis Q1798-LE\n\nHelle und dunkle Bildbereiche\n\nFremde F"
+    },
+    {
+      "article_id": "article:066ba9749f62e4d1772ef533",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ldbereiche\n\nFremde Flächen\n\nPrivatzonenmasken bei Axis\n\nUnnötige Bildbereiche ausblenden\n\nUngeschützter "
+    },
+    {
+      "article_id": "article:066ba9749f62e4d1772ef533",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ngeschützter Montageort\n\nAußeneignung, etwa IP67\n\nWitterungsgeeignete Kamera\n\nGemeinschaftlicher Stellplatz\n\nKeine Haus"
+    },
+    {
+      "article_id": "article:066ba9749f62e4d1772ef533",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Fahrzeug den relevanten Bereich verdecken kann.\n\nAxis beschreibt bei der Q1798-LE die Möglichkeit, Priv"
+    },
+    {
+      "article_id": "article:0fb00aed1bc6ca0aa394eb97",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "acht Wohnungen\n\nGesamtzahl der Teilnehmer klären\n\nVIB 150-0\n\nBild, Gespräch, Türöffner, Licht\n\nGewünsch"
+    },
+    {
+      "article_id": "article:0fb00aed1bc6ca0aa394eb97",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "dem Herstellerprogramm ist die Video-Innenstation VIB 150-0. Siedle nennt dafür Rufen, Sprechen, Sehen,"
+    },
+    {
+      "article_id": "article:0fb00aed1bc6ca0aa394eb97",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "slegen. Die Funktionen einer Innenstation wie der VIB 150-0 geben dir eine Grundlage für die Auswahl.\n\n"
+    },
+    {
+      "article_id": "article:db3638729ab34575c8939442",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "l?\n\nBestandsleitung\n\nGira: Versorgung und Signale zweidrähtig\n\nIst die Leitung geeignet?\n\nZusatzbedienung\n\nSied"
+    },
+    {
+      "article_id": "article:db3638729ab34575c8939442",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "uf ohne Mobiltelefon annehmen möchten. Die Siedle VIB 150-0 unterstützt unter anderem Türöffner- und Li"
+    },
+    {
+      "article_id": "article:db3638729ab34575c8939442",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": " Angebote anhand der gewünschten Gesamtausstattung einschließlich Montage und Einrichtung. Bei der Übergabe solltes"
+    },
+    {
+      "article_id": "article:1fcaeb5b71128c9bbedc1f2f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bei einer BTicino Türsprechanlage mit Kamera solltest du zuerst klä"
+    },
+    {
+      "article_id": "article:1fcaeb5b71128c9bbedc1f2f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ler führt beispielsweise das Set 363916 mit einer Linea 3000 Außenstation für einen oder zwei Rufe. Ob ei"
+    },
+    {
+      "article_id": "article:1fcaeb5b71128c9bbedc1f2f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eferumfang und die Anschlussanforderungen.\n\nWähle BTicino-Geräte als abgestimmte Kombination, nicht nur nach dem A"
+    },
+    {
+      "article_id": "article:1fcaeb5b71128c9bbedc1f2f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n, nicht nur nach dem Aussehen der Außenstation.\n\nBTicino-System nach Nutzungsbedarf auswählen\n\nÜberlege vor der A"
+    },
+    {
+      "article_id": "article:1fcaeb5b71128c9bbedc1f2f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ie viele getrennte Klingelziele du benötigst. Das BTicino-Set 363916 enthält laut Hersteller eine Linea 3000 Au"
+    },
+    {
+      "article_id": "article:1fcaeb5b71128c9bbedc1f2f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "s BTicino-Set 363916 enthält laut Hersteller eine Linea 3000 Außenstation für einen oder zwei Rufe. Die t"
+    },
+    {
+      "article_id": "article:1fcaeb5b71128c9bbedc1f2f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rabildes und eine verständliche Beschriftung. Die Linea 3000 des Sets 363916 ist für einen oder zwei Rufe"
+    },
+    {
+      "article_id": "article:1fcaeb5b71128c9bbedc1f2f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ick\n\nBaustein\n\nBelegte Eigenschaft\n\nAuswahlfolge\n\nLinea 3000\n\nEin oder zwei Rufe\n\nBenötigte Klingelziele "
+    },
+    {
+      "article_id": "article:1fcaeb5b71128c9bbedc1f2f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en.\n\nInnenstation und Bedienfunktionen abstimmen\n\nBTicino nennt für die Innenstation 344884 unter anderem G"
+    },
+    {
+      "article_id": "article:1fcaeb5b71128c9bbedc1f2f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rgesehenen Anschlüsse später erreichbar bleiben.\n\nBTicino beschreibt beim genannten Set die traditionelle Z"
+    },
+    {
+      "article_id": "article:1fcaeb5b71128c9bbedc1f2f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Gesamtausstattung vor Bestellung prüfen\n\nWenn das BTicino-Set 363916 in die engere Auswahl kommt, überprüfe aus"
+    },
+    {
+      "article_id": "article:1fcaeb5b71128c9bbedc1f2f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "he Komponenten verwendet wurden.\n\nFazit\n\nFür eine BTicino Türsprechanlage mit Kamera solltest du zunächst d"
+    },
+    {
+      "article_id": "article:afb8a2817e8ddd3b22cbd8ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e Modell bestimmen. Bei der älteren Smart Outdoor Camera mit Setup-Karte beschreibt der Hersteller einen W"
+    },
+    {
+      "article_id": "article:afb8a2817e8ddd3b22cbd8ef",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "lärt das belegte Verfahren für diese Modellfamilie einschließlich der Vorbereitung und anschließenden Neueinrichtun"
+    },
+    {
+      "article_id": "article:afb8a2817e8ddd3b22cbd8ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ur den für dein eigenes Kameramodell vorgesehenen Rücksetzweg und sichere benötigte Daten vor einem Werksreset."
+    },
+    {
+      "article_id": "article:afb8a2817e8ddd3b22cbd8ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ebene Verfahren gilt für die ältere Smart Outdoor Camera, deren Herstelleranleitung die rote und schwarze "
+    },
+    {
+      "article_id": "article:afb8a2817e8ddd3b22cbd8ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ie passende Herstelleranleitung.\n\nHalte den roten Rücksetzcode vor die Kamera. Sorge dafür, dass ausreichend Umg"
+    },
+    {
+      "article_id": "article:afb8a2817e8ddd3b22cbd8ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "icht herstellen\n\nLesbarkeit des Codes verbessern\n\nRücksetzbestätigung\n\nFlutlicht blinkt zweimal fünfmal\n\nVorgang wurde "
+    },
+    {
+      "article_id": "article:afb8a2817e8ddd3b22cbd8ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ungsausfall und Datenverlust vermeiden\n\nPlane den Rücksetzvorgang für eine Situation, in der du vorübergehend auf d"
+    },
+    {
+      "article_id": "article:afb8a2817e8ddd3b22cbd8ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "elektrischen Installation vornehmen, nur um einen Rücksetzcode zu zeigen.\n\nBerücksichtige auch den Schutz des Ko"
+    },
+    {
+      "article_id": "article:afb8a2817e8ddd3b22cbd8ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "r bei der Rücksetzung\n\nVerwechsle nicht den roten Rücksetzcode mit dem schwarzen Code zur Einrichtung. Der rote "
+    },
+    {
+      "article_id": "article:afb8a2817e8ddd3b22cbd8ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nete Lichtbedingungen her, statt beliebige andere Rücksetzverfahren zu versuchen. Achte darauf, ob das vorgesehene Be"
+    },
+    {
+      "article_id": "article:afb8a2817e8ddd3b22cbd8ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rdnung entscheidend. Für die ältere Smart Outdoor Camera mit Setup-Karte beschreibt der Hersteller den rot"
+    },
+    {
+      "article_id": "article:afb8a2817e8ddd3b22cbd8ef",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e beschreibt der Hersteller den roten QR-Code als Rücksetzweg. Sichere benötigte Daten vorab, weil der Werksres"
+    },
+    {
+      "article_id": "article:fe861b974b4e498fe7de9f82",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ßenmontage\n\nAusgewiesene Außeneignung, etwa IP67\n\nWitterungsgeeignetes Modell auswählen\n\nAkku und Einrichtung\n\nRing: lad"
+    }
+  ],
   "publish_allowed": false
 }
