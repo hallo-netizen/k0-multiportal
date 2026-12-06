@@ -2,148 +2,208 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "f75096a77d8691c60a6799372b59213474ff7283b7cefc4c8f9a544faea93752",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:3d1df265fb63a7770a5bf072",
+    "article:4011a60d43e1066192a74eec",
+    "article:2fd95bb3395aa4ccc113e0c8",
+    "article:06184bc07674ed822ebe44a5",
+    "article:144e81e9feb621d0a0c42978"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:3d1df265fb63a7770a5bf072",
+      "original_five_fields": {
+        "title": "Wie funktioniert die Bewässerung bei Aeroponik?",
+        "target_keyword": "aeroponik bewässerung",
+        "category": "aeroponik-duesen-pumpe-bewaesserung",
+        "article_type": "FAQ",
+        "plan_slot": "cbc7c8af16728f047d721012b673af4ecba2fedba34cd266f573053d3ee4207c"
+      },
+      "current_html_sha256": "1ee0d1d1bc058fa2abb4d9dcc9ce5c64ba325d0cc4414ba2871f33b223bbda11"
+    },
     {
       "article_id": "article:4011a60d43e1066192a74eec",
+      "original_five_fields": {
+        "title": "Aero Grow Table L für den eigenen Pflanzenanbau beurteilen",
+        "target_keyword": "aeroponik systems aero grow table l",
+        "category": "aeroponik-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "d4dc2d84bc2b2a5151933dd40da867705d09b2e8e50a4839f9623efa5e0d86e1"
+      },
+      "current_html_sha256": "8d0d521085d5b505c7877ba1f1107edd766b1146da3f2b696fb8355f10794fd4"
+    },
+    {
+      "article_id": "article:2fd95bb3395aa4ccc113e0c8",
+      "original_five_fields": {
+        "title": "Was zeichnet Hochdruck-Aeroponik aus?",
+        "target_keyword": "hochdruck aeroponik",
+        "category": "aeroponik-einstieg-system",
+        "article_type": "FAQ",
+        "plan_slot": "8f3aa3ba0184b55c1f12b050d6db4cee66d0b2b11623fa6c9f0b8db6c5bdd33f"
+      },
+      "current_html_sha256": "f26f51a0c0c93669b0f0809a26128a57099d255a39c98ed3ce9799cb826e1805"
+    },
+    {
+      "article_id": "article:06184bc07674ed822ebe44a5",
+      "original_five_fields": {
+        "title": "Welche Vorteile hat Aeroponik?",
+        "target_keyword": "aeroponik vorteile",
+        "category": "aeroponik-faq",
+        "article_type": "FAQ",
+        "plan_slot": "b037471a979b29071b05f8aca398239892e886690ca0a18386a8fe27166cb0fb"
+      },
+      "current_html_sha256": "8100add781059bd8de16f9682abf1de87845e13c79ee8f6c99430e9bfe1b0eff"
+    },
+    {
+      "article_id": "article:144e81e9feb621d0a0c42978",
+      "original_five_fields": {
+        "title": "Kann man stilles Wasser zum Blumengießen nehmen?",
+        "target_keyword": "Kann man stilles Wasser zum Blumengießen nehmen?",
+        "category": "gaertnern-faq",
+        "article_type": "FAQ",
+        "plan_slot": "51e0e08b41cec54a9b60df7d33e5a7d1a12c93e605fa81961c0a0bc83461a239"
+      },
+      "current_html_sha256": "2d217d2c0c882655d586a3fca82d1831710ec6d8974af6446ac57d4acaa3e372"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 413,
-          "length": 18,
-          "replacements": [
-            "Ära-Grog-Modellen",
-            "Ära-Groß-Modellen",
-            "Ära-Grob-Modellen",
-            "Ära-Groove-Modellen",
-            "Ära-Gröl-Modellen"
-          ]
+          "article_id": "article:3d1df265fb63a7770a5bf072",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "1ee0d1d1bc058fa2abb4d9dcc9ce5c64ba325d0cc4414ba2871f33b223bbda11"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 877,
-          "length": 5,
-          "replacements": [
-            "Sicke",
-            "Zicke",
-            "Sitze",
-            "Dicke",
-            "Eicke",
-            "Silke",
-            "Wicke",
-            "Sinke",
-            "Syke",
-            "Zinke",
-            "Säcke",
-            "Ricke",
-            "Socke",
-            "Kicke",
-            "Nicke",
-            "Picke",
-            "Sacke",
-            "Sickre",
-            "Sieze"
-          ]
+          "article_id": "article:4011a60d43e1066192a74eec",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8d0d521085d5b505c7877ba1f1107edd766b1146da3f2b696fb8355f10794fd4"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5658,
-          "length": 5,
-          "replacements": [
-            "Sicke",
-            "Zicke",
-            "Sitze",
-            "Dicke",
-            "Eicke",
-            "Silke",
-            "Wicke",
-            "Sinke",
-            "Syke",
-            "Zinke",
-            "Säcke",
-            "Ricke",
-            "Socke",
-            "Kicke",
-            "Nicke",
-            "Picke",
-            "Sacke",
-            "Sickre",
-            "Sieze"
-          ]
+          "article_id": "article:2fd95bb3395aa4ccc113e0c8",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "f26f51a0c0c93669b0f0809a26128a57099d255a39c98ed3ce9799cb826e1805"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6294,
-          "length": 5,
-          "replacements": [
-            "Sicke",
-            "Zicke",
-            "Sitze",
-            "Dicke",
-            "Eicke",
-            "Silke",
-            "Wicke",
-            "Sinke",
-            "Syke",
-            "Zinke",
-            "Säcke",
-            "Ricke",
-            "Socke",
-            "Kicke",
-            "Nicke",
-            "Picke",
-            "Sacke",
-            "Sickre",
-            "Sieze"
-          ]
+          "article_id": "article:144e81e9feb621d0a0c42978",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "2d217d2c0c882655d586a3fca82d1831710ec6d8974af6446ac57d4acaa3e372"
+          }
         }
       ]
     },
     {
-      "article_id": "article:2fd95bb3395aa4ccc113e0c8",
+      "original_rule_owner": "balance_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 0,
-          "length": 19,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2482,
-          "length": 21,
-          "replacements": []
-        },
-        {
-          "rule_id": "KOMMA_VOR_ERLAEUTERUNG",
-          "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
-          "offset": 3183,
-          "length": 13,
-          "replacements": [
-            ", insbesondere"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6025,
-          "length": 19,
-          "replacements": []
+          "article_id": "article:4011a60d43e1066192a74eec",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 903,
+            "min": 750,
+            "max": 900
+          }
         }
       ]
     }
   ],
+  "category_repair_instruction": null,
   "next_submission_same_existing_file": "kmulti_author_drafts/f75096a77d8691c60a6799372b59213474ff7283b7cefc4c8f9a544faea93752.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:3d1df265fb63a7770a5bf072",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "1ee0d1d1bc058fa2abb4d9dcc9ce5c64ba325d0cc4414ba2871f33b223bbda11"
+          }
+        },
+        {
+          "article_id": "article:4011a60d43e1066192a74eec",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8d0d521085d5b505c7877ba1f1107edd766b1146da3f2b696fb8355f10794fd4"
+          }
+        },
+        {
+          "article_id": "article:2fd95bb3395aa4ccc113e0c8",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "f26f51a0c0c93669b0f0809a26128a57099d255a39c98ed3ce9799cb826e1805"
+          }
+        },
+        {
+          "article_id": "article:144e81e9feb621d0a0c42978",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "2d217d2c0c882655d586a3fca82d1831710ec6d8974af6446ac57d4acaa3e372"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:4011a60d43e1066192a74eec",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 903,
+            "min": 750,
+            "max": 900
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
