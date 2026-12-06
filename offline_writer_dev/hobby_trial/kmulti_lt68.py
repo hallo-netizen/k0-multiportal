@@ -18,6 +18,9 @@ ENGINE='LanguageTool 6.8'
 # Exact, independently documented sports term. This is the single LT owner
 # decision, not a later editorial or release re-check.
 OFFICIAL_SPECIALIST_TERMS = {
+    # Exact official brand spelling verified by the original language owner:
+    # SERAMIS manufacturer product page; actual findings in batch 97cd6251.
+    'SERAMIS': 'https://www.seramis.com/produkte/granulate-substrate/pflanzgranulat-zimmerpflanzen/',
     # Exact established horticultural terms, regular German inflections, and SI unit;
     # verified original sources in receipt e082979d; actual LT findings run 47557489651.
     'Aeroponik': 'https://extension.missouri.edu/publications/g6986',
