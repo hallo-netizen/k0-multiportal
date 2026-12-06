@@ -2,1199 +2,482 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "5ebdb7174c2c2ed1c1a50f33c2df86e3628bb2187bd454d6975d149bdc4af99a",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:df947265b141429fac7f4d9e",
+    "article:bf937e7d136aa022770bbcee",
+    "article:c3bbfd6c2384d5d087c5d946",
+    "article:d227b5ca2ffa14639230f5d4",
+    "article:99599542dd82d3ce49f09b87",
+    "article:e21246e426d3966aa9b60b05",
+    "article:ccc3ae694b6d79a5ce7444fc",
+    "article:fbc07eaf26e7306dc31dbfc8",
+    "article:53309baacf21859e77ce4a7f"
+  ],
+  "current_original_wordpress_articles": [
     {
       "article_id": "article:df947265b141429fac7f4d9e",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 13,
-          "length": 17,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 35,
-          "length": 3,
-          "replacements": [
-            "GHz",
-            "GKE",
-            "GLE",
-            "NHL",
-            "CH",
-            "GG",
-            "HD",
-            "MHz",
-            "BGH",
-            "GB",
-            "GT",
-            "HGB",
-            "HP",
-            "RWE",
-            "kHz",
-            "CHF",
-            "EHF",
-            "GPL",
-            "GPS",
-            "GAU"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 100,
-          "length": 8,
-          "replacements": [
-            "Aquädukt",
-            "Aquatil",
-            "Aquatinta",
-            "Aquatile",
-            "Asiatika",
-            "Aquatisch"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 268,
-          "length": 18,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 340,
-          "length": 9,
-          "replacements": [
-            "Zustimmte",
-            "Kultigste",
-            "Zuleimte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 350,
-          "length": 4,
-          "replacements": [
-            "Ära",
-            "Gero",
-            "Aerob",
-            "Nero",
-            "Zero",
-            "Der",
-            "Er",
-            "März",
-            "Aber",
-            "Art",
-            "Werk",
-            "Also",
-            "Her",
-            "Pro",
-            "Wäre",
-            "Berg",
-            "Euro",
-            "Per",
-            "Bern",
-            "Wer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 723,
-          "length": 11,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 940,
-          "length": 11,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1004,
-          "length": 8,
-          "replacements": [
-            "Aquädukt",
-            "Aquatil",
-            "Aquatinta",
-            "Aquatile",
-            "Asiatika",
-            "Aquatisch"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1440,
-          "length": 15,
-          "replacements": [
-            "Neodrehscheiben",
-            "Neotrennscheiben",
-            "Neokreuzscheiben",
-            "Neotretscheiben",
-            "Neoporenscheiben",
-            "Neowarenscheiben",
-            "Neodreischeiben",
-            "Neofreischeiben",
-            "Neoartenscheiben",
-            "Neogrünscheiben",
-            "Neokernscheiben",
-            "Neoarmenscheiben",
-            "Neobärenscheiben",
-            "Neoohrenscheiben",
-            "Neofernscheiben",
-            "Neogenscheiben",
-            "Neoofenscheiben",
-            "Neouranscheiben",
-            "Neovirenscheiben",
-            "Neoehrenscheiben"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1796,
-          "length": 9,
-          "replacements": [
-            "Zustimmte",
-            "Kultigste",
-            "Zuleimte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1806,
-          "length": 4,
-          "replacements": [
-            "Ära",
-            "Gero",
-            "Aerob",
-            "Nero",
-            "Zero",
-            "Der",
-            "Er",
-            "März",
-            "Aber",
-            "Art",
-            "Werk",
-            "Also",
-            "Her",
-            "Pro",
-            "Wäre",
-            "Berg",
-            "Euro",
-            "Per",
-            "Bern",
-            "Wer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1839,
-          "length": 9,
-          "replacements": [
-            "Zustimmte",
-            "Kultigste",
-            "Zuleimte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1849,
-          "length": 4,
-          "replacements": [
-            "Ära",
-            "Gero",
-            "Aerob",
-            "Nero",
-            "Zero",
-            "Der",
-            "Er",
-            "März",
-            "Aber",
-            "Art",
-            "Werk",
-            "Also",
-            "Her",
-            "Pro",
-            "Wäre",
-            "Berg",
-            "Euro",
-            "Per",
-            "Bern",
-            "Wer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2231,
-          "length": 9,
-          "replacements": [
-            "Zustimmte",
-            "Kultigste",
-            "Zuleimte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3034,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3112,
-          "length": 8,
-          "replacements": [
-            "Aquädukt",
-            "Aquatil",
-            "Aquatinta",
-            "Aquatile",
-            "Asiatika",
-            "Aquatisch"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3137,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3191,
-          "length": 14,
-          "replacements": [
-            "hydrologisches",
-            "hydropisches"
-          ]
-        },
-        {
-          "rule_id": "DE_REPEATEDWORDS_AUSSERDEM",
-          "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
-          "offset": 4539,
-          "length": 8,
-          "replacements": [
-            "zudem",
-            "obendrein",
-            "überdies",
-            "zusätzlich",
-            "ebenso"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4785,
-          "length": 8,
-          "replacements": [
-            "Aquädukt",
-            "Aquatil",
-            "Aquatinta",
-            "Aquatile",
-            "Asiatika",
-            "Aquatisch"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5645,
-          "length": 11,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5699,
-          "length": 11,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5757,
-          "length": 9,
-          "replacements": [
-            "Zustimmte",
-            "Kultigste",
-            "Zuleimte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5767,
-          "length": 4,
-          "replacements": [
-            "Ära",
-            "Gero",
-            "Aerob",
-            "Nero",
-            "Zero",
-            "Der",
-            "Er",
-            "März",
-            "Aber",
-            "Art",
-            "Werk",
-            "Also",
-            "Her",
-            "Pro",
-            "Wäre",
-            "Berg",
-            "Euro",
-            "Per",
-            "Bern",
-            "Wer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5816,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5856,
-          "length": 13,
-          "replacements": [
-            "Hydrologische",
-            "Hydropische"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6064,
-          "length": 3,
-          "replacements": [
-            "GHz",
-            "GKE",
-            "GLE",
-            "NHL",
-            "CH",
-            "GG",
-            "HD",
-            "MHz",
-            "BGH",
-            "GB",
-            "GT",
-            "HGB",
-            "HP",
-            "RWE",
-            "kHz",
-            "CHF",
-            "EHF",
-            "GPL",
-            "GPS",
-            "GAU"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6130,
-          "length": 8,
-          "replacements": [
-            "Aquädukt",
-            "Aquatil",
-            "Aquatinta",
-            "Asiatika",
-            "Aquatile",
-            "Aquatisch"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6255,
-          "length": 19,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6320,
-          "length": 9,
-          "replacements": [
-            "Zustimmte",
-            "Kultigste",
-            "Zuleimte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6330,
-          "length": 4,
-          "replacements": [
-            "Ära",
-            "Gero",
-            "Aerob",
-            "Nero",
-            "Zero",
-            "Der",
-            "Er",
-            "März",
-            "Aber",
-            "Art",
-            "Werk",
-            "Also",
-            "Her",
-            "Pro",
-            "Wäre",
-            "Berg",
-            "Euro",
-            "Per",
-            "Bern",
-            "Wer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6393,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6420,
-          "length": 14,
-          "replacements": [
-            "hydrologisches",
-            "hydropisches"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Aeroponiksysteme von GHE für den eigenen Anbau beurteilen",
+        "target_keyword": "ghe aeroponik",
+        "category": "aeroponik-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "aa30bcfb25618695e3f0aa56f922d74599589da0189122125afda0550bb942c7"
+      },
+      "current_html_sha256": "7ede5157ed1320d6fdd18a9bd9b24dd4a445f7570140998441f8dad80a86491f"
+    },
+    {
+      "article_id": "article:bf937e7d136aa022770bbcee",
+      "original_five_fields": {
+        "title": "Erfahrungen mit Aeroponik Systems als Entscheidungshilfe",
+        "target_keyword": "aeroponik systems erfahrungen",
+        "category": "aeroponik-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "7c628dec55f894b94100d4a36bf7f06ab8708b956434d1501416d7435b5c4b15"
+      },
+      "current_html_sha256": "1f2af0742fe1e1b0c9a35a03890de927eb95178697d704187dfd5ba311a54e32"
     },
     {
       "article_id": "article:c3bbfd6c2384d5d087c5d946",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 604,
-          "length": 13,
-          "replacements": [
-            "Hortikultur",
-            "Hortikulturen"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Welchen Ertrag kannst du mit Aeroponik erzielen?",
+        "target_keyword": "aeroponik ertrag",
+        "category": "aeroponik-pflanzen-betrieb",
+        "article_type": "FAQ",
+        "plan_slot": "8a659bad0dc1eadce212ec2807837c9bd37fb14c0df85a3ef7b0f81098638b3b"
+      },
+      "current_html_sha256": "26e8814898385e0db48a8f2764f540bbbd8099f462c0aa6a34e7e27aed31cf9c"
     },
     {
       "article_id": "article:d227b5ca2ffa14639230f5d4",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 28,
-          "length": 16,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 216,
-          "length": 8,
-          "replacements": [
-            "Aquädukt",
-            "Aquatil",
-            "Aquatinta",
-            "Aquatile",
-            "Asiatika",
-            "Aquatisch"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 233,
-          "length": 11,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 305,
-          "length": 9,
-          "replacements": [
-            "Zustimmte",
-            "Kultigste",
-            "Zuleimte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 315,
-          "length": 4,
-          "replacements": [
-            "Ära",
-            "Gero",
-            "Aerob",
-            "Nero",
-            "Zero",
-            "Der",
-            "Er",
-            "März",
-            "Aber",
-            "Art",
-            "Werk",
-            "Also",
-            "Her",
-            "Pro",
-            "Wäre",
-            "Berg",
-            "Euro",
-            "Per",
-            "Bern",
-            "Wer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 597,
-          "length": 8,
-          "replacements": [
-            "Aquädukt",
-            "Aquatil",
-            "Aquatinta",
-            "Aquatile",
-            "Asiatika",
-            "Aquatisch"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 620,
-          "length": 11,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 952,
-          "length": 11,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1312,
-          "length": 9,
-          "replacements": [
-            "Zustimmte",
-            "Kultigste",
-            "Zuleimte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1322,
-          "length": 4,
-          "replacements": [
-            "Ära",
-            "Gero",
-            "Aerob",
-            "Nero",
-            "Zero",
-            "Der",
-            "Er",
-            "März",
-            "Aber",
-            "Art",
-            "Werk",
-            "Also",
-            "Her",
-            "Pro",
-            "Wäre",
-            "Berg",
-            "Euro",
-            "Per",
-            "Bern",
-            "Wer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1437,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1460,
-          "length": 8,
-          "replacements": [
-            "Aquädukt",
-            "Aquatil",
-            "Aquatinta",
-            "Aquatile",
-            "Asiatika",
-            "Aquatisch"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3796,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "DE_REPEATEDWORDS_AUSSERDEM",
-          "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
-          "offset": 4871,
-          "length": 8,
-          "replacements": [
-            "zudem",
-            "obendrein",
-            "überdies",
-            "zusätzlich",
-            "ebenso"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5691,
-          "length": 11,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5738,
-          "length": 11,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5799,
-          "length": 9,
-          "replacements": [
-            "Zustimmte",
-            "Kultigste",
-            "Zuleimte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5809,
-          "length": 4,
-          "replacements": [
-            "Ära",
-            "Gero",
-            "Aerob",
-            "Nero",
-            "Zero",
-            "Der",
-            "Er",
-            "März",
-            "Aber",
-            "Art",
-            "Werk",
-            "Also",
-            "Her",
-            "Pro",
-            "Wäre",
-            "Berg",
-            "Euro",
-            "Per",
-            "Bern",
-            "Wer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5853,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6047,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6072,
-          "length": 14,
-          "replacements": [
-            "hydrologischer",
-            "hydropischer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6143,
-          "length": 16,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6325,
-          "length": 9,
-          "replacements": [
-            "Zustimmte",
-            "Kultigste",
-            "Zuleimte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6335,
-          "length": 4,
-          "replacements": [
-            "Ära",
-            "Gero",
-            "Aerob",
-            "Nero",
-            "Zero",
-            "Der",
-            "Er",
-            "März",
-            "Aber",
-            "Art",
-            "Werk",
-            "Also",
-            "Her",
-            "Pro",
-            "Wäre",
-            "Berg",
-            "Euro",
-            "Per",
-            "Bern",
-            "Wer"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Was ein Aeroponiksystem bei der Anschaffung kostet",
+        "target_keyword": "aeroponik sistem fiyatları",
+        "category": "aeroponik-ausruestung-kosten",
+        "article_type": "Beratung",
+        "plan_slot": "af006dbc4f9b4bf60ce259db4797e36fe1c315957c4e913e51b588703826c194"
+      },
+      "current_html_sha256": "d0ecd6ec4fbf3d087949f89f8b829916bdb8071fb1639256185f5e46afc38b61"
     },
     {
       "article_id": "article:99599542dd82d3ce49f09b87",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 286,
-          "length": 4,
-          "replacements": [
-            "vier",
-            "fest",
-            "fiel",
-            "frei",
-            "viel",
-            "See",
-            "Meer",
-            "Heer",
-            "Seen",
-            "Sees",
-            "fein",
-            "leer",
-            "fehl",
-            "fern",
-            "Tee",
-            "fett",
-            "Lees",
-            "Feen",
-            "Jeep",
-            "Rees"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1895,
-          "length": 12,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2308,
-          "length": 4,
-          "replacements": [
-            "vier",
-            "fest",
-            "fiel",
-            "frei",
-            "viel",
-            "See",
-            "Meer",
-            "Heer",
-            "Seen",
-            "Sees",
-            "fein",
-            "leer",
-            "fehl",
-            "fern",
-            "Tee",
-            "fett",
-            "Lees",
-            "Feen",
-            "Jeep",
-            "Rees"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Wie oft muss man bei Hydrokultur das Wasser wechseln?",
+        "target_keyword": "Wie oft muss man Wasser bei Hydrokultur wechseln?",
+        "category": "hydrokultur-wasser-naehrloesung",
+        "article_type": "FAQ",
+        "plan_slot": "b9b2475ef2b320ce5e3a7af781ab05f051062622216b8eb9f2fe0b87cc7de6d4"
+      },
+      "current_html_sha256": "8c8fc48058cda817580b019c8d19c76044cc5919a1ccdd03f0063e953e2518a2"
     },
     {
       "article_id": "article:e21246e426d3966aa9b60b05",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 189,
-          "length": 13,
-          "replacements": [
-            "Neopren ringen",
-            "Neoperlenringen",
-            "Neopurinringen",
-            "Neoporenringen",
-            "Neowarenringen",
-            "Neodreiringen",
-            "Neofreiringen",
-            "Neoartenringen",
-            "Neogrünringen",
-            "Neokernringen",
-            "Neoarmenringen",
-            "Neobärenringen",
-            "Neoohrenringen",
-            "Neofernringen",
-            "Neogenringen",
-            "Neoofenringen",
-            "Neouranringen",
-            "Neovirenringen",
-            "Neoehrenringen",
-            "Neoarsenringen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 251,
-          "length": 9,
-          "replacements": [
-            "Zustimmte",
-            "Kultigste",
-            "Zuleimte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 261,
-          "length": 4,
-          "replacements": [
-            "Ära",
-            "Gero",
-            "Aerob",
-            "Nero",
-            "Zero",
-            "Der",
-            "Er",
-            "März",
-            "Aber",
-            "Art",
-            "Werk",
-            "Also",
-            "Her",
-            "Pro",
-            "Wäre",
-            "Berg",
-            "Euro",
-            "Per",
-            "Bern",
-            "Wer"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 914,
-          "length": 14,
-          "replacements": [
-            "Neotrennscheibe",
-            "Neodrehscheibe",
-            "Neokreuzscheibe",
-            "Neotretscheibe",
-            "Neoporenscheibe",
-            "Neowarenscheibe",
-            "Neodreischeibe",
-            "Neofreischeibe",
-            "Neoartenscheibe",
-            "Neogrünscheibe",
-            "Neokernscheibe",
-            "Neoarmenscheibe",
-            "Neobärenscheibe",
-            "Neoohrenscheibe",
-            "Neofernscheibe",
-            "Neogenscheibe",
-            "Neoofenscheibe",
-            "Neouranscheibe",
-            "Neovirenscheibe",
-            "Neoehrenscheibe"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 988,
-          "length": 11,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1064,
-          "length": 15,
-          "replacements": [
-            "Neodrehscheiben",
-            "Neotrennscheiben",
-            "Neokreuzscheiben",
-            "Neotretscheiben",
-            "Neoporenscheiben",
-            "Neowarenscheiben",
-            "Neodreischeiben",
-            "Neofreischeiben",
-            "Neoartenscheiben",
-            "Neogrünscheiben",
-            "Neokernscheiben",
-            "Neoarmenscheiben",
-            "Neobärenscheiben",
-            "Neoohrenscheiben",
-            "Neofernscheiben",
-            "Neogenscheiben",
-            "Neoofenscheiben",
-            "Neouranscheiben",
-            "Neovirenscheiben",
-            "Neoehrenscheiben"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3166,
-          "length": 21,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5413,
-          "length": 14,
-          "replacements": [
-            "Neotrennscheibe",
-            "Neodrehscheibe",
-            "Neokreuzscheibe",
-            "Neotretscheibe",
-            "Neoporenscheibe",
-            "Neowarenscheibe",
-            "Neodreischeibe",
-            "Neofreischeibe",
-            "Neoartenscheibe",
-            "Neogrünscheibe",
-            "Neokernscheibe",
-            "Neoarmenscheibe",
-            "Neobärenscheibe",
-            "Neoohrenscheibe",
-            "Neofernscheibe",
-            "Neogenscheibe",
-            "Neoofenscheibe",
-            "Neouranscheibe",
-            "Neovirenscheibe",
-            "Neoehrenscheibe"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5868,
-          "length": 15,
-          "replacements": [
-            "Neodrehscheiben",
-            "Neotrennscheiben",
-            "Neokreuzscheiben",
-            "Neotretscheiben",
-            "Neoporenscheiben",
-            "Neowarenscheiben",
-            "Neodreischeiben",
-            "Neofreischeiben",
-            "Neoartenscheiben",
-            "Neogrünscheiben",
-            "Neokernscheiben",
-            "Neoarmenscheiben",
-            "Neobärenscheiben",
-            "Neoohrenscheiben",
-            "Neofernscheiben",
-            "Neogenscheiben",
-            "Neoofenscheiben",
-            "Neouranscheiben",
-            "Neovirenscheiben",
-            "Neoehrenscheiben"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Welche Pflanztöpfe sich für Aeroponik eignen",
+        "target_keyword": "aeroponik töpfe",
+        "category": "aeroponik-ausruestung-kosten",
+        "article_type": "Beratung",
+        "plan_slot": "1d1f81e1d2c047f46d509d514e61f284646f9126916e1fbcaf967661538e5c16"
+      },
+      "current_html_sha256": "c97e4fddbf91ea90ab83aafc2b313c91dc69b8ff9cba0bca40489c5b0aae59e3"
     },
     {
       "article_id": "article:ccc3ae694b6d79a5ce7444fc",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1973,
-          "length": 4,
-          "replacements": [
-            "vier",
-            "fest",
-            "fiel",
-            "frei",
-            "viel",
-            "See",
-            "Meer",
-            "Heer",
-            "Seen",
-            "Sees",
-            "fein",
-            "leer",
-            "fehl",
-            "fern",
-            "Tee",
-            "fett",
-            "Lees",
-            "Feen",
-            "Jeep",
-            "Rees"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Pflanzen in Hydrokultur richtig gießen",
+        "target_keyword": "Wie giesst man Pflanzen in Hydrokultur richtig?",
+        "category": "hydrokultur-wasser-naehrloesung",
+        "article_type": "Pflege",
+        "plan_slot": "6c19756b5c6cafe524000e62bfedbae579452f3f57b22758f14bc279b6fd5b9d"
+      },
+      "current_html_sha256": "1dc85080cb544a487e5cac1e24034667cacb1d364ca9052d36ecea6940ec5d11"
     },
     {
       "article_id": "article:fbc07eaf26e7306dc31dbfc8",
+      "original_five_fields": {
+        "title": "Woran du ein vollständiges Aeroponik Komplettset erkennst",
+        "target_keyword": "aeroponik komplettset",
+        "category": "aeroponik-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "1e2a7584410d73bb0bc63fe36d01f981dc22ad4b2f5966ed782b5a32195e0b02"
+      },
+      "current_html_sha256": "b5d2f57d0481008cadebc5bb4e00a60e6cfa588a609377d5407ddcc9c6271cce"
+    },
+    {
+      "article_id": "article:53309baacf21859e77ce4a7f",
+      "original_five_fields": {
+        "title": "Hydroponik und Aeroponik im Vergleich",
+        "target_keyword": "hidroponik aeroponik",
+        "category": "aeroponik-vergleich",
+        "article_type": "Vergleich",
+        "plan_slot": "d7fb32f59b86e36e3e8bea4e504a8a4a092fe47593d7d8dc8552ea3e28c596f5"
+      },
+      "current_html_sha256": "763f8a83a89d5b9c615547351b63afd033cdb858a47f71a03f815ca03effea0f"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4,
-          "length": 21,
-          "replacements": []
+          "article_id": "article:df947265b141429fac7f4d9e",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "7ede5157ed1320d6fdd18a9bd9b24dd4a445f7570140998441f8dad80a86491f"
+          }
         },
         {
-          "rule_id": "DE_AGREEMENT",
-          "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
-          "offset": 2213,
-          "length": 39,
-          "replacements": [
-            "sämtliche notwendige Bewässerungsteile",
-            "sämtlicher notwendigen Bewässerungsteile"
-          ]
+          "article_id": "article:c3bbfd6c2384d5d087c5d946",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "26e8814898385e0db48a8f2764f540bbbd8099f462c0aa6a34e7e27aed31cf9c"
+          }
         },
         {
-          "rule_id": "WENN_DOCH_KOMMA",
-          "message": "Hier scheint ein Komma zu fehlen.",
-          "offset": 5673,
-          "length": 5,
-          "replacements": [
-            "nicht,"
-          ]
+          "article_id": "article:d227b5ca2ffa14639230f5d4",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "d0ecd6ec4fbf3d087949f89f8b829916bdb8071fb1639256185f5e46afc38b61"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6260,
-          "length": 21,
-          "replacements": []
+          "article_id": "article:d227b5ca2ffa14639230f5d4",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 23,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:99599542dd82d3ce49f09b87",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8c8fc48058cda817580b019c8d19c76044cc5919a1ccdd03f0063e953e2518a2"
+          }
+        },
+        {
+          "article_id": "article:e21246e426d3966aa9b60b05",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "c97e4fddbf91ea90ab83aafc2b313c91dc69b8ff9cba0bca40489c5b0aae59e3"
+          }
+        },
+        {
+          "article_id": "article:ccc3ae694b6d79a5ce7444fc",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "1dc85080cb544a487e5cac1e24034667cacb1d364ca9052d36ecea6940ec5d11"
+          }
+        },
+        {
+          "article_id": "article:fbc07eaf26e7306dc31dbfc8",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "b5d2f57d0481008cadebc5bb4e00a60e6cfa588a609377d5407ddcc9c6271cce"
+          }
+        },
+        {
+          "article_id": "article:53309baacf21859e77ce4a7f",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "763f8a83a89d5b9c615547351b63afd033cdb858a47f71a03f815ca03effea0f"
+          }
         }
       ]
     },
     {
-      "article_id": "article:53309baacf21859e77ce4a7f",
+      "original_rule_owner": "balance_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 809,
-          "length": 8,
-          "replacements": [
-            "Aquädukt",
-            "Aquatil",
-            "Aquatinta",
-            "Aquatile",
-            "Asiatika",
-            "Aquatisch"
-          ]
+          "article_id": "article:bf937e7d136aa022770bbcee",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0983,
+            "original_type_minimum": 0.1
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 834,
-          "length": 17,
-          "replacements": []
+          "article_id": "article:bf937e7d136aa022770bbcee",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 926,
+            "min": 750,
+            "max": 900
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3303,
-          "length": 13,
-          "replacements": [
-            "Hortikultur",
-            "Hortikulturen"
-          ]
+          "article_id": "article:e21246e426d3966aa9b60b05",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.092,
+            "original_type_minimum": 0.1
+          }
         },
         {
-          "rule_id": "XXX_TECHNISCH",
-          "message": "\"bauarttechnische\" scheint hier als Adjektiv verwendet zu werden. Es wird dann zusammengeschrieben.",
-          "offset": 5639,
-          "length": 17,
-          "replacements": [
-            "bauarttechnische"
-          ]
+          "article_id": "article:ccc3ae694b6d79a5ce7444fc",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 907,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:fbc07eaf26e7306dc31dbfc8",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 904,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:53309baacf21859e77ce4a7f",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              184,
+              146,
+              147,
+              223
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:53309baacf21859e77ce4a7f",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              184,
+              146,
+              147,
+              223
+            ],
+            "min": 100,
+            "max": 220
+          }
         }
       ]
     }
   ],
+  "category_repair_instruction": null,
   "next_submission_same_existing_file": "kmulti_author_drafts/5ebdb7174c2c2ed1c1a50f33c2df86e3628bb2187bd454d6975d149bdc4af99a.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:df947265b141429fac7f4d9e",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "7ede5157ed1320d6fdd18a9bd9b24dd4a445f7570140998441f8dad80a86491f"
+          }
+        },
+        {
+          "article_id": "article:c3bbfd6c2384d5d087c5d946",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "26e8814898385e0db48a8f2764f540bbbd8099f462c0aa6a34e7e27aed31cf9c"
+          }
+        },
+        {
+          "article_id": "article:d227b5ca2ffa14639230f5d4",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "d0ecd6ec4fbf3d087949f89f8b829916bdb8071fb1639256185f5e46afc38b61"
+          }
+        },
+        {
+          "article_id": "article:d227b5ca2ffa14639230f5d4",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 23,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:99599542dd82d3ce49f09b87",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8c8fc48058cda817580b019c8d19c76044cc5919a1ccdd03f0063e953e2518a2"
+          }
+        },
+        {
+          "article_id": "article:e21246e426d3966aa9b60b05",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "c97e4fddbf91ea90ab83aafc2b313c91dc69b8ff9cba0bca40489c5b0aae59e3"
+          }
+        },
+        {
+          "article_id": "article:ccc3ae694b6d79a5ce7444fc",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "1dc85080cb544a487e5cac1e24034667cacb1d364ca9052d36ecea6940ec5d11"
+          }
+        },
+        {
+          "article_id": "article:fbc07eaf26e7306dc31dbfc8",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "b5d2f57d0481008cadebc5bb4e00a60e6cfa588a609377d5407ddcc9c6271cce"
+          }
+        },
+        {
+          "article_id": "article:53309baacf21859e77ce4a7f",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "763f8a83a89d5b9c615547351b63afd033cdb858a47f71a03f815ca03effea0f"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:bf937e7d136aa022770bbcee",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0983,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:bf937e7d136aa022770bbcee",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 926,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:e21246e426d3966aa9b60b05",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.092,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:ccc3ae694b6d79a5ce7444fc",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 907,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:fbc07eaf26e7306dc31dbfc8",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 904,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:53309baacf21859e77ce4a7f",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              184,
+              146,
+              147,
+              223
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:53309baacf21859e77ce4a7f",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              184,
+              146,
+              147,
+              223
+            ],
+            "min": 100,
+            "max": 220
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }

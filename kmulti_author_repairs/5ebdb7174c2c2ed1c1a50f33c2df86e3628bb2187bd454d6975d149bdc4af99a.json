@@ -2,13 +2,303 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "5ebdb7174c2c2ed1c1a50f33c2df86e3628bb2187bd454d6975d149bdc4af99a",
-  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
-  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
-  "reason": "REVISED_AUTHOR_HTML_REQUIRES_ORIGINAL_SOURCE_OWNER_REBIND",
-  "actual_qa_owner_failure_groups": [],
-  "next_submission_same_existing_file": "kmulti_source_semantic_reviews/5ebdb7174c2c2ed1c1a50f33c2df86e3628bb2187bd454d6975d149bdc4af99a.json",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "original_article_ids": [
+    "article:df947265b141429fac7f4d9e",
+    "article:bf937e7d136aa022770bbcee",
+    "article:c3bbfd6c2384d5d087c5d946",
+    "article:d227b5ca2ffa14639230f5d4",
+    "article:99599542dd82d3ce49f09b87",
+    "article:e21246e426d3966aa9b60b05",
+    "article:ccc3ae694b6d79a5ce7444fc",
+    "article:fbc07eaf26e7306dc31dbfc8",
+    "article:53309baacf21859e77ce4a7f"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:df947265b141429fac7f4d9e",
+      "original_five_fields": {
+        "title": "Aeroponiksysteme von GHE für den eigenen Anbau beurteilen",
+        "target_keyword": "ghe aeroponik",
+        "category": "aeroponik-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "aa30bcfb25618695e3f0aa56f922d74599589da0189122125afda0550bb942c7"
+      },
+      "current_html_sha256": "7ede5157ed1320d6fdd18a9bd9b24dd4a445f7570140998441f8dad80a86491f"
+    },
+    {
+      "article_id": "article:bf937e7d136aa022770bbcee",
+      "original_five_fields": {
+        "title": "Erfahrungen mit Aeroponik Systems als Entscheidungshilfe",
+        "target_keyword": "aeroponik systems erfahrungen",
+        "category": "aeroponik-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "7c628dec55f894b94100d4a36bf7f06ab8708b956434d1501416d7435b5c4b15"
+      },
+      "current_html_sha256": "1f2af0742fe1e1b0c9a35a03890de927eb95178697d704187dfd5ba311a54e32"
+    },
+    {
+      "article_id": "article:c3bbfd6c2384d5d087c5d946",
+      "original_five_fields": {
+        "title": "Welchen Ertrag kannst du mit Aeroponik erzielen?",
+        "target_keyword": "aeroponik ertrag",
+        "category": "aeroponik-pflanzen-betrieb",
+        "article_type": "FAQ",
+        "plan_slot": "8a659bad0dc1eadce212ec2807837c9bd37fb14c0df85a3ef7b0f81098638b3b"
+      },
+      "current_html_sha256": "26e8814898385e0db48a8f2764f540bbbd8099f462c0aa6a34e7e27aed31cf9c"
+    },
+    {
+      "article_id": "article:d227b5ca2ffa14639230f5d4",
+      "original_five_fields": {
+        "title": "Was ein Aeroponiksystem bei der Anschaffung kostet",
+        "target_keyword": "aeroponik sistem fiyatları",
+        "category": "aeroponik-ausruestung-kosten",
+        "article_type": "Beratung",
+        "plan_slot": "af006dbc4f9b4bf60ce259db4797e36fe1c315957c4e913e51b588703826c194"
+      },
+      "current_html_sha256": "d0ecd6ec4fbf3d087949f89f8b829916bdb8071fb1639256185f5e46afc38b61"
+    },
+    {
+      "article_id": "article:99599542dd82d3ce49f09b87",
+      "original_five_fields": {
+        "title": "Wie oft muss man bei Hydrokultur das Wasser wechseln?",
+        "target_keyword": "Wie oft muss man Wasser bei Hydrokultur wechseln?",
+        "category": "hydrokultur-wasser-naehrloesung",
+        "article_type": "FAQ",
+        "plan_slot": "b9b2475ef2b320ce5e3a7af781ab05f051062622216b8eb9f2fe0b87cc7de6d4"
+      },
+      "current_html_sha256": "8c8fc48058cda817580b019c8d19c76044cc5919a1ccdd03f0063e953e2518a2"
+    },
+    {
+      "article_id": "article:e21246e426d3966aa9b60b05",
+      "original_five_fields": {
+        "title": "Welche Pflanztöpfe sich für Aeroponik eignen",
+        "target_keyword": "aeroponik töpfe",
+        "category": "aeroponik-ausruestung-kosten",
+        "article_type": "Beratung",
+        "plan_slot": "1d1f81e1d2c047f46d509d514e61f284646f9126916e1fbcaf967661538e5c16"
+      },
+      "current_html_sha256": "c97e4fddbf91ea90ab83aafc2b313c91dc69b8ff9cba0bca40489c5b0aae59e3"
+    },
+    {
+      "article_id": "article:ccc3ae694b6d79a5ce7444fc",
+      "original_five_fields": {
+        "title": "Pflanzen in Hydrokultur richtig gießen",
+        "target_keyword": "Wie giesst man Pflanzen in Hydrokultur richtig?",
+        "category": "hydrokultur-wasser-naehrloesung",
+        "article_type": "Pflege",
+        "plan_slot": "6c19756b5c6cafe524000e62bfedbae579452f3f57b22758f14bc279b6fd5b9d"
+      },
+      "current_html_sha256": "1dc85080cb544a487e5cac1e24034667cacb1d364ca9052d36ecea6940ec5d11"
+    },
+    {
+      "article_id": "article:fbc07eaf26e7306dc31dbfc8",
+      "original_five_fields": {
+        "title": "Woran du ein vollständiges Aeroponik Komplettset erkennst",
+        "target_keyword": "aeroponik komplettset",
+        "category": "aeroponik-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "1e2a7584410d73bb0bc63fe36d01f981dc22ad4b2f5966ed782b5a32195e0b02"
+      },
+      "current_html_sha256": "b5d2f57d0481008cadebc5bb4e00a60e6cfa588a609377d5407ddcc9c6271cce"
+    },
+    {
+      "article_id": "article:53309baacf21859e77ce4a7f",
+      "original_five_fields": {
+        "title": "Hydroponik und Aeroponik im Vergleich",
+        "target_keyword": "hidroponik aeroponik",
+        "category": "aeroponik-vergleich",
+        "article_type": "Vergleich",
+        "plan_slot": "d7fb32f59b86e36e3e8bea4e504a8a4a092fe47593d7d8dc8552ea3e28c596f5"
+      },
+      "current_html_sha256": "763f8a83a89d5b9c615547351b63afd033cdb858a47f71a03f815ca03effea0f"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:df947265b141429fac7f4d9e",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "7ede5157ed1320d6fdd18a9bd9b24dd4a445f7570140998441f8dad80a86491f"
+          }
+        },
+        {
+          "article_id": "article:c3bbfd6c2384d5d087c5d946",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "26e8814898385e0db48a8f2764f540bbbd8099f462c0aa6a34e7e27aed31cf9c"
+          }
+        },
+        {
+          "article_id": "article:d227b5ca2ffa14639230f5d4",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "d0ecd6ec4fbf3d087949f89f8b829916bdb8071fb1639256185f5e46afc38b61"
+          }
+        },
+        {
+          "article_id": "article:d227b5ca2ffa14639230f5d4",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 23,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:99599542dd82d3ce49f09b87",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8c8fc48058cda817580b019c8d19c76044cc5919a1ccdd03f0063e953e2518a2"
+          }
+        },
+        {
+          "article_id": "article:e21246e426d3966aa9b60b05",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "c97e4fddbf91ea90ab83aafc2b313c91dc69b8ff9cba0bca40489c5b0aae59e3"
+          }
+        },
+        {
+          "article_id": "article:ccc3ae694b6d79a5ce7444fc",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "1dc85080cb544a487e5cac1e24034667cacb1d364ca9052d36ecea6940ec5d11"
+          }
+        },
+        {
+          "article_id": "article:fbc07eaf26e7306dc31dbfc8",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "b5d2f57d0481008cadebc5bb4e00a60e6cfa588a609377d5407ddcc9c6271cce"
+          }
+        },
+        {
+          "article_id": "article:53309baacf21859e77ce4a7f",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "763f8a83a89d5b9c615547351b63afd033cdb858a47f71a03f815ca03effea0f"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:bf937e7d136aa022770bbcee",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0983,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:bf937e7d136aa022770bbcee",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 926,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:e21246e426d3966aa9b60b05",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.092,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:ccc3ae694b6d79a5ce7444fc",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 907,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:fbc07eaf26e7306dc31dbfc8",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 904,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:53309baacf21859e77ce4a7f",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              184,
+              146,
+              147,
+              223
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:53309baacf21859e77ce4a7f",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              184,
+              146,
+              147,
+              223
+            ],
+            "min": 100,
+            "max": 220
+          }
+        }
+      ]
+    }
+  ],
+  "category_repair_instruction": null,
+  "next_submission_same_existing_file": "kmulti_author_drafts/5ebdb7174c2c2ed1c1a50f33c2df86e3628bb2187bd454d6975d149bdc4af99a.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
   "publish_allowed": false
 }
