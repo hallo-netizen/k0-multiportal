@@ -128,6 +128,15 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
 # Exact spelling of names in verified original Hab source references.
 # Keep the normal spelling rule active for all unrelated words and sources.
 HAB_SOURCE_PRODUCT_SPELLINGS = {
+    # Actual spelling findings of original LT68 run 47647907392, exact names/compounds from this batch's captured first-party sources.
+    'https://www.siedle.de/de-de/home/produkte/tuersprechanlagen/video-tuersprechanlagen-mit-kamera/': frozenset({'Vario', 'Vario-Anlage'}),
+    'https://help.axis.com/de-de/axis-a8207-ve': frozenset({'Axis', 'Axis-Lösung'}),
+    'https://reolink.com/de/product/reolink-video-doorbell-wifi/': frozenset({'Reolink', 'Doorbell', 'WiFi', 'PoE', 'PoE-Variante', 'Reolink-Modell'}),
+    'https://reolink.com/de/product/reolink-go-plus/?faq-key=2-1': frozenset({'Reolink'}),
+    'https://support.blinkforhome.com/de_DE/how-to-delete-a-camera': frozenset({'Blink'}),
+    'https://ring.com/de/de/support/products/doorbells/peephole-cam?page=1': frozenset({'Peephole'}),
+    'https://help.axis.com/de-de/axis-p1447-le': frozenset({'Axis', 'Axis-Kamera', 'Axis-Kameras', 'Axis-Modells'}),
+    'https://ring.com/de/de/support/products/doorbells/battery-doorbell?hasLangChanged=true&page=1': frozenset({'Battery', 'Doorbell'}),
     # Exact first-party names and their regular German compounds, confirmed by original source receipt 733 and LT owner findings 736.
     'https://www.indexa.de/w2/re_funk-tuersprechanlagen_DECT_funk-video-tuersprechanlagen.htm': frozenset({'Indexa'}),
     'https://www.tp-link.com/de/smart-home/smart-sensor/tapo-t300/': frozenset({'Tapo', 'Tapo-Modells', 'Tapo-Sensor'}),
