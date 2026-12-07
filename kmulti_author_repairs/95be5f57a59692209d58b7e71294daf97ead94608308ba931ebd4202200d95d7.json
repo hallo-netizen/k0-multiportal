@@ -1,0 +1,15 @@
+{
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
+  "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "source_batch_sha256": "95be5f57a59692209d58b7e71294daf97ead94608308ba931ebd4202200d95d7",
+  "original_article_ids": [
+    "article:d92d12e47c0faca024bcc2b8",
+    "article:0ddd1c9dc269e756572cd23c",
+    "article:5543d7492d677379753035a0",
+    "article:babfdb3a515557ac6ddd1c08"
+  ],
+  "owner": "KMULTI_HAB_AUTHOR",
+  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:d92d12e47c0faca024bcc2b8\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"so entscheidest du anhand konkreter kriterien\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"44a4cdcb817ead9ad6e398194e98291887c5a2118f752ad19322e8031759935a\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]},{\"article_id\":\"article:babfdb3a515557ac6ddd1c08\",\"findings\":[{\"evidence\":{\"max\":900,\"min\":750,\"total\":911},\"rule_id\":\"words.hard_total_range\"},{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"ezviz\",\"kamera\",\"zurücksetzen\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"4364db37e90f482d6d5da0f6ee108d161dc81682f855b8574adb8ab6f9e3c69e\",\"rule_ids\":[\"words.hard_total_range\",\"heading.intent_binding\"]}]",
+  "attempt": 1,
+  "publish_allowed": false
+}
