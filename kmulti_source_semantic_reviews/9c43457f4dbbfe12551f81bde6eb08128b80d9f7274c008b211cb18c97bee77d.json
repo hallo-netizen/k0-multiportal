@@ -237,6 +237,42 @@
           "leaf": true,
           "best_fit": true
         }
+      },
+      "original_wp_link_registry": {
+        "site_host": "www.hobby-depot.de",
+        "source_batch_sha256": "9c43457f4dbbfe12551f81bde6eb08128b80d9f7274c008b211cb18c97bee77d",
+        "verified": true,
+        "verification_method": "LIVE_ORIGINAL_WORDPRESS_REST_CATEGORY_READBACK",
+        "word_press_category_ids": {
+          "aeroponik-einstieg-system": 4207,
+          "aeroponik-techniken-praxis": 1787,
+          "aeroponik-vergleich-kaufberatung": 5658
+        },
+        "word_press_category_names": {
+          "aeroponik-einstieg-system": "System Aeroponik",
+          "aeroponik-techniken-praxis": "Techniken &amp; Praxis Aeroponik",
+          "aeroponik-vergleich-kaufberatung": "Beratung Aeroponik"
+        },
+        "word_press_category_parents": {
+          "aeroponik-einstieg-system": 0,
+          "aeroponik-techniken-praxis": 0,
+          "aeroponik-vergleich-kaufberatung": 0
+        },
+        "pairs": [
+          {
+            "href": "/category/aeroponik-vergleich-kaufberatung/",
+            "role": "parent_category"
+          },
+          {
+            "href": "/category/aeroponik-einstieg-system/",
+            "role": "semantic_related"
+          },
+          {
+            "href": "/category/aeroponik-techniken-praxis/",
+            "role": "further_information"
+          }
+        ],
+        "registry_sha256": "7197b5c24f207493ff84ca335d522fa3e38712c9105fe1edb5c25e8d02433b09"
       }
     }
   ]
