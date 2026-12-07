@@ -1,0 +1,115 @@
+{
+  "contract": "KMULTI_EXISTING_QA_OWNER_REPAIR_REQUEST_V1",
+  "status": "RETURN_MISSING_EVIDENCE_TO_ORIGINAL_QA_OWNERS",
+  "source_batch_sha256": "7b26329f5e8c7a03ac017bf7d341420f4a30a1c488ddf2b894d5b7c318adb796",
+  "responsible_original_owners": {
+    "original_table_content_owner": [
+      {
+        "article_id": "article:97ef011078d4c7a4775977f6",
+        "rule_id": "table.value_required_if_present",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:8f11be7633669559a82c235d",
+        "rule_id": "table.value_required_if_present",
+        "actual_status": "NOT_EXECUTED"
+      }
+    ],
+    "original_category_content_owner": [
+      {
+        "article_id": "article:97ef011078d4c7a4775977f6",
+        "rule_id": "wordpress.semantic_category_binding",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:8f11be7633669559a82c235d",
+        "rule_id": "wordpress.semantic_category_binding",
+        "actual_status": "NOT_EXECUTED"
+      }
+    ]
+  },
+  "deferred_post_wordpress_owner": {
+    "wordpress_verify_adapter": [
+      {
+        "article_id": "article:97ef011078d4c7a4775977f6",
+        "rule_id": "wordpress.final_verify",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:97ef011078d4c7a4775977f6",
+        "rule_id": "wordpress.rendered_h1_integrity",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:97ef011078d4c7a4775977f6",
+        "rule_id": "wordpress.rendered_duplicate_heading_integrity",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:97ef011078d4c7a4775977f6",
+        "rule_id": "wordpress.rendered_adjacent_heading_integrity",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:97ef011078d4c7a4775977f6",
+        "rule_id": "integrity.rendered_evidence_class",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:8f11be7633669559a82c235d",
+        "rule_id": "wordpress.final_verify",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:8f11be7633669559a82c235d",
+        "rule_id": "wordpress.rendered_h1_integrity",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:8f11be7633669559a82c235d",
+        "rule_id": "wordpress.rendered_duplicate_heading_integrity",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:8f11be7633669559a82c235d",
+        "rule_id": "wordpress.rendered_adjacent_heading_integrity",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:8f11be7633669559a82c235d",
+        "rule_id": "integrity.rendered_evidence_class",
+        "actual_status": "NOT_EXECUTED"
+      }
+    ]
+  },
+  "deferred_original_finalization_owner": {
+    "endstempel_adapter": [
+      {
+        "article_id": "article:97ef011078d4c7a4775977f6",
+        "rule_id": "endstempel.signature",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:8f11be7633669559a82c235d",
+        "rule_id": "endstempel.signature",
+        "actual_status": "NOT_EXECUTED"
+      }
+    ],
+    "integrity_guard": [
+      {
+        "article_id": "article:97ef011078d4c7a4775977f6",
+        "rule_id": "integrity.internal_marker_bound",
+        "actual_status": "NOT_EXECUTED"
+      },
+      {
+        "article_id": "article:8f11be7633669559a82c235d",
+        "rule_id": "integrity.internal_marker_bound",
+        "actual_status": "NOT_EXECUTED"
+      }
+    ]
+  },
+  "independent_semantic_source_approval": false,
+  "human_independent_review_claimed": false,
+  "trusted_quality_certificate_present": false,
+  "manual_publishing_allowed": false
+}
