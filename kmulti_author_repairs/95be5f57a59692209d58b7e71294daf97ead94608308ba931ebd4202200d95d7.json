@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "95be5f57a59692209d58b7e71294daf97ead94608308ba931ebd4202200d95d7",
   "original_article_ids": [
     "article:d92d12e47c0faca024bcc2b8",
@@ -8,8 +9,104 @@
     "article:5543d7492d677379753035a0",
     "article:babfdb3a515557ac6ddd1c08"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:d92d12e47c0faca024bcc2b8\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"so entscheidest du anhand konkreter kriterien\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"44a4cdcb817ead9ad6e398194e98291887c5a2118f752ad19322e8031759935a\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]},{\"article_id\":\"article:babfdb3a515557ac6ddd1c08\",\"findings\":[{\"evidence\":{\"max\":900,\"min\":750,\"total\":911},\"rule_id\":\"words.hard_total_range\"},{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"ezviz\",\"kamera\",\"zurücksetzen\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"4364db37e90f482d6d5da0f6ee108d161dc81682f855b8574adb8ab6f9e3c69e\",\"rule_ids\":[\"words.hard_total_range\",\"heading.intent_binding\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:d92d12e47c0faca024bcc2b8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te\n\nGewünschte Funktionen erreichbar?\n\nStörungen\n\nRouterprüfung empfohlen\n\nVerbindung am Einsatzort stabil?\n\nKund"
+    },
+    {
+      "article_id": "article:5543d7492d677379753035a0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "reibt die drahtlose Übertragung von Bild und Ton. Mathfel nennt bei seinem Angebot für eine Funk-Video-Türs"
+    },
+    {
+      "article_id": "article:5543d7492d677379753035a0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "agung\n\nVerbindung am Montageort\n\nStromversorgung\n\nMathfel Monitor mit Trafo\n\nAnschluss am Bedienort\n\nInnenm"
+    },
+    {
+      "article_id": "article:5543d7492d677379753035a0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " mit Trafo\n\nAnschluss am Bedienort\n\nInnenmonitor\n\nMathfel Monitor optional\n\nIm Angebot enthalten?\n\nTüröffne"
+    },
+    {
+      "article_id": "article:5543d7492d677379753035a0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "gt, musst du die Stromversorgung berücksichtigen. Mathfel beschreibt für die Innenstation eine Verbindung p"
+    },
+    {
+      "article_id": "article:5543d7492d677379753035a0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " abgebildeten Monitor enthält diesen automatisch. Mathfel führt den Innenmonitor beim beschriebenen Angebot"
+    },
+    {
+      "article_id": "article:5543d7492d677379753035a0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "r Anlage mit WLAN-Anbindung wie dem beschriebenen Mathfel-Angebot musst du den optionalen Monitor ausdrücklich berü"
+    },
+    {
+      "article_id": "article:babfdb3a515557ac6ddd1c08",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wenn du deine eigene EZVIZ-Kamera zurücksetzen möchtest, solltest du vorher die gen"
+    },
+    {
+      "article_id": "article:babfdb3a515557ac6ddd1c08",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "imme eine gemeinsame Geräteverwaltung vorher ab.\n\nEZVIZ beschreibt, dass das Gerät nach dem Rücksetzen wi"
+    },
+    {
+      "article_id": "article:babfdb3a515557ac6ddd1c08",
+      "rule": "GERMAN_WORD_REPEAT_BEGINNING_RULE",
+      "message": "Drei aufeinanderfolgende Sätze beginnen mit dem gleichen Wort. Evtl. können Sie den Satz umformulieren, zum Beispiel, indem Sie ein Synonym nutzen.",
+      "excerpt": "erung zur Vorbereitung einer Funktionskontrolle.\n\nDie EZVIZ-Kamera modellgerecht zurücksetzen\n\nSorge fü"
+    },
+    {
+      "article_id": "article:babfdb3a515557ac6ddd1c08",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "g zur Vorbereitung einer Funktionskontrolle.\n\nDie EZVIZ-Kamera modellgerecht zurücksetzen\n\nSorge für eine entspr"
+    },
+    {
+      "article_id": "article:babfdb3a515557ac6ddd1c08",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Taste. Bei manchen Geräten befindet sie sich laut EZVIZ unter der Abdeckung des Speicherkartensteckplatze"
+    },
+    {
+      "article_id": "article:babfdb3a515557ac6ddd1c08",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "m Gehäuse zu verwenden.\n\nDie allgemeine Hilfe von EZVIZ nennt einen Tastendruck von etwa vier bis fünf Se"
+    },
+    {
+      "article_id": "article:babfdb3a515557ac6ddd1c08",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\nFür die erneute Netzwerkkonfiguration beschreibt EZVIZ in der Modellhilfe die Einrichtung mithilfe der A"
+    },
+    {
+      "article_id": "article:babfdb3a515557ac6ddd1c08",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ingeplant werden.\n\nFazit\n\nBeim Zurücksetzen einer EZVIZ-Kamera sind die genaue Modellbezeichnung und der vorgese"
+    },
+    {
+      "article_id": "article:babfdb3a515557ac6ddd1c08",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "kehr zu den Standardeinstellungen. Die allgemeine Rücksetzhilfe nennt eine andere Dauer als die Anleitung zur ern"
+    }
+  ],
   "publish_allowed": false
 }
