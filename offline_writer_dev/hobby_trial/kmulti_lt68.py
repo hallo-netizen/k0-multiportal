@@ -18,6 +18,8 @@ ENGINE='LanguageTool 6.8'
 # Exact, independently documented sports term. This is the single LT owner
 # decision, not a later editorial or release re-check.
 OFFICIAL_SPECIALIST_TERMS = {
+    # Exact canonical WP category term, original QA link finding 47822319894.
+    'Formicarium': 'https://de.wikipedia.org/wiki/Formicarium',
     # Exact official brand spelling verified by the original language owner:
     # SERAMIS manufacturer product page; actual findings in batch 97cd6251.
     'SERAMIS': 'https://www.seramis.com/produkte/granulate-substrate/pflanzgranulat-zimmerpflanzen/',
