@@ -1,0 +1,14 @@
+{
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
+  "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "source_batch_sha256": "a89423a84b6f7009be6e2f93e95a316b966205ffa952ecd1121091ed412992d1",
+  "original_article_ids": [
+    "article:44d8dce91e86fc32298c8e62",
+    "article:9705b1535c5dd17adf76d308",
+    "article:f085be2455ddd4ee5de96920"
+  ],
+  "owner": "KMULTI_HAB_AUTHOR",
+  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:44d8dce91e86fc32298c8e62\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"anderen\",\"blink\",\"kamera\",\"nutzern\",\"teilen\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"cd604ae08c8f82080699a05e4d81ca4e76eb762509cf0c50f184493c69b78958\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:9705b1535c5dd17adf76d308\",\"findings\":[{\"evidence\":{\"missing_blocks\":[\"decision\"]},\"rule_id\":\"facts.trace_required_blocks\"},{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"auswählen\",\"detektor\",\"detektoren\",\"kamera\",\"kameras\",\"versteckte\",\"versteckter\"]},\"rule_id\":\"heading.intent_binding\"},{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"2023\",\"unit\":\"Die Forschenden Ceccio und Kollegen berichteten im Jahr 2023 über\"}]},\"rule_id\":\"facts.numeric_claim_supported\"}],\"plan_slot\":\"be54752c9a029a3265a18928ea1673dd0f648073d25e35e35d2f0ecf4ac919ba\",\"rule_ids\":[\"facts.trace_required_blocks\",\"heading.intent_binding\",\"facts.numeric_claim_supported\"]},{\"article_id\":\"article:f085be2455ddd4ee5de96920\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"stärken und grenzen für deine kaufentscheidung\"]},\"rule_id\":\"heading.natural_concrete_section_language\"},{\"evidence\":{\"max\":900,\"min\":750,\"total\":909},\"rule_id\":\"words.hard_total_range\"},{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"2026\",\"unit\":\"Die Auswahl basiert auf den vorhandenen Herstellerangaben, erfass\"}]},\"rule_id\":\"facts.numeric_claim_supported\"}],\"plan_slot\":\"76072a33207f8f778b59165e9ba9c063e72bbdd8e8099ea435cf76e45cb4b0ce\",\"rule_ids\":[\"heading.natural_concrete_section_language\",\"words.hard_total_range\",\"facts.numeric_claim_supported\"]}]",
+  "attempt": 1,
+  "publish_allowed": false
+}
