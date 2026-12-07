@@ -2,537 +2,964 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "66b0bab02fa8ed65dc02c658ed7dba10b258ebc9dcd2955cf71f5c6a21280f07",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:6a4eae4993b86cb6c41a9eda",
+    "article:c284e7087a77772333589f60",
+    "article:6dd2a1ec653a6165e6d76664",
+    "article:6f9e0a7e6add82603799b89e",
+    "article:f169d2c0a3dfc162b526e6c3",
+    "article:d5ac8224a6911f13d2b9ae62",
+    "article:fc5d00ae77319d27f68dc422",
+    "article:79b2e06d5e8765b25c0fdd54",
+    "article:34a7dfeba4466c441abcd666",
+    "article:e1647f82d862b080f8d80311",
+    "article:e57662addc30716059f4f7c4",
+    "article:524548e44b1e08c9b99e7668",
+    "article:c3c7ed61e4d79fc9ce6dfcb0"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:6a4eae4993b86cb6c41a9eda",
+      "original_five_fields": {
+        "title": "Wanderwege in der Nähe finden",
+        "target_keyword": "wanderwege in der nähe",
+        "category": "wandern-planung-navigation",
+        "article_type": "Anleitung",
+        "plan_slot": "aae935347388212289b56dbcb2806a8a153f6f8f1a5cd59a95d4e6986fc853fb"
+      },
+      "current_html_sha256": "264cdcaa257fcf85f2bd5b32e5c5600d950319e029ecc22a8d777f9da4cb5b9b"
+    },
     {
       "article_id": "article:c284e7087a77772333589f60",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 197,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 203,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1707,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Virus-",
-            "Zyklus",
-            "Filous",
-            "Circus",
-            "Focus",
-            "Virus",
-            "Vicks",
-            "Ritus",
-            "Visus",
-            "Vizes",
-            "Titus",
-            "Minus",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2159,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5106,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5455,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Den Ficus Ginseng als Bonsai pflegen",
+        "target_keyword": "pflege ginseng bonsai",
+        "category": "bonsai-giessen-duengen",
+        "article_type": "Pflege",
+        "plan_slot": "2999b3f597d9738af8cb99d0bd5bc540999cdc5e5c395b0c76fdbdba0e091fd0"
+      },
+      "current_html_sha256": "55a0bc58b7ee05aeebb4203bcce0a72f741fdd43b34f56b2ef25dd77973f03aa"
     },
     {
       "article_id": "article:6dd2a1ec653a6165e6d76664",
-      "findings": [
-        {
-          "rule_id": "KOMMA_VOR_ERLAEUTERUNG",
-          "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
-          "offset": 260,
-          "length": 15,
-          "replacements": [
-            ", einschließlich"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Große Bonsaibäume nach Standort und Größe auswählen",
+        "target_keyword": "große bonsai bäume",
+        "category": "bonsai-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "0ffbc8aea82c55ed814d4b0d41f394deeb9623a595b3c1bfa4b7c1715de31d0e"
+      },
+      "current_html_sha256": "c9495080be8013dcb5e705df5eb086de979cbe8fbf71daab3e770c9c3cbbbf0b"
     },
     {
       "article_id": "article:6f9e0a7e6add82603799b89e",
-      "findings": [
-        {
-          "rule_id": "SENT_START_SIN_PLU",
-          "message": "Bitte prüfen Sie, ob hier der Plural benutzt werden muss.",
-          "offset": 1989,
-          "length": 6,
-          "replacements": [
-            "Bonsais"
-          ]
-        },
-        {
-          "rule_id": "DE_WORD_COHERENCY",
-          "message": "'gern' und 'gerne' sollten nicht gleichzeitig benutzt werden.",
-          "offset": 4014,
-          "length": 4,
-          "replacements": [
-            "gerne"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Bonsaibäume als Hobby kennenlernen",
+        "target_keyword": "bonsai tree",
+        "category": "bonsai-einstieg-baumwahl",
+        "article_type": "Beratung",
+        "plan_slot": "89d093aa15d8a57cd7795c64018b943107dc81b1fbfa6c1ea15715b8dae6de8d"
+      },
+      "current_html_sha256": "ecfe5c98c61b58523b2156d9bf18b4dc96ab5005e5877628abd48885cc226aac"
     },
     {
       "article_id": "article:f169d2c0a3dfc162b526e6c3",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3893,
-          "length": 23,
-          "replacements": [
-            "Modellbau interessierten"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "LEGO Bruchtal als Miniaturwelt für den Modellbau",
+        "target_keyword": "lego bruchtal",
+        "category": "miniaturwelten-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "2b0f41d6d6f8fe0e4b51cd2a074f74c8a0d5fcf69e6aa49a61cb7c88e10c7e51"
+      },
+      "current_html_sha256": "f4d580304f9081209f90cc4805829d2a124e7cbea1df8ddcac9a846544d45894"
+    },
+    {
+      "article_id": "article:d5ac8224a6911f13d2b9ae62",
+      "original_five_fields": {
+        "title": "Wo ist der beste Standort für einen Bonsaibaum?",
+        "target_keyword": "Wo ist der beste Standort für einen Bonsai-Baum?",
+        "category": "bonsai-standort-jahreslauf",
+        "article_type": "FAQ",
+        "plan_slot": "8d0c2502dbdfd38b079afc74bf7bfb68638bbddf37b448f41630d7a9ccb8a406"
+      },
+      "current_html_sha256": "171880f0b8790398a35ad389918a557b6852472fe4e18cd945bfc91cd49538aa"
+    },
+    {
+      "article_id": "article:fc5d00ae77319d27f68dc422",
+      "original_five_fields": {
+        "title": "Einen Bonsai schneiden und formen",
+        "target_keyword": "schneiden bonsai",
+        "category": "bonsai-gestaltung-schnitt",
+        "article_type": "Anleitung",
+        "plan_slot": "25748cf9947ce09bb3f75f60b9dd791d05a5880b6db34e9399cfd91c3bf0b2e7"
+      },
+      "current_html_sha256": "b445255877a744a1843f71d044952e5a7c6ad9cac51e98029d815dc85263a637"
     },
     {
       "article_id": "article:79b2e06d5e8765b25c0fdd54",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 144,
-          "length": 8,
-          "replacements": [
-            "Okulären",
-            "Klaren",
-            "Okuläre",
-            "Säkularen",
-            "Okulärem",
-            "Skalaren",
-            "Okulärer",
-            "Okular",
-            "Okuläres",
-            "Okulieren",
-            "Modularen",
-            "Popularen",
-            "Okulars",
-            "Okulär"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 679,
-          "length": 8,
-          "replacements": [
-            "Okulären",
-            "Klaren",
-            "Okuläre",
-            "Säkularen",
-            "Okulärem",
-            "Skalaren",
-            "Okulärer",
-            "Okular",
-            "Okuläres",
-            "Okulieren",
-            "Modularen",
-            "Popularen",
-            "Okulars",
-            "Okulär"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3208,
-          "length": 7,
-          "replacements": [
-            "Okular",
-            "Okuläre",
-            "Okulär",
-            "Okulärem",
-            "Okulars",
-            "Okulären",
-            "Klare",
-            "Okulärer",
-            "Säkulare",
-            "Okuläres",
-            "Skalare",
-            "Modulare",
-            "Kullre",
-            "Populare",
-            "Okuliere"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3568,
-          "length": 7,
-          "replacements": [
-            "Okular",
-            "Okuläre",
-            "Okulär",
-            "Okulärem",
-            "Okulars",
-            "Okulären",
-            "Klare",
-            "Okulärer",
-            "Säkulare",
-            "Okuläres",
-            "Skalare",
-            "Modulare",
-            "Kullre",
-            "Populare",
-            "Okuliere"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5126,
-          "length": 7,
-          "replacements": [
-            "Okular",
-            "Okuläre",
-            "Okulär",
-            "Okulärem",
-            "Okulars",
-            "Okulären",
-            "Klare",
-            "Okulärer",
-            "Säkulare",
-            "Okuläres",
-            "Skalare",
-            "Modulare",
-            "Kullre",
-            "Populare",
-            "Okuliere"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5144,
-          "length": 14,
-          "replacements": [
-            "Wechselokular",
-            "Wechselskalare"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5756,
-          "length": 7,
-          "replacements": [
-            "Okular",
-            "Okuläre",
-            "Okulär",
-            "Okulärem",
-            "Okulars",
-            "Okulären",
-            "Klare",
-            "Okulärer",
-            "Säkulare",
-            "Okuläres",
-            "Skalare",
-            "Modulare",
-            "Kullre",
-            "Populare",
-            "Okuliere"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Das beste Teleskop für Anfänger finden",
+        "target_keyword": "bestes teleskop für anfänger",
+        "category": "teleskop-astronomie-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "5b6086082a77fef588c683a777dc4d92f7d6b7fc348cc9e0ccd14de0fb841139"
+      },
+      "current_html_sha256": "a22f46f590a36d6402fd86cee241e4cd71a385995426a12b2583c2c58d8fe9c0"
     },
     {
       "article_id": "article:34a7dfeba4466c441abcd666",
-      "findings": [
-        {
-          "rule_id": "SENT_START_SIN_PLU",
-          "message": "Bitte prüfen Sie, ob hier der Plural benutzt werden muss.",
-          "offset": 250,
-          "length": 12,
-          "replacements": [
-            "Zimmerbonsais"
-          ]
-        },
-        {
-          "rule_id": "SENT_START_SIN_PLU",
-          "message": "Bitte prüfen Sie, ob hier der Plural benutzt werden muss.",
-          "offset": 2582,
-          "length": 6,
-          "replacements": [
-            "Bonsais"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Worauf muss ich beim Kauf eines Bonsais achten?",
+        "target_keyword": "Worauf muss ich beim Kauf eines Bonsais achten?",
+        "category": "bonsai-vergleich-kaufberatung",
+        "article_type": "FAQ",
+        "plan_slot": "4859bab39760b32548ddeeba3ae9831b4954e46b22004886f869044227bf7c65"
+      },
+      "current_html_sha256": "beb35863b0be55b66e12ea8c4d114737a1a1116c3d312e30c10d83bcd24cf0ef"
     },
     {
       "article_id": "article:e1647f82d862b080f8d80311",
+      "original_five_fields": {
+        "title": "Welcher Bonsai eignet sich für Anfänger?",
+        "target_keyword": "Was ist ein guter Anfänger Bonsai?",
+        "category": "bonsai-einstieg-baumwahl",
+        "article_type": "FAQ",
+        "plan_slot": "b4697b113f7132a0c3bfd18f8fac8a19fd253b98f672a9e6f04c3278d324f555"
+      },
+      "current_html_sha256": "5a2a9d516d60d5877b0a83b12d34564f1ff01d9ae544b1fd29220b1599529e03"
+    },
+    {
+      "article_id": "article:e57662addc30716059f4f7c4",
+      "original_five_fields": {
+        "title": "Wie oft muss man einen Bonsai gießen?",
+        "target_keyword": "Wie oft giesst man einen Bonsai?",
+        "category": "bonsai-giessen-duengen",
+        "article_type": "FAQ",
+        "plan_slot": "8e07e0f75218a0d9fd9bff9d0bc3c75163abc34a7caccf79086003851e676dce"
+      },
+      "current_html_sha256": "330e6503de8fe786f48c86537129bdf2e2bc5f727158106c8b905d35cc876276"
+    },
+    {
+      "article_id": "article:524548e44b1e08c9b99e7668",
+      "original_five_fields": {
+        "title": "In welchen Topf gehört ein Bonsai?",
+        "target_keyword": "In welchen Topf muss ein Bonsai?",
+        "category": "bonsai-substrat-umtopfen",
+        "article_type": "FAQ",
+        "plan_slot": "f0eb4c09f292051ac17340f255e41c0871580c49a9f2c79e1af7010e575edef1"
+      },
+      "current_html_sha256": "cb4c604cda29a39769dbf54d932e5e94175226fe6968aeecf8618df2e49abe86"
+    },
+    {
+      "article_id": "article:c3c7ed61e4d79fc9ce6dfcb0",
+      "original_five_fields": {
+        "title": "Geeignete Baumarten für Bonsai",
+        "target_keyword": "bonsai arten",
+        "category": "bonsai-einstieg-baumwahl",
+        "article_type": "Beratung",
+        "plan_slot": "f5ec1348557e56d01e7373269d2c8cded45cbfdd1204489c9f1a57deea51c274"
+      },
+      "current_html_sha256": "72e5eb3b3f8036a1dbccb8ed60dea87638408e1da1dc573c0dc16d8e058e9ace"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 274,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
+          "article_id": "article:6a4eae4993b86cb6c41a9eda",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "264cdcaa257fcf85f2bd5b32e5c5600d950319e029ecc22a8d777f9da4cb5b9b"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 280,
-          "length": 10,
-          "replacements": []
+          "article_id": "article:c284e7087a77772333589f60",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "55a0bc58b7ee05aeebb4203bcce0a72f741fdd43b34f56b2ef25dd77973f03aa"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 503,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
+          "article_id": "article:6f9e0a7e6add82603799b89e",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "ecfe5c98c61b58523b2156d9bf18b4dc96ab5005e5877628abd48885cc226aac"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 681,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
+          "article_id": "article:d5ac8224a6911f13d2b9ae62",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "171880f0b8790398a35ad389918a557b6852472fe4e18cd945bfc91cd49538aa"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 687,
-          "length": 10,
-          "replacements": []
+          "article_id": "article:fc5d00ae77319d27f68dc422",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "b445255877a744a1843f71d044952e5a7c6ad9cac51e98029d815dc85263a637"
+          }
         },
         {
-          "rule_id": "GERMAN_WORD_REPEAT_BEGINNING_RULE",
-          "message": "Drei aufeinanderfolgende Sätze beginnen mit dem gleichen Wort. Evtl. können Sie den Satz umformulieren, zum Beispiel, indem Sie ein Synonym nutzen.",
-          "offset": 4716,
-          "length": 3,
-          "replacements": []
+          "article_id": "article:79b2e06d5e8765b25c0fdd54",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "a22f46f590a36d6402fd86cee241e4cd71a385995426a12b2583c2c58d8fe9c0"
+          }
+        },
+        {
+          "article_id": "article:e1647f82d862b080f8d80311",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "5a2a9d516d60d5877b0a83b12d34564f1ff01d9ae544b1fd29220b1599529e03"
+          }
+        },
+        {
+          "article_id": "article:e57662addc30716059f4f7c4",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "330e6503de8fe786f48c86537129bdf2e2bc5f727158106c8b905d35cc876276"
+          }
+        },
+        {
+          "article_id": "article:c3c7ed61e4d79fc9ce6dfcb0",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "72e5eb3b3f8036a1dbccb8ed60dea87638408e1da1dc573c0dc16d8e058e9ace"
+          }
         }
       ]
     },
     {
-      "article_id": "article:c3c7ed61e4d79fc9ce6dfcb0",
+      "original_rule_owner": "structural_checker",
       "findings": [
         {
-          "rule_id": "DE_CASE",
-          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
-          "offset": 1965,
-          "length": 11,
-          "replacements": [
-            "chinesische"
-          ]
+          "article_id": "article:6a4eae4993b86cb6c41a9eda",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "264cdcaa257fcf85f2bd5b32e5c5600d950319e029ecc22a8d777f9da4cb5b9b",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/wandern-planung-navigation/",
+                "role": "parent_category",
+                "actual_link_text": "Planung & Navigation",
+                "expected_wordpress_category_name": "",
+                "category_slug": "wandern-planung-navigation",
+                "exact": false
+              },
+              {
+                "href": "/category/wandern-vergleich-kaufberatung/",
+                "role": "semantic_related",
+                "actual_link_text": "Beratung Wandern",
+                "expected_wordpress_category_name": "",
+                "category_slug": "wandern-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/wandern-faq/",
+                "role": "further_information",
+                "actual_link_text": "FAQ Wandern",
+                "expected_wordpress_category_name": "",
+                "category_slug": "wandern-faq",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
         },
         {
-          "rule_id": "DE_CASE",
-          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
-          "offset": 5715,
-          "length": 11,
-          "replacements": [
-            "chinesische"
-          ]
+          "article_id": "article:6a4eae4993b86cb6c41a9eda",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "264cdcaa257fcf85f2bd5b32e5c5600d950319e029ecc22a8d777f9da4cb5b9b"
+          }
+        },
+        {
+          "article_id": "article:c284e7087a77772333589f60",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "55a0bc58b7ee05aeebb4203bcce0a72f741fdd43b34f56b2ef25dd77973f03aa",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-giessen-duengen/",
+                "role": "parent_category",
+                "actual_link_text": "Versorgung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-giessen-duengen",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-faq/",
+                "role": "semantic_related",
+                "actual_link_text": "FAQ Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-faq",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-probleme-gesundheit/",
+                "role": "further_information",
+                "actual_link_text": "Gesundheit Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-probleme-gesundheit",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:c284e7087a77772333589f60",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "55a0bc58b7ee05aeebb4203bcce0a72f741fdd43b34f56b2ef25dd77973f03aa"
+          }
+        },
+        {
+          "article_id": "article:6dd2a1ec653a6165e6d76664",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "c9495080be8013dcb5e705df5eb086de979cbe8fbf71daab3e770c9c3cbbbf0b",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-vergleich-kaufberatung/",
+                "role": "parent_category",
+                "actual_link_text": "Beratung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-faq/",
+                "role": "semantic_related",
+                "actual_link_text": "FAQ Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-faq",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-ausruestung-kosten/",
+                "role": "further_information",
+                "actual_link_text": "Anschaffung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-ausruestung-kosten",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:6dd2a1ec653a6165e6d76664",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "c9495080be8013dcb5e705df5eb086de979cbe8fbf71daab3e770c9c3cbbbf0b"
+          }
+        },
+        {
+          "article_id": "article:6f9e0a7e6add82603799b89e",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "ecfe5c98c61b58523b2156d9bf18b4dc96ab5005e5877628abd48885cc226aac",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-einstieg-baumwahl/",
+                "role": "parent_category",
+                "actual_link_text": "Einstieg & Baumwahl",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-einstieg-baumwahl",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-gestaltung-schnitt/",
+                "role": "semantic_related",
+                "actual_link_text": "Gestaltung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-gestaltung-schnitt",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-giessen-duengen/",
+                "role": "further_information",
+                "actual_link_text": "Versorgung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-giessen-duengen",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:6f9e0a7e6add82603799b89e",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "ecfe5c98c61b58523b2156d9bf18b4dc96ab5005e5877628abd48885cc226aac"
+          }
+        },
+        {
+          "article_id": "article:f169d2c0a3dfc162b526e6c3",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "f4d580304f9081209f90cc4805829d2a124e7cbea1df8ddcac9a846544d45894",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/miniaturwelten-vergleich-kaufberatung/",
+                "role": "parent_category",
+                "actual_link_text": "Beratung Miniaturwelten",
+                "expected_wordpress_category_name": "",
+                "category_slug": "miniaturwelten-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/miniaturwelten-einstieg-und-massstab/",
+                "role": "semantic_related",
+                "actual_link_text": "Maßstab Miniaturwelten",
+                "expected_wordpress_category_name": "",
+                "category_slug": "miniaturwelten-einstieg-und-massstab",
+                "exact": false
+              },
+              {
+                "href": "/category/miniaturwelten-faq/",
+                "role": "further_information",
+                "actual_link_text": "FAQ Miniaturwelten",
+                "expected_wordpress_category_name": "",
+                "category_slug": "miniaturwelten-faq",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:f169d2c0a3dfc162b526e6c3",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "f4d580304f9081209f90cc4805829d2a124e7cbea1df8ddcac9a846544d45894"
+          }
+        },
+        {
+          "article_id": "article:d5ac8224a6911f13d2b9ae62",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "171880f0b8790398a35ad389918a557b6852472fe4e18cd945bfc91cd49538aa",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-standort-jahreslauf/",
+                "role": "parent_category",
+                "actual_link_text": "Standort & Jahreslauf",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-standort-jahreslauf",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-vergleich-kaufberatung/",
+                "role": "semantic_related",
+                "actual_link_text": "Beratung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-giessen-duengen/",
+                "role": "further_information",
+                "actual_link_text": "Versorgung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-giessen-duengen",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:d5ac8224a6911f13d2b9ae62",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "171880f0b8790398a35ad389918a557b6852472fe4e18cd945bfc91cd49538aa"
+          }
+        },
+        {
+          "article_id": "article:fc5d00ae77319d27f68dc422",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "b445255877a744a1843f71d044952e5a7c6ad9cac51e98029d815dc85263a637",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-gestaltung-schnitt/",
+                "role": "parent_category",
+                "actual_link_text": "Gestaltung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-gestaltung-schnitt",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-vergleich-kaufberatung/",
+                "role": "semantic_related",
+                "actual_link_text": "Beratung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-probleme-gesundheit/",
+                "role": "further_information",
+                "actual_link_text": "Gesundheit Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-probleme-gesundheit",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:fc5d00ae77319d27f68dc422",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "b445255877a744a1843f71d044952e5a7c6ad9cac51e98029d815dc85263a637"
+          }
+        },
+        {
+          "article_id": "article:79b2e06d5e8765b25c0fdd54",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "a22f46f590a36d6402fd86cee241e4cd71a385995426a12b2583c2c58d8fe9c0",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/teleskop-astronomie-vergleich-kaufberatung/",
+                "role": "parent_category",
+                "actual_link_text": "Beratung Teleskop-Astronomie",
+                "expected_wordpress_category_name": "",
+                "category_slug": "teleskop-astronomie-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/teleskop-astronomie-ausruestung-kosten/",
+                "role": "semantic_related",
+                "actual_link_text": "Anschaffung Teleskop-Astronomie",
+                "expected_wordpress_category_name": "",
+                "category_slug": "teleskop-astronomie-ausruestung-kosten",
+                "exact": false
+              },
+              {
+                "href": "/category/teleskop-astronomie-faq/",
+                "role": "further_information",
+                "actual_link_text": "FAQ Teleskop-Astronomie",
+                "expected_wordpress_category_name": "",
+                "category_slug": "teleskop-astronomie-faq",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:79b2e06d5e8765b25c0fdd54",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "a22f46f590a36d6402fd86cee241e4cd71a385995426a12b2583c2c58d8fe9c0"
+          }
+        },
+        {
+          "article_id": "article:34a7dfeba4466c441abcd666",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "beb35863b0be55b66e12ea8c4d114737a1a1116c3d312e30c10d83bcd24cf0ef",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-vergleich-kaufberatung/",
+                "role": "parent_category",
+                "actual_link_text": "Beratung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-faq/",
+                "role": "semantic_related",
+                "actual_link_text": "FAQ Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-faq",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-probleme-gesundheit/",
+                "role": "further_information",
+                "actual_link_text": "Gesundheit Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-probleme-gesundheit",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:34a7dfeba4466c441abcd666",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "beb35863b0be55b66e12ea8c4d114737a1a1116c3d312e30c10d83bcd24cf0ef"
+          }
+        },
+        {
+          "article_id": "article:e1647f82d862b080f8d80311",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "5a2a9d516d60d5877b0a83b12d34564f1ff01d9ae544b1fd29220b1599529e03",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-einstieg-baumwahl/",
+                "role": "parent_category",
+                "actual_link_text": "Einstieg & Baumwahl",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-einstieg-baumwahl",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-vergleich-kaufberatung/",
+                "role": "semantic_related",
+                "actual_link_text": "Beratung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-giessen-duengen/",
+                "role": "further_information",
+                "actual_link_text": "Versorgung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-giessen-duengen",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:e1647f82d862b080f8d80311",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "5a2a9d516d60d5877b0a83b12d34564f1ff01d9ae544b1fd29220b1599529e03"
+          }
+        },
+        {
+          "article_id": "article:e57662addc30716059f4f7c4",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "330e6503de8fe786f48c86537129bdf2e2bc5f727158106c8b905d35cc876276",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-giessen-duengen/",
+                "role": "parent_category",
+                "actual_link_text": "Versorgung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-giessen-duengen",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-substrat-umtopfen/",
+                "role": "semantic_related",
+                "actual_link_text": "Substrat Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-substrat-umtopfen",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-faq/",
+                "role": "further_information",
+                "actual_link_text": "FAQ Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-faq",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:e57662addc30716059f4f7c4",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "330e6503de8fe786f48c86537129bdf2e2bc5f727158106c8b905d35cc876276"
+          }
+        },
+        {
+          "article_id": "article:524548e44b1e08c9b99e7668",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "cb4c604cda29a39769dbf54d932e5e94175226fe6968aeecf8618df2e49abe86",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-substrat-umtopfen/",
+                "role": "parent_category",
+                "actual_link_text": "Substrat Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-substrat-umtopfen",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-gestaltung-schnitt/",
+                "role": "semantic_related",
+                "actual_link_text": "Gestaltung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-gestaltung-schnitt",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-giessen-duengen/",
+                "role": "further_information",
+                "actual_link_text": "Versorgung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-giessen-duengen",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:524548e44b1e08c9b99e7668",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "cb4c604cda29a39769dbf54d932e5e94175226fe6968aeecf8618df2e49abe86"
+          }
+        },
+        {
+          "article_id": "article:c3c7ed61e4d79fc9ce6dfcb0",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "72e5eb3b3f8036a1dbccb8ed60dea87638408e1da1dc573c0dc16d8e058e9ace",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-einstieg-baumwahl/",
+                "role": "parent_category",
+                "actual_link_text": "Einstieg & Baumwahl",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-einstieg-baumwahl",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-vergleich-kaufberatung/",
+                "role": "semantic_related",
+                "actual_link_text": "Beratung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-gestaltung-schnitt/",
+                "role": "further_information",
+                "actual_link_text": "Gestaltung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-gestaltung-schnitt",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:c3c7ed61e4d79fc9ce6dfcb0",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "72e5eb3b3f8036a1dbccb8ed60dea87638408e1da1dc573c0dc16d8e058e9ace"
+          }
         }
       ]
     }
@@ -540,6 +967,1099 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/66b0bab02fa8ed65dc02c658ed7dba10b258ebc9dcd2955cf71f5c6a21280f07.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:6a4eae4993b86cb6c41a9eda",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "264cdcaa257fcf85f2bd5b32e5c5600d950319e029ecc22a8d777f9da4cb5b9b"
+          }
+        },
+        {
+          "article_id": "article:c284e7087a77772333589f60",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "55a0bc58b7ee05aeebb4203bcce0a72f741fdd43b34f56b2ef25dd77973f03aa"
+          }
+        },
+        {
+          "article_id": "article:6f9e0a7e6add82603799b89e",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "ecfe5c98c61b58523b2156d9bf18b4dc96ab5005e5877628abd48885cc226aac"
+          }
+        },
+        {
+          "article_id": "article:d5ac8224a6911f13d2b9ae62",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "171880f0b8790398a35ad389918a557b6852472fe4e18cd945bfc91cd49538aa"
+          }
+        },
+        {
+          "article_id": "article:fc5d00ae77319d27f68dc422",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "b445255877a744a1843f71d044952e5a7c6ad9cac51e98029d815dc85263a637"
+          }
+        },
+        {
+          "article_id": "article:79b2e06d5e8765b25c0fdd54",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "a22f46f590a36d6402fd86cee241e4cd71a385995426a12b2583c2c58d8fe9c0"
+          }
+        },
+        {
+          "article_id": "article:e1647f82d862b080f8d80311",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "5a2a9d516d60d5877b0a83b12d34564f1ff01d9ae544b1fd29220b1599529e03"
+          }
+        },
+        {
+          "article_id": "article:e57662addc30716059f4f7c4",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "330e6503de8fe786f48c86537129bdf2e2bc5f727158106c8b905d35cc876276"
+          }
+        },
+        {
+          "article_id": "article:c3c7ed61e4d79fc9ce6dfcb0",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "72e5eb3b3f8036a1dbccb8ed60dea87638408e1da1dc573c0dc16d8e058e9ace"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "structural_checker",
+      "findings": [
+        {
+          "article_id": "article:6a4eae4993b86cb6c41a9eda",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "264cdcaa257fcf85f2bd5b32e5c5600d950319e029ecc22a8d777f9da4cb5b9b",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/wandern-planung-navigation/",
+                "role": "parent_category",
+                "actual_link_text": "Planung & Navigation",
+                "expected_wordpress_category_name": "",
+                "category_slug": "wandern-planung-navigation",
+                "exact": false
+              },
+              {
+                "href": "/category/wandern-vergleich-kaufberatung/",
+                "role": "semantic_related",
+                "actual_link_text": "Beratung Wandern",
+                "expected_wordpress_category_name": "",
+                "category_slug": "wandern-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/wandern-faq/",
+                "role": "further_information",
+                "actual_link_text": "FAQ Wandern",
+                "expected_wordpress_category_name": "",
+                "category_slug": "wandern-faq",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:6a4eae4993b86cb6c41a9eda",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "264cdcaa257fcf85f2bd5b32e5c5600d950319e029ecc22a8d777f9da4cb5b9b"
+          }
+        },
+        {
+          "article_id": "article:c284e7087a77772333589f60",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "55a0bc58b7ee05aeebb4203bcce0a72f741fdd43b34f56b2ef25dd77973f03aa",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-giessen-duengen/",
+                "role": "parent_category",
+                "actual_link_text": "Versorgung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-giessen-duengen",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-faq/",
+                "role": "semantic_related",
+                "actual_link_text": "FAQ Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-faq",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-probleme-gesundheit/",
+                "role": "further_information",
+                "actual_link_text": "Gesundheit Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-probleme-gesundheit",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:c284e7087a77772333589f60",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "55a0bc58b7ee05aeebb4203bcce0a72f741fdd43b34f56b2ef25dd77973f03aa"
+          }
+        },
+        {
+          "article_id": "article:6dd2a1ec653a6165e6d76664",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "c9495080be8013dcb5e705df5eb086de979cbe8fbf71daab3e770c9c3cbbbf0b",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-vergleich-kaufberatung/",
+                "role": "parent_category",
+                "actual_link_text": "Beratung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-faq/",
+                "role": "semantic_related",
+                "actual_link_text": "FAQ Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-faq",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-ausruestung-kosten/",
+                "role": "further_information",
+                "actual_link_text": "Anschaffung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-ausruestung-kosten",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:6dd2a1ec653a6165e6d76664",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "c9495080be8013dcb5e705df5eb086de979cbe8fbf71daab3e770c9c3cbbbf0b"
+          }
+        },
+        {
+          "article_id": "article:6f9e0a7e6add82603799b89e",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "ecfe5c98c61b58523b2156d9bf18b4dc96ab5005e5877628abd48885cc226aac",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-einstieg-baumwahl/",
+                "role": "parent_category",
+                "actual_link_text": "Einstieg & Baumwahl",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-einstieg-baumwahl",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-gestaltung-schnitt/",
+                "role": "semantic_related",
+                "actual_link_text": "Gestaltung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-gestaltung-schnitt",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-giessen-duengen/",
+                "role": "further_information",
+                "actual_link_text": "Versorgung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-giessen-duengen",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:6f9e0a7e6add82603799b89e",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "ecfe5c98c61b58523b2156d9bf18b4dc96ab5005e5877628abd48885cc226aac"
+          }
+        },
+        {
+          "article_id": "article:f169d2c0a3dfc162b526e6c3",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "f4d580304f9081209f90cc4805829d2a124e7cbea1df8ddcac9a846544d45894",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/miniaturwelten-vergleich-kaufberatung/",
+                "role": "parent_category",
+                "actual_link_text": "Beratung Miniaturwelten",
+                "expected_wordpress_category_name": "",
+                "category_slug": "miniaturwelten-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/miniaturwelten-einstieg-und-massstab/",
+                "role": "semantic_related",
+                "actual_link_text": "Maßstab Miniaturwelten",
+                "expected_wordpress_category_name": "",
+                "category_slug": "miniaturwelten-einstieg-und-massstab",
+                "exact": false
+              },
+              {
+                "href": "/category/miniaturwelten-faq/",
+                "role": "further_information",
+                "actual_link_text": "FAQ Miniaturwelten",
+                "expected_wordpress_category_name": "",
+                "category_slug": "miniaturwelten-faq",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:f169d2c0a3dfc162b526e6c3",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "f4d580304f9081209f90cc4805829d2a124e7cbea1df8ddcac9a846544d45894"
+          }
+        },
+        {
+          "article_id": "article:d5ac8224a6911f13d2b9ae62",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "171880f0b8790398a35ad389918a557b6852472fe4e18cd945bfc91cd49538aa",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-standort-jahreslauf/",
+                "role": "parent_category",
+                "actual_link_text": "Standort & Jahreslauf",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-standort-jahreslauf",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-vergleich-kaufberatung/",
+                "role": "semantic_related",
+                "actual_link_text": "Beratung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-giessen-duengen/",
+                "role": "further_information",
+                "actual_link_text": "Versorgung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-giessen-duengen",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:d5ac8224a6911f13d2b9ae62",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "171880f0b8790398a35ad389918a557b6852472fe4e18cd945bfc91cd49538aa"
+          }
+        },
+        {
+          "article_id": "article:fc5d00ae77319d27f68dc422",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "b445255877a744a1843f71d044952e5a7c6ad9cac51e98029d815dc85263a637",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-gestaltung-schnitt/",
+                "role": "parent_category",
+                "actual_link_text": "Gestaltung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-gestaltung-schnitt",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-vergleich-kaufberatung/",
+                "role": "semantic_related",
+                "actual_link_text": "Beratung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-probleme-gesundheit/",
+                "role": "further_information",
+                "actual_link_text": "Gesundheit Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-probleme-gesundheit",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:fc5d00ae77319d27f68dc422",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "b445255877a744a1843f71d044952e5a7c6ad9cac51e98029d815dc85263a637"
+          }
+        },
+        {
+          "article_id": "article:79b2e06d5e8765b25c0fdd54",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "a22f46f590a36d6402fd86cee241e4cd71a385995426a12b2583c2c58d8fe9c0",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/teleskop-astronomie-vergleich-kaufberatung/",
+                "role": "parent_category",
+                "actual_link_text": "Beratung Teleskop-Astronomie",
+                "expected_wordpress_category_name": "",
+                "category_slug": "teleskop-astronomie-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/teleskop-astronomie-ausruestung-kosten/",
+                "role": "semantic_related",
+                "actual_link_text": "Anschaffung Teleskop-Astronomie",
+                "expected_wordpress_category_name": "",
+                "category_slug": "teleskop-astronomie-ausruestung-kosten",
+                "exact": false
+              },
+              {
+                "href": "/category/teleskop-astronomie-faq/",
+                "role": "further_information",
+                "actual_link_text": "FAQ Teleskop-Astronomie",
+                "expected_wordpress_category_name": "",
+                "category_slug": "teleskop-astronomie-faq",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:79b2e06d5e8765b25c0fdd54",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "a22f46f590a36d6402fd86cee241e4cd71a385995426a12b2583c2c58d8fe9c0"
+          }
+        },
+        {
+          "article_id": "article:34a7dfeba4466c441abcd666",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "beb35863b0be55b66e12ea8c4d114737a1a1116c3d312e30c10d83bcd24cf0ef",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-vergleich-kaufberatung/",
+                "role": "parent_category",
+                "actual_link_text": "Beratung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-faq/",
+                "role": "semantic_related",
+                "actual_link_text": "FAQ Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-faq",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-probleme-gesundheit/",
+                "role": "further_information",
+                "actual_link_text": "Gesundheit Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-probleme-gesundheit",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:34a7dfeba4466c441abcd666",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "beb35863b0be55b66e12ea8c4d114737a1a1116c3d312e30c10d83bcd24cf0ef"
+          }
+        },
+        {
+          "article_id": "article:e1647f82d862b080f8d80311",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "5a2a9d516d60d5877b0a83b12d34564f1ff01d9ae544b1fd29220b1599529e03",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-einstieg-baumwahl/",
+                "role": "parent_category",
+                "actual_link_text": "Einstieg & Baumwahl",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-einstieg-baumwahl",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-vergleich-kaufberatung/",
+                "role": "semantic_related",
+                "actual_link_text": "Beratung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-giessen-duengen/",
+                "role": "further_information",
+                "actual_link_text": "Versorgung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-giessen-duengen",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:e1647f82d862b080f8d80311",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "5a2a9d516d60d5877b0a83b12d34564f1ff01d9ae544b1fd29220b1599529e03"
+          }
+        },
+        {
+          "article_id": "article:e57662addc30716059f4f7c4",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "330e6503de8fe786f48c86537129bdf2e2bc5f727158106c8b905d35cc876276",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-giessen-duengen/",
+                "role": "parent_category",
+                "actual_link_text": "Versorgung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-giessen-duengen",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-substrat-umtopfen/",
+                "role": "semantic_related",
+                "actual_link_text": "Substrat Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-substrat-umtopfen",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-faq/",
+                "role": "further_information",
+                "actual_link_text": "FAQ Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-faq",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:e57662addc30716059f4f7c4",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "330e6503de8fe786f48c86537129bdf2e2bc5f727158106c8b905d35cc876276"
+          }
+        },
+        {
+          "article_id": "article:524548e44b1e08c9b99e7668",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "cb4c604cda29a39769dbf54d932e5e94175226fe6968aeecf8618df2e49abe86",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-substrat-umtopfen/",
+                "role": "parent_category",
+                "actual_link_text": "Substrat Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-substrat-umtopfen",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-gestaltung-schnitt/",
+                "role": "semantic_related",
+                "actual_link_text": "Gestaltung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-gestaltung-schnitt",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-giessen-duengen/",
+                "role": "further_information",
+                "actual_link_text": "Versorgung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-giessen-duengen",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:524548e44b1e08c9b99e7668",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "cb4c604cda29a39769dbf54d932e5e94175226fe6968aeecf8618df2e49abe86"
+          }
+        },
+        {
+          "article_id": "article:c3c7ed61e4d79fc9ce6dfcb0",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "72e5eb3b3f8036a1dbccb8ed60dea87638408e1da1dc573c0dc16d8e058e9ace",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/bonsai-einstieg-baumwahl/",
+                "role": "parent_category",
+                "actual_link_text": "Einstieg & Baumwahl",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-einstieg-baumwahl",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-vergleich-kaufberatung/",
+                "role": "semantic_related",
+                "actual_link_text": "Beratung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/bonsai-gestaltung-schnitt/",
+                "role": "further_information",
+                "actual_link_text": "Gestaltung Bonsai",
+                "expected_wordpress_category_name": "",
+                "category_slug": "bonsai-gestaltung-schnitt",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:c3c7ed61e4d79fc9ce6dfcb0",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "72e5eb3b3f8036a1dbccb8ed60dea87638408e1da1dc573c0dc16d8e058e9ace"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "integrity_guard",
+      "findings": [
+        {
+          "article_id": "article:6a4eae4993b86cb6c41a9eda",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "264cdcaa257fcf85f2bd5b32e5c5600d950319e029ecc22a8d777f9da4cb5b9b"
+          }
+        },
+        {
+          "article_id": "article:6a4eae4993b86cb6c41a9eda",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "264cdcaa257fcf85f2bd5b32e5c5600d950319e029ecc22a8d777f9da4cb5b9b"
+          }
+        },
+        {
+          "article_id": "article:c284e7087a77772333589f60",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "55a0bc58b7ee05aeebb4203bcce0a72f741fdd43b34f56b2ef25dd77973f03aa"
+          }
+        },
+        {
+          "article_id": "article:c284e7087a77772333589f60",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "55a0bc58b7ee05aeebb4203bcce0a72f741fdd43b34f56b2ef25dd77973f03aa"
+          }
+        },
+        {
+          "article_id": "article:6dd2a1ec653a6165e6d76664",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "c9495080be8013dcb5e705df5eb086de979cbe8fbf71daab3e770c9c3cbbbf0b"
+          }
+        },
+        {
+          "article_id": "article:6dd2a1ec653a6165e6d76664",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "c9495080be8013dcb5e705df5eb086de979cbe8fbf71daab3e770c9c3cbbbf0b"
+          }
+        },
+        {
+          "article_id": "article:6f9e0a7e6add82603799b89e",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "ecfe5c98c61b58523b2156d9bf18b4dc96ab5005e5877628abd48885cc226aac"
+          }
+        },
+        {
+          "article_id": "article:6f9e0a7e6add82603799b89e",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "ecfe5c98c61b58523b2156d9bf18b4dc96ab5005e5877628abd48885cc226aac"
+          }
+        },
+        {
+          "article_id": "article:f169d2c0a3dfc162b526e6c3",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "f4d580304f9081209f90cc4805829d2a124e7cbea1df8ddcac9a846544d45894"
+          }
+        },
+        {
+          "article_id": "article:f169d2c0a3dfc162b526e6c3",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "f4d580304f9081209f90cc4805829d2a124e7cbea1df8ddcac9a846544d45894"
+          }
+        },
+        {
+          "article_id": "article:d5ac8224a6911f13d2b9ae62",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "171880f0b8790398a35ad389918a557b6852472fe4e18cd945bfc91cd49538aa"
+          }
+        },
+        {
+          "article_id": "article:d5ac8224a6911f13d2b9ae62",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "171880f0b8790398a35ad389918a557b6852472fe4e18cd945bfc91cd49538aa"
+          }
+        },
+        {
+          "article_id": "article:fc5d00ae77319d27f68dc422",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "b445255877a744a1843f71d044952e5a7c6ad9cac51e98029d815dc85263a637"
+          }
+        },
+        {
+          "article_id": "article:fc5d00ae77319d27f68dc422",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "b445255877a744a1843f71d044952e5a7c6ad9cac51e98029d815dc85263a637"
+          }
+        },
+        {
+          "article_id": "article:79b2e06d5e8765b25c0fdd54",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "a22f46f590a36d6402fd86cee241e4cd71a385995426a12b2583c2c58d8fe9c0"
+          }
+        },
+        {
+          "article_id": "article:79b2e06d5e8765b25c0fdd54",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "a22f46f590a36d6402fd86cee241e4cd71a385995426a12b2583c2c58d8fe9c0"
+          }
+        },
+        {
+          "article_id": "article:34a7dfeba4466c441abcd666",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "beb35863b0be55b66e12ea8c4d114737a1a1116c3d312e30c10d83bcd24cf0ef"
+          }
+        },
+        {
+          "article_id": "article:34a7dfeba4466c441abcd666",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "beb35863b0be55b66e12ea8c4d114737a1a1116c3d312e30c10d83bcd24cf0ef"
+          }
+        },
+        {
+          "article_id": "article:e1647f82d862b080f8d80311",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "5a2a9d516d60d5877b0a83b12d34564f1ff01d9ae544b1fd29220b1599529e03"
+          }
+        },
+        {
+          "article_id": "article:e1647f82d862b080f8d80311",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "5a2a9d516d60d5877b0a83b12d34564f1ff01d9ae544b1fd29220b1599529e03"
+          }
+        },
+        {
+          "article_id": "article:e57662addc30716059f4f7c4",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "330e6503de8fe786f48c86537129bdf2e2bc5f727158106c8b905d35cc876276"
+          }
+        },
+        {
+          "article_id": "article:e57662addc30716059f4f7c4",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "330e6503de8fe786f48c86537129bdf2e2bc5f727158106c8b905d35cc876276"
+          }
+        },
+        {
+          "article_id": "article:524548e44b1e08c9b99e7668",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "cb4c604cda29a39769dbf54d932e5e94175226fe6968aeecf8618df2e49abe86"
+          }
+        },
+        {
+          "article_id": "article:524548e44b1e08c9b99e7668",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "cb4c604cda29a39769dbf54d932e5e94175226fe6968aeecf8618df2e49abe86"
+          }
+        },
+        {
+          "article_id": "article:c3c7ed61e4d79fc9ce6dfcb0",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "72e5eb3b3f8036a1dbccb8ed60dea87638408e1da1dc573c0dc16d8e058e9ace"
+          }
+        },
+        {
+          "article_id": "article:c3c7ed61e4d79fc9ce6dfcb0",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "72e5eb3b3f8036a1dbccb8ed60dea87638408e1da1dc573c0dc16d8e058e9ace"
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
