@@ -63,7 +63,7 @@ OFFICIAL_SPECIALIST_TERMS = {
 HOBBY_FIRST_PARTY_SPELLINGS = {
     # Original LT68 findings 47809297926; exact source-bound proper names.
     'shop.mattel.com': frozenset({'Mattel', 'DreamHouse'}),
-    'animaldiversity.org': frozenset({'Animal'}),
+    'animaldiversity.org': frozenset({'Animal', 'Tapinoma', 'sessile'}),
     'biokids.umich.edu': frozenset({'BioKIDS'}),
     'antcube.shop': frozenset({'ANTCUBE', 'Messor', 'barbarus', 'Camponotus', 'nicobarensis'}),
     'en.wikipedia.org': frozenset({'Messor', 'barbarus', 'Formicarium'}),
