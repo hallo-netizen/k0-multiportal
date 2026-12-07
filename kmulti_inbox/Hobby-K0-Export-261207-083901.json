@@ -1,0 +1,59 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 1,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Ein passendes Buch über Aeroponik auswählen",
+                "target_keyword": "aeroponik buch",
+                "category": "aeroponik-vergleich-kaufberatung",
+                "article_type": "Beratung",
+                "plan_slot": "5fb8e3f0a524b22734579c1da0809833751c74896727336d11566a2502f2f57d"
+            }
+        ],
+        "batch_sha256": "9c43457f4dbbfe12551f81bde6eb08128b80d9f7274c008b211cb18c97bee77d"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "www.hobby-depot.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 1,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Ein passendes Buch über Aeroponik auswählen",
+                    "target_keyword": "aeroponik buch",
+                    "category": "aeroponik-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "5fb8e3f0a524b22734579c1da0809833751c74896727336d11566a2502f2f57d"
+                }
+            ],
+            "batch_sha256": "9c43457f4dbbfe12551f81bde6eb08128b80d9f7274c008b211cb18c97bee77d"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Ein passendes Buch über Aeroponik auswählen",
+                    "target_keyword": "aeroponik buch",
+                    "category": "aeroponik-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "5fb8e3f0a524b22734579c1da0809833751c74896727336d11566a2502f2f57d"
+                },
+                "order_id": "TXE-b2a432952aa71ea2a93f1f3e30477b38",
+                "article_id": "article:cb8a9f94713a444b6834aae4",
+                "search_intent": "Ein Buch über Aeroponik für das eigene Hobby nach fachlichem Schwerpunkt, Verständlichkeit, Praxisbezug und Eignung für den eigenen Wissensstand auswählen. Der Gegenstand ist Fachlektüre, nicht die Auswahl einer Anlage. Konkrete Buchtitel und ihre Eignung sind erst bei der späteren Artikelerstellung anhand belegbarer Informationen zu bestimmen."
+            }
+        ],
+        "manifest_sha256": "2a33b436a4f179f76dc27255a4b16d9be122ab40fa1611bc2e979cee3c63f198"
+    }
+}
