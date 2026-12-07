@@ -4,7 +4,6 @@ on:
     branches: [k0-offline-rule-bindings-20261027]
     paths:
       - 'offline_writer_dev/hobby_trial/kmulti_lt68.py'
-      - 'kmulti_author_drafts/*.json'
       - 'offline_writer_dev/hobby_trial/fixtures/kmulti_hobby_3_authored_faq.json'
       - '.github/workflows/kmulti-real-lt68.yml'
   workflow_dispatch:
