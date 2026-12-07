@@ -2,10 +2,131 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "9c43457f4dbbfe12551f81bde6eb08128b80d9f7274c008b211cb18c97bee77d",
-  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
-  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
-  "reason": "ORIGINAL_RESEARCH_OWNER_REPAIR_REQUIRED:SOURCE_REAL_RETRIEVAL_FAILED:HTTPError_429:ORIGINAL_URL:https://www.igi-global.com/book/utilizing-aeroponics-techniques-improved-farming/332770",
-  "next_submission_same_existing_file": "kmulti_research_requests/9c43457f4dbbfe12551f81bde6eb08128b80d9f7274c008b211cb18c97bee77d.json",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
+    {
+      "article_id": "article:cb8a9f94713a444b6834aae4",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 259,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 873,
+          "length": 7,
+          "replacements": [
+            "Tertiärs",
+            "Ateliers",
+            "Texters",
+            "Diktiert",
+            "Theaters",
+            "Tendiert",
+            "Textes",
+            "Tertiäre",
+            "Texter",
+            "Reviers",
+            "Täters",
+            "Taxiert",
+            "Täufers",
+            "Tertiäres",
+            "Triers",
+            "Meiers",
+            "Tendiere",
+            "Tellers",
+            "Rentiers",
+            "Teilers"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1995,
+          "length": 7,
+          "replacements": [
+            "Gürtels",
+            "Kurzes",
+            "Gurtes",
+            "Kühles",
+            "Gourmets",
+            "Harleys",
+            "Gullys",
+            "Huxleys",
+            "Gurrens",
+            "Journeys",
+            "Gürtens",
+            "Marleys",
+            "Surveys",
+            "Gürtlers"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2004,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3024,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3902,
+          "length": 6,
+          "replacements": [
+            "Gürtel",
+            "Kurze",
+            "Gurken",
+            "Kurzen",
+            "Harley",
+            "Kurzer",
+            "Gully",
+            "Kurzem",
+            "Gurke",
+            "Kürzer",
+            "Gurte",
+            "Kurzes",
+            "Gurten",
+            "Kühlen",
+            "Gülle",
+            "Kühle",
+            "Gurgel",
+            "Kühler",
+            "Gurtes",
+            "Kürte"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5515,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6013,
+          "length": 10,
+          "replacements": []
+        }
+      ]
+    }
+  ],
+  "next_submission_same_existing_file": "kmulti_author_drafts/9c43457f4dbbfe12551f81bde6eb08128b80d9f7274c008b211cb18c97bee77d.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
   "publish_allowed": false

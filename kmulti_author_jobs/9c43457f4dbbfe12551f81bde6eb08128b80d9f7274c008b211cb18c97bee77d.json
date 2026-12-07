@@ -1,30 +1,133 @@
 {
-  "contract": "KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1",
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "9c43457f4dbbfe12551f81bde6eb08128b80d9f7274c008b211cb18c97bee77d",
-  "status": "WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_wordpress_identity": "CURRENT_VERIFIED_BATCH",
-  "item_count": 1,
-  "items": [
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:cb8a9f94713a444b6834aae4",
-      "original_five_fields": {
-        "title": "Ein passendes Buch über Aeroponik auswählen",
-        "target_keyword": "aeroponik buch",
-        "category": "aeroponik-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "5fb8e3f0a524b22734579c1da0809833751c74896727336d11566a2502f2f57d"
-      },
-      "search_intent_from_original_wordpress": "Ein Buch über Aeroponik für das eigene Hobby nach fachlichem Schwerpunkt, Verständlichkeit, Praxisbezug und Eignung für den eigenen Wissensstand auswählen. Der Gegenstand ist Fachlektüre, nicht die Auswahl einer Anlage. Konkrete Buchtitel und ihre Eignung sind erst bei der späteren Artikelerstellung anhand belegbarer Informationen zu bestimmen.",
-      "existing_research_order": "kmulti_research_orders/9c43457f4dbbfe12551f81bde6eb08128b80d9f7274c008b211cb18c97bee77d.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 259,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 873,
+          "length": 7,
+          "replacements": [
+            "Tertiärs",
+            "Ateliers",
+            "Texters",
+            "Diktiert",
+            "Theaters",
+            "Tendiert",
+            "Textes",
+            "Tertiäre",
+            "Texter",
+            "Reviers",
+            "Täters",
+            "Taxiert",
+            "Täufers",
+            "Tertiäres",
+            "Triers",
+            "Meiers",
+            "Tendiere",
+            "Tellers",
+            "Rentiers",
+            "Teilers"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1995,
+          "length": 7,
+          "replacements": [
+            "Gürtels",
+            "Kurzes",
+            "Gurtes",
+            "Kühles",
+            "Gourmets",
+            "Harleys",
+            "Gullys",
+            "Huxleys",
+            "Gurrens",
+            "Journeys",
+            "Gürtens",
+            "Marleys",
+            "Surveys",
+            "Gürtlers"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2004,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3024,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3902,
+          "length": 6,
+          "replacements": [
+            "Gürtel",
+            "Kurze",
+            "Gurken",
+            "Kurzen",
+            "Harley",
+            "Kurzer",
+            "Gully",
+            "Kurzem",
+            "Gurke",
+            "Kürzer",
+            "Gurte",
+            "Kurzes",
+            "Gurten",
+            "Kühlen",
+            "Gülle",
+            "Kühle",
+            "Gurgel",
+            "Kühler",
+            "Gurtes",
+            "Kürte"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5515,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6013,
+          "length": 10,
+          "replacements": []
+        }
+      ]
     }
   ],
-  "source_owner_must_verify_original_facts": true,
-  "writer_must_return_to_existing_inbox": "kmulti_author_drafts/9c43457f4dbbfe12551f81bde6eb08128b80d9f7274c008b211cb18c97bee77d.json",
+  "next_submission_same_existing_file": "kmulti_author_drafts/9c43457f4dbbfe12551f81bde6eb08128b80d9f7274c008b211cb18c97bee77d.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
-  "writer_allowed_before_source_review": false,
   "publish_allowed": false
 }
