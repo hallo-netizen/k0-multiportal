@@ -1,0 +1,24 @@
+name: PV one-time original local simulation inputs
+on:
+  push:
+    branches: [test/hab-produktvergleich-anschluss-20261204]
+    paths: ['.github/workflows/pv-original-source-snapshot-20261207.yml']
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4258174d7bf8b8c6afddb324ea36774e8302b96c
+          persist-credentials: false
+      - run: |
+          git rev-parse HEAD > ORIGINAL_COMMIT.txt
+          tar -czf original-kmulti-source.tar.gz ORIGINAL_COMMIT.txt offline_writer_dev offline_rules .github/workflows/kmulti-full-chain-simulation.yml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PV-original-local-simulation-source
+          path: original-kmulti-source.tar.gz
+          retention-days: 1
