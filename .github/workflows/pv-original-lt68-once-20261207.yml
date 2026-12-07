@@ -1,0 +1,57 @@
+name: PV one-time original LanguageTool check
+on:
+  push:
+    branches: [test/hab-produktvergleich-anschluss-20261204]
+    paths: ['.github/workflows/pv-original-lt68-once-20261207.yml']
+permissions:
+  contents: read
+jobs:
+  language:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4258174d7bf8b8c6afddb324ea36774e8302b96c
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Exact original manuscript and original pinned language owner
+        run: |
+          set -euo pipefail
+          mkdir -p evidence /tmp/pv-lt68
+          python - <<'PY'
+          import base64,zlib,json,hashlib
+          from pathlib import Path
+          draft=json.loads(zlib.decompress(base64.b64decode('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')))
+          assert hashlib.sha256(draft['articles'][0]['html'].encode()).hexdigest()=='cdf184163ba66540b6df1b93ff71de43b983319c4f9eb586450c6a6dc3d06dd0'
+          text=draft['articles'][0]['html']
+          for old,new in [["84,5×46,5×30 mm","84.5 × 46.5 × 30 mm"],["50×50×15 mm","50 × 50 × 15 mm"],["geeignete Tapo-Zentrale","geeignete Zentrale von Tapo"],["Die angegebenen Laufzeiten beruhen auf unterschiedlichen Betriebsbedingungen. Deshalb eignen sich die Werte nicht für eine direkte Rangliste der Batterielaufzeit.","Die Maße stehen in der Schreibweise der Datenblätter. Tapo und Aqara nennen Laufzeiten unter unterschiedlichen Betriebsbedingungen; deshalb ergibt sich daraus keine direkte Rangliste."],["Unterschiedliche Batterietypen allein erlauben keine Aussage über die langfristigen Kosten.","Die AAA-Batterien des Tapo T300 und die CR2032-Knopfzelle des Aqara Sensors allein erlauben keine Aussage über die langfristigen Kosten."],["Hub-Alarm: bis 1,5 J.; solo: &gt;2 J.","Mit Hub-Alarmen bis 1,5 Jahre"],["Die passende Zentrale entscheidet zuerst über die App-Nutzung; die Gehäusegröße und der Batterietyp helfen anschließend bei der Auswahl.","Die passende Zentrale von Tapo oder Aqara entscheidet zuerst über die App-Nutzung; anschließend helfen Gehäusegröße und Batterietyp bei der Auswahl."],["Für beide Modelle ist bei App-Nutzung die erforderliche Zentrale zu berücksichtigen.","Bei Tapo wie bei Aqara ist für die App-Nutzung die erforderliche Zentrale zu berücksichtigen."],["Ohne vorhandene Zentrale solltest du die dafür nötige Anschaffung mit einrechnen.","Ohne vorhandene Zentrale solltest du bei Tapo wie bei Aqara die dafür nötige Anschaffung mit einrechnen."]]:
+              assert text.count(old)==1,old
+              text=text.replace(old,new)
+          draft['articles'][0]['html']=text
+          assert hashlib.sha256(text.encode()).hexdigest()=='4594d1beeb839f8df7a436722f4e22e800e2be88294da2a2a10c3e1ddc453028'
+          Path('evidence/draft.json').write_text(json.dumps(draft,ensure_ascii=False,indent=2))
+          PY
+          curl --fail --location --connect-timeout 20 --max-time 150 'https://github.com/jxmorris12/language_tool_python/releases/download/LanguageTool-6.8/LanguageTool-6.8.zip' -o /tmp/pv-lt68/LanguageTool-6.8.zip
+          echo '6a7f6b67b779ae9505f7579f0c41453ea8d1bd72ae750bdc2c55ba974281467d  /tmp/pv-lt68/LanguageTool-6.8.zip' | sha256sum -c -
+          unzip -q /tmp/pv-lt68/LanguageTool-6.8.zip -d /tmp/pv-lt68
+          python - <<'PY'
+          import sys,json,hashlib
+          from pathlib import Path
+          sys.path.insert(0,'offline_writer_dev/hobby_trial')
+          from kmulti_lt68 import check_language,visible_text
+          d=json.loads(Path('evidence/draft.json').read_text())
+          assert hashlib.sha256(visible_text(d['articles'][0]['html']).encode()).hexdigest()=='57c82005e66bebd4b3d1e4fcef3cb1ce5118465522bd8e14711723960f811c6d'
+          r=check_language('/tmp/pv-lt68/LanguageTool-6.8/languagetool-commandline.jar',d['articles'])
+          Path('evidence/language.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps(r,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PV-original-LT68-evidence
+          path: evidence/
+          retention-days: 1
