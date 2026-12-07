@@ -4408,6 +4408,65 @@
           "finding": "DOI, Methoden und Ergebnisse im Volltext nachvollziehbar."
         }
       }
+    },
+    {
+      "publisher": "Eve Systems GmbH",
+      "hosts": [
+        "www.evehome.com"
+      ],
+      "source_type": "MANUFACTURER",
+      "scopes": [
+        "OWN_PRODUCT",
+        "OWN_DOCUMENTATION",
+        "OWN_PRODUCT_SPECIFICATION"
+      ],
+      "decision": "ADMITTED",
+      "reviewed_on": "2026-12-07",
+      "reviewed_by": "Existing shared research owner (ChatGPT); original manufacturer documents inspected, no independent human review claimed",
+      "criteria": {
+        "origin": {
+          "evidence_url": "https://www.evehome.com/de/impressum",
+          "finding": "Impressum nennt Eve Systems GmbH, Ridlerstr. 57, München, HRB 108591."
+        },
+        "competence": {
+          "evidence_url": "https://www.evehome.com/de/support/eve-cam",
+          "finding": "Eigener Produktsupport dokumentiert die Rücksetztaste und Netzwerkvoraussetzungen für Eve Cam."
+        },
+        "traceability": {
+          "evidence_url": "https://www.evehome.com/de/support/eve-outdoor-cam",
+          "finding": "Separater Produktsupport nennt für Eve Outdoor Cam die vollständige Rücksetzung einschließlich HomeKit und das LED-Signal."
+        }
+      }
+    },
+    {
+      "publisher": "Imou / Hangzhou Huacheng Network Technology",
+      "hosts": [
+        "www.imou.com",
+        "static-website.imou.com"
+      ],
+      "source_type": "MANUFACTURER",
+      "scopes": [
+        "OWN_PRODUCT",
+        "OWN_DOCUMENTATION",
+        "OWN_PRODUCT_SPECIFICATION"
+      ],
+      "decision": "ADMITTED",
+      "reviewed_on": "2026-12-07",
+      "reviewed_by": "Existing shared research owner (ChatGPT); original manufacturer documents inspected, no independent human review claimed",
+      "criteria": {
+        "origin": {
+          "evidence_url": "https://www.imou.com/de/about-us/contact-us",
+          "finding": "Offizielle Kontaktseite nennt den technischen Produktsupport und Geschäftsadresse in Hangzhou."
+        },
+        "competence": {
+          "evidence_url": "https://www.imou.com/de/product/detail/cruiser",
+          "finding": "Hersteller beschreibt die eigene Cruiser-Kamera, Schutzart und Speicheroptionen."
+        },
+        "traceability": {
+          "evidence_url": "https://static-website.imou.com/e8323d77-837a-47ea-a958-64315dcf8030.pdf",
+          "finding": "Visuell geprüfte Original-Spezifikation der Cruiser 2C 5MP nennt Stromversorgung, Netzwerk, Speicher und Schutzart."
+        }
+      }
     }
   ]
 }
