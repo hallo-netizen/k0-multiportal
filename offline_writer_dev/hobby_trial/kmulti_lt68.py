@@ -135,6 +135,9 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
 # Exact spelling of names in verified original Hab source references.
 # Keep the normal spelling rule active for all unrelated words and sources.
 HAB_SOURCE_PRODUCT_SPELLINGS = {
+    # Exact first-party spellings from original LT68 findings, run 47776157212.
+    'https://mathfel.de/produkt/funk-video-tuersprechanlage/': frozenset({'Mathfel'}),
+    'https://support.ezviz.com/de-de/faq/article/How-to-reset-the-EZVIZ-security-camera': frozenset({'EZVIZ', 'EZVIZ-Kamera'}),
     # Exact first-party model names and compounds from original LT68 findings, run 47676018670.
     'https://ritto.de/': frozenset({'Ritto', 'Comelit-Gruppe', 'Ritto-Türsprechanlage', 'Ritto-Katalog', 'Ritto-Anlage'}),
     'https://ritto.de/produkt/rge2094150': frozenset({'Listo-Set', 'Listo-Sets'}),
