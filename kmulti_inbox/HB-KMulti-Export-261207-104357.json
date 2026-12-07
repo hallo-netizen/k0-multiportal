@@ -1,0 +1,85 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 2,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Türsprechanlage mit Kamera für eine Zweidrahtleitung auswählen",
+                "target_keyword": "sprechanlage mit kamera 2-draht",
+                "category": "c22-video-tuersprechanlage-auswahl-beratung-01c1d7a9d9",
+                "article_type": "Beratung",
+                "plan_slot": "941684d73d7d802b3522e39a755113b9546a857385dd99033fb05331f1477425"
+            },
+            {
+                "title": "Eine Türsprechanlage mit Kamera und Briefkasten auswählen",
+                "target_keyword": "sprechanlage mit kamera und briefkasten",
+                "category": "c22-video-tuersprechanlage-auswahl-beratung-01c1d7a9d9",
+                "article_type": "Beratung",
+                "plan_slot": "49a95c72db8cb690a5125ba0c7c49c15c9d55e613f89f43d24bce7e80d341696"
+            }
+        ],
+        "batch_sha256": "3e910747b41edc478971ab615945ba0f579167f572bc0b2d9a716214d80fcf04"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "hab-und-bewahr.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 2,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Türsprechanlage mit Kamera für eine Zweidrahtleitung auswählen",
+                    "target_keyword": "sprechanlage mit kamera 2-draht",
+                    "category": "c22-video-tuersprechanlage-auswahl-beratung-01c1d7a9d9",
+                    "article_type": "Beratung",
+                    "plan_slot": "941684d73d7d802b3522e39a755113b9546a857385dd99033fb05331f1477425"
+                },
+                {
+                    "title": "Eine Türsprechanlage mit Kamera und Briefkasten auswählen",
+                    "target_keyword": "sprechanlage mit kamera und briefkasten",
+                    "category": "c22-video-tuersprechanlage-auswahl-beratung-01c1d7a9d9",
+                    "article_type": "Beratung",
+                    "plan_slot": "49a95c72db8cb690a5125ba0c7c49c15c9d55e613f89f43d24bce7e80d341696"
+                }
+            ],
+            "batch_sha256": "3e910747b41edc478971ab615945ba0f579167f572bc0b2d9a716214d80fcf04"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Türsprechanlage mit Kamera für eine Zweidrahtleitung auswählen",
+                    "target_keyword": "sprechanlage mit kamera 2-draht",
+                    "category": "c22-video-tuersprechanlage-auswahl-beratung-01c1d7a9d9",
+                    "article_type": "Beratung",
+                    "plan_slot": "941684d73d7d802b3522e39a755113b9546a857385dd99033fb05331f1477425"
+                },
+                "order_id": "TXE-e10ca596a79be3e1948668c616d3ab2d",
+                "article_id": "article:658bf60aecdfc14416df0bcc",
+                "search_intent": "Eine vollständige Video-Türsprechanlage mit Gegensprechen, Außen- und Innenstation für eine vorhandene Zweidrahtleitung auswählen und die Systemkompatibilität beurteilen."
+            },
+            {
+                "metadata_binding": {
+                    "title": "Eine Türsprechanlage mit Kamera und Briefkasten auswählen",
+                    "target_keyword": "sprechanlage mit kamera und briefkasten",
+                    "category": "c22-video-tuersprechanlage-auswahl-beratung-01c1d7a9d9",
+                    "article_type": "Beratung",
+                    "plan_slot": "49a95c72db8cb690a5125ba0c7c49c15c9d55e613f89f43d24bce7e80d341696"
+                },
+                "order_id": "TXE-e80f663a86fd504612fd5505503a6b98",
+                "article_id": "article:4536b3ebac27433f038f9dc0",
+                "search_intent": "Eine Video-Türsprechanlage als Kombination mit einem Briefkasten für den Eingangsbereich auswählen, mit Schwerpunkt auf gemeinsamer Anordnung, baulicher Integration und Systemkompatibilität."
+            }
+        ],
+        "manifest_sha256": "e32b9c723c9c74a2b6cb07f7c2175e08fab747077c9df433f7e397039d0e5edc"
+    }
+}
