@@ -135,6 +135,9 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
 # Exact spelling of names in verified original Hab source references.
 # Keep the normal spelling rule active for all unrelated words and sources.
 HAB_SOURCE_PRODUCT_SPELLINGS = {
+    # Exact first-party model and brand spellings from original LT68 findings, run 47800460872.
+    'https://reolink.com/de/product/omvi-3i-poe/': frozenset({'Reolink', 'Reolink-Kameras', 'OMVI', 'PoE'}),
+    'https://reolink.com/de/product/omvi-2i-ultra/': frozenset({'Reolink', 'OMVI'}),
     # Exact first-party spellings from original LT68 findings, run 47776157212.
     'https://mathfel.de/produkt/funk-video-tuersprechanlage/': frozenset({'Mathfel'}),
     'https://support.ezviz.com/de-de/faq/article/How-to-reset-the-EZVIZ-security-camera': frozenset({'EZVIZ', 'EZVIZ-Kamera'}),
