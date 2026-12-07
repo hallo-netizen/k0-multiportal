@@ -61,6 +61,10 @@ OFFICIAL_SPECIALIST_TERMS = {
 # Only terms belonging to an actually linked first-party publisher are eligible.
 # Do not auto-correct immutable manufacturer names into unrelated dictionary words.
 HOBBY_FIRST_PARTY_SPELLINGS = {
+    # Exact original book titles/author names verified from the linked publishers.
+    # Original LT68 findings run 47774127614; source receipt 9c43457f.
+    'routledge.com': frozenset({'Aeroponics', 'Gurley'}),
+    'mamaeditions.com': frozenset({'Texier'}),
     # Verified manufacturer product names and original publishers; LT run 47557489651.
     # Actual source-bound names, original research receipt 5ebdb717, LT run 47641955440.
     'terraaquatica.com': frozenset({'GHE', 'Aquatica', 'HydroCloner-Geräte', 'CultiMate', 'Aero', 'HydroCloner', 'Neoprenscheiben', 'GrowStream', 'HydroCloner-Modelle', 'Neoprenringen', 'Neoprenscheibe', 'GrowStream-System'}),
