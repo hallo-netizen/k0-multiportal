@@ -61,6 +61,14 @@ OFFICIAL_SPECIALIST_TERMS = {
 # Only terms belonging to an actually linked first-party publisher are eligible.
 # Do not auto-correct immutable manufacturer names into unrelated dictionary words.
 HOBBY_FIRST_PARTY_SPELLINGS = {
+    # Original LT68 findings 47809297926; exact source-bound proper names.
+    'shop.mattel.com': frozenset({'Mattel', 'DreamHouse'}),
+    'animaldiversity.org': frozenset({'Animal'}),
+    'biokids.umich.edu': frozenset({'BioKIDS'}),
+    'antcube.shop': frozenset({'ANTCUBE', 'Messor', 'barbarus', 'Camponotus', 'nicobarensis'}),
+    'en.wikipedia.org': frozenset({'Messor', 'barbarus', 'Formicarium'}),
+    'rowohlt.de': frozenset({'Foitzik'}),
+    'diplomica-verlag.de': frozenset({'Formikarien'}),
     # Exact original book titles/author names verified from the linked publishers.
     # Original LT68 findings run 47774127614; source receipt 9c43457f.
     'routledge.com': frozenset({'Aeroponics', 'Gurley'}),
