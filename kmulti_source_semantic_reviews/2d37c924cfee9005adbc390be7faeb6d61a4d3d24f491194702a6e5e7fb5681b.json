@@ -1,0 +1,701 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1",
+  "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_BY_ORIGINAL_SOURCE_OWNER",
+  "source_batch_sha256": "2d37c924cfee9005adbc390be7faeb6d61a4d3d24f491194702a6e5e7fb5681b",
+  "original_portal_id": "hab_und_bewahr",
+  "original_author_manuscript_blob_sha": "51d2d8173565c6e492983e625dcc30bedf138734",
+  "original_source_receipt_sha256": "86a402e6dd2fe2f4153a5fdde16fa5489391b751a00ff39e06aa85dc5098ef75",
+  "original_official_source_count": 7,
+  "reviewed_fact_count": 27,
+  "reviewed_article_count": 9,
+  "independent_human_review_claimed": false,
+  "unresolved_semantic_findings": 0,
+  "publish_allowed": false,
+  "wordpress_import_created": false,
+  "items": [
+    {
+      "article_id": "article:e544bbb5cb58d6c1f2bc9911",
+      "plan_slot": "0de9a6209ae4de733113433bb4d5582e22d6b3430ab6d978b15ef9f14bd0ca70",
+      "html_sha256": "4ce4dc20d65d6322897cf5bacb3110f31418a077bae6f4407f880b78896ab29c",
+      "fact_ids": [
+        "fc0d35ea7e12e52a",
+        "80025c6707a89fac",
+        "39dd186b18f42038"
+      ],
+      "reviewed_source_claim_count": 3,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "source_claim_review": [
+        {
+          "fact_id": "fc0d35ea7e12e52a",
+          "source_url": "https://burg.biz/collections/tuer-fenstersicherheit/products/door-eguard-dg-8200-w",
+          "evidence_text": "Türstärke von 38 bis 110 mm",
+          "scope_review": "38 bis 110 mm werden ausschließlich auf das konkrete DG-8200-Beispiel bezogen."
+        },
+        {
+          "fact_id": "80025c6707a89fac",
+          "source_url": "https://burg.biz/collections/tuer-fenstersicherheit/products/door-eguard-dg-8200-w",
+          "evidence_text": "mindestens 14 mm und bei maximal 32 mm",
+          "scope_review": "14 bis 32 mm werden als erforderlicher Bohrungsbereich des Beispiels, nicht als allgemeines Normmaß, genannt."
+        },
+        {
+          "fact_id": "39dd186b18f42038",
+          "source_url": "https://burg.biz/collections/tuer-fenstersicherheit/products/door-eguard-dg-8200-w",
+          "evidence_text": "ist batteriebetrieben",
+          "scope_review": "Der Batteriebetrieb wird nur für das beschriebene Gerät angegeben; Laufzeit und Batterietyp bleiben offene Auswahlfragen."
+        }
+      ],
+      "semantic_review_notes": "Kaufberatung trennt mechanische Passung, Bedienung und Versorgung. Maße und Batteriebetrieb bleiben modellgebunden; weitere Funktionen werden als Fragen statt Zusagen formuliert. Datenschutz und Zustimmung sind ausdrücklich zu klären.",
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:e544bbb5cb58d6c1f2bc9911",
+        "article_html_sha256": "4ce4dc20d65d6322897cf5bacb3110f31418a077bae6f4407f880b78896ab29c",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Merkmal",
+                "Beispiel oder Auswahl",
+                "Kaufentscheidung"
+              ],
+              "rows": [
+                [
+                  "Türstärke",
+                  "Türstärke 38 bis 110 mm",
+                  "Passendes Türblatt erforderlich"
+                ],
+                [
+                  "Bohrung",
+                  "Bohrung von 14 bis 32 mm",
+                  "Vorhandene Öffnung messen"
+                ],
+                [
+                  "Versorgung",
+                  "Betrieb mit Batterien",
+                  "Batteriefach erreichbar halten"
+                ],
+                [
+                  "Bildschirm",
+                  "Bedienplatz an der Innenseite",
+                  "Freie Montagefläche prüfen"
+                ]
+              ]
+            },
+            "reader_task": "Vor Bestellung Tür und Öffnung messen, Versorgung und Bildschirmplatz mit den Angaben vergleichen.",
+            "reason": "Die vier Zeilen unterscheiden Maßgrenzen, Bohrung, Versorgung und Montagefläche; die jeweils zugehörige Kaufentscheidung macht das Beispiel unmittelbar nutzbar."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:b74e547feb27f9e36ac28392",
+      "plan_slot": "4528e33463bf2c32e4580819665dd58811a878704b3c08c7c20802a03682c892",
+      "html_sha256": "00fe902d8b20e51255509d9ac3bc75c5da96b46a2ca04b7052a7856cce8cf501",
+      "fact_ids": [
+        "79fa551a3925975e",
+        "af3b9173c651f719",
+        "c52ba6d6b9bcd3de"
+      ],
+      "reviewed_source_claim_count": 3,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "source_claim_review": [
+        {
+          "fact_id": "79fa551a3925975e",
+          "source_url": "https://www.siedle.de/de-de/produkte/set-cvb-850-1-e-w-video-set-siedle-basic/",
+          "evidence_text": "integrierter Türöffner- und Lichtkontakt",
+          "scope_review": "Der Türöffnerkontakt gehört zum Netzgerät des beschriebenen Sets; daraus wird keine universelle Schlosskompatibilität abgeleitet."
+        },
+        {
+          "fact_id": "af3b9173c651f719",
+          "source_url": "https://www.siedle.de/de-de/produkte/set-cvb-850-1-e-w-video-set-siedle-basic/",
+          "evidence_text": "Video-Innenstation Siedle Basic",
+          "scope_review": "Die Video-Innenstation wird als Bestandteil dieses Sets genannt."
+        },
+        {
+          "fact_id": "c52ba6d6b9bcd3de",
+          "source_url": "https://www.siedle.de/de-de/produkte/set-cvb-850-1-e-w-video-set-siedle-basic/",
+          "evidence_text": "10 Bus-Adressen",
+          "scope_review": "Zehn Bus-Adressen werden korrekt als Adressbedarf behandelt, ausdrücklich nicht mit zehn beliebigen Geräten gleichgesetzt."
+        }
+      ],
+      "semantic_review_notes": "Die Anlage wird als Kombination aus Netzgerät, Innenstation, Bus und Schloss behandelt. Die Empfehlung zur fachgerechten Installation und Störungsbetrachtung überträgt die Herstellerangaben nicht auf unbestimmte Geräte.",
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:b74e547feb27f9e36ac28392",
+        "article_html_sha256": "00fe902d8b20e51255509d9ac3bc75c5da96b46a2ca04b7052a7856cce8cf501",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Bauteil",
+                "Angabe zum Basic-Set",
+                "Planungsfrage"
+              ],
+              "rows": [
+                [
+                  "Netzgerät",
+                  "Integrierter Öffnerkontakt",
+                  "Passender Türöffner"
+                ],
+                [
+                  "Innenstation",
+                  "Im Set enthalten",
+                  "Geeigneter Bedienplatz"
+                ],
+                [
+                  "Bus",
+                  "Zehn Bus-Adressen",
+                  "Tatsächlicher Adressbedarf"
+                ],
+                [
+                  "Schloss",
+                  "Vorhandene Türtechnik",
+                  "Eignung durch Fachbetrieb"
+                ]
+              ]
+            },
+            "reader_task": "Angebote für bestehende und neue Komponenten auf Vollständigkeit und Eignung vergleichen.",
+            "reason": "Die vier Zeilen verbinden das jeweilige Bauteil mit konkreter Planungsfrage; die Zahl der Bus-Adressen wird nicht als pauschale Gerätezusage dargestellt."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:25182db72adbc0f6b1b6b7af",
+      "plan_slot": "2a76edaf46e04052dc305888ccfec68a8da6475c11d392e21355b65a0e8d0aef",
+      "html_sha256": "34a0d2ca7d7c43065cf0f79deb90369ac7996d1ce378307909603e51557c0615",
+      "fact_ids": [
+        "2cd45a76deb166cf",
+        "a36ba87c97580c80",
+        "67d2b0e759d319f3"
+      ],
+      "reviewed_source_claim_count": 3,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "source_claim_review": [
+        {
+          "fact_id": "2cd45a76deb166cf",
+          "source_url": "https://burg.biz/collections/tuer-fenstersicherheit/products/door-eguard-dg-8200-w",
+          "evidence_text": "Durchmesser für die Bohrung",
+          "scope_review": "Die vorhandene Öffnung wird beim konkreten digitalen Ersatzspion vorausgesetzt; keine Aussage über sämtliche Spione."
+        },
+        {
+          "fact_id": "a36ba87c97580c80",
+          "source_url": "https://ring.com/de/de/support/articles/i1dd9/install-no-drill-mount-Ring-battery-doorbells?redirect=true",
+          "evidence_text": "selbsthaftende Halterung für akkubetriebene Videotürklingeln",
+          "scope_review": "Die Ring-Halterung wird auf bestimmte akkubetriebene Klingeln beschränkt; Kompatibilität ist vor Kauf zu klären."
+        },
+        {
+          "fact_id": "67d2b0e759d319f3",
+          "source_url": "https://ring.com/de/de/support/articles/i1dd9/install-no-drill-mount-Ring-battery-doorbells?redirect=true",
+          "evidence_text": "doppelseitigem Klebeband",
+          "scope_review": "Doppelseitiges Klebeband beschreibt die vorgesehene Befestigung, keine Garantie für beliebige Untergründe."
+        }
+      ],
+      "semantic_review_notes": "Der Text unterscheidet den Austausch in einer vorhandenen Bohrung von einer getrennten Videoklingel. Die Klebemontage wird nicht als schadensfreie oder rechtlich generell zulässige Montage garantiert.",
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:25182db72adbc0f6b1b6b7af",
+        "article_html_sha256": "34a0d2ca7d7c43065cf0f79deb90369ac7996d1ce378307909603e51557c0615",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Ausgangslage",
+                "Geeigneter Ansatz",
+                "Voraussetzung"
+              ],
+              "rows": [
+                [
+                  "Spion vorhanden",
+                  "Digitaler Ersatzspion",
+                  "Passende vorhandene Öffnung"
+                ],
+                [
+                  "Keine Öffnung",
+                  "Separate Videotürklingel",
+                  "Zulässiger Montageplatz"
+                ],
+                [
+                  "Glatter Untergrund",
+                  "Selbsthaftende Halterung",
+                  "Freigabe laut Anleitung"
+                ],
+                [
+                  "Gemeinschaftlicher Flur",
+                  "Montage vorher abstimmen",
+                  "Zustimmung und Datenschutz"
+                ]
+              ]
+            },
+            "reader_task": "Je nach vorhandener Öffnung und Montageort einen geeigneten Ansatz auswählen.",
+            "reason": "Vorhandener Spion, fehlende Öffnung, geeigneter Untergrund und gemeinschaftlicher Flur ergeben vier unterschiedliche Entscheidungen mit klaren Voraussetzungen."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:9a4329f92001449f662b64ce",
+      "plan_slot": "32df8ab93cfb2af0efb4a9faaa728260d2b1dcb45f430bea38146fac21a964fc",
+      "html_sha256": "e10bb655c8f5973a33d1486ab9d28b9be9dfb7be4cc9f13f89f315b68155588d",
+      "fact_ids": [
+        "d670f2921a17d656",
+        "2e34575e98224df1",
+        "fe111909c4eccde9"
+      ],
+      "reviewed_source_claim_count": 3,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "source_claim_review": [
+        {
+          "fact_id": "d670f2921a17d656",
+          "source_url": "https://www.siedle.de/de-de/produkte/vib-150-0-video-innenstation-siedle-basic/",
+          "evidence_text": "3,5 Zoll",
+          "scope_review": "Die Displaygröße von 3,5 Zoll wird auf die beschriebene Siedle-Basic-Innenstation bezogen."
+        },
+        {
+          "fact_id": "2e34575e98224df1",
+          "source_url": "https://www.siedle.de/de-de/produkte/vib-150-0-video-innenstation-siedle-basic/",
+          "evidence_text": "Farbe und Helligkeit in sieben Stufen einstellbar",
+          "scope_review": "Sieben Einstellstufen gelten für Farbe und Helligkeit des Beispiels, nicht für andere Modelle."
+        },
+        {
+          "fact_id": "fe111909c4eccde9",
+          "source_url": "https://www.siedle.de/de-de/produkte/vib-150-0-video-innenstation-siedle-basic/",
+          "evidence_text": "Türöffner-/Lichtfunktion über Busleitung",
+          "scope_review": "Die Busansteuerung der Türöffnung wird als Eigenschaft des Beispiels genannt; konkrete Komponenten müssen abgestimmt sein."
+        }
+      ],
+      "semantic_review_notes": "Die Kaufberatung verknüpft konkretes Displaybeispiel, Darstellungsstufen und Bus-Türöffnung mit Bedienplatz und Kompatibilität. Einbau, Licht und tatsächliche Bedienung sind Empfehlungen, keine Modellzusagen.",
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:9a4329f92001449f662b64ce",
+        "article_html_sha256": "e10bb655c8f5973a33d1486ab9d28b9be9dfb7be4cc9f13f89f315b68155588d",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Kriterium",
+                "Beispiel oder Bedarf",
+                "Kaufentscheidung"
+              ],
+              "rows": [
+                [
+                  "Bildgröße",
+                  "3,5-Zoll-Display beim Basic",
+                  "Sichtabstand berücksichtigen"
+                ],
+                [
+                  "Darstellung",
+                  "Sieben Einstellstufen",
+                  "Lichtverhältnisse berücksichtigen"
+                ],
+                [
+                  "Türöffnung",
+                  "Ansteuerung über Bus",
+                  "Systemkompatibilität klären"
+                ],
+                [
+                  "Bedienplatz",
+                  "Erreichbare Montagehöhe",
+                  "Alle Haushaltsmitglieder einbeziehen"
+                ]
+              ]
+            },
+            "reader_task": "Bildschirm und gesamte Anlage für den tatsächlichen Bedienplatz auswählen.",
+            "reason": "Die Tabelle ordnet Größe, Darstellung, Türöffnung und Bedienplatz jeweils einem eigenständigen Auswahlkriterium zu."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:1857bf2d5c47714a17713d9e",
+      "plan_slot": "0d9877f106fffe838a91038b6911df487a39e57d20a418935be0478e97c4592a",
+      "html_sha256": "4fcb2f7d392490882bb35323ba906f1a5bd8bb077676c50ab1359dcd6ce39448",
+      "fact_ids": [
+        "b2b0edc1f878551b",
+        "aa5eb561076402bf",
+        "0ee01a028fed9784"
+      ],
+      "reviewed_source_claim_count": 3,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "source_claim_review": [
+        {
+          "fact_id": "b2b0edc1f878551b",
+          "source_url": "https://katalog.gira.de/de-DE/datenblatt/5551920",
+          "evidence_text": "Sprach- und Kameramodul",
+          "scope_review": "Das Kameramodul ist als Bestandteil des modularen System-106-Angebots beschrieben; keine pauschale Schlossfreigabe."
+        },
+        {
+          "fact_id": "aa5eb561076402bf",
+          "source_url": "https://katalog.gira.de/de-DE/datenblatt/5551920",
+          "evidence_text": "Inbetriebnahme und Administration via App",
+          "scope_review": "App-Inbetriebnahme und -Verwaltung betreffen das genannte Fingerprintmodul."
+        },
+        {
+          "fact_id": "0ee01a028fed9784",
+          "source_url": "https://katalog.gira.de/de-DE/datenblatt/5551920",
+          "evidence_text": "Bis zu 99 Finger lassen sich",
+          "scope_review": "Bis zu 99 Finger sind nicht mit 99 Personen gleichgesetzt."
+        }
+      ],
+      "semantic_review_notes": "Kamera, Fingerverwaltung und Türfreigabe werden getrennt geplant; die konkrete Schlossansteuerung bleibt zu klären. Persönliche Daten und alternative Öffnung werden ausdrücklich berücksichtigt.",
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:1857bf2d5c47714a17713d9e",
+        "article_html_sha256": "4fcb2f7d392490882bb35323ba906f1a5bd8bb077676c50ab1359dcd6ce39448",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Aufgabe",
+                "Beispiel oder Bedarf",
+                "Auswahlkriterium"
+              ],
+              "rows": [
+                [
+                  "Besucheranzeige",
+                  "Kameramodul System 106",
+                  "Geeigneter Bildbereich"
+                ],
+                [
+                  "Verwaltung",
+                  "Einrichtung per App",
+                  "Zuständige Person"
+                ],
+                [
+                  "Nutzerumfang",
+                  "Bis zu 99 Finger",
+                  "Benötigte Fingerzahl"
+                ],
+                [
+                  "Türfreigabe",
+                  "Geeignete Schlossansteuerung",
+                  "Alternative Öffnung vorsehen"
+                ]
+              ]
+            },
+            "reader_task": "Zutrittsfunktionen, Verwaltungszuständigkeit und vorhandenes Schloss gemeinsam planen.",
+            "reason": "Die Zeilen unterscheiden Kamerabereich, App-Verwaltung, Kapazität für Finger und mechanische Freigabe mit jeweils eigener Auswahlfrage."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:b0f2e056e817b62c18cdb212",
+      "plan_slot": "8fef204013251b26071d4d1f18eb51ee6759bc7a1dceb4706bf6458fbd0e645a",
+      "html_sha256": "5787d4e3f1243345d93fa849ad556eed64a63d6dc60ab6a09f6b9ac25adc44b3",
+      "fact_ids": [
+        "eae423c641a5c2d4",
+        "13a27b062eb5aeed",
+        "d91cbc7782547bb4"
+      ],
+      "reviewed_source_claim_count": 3,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "source_claim_review": [
+        {
+          "fact_id": "eae423c641a5c2d4",
+          "source_url": "https://www.ezviz.com/de/product/DP2C/40045",
+          "evidence_text": "4,3-Zoll-Bildschirm",
+          "scope_review": "Der 4,3-Zoll-Bildschirm ist ausdrücklich dem DP2C-Beispiel zugeordnet."
+        },
+        {
+          "fact_id": "13a27b062eb5aeed",
+          "source_url": "https://www.ezviz.com/de/product/DP2C/40045",
+          "evidence_text": "Videoanzeige in Echtzeit",
+          "scope_review": "Echtzeit-Videoanzeige über die App wird genannt; keine unbelegte Aufzeichnungs- oder Offline-Zusage."
+        },
+        {
+          "fact_id": "d91cbc7782547bb4",
+          "source_url": "https://www.ezviz.com/de/product/DP2C/40045",
+          "evidence_text": "IEEE802.11b, 802.11g, 802.11n",
+          "scope_review": "Die WLAN-Standards b, g und n entsprechen den Herstellerangaben; weitere Verbindungsbedingungen bleiben zu klären."
+        }
+      ],
+      "semantic_review_notes": "Der Artikel nennt nur die drei belegten Eigenschaften des DP2C als Beispiel. Verfügbarkeit ohne Verbindung, Kontoanforderungen, Speicher und Kosten werden nicht zugesagt, sondern zur Klärung empfohlen.",
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:b0f2e056e817b62c18cdb212",
+        "article_html_sha256": "5787d4e3f1243345d93fa849ad556eed64a63d6dc60ab6a09f6b9ac25adc44b3",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Funktion",
+                "Beispiel oder Bedarf",
+                "Auswahlfolge"
+              ],
+              "rows": [
+                [
+                  "Innenanzeige",
+                  "4,3-Zoll-Bildschirm",
+                  "Bedienbarkeit vor Ort"
+                ],
+                [
+                  "App-Bild",
+                  "Videoanzeige in Echtzeit",
+                  "Zugriff vom gewünschten Gerät"
+                ],
+                [
+                  "Netzwerk",
+                  "WLAN b, g und n",
+                  "Einstellungen des Routers abgleichen"
+                ],
+                [
+                  "Datenschutz",
+                  "Begrenzte Zugriffsrechte",
+                  "Bildbereich und Nutzer klären"
+                ]
+              ]
+            },
+            "reader_task": "Anzeige, Netzwerk und Zugriffsrechte vor dem Kauf anhand des vorgesehenen Einsatzorts abgleichen.",
+            "reason": "Die Tabelle verbindet Display, Livebild, WLAN und Datenschutz mit vier konkreten Auswahlhandlungen."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:b848804fe7389989fbfc01d6",
+      "plan_slot": "80288e3b094a6259c225403f0ce1521785d68220c09a2002f8ab66482ef498d7",
+      "html_sha256": "34b803968399b09f1b07c23eca492136327a90535f0bd186260cb6e2131dd0ef",
+      "fact_ids": [
+        "d0c89c9e5318d216",
+        "477b4b7f415c5c07",
+        "fb280b8333e6d26e"
+      ],
+      "reviewed_source_claim_count": 3,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "source_claim_review": [
+        {
+          "fact_id": "d0c89c9e5318d216",
+          "source_url": "https://www.siedle.de/de-de/produkte/vib-150-0-video-innenstation-siedle-basic/",
+          "evidence_text": "Video-Freisprechstation für die Aufputzmontage",
+          "scope_review": "Die Innenstation Basic wird als Freisprechstation bezeichnet, nicht als Beleg für jede Anlage."
+        },
+        {
+          "fact_id": "477b4b7f415c5c07",
+          "source_url": "https://www.siedle.de/de-de/produkte/vib-150-0-video-innenstation-siedle-basic/",
+          "evidence_text": "Sprachlautstärke in fünf Stufen einstellbar",
+          "scope_review": "Fünf Stufen sind auf die Sprachlautstärke des konkreten Geräts begrenzt."
+        },
+        {
+          "fact_id": "fb280b8333e6d26e",
+          "source_url": "https://www.siedle.de/de-de/produkte/vib-150-0-video-innenstation-siedle-basic/",
+          "evidence_text": "Rufen, Sprechen, Sehen, Türöffnen, Licht",
+          "scope_review": "Die Türöffnungs- und Gesprächsfunktion sind beschrieben, konkrete Schloss- und Anlagenkompatibilität bleiben Prüfbedarf."
+        }
+      ],
+      "semantic_review_notes": "Die Freisprechberatung nutzt die belegten Funktionen des Siedle-Beispiels und unterscheidet Gespräch, Lautstärke, Bild und Schloss. Die Eignung vorhandener Komponenten wird nicht vorausgesetzt.",
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:b848804fe7389989fbfc01d6",
+        "article_html_sha256": "34b803968399b09f1b07c23eca492136327a90535f0bd186260cb6e2131dd0ef",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Funktion",
+                "Beispiel oder Bedarf",
+                "Auswahlkriterium"
+              ],
+              "rows": [
+                [
+                  "Gespräch",
+                  "Freisprechstation Basic",
+                  "Bedienung ohne Hörer"
+                ],
+                [
+                  "Sprachlautstärke",
+                  "Fünf Einstellstufen",
+                  "Verständigung am Bedienplatz"
+                ],
+                [
+                  "Türöffnung",
+                  "Zusätzliche Bedienfunktion",
+                  "Passendes Schloss"
+                ],
+                [
+                  "Bildanzeige",
+                  "Blick auf den Eingang",
+                  "Geeignete Montageposition"
+                ]
+              ]
+            },
+            "reader_task": "Freisprechgerät nach tatsächlicher Bedienung und Verständlichkeit auswählen.",
+            "reason": "Gesprächsführung, Sprachlautstärke, Türöffnung und Kamerabild haben unterschiedliche praktische Kriterien; die Tabelle stellt sie nebeneinander."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:25cf49d95727207467860831",
+      "plan_slot": "f92a4bf9d54321df37becc3a0ee96c3c63b9272c214119607d4912e9b3c18cb5",
+      "html_sha256": "4037f9dac6bd8b8e6e2237cde6622c0caf236485f6642a9e011dbd4058c9f419",
+      "fact_ids": [
+        "305169e41b9c9c7e",
+        "e4968e8b4fb6a04d",
+        "8c4ae52c9f7ab93d"
+      ],
+      "reviewed_source_claim_count": 3,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "source_claim_review": [
+        {
+          "fact_id": "305169e41b9c9c7e",
+          "source_url": "https://www.datenschutz-berlin.de/themen/wohnen/videoueberwachung-in-mietshaeusern/",
+          "evidence_text": "Schutz des Eigentums der Vermieter:innen",
+          "scope_review": "Eigentumsschutz wird als mögliches berechtigtes Interesse, nicht als pauschale Erlaubnis, eingeordnet."
+        },
+        {
+          "fact_id": "e4968e8b4fb6a04d",
+          "source_url": "https://www.datenschutz-berlin.de/themen/wohnen/videoueberwachung-in-mietshaeusern/",
+          "evidence_text": "Treppenaufgänge, Fahrstühle, Wohnungstüren",
+          "scope_review": "Treppenaufgänge und Wohnungstüren werden gemäß Behördenkontext als besonders betroffene Bereiche der Interessenabwägung benannt."
+        },
+        {
+          "fact_id": "8c4ae52c9f7ab93d",
+          "source_url": "https://www.datenschutz-berlin.de/themen/wohnen/videoueberwachung-in-mietshaeusern/",
+          "evidence_text": "keine Möglichkeit gibt, der Überwachung auszuweichen",
+          "scope_review": "Die fehlende Ausweichmöglichkeit im Innenbereich wird als wesentlicher Abwägungsfaktor erklärt; der Einzelfall bleibt offen."
+        }
+      ],
+      "semantic_review_notes": "Die FAQ erläutert die Behördenposition ohne pauschale rechtliche Freigabe. Die Interessen der Bewohner und fehlende Ausweichmöglichkeit werden gewichtet; konkrete Fragen und unabhängige Beratung werden empfohlen.",
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:25cf49d95727207467860831",
+        "article_html_sha256": "4037f9dac6bd8b8e6e2237cde6622c0caf236485f6642a9e011dbd4058c9f419",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Umstand",
+                "Bedeutung",
+                "Konkrete Nachfrage"
+              ],
+              "rows": [
+                [
+                  "Eigentumsschutz",
+                  "Mögliches berechtigtes Interesse",
+                  "Welches Problem besteht?"
+                ],
+                [
+                  "Treppenaufgänge",
+                  "Besonders betroffene Bereiche",
+                  "Welche Wege werden erfasst?"
+                ],
+                [
+                  "Wohnungszugang",
+                  "Keine Ausweichmöglichkeit",
+                  "Wer ist täglich betroffen?"
+                ],
+                [
+                  "Hinweisschild",
+                  "Information zur Anlage",
+                  "Wer ist verantwortlich?"
+                ]
+              ]
+            },
+            "reader_task": "Eine konkrete Videoanlage im Mietshaus anhand von Zweck, Bildbereich und Betroffenen klären.",
+            "reason": "Die Tabelle übersetzt die Abwägungsfaktoren und den Informationshinweis in konkrete Nachfragen an den Verantwortlichen."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:45b26f7749fd5c804aaa2df1",
+      "plan_slot": "0c4207b1711b0a27fb1dee166b0c070856bc170efa96d30d06494008f297738b",
+      "html_sha256": "c5b0a5ba4ff79ccc07221bedca5bb9b7bd83481cdd47598d61d69e41f0ab52b5",
+      "fact_ids": [
+        "c622276d24991472",
+        "9af6290a4e5c4199",
+        "5728e5d56cf6f7c4"
+      ],
+      "reviewed_source_claim_count": 3,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "source_claim_review": [
+        {
+          "fact_id": "c622276d24991472",
+          "source_url": "https://burg.biz/collections/tuer-fenstersicherheit/products/door-eguard-dg-8200-w",
+          "evidence_text": "Bildschirmdiagonale von 4 Zoll",
+          "scope_review": "Vier Zoll beziehen sich auf das fertige Modell DG 8200 als Orientierung für die Anzeige, nicht auf den eigenen Aufbau."
+        },
+        {
+          "fact_id": "9af6290a4e5c4199",
+          "source_url": "https://burg.biz/collections/tuer-fenstersicherheit/products/door-eguard-dg-8200-w",
+          "evidence_text": "Nach dem Drücken des Knopfes am Display",
+          "scope_review": "Der Tastendruck wird nur am beschriebenen Modell als Beispiel für bewusste lokale Anzeige angeführt."
+        },
+        {
+          "fact_id": "5728e5d56cf6f7c4",
+          "source_url": "https://www.datenschutz-berlin.de/themen/wohnen/videoueberwachung-in-mietshaeusern/",
+          "evidence_text": "Grenzen ihres bzw. seines eigenen Mietobjekts endet",
+          "scope_review": "Die Hausrechtsgrenze der Berliner Datenschutzaufsicht wird auf das eigene Mietobjekt bezogen; keine Erlaubnis für Überwachung gemeinschaftlicher Wege."
+        }
+      ],
+      "semantic_review_notes": "Die Anleitung behandelt einen offenen lokalen Aufbau aus abgestimmten Modulen und nutzt das fertige Produkt lediglich zur Orientierung. Keine verdeckte Überwachung, keine Netzspannungsarbeiten, keine pauschale Montage- oder Beobachtungserlaubnis.",
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:45b26f7749fd5c804aaa2df1",
+        "article_html_sha256": "c5b0a5ba4ff79ccc07221bedca5bb9b7bd83481cdd47598d61d69e41f0ab52b5",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Aufgabe",
+                "Orientierung",
+                "Ergebnis der Kontrolle"
+              ],
+              "rows": [
+                [
+                  "Anzeige",
+                  "Vier Zoll beim DG 8200",
+                  "Lesbares Bild am Bedienplatz"
+                ],
+                [
+                  "Bildaufruf",
+                  "Anzeige nach Tastendruck",
+                  "Bewusste lokale Aktivierung"
+                ],
+                [
+                  "Bildbereich",
+                  "Grenzen des Mietobjekts",
+                  "Keine unzulässige Beobachtung"
+                ],
+                [
+                  "Befestigung",
+                  "Geeignete Halterung",
+                  "Tür frei beweglich"
+                ]
+              ]
+            },
+            "reader_task": "Den vorgesehenen lokalen Aufbau auf Anzeige, Bildbereich und sichere Türfunktion kontrollieren.",
+            "reason": "Die vier Zeilen geben unterschiedliche überprüfbare Ergebnisse für Anzeige, Aktivierung, zulässigen Bereich und Befestigung an."
+          }
+        ]
+      }
+    }
+  ]
+}
