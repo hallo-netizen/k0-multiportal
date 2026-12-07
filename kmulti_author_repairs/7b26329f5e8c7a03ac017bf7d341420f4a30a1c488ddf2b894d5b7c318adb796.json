@@ -1,13 +1,62 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "7b26329f5e8c7a03ac017bf7d341420f4a30a1c488ddf2b894d5b7c318adb796",
   "original_article_ids": [
     "article:97ef011078d4c7a4775977f6",
     "article:8f11be7633669559a82c235d"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:97ef011078d4c7a4775977f6\",\"findings\":[{\"evidence\":{\"missing_blocks\":[\"preparation\"]},\"rule_id\":\"facts.trace_required_blocks\"},{\"evidence\":{\"max\":900,\"min\":750,\"total\":946},\"rule_id\":\"words.hard_total_range\"},{\"evidence\":{\"counts\":[145,198,99,122,110]},\"rule_id\":\"words.section_balance_ratio\"},{\"evidence\":{\"counts\":[145,198,99,122,110]},\"rule_id\":\"words.section_range\"},{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"25\",\"unit\":\"Wenn du die netzbetriebene C125 vollständig außer Betrieb nehmen \"}]},\"rule_id\":\"facts.numeric_claim_supported\"},{\"evidence\":{\"actual\":1,\"minimum\":2},\"rule_id\":\"conclusion.minimum_paragraphs\"}],\"plan_slot\":\"b34cc001a164c858bd91d64861aa7250207f01a0096975e3f9d6f9595c3e4474\",\"rule_ids\":[\"facts.trace_required_blocks\",\"words.hard_total_range\",\"words.section_balance_ratio\",\"words.section_range\",\"facts.numeric_claim_supported\",\"conclusion.minimum_paragraphs\"]},{\"article_id\":\"article:8f11be7633669559a82c235d\",\"findings\":[{\"evidence\":{\"max\":900,\"min\":750,\"total\":941},\"rule_id\":\"words.hard_total_range\"},{\"evidence\":{\"prose_units\":22,\"untraced_unit_samples\":[\"Ein gut sichtbares Hinweisschild allein macht eine Hausflurkamera nicht zul\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"},{\"evidence\":{\"actual\":1,\"minimum\":2},\"rule_id\":\"conclusion.minimum_paragraphs\"}],\"plan_slot\":\"57f7a0f02adb1717baadbb51f6902883740d5715a4b1ce6491cc01636c183b90\",\"rule_ids\":[\"words.hard_total_range\",\"facts.visible_unit_fact_refs\",\"conclusion.minimum_paragraphs\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:97ef011078d4c7a4775977f6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Eine Tapo Kamera auszuschalten bedeutet mehr, als nur die Ü"
+    },
+    {
+      "article_id": "article:97ef011078d4c7a4775977f6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " das Modell feststellen\n\nSieh zuerst nach, welche Tapo Kamera du verwendest. Die Modellnummer steht häuf"
+    },
+    {
+      "article_id": "article:97ef011078d4c7a4775977f6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tenschutzmodus gekennzeichneten Funktion. Bei der Tapo C125 lässt sich dieser Modus nach der Einrichtung"
+    },
+    {
+      "article_id": "article:97ef011078d4c7a4775977f6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "onen im Bereich Kameras & Datenschutz.\n\nBei einer Tapo C125 ermöglicht der Hersteller einen Datenschutzm"
+    },
+    {
+      "article_id": "article:97ef011078d4c7a4775977f6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rsorgung belegt. Der zweite Fehler ist, sämtliche Tapo Modelle gleich zu bedienen. Eine dokumentierte Fu"
+    },
+    {
+      "article_id": "article:97ef011078d4c7a4775977f6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "der in Betrieb genommen hat.\n\nFazit\n\nWenn du eine Tapo Kamera vollständig ausschalten möchtest, genügt e"
+    },
+    {
+      "article_id": "article:97ef011078d4c7a4775977f6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": ", sofern das konkrete Modell ihn unterstützt. Die Tapo C125 besitzt dafür eine dokumentierte Gerätetaste"
+    },
+    {
+      "article_id": "article:8f11be7633669559a82c235d",
+      "rule": "FEHLENDER_PLURAL",
+      "message": "Prüfen Sie, ob 'Betroffene' in der Mehrzahl verwendet werden sollte.",
+      "excerpt": "\n\nBei ausnahmsweise zulässiger Überwachung müssen Betroffene informiert werden. Die Datenschutzaufsicht verwei"
+    }
+  ],
   "publish_allowed": false
 }
