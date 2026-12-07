@@ -145,6 +145,12 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
 # Exact spelling of names in verified original Hab source references.
 # Keep the normal spelling rule active for all unrelated words and sources.
 HAB_SOURCE_PRODUCT_SPELLINGS = {
+    # Exact official names in current source receipts; actual LT68 findings, run 47871426712.
+    'https://shop-m-e.de/Produkte/Tuersprechanlagen/VISTUS-Video/': frozenset({'Electronics', 'VISTUS', 'VISTUS-Reihe', 'VISTUS-', 'VISTADOOR', 'VISTADOOR-Komponenten', 'VISTUS-ALU-Komplettset', 'VISTUS-ALU-Set'}),
+    'https://git-sicherheit.de/de/produkte/ajax-systems-nvr-network-video-recorder-gsa25-finalist-0': frozenset({'GIT'}),
+    'https://www.tp-link.com/ca/support/faq/2742/': frozenset({'Tapo'}),
+    'https://shop.renzgroup.de/de/paketbox/klingel': frozenset({'Renz'}),
+    'https://techspecs.ui.com/unifi/door-access/uvc-g4-doorbell-pro-poe-kit': frozenset({'UniFi', 'Doorbell', 'PoE'}),
     # Actual LT68 spelling findings run 47862084539; exact first-party names
     # from the original account support and frozen product knowledge receipts.
     'https://support.blinkforhome.com/en_US/share-account-access': frozenset({'Blink'}),
