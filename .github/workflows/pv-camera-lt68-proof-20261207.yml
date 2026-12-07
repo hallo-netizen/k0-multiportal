@@ -1,0 +1,53 @@
+name: PV new camera original language proof
+on:
+  push:
+    branches: [test/hab-produktvergleich-anschluss-20261204]
+    paths: ['.github/workflows/pv-camera-lt68-proof-20261207.yml']
+permissions:
+  contents: read
+jobs:
+  language:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4258174d7bf8b8c6afddb324ea36774e8302b96c
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch pinned original LanguageTool
+        run: |
+          set -e
+          mkdir -p /tmp/lt
+          curl --fail --location --retry 1 --max-time 180 'https://github.com/jxmorris12/language_tool_python/releases/download/LanguageTool-6.8/LanguageTool-6.8.zip' -o /tmp/lt/LanguageTool-6.8.zip
+          echo '6a7f6b67b779ae9505f7579f0c41453ea8d1bd72ae750bdc2c55ba974281467d  /tmp/lt/LanguageTool-6.8.zip' | sha256sum -c -
+          unzip -q /tmp/lt/LanguageTool-6.8.zip -d /tmp/lt
+      - name: Run existing language owner on exact manuscript
+        run: |
+          python - <<'PY'
+          import base64,gzip,re,hashlib,json,sys
+          from pathlib import Path
+          sys.path.insert(0,'offline_writer_dev/hobby_trial')
+          from kmulti_lt68 import check_language,visible_text
+          t=gzip.decompress(base64.b64decode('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')).decode()
+          ids='4d0b1c5e7ac0df0f 186133617fe93f06 96a4c8d9ef17ba9f b7fcf87447be882b ac620ad41dcfc230 d17faa7175ac3dfc 5ef70e92f3b72e22 af6035bcc0eaf39d 1d964151c9bdfda7 2941ac99565bd903 db3c0036d7e97c64 d1c150a4e19d60ab'.split()
+          def marker(m):
+              i=int(m[1])
+              h='ed1528ed3fd1645c2daaa8bf926428e45a4a1de8e536b4bb155fa8175666844d' if i<6 else '670c2728cfba6788be2cebe3e6fad372deacfbc06dc44a8f365f59887aa30009'
+              host='www.tp-link.com' if i<6 else 'de.eufy.com'
+              return '<span aria-hidden="true" class="ppm-source-trace" data-fact-id="'+ids[i]+'" data-source-hash="'+h+'" data-source-title="'+host+'"></span>'
+          html=re.sub(r'\{\{(\d+)\}\}',marker,t)
+          assert hashlib.sha256(html.encode()).hexdigest()=='1c4bde652ec3f1425708634cb85b7c0ea6fad6c04cec058ffcb97f117c8ac9a9'
+          a={'article_id':'article:f085be2455ddd4ee5de96920','html':html,'source_reference_urls':['https://de.eufy.com/products/t81703w1','https://www.tp-link.com/de/home-networking/cloud-camera/tapo-c425/'],'original_five_fields':{'title':'Tapo C425 und eufy SoloCam S340 im Vergleich für die Außenüberwachung mit Akku','target_keyword':'überwachungskamera außen test','category':'c23-alarmanlagen-kameras-und-bewegungsmelder-vergleichen-3718eb84ec','article_type':'Produktvergleich','plan_slot':'76072a33207f8f778b59165e9ba9c063e72bbdd8e8099ea435cf76e45cb4b0ce'}}
+          r=check_language('/tmp/lt/LanguageTool-6.8/languagetool-commandline.jar',[a])
+          r.update(run_kind='REAL_LT68_ON_CURRENT_HAB_SUBMITTED_MANUSCRIPTS_NOT_PRODUCTION_RELEASE',source_batch_sha256='de79df821da11fe4a9b0c747df922dd5ec4a36772afb32ed7e0e747ac29a1f38',current_source_batch_sha256='de79df821da11fe4a9b0c747df922dd5ec4a36772afb32ed7e0e747ac29a1f38',full_hab_110_rule_qa_passed=False,semantic_fact_approval=False,wordpress_import_created=False)
+          Path('language.json').write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          print(json.dumps(r,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PV-NEW-CAMERA-ORIGINAL-LT68-NOT-IMPORT
+          path: language.json
+          retention-days: 7
