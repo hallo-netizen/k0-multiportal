@@ -1,0 +1,23 @@
+name: PV one-time complete original QA snapshot
+on:
+  push:
+    branches: [test/hab-produktvergleich-anschluss-20261204]
+    paths: ['.github/workflows/pv-remaining-original-qa-inputs-20261207.yml']
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4258174d7bf8b8c6afddb324ea36774e8302b96c
+          persist-credentials: false
+      - run: |
+          tar -czf original-kmulti-workflows.tar.gz .github/workflows/kmulti-*.yml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PV-original-QA-workflows
+          path: original-kmulti-workflows.tar.gz
+          retention-days: 1
