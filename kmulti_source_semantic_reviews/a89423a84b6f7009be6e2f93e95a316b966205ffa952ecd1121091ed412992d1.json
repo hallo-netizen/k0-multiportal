@@ -1,0 +1,446 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1",
+  "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_BY_ORIGINAL_SOURCE_OWNER",
+  "source_batch_sha256": "a89423a84b6f7009be6e2f93e95a316b966205ffa952ecd1121091ed412992d1",
+  "original_portal_id": "hab_und_bewahr",
+  "original_author_manuscript_blob_sha": "205a13e759546bdc27ba3acd2462500990466bad",
+  "original_source_receipt_sha256": "552e36b430e9db9cb598d6aa02b0bcc6f20eff9c5fff299cc2bb471a872b2c8a",
+  "original_official_source_count": 4,
+  "reviewed_fact_count": 26,
+  "reviewed_article_count": 3,
+  "independent_human_review_claimed": false,
+  "unresolved_semantic_findings": 0,
+  "publish_allowed": false,
+  "wordpress_import_created": false,
+  "items": [
+    {
+      "article_id": "article:44d8dce91e86fc32298c8e62",
+      "plan_slot": "cd604ae08c8f82080699a05e4d81ca4e76eb762509cf0c50f184493c69b78958",
+      "html_sha256": "2a8aff43575b8abb0d2682a4a3e2099594a8b815eac3afaf95c5152532c92ffd",
+      "fact_ids": [
+        "02fdf3278775d7bb",
+        "714c277d52b60cf0",
+        "a664d2de33379f87",
+        "44aece136ae15b9a",
+        "d33426ff90f7d29b",
+        "44bad0fe5326bed7",
+        "fef2277240495ebf",
+        "f56c0aeb80370fdf"
+      ],
+      "reviewed_source_claim_count": 8,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "source_claim_review": [
+        {
+          "fact_id": "02fdf3278775d7bb",
+          "source_url": "https://support.blinkforhome.com/en_US/share-account-access",
+          "evidence_text": "Shared users have access to view all systems on the account.",
+          "scope_review": "Der Blink-Support unterscheidet Kontoinhaber und eingeladene Nutzer und nennt Zugriff auf alle Systeme. Der Artikel grenzt eine vermeintliche Freigabe einzelner Kameras ausdrücklich ab."
+        },
+        {
+          "fact_id": "714c277d52b60cf0",
+          "source_url": "https://support.blinkforhome.com/en_US/share-account-access",
+          "evidence_text": "with up to 5 people",
+          "scope_review": "Die Herstelleranleitung nennt bis zu fünf eingeladene Personen. Der Artikel bezieht diese Grenze auf den Inhaber und die Einladung, nicht auf die Zahl der Kameras."
+        },
+        {
+          "fact_id": "a664d2de33379f87",
+          "source_url": "https://support.blinkforhome.com/en_US/share-account-access",
+          "evidence_text": "Access links are single-use and expire 24 hours after the invitation is sent.",
+          "scope_review": "Einmalige Verwendung und Ablauf nach 24 Stunden stehen im selben Abschnitt der Herstelleranleitung. Der Text nennt bei abgelaufenem Link eine neue Einladung."
+        },
+        {
+          "fact_id": "44aece136ae15b9a",
+          "source_url": "https://support.blinkforhome.com/en_US/share-account-access",
+          "evidence_text": "Tap Share Account Access.",
+          "scope_review": "Share Account Access steht in der beschriebenen Reihenfolge unter Account and Privacy und Account Management. Die deutschen Umschreibungen im Artikel bezeichnen dieselbe Funktion."
+        },
+        {
+          "fact_id": "d33426ff90f7d29b",
+          "source_url": "https://support.blinkforhome.com/en_US/share-account-access",
+          "evidence_text": "Enter the invited person's phone number and email address.",
+          "scope_review": "Telefonnummer und E-Mail-Adresse werden beide laut Hersteller zur Identitätsbestätigung benötigt. Der Artikel verlangt richtige Kontaktdaten der konkreten eingeladenen Person."
+        },
+        {
+          "fact_id": "44bad0fe5326bed7",
+          "source_url": "https://support.blinkforhome.com/en_US/share-account-access",
+          "evidence_text": "Enter your Blink account password to confirm, then tap Continue.",
+          "scope_review": "Das Kontopasswort wird vom Kontoinhaber zur Bestätigung eingegeben. Der Artikel rät ausdrücklich von einer Weitergabe des Passworts oder eigenen Codes ab."
+        },
+        {
+          "fact_id": "fef2277240495ebf",
+          "source_url": "https://support.blinkforhome.com/en_US/share-account-access",
+          "evidence_text": "enter a 6-digit code Blink texts to the phone number you entered.",
+          "scope_review": "Die Einladung wird laut Hersteller durch E-Mail-Bestätigung und einen Code an die angegebene Telefonnummer angenommen. Der Artikel beschreibt dies für die eingeladene Person, nicht den Besitzer."
+        },
+        {
+          "fact_id": "f56c0aeb80370fdf",
+          "source_url": "https://support.blinkforhome.com/en_US/share-account-access",
+          "evidence_text": "tap Revoke Access to confirm.",
+          "scope_review": "Revoke Access ist die vorgesehene Funktion zum Entfernen der Freigabe. Der Text nennt die Bestätigung und eine anschließende Kontrolle des tatsächlichen Zugriffs."
+        }
+      ],
+      "semantic_review_notes": "Der vollständige Artikel einschließlich Vorbereitung, Bedienfolge, Tabelle, Fehlerhinweisen, Widerruf und Fazit folgt dem aktuell erfassten Blink-Support. Er beschreibt ausschließlich die vorgesehene Freigabe eines eigenen Kontos. Zugriff auf alle Systeme, Vertrauensprüfung und eigener Sicherheitscode werden deutlich behandelt. Die Links führen zu Betrieb, Datenschutz und allgemeiner Überwachung.",
+      "category_content_review": {
+        "status": "PASS",
+        "portal_id": "hab_und_bewahr",
+        "article_id": "article:44d8dce91e86fc32298c8e62",
+        "article_html_sha256": "2a8aff43575b8abb0d2682a4a3e2099594a8b815eac3afaf95c5152532c92ffd",
+        "title": "Eine Kamera von Blink mit anderen Nutzern teilen",
+        "target_keyword": "blink-kamera teilen",
+        "search_intent": "Eine eigene Blink Kamera mit weiteren berechtigten Nutzern teilen, den vorgesehenen Zugriff einrichten und kontrollieren.",
+        "category_slug": "c23-kameratechnik-betreiben-regelmaessig-pruefen-b8bc420c19",
+        "category_name": "Kameratechnik betreiben & regelmäßig prüfen",
+        "category_path": [
+          "Einbruch & Diebstahl",
+          "Haus & Wohnung",
+          "Alarm & Kamera",
+          "Kameratechnik betreiben & regelmäßig prüfen"
+        ],
+        "category_parent_reference": "haus-und-wohnung-alarm-und-kamera-db51e",
+        "taxonomy_source": "HAB_FROZEN_WP_CATEGORY_READBACK.json; Original-WP-MINI-Kategoriebaum texterstellung-mini-gesamtauftrag.json; term_id 1751; vorhandene Fachkategorie und Nachbarkategorien, kein Live-WP-Nachweis.",
+        "subject": "Eine eigene Blink Kamera mit weiteren berechtigten Nutzern teilen, den vorgesehenen Zugriff einrichten und kontrollieren.",
+        "reason": "Der konkrete Gegenstand ist die Einrichtung und Kontrolle der Freigabe eines vorhandenen Geräts beziehungsweise Kontos. Die Kategorie Kameratechnik betreiben und regelmäßig prüfen ist passender als allgemeine Kaufberatung oder Vergleich von Kameras; die Datenschutzgrenze wird im Artikel berücksichtigt.",
+        "article_excerpt": "Wenn du eine eigene Kamera von Blink mit anderen Nutzern teilen möchtest, kannst du dafür die vorgesehene Kontofreigabe verwenden.",
+        "leaf": true,
+        "best_fit": true
+      },
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:44d8dce91e86fc32298c8e62",
+        "article_html_sha256": "2a8aff43575b8abb0d2682a4a3e2099594a8b815eac3afaf95c5152532c92ffd",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Situation",
+                "Vorgesehene Funktion",
+                "Ergebnis"
+              ],
+              "rows": [
+                [
+                  "Neue Person",
+                  "Kontofreigabe",
+                  "Zugriff auf alle Systeme"
+                ],
+                [
+                  "Einladung erstellen",
+                  "Telefonnummer und E-Mail",
+                  "Persönlicher Einladungslink"
+                ],
+                [
+                  "Link abgelaufen",
+                  "Neue Einladung",
+                  "Erneute Annahme möglich"
+                ],
+                [
+                  "Berechtigung beendet",
+                  "Zugang widerrufen",
+                  "Freigabe aufgehoben"
+                ]
+              ]
+            },
+            "reader_task": "Erkennen, welche Kontoverwaltungsfunktion in welcher Freigabesituation nötig ist und welches Ergebnis sie hat.",
+            "reason": "Vier unterschiedliche Situationen ordnen die konkret benötigte Funktion zu: erstmaliger Zugang, Kontaktdaten und Link, abgelaufene Einladung und Ende der Berechtigung. Der Leser kann damit eine konkrete Verwaltungsaufgabe auswählen, ohne die gesamte Bedienfolge erneut zu lesen."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:9705b1535c5dd17adf76d308",
+      "plan_slot": "be54752c9a029a3265a18928ea1673dd0f648073d25e35e35d2f0ecf4ac919ba",
+      "html_sha256": "d17fb1f6b72ddc9dc6214f9f7edc0e602d427fa74a61a049c2bba420b3109870",
+      "fact_ids": [
+        "4e30237f71b54c53",
+        "bf3dd50a6f108fe2",
+        "9c54cf7f65daa5cc",
+        "78574c303c903660",
+        "e26fc7008e795c45",
+        "bd825fdf27e8559c"
+      ],
+      "reviewed_source_claim_count": 6,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "source_claim_review": [
+        {
+          "fact_id": "4e30237f71b54c53",
+          "source_url": "https://www.usenix.org/publications/loginonline/sneaky-spy-devices-and-defective-detectors",
+          "evidence_text": "RF detection in combination with a magnetometer and/or an IR lens detector.",
+          "scope_review": "Der Forschungsbeitrag unterscheidet bei untersuchten Angeboten mehrere behauptete Suchmethoden. Der Artikel behandelt dies als Beschreibung angebotener Funktionen, nicht als Nachweis ihrer Wirksamkeit."
+        },
+        {
+          "fact_id": "bf3dd50a6f108fe2",
+          "source_url": "https://www.usenix.org/publications/loginonline/sneaky-spy-devices-and-defective-detectors",
+          "evidence_text": "one physical detector (depicted in Figure 1) and 11 detector apps.",
+          "scope_review": "Die Autoren berichten ihre eigenen Versuche mit einem physischen Detektor und elf Apps. Der Text nennt genau diesen begrenzten Umfang, keinen repräsentativen Markttest."
+        },
+        {
+          "fact_id": "9c54cf7f65daa5cc",
+          "source_url": "https://www.usenix.org/publications/loginonline/sneaky-spy-devices-and-defective-detectors",
+          "evidence_text": "practically indistinguishable whether or not there was a device present in the room.",
+          "scope_review": "Die Messwerte der untersuchten Geräte waren mit und ohne versteckte Geräte kaum unterscheidbar. Der Artikel begrenzt den Befund auf diese Stichprobe und fordert Prüfung anderer konkreter Angebote."
+        },
+        {
+          "fact_id": "78574c303c903660",
+          "source_url": "https://www.usenix.org/publications/loginonline/sneaky-spy-devices-and-defective-detectors",
+          "evidence_text": "the antenna was extremely sensitive to other RF signals in the building",
+          "scope_review": "Der geprüfte Funkdetektor war empfindlich gegenüber anderen Funksignalen im Gebäude. Die praktische Schlussfolgerung im Text ist, dass ein angezeigtes Signal für sich keinen Kameranachweis liefert."
+        },
+        {
+          "fact_id": "e26fc7008e795c45",
+          "source_url": "https://www.usenix.org/publications/loginonline/sneaky-spy-devices-and-defective-detectors",
+          "evidence_text": "magnetometers cannot detect RF signals at all",
+          "scope_review": "Die Forscher stellen fest, dass Magnetometer keine Funkfrequenzen erfassen. Der Artikel unterscheidet Funk- und Magnetfeldmessung und empfiehlt, die tatsächliche Suchmethode zu beurteilen."
+        },
+        {
+          "fact_id": "bd825fdf27e8559c",
+          "source_url": "https://www.usenix.org/publications/loginonline/sneaky-spy-devices-and-defective-detectors",
+          "evidence_text": "some cameras and recording devices rely on local storage only",
+          "scope_review": "Die Studie beschreibt Aufzeichnungsgeräte einschließlich Kameras mit ausschließlich lokaler Speicherung. Der Artikel zieht daraus nur den begrenzten Schluss, dass ein unauffälliger Funkbefund nicht alle Kameras ausschließt."
+        }
+      ],
+      "semantic_review_notes": "Der Artikel legt die tatsächlich geprüfte Stichprobe offen, unterscheidet beworbene Funktionen von überprüfter Leistung und verspricht keine verlässliche Ortung. Optische Hinweise sind keine eindeutige Identifikation; negative und positive Funkbefunde werden in der Tabelle getrennt interpretiert. Der Text empfiehlt bei konkretem Verdacht sichere Unterstützung statt alleiniger Geräteentscheidung. Die Links beziehen sich auf Privatsphäre, Betrieb eigener Kameras und Auswahl offen eingesetzter Sicherheitsgeräte.",
+      "category_content_review": {
+        "status": "PASS",
+        "portal_id": "hab_und_bewahr",
+        "article_id": "article:9705b1535c5dd17adf76d308",
+        "article_html_sha256": "d17fb1f6b72ddc9dc6214f9f7edc0e602d427fa74a61a049c2bba420b3109870",
+        "title": "Detektoren für versteckte Kameras auswählen",
+        "target_keyword": "versteckter kamera detektor",
+        "search_intent": "Einen Detektor zum Auffinden versteckter Kameras auswählen und seine Eignung sowie Grenzen für den Schutz der eigenen Privatsphäre beurteilen.",
+        "category_slug": "einbruch-und-diebstahl-haus-und-wohnung-kameras-und-datenschutz-101",
+        "category_name": "Kameras & Datenschutz",
+        "category_path": [
+          "Einbruch & Diebstahl",
+          "Haus & Wohnung",
+          "Alarm & Kamera",
+          "Kameras & Datenschutz"
+        ],
+        "category_parent_reference": "haus-und-wohnung-alarm-und-kamera-db51e",
+        "taxonomy_source": "HAB_FROZEN_WP_CATEGORY_READBACK.json; Original-WP-MINI-Kategoriebaum texterstellung-mini-gesamtauftrag.json; term_id 254; vorhandene Fachkategorie und Nachbarkategorien, kein Live-WP-Nachweis.",
+        "subject": "Einen Detektor zum Auffinden versteckter Kameras auswählen und seine Eignung sowie Grenzen für den Schutz der eigenen Privatsphäre beurteilen.",
+        "reason": "Die Hauptfrage betrifft unerwünschte private Bildaufnahme und die begrenzte Erkennung verdeckter Kameras. Die konkrete Kategorie Kameras und Datenschutz ist spezifischer als die Auswahl offen eingesetzter Alarmtechnik oder der Betrieb einer eigenen Kamera.",
+        "article_excerpt": "Ein Detektor für versteckte Kameras soll dir Hinweise auf mögliche ungewollte Überwachung geben.",
+        "leaf": true,
+        "best_fit": true
+      },
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:9705b1535c5dd17adf76d308",
+        "article_html_sha256": "d17fb1f6b72ddc9dc6214f9f7edc0e602d427fa74a61a049c2bba420b3109870",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Suchmethode",
+                "Möglicher Hinweis",
+                "Wichtige Grenze"
+              ],
+              "rows": [
+                [
+                  "Funkerkennung",
+                  "Funksignal",
+                  "Andere Sender können auslösen"
+                ],
+                [
+                  "Optische Suchhilfe",
+                  "Verdächtige Linsenreflexion",
+                  "Kein eindeutiger Kameranachweis"
+                ],
+                [
+                  "Magnetfeldmessung",
+                  "Veränderung des Magnetfelds",
+                  "Keine Funkerkennung"
+                ],
+                [
+                  "Funkbasierte Suche",
+                  "Unauffällige Anzeige",
+                  "Lokale Aufzeichnung nicht ausgeschlossen"
+                ]
+              ]
+            },
+            "reader_task": "Unterschiedliche Suchprinzipien und die Aussagegrenzen ihrer positiven beziehungsweise negativen Anzeigen direkt zuordnen.",
+            "reason": "Die Gegenüberstellung trennt Funksignal, optischen Hinweis und Magnetfeldänderung; die vierte Zeile macht die eigenständige Grenze eines negativen Funkbefundes bei lokaler Speicherung sichtbar. Die Hinweise werden nicht als Kameranachweis ausgegeben."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:f085be2455ddd4ee5de96920",
+      "plan_slot": "76072a33207f8f778b59165e9ba9c063e72bbdd8e8099ea435cf76e45cb4b0ce",
+      "html_sha256": "0859a1abe51cc98fec751f2f1c06f830d8936663bd7a905a48165cf06cae28c1",
+      "fact_ids": [
+        "4d0b1c5e7ac0df0f",
+        "186133617fe93f06",
+        "96a4c8d9ef17ba9f",
+        "b7fcf87447be882b",
+        "ac620ad41dcfc230",
+        "d17faa7175ac3dfc",
+        "5ef70e92f3b72e22",
+        "af6035bcc0eaf39d",
+        "1d964151c9bdfda7",
+        "2941ac99565bd903",
+        "db3c0036d7e97c64",
+        "d1c150a4e19d60ab"
+      ],
+      "reviewed_source_claim_count": 12,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "source_claim_review": [
+        {
+          "fact_id": "4d0b1c5e7ac0df0f",
+          "source_url": "https://www.tp-link.com/de/home-networking/cloud-camera/tapo-c425/",
+          "evidence_text": "Optional Solar Panel: Tapo A202 (Sold separately)",
+          "scope_review": "Die bereits freigegebene gemeinsame Eigenschaft beider C425-Revisionen ist das optional separat erhältliche Solarpanel. Der Artikel nennt keine konkrete Panelmodellnummer und empfiehlt einen Revisionsabgleich."
+        },
+        {
+          "fact_id": "186133617fe93f06",
+          "source_url": "https://www.tp-link.com/de/home-networking/cloud-camera/tapo-c425/",
+          "evidence_text": "Local Storage MicroSD Card Slot on Camera (Up to 512 GB)",
+          "scope_review": "Der unveränderte Fachpaketbeleg kombiniert lokale Kartenspeicherung mit optionalem kostenpflichtigem Cloudspeicher. Der Text beschränkt die Abo-Freiheit ausdrücklich auf lokale Aufzeichnung."
+        },
+        {
+          "fact_id": "96a4c8d9ef17ba9f",
+          "source_url": "https://www.tp-link.com/de/home-networking/cloud-camera/tapo-c425/",
+          "evidence_text": "Local Storage MicroSD Card Slot on Camera (Up to 512 GB)",
+          "scope_review": "Die Herstellerdaten beider C425-Revisionen nennen den Kartenschacht und die Obergrenze von 512 GB. Der Text unterscheidet die maximale Kartenkapazität vom eingebauten Speicher der anderen Kamera."
+        },
+        {
+          "fact_id": "b7fcf87447be882b",
+          "source_url": "https://www.tp-link.com/de/home-networking/cloud-camera/tapo-c425/",
+          "evidence_text": "IEEE 802.11b/g/n, 2.4 GHz Wi-Fi",
+          "scope_review": "Beide C425-Revisionsbelege nennen WLAN bei 2,4 GHz. Der Artikel behauptet daraus weder eine Reichweite noch eine überlegene Empfangsleistung."
+        },
+        {
+          "fact_id": "ac620ad41dcfc230",
+          "source_url": "https://www.tp-link.com/de/home-networking/cloud-camera/tapo-c425/",
+          "evidence_text": "2K QHD 4MP (2560 × 1440 px)",
+          "scope_review": "Beide C425-Revisionsbelege nennen 4 MP beziehungsweise 2560 mal 1440 Pixel. Der Text grenzt die konkrete Spezifikation vom jeweiligen Händlerangebot ab."
+        },
+        {
+          "fact_id": "d17faa7175ac3dfc",
+          "source_url": "https://www.tp-link.com/de/home-networking/cloud-camera/tapo-c425/",
+          "evidence_text": "10000 mAh Built-in Rechargeable Lithium-ion Battery",
+          "scope_review": "Die Originaldaten belegen 10000 mAh Akkukapazität, keine gemessene reale Laufzeit. Tabelle und Text vergleichen deshalb keine Laufzeitwerte als gleichartige Messung."
+        },
+        {
+          "fact_id": "5ef70e92f3b72e22",
+          "source_url": "https://de.eufy.com/products/t81703w1",
+          "evidence_text": "Verstellbares und abnehmbares 2,2W Solarpanel",
+          "scope_review": "Das konkrete S340-Paket enthält laut bereits freigegebenem Herstellerbeleg ein abnehmbares Solarpanel mit 2,2 Watt. Der Artikel vergleicht den Lieferumfang ohne unbelegten Energieertrag."
+        },
+        {
+          "fact_id": "af6035bcc0eaf39d",
+          "source_url": "https://de.eufy.com/products/t81703w1",
+          "evidence_text": "Monatliche Gebühr Nein",
+          "scope_review": "Das Fachpaket belegt die fehlende monatliche Pflichtgebühr für lokale Speicherung in Verbindung mit internem Speicher. Der Text grenzt die Aussage auf lokale Aufzeichnung ein."
+        },
+        {
+          "fact_id": "1d964151c9bdfda7",
+          "source_url": "https://de.eufy.com/products/t81703w1",
+          "evidence_text": "Lokaler Speicher Eingebauter 8 GB EMMC",
+          "scope_review": "Das konkrete S340-Modell hat den eingebauten 8-GB-Speicher. Der Artikel nennt keinen zusätzlichen Speicher, keine Aufnahmedauer und keine pauschale Speichererweiterungsmöglichkeit."
+        },
+        {
+          "fact_id": "2941ac99565bd903",
+          "source_url": "https://de.eufy.com/products/t81703w1",
+          "evidence_text": "Wi-Fi Nur 2,4GHz",
+          "scope_review": "Der Hersteller nennt ausschließlich 2,4-GHz-WLAN. Der Artikel rät zum Empfangstest am geplanten Standort und behauptet keine gleiche Reichweite beider Modelle."
+        },
+        {
+          "fact_id": "db3c0036d7e97c64",
+          "source_url": "https://de.eufy.com/products/t81703w1",
+          "evidence_text": "Weitwinkelobjektiv: 3K(2880*1620); Teleobjektiv: 2K(2304*1296)",
+          "scope_review": "Die zwei separaten Objektivauflösungen 2880 mal 1620 und 2304 mal 1296 stimmen mit dem freigegebenen Herstellerbeleg überein. Der Artikel addiert sie nicht und behauptet keine Nachtbildüberlegenheit."
+        },
+        {
+          "fact_id": "d1c150a4e19d60ab",
+          "source_url": "https://de.eufy.com/products/t81703w1",
+          "evidence_text": "3 Monate*. *Basierend auf 300 Sekunden Aufnahmezeit pro Tag.",
+          "scope_review": "Die bis zu drei Monate gelten laut Hersteller bei 300 Sekunden Aufnahmezeit pro Tag. Der Artikel nennt die Bedingung, stellt die Laufzeit nicht als garantiert oder als vergleichbare Messung dar."
+        }
+      ],
+      "semantic_review_notes": "Der Artikel transportiert genau die zwei vorgegebenen Produkte und die sechs freigegebenen Vergleichskriterien. Beide Modelle werden einzeln beschrieben, mit den konkreten Originalwerten in einer Tabelle verglichen und anhand der bereits gegebenen Empfehlungen eingeordnet. Kein neuer Testsieger, keine erfundenen Preise, keine neue Fachentscheidung oder Händlerzuordnung. Akkuwerte sind nicht vergleichbar als reale Laufzeitmessungen; optionales Panel und Variantenbezug sowie lokale Speichermöglichkeiten sind korrekt unterschieden. Die Links führen zum bestehenden Kameravergleich, zum Datenschutz des Bildausschnitts und zur Betriebskontrolle.",
+      "category_content_review": {
+        "status": "PASS",
+        "portal_id": "hab_und_bewahr",
+        "article_id": "article:f085be2455ddd4ee5de96920",
+        "article_html_sha256": "0859a1abe51cc98fec751f2f1c06f830d8936663bd7a905a48165cf06cae28c1",
+        "title": "Tapo C425 mit 4 MP und eufy SoloCam S340 im Vergleich",
+        "target_keyword": "überwachungskamera außen test",
+        "search_intent": "Die im vorgegebenen Produktpaket festgelegten Akku-Außenüberwachungskameras Tapo C425 mit 4 MP und eufy SoloCam S340 T81703W1 anhand der vorhandenen Herstellerspezifikationen und festgelegten Vergleichskriterien vergleichen, ohne einen eigenen Praxistest zu behaupten.",
+        "category_slug": "c23-alarmanlagen-kameras-und-bewegungsmelder-vergleichen-3718eb84ec",
+        "category_name": "Alarmanlagen, Kameras und Bewegungsmelder vergleichen",
+        "category_path": [
+          "Einbruch & Diebstahl",
+          "Haus & Wohnung",
+          "Alarm & Kamera",
+          "Alarmanlagen, Kameras und Bewegungsmelder vergleichen"
+        ],
+        "category_parent_reference": "haus-und-wohnung-alarm-und-kamera-db51e",
+        "taxonomy_source": "HAB_FROZEN_WP_CATEGORY_READBACK.json; Original-WP-MINI-Kategoriebaum texterstellung-mini-gesamtauftrag.json; term_id 1750; vorhandene Fachkategorie und Nachbarkategorien, kein Live-WP-Nachweis.",
+        "subject": "Die im vorgegebenen Produktpaket festgelegten Akku-Außenüberwachungskameras Tapo C425 mit 4 MP und eufy SoloCam S340 T81703W1 anhand der vorhandenen Herstellerspezifikationen und festgelegten Vergleichskriterien vergleichen, ohne einen eigenen Praxistest zu behaupten.",
+        "reason": "Die Suchabsicht ist ein direkter Vergleich zweier konkreter Außenkameras anhand des eingefrorenen Fachpakets. Die vorhandene Vergleichskategorie für Alarmanlagen, Kameras und Bewegungsmelder ist gegenüber allgemeiner Kaufberatung und Betrieb einer Kamera die passende bestehende Fachkategorie.",
+        "article_excerpt": "Bei einer Überwachungskamera für außen sind die Stromversorgung, der Speicher und die Bildauflösung wichtige Kaufkriterien.",
+        "leaf": true,
+        "best_fit": true
+      },
+      "table_content_review": {
+        "status": "PASS",
+        "article_id": "article:f085be2455ddd4ee5de96920",
+        "article_html_sha256": "0859a1abe51cc98fec751f2f1c06f830d8936663bd7a905a48165cf06cae28c1",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Kriterium",
+                "Tapo C425",
+                "eufy SoloCam S340"
+              ],
+              "rows": [
+                [
+                  "Solarpanel",
+                  "Optional",
+                  "Enthalten"
+                ],
+                [
+                  "Abo für Speicherung",
+                  "Nein",
+                  "Nein"
+                ],
+                [
+                  "Lokaler Speicher",
+                  "Speicherkarte bis 512 GB",
+                  "8 GB intern"
+                ],
+                [
+                  "WLAN",
+                  "2,4 GHz",
+                  "2,4 GHz"
+                ],
+                [
+                  "Auflösung",
+                  "2560 × 1440",
+                  "2880 × 1620 und 2304 × 1296"
+                ],
+                [
+                  "Akkuangabe",
+                  "10000 mAh",
+                  "Bis 3 Monate bei 300 s/Tag"
+                ]
+              ]
+            },
+            "reader_task": "Alle sechs bereits festgelegten Eigenschaften für die zwei konkreten Kameras ohne neue Kriterienentscheidung unmittelbar nebeneinander ablesen.",
+            "reason": "Die sechs Zeilen enthalten die vollständige freigegebene Matrix: Lieferumfang, Abo, Speicher, WLAN, Auflösung und Akkuangabe. Der Leser erkennt unmittelbar die Unterschiede und Gemeinsamkeiten. Die letzte Zeile ist ausdrücklich keine vergleichbare Laufzeitmessung; die Bedingungen werden im Text erklärt."
+          }
+        ]
+      }
+    }
+  ]
+}
