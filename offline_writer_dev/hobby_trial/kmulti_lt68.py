@@ -145,6 +145,11 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
 # Exact spelling of names in verified original Hab source references.
 # Keep the normal spelling rule active for all unrelated words and sources.
 HAB_SOURCE_PRODUCT_SPELLINGS = {
+    # Actual LT68 spelling findings run 47862084539; exact first-party names
+    # from the original account support and frozen product knowledge receipts.
+    'https://support.blinkforhome.com/en_US/share-account-access': frozenset({'Blink'}),
+    'https://www.tp-link.com/de/home-networking/cloud-camera/tapo-c425/': frozenset({'Tapo'}),
+    'https://de.eufy.com/products/t81703w1': frozenset({'eufy', 'SoloCam'}),
     # Exact first-party model and brand spellings from original LT68 findings, run 47800460872.
     'https://reolink.com/de/product/omvi-3i-poe/': frozenset({'Reolink', 'Reolink-Kameras', 'OMVI', 'PoE'}),
     'https://reolink.com/de/product/omvi-2i-ultra/': frozenset({'Reolink', 'OMVI'}),
