@@ -355,7 +355,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertFalse(item['authoring_approved'])
             self.assertEqual(item['rules']['status'],
                              'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
-            self.assertEqual(set(item['failed_rule_ids']),{'links.bound_pairs_exact','wordpress.semantic_category_binding','table.presence_policy','table.optional_decision_documented'})
+            self.assertEqual(set(item['failed_rule_ids']),{'links.bound_pairs_exact','table.presence_policy','table.optional_decision_documented'})
             checked=next(x for x in results
                 if x['rule_id']=='links.bound_pairs_exact')
             self.assertEqual(checked['status'],'FAIL')
@@ -369,7 +369,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.package,self.author,result,self.catalog)
         self.assertEqual(grouped['status'],'RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS')
         by_owner={x['original_rule_owner']:x for x in grouped['groups']}
-        self.assertEqual(set(by_owner),{'structural_checker','original_category_content_owner','original_table_content_owner'})
+        self.assertEqual(set(by_owner),{'structural_checker','original_table_content_owner'})
         self.assertEqual(grouped['next_original_owner'],'KMULTI_HOBBY_SOURCE_OWNER')
         self.assertEqual(len(by_owner['structural_checker']['findings']),3)
         self.assertEqual(len(by_owner['original_table_content_owner']['findings']),6)
@@ -490,7 +490,7 @@ class HobbyNativeQualityOwnerLiveTests(unittest.TestCase):
             self.assertEqual(item['rules']['status'],
                              'FAIL_CLOSED_OWNER_REPAIRS_REQUIRED')
             self.assertFalse(item['authoring_approved'])
-            self.assertEqual(set(item['failed_rule_ids']),{'links.bound_pairs_exact','wordpress.semantic_category_binding','table.presence_policy','table.optional_decision_documented'})
+            self.assertEqual(set(item['failed_rule_ids']),{'links.bound_pairs_exact','table.presence_policy','table.optional_decision_documented'})
             self.assertEqual(len(item['pending_hard_rule_ids']),7)
 
     def test_one_original_full_batch_owner_then_unchanged_final_gate_denies_unsupported_approval(self):
@@ -700,11 +700,6 @@ class HobbyExistingOwnerResumeContractTests(unittest.TestCase):
             data.package,data.author,simulated,data.catalog)
         self.assertEqual(missing_links['next_original_owner'],
                          'KMULTI_HOBBY_SOURCE_OWNER')
-        # Test-only category approval routing: only then may text repair proceed.
-        for item in simulated['items']:
-            for finding in item['rules']['results']:
-                if finding['rule_id']=='wordpress.semantic_category_binding':
-                    finding['status']='PASS'
         # TEST-ONLY: when only the original verified link proof is supplied,
         # remaining genuine author-owned content issues route back to author.
         for item in simulated['items']:

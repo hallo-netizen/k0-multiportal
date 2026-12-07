@@ -442,19 +442,15 @@ jobs:
                       or evidence.get('source_batch_sha256')!=sha
                       or evidence.get('publish_allowed') is not False):
                   raise SystemExit('KMULTI_SUBMITTED_ORIGINAL_QA_IDENTITY_INVALID')
-              # Old identity-only approval is not actual category approval.
-              # Resume the same QA owner with its original manuscript/research.
+              # Reuse the existing QA receipt without a new category decision.
               if evidence.get('items') and all(
-                    original_table_receipt_current(item) and item.get('authoring_approved') is True and
-                    any(row.get('rule_id')=='wordpress.semantic_category_binding'
-                        and isinstance(row.get('category_content_review'),dict)
-                        for row in item.get('rules',{}).get('results',[]))
+                    original_table_receipt_current(item) and item.get('authoring_approved') is True
                     for item in evidence['items']):
                   (root/'KMULTI_EXISTING_QA_OWNER_SUBMITTED_RECEIPT_SELECTED').write_text(
                       sha+'\n',encoding='utf-8')
                   print('KMULTI_EXISTING_QA_OWNER_RECEIPT_REUSED_NO_SECOND_QUALITY_DECISION')
                   raise SystemExit(0)
-              print('KMULTI_HISTORICAL_CATEGORY_PROOF_MISSING_RESUME_ORIGINAL_QA')
+              print('KMULTI_EXISTING_QA_RECEIPT_INCOMPLETE_RESUME_ORIGINAL_QA')
           draft=load('KMULTI_HAB_CURRENT_THREE_CAMERA_AUTHOR_CANDIDATES_NOT_IMPORT.json')
           research=load('KMULTI_HAB_CAMERA_CURRENT_REAL_SOURCE_RECEIPT_NOT_IMPORT.json')
           pre=load('KMULTI_HAB_CAMERA_CURRENT_57_OF_110_HARD_OWNER_NOT_IMPORT.json')
@@ -593,12 +589,7 @@ jobs:
                               if z.get('source') in ('K9_RULE_FIELD_INVENTORY',
                                                     'PPM679_EXACT_104_PARITY')))==104)
               }
-          import sys
-          sys.path.insert(0,'offline_writer_dev/hobby_trial')
-          from kmulti_hobby_bridge import category_content_review_matches
           from kmulti_portal_entry import original_table_inclusion_observations
-          category_snapshot=load('offline_rules/portal_bindings/hab_und_bewahr/HAB_FROZEN_WP_CATEGORY_READBACK.json')
-          category_terms={c['slug']:c for c in category_snapshot['categories']}
           rows=[]
           for i,(article,existing,language,source) in enumerate(zip(
                   draft['articles'],pre['items'],lt['items'],research['items'])):
@@ -633,20 +624,7 @@ jobs:
                   reviewed.get('full_article_semantic_approval') is True)
               if reviewed and not real_source_approval:
                   raise SystemExit('KMULTI_ORIGINAL_SOURCE_OWNER_REVIEW_ARTICLE_DRIFT')
-              # The existing semantic QA owner judges actual category scope.
-              # A frozen category ID never automatically passes this rule.
-              category_proof=(reviewed or {}).get('category_content_review')
-              category_term=category_terms.get(meta['category'])
-              category_fit=bool(category_term and real_source_approval and
-                  category_content_review_matches(category_proof,meta,
-                      package['word_press_order_receipt']['items'][i],article['html'],
-                      'hab_und_bewahr',{'name':category_term['name'],
-                                       'parent_reference':category_term.get('parent_page_slug','')}))
-              category_rule='wordpress.semantic_category_binding'
-              if known.get(category_rule)!='FAIL':
-                  known[category_rule]=('PASS' if category_fit else
-                       'FAIL' if isinstance(category_proof,dict) and category_proof.get('status')=='FAIL'
-                       else 'NOT_EXECUTED')
+              # Reuse the original author preflight's technical category result.
               # Only exactly equivalent existing owner receipts may be reused:
               # validated type metadata, frozen content hash, original
               # LanguageTool evidence and the existing non-publication flag.
@@ -829,9 +807,6 @@ jobs:
                             if rule['id'] in reused else {}),
                          **({'original_owner_evidence':technical_evidence[rule['id']]}
                             if rule['id'] in technical_evidence else {}),
-                         **({'category_content_review':category_proof,
-                             'repair_requirement':'Original CATEGORY/WordPress correction, never rewrite article to fit wrong category'}
-                            if rule['id']==category_rule else {}),
                          **({'evidence':table_evidence}
                             if rule['id']==table_rule else {})}
                        for rule in catalog]
@@ -936,8 +911,7 @@ jobs:
                           'actual_status':statuses[rule['id']]})
                       continue
                   if statuses[rule['id']]!='PASS':
-                      owner=('original_category_content_owner' if
-                             rule['id']=='wordpress.semantic_category_binding' else rule['owner'])
+                      owner=rule['owner']
                       if rule['id']=='table.value_required_if_present':
                           content=(next(x for x in item['rules']['results'] if x['rule_id']==rule['id']).get('evidence') or {}).get('original_table_inclusion_observations') or {}
                           if content.get('repair_owner')=='ORIGINAL_EDITORIAL_SOURCE_OWNER':

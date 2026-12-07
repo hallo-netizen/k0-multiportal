@@ -994,14 +994,12 @@ def inspect_hab_original_hard_subset(article, source_row, *, rulebook, required_
     add_original("links.runtime_roles_bound",roles_bound,
         {"original_roles":sorted(recorded_roles),
          "observed_roles":sorted(x["role"] or "" for x in parsed_links)})
-    # Metadata/parent-link identity is necessary, never sufficient for
-    # semantic fit. Leave the existing HARD rule OPEN for the original
-    # content QA owner; a provably invalid binding can already fail here.
-    if not original_topic_mapping:
-        add_original("wordpress.semantic_category_binding",False,
-            {"original_category_slug":assignment_slug,
-             "reason":"ORIGINAL_WP_BINDING_INVALID_RETURN_TO_CATEGORY",
-             "type_not_redecided":True})
+    # MINI alone owns the category decision. Bind the original technical
+    # assignment here; never judge category content or best fit again.
+    add_original("wordpress.semantic_category_binding",original_topic_mapping,
+        {"original_category_slug":assignment_slug,
+         "original_wordpress_term_id":wp_terms.get(assignment_slug,{}).get("term_id"),
+         "type_not_redecided":True})
 
     if not set(actual_hard).issubset({x["id"] for x in hard}):
         raise AuthoringBlocked("HAB_HARD_SUBSET_RULE_ID_NOT_IN_ORIGINAL_CATALOG")

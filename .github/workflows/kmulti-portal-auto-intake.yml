@@ -750,7 +750,7 @@ jobs:
                               proof.get('html_sha256')==
                                 hashlib.sha256(art['html'].encode('utf-8')).hexdigest() and
                               any(rule.get('rule_id')=='wordpress.semantic_category_binding' and
-                                  isinstance(rule.get('category_content_review'),dict)
+                                  rule.get('status')=='PASS'
                                   for rule in proof.get('rules',{}).get('results',[]))
                               for art,proof in zip(author['articles'],submitted['items']))):
                           owner_receipt=submitted
@@ -874,7 +874,6 @@ jobs:
                           'original_article_ids':[a['article_id'] for a in original_receipt],
                           'current_original_wordpress_articles':current_articles,
                           'actual_qa_owner_failure_groups':repair['groups'],
-                          'category_repair_instruction':repair.get('category_repair_instruction'),
                           'next_submission_same_existing_file':next_path,
                           'return_to_existing_kmulti_intake_on_file_update':True,
                           'rewrite_original_five_fields_allowed':False,

@@ -57,7 +57,7 @@ class OriginalHabFullChainTests(unittest.TestCase):
         self.assertEqual([x['result'] for x in r['stages'][:3]],
                          ['PASS','PASS','PASS_CREATED_NOT_RESEARCHED'])
         self.assertEqual(r['stages'][-1]['result'],'NOT_CREATED')
-        self.assertGreaterEqual(r['stages'][7]['executed_checks'],70)
+        self.assertGreaterEqual(r['stages'][7]['executed_checks'],71)
         self.assertTrue(all(n>0 for n in
                             r['stages'][7]['failed_checks_per_article']))
         self.assertTrue(all(done+left==110 for done,left in zip(

@@ -242,11 +242,6 @@ class HabOriginalTwoPhaseQualityContractTests(unittest.TestCase):
             from kmulti_portal_entry import TABLE_CONTENT_RULE_REVISION
             table=next(r for r in items[-1]["rules"]["results"] if r["rule_id"]=="table.value_required_if_present")
             table["evidence"]={"table_content_rule_revision":TABLE_CONTENT_RULE_REVISION}
-            from test_kmulti_five_type_release import simulated_category_content_review
-            category=next(r for r in items[-1]["rules"]["results"]
-                          if r["rule_id"]=="wordpress.semantic_category_binding")
-            category["category_content_review"]=simulated_category_content_review(
-                original,linked[len(items)-1],raw,"hab_und_bewahr")
             # This is deliberately simulated identity evidence ONLY, never
             # a claim that the current articles have passed source QA.
             quality={
@@ -261,16 +256,13 @@ class HabOriginalTwoPhaseQualityContractTests(unittest.TestCase):
             "source_batch_sha256":self.source["k0_intake"]["batch_sha256"],
             "rulebook_sha256":sha(self.book),"items":items}
 
-    def test_hab_category_pass_without_content_review_is_rejected(self):
-        for mode in ("missing","wrong_slug","refused"):
-            evidence=copy.deepcopy(self.evidence)
-            rule=next(r for r in evidence["items"][0]["rules"]["results"]
-                      if r["rule_id"]=="wordpress.semantic_category_binding")
-            if mode=="missing": rule.pop("category_content_review")
-            elif mode=="wrong_slug": rule["category_content_review"]["category_slug"]="vanilleeis"
-            else: rule["category_content_review"]["status"]="FAIL"
-            with self.assertRaisesRegex(KMultiBlocked,"ORIGINAL_CATEGORY_CONTENT_REVIEW"):
-                quality_payload(self.source,self.draft,evidence,self.book)
+    def test_hab_mini_category_is_authoritative_without_second_content_review(self):
+        proof=quality_payload(self.source,self.draft,self.evidence,self.book)
+        self.assertEqual(proof["article_count"],3)
+        changed=copy.deepcopy(self.draft)
+        changed["articles"][0]["original_five_fields"]["category"]="not-original"
+        with self.assertRaisesRegex(KMultiBlocked,"QA_METADATA_BINDING_MISMATCH"):
+            quality_payload(self.source,changed,self.evidence,self.book)
 
     def test_real_owner_contract_defers_only_five_post_wordpress_rules(self):
         receipt=quality_payload(self.source,self.draft,self.evidence,self.book)

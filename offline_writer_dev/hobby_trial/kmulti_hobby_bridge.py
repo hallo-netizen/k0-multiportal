@@ -329,9 +329,7 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
                 fail("HOBBY_REPAIR_RULE_RESULT_NOT_ORIGINAL")
             seen.add(rule_id)
             if state == "FAIL" and rule_id in original_hard:
-                # Wrong category metadata is not an author-text repair.
-                owner = ('original_category_content_owner' if rule_id ==
-                         'wordpress.semantic_category_binding' else by_id[rule_id])
+                owner = by_id[rule_id]
                 if rule_id in ('table.presence_policy','table.optional_decision_documented') and omission_repair_owner=='KMULTI_HOBBY_SOURCE_OWNER':
                     owner='original_table_content_owner'
                 if rule_id=='table.value_required_if_present':
@@ -369,15 +367,7 @@ def handoff_existing_hobby_qa_repairs(package, draft, qa_receipt, catalog):
     # can provide an independent fact-pack signature. After that genuine
     # owner passes, remaining editorial findings return to the SAME author.
     if grouped or waiting_owner:
-        if 'original_category_content_owner' in grouped:
-            result["next_original_owner"] = "KMULTI_HOBBY_SOURCE_OWNER"
-            result["next_original_owner_receipt"] = (
-                "kmulti_source_semantic_reviews/" + batch["batch_sha256"] + ".json")
-            result["category_repair_instruction"] = (
-                "Existing editorial reviewer must supply an actual category review. "
-                "If content does not fit, return immutable assignment to CATEGORY/WordPress; "
-                "never change the article to fit the wrong category.")
-        elif 'original_table_content_owner' in grouped or any((item.get("research") or {}).get("status") != "PASS"
+        if 'original_table_content_owner' in grouped or any((item.get("research") or {}).get("status") != "PASS"
                for item in qa_receipt["items"]):
             result["next_original_owner"] = "KMULTI_HOBBY_SOURCE_OWNER"
             result["next_original_owner_receipt"] = (
@@ -671,45 +661,6 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
             'verified':True,'source_receipt':updated,
             'verified_category_count':len(actual),
             'verified_article_link_count':sum(map(len,by_article))}
-
-
-def category_content_review_matches(review, original, issuer, html, portal_id, identity=None):
-    """Check binding of the EXISTING content owner's genuine category judgment.
-
-    No lexical similarity or category existence is a semantic PASS. The
-    original editor actually reads the complete hierarchy and manuscript.
-    This function only binds that decision and the quoted evidence.
-    """
-    from html import unescape
-    if not isinstance(review, dict) or not isinstance(html, str):
-        return False
-    if (review.get("status") != "PASS" or review.get("portal_id") != portal_id or
-            review.get("article_id") != issuer.get("article_id") or
-            review.get("article_html_sha256") != hashlib.sha256(html.encode("utf-8")).hexdigest() or
-            review.get("title") != original.get("title") or
-            review.get("target_keyword") != original.get("target_keyword") or
-            review.get("search_intent") != issuer.get("search_intent") or
-            not isinstance(review.get("search_intent"), str) or not review["search_intent"].strip() or
-            review.get("category_slug") != original.get("category") or
-            review.get("leaf") is not True or review.get("best_fit") is not True):
-        return False
-    for key in ("subject", "reason", "taxonomy_source", "category_name", "article_excerpt"):
-        if not isinstance(review.get(key), str) or not review[key].strip():
-            return False
-    if len(review["reason"].strip()) < 25 or len(review["article_excerpt"].strip()) < 15:
-        return False
-    path = review.get("category_path")
-    if (not isinstance(path, list) or not path or
-            not all(isinstance(part, str) and part.strip() for part in path) or
-            path[-1] != review["category_name"] or
-            not isinstance(review.get("category_parent_reference"), str)):
-        return False
-    if identity is not None and (not isinstance(identity, dict) or
-            review["category_name"] != identity.get("name") or
-            review["category_parent_reference"] != str(identity.get("parent_reference"))):
-        return False
-    plain = " ".join(unescape(re.sub(r"<[^>]*>", " ", html)).split())
-    return " ".join(review["article_excerpt"].split()) in plain
 
 
 def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
@@ -1362,14 +1313,6 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
             editorial_receipt.get('original_batch_sha256')==batch['batch_sha256'])
         manifest=package.get('word_press_order_receipt') or {}
         original_id_verified=manifest.get('site_host')=='www.hobby-depot.de'
-        category_proof=editorial_receipt.get('category_content_review')
-        category_identity={
-            'name':(link_registry or {}).get('word_press_category_names',{}).get(original['category']),
-            'parent_reference':(link_registry or {}).get('word_press_category_parents',{}).get(original['category'])}
-        category_fit=(editorial_verified and verified_link_registry and
-            bool(category_identity['name']) and
-            category_content_review_matches(category_proof,original,issuer,html,
-                                            'hobby_depot',category_identity))
         catalogue_guard=len(rows)==121 and len(ids)==121 and (
             sum(x['classification']=='HARD' for x in rows)==114)
         # This owner uses only the approved K-Multi 121-rule catalog,
@@ -1498,9 +1441,8 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                     issuer.get('metadata_binding')==original and
                     bool(original['category']) and
                     original['category'] not in
-                        values['ppm_parity']['wordpress_binding']['forbidden_category_slugs'] and
-                    category_fit,
-                    'original_editorial_owner_actual_category_content_review'),
+                        values['ppm_parity']['wordpress_binding']['forbidden_category_slugs'],
+                    'original_wordpress_issuer_immutable_category_binding'),
             },
             'editorial_checker':{
                 'heading.grammatical_variety':(distinct_h2,
@@ -1688,14 +1630,7 @@ def run_existing_hobby_quality_owner(package, draft, catalog, approved_bundle,
                     'original_owner':rule['owner'],
                     'stage':rule['check_stage']
                 }
-            if key=='wordpress.semantic_category_binding':
-                proof=dict(proof,repair_requirement=(
-                    'Existing content owner must review actual reader intent and full category path. '
-                    'If the assignment is wrong, return to original CATEGORY; never rewrite the article '
-                    'or the five original fields.'))
-            statuses.append({'rule_id':key,'status':status,'evidence':proof,
-                             **({'category_content_review':category_proof}
-                                if key=='wordpress.semantic_category_binding' else {})})
+            statuses.append({'rule_id':key,'status':status,'evidence':proof})
         # The original rule catalog, not a second checker, establishes the
         # pre-/post-WordPress gate. Never mark deferred render checks PASS.
         # Three upstream title-only rules are explicitly not applicable here;

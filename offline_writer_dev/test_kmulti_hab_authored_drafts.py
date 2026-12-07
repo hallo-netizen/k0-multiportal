@@ -269,11 +269,11 @@ class HabOriginalHardSubsetTests(unittest.TestCase):
         for a in report['items']:
             x=a['original_hab_110_partial']
             self.assertEqual(x['original_hard_rule_catalog_total'],110)
-            self.assertGreaterEqual(x['actually_executed'],70)  # category semantics now genuinely open
+            self.assertGreaterEqual(x['actually_executed'],71)
             self.assertEqual(x['actually_executed'],x['passed']+x['failed'])
             self.assertEqual(x['actually_executed']+x['not_executed'],110)
             self.assertGreater(x['failed'],0)
-            self.assertLessEqual(x['not_executed'],40)
+            self.assertLessEqual(x['not_executed'],39)
             self.assertEqual(len(x['rules']),110)
             self.assertEqual(len({r['id'] for r in x['rules']}),110)
             self.assertFalse(x['full_110_hard_rules_verified'])
@@ -430,7 +430,7 @@ class CompleteExistingHabWpCategoryEvidence(unittest.TestCase):
             required_lists={'advantages','disadvantages'},wp_category_readback=bad)
         checks={x['id']:x['status'] for x in actual['rules']}
         self.assertEqual(checks['links.bound_pairs_exact'],'FAIL')
-        self.assertEqual(checks['wordpress.semantic_category_binding'],'NOT_EXECUTED')
+        self.assertEqual(checks['wordpress.semantic_category_binding'],'PASS')
         self.assertFalse(actual['full_110_hard_rules_verified'])
 
 

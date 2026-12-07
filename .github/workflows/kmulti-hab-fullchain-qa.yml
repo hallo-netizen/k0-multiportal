@@ -49,8 +49,8 @@ jobs:
           assert r['item_count']==3 and r['all_five_original_fields_unchanged']
           assert r['stages'][0]['result']=='PASS' and r['stages'][-1]['result']=='NOT_CREATED'
           hard=r['stages'][7]
-          assert hard['executed_checks']>=70
-          assert all(0<=left<=40 for left in hard['remaining_checks_per_article'])
+          assert hard['executed_checks']>=71
+          assert all(0<=left<=39 for left in hard['remaining_checks_per_article'])
           assert all(done+open_==110 for done,open_ in zip(
               hard['executed_checks_per_article'],
               hard['remaining_checks_per_article']))

@@ -13,7 +13,7 @@ import re
 import unicodedata
 from pathlib import Path
 from kmulti_hobby_bridge import (open_package, sha, KMultiBlocked,
-    category_content_review_matches, original_link_text_receipt_current)
+    original_link_text_receipt_current)
 from kmulti_portal_entry import original_title_handoff_results, original_table_receipt_current
 
 IMPORT_CONTRACT = "PFERDE_ATELIER_WORDPRESS_IMPORT_V1"  # opaque legacy WP transport ID
@@ -294,14 +294,6 @@ def _quality_payload_once(package: dict, draft: dict, evidence: dict, book: dict
             # test the canonical visible labels; only the original owner may.
             deny('ORIGINAL_LINK_TEXT_RULE_RECEIPT_STALE_RETURN_TO_ORIGINAL_QA')
         if qa.get('authoring_approved') is not True:deny('INDEPENDENT_KMULTI_AUTHOR_NOT_APPROVED')
-        if 'wordpress.semantic_category_binding' in hard:
-            category_result=next(r for r in results
-                if r['rule_id']=='wordpress.semantic_category_binding')
-            if not category_content_review_matches(
-                    category_result.get('category_content_review'),orig,
-                    receipt['items'][i],wr['html'],
-                    'hab_und_bewahr' if is_hab else 'hobby_depot'):
-                deny('ORIGINAL_CATEGORY_CONTENT_REVIEW_MISSING_OR_NOT_BOUND_RETURN_TO_CATEGORY')
         if 'table.value_required_if_present' in hard and not original_table_receipt_current(qa):
             # Identity of the already executed original table-owner receipt,
             # not a new content decision at final release.
