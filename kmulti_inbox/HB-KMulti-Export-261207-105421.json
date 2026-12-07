@@ -1,0 +1,85 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 2,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Tapo Kamera vollständig ausschalten oder deaktivieren",
+                "target_keyword": "tapo kamera ausschalten",
+                "category": "c23-kameratechnik-betreiben-regelmaessig-pruefen-b8bc420c19",
+                "article_type": "Anleitung",
+                "plan_slot": "b34cc001a164c858bd91d64861aa7250207f01a0096975e3f9d6f9595c3e4474"
+            },
+            {
+                "title": "Kamera im Hausflur und Datenschutz für Mieter und Eigentümer",
+                "target_keyword": "kamera im hausflur",
+                "category": "einbruch-und-diebstahl-haus-und-wohnung-kameras-und-datenschutz-101",
+                "article_type": "Beratung",
+                "plan_slot": "57f7a0f02adb1717baadbb51f6902883740d5715a4b1ce6491cc01636c183b90"
+            }
+        ],
+        "batch_sha256": "7b26329f5e8c7a03ac017bf7d341420f4a30a1c488ddf2b894d5b7c318adb796"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "hab-und-bewahr.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 2,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Tapo Kamera vollständig ausschalten oder deaktivieren",
+                    "target_keyword": "tapo kamera ausschalten",
+                    "category": "c23-kameratechnik-betreiben-regelmaessig-pruefen-b8bc420c19",
+                    "article_type": "Anleitung",
+                    "plan_slot": "b34cc001a164c858bd91d64861aa7250207f01a0096975e3f9d6f9595c3e4474"
+                },
+                {
+                    "title": "Kamera im Hausflur und Datenschutz für Mieter und Eigentümer",
+                    "target_keyword": "kamera im hausflur",
+                    "category": "einbruch-und-diebstahl-haus-und-wohnung-kameras-und-datenschutz-101",
+                    "article_type": "Beratung",
+                    "plan_slot": "57f7a0f02adb1717baadbb51f6902883740d5715a4b1ce6491cc01636c183b90"
+                }
+            ],
+            "batch_sha256": "7b26329f5e8c7a03ac017bf7d341420f4a30a1c488ddf2b894d5b7c318adb796"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Tapo Kamera vollständig ausschalten oder deaktivieren",
+                    "target_keyword": "tapo kamera ausschalten",
+                    "category": "c23-kameratechnik-betreiben-regelmaessig-pruefen-b8bc420c19",
+                    "article_type": "Anleitung",
+                    "plan_slot": "b34cc001a164c858bd91d64861aa7250207f01a0096975e3f9d6f9595c3e4474"
+                },
+                "order_id": "TXE-566c896aedb00d3582af3068e5866107",
+                "article_id": "article:97ef011078d4c7a4775977f6",
+                "search_intent": "Eine vorhandene Tapo-Kamera vollständig ausschalten oder über ihre App deaktivieren; anders als das reine Abschalten des Nachtmodus."
+            },
+            {
+                "metadata_binding": {
+                    "title": "Kamera im Hausflur und Datenschutz für Mieter und Eigentümer",
+                    "target_keyword": "kamera im hausflur",
+                    "category": "einbruch-und-diebstahl-haus-und-wohnung-kameras-und-datenschutz-101",
+                    "article_type": "Beratung",
+                    "plan_slot": "57f7a0f02adb1717baadbb51f6902883740d5715a4b1ce6491cc01636c183b90"
+                },
+                "order_id": "TXE-369994f867efd477a831ee1f18b58ff2",
+                "article_id": "article:8f11be7633669559a82c235d",
+                "search_intent": "Zulässigkeit und Datenschutz einer Kamera im gemeinsam genutzten Hausflur von Miet- und Eigentumswohnungen klären, nicht eine Kamera auswählen."
+            }
+        ],
+        "manifest_sha256": "665aa938461958a2902d0b7ea0d770bdb45de886160ac65e07e8e55bcf767390"
+    }
+}
