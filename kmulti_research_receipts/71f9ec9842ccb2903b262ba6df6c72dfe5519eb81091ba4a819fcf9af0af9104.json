@@ -1,0 +1,103 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SHARED_SOURCE_RECEIPT_V1",
+  "status": "ALL_ORIGINAL_SOURCE_EXCERPTS_MATCHED_SEMANTIC_APPROVAL_AND_WRITER_BLOCKED",
+  "portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "71f9ec9842ccb2903b262ba6df6c72dfe5519eb81091ba4a819fcf9af0af9104",
+  "item_count": 1,
+  "total_claims": 7,
+  "distinct_official_sources": 2,
+  "sources": {
+    "https://assets.abus.com/dam/131683_originalFile.pdf": {
+      "source_kind": "VERIFIED_REVIEWED_MANUFACTURER",
+      "retrieved_original_sha256": "61bea9df44d03baca9fc908f5fa9f0f670d95170114a7081c247679184d49490",
+      "matched_claim_count": 5
+    },
+    "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/": {
+      "source_kind": "VERIFIED_OFFICIAL_GERMAN_POLICE_PUBLISHER",
+      "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8",
+      "matched_claim_count": 2
+    }
+  },
+  "items": [
+    {
+      "article_id": "article:d0a825033c862dd728acff7a",
+      "original_five_fields": {
+        "title": "ABUS Türklingel mit Kamera für die Haustür auswählen",
+        "target_keyword": "abus türklingel mit kamera",
+        "category": "c22-video-tuersprechanlage-auswahl-beratung-01c1d7a9d9",
+        "article_type": "Beratung",
+        "plan_slot": "435861adfa1ccf0be5981662d888022b77b960cd2cae0c627909a01f1233a9b4"
+      },
+      "portal_rulebook_id_after_research": "HAB_RATGEBER",
+      "fact_rows": [
+        {
+          "fact_id": "9f7fca9047c93cbd",
+          "statement": "ABUS dokumentiert die Zweidraht-Videomodule TVHS20010 und TVHS20010S für Türsprechanlagen.",
+          "source_url": "https://assets.abus.com/dam/131683_originalFile.pdf",
+          "evidence_text": "2-Draht Videomodul",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "61bea9df44d03baca9fc908f5fa9f0f670d95170114a7081c247679184d49490"
+        },
+        {
+          "fact_id": "6f024cf54dd4bfce",
+          "statement": "Das dokumentierte Außenmodul besitzt eine Kamera und Klingeltaste.",
+          "source_url": "https://assets.abus.com/dam/131683_originalFile.pdf",
+          "evidence_text": "Kamera",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "61bea9df44d03baca9fc908f5fa9f0f670d95170114a7081c247679184d49490"
+        },
+        {
+          "fact_id": "3f931c4df94fef64",
+          "statement": "Das Außenmodul verfügt auch über Mikrofon und Lautsprecher.",
+          "source_url": "https://assets.abus.com/dam/131683_originalFile.pdf",
+          "evidence_text": "Mikrofon",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "61bea9df44d03baca9fc908f5fa9f0f670d95170114a7081c247679184d49490"
+        },
+        {
+          "fact_id": "b0894ae40f93f151",
+          "statement": "Der Hersteller dokumentiert für die Anlage einen Zweidrahtverteiler TVHS20310.",
+          "source_url": "https://assets.abus.com/dam/131683_originalFile.pdf",
+          "evidence_text": "2-Draht Anschluss für Verteiler",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "61bea9df44d03baca9fc908f5fa9f0f670d95170114a7081c247679184d49490"
+        },
+        {
+          "fact_id": "390a212c1961d064",
+          "statement": "Die Systemübersicht zeigt die Verbindung mit der ABUS Link Station für Mobilgeräte.",
+          "source_url": "https://assets.abus.com/dam/131683_originalFile.pdf",
+          "evidence_text": "ABUS Link Station",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "61bea9df44d03baca9fc908f5fa9f0f670d95170114a7081c247679184d49490"
+        },
+        {
+          "fact_id": "a6b6cc645c96e594",
+          "statement": "Die Polizei empfiehlt, bei vernetzten Geräten auf Datenschutz und Sicherheitseinstellungen zu achten.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "auf den Datenschutz (Weitergabe und Übermittlung) und auf spezifische Sicherheitskonfigurationen",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        },
+        {
+          "fact_id": "fa4d2deb2412acd4",
+          "statement": "Die Polizei empfiehlt regelmäßige Aktualisierungen der Gerätesoftware.",
+          "source_url": "https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/smart-living/",
+          "evidence_text": "Aktualisieren Sie regelmäßig die Software Ihrer Geräte.",
+          "source_retrieval_confirmed": true,
+          "retrieved_original_sha256": "080448c0755e671db0ff45ab9f3a58abe90f96182c658a803b322e8161b3fce8"
+        }
+      ],
+      "fact_owner_semantic_approval": false,
+      "writer_allowed": false
+    }
+  ],
+  "original_3_article_metadata_unchanged": true,
+  "semantic_fact_approval": false,
+  "research_complete": false,
+  "no_provider_keyword_queries": true,
+  "writer_allowed": false,
+  "language_tool_performed": false,
+  "full_qa_performed": false,
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
