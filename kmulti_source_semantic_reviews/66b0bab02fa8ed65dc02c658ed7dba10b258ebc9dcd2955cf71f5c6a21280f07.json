@@ -3,7 +3,7 @@
   "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
   "original_portal_id": "hobby_depot",
   "source_batch_sha256": "66b0bab02fa8ed65dc02c658ed7dba10b258ebc9dcd2955cf71f5c6a21280f07",
-  "original_author_manuscript_blob_sha": "46b2f19767c2749188a3e17c281b104ceb47f1cf",
+  "original_author_manuscript_blob_sha": "e732fa103983e202fa06231cf266343563ff45aa",
   "original_source_audit_blob_sha": "48b2692b02db15daa6435be55264b654fa858dd3",
   "reviewer": "ChatGPT acting as original K-Multi source-review owner",
   "independent_human_review_claimed": false,
@@ -24,7 +24,7 @@
     {
       "article_id": "article:6a4eae4993b86cb6c41a9eda",
       "original_plan_slot": "aae935347388212289b56dbcb2806a8a153f6f8f1a5cd59a95d4e6986fc853fb",
-      "html_sha256": "264cdcaa257fcf85f2bd5b32e5c5600d950319e029ecc22a8d777f9da4cb5b9b",
+      "html_sha256": "6ebfb3827d61f36dc222a90744c5b3967d9171839e801e6d19816827a8966f64",
       "article_title": "Wanderwege in der Nähe finden",
       "original_paragraphs_semantically_reviewed": 20,
       "paragraphs_with_archived_verified_source_excerpts": 5,
@@ -115,15 +115,15 @@
         "status": "PASS",
         "reviewer": "ChatGPT acting as original editorial/source owner",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
-        "article_html_sha256": "264cdcaa257fcf85f2bd5b32e5c5600d950319e029ecc22a8d777f9da4cb5b9b",
+        "article_html_sha256": "6ebfb3827d61f36dc222a90744c5b3967d9171839e801e6d19816827a8966f64",
         "original_batch_sha256": "66b0bab02fa8ed65dc02c658ed7dba10b258ebc9dcd2955cf71f5c6a21280f07",
         "checked_on": "2026-12-07",
         "checked_scope": "Original manuscript headings, reader intent, factual anchor context and exact table or omission reviewed. No category reassignment, no independent human, no full QA claim.",
         "heading_review": [
           "Ausgangspunkt und Rahmen festlegen",
-          "Eine geeignete Strecke auswählen",
-          "Wetter und Wegzustand berücksichtigen",
-          "Orientierungsfehler unterwegs vermeiden",
+          "Eine Route auf der Karte auswählen",
+          "Wetterlage und Sperrungen vorab prüfen",
+          "Mit Karte und Orientierungspunkten unterwegs",
           "Fazit",
           "Weiterführende Informationen"
         ],
@@ -131,7 +131,7 @@
         "table_content_review": {
           "status": "PASS",
           "article_id": "article:6a4eae4993b86cb6c41a9eda",
-          "article_html_sha256": "264cdcaa257fcf85f2bd5b32e5c5600d950319e029ecc22a8d777f9da4cb5b9b",
+          "article_html_sha256": "6ebfb3827d61f36dc222a90744c5b3967d9171839e801e6d19816827a8966f64",
           "exception_code": "LINEAR_SEQUENCE",
           "candidate_adds_reader_value": false,
           "candidate": {
@@ -165,13 +165,14 @@
           },
           "reason": "Die erwogene Matrix enthält dieselben vier zeitlich aufeinanderfolgenden Arbeitsschritte wie die bereits vorhandene nummerierte Liste. Keine Zeile bietet eine eigenständige Auswahlalternative; der Leser benötigt die Reihenfolge, nicht eine zusätzliche Gegenüberstellung.",
           "article_excerpt": "Lege vor der Suche fest, wo deine Wanderung beginnen soll."
-        }
+        },
+        "heading_repair_note": "Nur die beanstandeten Zwischenüberschriften an die tatsächlich vorhandenen Abschnittsinhalte angepasst; Belegtexte und Tabellen unverändert."
       }
     },
     {
       "article_id": "article:c284e7087a77772333589f60",
       "original_plan_slot": "2999b3f597d9738af8cb99d0bd5bc540999cdc5e5c395b0c76fdbdba0e091fd0",
-      "html_sha256": "55a0bc58b7ee05aeebb4203bcce0a72f741fdd43b34f56b2ef25dd77973f03aa",
+      "html_sha256": "9897c80ed2679e21d63438a35ae2e82611f02e1012e129edfb726c14feba7ade",
       "article_title": "Den Ficus Ginseng als Bonsai pflegen",
       "original_paragraphs_semantically_reviewed": 20,
       "paragraphs_with_archived_verified_source_excerpts": 6,
@@ -276,15 +277,15 @@
         "status": "PASS",
         "reviewer": "ChatGPT acting as original editorial/source owner",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
-        "article_html_sha256": "55a0bc58b7ee05aeebb4203bcce0a72f741fdd43b34f56b2ef25dd77973f03aa",
+        "article_html_sha256": "9897c80ed2679e21d63438a35ae2e82611f02e1012e129edfb726c14feba7ade",
         "original_batch_sha256": "66b0bab02fa8ed65dc02c658ed7dba10b258ebc9dcd2955cf71f5c6a21280f07",
         "checked_on": "2026-12-07",
         "checked_scope": "Original manuscript headings, reader intent, factual anchor context and exact table or omission reviewed. No category reassignment, no independent human, no full QA claim.",
         "heading_review": [
           "Wasserbedarf im Alltag kontrollieren",
           "Pflege im Wechsel der Jahreszeiten",
-          "Pflegefehler frühzeitig erkennen",
-          "Eine einfache Pflegeroutine entwickeln",
+          "Veränderungen an der Pflanze richtig einordnen",
+          "Kontrollzeitpunkt und Pflegeschritte festhalten",
           "Fazit",
           "Weiterführende Informationen"
         ],
@@ -292,7 +293,7 @@
         "table_content_review": {
           "status": "PASS",
           "article_id": "article:c284e7087a77772333589f60",
-          "article_html_sha256": "55a0bc58b7ee05aeebb4203bcce0a72f741fdd43b34f56b2ef25dd77973f03aa",
+          "article_html_sha256": "9897c80ed2679e21d63438a35ae2e82611f02e1012e129edfb726c14feba7ade",
           "exception_code": "LINEAR_SEQUENCE",
           "candidate_adds_reader_value": false,
           "candidate": {
@@ -326,7 +327,8 @@
           },
           "reason": "Die Gegenüberstellung würde den bereits erläuterten bedarfsabhängigen Kontrollablauf wiederholen. Die Entscheidung, ob gegossen werden muss, hängt vom vorher beobachteten Erdfeuchtezustand ab, nicht von isolierten Tabellenzeilen.",
           "article_excerpt": "Prüfe die Erde zunächst mit dem Finger, statt nur die Oberfläche anzusehen."
-        }
+        },
+        "heading_repair_note": "Nur die beanstandeten Zwischenüberschriften an die tatsächlich vorhandenen Abschnittsinhalte angepasst; Belegtexte und Tabellen unverändert."
       }
     },
     {
@@ -496,7 +498,7 @@
     {
       "article_id": "article:6f9e0a7e6add82603799b89e",
       "original_plan_slot": "89d093aa15d8a57cd7795c64018b943107dc81b1fbfa6c1ea15715b8dae6de8d",
-      "html_sha256": "ecfe5c98c61b58523b2156d9bf18b4dc96ab5005e5877628abd48885cc226aac",
+      "html_sha256": "9f5b6a4cdf764e7adb60cd3815b8bad19ce44e1f7ed35b1c6ef238750c6f642a",
       "article_title": "Bonsaibäume als Hobby kennenlernen",
       "original_paragraphs_semantically_reviewed": 21,
       "paragraphs_with_archived_verified_source_excerpts": 5,
@@ -587,14 +589,14 @@
         "status": "PASS",
         "reviewer": "ChatGPT acting as original editorial/source owner",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
-        "article_html_sha256": "ecfe5c98c61b58523b2156d9bf18b4dc96ab5005e5877628abd48885cc226aac",
+        "article_html_sha256": "9f5b6a4cdf764e7adb60cd3815b8bad19ce44e1f7ed35b1c6ef238750c6f642a",
         "original_batch_sha256": "66b0bab02fa8ed65dc02c658ed7dba10b258ebc9dcd2955cf71f5c6a21280f07",
         "checked_on": "2026-12-07",
         "checked_scope": "Original manuscript headings, reader intent, factual anchor context and exact table or omission reviewed. No category reassignment, no independent human, no full QA claim.",
         "heading_review": [
-          "Was einen Bonsaibaum ausmacht",
-          "Ein Einstieg mit überschaubarem Aufwand",
-          "Vom Beobachten zum Gestalten",
+          "Kultivierung und Gestaltung eines kleinen Baumes",
+          "Pflanze und Platz für den Anfang wählen",
+          "Stammform und Krone bewusst weiterentwickeln",
           "Welche Beschäftigung mit dem Baum passt?",
           "Fazit",
           "Weiterführende Informationen"
@@ -603,7 +605,7 @@
         "table_content_review": {
           "status": "PASS",
           "article_id": "article:6f9e0a7e6add82603799b89e",
-          "article_html_sha256": "ecfe5c98c61b58523b2156d9bf18b4dc96ab5005e5877628abd48885cc226aac",
+          "article_html_sha256": "9f5b6a4cdf764e7adb60cd3815b8bad19ce44e1f7ed35b1c6ef238750c6f642a",
           "candidate_adds_reader_value": true,
           "tables": [
             {
@@ -640,7 +642,8 @@
               "reason": "Die vier Interessen führen jeweils zu einer anderen konkreten Handlung und einem überprüfbaren Ergebnis; die Matrix macht diese Wahl unmittelbar sichtbar."
             }
           ]
-        }
+        },
+        "heading_repair_note": "Nur die beanstandeten Zwischenüberschriften an die tatsächlich vorhandenen Abschnittsinhalte angepasst; Belegtexte und Tabellen unverändert."
       }
     },
     {
@@ -810,7 +813,7 @@
     {
       "article_id": "article:d5ac8224a6911f13d2b9ae62",
       "original_plan_slot": "8d0c2502dbdfd38b079afc74bf7bfb68638bbddf37b448f41630d7a9ccb8a406",
-      "html_sha256": "171880f0b8790398a35ad389918a557b6852472fe4e18cd945bfc91cd49538aa",
+      "html_sha256": "ecdfbe2cd7814303d2675d5a2c70024b4352c00e9570c4fe5c4babe914a87d7b",
       "article_title": "Wo ist der beste Standort für einen Bonsaibaum?",
       "original_paragraphs_semantically_reviewed": 20,
       "paragraphs_with_archived_verified_source_excerpts": 6,
@@ -915,14 +918,14 @@
         "status": "PASS",
         "reviewer": "ChatGPT acting as original editorial/source owner",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
-        "article_html_sha256": "171880f0b8790398a35ad389918a557b6852472fe4e18cd945bfc91cd49538aa",
+        "article_html_sha256": "ecdfbe2cd7814303d2675d5a2c70024b4352c00e9570c4fe5c4babe914a87d7b",
         "original_batch_sha256": "66b0bab02fa8ed65dc02c658ed7dba10b258ebc9dcd2955cf71f5c6a21280f07",
         "checked_on": "2026-12-07",
         "checked_scope": "Original manuscript headings, reader intent, factual anchor context and exact table or omission reviewed. No category reassignment, no independent human, no full QA claim.",
         "heading_review": [
           "Zimmer oder Garten als Standort?",
           "Licht und Temperatur in der Wohnung",
-          "Den Standort im Jahresverlauf beurteilen",
+          "Wechselnde Bedingungen im Jahresverlauf beachten",
           "Den gewählten Platz praktisch überprüfen",
           "Fazit",
           "Weiterführende Informationen"
@@ -931,7 +934,7 @@
         "table_content_review": {
           "status": "PASS",
           "article_id": "article:d5ac8224a6911f13d2b9ae62",
-          "article_html_sha256": "171880f0b8790398a35ad389918a557b6852472fe4e18cd945bfc91cd49538aa",
+          "article_html_sha256": "ecdfbe2cd7814303d2675d5a2c70024b4352c00e9570c4fe5c4babe914a87d7b",
           "exception_code": "NUANCE_LOSS",
           "candidate_adds_reader_value": false,
           "candidate": {
@@ -952,13 +955,14 @@
           },
           "reason": "Der Kandidat bildet nur zwei grobe Gruppen ab. Die Art und die konkrete Jahreszeit bestimmen die tatsächliche Standortwahl; eine zusätzliche Matrix würde aus der offenen, artspezifischen Entscheidung eine scheinbar vollständige allgemeine Standortvorgabe machen. Die vorhandene Checkliste hält diese Einschränkung fest.",
           "article_excerpt": "Kläre zuerst die Art deines Baumes und entscheide danach, welcher Platz seine konkreten Ansprüche erfüllt."
-        }
+        },
+        "heading_repair_note": "Nur die beanstandeten Zwischenüberschriften an die tatsächlich vorhandenen Abschnittsinhalte angepasst; Belegtexte und Tabellen unverändert."
       }
     },
     {
       "article_id": "article:fc5d00ae77319d27f68dc422",
       "original_plan_slot": "25748cf9947ce09bb3f75f60b9dd791d05a5880b6db34e9399cfd91c3bf0b2e7",
-      "html_sha256": "b445255877a744a1843f71d044952e5a7c6ad9cac51e98029d815dc85263a637",
+      "html_sha256": "5d0e5f8ea3364310b7b2fe2f2bf8e488e01368fece3766b02eaea593019b30b4",
       "article_title": "Einen Bonsai schneiden und formen",
       "original_paragraphs_semantically_reviewed": 21,
       "paragraphs_with_archived_verified_source_excerpts": 6,
@@ -1063,7 +1067,7 @@
         "status": "PASS",
         "reviewer": "ChatGPT acting as original editorial/source owner",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
-        "article_html_sha256": "b445255877a744a1843f71d044952e5a7c6ad9cac51e98029d815dc85263a637",
+        "article_html_sha256": "5d0e5f8ea3364310b7b2fe2f2bf8e488e01368fece3766b02eaea593019b30b4",
         "original_batch_sha256": "66b0bab02fa8ed65dc02c658ed7dba10b258ebc9dcd2955cf71f5c6a21280f07",
         "checked_on": "2026-12-07",
         "checked_scope": "Original manuscript headings, reader intent, factual anchor context and exact table or omission reviewed. No category reassignment, no independent human, no full QA claim.",
@@ -1071,7 +1075,7 @@
           "Schneideziel und Baumart bestimmen",
           "Den geplanten Schnitt ausführen",
           "Schnittzeitpunkt und größere Eingriffe",
-          "Häufige Fehler bei der Formgestaltung vermeiden",
+          "Gestaltungsschnitt und Erhaltungsschnitt auseinanderhalten",
           "Fazit",
           "Weiterführende Informationen"
         ],
@@ -1079,7 +1083,7 @@
         "table_content_review": {
           "status": "PASS",
           "article_id": "article:fc5d00ae77319d27f68dc422",
-          "article_html_sha256": "b445255877a744a1843f71d044952e5a7c6ad9cac51e98029d815dc85263a637",
+          "article_html_sha256": "5d0e5f8ea3364310b7b2fe2f2bf8e488e01368fece3766b02eaea593019b30b4",
           "exception_code": "LINEAR_SEQUENCE",
           "candidate_adds_reader_value": false,
           "candidate": {
@@ -1113,13 +1117,14 @@
           },
           "reason": "Die vier Zeilen sind die zeitliche Abfolge der schon vorhandenen Anleitung. Ohne artspezifische Schnittvorgaben entstehen keine belastbaren Vergleichswerte. Die nummerierte Liste erfüllt die Aufgabe besser, weil jeder folgende Schritt auf dem vorherigen beruht.",
           "article_excerpt": "Betrachte den Baum von verschiedenen Seiten, bevor du Veränderungen vornimmst."
-        }
+        },
+        "heading_repair_note": "Nur die beanstandeten Zwischenüberschriften an die tatsächlich vorhandenen Abschnittsinhalte angepasst; Belegtexte und Tabellen unverändert."
       }
     },
     {
       "article_id": "article:79b2e06d5e8765b25c0fdd54",
       "original_plan_slot": "5b6086082a77fef588c683a777dc4d92f7d6b7fc348cc9e0ccd14de0fb841139",
-      "html_sha256": "a22f46f590a36d6402fd86cee241e4cd71a385995426a12b2583c2c58d8fe9c0",
+      "html_sha256": "8888db5050f8ab34693feab04331cea3f5a12c392b4f6d4e1ea15a0de6752961",
       "article_title": "Das beste Teleskop für Anfänger finden",
       "original_paragraphs_semantically_reviewed": 21,
       "paragraphs_with_archived_verified_source_excerpts": 8,
@@ -1252,7 +1257,7 @@
         "status": "PASS",
         "reviewer": "ChatGPT acting as original editorial/source owner",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
-        "article_html_sha256": "a22f46f590a36d6402fd86cee241e4cd71a385995426a12b2583c2c58d8fe9c0",
+        "article_html_sha256": "8888db5050f8ab34693feab04331cea3f5a12c392b4f6d4e1ea15a0de6752961",
         "original_batch_sha256": "66b0bab02fa8ed65dc02c658ed7dba10b258ebc9dcd2955cf71f5c6a21280f07",
         "checked_on": "2026-12-07",
         "checked_scope": "Original manuscript headings, reader intent, factual anchor context and exact table or omission reviewed. No category reassignment, no independent human, no full QA claim.",
@@ -1260,7 +1265,7 @@
           "Teleskopöffnung und Vergrößerung richtig bewerten",
           "Eine passende Bauform und Montierung wählen",
           "Beobachtungsziele und Zubehör vor dem Kauf",
-          "Teleskope anhand konkreter Kriterien vergleichen",
+          "Angebote nach Öffnung und Bedienung vergleichen",
           "Fazit",
           "Weiterführende Informationen"
         ],
@@ -1268,7 +1273,7 @@
         "table_content_review": {
           "status": "PASS",
           "article_id": "article:79b2e06d5e8765b25c0fdd54",
-          "article_html_sha256": "a22f46f590a36d6402fd86cee241e4cd71a385995426a12b2583c2c58d8fe9c0",
+          "article_html_sha256": "8888db5050f8ab34693feab04331cea3f5a12c392b4f6d4e1ea15a0de6752961",
           "candidate_adds_reader_value": true,
           "tables": [
             {
@@ -1305,7 +1310,8 @@
               "reason": "Die vier Merkmale unterscheiden tatsächlichen Durchmesser, Zubehör, Bedienung und Transport. Die dritte Spalte erklärt den jeweiligen praktischen Nutzen statt lediglich die Merkmale zu wiederholen."
             }
           ]
-        }
+        },
+        "heading_repair_note": "Nur die beanstandeten Zwischenüberschriften an die tatsächlich vorhandenen Abschnittsinhalte angepasst; Belegtexte und Tabellen unverändert."
       }
     },
     {
@@ -1462,7 +1468,7 @@
     {
       "article_id": "article:e1647f82d862b080f8d80311",
       "original_plan_slot": "b4697b113f7132a0c3bfd18f8fac8a19fd253b98f672a9e6f04c3278d324f555",
-      "html_sha256": "5a2a9d516d60d5877b0a83b12d34564f1ff01d9ae544b1fd29220b1599529e03",
+      "html_sha256": "01ecfc8c32ea171af0d7c207f60c65aae7a5f336e53485e9d02f42fc9e613b40",
       "article_title": "Welcher Bonsai eignet sich für Anfänger?",
       "original_paragraphs_semantically_reviewed": 23,
       "paragraphs_with_archived_verified_source_excerpts": 7,
@@ -1581,16 +1587,16 @@
         "status": "PASS",
         "reviewer": "ChatGPT acting as original editorial/source owner",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
-        "article_html_sha256": "5a2a9d516d60d5877b0a83b12d34564f1ff01d9ae544b1fd29220b1599529e03",
+        "article_html_sha256": "01ecfc8c32ea171af0d7c207f60c65aae7a5f336e53485e9d02f42fc9e613b40",
         "original_batch_sha256": "66b0bab02fa8ed65dc02c658ed7dba10b258ebc9dcd2955cf71f5c6a21280f07",
         "checked_on": "2026-12-07",
         "checked_scope": "Original manuscript headings, reader intent, factual anchor context and exact table or omission reviewed. No category reassignment, no independent human, no full QA claim.",
         "heading_review": [
           "Ginseng-Feige für die Wohnung erwägen",
-          "Gehölze für den Außenbereich kennenlernen",
+          "Lärchen als Option für das Freie",
           "Blattgröße und Gestaltungsinteresse einbeziehen",
           "Den ersten Baum bewusst auswählen",
-          "Mögliche Einstiegsarten miteinander vergleichen",
+          "Verschiedene Haltungsbedingungen im direkten Vergleich",
           "Fazit",
           "Weiterführende Informationen"
         ],
@@ -1598,7 +1604,7 @@
         "table_content_review": {
           "status": "PASS",
           "article_id": "article:e1647f82d862b080f8d80311",
-          "article_html_sha256": "5a2a9d516d60d5877b0a83b12d34564f1ff01d9ae544b1fd29220b1599529e03",
+          "article_html_sha256": "01ecfc8c32ea171af0d7c207f60c65aae7a5f336e53485e9d02f42fc9e613b40",
           "candidate_adds_reader_value": true,
           "tables": [
             {
@@ -1635,13 +1641,14 @@
               "reason": "Ginseng-Feige, Lärche und Azalee zeigen verschiedene Haltungs- und Gestaltungsinteressen, während ein vorhandener Bonsai die Alternative zur Neuanschaffung darstellt. Die letzte Spalte benennt den jeweils offenen Klärungspunkt."
             }
           ]
-        }
+        },
+        "heading_repair_note": "Nur die beanstandeten Zwischenüberschriften an die tatsächlich vorhandenen Abschnittsinhalte angepasst; Belegtexte und Tabellen unverändert."
       }
     },
     {
       "article_id": "article:e57662addc30716059f4f7c4",
       "original_plan_slot": "8e07e0f75218a0d9fd9bff9d0bc3c75163abc34a7caccf79086003851e676dce",
-      "html_sha256": "330e6503de8fe786f48c86537129bdf2e2bc5f727158106c8b905d35cc876276",
+      "html_sha256": "4c43baba1e39fa07c5c2848fc6f50bce55943a4c2e598e2b0f6d231cb863c4f0",
       "article_title": "Wie oft muss man einen Bonsai gießen?",
       "original_paragraphs_semantically_reviewed": 22,
       "paragraphs_with_archived_verified_source_excerpts": 6,
@@ -1746,15 +1753,15 @@
         "status": "PASS",
         "reviewer": "ChatGPT acting as original editorial/source owner",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
-        "article_html_sha256": "330e6503de8fe786f48c86537129bdf2e2bc5f727158106c8b905d35cc876276",
+        "article_html_sha256": "4c43baba1e39fa07c5c2848fc6f50bce55943a4c2e598e2b0f6d231cb863c4f0",
         "original_batch_sha256": "66b0bab02fa8ed65dc02c658ed7dba10b258ebc9dcd2955cf71f5c6a21280f07",
         "checked_on": "2026-12-07",
         "checked_scope": "Original manuscript headings, reader intent, factual anchor context and exact table or omission reviewed. No category reassignment, no independent human, no full QA claim.",
         "heading_review": [
           "Den Feuchtigkeitszustand der Erde beurteilen",
           "Gießen im Sommer und im Winter",
-          "Warum starre Gießabstände nicht zuverlässig sind",
-          "Eine zuverlässige Gießroutine aufbauen",
+          "Kontrolltermin vom Gießtermin unterscheiden",
+          "Regelmäßige Kontrolle im Alltag organisieren",
           "Fazit",
           "Weiterführende Informationen"
         ],
@@ -1762,7 +1769,7 @@
         "table_content_review": {
           "status": "PASS",
           "article_id": "article:e57662addc30716059f4f7c4",
-          "article_html_sha256": "330e6503de8fe786f48c86537129bdf2e2bc5f727158106c8b905d35cc876276",
+          "article_html_sha256": "4c43baba1e39fa07c5c2848fc6f50bce55943a4c2e598e2b0f6d231cb863c4f0",
           "exception_code": "NUANCE_LOSS",
           "candidate_adds_reader_value": false,
           "candidate": {
@@ -1783,7 +1790,8 @@
           },
           "reason": "Zwei jahreszeitliche Beispiele begründen keine allgemeinen Gießintervalle. Auch eine erweiterte Matrix müsste den tatsächlichen Bedarf erneut erläutern. Das Weglassen bewahrt die zentrale Unterscheidung zwischen Kontrolltermin und Wassergabe.",
           "article_excerpt": "Ein fester Kontrolltermin ist etwas anderes als ein fester Gießtermin."
-        }
+        },
+        "heading_repair_note": "Nur die beanstandeten Zwischenüberschriften an die tatsächlich vorhandenen Abschnittsinhalte angepasst; Belegtexte und Tabellen unverändert."
       }
     },
     {
@@ -1954,7 +1962,7 @@
     {
       "article_id": "article:c3c7ed61e4d79fc9ce6dfcb0",
       "original_plan_slot": "f5ec1348557e56d01e7373269d2c8cded45cbfdd1204489c9f1a57deea51c274",
-      "html_sha256": "72e5eb3b3f8036a1dbccb8ed60dea87638408e1da1dc573c0dc16d8e058e9ace",
+      "html_sha256": "20129151e21eb2c543f27937bdce78222c4f0034e1091f02ee41644880dce418",
       "article_title": "Geeignete Baumarten für Bonsai",
       "original_paragraphs_semantically_reviewed": 22,
       "paragraphs_with_archived_verified_source_excerpts": 7,
@@ -2073,14 +2081,14 @@
         "status": "PASS",
         "reviewer": "ChatGPT acting as original editorial/source owner",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
-        "article_html_sha256": "72e5eb3b3f8036a1dbccb8ed60dea87638408e1da1dc573c0dc16d8e058e9ace",
+        "article_html_sha256": "20129151e21eb2c543f27937bdce78222c4f0034e1091f02ee41644880dce418",
         "original_batch_sha256": "66b0bab02fa8ed65dc02c658ed7dba10b258ebc9dcd2955cf71f5c6a21280f07",
         "checked_on": "2026-12-07",
         "checked_scope": "Original manuscript headings, reader intent, factual anchor context and exact table or omission reviewed. No category reassignment, no independent human, no full QA claim.",
         "heading_review": [
           "Kleinblättrige Gehölze und Nadelbäume kennenlernen",
           "Arten für drinnen und draußen unterscheiden",
-          "Die eigenen Gestaltungsinteressen berücksichtigen",
+          "Baumkrone und Gestaltungsziele bewusst auswählen",
           "Baumarten mit unterschiedlichen Interessen vergleichen",
           "Fazit",
           "Weiterführende Informationen"
@@ -2089,7 +2097,7 @@
         "table_content_review": {
           "status": "PASS",
           "article_id": "article:c3c7ed61e4d79fc9ce6dfcb0",
-          "article_html_sha256": "72e5eb3b3f8036a1dbccb8ed60dea87638408e1da1dc573c0dc16d8e058e9ace",
+          "article_html_sha256": "20129151e21eb2c543f27937bdce78222c4f0034e1091f02ee41644880dce418",
           "candidate_adds_reader_value": true,
           "tables": [
             {
@@ -2131,8 +2139,10 @@
               "reason": "Die fünf tatsächlich genannten Gehölze lassen sich anhand ihres gestalterischen Interesses und ihrer noch zu klärenden Haltungsbedingungen vergleichen. Die Matrix behauptet keine allgemeine Rangfolge."
             }
           ]
-        }
+        },
+        "heading_repair_note": "Nur die beanstandeten Zwischenüberschriften an die tatsächlich vorhandenen Abschnittsinhalte angepasst; Belegtexte und Tabellen unverändert."
       }
     }
-  ]
+  ],
+  "heading_repair_note": "16 Zwischenüberschriften gemäß tatsächlichem Original-QA-Befund angepasst; alle Absätze, Quellen, Tabellen und fünf Auftragsfelder unverändert."
 }
