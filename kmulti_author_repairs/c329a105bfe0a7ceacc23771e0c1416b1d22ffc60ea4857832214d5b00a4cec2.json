@@ -2,76 +2,11 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2",
-  "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
-    {
-      "article_id": "article:9e32180b0cbbf24c1577ead6",
-      "findings": [
-        {
-          "rule_id": "DE_CASE",
-          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
-          "offset": 789,
-          "length": 11,
-          "replacements": [
-            "chinesische"
-          ]
-        },
-        {
-          "rule_id": "DE_CASE",
-          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
-          "offset": 4002,
-          "length": 11,
-          "replacements": [
-            "chinesische"
-          ]
-        },
-        {
-          "rule_id": "DE_CASE",
-          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
-          "offset": 5427,
-          "length": 11,
-          "replacements": [
-            "chinesische"
-          ]
-        }
-      ]
-    },
-    {
-      "article_id": "article:f6d3cd055517119fc5959ae1",
-      "findings": [
-        {
-          "rule_id": "DE_CASE",
-          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
-          "offset": 616,
-          "length": 11,
-          "replacements": [
-            "chinesische"
-          ]
-        },
-        {
-          "rule_id": "DE_CASE",
-          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
-          "offset": 1100,
-          "length": 11,
-          "replacements": [
-            "chinesische"
-          ]
-        },
-        {
-          "rule_id": "DE_CASE",
-          "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
-          "offset": 3891,
-          "length": 11,
-          "replacements": [
-            "chinesische"
-          ]
-        }
-      ]
-    }
-  ],
-  "next_submission_same_existing_file": "kmulti_author_drafts/c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2.json",
+  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
+  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
+  "reason": "ORIGINAL_SOURCE_OWNER_RECEIPT_NOT_SUBMITTED",
+  "actual_qa_owner_failure_groups": [],
+  "next_submission_same_existing_file": "kmulti_source_semantic_reviews/c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
