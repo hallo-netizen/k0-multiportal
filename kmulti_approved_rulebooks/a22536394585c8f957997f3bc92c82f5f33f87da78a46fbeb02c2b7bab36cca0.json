@@ -1,0 +1,379 @@
+{
+  "contract": "KMULTI_HOBBY_APPROVED_FIVE_TYPE_RULEBOOK_BUNDLE_V1",
+  "portal_id": "hobby_depot",
+  "status": "KMULTI_HOBBY_RULEBOOKS_APPROVED_AND_VERIFIED",
+  "shared_catalog_sha256": "747276597c8088eb2b4d5ab1fe5d65affd1c9122ce54cfd7b3b699162adb368c",
+  "shared_hobby_rules": {
+    "contract": "HOBBYDEPOT_EINMALIGE_GEMEINSAME_REDAKTIONSREGELN_V1",
+    "status": "KMULTI_HOBBY_SHARED_RULES_APPROVED_AND_VERIFIED",
+    "portal_id": "hobby_depot",
+    "applies_to_exact_original_types": [
+      "Beratung",
+      "FAQ",
+      "Pflege",
+      "Vergleich",
+      "Anleitung"
+    ],
+    "owner": "HOBBYDEPOT_EDITORIAL_RULES_ONCE",
+    "application": "EINMAL je Inhaltspunkt durch zuständige vorhandene Station, keine zusätzliche Prüfstation oder Entscheidung",
+    "origin": "Zwölf in fünf Hobbydepot-Arbeitsentwürfen identische Regeln ohne Textänderung zentralisiert; K0/K-Multi bleibt unberührt",
+    "shared_rules": [
+      {
+        "id": "H01_PORTAL_EINMALIG",
+        "owner": "WORDPRESS_MINI",
+        "rule": "Nur die bereits festgelegte Hobbydepot-Portalidentität aus dem unveränderten WordPress-Beleg übernehmen; keine zusätzliche Portalentscheidung oder neue Datei."
+      },
+      {
+        "id": "H02_TYP_EINMALIG",
+        "owner": "WORDPRESS_MINI",
+        "rule": "Kategorie, Keyword, Titel und Beitragsart vor der Übergabe einmalig festlegen; Kategoriebezeichnung oder Menü-Rubrik bestimmen nicht automatisch die Beitragsart."
+      },
+      {
+        "id": "H03_FAKTEN_EINMALIG",
+        "owner": "SHARED_RESEARCH",
+        "rule": "Veränderliche Preise, Bestimmungen, Sicherheitsangaben und Leistungsversprechen mit aktuellen geeigneten Originalquellen prüfen; ungeklärte Angaben offenlassen statt erfinden."
+      },
+      {
+        "id": "H04_SPRACHE_EINMALIG",
+        "owner": "SINGLE_QUALITY",
+        "rule": "Korrektes, verständliches Deutsch; Tätigkeitsnamen natürlich beugen, etwa 'Münzen sammeln' statt 'Münzen ausüben'; keine Keyword-Ketten."
+      },
+      {
+        "id": "H05_KONKRETER_NUTZEN",
+        "owner": "ARTICLE_AUTHOR",
+        "rule": "Absätze beantworten die jeweilige Leserabsicht konkret. Keine Wiederholungen, Füllabschnitte oder frei erfundenen Beispiele. Eine einzelne wichtige Entscheidung oder praktische Erkenntnis darf als kurzer, klarer Merksatz hervorgehoben werden, aber nur bei wirklichem Mehrwert; denselben Satz nicht nochmals im Fließtext wiederholen."
+      },
+      {
+        "id": "H06_SICHERHEIT",
+        "owner": "ARTICLE_AUTHOR",
+        "rule": "Bei Werkzeugen, Elektrik, Chemie, Feuer, Bewegung, Tieren und Umwelt passende reale Risiken und sichere Grenzen erläutern; keine gefährliche Anleitung. Wenn Leser unmittelbar mit einer Tätigkeit beginnen sollen, die wesentlichen Sicherheitsgrenzen vor den Arbeitsschritten verständlich nennen. Ein eigener Sicherheitsabschnitt ist nur bei echten themenspezifischen Risiken sinnvoll."
+      },
+      {
+        "id": "H07_KEINE_ERFINDUNGEN",
+        "owner": "SHARED_RESEARCH",
+        "rule": "Keine erfundenen eigenen Tests, Vereinsangebote, Kurse, Ortsangaben, Ereignisse, Zitate, Bewertungen oder Erfahrungsberichte."
+      },
+      {
+        "id": "H08_LINKS_EXISTIEREND",
+        "owner": "ARTICLE_AUTHOR",
+        "rule": "Interne Links nur auf wirklich existierende, thematisch passende WordPress-Ziele mit korrektem sichtbarem Titel; keine erfundenen Linkziele. Die unveränderten allgemeinen Link- und Strukturregeln gelten vollständig."
+      },
+      {
+        "id": "H09_WERBUNG_GETRENNT",
+        "owner": "ARTICLE_AUTHOR",
+        "rule": "Affiliate-Links und Produktangebote sind keine fachlichen Beweise, keine erkauften Sieger und keine Grundlage für unbelegte Preise."
+      },
+      {
+        "id": "H10_ABSCHLUSS",
+        "owner": "ARTICLE_AUTHOR",
+        "rule": "Schluss fasst die geprüften Aussagen und praktische Konsequenzen zusammen und enthält keine neuen unbewiesenen Tatsachen."
+      },
+      {
+        "id": "H11_QUALITAET_NUR_EINMAL",
+        "owner": "SINGLE_QUALITY",
+        "rule": "Die zuständige gemeinsame Qualitätsstelle prüft jeden Inhaltspunkt einmal; Korrekturen gehen an dieselbe Schreibstelle, keine nachgeschaltete zweite Redaktion."
+      },
+      {
+        "id": "H12_NUR_ENTWURF",
+        "owner": "WORDPRESS_IMPORT",
+        "rule": "Nur freigegebene Entwurfsdatei für die originale WordPress-Zielkategorie; keine automatische Veröffentlichung, kein Fantasie-Magazin-Ziel."
+      }
+    ],
+    "scope": "Hobbydepot-Büro; nur Redaktionsvorschlag, nicht produktiv aktiv",
+    "single_owner_nonrule_context": {
+      "common_status": "HOBBY_EDITORIAL_DRAFT_NOT_RUNTIME_APPROVED",
+      "original_wordpress_type_capabilities": [
+        "Beratung",
+        "FAQ",
+        "Pflege",
+        "Vergleich",
+        "Anleitung"
+      ],
+      "no_runtime_dependency_on_k0_or_other_portals": true,
+      "source_read_only": "Hobbydepot plugin 0.4.24.18; actual WP package contract; K0 only reference, no copying",
+      "no_wordpress_plugin_change": true,
+      "no_auto_publication": true,
+      "single_quality_owner_only": true,
+      "read_once_at_hobby_rulebook_owner": true,
+      "no_duplicate_checkers": true,
+      "optional_reader_elements": {
+        "authority": "ARTICLE_AUTHOR for content; HD003_DESIGN_TEMPLATE_KIT exclusively for appearance; SINGLE_QUALITY for once-only QA",
+        "reference_article": "[DESIGNTEST] Zweileiner oder Vierleiner – welcher Lenkdrachen passt zu dir?",
+        "reference_wordpress_post_id": 904015,
+        "reference_confirmed_headings": [
+          "Auf einen Blick",
+          "Für wen ist welcher Drachen sinnvoll?",
+          "Vor dem ersten Flug: kurze Checkliste",
+          "Wichtig für die Sicherheit",
+          "Häufige Fragen"
+        ],
+        "historic_merksatz_colored_box": "USER_REPORTED_VISUAL_EXAMPLE_NOT_INDEPENDENTLY_VERIFIED_FROM_WP_BODY",
+        "merksatz": "Optional 1–2 kurze sachliche Sätze mit eigenständiger Erkenntnis. Redaktionelle Markierung einmalig; dezenter farbiger Kasten ausschließlich aus dem vorhandenen Hobbydepot-Design. Keine Inline-Farben/HTML-Gestaltung aus der Textmaschine.",
+        "summary_at_a_glance": "Optionales 'Auf einen Blick' bei längeren Beratungen, Vergleichen oder Anleitungen, sofern 2–4 konkrete Punkte Orientierung geben. Nicht als neue Pflichtüberschrift für jeden Artikel.",
+        "safety": "Bereits H06_SICHERHEIT; keine duplizierte Sicherheitsregel in jedem Typ.",
+        "checklist": "Nur dort, wo es wirklich eine sinnvolle Vorbereitung, Kontrolle oder Startentscheidung gibt; keine künstlichen Kästchen.",
+        "short_followup_questions": "Optional für Beratung, Vergleich, Anleitung und Pflege: nur neue konkrete Restfragen, nicht die gleichen Sätze noch einmal. Die Beitragsart FAQ bleibt selbst eine einzige Frage; dort kein zweiter FAQ-Fragenblock.",
+        "same_single_editorial_owner": true,
+        "does_not_change_wordpress_type": true,
+        "old_design_plugin_not_modified": true,
+        "does_not_activate_wordpress_publication": true
+      }
+    },
+    "general_text_rule_inheritance": {
+      "contract": "KMULTI_UNCHANGED_GENERAL_TEXT_RULES_INHERIT_V1",
+      "values_path": "offline_rules/shared/GENERAL_TEXT_RULE_VALUES.json",
+      "values_git_blob_sha": "ed5e058ffd76571b94c739dd1d85b482d24e4a65",
+      "catalog_path": "offline_rules/shared/RULE_CATALOG.json",
+      "catalog_git_blob_sha": "0c66a8589eac6081bbcb54bb0a1eb34e2de0d6ee",
+      "scope": "COMMON_TEXT_FORMAT_AND_QUALITY_VALUES_NOT_FOREIGN_PORTAL_FACHREGELN",
+      "k0_runtime_called": false,
+      "portal_specific_format_override_allowed": false
+    }
+  },
+  "books": {
+    "Pflege": {
+      "contract": "HOBBYDEPOT_EIGENSTAENDIGES_BEITRAGSREGELBUCH_V1",
+      "status": "KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED",
+      "portal_id": "hobby_depot",
+      "original_wordpress_type_is_authority": true,
+      "wordpress_article_type": "Pflege",
+      "hobby_rulebook_id": "HOBBY_PFLEGE",
+      "intent": "Vorhandene Gegenstände, Sammlungen, Werkzeuge, Pflanzen oder Ausrüstung regelmäßig erhalten, reinigen, lagern, prüfen oder schonend warten.",
+      "not_this_type": "Neue Gegenstände aufbauen oder einmalige Projekte anfertigen (Anleitung), Kaufwahl (Beratung), Einzelfrage ohne Wartungsablauf (FAQ).",
+      "article_structure": [
+        "Zustand und konkretes Erhaltungsziel beschreiben.",
+        "Material-/Gerätetyp und benötigte Hilfsmittel nur wenn wichtig unterscheiden.",
+        "Bei empfindlicher Ausrüstung oder mehreren nötigen Vorbedingungen optional eine kurze Vorab-Checkliste; Sicherheit und Materialverträglichkeit vor der Pflege klären.",
+        "Schonende, wiederholbare Pflegeschritte und sinnvolle Kontrollen erläutern.",
+        "Fehler, Schäden, ungeeignete Mittel und Grenzen der eigenen Pflege.",
+        "Optional ein Merksatz zur wichtigsten Schonungsregel und bei echten zusätzlichen Zweifelsfällen kurze Folgefragen; ohne wiederholte Aussagen.",
+        "Fazit: Wie lässt sich der gute Zustand erhalten?"
+      ],
+      "additional_type_rules": [
+        {
+          "id": "P01_BESTAND",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Es geht um die Erhaltung eines bereits vorhandenen Gegenstands oder einer laufenden Pflegeaufgabe, nicht um einen Neubau."
+        },
+        {
+          "id": "P02_MATERIAL",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Pflegemittel und Häufigkeit nach nachgewiesenem Material bzw. Herstellerhinweis differenzieren; nie dieselbe Methode für alle Materialien behaupten."
+        },
+        {
+          "id": "P03_SUBSTANZERHALT",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Wertvolle Sammlerstücke, empfindliche Materialien und Tiere/Pflanzen nicht durch pauschale Reinigungs- oder Pflegeanweisungen gefährden."
+        },
+        {
+          "id": "P04_WIEDERHOLBAR",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Handgriffe und Kontrollzeichen so erklären, dass der Leser erkennen kann, wann etwas regelmäßig zu tun oder zu unterlassen ist. Bei wiederkehrenden Kontrollen kann eine kurze 'Vor der Pflege prüfen'-Checkliste helfen; nur reale Prüfpunkte, kein fester Abschnitt für jeden Gegenstand."
+        },
+        {
+          "id": "P05_GRENZEN",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Bei Schäden, Chemikalien oder elektrischer Ausrüstung sichere Grenzen benennen und ggf. Fachperson empfehlen."
+        },
+        {
+          "id": "P06_KURZE_FOLGEFRAGEN",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Wenn material- oder pflegebezogene Restfragen nach dem Ablauf wirklich offen sind, höchstens wenige kurze FAQ mit neuen Antworten ergänzen; keine Verdopplung der Schrittfolge."
+        }
+      ],
+      "format_guidance": {
+        "values_are": "SHARED_GENERAL_HARD_TEXT_RULES_INHERITED_UNCHANGED",
+        "general_text_rule_inheritance": "05_GEMEINSAME_REGELN.json#general_text_rule_inheritance",
+        "no_hobby_word_heading_link_list_table_or_conclusion_override": true
+      },
+      "examples_from_hobby_topics": [
+        "Pinsel nach dem Malen schonend reinigen",
+        "Briefmarkensammlung trocken und materialgerecht lagern"
+      ],
+      "shared_hobby_policy_ref": "05_GEMEINSAME_REGELN.json"
+    },
+    "Anleitung": {
+      "contract": "HOBBYDEPOT_EIGENSTAENDIGES_BEITRAGSREGELBUCH_V1",
+      "status": "KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED",
+      "portal_id": "hobby_depot",
+      "original_wordpress_type_is_authority": true,
+      "wordpress_article_type": "Anleitung",
+      "hobby_rulebook_id": "HOBBY_ANLEITUNG",
+      "intent": "Der Leser will eine konkrete einzelne Tätigkeit selbst Schritt für Schritt erstmals ausführen oder ein Ergebnis herstellen.",
+      "not_this_type": "Wiederkehrende Pflege/Wartung (Pflege), reine Entscheidungsberatung (Beratung), bloße Einzelfrage (FAQ).",
+      "article_structure": [
+        "Ziel und erwartbares Ergebnis nennen.",
+        "Material, Werkzeuge, Voraussetzungen und Sicherheitsvorkehrungen vorbereiten.",
+        "Wenn es mehrere reale Bedingungen gibt, kurze 'Vor dem ersten Schritt'-Checkliste (Material, geeigneter Platz, Sicherheitsgrenzen nach H06); keine allgemeine Pflichtliste.",
+        "Machbare Schritte in prüfbarer zeitlicher Reihenfolge erklären.",
+        "Typische Fehler, Abbruchkriterien und Sicherheitsgrenzen angeben.",
+        "Ergebnis kontrollieren und praktische Varianten nur wenn gesichert.",
+        "Bei einer wichtigen technischen Grenze optional ein Merksatz und bei echten Restfragen ein kurzes FAQ, statt dieselben Schritte neu zu formulieren.",
+        "Fazit: Woran erkennt man, dass das Ziel erreicht ist?"
+      ],
+      "additional_type_rules": [
+        {
+          "id": "A01_ECHTE_AUFGABE",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Eine klar beschreibbare Handlung mit erkennbarem Ergebnis; kein allgemeiner Ratgeber in nummerierten Sätzen."
+        },
+        {
+          "id": "A02_VORBEREITUNG",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Nur tatsächlich notwendige Werkzeuge und Materialien nennen; Mengen, Maße und Zeiten nicht erfinden. Wenn mehrere echte Voraussetzungen zu erfüllen sind, diese vor dem ersten Schritt als kurze überprüfbare 'Vor dem Start'-Checkliste zeigen. Nur notwendige Dinge, keine erfundenen Mengen, Maße oder Zeiten."
+        },
+        {
+          "id": "A03_LOGISCHE_SCHRITTE",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Anweisungen chronologisch, einzeln machbar und ohne fehlende Voraussetzungen darstellen."
+        },
+        {
+          "id": "A04_ERGEBNISKONTROLLE",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Leser soll erkennen können, ob der Vorgang sicher und richtig abgeschlossen wurde."
+        },
+        {
+          "id": "A05_SICHERHEIT",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Bei Maschinen, Strom, Hitze, Chemikalien, Pfeil/Bogen, Tieren oder gefährlichen Werkzeugen Sicherheitsgrenzen vor den Schritten benennen."
+        },
+        {
+          "id": "A06_FEHLERBEHEBUNG",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Häufige typische Fehler nur aufnehmen, wenn sie fachlich begründet sind; keine riskanten Reparaturanleitungen."
+        },
+        {
+          "id": "A07_ZUSATZFRAGEN",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Ein kurzes FAQ nur dann, wenn nach Durchführung mehrere typische eigenständige Fragen offen bleiben, die nicht schon unter Fehlerbehebung beantwortet sind; keine wiederholten Arbeitsschritte."
+        }
+      ],
+      "format_guidance": {
+        "values_are": "SHARED_GENERAL_HARD_TEXT_RULES_INHERITED_UNCHANGED",
+        "general_text_rule_inheritance": "05_GEMEINSAME_REGELN.json#general_text_rule_inheritance",
+        "no_hobby_word_heading_link_list_table_or_conclusion_override": true
+      },
+      "examples_from_hobby_topics": [
+        "Einfache Häkelmaschen lernen",
+        "Ein Papiermodell sauber zusammensetzen"
+      ],
+      "shared_hobby_policy_ref": "05_GEMEINSAME_REGELN.json"
+    },
+    "FAQ": {
+      "contract": "HOBBYDEPOT_EIGENSTAENDIGES_BEITRAGSREGELBUCH_V1",
+      "status": "KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED",
+      "portal_id": "hobby_depot",
+      "original_wordpress_type_is_authority": true,
+      "wordpress_article_type": "FAQ",
+      "hobby_rulebook_id": "HOBBY_FAQ",
+      "intent": "Eine einzelne abgegrenzte konkrete Frage lässt sich mit klarer, belastbarer Antwort lösen.",
+      "not_this_type": "Keine mehrteilige Kaufberatung, keine komplette Bau- oder Arbeitsanleitung, kein systematischer Vergleich.",
+      "article_structure": [
+        "Frage exakt als natürliche Überschrift.",
+        "Direkte Antwort bereits im ersten Absatz.",
+        "Nur notwendige Gründe, Bedingungen, Verbands-/Ortsunterschiede und passende Praxisbeispiele.",
+        "Bei einer zentralen, leicht missverständlichen Antwort optional ein kurzer Merksatz nach H05; keine künstlichen Kästen und keine zweite Sammlung 'Häufige Fragen'.",
+        "Die unveränderten allgemeinen Fazit- und Gliederungspflichten erfüllen; im Fazit eine kurze praktische Handlung nennen."
+      ],
+      "additional_type_rules": [
+        {
+          "id": "F01_ANTWORT_DIREKT",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Die Hauptfrage im Einstieg wirklich beantworten; nicht mit 'Das kommt darauf an' ohne anschließende Erklärung abwimmeln."
+        },
+        {
+          "id": "F02_EINE_FRAGE",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Keine zusätzlichen, nur lose verwandten Fragen sammeln, um Länge zu erzeugen."
+        },
+        {
+          "id": "F03_REGELN_STAND",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Bei Bestimmungen den zuständigen Verband/Betreiber und Stand trennen; Turnier- und Freizeitregeln nicht vermischen."
+        },
+        {
+          "id": "F04_KEINE_FAKE_WERTE",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Keine erfundenen Preise, Entfernungen, Öffnungszeiten oder durchschnittlichen Jahreskosten."
+        },
+        {
+          "id": "F05_KURZE_HANDLUNG",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Wo sinnvoll, eine unmittelbar hilfreiche nächste Handlung geben. Mehrere notwendige Schritte als sinnvolle Checkliste; die allgemeinen Listen-, Abschnitts- und Fazitpflichten bleiben unverändert. Kein zweiter lose verwandter FAQ-Fragenblock."
+        }
+      ],
+      "format_guidance": {
+        "values_are": "SHARED_GENERAL_HARD_TEXT_RULES_INHERITED_UNCHANGED",
+        "general_text_rule_inheritance": "05_GEMEINSAME_REGELN.json#general_text_rule_inheritance",
+        "no_hobby_word_heading_link_list_table_or_conclusion_override": true
+      },
+      "examples_from_hobby_topics": [
+        "Welche Regeln gelten beim 3D-Bogenschießen?",
+        "Wie finde ich einen 3D-Bogenparcours?"
+      ],
+      "shared_hobby_policy_ref": "05_GEMEINSAME_REGELN.json"
+    },
+    "Beratung": {
+      "contract": "HOBBYDEPOT_EIGENSTAENDIGES_BEITRAGSREGELBUCH_V1",
+      "status": "KMULTI_HOBBY_RULEBOOK_APPROVED_AND_VERIFIED",
+      "portal_id": "hobby_depot",
+      "original_wordpress_type_is_authority": true,
+      "wordpress_article_type": "Beratung",
+      "hobby_rulebook_id": "HOBBY_RATGEBER_WISSEN",
+      "intent": "Der Leser will entscheiden, ob und wie ein Hobby, eine Ausrüstung oder ein Einstieg zu ihm passt.",
+      "not_this_type": "Keine isolierte Einzelfrage (FAQ), keine Arbeitsfolge (Anleitung), keine fortlaufende Wartung (Pflege), kein gleichkriterieller Zwei-Optionen-Vergleich (Vergleich).",
+      "article_structure": [
+        "Bei längeren Entscheidungen optional 'Auf einen Blick' mit konkretem Nutzen, nicht als Pflichtkasten.",
+        "Direkte Orientierung: Welche Entscheidung steht an?",
+        "Für wen passt welcher Einstieg oder welche Ausrüstung – und für wen eher nicht? Kriterien nach Bedarf, Erfahrung, Platz, Zeit, Budget und Sicherheit nur soweit fachlich wichtig.",
+        "Ausstattung und realistische Kosten mit Umfang und Zeitpunkt, soweit belastbar.",
+        "Typische Fehlentscheidungen und verständliche Auswahlkriterien.",
+        "Bei unmittelbar geplantem Einstieg optional eine kurze Start-Checkliste; Risiken vor Praxis benennen (zentrale Sicherheitsregel H06).",
+        "Nur bei zusätzlichen echten Leserfragen ein kurzes FAQ ohne Wiederholung.",
+        "Fazit: bedingte, nicht werbliche Empfehlung passend zur Leserfrage."
+      ],
+      "additional_type_rules": [
+        {
+          "id": "B01_BEDARF",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Ziel, Rahmen und tatsächliche Leserfrage zuerst klären; nicht automatisch ein Produkt verkaufen."
+        },
+        {
+          "id": "B02_EIGNUNG",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Für wen eignet sich welche Wahl tatsächlich – und für wen eher nicht? Typische Nutzersituationen anhand belegbarer Voraussetzungen (Erfahrung, Zeit, Platz, Budget, Risiken) begründen; keine psychologischen Eignungsversprechen oder allgemeinen Sieger."
+        },
+        {
+          "id": "B03_KOSTEN",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Kostenarten unterscheiden (Anschaffung, Zubehör, Verbrauch, Kurs, Mitgliedschaft), nur belegte Zahlen nennen."
+        },
+        {
+          "id": "B04_KEIN_SIEGER",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Kein allgemeiner 'Testsieger' oder Pflichtkauf ohne vergleichbare verifizierte Daten."
+        },
+        {
+          "id": "B05_STARTCHECK_NACH_WAHL",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Wenn Leser nach einer Entscheidung selbst starten sollen, eine kurze realistische Vorbereitungsliste liefern (nur nötige Voraussetzungen, Ausrüstung und sicherer Einstieg). Nicht pauschal an jede Kaufberatung anhängen."
+        },
+        {
+          "id": "B06_OFFENE_FOLGEFRAGEN",
+          "owner": "ARTICLE_AUTHOR",
+          "rule": "Nur bei echten unbeantworteten Folgefragen einen knappen Abschnitt 'Häufige Fragen' ergänzen. Keine Wiederholung der Entscheidungshilfe und kein FAQ-Füllblock."
+        }
+      ],
+      "format_guidance": {
+        "values_are": "SHARED_GENERAL_HARD_TEXT_RULES_INHERITED_UNCHANGED",
+        "general_text_rule_inheritance": "05_GEMEINSAME_REGELN.json#general_text_rule_inheritance",
+        "no_hobby_word_heading_link_list_table_or_conclusion_override": true
+      },
+      "examples_from_hobby_topics": [
+        "Bogenschießen als Hobby: Kosten und Einstieg",
+        "Airbrush lernen: sinnvoller Einstieg"
+      ],
+      "shared_hobby_policy_ref": "05_GEMEINSAME_REGELN.json"
+    }
+  }
+}
