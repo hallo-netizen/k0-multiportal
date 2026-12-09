@@ -2,373 +2,119 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:e967af6cf1315c259fd6da41",
+    "article:d340eadcf7fd4081886b5cdb",
+    "article:a05069e09576a3e1032aa5f4",
+    "article:4a8568bfd78163acc25eec22",
+    "article:861be7442aab77483102f8b1",
+    "article:9b797d6acd925f9f22f48ff6",
+    "article:701aa0acefca48c1814a8a74",
+    "article:89cdc8c6324f210bd739c83f"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:e967af6cf1315c259fd6da41",
+      "original_five_fields": {
+        "title": "Einen Bonsai im Topf gesund halten",
+        "target_keyword": "bonsai im topf",
+        "category": "bonsai-substrat-umtopfen",
+        "article_type": "Pflege",
+        "plan_slot": "ff3d3050394d23f6c3b0a04571fe566b0e5c7e5c9470c5457ef515f94a706d74"
+      },
+      "current_html_sha256": "c0d9713eac0187746f9d247402ff7d7721680f643cecbdf0637bd3760d5a7acc"
+    },
     {
       "article_id": "article:d340eadcf7fd4081886b5cdb",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 10,
-          "length": 10,
-          "replacements": [
-            "Bonsaison",
-            "Bonsalzhof",
-            "Bonseilhof"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 154,
-          "length": 11,
-          "replacements": [
-            "unverderbte",
-            "unverzerrte",
-            "verfärbte",
-            "ungefärbte",
-            "unverderbt",
-            "unverderbtem",
-            "unverderbten",
-            "unverderbter",
-            "unverderbtes",
-            "unvermerkte",
-            "überfärbte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5136,
-          "length": 10,
-          "replacements": [
-            "Bonsaison",
-            "Bonsalzhof",
-            "Bonseilhof"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Woran du einen guten Bonsaishop erkennst",
+        "target_keyword": "bonsai shop",
+        "category": "bonsai-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "54565dde089e9c87c73ad845fc809548370e92380150da5e542927cf674b98e4"
+      },
+      "current_html_sha256": "430373d127380df5bf277b0d1a29e949ee756eb7ece509141c9fc9ae74d02759"
     },
     {
       "article_id": "article:a05069e09576a3e1032aa5f4",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4914,
-          "length": 10,
-          "replacements": [
-            "Art bezogen",
-            "Erdbezogen",
-            "Lautbezogen",
-            "Artbecken",
-            "Marktbezogen",
-            "Ortsbezogen",
-            "Wertbezogen",
-            "Wortbezogen",
-            "Erdbezogene",
-            "Mitbezogen",
-            "Farbbezogen",
-            "Mitbezögen",
-            "Tatbezogen"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Ahorn als Bonsai und seine Ansprüche an die Haltung",
+        "target_keyword": "ahorn als bonsai",
+        "category": "bonsai-einstieg-baumwahl",
+        "article_type": "Beratung",
+        "plan_slot": "4d10be06cfe9b783be741bddb9535167202504c16cce02be8a4761625df1ec4d"
+      },
+      "current_html_sha256": "eb6c761bd06c72d5fc6d4902cf5c0a46175c715e7ff1a4890cdab52a15163cc3"
+    },
+    {
+      "article_id": "article:4a8568bfd78163acc25eec22",
+      "original_five_fields": {
+        "title": "Einen Bonsai in eine Pflanzschale pflanzen",
+        "target_keyword": "bonsai pflanzen",
+        "category": "bonsai-substrat-umtopfen",
+        "article_type": "Anleitung",
+        "plan_slot": "d374ccc8d052526fdc0865bac8231de2d89d00af7ce487036e4bd78a465e922a"
+      },
+      "current_html_sha256": "3a18dbdf7773b8e6c1db8d44a280af024f825da60e60305f48aaf73cd8bae403"
     },
     {
       "article_id": "article:861be7442aab77483102f8b1",
-      "findings": [
-        {
-          "rule_id": "DE_AGREEMENT",
-          "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
-          "offset": 882,
-          "length": 23,
-          "replacements": [
-            "eine geschützte Stelle",
-            "eine geschütztere Stelle"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Gartenbonsai nach Standort und Baumart auswählen",
+        "target_keyword": "garten-bonsai",
+        "category": "bonsai-einstieg-baumwahl",
+        "article_type": "Beratung",
+        "plan_slot": "608f346a6c3d5da89995368a0a0b3c8699391ec105f9c037a3edc8f96ae7bcbf"
+      },
+      "current_html_sha256": "937bd39f92eb707c7f358fadc9e6abf742ad2ed34070e22568911eab70e9b83e"
+    },
+    {
+      "article_id": "article:9b797d6acd925f9f22f48ff6",
+      "original_five_fields": {
+        "title": "Geeignete Erde für Bonsai auswählen",
+        "target_keyword": "bonsai-erde",
+        "category": "bonsai-substrat-umtopfen",
+        "article_type": "Beratung",
+        "plan_slot": "246312f16388bbb7d16faae058a641658330e6e08d53c7899d6534f38e8e685f"
+      },
+      "current_html_sha256": "5bc58572aa53ce4a4ca3bd295fa0ef4a91363560be9c696f1aa30fb354107992"
     },
     {
       "article_id": "article:701aa0acefca48c1814a8a74",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 10,
-          "length": 6,
-          "replacements": [
-            "Medusa",
-            "Fetus",
-            "Medusas",
-            "Meduse",
-            "geduzt",
-            "gedüst",
-            "redest",
-            "retour",
-            "reust",
-            "rätst"
-          ]
-        },
-        {
-          "rule_id": "SUBJECT_VERB_AGREEMENT",
-          "message": "Prüfen Sie, ob hier die korrekte Verbform verwendet wird.",
-          "offset": 81,
-          "length": 6,
-          "replacements": [
-            "hellet",
-            "hellt"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 557,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 563,
-          "length": 6,
-          "replacements": [
-            "Medusa",
-            "Fetus",
-            "Medusas",
-            "Meduse",
-            "geduzt",
-            "gedüst",
-            "redest",
-            "retour",
-            "reust",
-            "rätst"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1210,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4341,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4347,
-          "length": 6,
-          "replacements": [
-            "Medusa",
-            "Fetus",
-            "Medusas",
-            "Meduse",
-            "geduzt",
-            "gedüst",
-            "redest",
-            "retour",
-            "reust",
-            "rätst"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4707,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4713,
-          "length": 6,
-          "replacements": [
-            "Medusa",
-            "Fetus",
-            "Medusas",
-            "Meduse",
-            "geduzt",
-            "gedüst",
-            "redest",
-            "retour",
-            "reust",
-            "rätst"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5174,
-          "length": 5,
-          "replacements": [
-            "Fokus",
-            "Pius",
-            "Vitus",
-            "Zyklus",
-            "Circus",
-            "Filous",
-            "Focus",
-            "Ritus",
-            "Virus",
-            "Titus",
-            "Vicks",
-            "Minus",
-            "Visus",
-            "Vizes",
-            "Akkus",
-            "Figur",
-            "Linus",
-            "Films",
-            "Sikhs"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5180,
-          "length": 6,
-          "replacements": [
-            "Medusa",
-            "Fetus",
-            "Medusas",
-            "Meduse",
-            "geduzt",
-            "gedüst",
-            "redest",
-            "retour",
-            "reust",
-            "rätst"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Welcher Bonsai ist am pflegeleichtesten?",
+        "target_keyword": "Welcher ist der pflegeleichteste Bonsai?",
+        "category": "bonsai-einstieg-baumwahl",
+        "article_type": "FAQ",
+        "plan_slot": "82bc3cdc95f1cde234f1bf1dadf1b7cd927ef10b143687676aa9eac2b68aa79a"
+      },
+      "current_html_sha256": "49af0cd1fd2b84546ab52a6aecdd6f0f35ce861db160600b4cb61f58fb4ce046"
     },
     {
       "article_id": "article:89cdc8c6324f210bd739c83f",
+      "original_five_fields": {
+        "title": "Was mögen Bonsai nicht?",
+        "target_keyword": "Was mögen Bonsai nicht?",
+        "category": "bonsai-probleme-gesundheit",
+        "article_type": "FAQ",
+        "plan_slot": "f2728b2ebe0956564a78133a83851d02ee67a7a812cf563c5b9ead9768dfc9c6"
+      },
+      "current_html_sha256": "ccedff9219f742fe45daa1b3edad87b689504e6e9d5bc36b39f47a3adcf94d22"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_WORD_REPEAT_BEGINNING_RULE",
-          "message": "Drei aufeinanderfolgende Sätze beginnen mit dem gleichen Wort. Evtl. können Sie den Satz umformulieren, zum Beispiel, indem Sie ein Synonym nutzen.",
-          "offset": 4492,
-          "length": 3,
-          "replacements": []
+          "article_id": "article:d340eadcf7fd4081886b5cdb",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 19,
+            "original_title_subject_overlap": []
+          }
         }
       ]
     }
@@ -376,6 +122,7 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
   "publish_allowed": false
 }
