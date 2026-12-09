@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "086559c2b8c5faa21fb516258d127990093a9a2f0333f742f362666e01904ca7",
   "original_article_ids": [
     "article:963a5026492b5fd7f8ce7724",
@@ -18,8 +19,458 @@
     "article:fcd6e4f9fe9a1331cfcb9cb5",
     "article:44690b6e20174374508f496c"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:963a5026492b5fd7f8ce7724\",\"findings\":[{\"evidence\":{\"prose_units\":23,\"untraced_unit_samples\":[\"Vergleiche bei jedem Bericht die genaue Modellbezeichnung und die beschrieb\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"}],\"plan_slot\":\"63b43905779892c5eb81542e9dc032095256ba10775720b1ed52e6f6a7aec948\",\"rule_ids\":[\"facts.visible_unit_fact_refs\"]},{\"article_id\":\"article:62298e54c3cd300635985abd\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"auswählen\",\"kamera\",\"mehrfamilienhaus\",\"türklingel\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"75caabee40be9366fc215775b711c58b4fe388c57dd8a54594b008e832fd7a4a\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:1b3267b0809d18e821c01be4\",\"findings\":[{\"evidence\":{\"counts\":[144,104,131,117,99]},\"rule_id\":\"words.section_range\"},{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"anschlussmöglichkeiten\",\"ihre\",\"innen\",\"innenkameras\",\"kamera\",\"wlan\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"35b771b7c19f3aeb10c2b96c3be32bb72beacf391b572be236f242467473b31d\",\"rule_ids\":[\"words.section_range\",\"heading.intent_binding\"]},{\"article_id\":\"article:198b97fc4f31303cfd55cd74\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"anhand\",\"kamera\",\"test\",\"tests\",\"türöffner\",\"vergleichen\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"3a6d58df361c9753afb7b3d7ea362588e1148c9afde4f89da9ac8b089010a80f\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:9f476733c4b98b6fdf99baca\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"kamera\",\"nachbar\",\"wenn\",\"überwacht\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"3b50b11c7b9b643192a965fae3401dc7efa417c21f2ac5a77a55527e80c22e71\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:4af01b9e76d8aca418b43350\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"auswählen\",\"kabel\",\"kabelanschluss\",\"kamera\",\"türklingel\",\"türklingeln\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"7bbb54869cdb0e932f4b77dd4af688e63334ba323ab0b477235bed941b6896e1\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:5df5730a3bf4a6b65e3b7ac1\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"ihre\",\"kamera\",\"kameras\",\"möglichkeiten\",\"technischen\",\"überwachungstechnik\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"eb90362fb1ff055cbf1202fd879df49c2a4b2f049295e5a34bcaff41a72bd222\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:f587f0cea4f6fc71fd3c518e\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"erlaubt\",\"kamera\",\"türsprechanlage\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"403753d535fb5a1eb94d55daa764e4da91527dcebd9252c8471e4b8cad29a3e2\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:2358e6b43ac72c384d1737a2\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"eufy\",\"kamera\",\"kameras\",\"tapo\",\"vergleich\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"f51d1e076cdc28ae7685504ecb75eefa9d1ef92a57e1804ce617589fe60b5f19\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:44690b6e20174374508f496c\",\"findings\":[{\"evidence\":{\"missing_blocks\":[\"criteria\"]},\"rule_id\":\"facts.trace_required_blocks\"}],\"plan_slot\":\"9136da3d51e70e13e73d9df1eeaea5aee420c3d99d10f46a454e2dbebbefcdc6\",\"rule_ids\":[\"facts.trace_required_blocks\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:62298e54c3cd300635985abd",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "lossener Wohnungsstationen angeben.\n\nWichtig sind außerdem die Verständlichkeit der Klingel für Besucher, di"
+    },
+    {
+      "article_id": "article:62298e54c3cd300635985abd",
+      "rule": "KOMMA_ZWISCHEN_HAUPT_UND_NEBENSATZ_2",
+      "message": "Hier sollte ein Komma eingefügt werden, wenn es sich um einen Haupt- und Nebensatz oder zwei Hauptsätze handelt.",
+      "excerpt": "tionen\n\nWenn die Bewohner auch die Haustür öffnen können sollen, findest du in der Rubrik Türöffner & Zutr"
+    },
+    {
+      "article_id": "article:1b3267b0809d18e821c01be4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ellerbeispiel Axis Companion Eye mini L verwendet PoE, also eine Leitung für die Netzwerkverbindung und"
+    },
+    {
+      "article_id": "article:1b3267b0809d18e821c01be4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "o sich die übrigen Bauteile befinden sollen.\n\nDas Axis-Beispiel verdeutlicht den Vorteil einer gemeinsamen Leitun"
+    },
+    {
+      "article_id": "article:1b3267b0809d18e821c01be4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "kleitung\n\nModellabhängige Verbindung\n\nVersorgung\n\nPoE oder Netzteil\n\nVorgesehener Stromanschluss\n\nAufze"
+    },
+    {
+      "article_id": "article:1b3267b0809d18e821c01be4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "anforderungen klären\n\nDer Speicherkartenplatz der Tapo C200 V1 verdeutlicht die Bedeutung des Speicheror"
+    },
+    {
+      "article_id": "article:1b3267b0809d18e821c01be4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en möchtest. Der Hersteller TP-Link nennt für die Tapo C200 der Version V1 einen Speicherkartenplatz für"
+    },
+    {
+      "article_id": "article:1b3267b0809d18e821c01be4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e mini L ist nach der Herstellerdokumentation ein Axis Companion Recorder vorgesehen.\n\nÜberlege, wie du "
+    },
+    {
+      "article_id": "article:1b3267b0809d18e821c01be4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "i L ist nach der Herstellerdokumentation ein Axis Companion Recorder vorgesehen.\n\nÜberlege, wie du später an "
+    },
+    {
+      "article_id": "article:1b3267b0809d18e821c01be4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ung unter den Bedingungen deines Standorts.\n\nBeim Axis-Beispiel gehören Kamera und Recorder zum vorgesehenen Syst"
+    },
+    {
+      "article_id": "article:1b3267b0809d18e821c01be4",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ne Kamera mit Speicherkarte interessant sein. Die Tapo C200 V1 ist ein Herstellerbeispiel für diese Spei"
+    },
+    {
+      "article_id": "article:198b97fc4f31303cfd55cd74",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "ein Beleg für eine enthaltene Kamera.\n\nDie Rubrik Elektrische Türöffner vergleichen bietet weitere Gesichtspunk"
+    },
+    {
+      "article_id": "article:cc65b1a7bfd7302ad6b3c41b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Einbausituation.\n\nTP-Link nennt im Datenblatt der Tapo C200 V1 eine Nachtsichtreichweite bis etwa neun M"
+    },
+    {
+      "article_id": "article:cc65b1a7bfd7302ad6b3c41b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tsichtreichweite bis etwa neun Meter. Eine solche Reichweitenangabe ist ein Anhaltspunkt für die Planung. Prüfe, ob d"
+    },
+    {
+      "article_id": "article:cc65b1a7bfd7302ad6b3c41b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n.\n\nFür die Bildspeicherung nennt TP-Link bei der Tapo C200 V1 einen Speicherkartenplatz für bis zu 128 "
+    },
+    {
+      "article_id": "article:cc65b1a7bfd7302ad6b3c41b",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "ränkt bleiben.\n\nMechanischen Schutz ergänzen\n\nDie Polizeiliche Kriminalprävention hebt aufeinander abgestimmte m"
+    },
+    {
+      "article_id": "article:cc65b1a7bfd7302ad6b3c41b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nd der dokumentierten Nachtsicht vergleichen. Das Axis-Beispiel verdeutlicht, wie eine integrierte Infrarotbeleuc"
+    },
+    {
+      "article_id": "article:5df5730a3bf4a6b65e3b7ac1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nion Eye mini L sieht die Herstellerdokumentation PoE vor, also Strom und Netzwerkdaten über dasselbe K"
+    },
+    {
+      "article_id": "article:5df5730a3bf4a6b65e3b7ac1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\nBenötigter Ausschnitt\n\nVersorgung\n\nNetzteil oder PoE\n\nAnschluss am Standort\n\nÜbertragung\n\nNetzwerkleit"
+    },
+    {
+      "article_id": "article:5df5730a3bf4a6b65e3b7ac1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Zugang\n\nBenutzerkonten\n\nNur benötigte Rechte\n\nDas Axis-Beispiel für Strom und Netzwerkdaten über dieselbe Leitung"
+    },
+    {
+      "article_id": "article:5df5730a3bf4a6b65e3b7ac1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "chkeit sein. Der Hersteller TP-Link nennt für die Tapo C200 V1 beispielsweise einen Speicherkartenplatz "
+    },
+    {
+      "article_id": "article:5df5730a3bf4a6b65e3b7ac1",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "den.\n\nSchutz der Verbindung und Privatsphäre\n\nDie Polizeiliche Kriminalprävention empfiehlt für smarte Geräte de"
+    },
+    {
+      "article_id": "article:5df5730a3bf4a6b65e3b7ac1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ch die Prüfung eines kabelgebundenen Systems. Das Axis-Beispiel zeigt die gemeinsame Versorgung mit Strom und Net"
+    },
+    {
+      "article_id": "article:5df5730a3bf4a6b65e3b7ac1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " lokalen Speicher, wie das Herstellerbeispiel der Tapo C200 V1 zeigt.\n\nEntscheide deshalb getrennt über "
+    },
+    {
+      "article_id": "article:f63d392187936d9138cac75e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ares Nachtbild\n\nBeschriebene Prüfbedingungen\n\nDie Reichweitenangabe der Tapo C200 V1 ist ein Auswahlmerkmal; entschei"
+    },
+    {
+      "article_id": "article:f63d392187936d9138cac75e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "iebene Prüfbedingungen\n\nDie Reichweitenangabe der Tapo C200 V1 ist ein Auswahlmerkmal; entscheidend blei"
+    },
+    {
+      "article_id": "article:f63d392187936d9138cac75e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ig eine maximale Reichweite. TP-Link gibt für die Tapo C200 V1 im Datenblatt eine Infrarotreichweite von"
+    },
+    {
+      "article_id": "article:f63d392187936d9138cac75e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rierter Infrarotbeleuchtung interessant sein. Das Axis-Beispiel zeigt eine entsprechende Ausstattung. Wenn der Ra"
+    },
+    {
+      "article_id": "article:f63d392187936d9138cac75e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "welche Nachtsichtfunktion du benötigst. Ein hoher Reichweitenwert hilft bei der Vorauswahl, kann aber die Beurteilu"
+    },
+    {
+      "article_id": "article:f63d392187936d9138cac75e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nfrarotbeleuchtung an. Das Herstellerbeispiel von Axis zeigt eine solche Lösung, während die Tapo C200 V"
+    },
+    {
+      "article_id": "article:f63d392187936d9138cac75e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "el von Axis zeigt eine solche Lösung, während die Tapo C200 V1 eine konkrete Reichweitenangabe besitzt.\n"
+    },
+    {
+      "article_id": "article:f63d392187936d9138cac75e",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "he Lösung, während die Tapo C200 V1 eine konkrete Reichweitenangabe besitzt.\n\nEntscheide zuerst, welchen Bereich und "
+    },
+    {
+      "article_id": "article:f587f0cea4f6fc71fd3c518e",
+      "rule": "DE_SUBJECT_VERB_AGREEMENT",
+      "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
+      "excerpt": "icherkarte oder ein umfangreicher Online-Speicher ist deshalb nicht automatisch ein Grund für eine lang"
+    },
+    {
+      "article_id": "article:3808ba0a248f5829f749baa3",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "die Einstellungen der Außenstation verwaltet. Die Polizeiliche Kriminalprävention empfiehlt bei smarten Geräten,"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Ob eine Kamera von Tapo oder eufy zu deinem Haushalt passt, hängt besonde"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Ob eine Kamera von Tapo oder eufy zu deinem Haushalt passt, hängt besonders vom gew"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "d der vorgesehenen Nutzung ab. Ein Datenblatt der Tapo C200 V1 beschreibt die lokale Speicherung auf ein"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "UPPERCASE_SENTENCE_START",
+      "message": "Dieser Satz fängt nicht mit einem großgeschriebenen Wort an.",
+      "excerpt": "t die lokale Speicherung auf einer Speicherkarte. eufy bietet mit der HomeBase S380 eine Basisstation mi"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "t die lokale Speicherung auf einer Speicherkarte. eufy bietet mit der HomeBase S380 eine Basisstation mi"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rung auf einer Speicherkarte. eufy bietet mit der HomeBase S380 eine Basisstation mit erweiterbarem Festplat"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en.\n\nEinzelkamera oder zentrale Basisstation\n\nDie Tapo C200 V1 steht hier als Beispiel für eine einzelne"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "r eine Möglichkeit, die geprüft werden kann.\n\nDie eufy HomeBase S380 ist dagegen eine Basisstation mit e"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e Möglichkeit, die geprüft werden kann.\n\nDie eufy HomeBase S380 ist dagegen eine Basisstation mit erweiterba"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ion: Speichererweiterung als Option\n\nSpeicher von Tapo und eufy vergleichen\n\nDer Speicherort ist ein wic"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "chererweiterung als Option\n\nSpeicher von Tapo und eufy vergleichen\n\nDer Speicherort ist ein wichtiges Un"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ist ein wichtiges Unterscheidungsmerkmal. Bei der Tapo C200 V1 nennt der Hersteller einen Speicherkarten"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eller einen Speicherkartenplatz im Gerät. Bei der eufy HomeBase S380 ist ein erweiterbarer Festplattensp"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " einen Speicherkartenplatz im Gerät. Bei der eufy HomeBase S380 ist ein erweiterbarer Festplattenspeicher vo"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nen Raum beobachten\n\nZentrales System planen\n\nDas Tapo-Beispiel mit Speicherkarte und die eufy-Basisstation mit F"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "anen\n\nDas Tapo-Beispiel mit Speicherkarte und die eufy-Basisstation mit Festplattenspeicher verdeutlichen den untersc"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e bewegliche Innenkamera kann die Möglichkeit des Schwenkens und Neigens nützlich sein. Das Herstellerdatenbla"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "igens nützlich sein. Das Herstellerdatenblatt der Tapo C200 V1 nennt einen horizontalen Bereich von 360 "
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " beschreiben die konkrete Kamera, nicht sämtliche Tapo-Geräte.\n\nBei einem eufy-System mit HomeBase sollte die B"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e Kamera, nicht sämtliche Tapo-Geräte.\n\nBei einem eufy-System mit HomeBase sollte die Bildfunktion anhand der a"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "sämtliche Tapo-Geräte.\n\nBei einem eufy-System mit HomeBase sollte die Bildfunktion anhand der ausgewählten k"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Folgekosten klären\n\nBeim Aufbau einer Anlage mit HomeBase ist die Kompatibilität der beteiligten Geräte wes"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "UPPERCASE_SENTENCE_START",
+      "message": "Dieser Satz fängt nicht mit einem großgeschriebenen Wort an.",
+      "excerpt": "Kompatibilität der beteiligten Geräte wesentlich. eufy verweist für die HomeBase auf einen Kompatibilitä"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Kompatibilität der beteiligten Geräte wesentlich. eufy verweist für die HomeBase auf einen Kompatibilitä"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eiligten Geräte wesentlich. eufy verweist für die HomeBase auf einen Kompatibilitätsplan im eigenen Supporta"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "der Basisstation verwendet werden kann.\n\nAuch bei Tapo sollten die genaue Modellversion, der unterstützt"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "zelne Innenkamera suchst, kann das Beispiel einer Tapo C200 V1 mit Speicherkarte als Ausgangspunkt für d"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " betreiben möchtest, lohnt sich die Prüfung eines eufy-Systems mit HomeBase S380.\n\nVergleiche dafür die gleichen"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "st, lohnt sich die Prüfung eines eufy-Systems mit HomeBase S380.\n\nVergleiche dafür die gleichen Anforderunge"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " ihrem Nutzen und nicht allein nach der Länge der Merkmalliste.\n\nAus den genannten Herstellerinformationen lässt"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ionen lässt sich kein allgemeiner Sieger zwischen Tapo und eufy ableiten. Die Entscheidung hängt davon a"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "st sich kein allgemeiner Sieger zwischen Tapo und eufy ableiten. Die Entscheidung hängt davon ab, ob du "
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erer Geräte suchst.\n\nFazit\n\nBei der Wahl zwischen Tapo und eufy lohnt sich die Betrachtung der gewünscht"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te suchst.\n\nFazit\n\nBei der Wahl zwischen Tapo und eufy lohnt sich die Betrachtung der gewünschten System"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e Betrachtung der gewünschten Systemstruktur. Die Tapo C200 V1 bietet nach Herstellerangabe einen Speich"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "llerangabe einen Speicherkartenplatz, während die eufy HomeBase S380 eine Basisstation mit erweiterbarem"
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ngabe einen Speicherkartenplatz, während die eufy HomeBase S380 eine Basisstation mit erweiterbarem Festplat"
+    },
+    {
+      "article_id": "article:fcd6e4f9fe9a1331cfcb9cb5",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "hand der Anforderungen gemeinsam ausgewählt.\n\nDie Polizeiliche Kriminalprävention empfiehlt, Einbruchmeldeanlage"
+    },
+    {
+      "article_id": "article:fcd6e4f9fe9a1331cfcb9cb5",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "hanische Sicherung des Gebäudes zu ersetzen.\n\nDie Polizeiliche Kriminalprävention weist zudem darauf hin, dass A"
+    },
+    {
+      "article_id": "article:44690b6e20174374508f496c",
+      "rule": "ICH_GLAUBE_FUER_EUCH",
+      "message": "Hier scheint ein Komma zu fehlen.",
+      "excerpt": "gesehen ist. Eine drahtlose Bedienmöglichkeit sagt für sich genommen noch nichts über die Anschlüsse am "
+    },
+    {
+      "article_id": "article:44690b6e20174374508f496c",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "d welche Bauteile dafür erforderlich sind.\n\nUnter Elektrische Türöffner: Auswahl & Beratung findest du ergänzen"
+    }
+  ],
   "publish_allowed": false
 }
