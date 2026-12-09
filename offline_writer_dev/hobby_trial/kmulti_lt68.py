@@ -18,6 +18,9 @@ ENGINE='LanguageTool 6.8'
 # Exact, independently documented sports term. This is the single LT owner
 # decision, not a later editorial or release re-check.
 OFFICIAL_SPECIALIST_TERMS = {
+    # Original LT68 findings 48369475298; exact specialist names verified in original sources.
+    'Andentanne': 'https://de.wikipedia.org/wiki/Chilenische_Araukarie',
+    'Slicer': 'https://help.prusa3d.com/de/article/erster-druck-mit-prusaslicer-3-0_1079761',
     # Exact canonical WP category term, original QA link finding 47822319894.
     'Formicarium': 'https://de.wikipedia.org/wiki/Formicarium',
     # Exact official brand spelling verified by the original language owner:
@@ -63,6 +66,11 @@ OFFICIAL_SPECIALIST_TERMS = {
 # Only terms belonging to an actually linked first-party publisher are eligible.
 # Do not auto-correct immutable manufacturer names into unrelated dictionary words.
 HOBBY_FIRST_PARTY_SPELLINGS = {
+    # Original LT68 findings 48369475298; exact linked publisher and model spellings only.
+    'prusa3d.com': frozenset({'Prusa', 'CORE', 'One'}),
+    'help.prusa3d.com': frozenset({'Prusa', 'Prusa-Dokumentation', 'PrusaSlicer'}),
+    'boardgammon.com': frozenset({'Boardgammon'}),
+    'brickset.com': frozenset({'Brickset'}),
     # Original LT68 findings 47809297926; exact source-bound proper names.
     'shop.mattel.com': frozenset({'Mattel', 'DreamHouse'}),
     'animaldiversity.org': frozenset({'Animal', 'Tapinoma', 'sessile'}),
