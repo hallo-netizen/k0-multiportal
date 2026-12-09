@@ -8,19 +8,19 @@
     "portal_id": "hobby_depot",
     "source_batch_sha256": "31e5b246cdd2c083d127128661aee3f65e2106248fd93fa1bea0bf0a969b873f",
     "rulebook_sha256": "4aca9b3d1066e716e5987f98e8dfc1710d9efbbdc7654fe6c9d01af3556e915b",
-    "source_owner_receipt_sha256": "b019332962af786f38ef62d04c7ea68826f47ca39e2099a914a3fabc674a5f4c",
-    "language_owner_receipt_sha256": "ebdd492961f5f57c1c9dbdfaf06a53abdbc279852bf4476fd02cd58a88ba8e01",
+    "source_owner_receipt_sha256": "b4ad36b31313f8aa487424af4b5d85aea59b95864cf711b9554532d9090d728a",
+    "language_owner_receipt_sha256": "8f6f9cc90db5de2bd949a9c25a116d96dffa6d8255b4acd0165472cc1c72999f",
     "publish_allowed": false,
     "status": "ACTUAL_NATIVE_HOBBY_QUALITY_RESULTS_FAIL_CLOSED_REPAIR_PENDING",
     "items": [
       {
         "article_id": "article:9570c8d6c9359cbc94433aa6",
         "plan_slot": "e4cd087550ecb5f76113c42c4f07a9a7014e494e6db8855caabe25b841ed89bb",
-        "html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd",
+        "html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
         "research": {
           "status": "PASS",
           "reason": "FULL_VERIFIED_ORIGINAL_FACT_PACK",
-          "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd",
+          "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
           "sources_verified": true,
           "claims_traced": true
         },
@@ -29,18 +29,18 @@
           "engine": "LanguageTool 6.8",
           "jar_sha256": "2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8",
           "unresolved_findings": 0,
-          "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+          "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
         },
         "rules": {
           "status": "FAIL_CLOSED_OWNER_REPAIRS_REQUIRED",
-          "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd",
+          "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
           "results": [
             {
               "rule_id": "lt68.language_zero_unresolved",
               "status": "PASS",
               "evidence": {
                 "engine": "LanguageTool 6.8",
-                "html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd",
+                "html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
                 "findings": 0
               }
             },
@@ -56,7 +56,7 @@
               "rule_id": "conclusion.type_minimum_ratio",
               "status": "PASS",
               "evidence": {
-                "actual_ratio": 0.103,
+                "actual_ratio": 0.1028,
                 "original_type_minimum": 0.08
               }
             },
@@ -82,7 +82,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "actual_source_spans_and_original_blocks",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -93,7 +93,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "source_traces_in_factual_blocks",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -111,7 +111,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "multiple_distinct_heading_openings",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -121,7 +121,7 @@
                 "headings": [
                   "Konkrete Angebote als erste Orientierung",
                   "Stammform und Gestaltung beurteilen",
-                  "Warum ähnliche Bäume unterschiedlich kosten",
+                  "Unterschiedliche Angebotspreise bei gleicher Baumart",
                   "Welche Ausgaben zum Kauf hinzukommen",
                   "Vier Preisbeispiele eines Fachbetriebs",
                   "Fazit",
@@ -138,7 +138,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "no_keyword_only_heading_staccato",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -149,7 +149,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "independent_exact_html_editorial_approval_required",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -159,7 +159,7 @@
                 "heading_first_words": [
                   "konkrete",
                   "stammform",
-                  "warum",
+                  "unterschiedliche",
                   "welche",
                   "vier"
                 ]
@@ -173,7 +173,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "original_keyword_phrase_heading_limit",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -208,7 +208,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_section_marker_names_unique",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -219,7 +219,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_type_required_sections_present",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -237,7 +237,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "current_html_editorial_approval_and_forbidden_phrases",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -248,7 +248,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "no_exact_repeated_paragraph_or_forbidden_generator_text",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -259,18 +259,18 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_table_uses_original_canonical_class",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
               "rule_id": "table.compact_cells",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_table_cell_compact",
-                "actual_pass": false,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "actual_pass": true,
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -281,7 +281,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_header_compact",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -292,7 +292,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "post_table_summary_after_any_present_table",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -311,55 +311,57 @@
                 "original_owner": "table_checker",
                 "proof_kind": "actual_table_values_and_one_existing_editorial_content_decision",
                 "actual_pass": false,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd",
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
                 "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
                 "actual_table_values": [
                   {
                     "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
-                    "actual_pass": false,
+                    "actual_pass": true,
                     "rows_without_information": [],
                     "columns_without_information": [],
-                    "duplicate_row_labels": true,
-                    "distinct_word_ratio": 0.5555555555555556
+                    "duplicate_row_labels": false,
+                    "distinct_word_ratio": 0.5862068965517241
                   }
                 ],
                 "original_table_inclusion_observations": {
                   "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
-                  "actual_pass": true,
-                  "errors": [],
-                  "repair_owner": null,
+                  "actual_pass": false,
+                  "errors": [
+                    "ACTUAL_TABLE_MATRIX_NOT_BOUND:1"
+                  ],
+                  "repair_owner": "ORIGINAL_EDITORIAL_SOURCE_OWNER",
                   "original_editorial_table_review": {
                     "status": "PASS",
                     "article_id": "article:9570c8d6c9359cbc94433aa6",
-                    "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd",
+                    "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
                     "candidate_adds_reader_value": true,
                     "tables": [
                       {
                         "candidate": {
                           "headers": [
-                            "Baumart",
+                            "<tr><th>Baumart",
                             "Höhe",
                             "Angebotspreis"
                           ],
                           "rows": [
                             [
                               "Bergkiefer",
-                              "ca. 25 cm",
+                              "etwa 25 cm",
                               "595 Euro"
                             ],
                             [
-                              "Grüner Fächerahorn",
-                              "ca. 46 cm",
+                              "Kleiner grüner Fächerahorn",
+                              "etwa 46 cm",
                               "1.150 Euro"
                             ],
                             [
                               "Roter Fächerahorn",
-                              "ca. 50 cm",
+                              "etwa 50 cm",
                               "1.450 Euro"
                             ],
                             [
-                              "Grüner Fächerahorn",
-                              "ca. 85 cm",
+                              "Großer grüner Fächerahorn",
+                              "etwa 85 cm",
                               "2.250 Euro"
                             ]
                           ]
@@ -418,7 +420,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "actual_original_type_metadata_schema",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -450,7 +452,7 @@
               "rule_id": "words.hard_total_range",
               "status": "PASS",
               "evidence": {
-                "words": 864,
+                "words": 866,
                 "min": 750,
                 "max": 900
               }
@@ -459,8 +461,8 @@
               "rule_id": "words.main_text_minimum_ratio",
               "status": "PASS",
               "evidence": {
-                "normal_sections_total_words": 659,
-                "article_words": 864
+                "normal_sections_total_words": 661,
+                "article_words": 866
               }
             },
             {
@@ -472,7 +474,7 @@
                   124,
                   133,
                   129,
-                  151
+                  153
                 ],
                 "max_ratio": 1.5
               }
@@ -486,7 +488,7 @@
                   124,
                   133,
                   129,
-                  151
+                  153
                 ],
                 "min": 100,
                 "max": 220
@@ -554,7 +556,7 @@
                 "original_owner": "pserc_adapter",
                 "proof_kind": "original_wp_manifest_and_exact_html_identity",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -581,7 +583,7 @@
                 "original_owner": "baseline_guard",
                 "proof_kind": "real_current_lt68_source_and_original_wordpress_identity",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -607,7 +609,7 @@
                 "original_owner": "catalog_guard",
                 "proof_kind": "unchanged_table_rule_authority_is_present",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -618,7 +620,7 @@
                 "original_owner": "isolation_guard",
                 "proof_kind": "actual_import_statements_no_original_K0_or_Hab_runtime",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -629,7 +631,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "no_exact_topic_branch_in_original_hobby_checker",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -682,7 +684,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "required_section_content_nonempty",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -693,7 +695,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "unique_original_section_ids",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -704,7 +706,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "required_original_sections_in_authorized_order",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -767,7 +769,7 @@
                   124,
                   133,
                   129,
-                  151
+                  153
                 ]
               }
             },
@@ -781,13 +783,13 @@
             },
             {
               "rule_id": "heading.intent_binding",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "editorial_checker",
                 "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-                "actual_pass": false,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "actual_pass": true,
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -798,7 +800,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "original_editorial_owner_semantic_heading_review",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -819,7 +821,7 @@
               "rule_id": "surface.duplicate_sentence_ratio",
               "status": "PASS",
               "evidence": {
-                "sentences": 66,
+                "sentences": 62,
                 "exact_duplicates": 0
               }
             },
@@ -831,7 +833,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "three_original_article_introductions_not_identical",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -857,7 +859,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "all_visible_trace_ids_exactly_bound",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -876,7 +878,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "independent_original_fact_pack_certified",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -887,7 +889,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "actual_original_publisher_rows",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -906,7 +908,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "original_fact_pack_has_required_certification",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -917,7 +919,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "original_source_quotation_anchors_occurring_in_manuscript",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -928,7 +930,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "no_unbound_fact_ids_in_manuscript",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -939,7 +941,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd",
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
                 "duplicate_internal_link_destinations": [],
                 "actual_distinct_destination_count": 3,
                 "expected_distinct_destination_count": 3,
@@ -981,7 +983,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_wp_link_registry_verified",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1021,7 +1023,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "roles_visible_in_distinct_original_sections",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1054,7 +1056,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "table_present_or_original_editorial_candidate_exception",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1065,7 +1067,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "original_four_content_rows_plus_header_if_present",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1076,7 +1078,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "original_thead_and_tbody_when_table_present",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1094,7 +1096,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_wordpress_issuer_immutable_category_binding",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1132,7 +1134,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "actual_kmulti_rulebook_typebook_and_article_sections",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1157,7 +1159,7 @@
               "rule_id": "integrity.article_content_hash_bound",
               "status": "PASS",
               "evidence": {
-                "html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1168,7 +1170,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_type_sections_and_lists_bound",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1179,7 +1181,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_original_immutable_typebook_section_requirements",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1190,7 +1192,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "same_exact_manuscript_for_source_and_language",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1201,7 +1203,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "actual_kmulti_source_language_links_and_sections",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1212,7 +1214,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_sealed_single_qa_owner_binding",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1223,7 +1225,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_the_existing_quality_owner_binding",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1243,7 +1245,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_original_verified_wp_registry",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1254,7 +1256,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "genuine_language_owner_exact_html_identity",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1272,7 +1274,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_known_error_checks_pass",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1292,7 +1294,7 @@
                 "original_owner": "catalog_guard",
                 "proof_kind": "current_shared_121_catalog_identity_and_original_rulebook_hash",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1316,7 +1318,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "explicit_table_omit_exception_with_reason",
                 "actual_pass": true,
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
               }
             },
             {
@@ -1348,9 +1350,7 @@
         ],
         "title_semantic_rechecks_here": 0,
         "failed_rule_ids": [
-          "table.compact_cells",
-          "table.value_required_if_present",
-          "heading.intent_binding"
+          "table.value_required_if_present"
         ],
         "pending_hard_rule_ids": [
           "endstempel.signature",
@@ -1365,11 +1365,11 @@
       {
         "article_id": "article:9f9dec278423513836cebeec",
         "plan_slot": "1c125b98eb574d685309996c5024e91287e6d48eeab13b6450098bc48e67846a",
-        "html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648",
+        "html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf",
         "research": {
           "status": "PASS",
           "reason": "FULL_VERIFIED_ORIGINAL_FACT_PACK",
-          "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648",
+          "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf",
           "sources_verified": true,
           "claims_traced": true
         },
@@ -1378,18 +1378,18 @@
           "engine": "LanguageTool 6.8",
           "jar_sha256": "2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8",
           "unresolved_findings": 0,
-          "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+          "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
         },
         "rules": {
-          "status": "FAIL_CLOSED_OWNER_REPAIRS_REQUIRED",
-          "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648",
+          "status": "READY_FOR_WORDPRESS_DRAFT_VERIFY",
+          "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf",
           "results": [
             {
               "rule_id": "lt68.language_zero_unresolved",
               "status": "PASS",
               "evidence": {
                 "engine": "LanguageTool 6.8",
-                "html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648",
+                "html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf",
                 "findings": 0
               }
             },
@@ -1405,7 +1405,7 @@
               "rule_id": "conclusion.type_minimum_ratio",
               "status": "PASS",
               "evidence": {
-                "actual_ratio": 0.1166,
+                "actual_ratio": 0.1165,
                 "original_type_minimum": 0.1
               }
             },
@@ -1431,7 +1431,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "actual_source_spans_and_original_blocks",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1442,7 +1442,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "source_traces_in_factual_blocks",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1460,7 +1460,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "multiple_distinct_heading_openings",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1472,7 +1472,7 @@
                   "Blüten und Veränderungen im Jahreslauf",
                   "Ähnliche Arten anhand der Blattbasis unterscheiden",
                   "Pflanzenmaterial am Standort belassen",
-                  "Bestimmungsmerkmale an verschiedenen Pflanzenteilen",
+                  "Merkmale von Stängeln und Blättern",
                   "Fazit",
                   "Weiterführende Informationen"
                 ],
@@ -1487,7 +1487,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "no_keyword_only_heading_staccato",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1498,7 +1498,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "independent_exact_html_editorial_approval_required",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1510,7 +1510,7 @@
                   "blüten",
                   "ähnliche",
                   "pflanzenmaterial",
-                  "bestimmungsmerkmale"
+                  "merkmale"
                 ]
               }
             },
@@ -1522,7 +1522,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "original_keyword_phrase_heading_limit",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1557,7 +1557,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_section_marker_names_unique",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1568,7 +1568,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_type_required_sections_present",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1586,7 +1586,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "current_html_editorial_approval_and_forbidden_phrases",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1597,7 +1597,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "no_exact_repeated_paragraph_or_forbidden_generator_text",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1608,7 +1608,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_table_uses_original_canonical_class",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1619,7 +1619,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_table_cell_compact",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1630,7 +1630,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_header_compact",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1641,7 +1641,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "post_table_summary_after_any_present_table",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1660,7 +1660,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "actual_table_values_and_one_existing_editorial_content_decision",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648",
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf",
                 "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
                 "actual_table_values": [
                   {
@@ -1680,7 +1680,7 @@
                   "original_editorial_table_review": {
                     "status": "PASS",
                     "article_id": "article:9f9dec278423513836cebeec",
-                    "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648",
+                    "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf",
                     "candidate_adds_reader_value": true,
                     "tables": [
                       {
@@ -1767,7 +1767,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "actual_original_type_metadata_schema",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1799,7 +1799,7 @@
               "rule_id": "words.hard_total_range",
               "status": "PASS",
               "evidence": {
-                "words": 883,
+                "words": 884,
                 "min": 750,
                 "max": 900
               }
@@ -1809,7 +1809,7 @@
               "status": "PASS",
               "evidence": {
                 "normal_sections_total_words": 673,
-                "article_words": 883
+                "article_words": 884
               }
             },
             {
@@ -1903,7 +1903,7 @@
                 "original_owner": "pserc_adapter",
                 "proof_kind": "original_wp_manifest_and_exact_html_identity",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1930,7 +1930,7 @@
                 "original_owner": "baseline_guard",
                 "proof_kind": "real_current_lt68_source_and_original_wordpress_identity",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1956,7 +1956,7 @@
                 "original_owner": "catalog_guard",
                 "proof_kind": "unchanged_table_rule_authority_is_present",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1967,7 +1967,7 @@
                 "original_owner": "isolation_guard",
                 "proof_kind": "actual_import_statements_no_original_K0_or_Hab_runtime",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -1978,7 +1978,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "no_exact_topic_branch_in_original_hobby_checker",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2031,7 +2031,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "required_section_content_nonempty",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2042,7 +2042,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "unique_original_section_ids",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2053,7 +2053,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "required_original_sections_in_authorized_order",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2130,13 +2130,13 @@
             },
             {
               "rule_id": "heading.intent_binding",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "editorial_checker",
                 "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-                "actual_pass": false,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "actual_pass": true,
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2147,7 +2147,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "original_editorial_owner_semantic_heading_review",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2180,7 +2180,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "three_original_article_introductions_not_identical",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2206,7 +2206,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "all_visible_trace_ids_exactly_bound",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2225,7 +2225,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "independent_original_fact_pack_certified",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2236,7 +2236,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "actual_original_publisher_rows",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2255,7 +2255,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "original_fact_pack_has_required_certification",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2266,7 +2266,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "original_source_quotation_anchors_occurring_in_manuscript",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2277,7 +2277,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "no_unbound_fact_ids_in_manuscript",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2288,7 +2288,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648",
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf",
                 "duplicate_internal_link_destinations": [],
                 "actual_distinct_destination_count": 3,
                 "expected_distinct_destination_count": 3,
@@ -2330,7 +2330,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_wp_link_registry_verified",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2370,7 +2370,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "roles_visible_in_distinct_original_sections",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2403,7 +2403,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "table_present_or_original_editorial_candidate_exception",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2414,7 +2414,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "original_four_content_rows_plus_header_if_present",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2425,7 +2425,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "original_thead_and_tbody_when_table_present",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2443,7 +2443,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_wordpress_issuer_immutable_category_binding",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2481,7 +2481,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "actual_kmulti_rulebook_typebook_and_article_sections",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2507,7 +2507,7 @@
               "rule_id": "integrity.article_content_hash_bound",
               "status": "PASS",
               "evidence": {
-                "html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2518,7 +2518,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_type_sections_and_lists_bound",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2529,7 +2529,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_original_immutable_typebook_section_requirements",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2540,7 +2540,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "same_exact_manuscript_for_source_and_language",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2551,7 +2551,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "actual_kmulti_source_language_links_and_sections",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2562,7 +2562,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_sealed_single_qa_owner_binding",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2573,7 +2573,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_the_existing_quality_owner_binding",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2593,7 +2593,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_original_verified_wp_registry",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2604,7 +2604,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "genuine_language_owner_exact_html_identity",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2622,7 +2622,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_known_error_checks_pass",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2642,7 +2642,7 @@
                 "original_owner": "catalog_guard",
                 "proof_kind": "current_shared_121_catalog_identity_and_original_rulebook_hash",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2663,7 +2663,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "explicit_table_omit_exception_with_reason",
                 "actual_pass": true,
-                "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
+                "article_html_sha256": "ddb4ba2a7729159a593fc57d9cff3ae7e2e5dbd9ea97b56f3c547db1c28f0fbf"
               }
             },
             {
@@ -2686,7 +2686,7 @@
             }
           ]
         },
-        "authoring_approved": false,
+        "authoring_approved": true,
         "actual_checks_executed_here": 104,
         "upstream_title_rule_ids": [
           "title.colon_forbidden",
@@ -2694,9 +2694,7 @@
           "type.question_mark_policy"
         ],
         "title_semantic_rechecks_here": 0,
-        "failed_rule_ids": [
-          "heading.intent_binding"
-        ],
+        "failed_rule_ids": [],
         "pending_hard_rule_ids": [
           "endstempel.signature",
           "wordpress.final_verify",
@@ -2710,11 +2708,11 @@
       {
         "article_id": "article:bf683c2d301c61e07b1338c2",
         "plan_slot": "33ad128cf4ffd60e18433282c0694c40e1fb6580c81a73546892682b97d0bb1a",
-        "html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027",
+        "html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1",
         "research": {
           "status": "PASS",
           "reason": "FULL_VERIFIED_ORIGINAL_FACT_PACK",
-          "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027",
+          "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1",
           "sources_verified": true,
           "claims_traced": true
         },
@@ -2723,18 +2721,18 @@
           "engine": "LanguageTool 6.8",
           "jar_sha256": "2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8",
           "unresolved_findings": 0,
-          "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+          "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
         },
         "rules": {
-          "status": "FAIL_CLOSED_OWNER_REPAIRS_REQUIRED",
-          "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027",
+          "status": "READY_FOR_WORDPRESS_DRAFT_VERIFY",
+          "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1",
           "results": [
             {
               "rule_id": "lt68.language_zero_unresolved",
               "status": "PASS",
               "evidence": {
                 "engine": "LanguageTool 6.8",
-                "html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027",
+                "html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1",
                 "findings": 0
               }
             },
@@ -2776,7 +2774,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "actual_source_spans_and_original_blocks",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2787,7 +2785,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "source_traces_in_factual_blocks",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2805,7 +2803,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "multiple_distinct_heading_openings",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2816,7 +2814,7 @@
                   "Schale und Werkzeuge vorab bereitlegen",
                   "Wurzelballen lösen und neu einsetzen",
                   "Nach dem Eingriff geschützt aufstellen",
-                  "Häufige Fehler bei der Wurzelarbeit vermeiden",
+                  "Festsitzende Wurzeln und zu flache Gefäße",
                   "Den fertigen Sitz des Baumes kontrollieren",
                   "Fazit",
                   "Weiterführende Informationen"
@@ -2832,7 +2830,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "no_keyword_only_heading_staccato",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2843,7 +2841,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "independent_exact_html_editorial_approval_required",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2854,7 +2852,7 @@
                   "schale",
                   "wurzelballen",
                   "nach",
-                  "häufige",
+                  "festsitzende",
                   "den"
                 ]
               }
@@ -2867,7 +2865,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "original_keyword_phrase_heading_limit",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2902,7 +2900,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_section_marker_names_unique",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2913,7 +2911,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_type_required_sections_present",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2931,7 +2929,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "current_html_editorial_approval_and_forbidden_phrases",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2942,7 +2940,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "no_exact_repeated_paragraph_or_forbidden_generator_text",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2953,7 +2951,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_table_uses_original_canonical_class",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2964,7 +2962,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_table_cell_compact",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2975,7 +2973,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_header_compact",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -2986,7 +2984,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "post_table_summary_after_any_present_table",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3005,7 +3003,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "actual_table_values_and_one_existing_editorial_content_decision",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027",
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1",
                 "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
                 "actual_table_values": [
                   {
@@ -3025,7 +3023,7 @@
                   "original_editorial_table_review": {
                     "status": "PASS",
                     "article_id": "article:bf683c2d301c61e07b1338c2",
-                    "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027",
+                    "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1",
                     "candidate_adds_reader_value": true,
                     "tables": [
                       {
@@ -3112,7 +3110,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "actual_original_type_metadata_schema",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3248,7 +3246,7 @@
                 "original_owner": "pserc_adapter",
                 "proof_kind": "original_wp_manifest_and_exact_html_identity",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3275,7 +3273,7 @@
                 "original_owner": "baseline_guard",
                 "proof_kind": "real_current_lt68_source_and_original_wordpress_identity",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3301,7 +3299,7 @@
                 "original_owner": "catalog_guard",
                 "proof_kind": "unchanged_table_rule_authority_is_present",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3312,7 +3310,7 @@
                 "original_owner": "isolation_guard",
                 "proof_kind": "actual_import_statements_no_original_K0_or_Hab_runtime",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3323,7 +3321,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "no_exact_topic_branch_in_original_hobby_checker",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3376,7 +3374,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "required_section_content_nonempty",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3387,7 +3385,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "unique_original_section_ids",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3398,7 +3396,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "required_original_sections_in_authorized_order",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3475,13 +3473,13 @@
             },
             {
               "rule_id": "heading.intent_binding",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "editorial_checker",
                 "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-                "actual_pass": false,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "actual_pass": true,
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3492,7 +3490,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "original_editorial_owner_semantic_heading_review",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3525,7 +3523,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "three_original_article_introductions_not_identical",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3551,7 +3549,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "all_visible_trace_ids_exactly_bound",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3570,7 +3568,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "independent_original_fact_pack_certified",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3581,7 +3579,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "actual_original_publisher_rows",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3600,7 +3598,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "original_fact_pack_has_required_certification",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3611,7 +3609,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "original_source_quotation_anchors_occurring_in_manuscript",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3622,7 +3620,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "no_unbound_fact_ids_in_manuscript",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3633,7 +3631,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027",
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1",
                 "duplicate_internal_link_destinations": [],
                 "actual_distinct_destination_count": 3,
                 "expected_distinct_destination_count": 3,
@@ -3675,7 +3673,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_wp_link_registry_verified",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3715,7 +3713,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "roles_visible_in_distinct_original_sections",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3748,7 +3746,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "table_present_or_original_editorial_candidate_exception",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3759,7 +3757,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "original_four_content_rows_plus_header_if_present",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3770,7 +3768,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "original_thead_and_tbody_when_table_present",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3788,7 +3786,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_wordpress_issuer_immutable_category_binding",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3826,7 +3824,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "actual_kmulti_rulebook_typebook_and_article_sections",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3853,7 +3851,7 @@
               "rule_id": "integrity.article_content_hash_bound",
               "status": "PASS",
               "evidence": {
-                "html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3864,7 +3862,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_type_sections_and_lists_bound",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3875,7 +3873,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_original_immutable_typebook_section_requirements",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3886,7 +3884,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "same_exact_manuscript_for_source_and_language",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3897,7 +3895,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "actual_kmulti_source_language_links_and_sections",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3908,7 +3906,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_sealed_single_qa_owner_binding",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3919,7 +3917,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_the_existing_quality_owner_binding",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3939,7 +3937,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_original_verified_wp_registry",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3950,7 +3948,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "genuine_language_owner_exact_html_identity",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3968,7 +3966,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_known_error_checks_pass",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -3988,7 +3986,7 @@
                 "original_owner": "catalog_guard",
                 "proof_kind": "current_shared_121_catalog_identity_and_original_rulebook_hash",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -4010,7 +4008,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "explicit_table_omit_exception_with_reason",
                 "actual_pass": true,
-                "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
+                "article_html_sha256": "7b1134ba9c8233e73bcc154650252944ac924a478c0377fdacbee7516e355ca1"
               }
             },
             {
@@ -4033,7 +4031,7 @@
             }
           ]
         },
-        "authoring_approved": false,
+        "authoring_approved": true,
         "actual_checks_executed_here": 104,
         "upstream_title_rule_ids": [
           "title.colon_forbidden",
@@ -4041,9 +4039,7 @@
           "type.question_mark_policy"
         ],
         "title_semantic_rechecks_here": 0,
-        "failed_rule_ids": [
-          "heading.intent_binding"
-        ],
+        "failed_rule_ids": [],
         "pending_hard_rule_ids": [
           "endstempel.signature",
           "wordpress.final_verify",
@@ -4057,11 +4053,11 @@
       {
         "article_id": "article:1d427e8bdc84c309662c4c39",
         "plan_slot": "ca3dfd6cba14097f70751e2ee746565eac9c3dc5feb328a72a8d7ed15297c4dd",
-        "html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f",
+        "html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c",
         "research": {
           "status": "PASS",
           "reason": "FULL_VERIFIED_ORIGINAL_FACT_PACK",
-          "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f",
+          "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c",
           "sources_verified": true,
           "claims_traced": true
         },
@@ -4070,18 +4066,18 @@
           "engine": "LanguageTool 6.8",
           "jar_sha256": "2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8",
           "unresolved_findings": 0,
-          "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+          "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
         },
         "rules": {
-          "status": "FAIL_CLOSED_OWNER_REPAIRS_REQUIRED",
-          "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f",
+          "status": "READY_FOR_WORDPRESS_DRAFT_VERIFY",
+          "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c",
           "results": [
             {
               "rule_id": "lt68.language_zero_unresolved",
               "status": "PASS",
               "evidence": {
                 "engine": "LanguageTool 6.8",
-                "html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f",
+                "html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c",
                 "findings": 0
               }
             },
@@ -4097,7 +4093,7 @@
               "rule_id": "conclusion.type_minimum_ratio",
               "status": "PASS",
               "evidence": {
-                "actual_ratio": 0.112,
+                "actual_ratio": 0.1119,
                 "original_type_minimum": 0.1
               }
             },
@@ -4123,7 +4119,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "actual_source_spans_and_original_blocks",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4134,7 +4130,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "source_traces_in_factual_blocks",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4152,7 +4148,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "multiple_distinct_heading_openings",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4160,9 +4156,9 @@
               "status": "PASS",
               "evidence": {
                 "headings": [
-                  "Gestaltungsvarianten des Modells vergleichen",
+                  "Grüne und rosa Bauteile vergleichen",
                   "Aufbau als eigenes Hobbyprojekt planen",
-                  "Aufstellort und gewünschte Nutzung abwägen",
+                  "Platz für das fertige Modell",
                   "Lieferumfang und Anschaffungskosten beachten",
                   "Vier Kriterien für deine Kaufentscheidung",
                   "Fazit",
@@ -4179,7 +4175,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "no_keyword_only_heading_staccato",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4190,7 +4186,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "independent_exact_html_editorial_approval_required",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4198,9 +4194,9 @@
               "status": "PASS",
               "evidence": {
                 "heading_first_words": [
-                  "gestaltungsvarianten",
+                  "grüne",
                   "aufbau",
-                  "aufstellort",
+                  "platz",
                   "lieferumfang",
                   "vier"
                 ]
@@ -4214,7 +4210,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "original_keyword_phrase_heading_limit",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4249,7 +4245,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_section_marker_names_unique",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4260,7 +4256,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_type_required_sections_present",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4278,7 +4274,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "current_html_editorial_approval_and_forbidden_phrases",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4289,7 +4285,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "no_exact_repeated_paragraph_or_forbidden_generator_text",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4300,7 +4296,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_table_uses_original_canonical_class",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4311,7 +4307,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_table_cell_compact",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4322,7 +4318,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_header_compact",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4333,7 +4329,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "post_table_summary_after_any_present_table",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4352,7 +4348,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "actual_table_values_and_one_existing_editorial_content_decision",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f",
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c",
                 "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
                 "actual_table_values": [
                   {
@@ -4372,7 +4368,7 @@
                   "original_editorial_table_review": {
                     "status": "PASS",
                     "article_id": "article:1d427e8bdc84c309662c4c39",
-                    "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f",
+                    "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c",
                     "candidate_adds_reader_value": true,
                     "tables": [
                       {
@@ -4459,7 +4455,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "actual_original_type_metadata_schema",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4491,7 +4487,7 @@
               "rule_id": "words.hard_total_range",
               "status": "PASS",
               "evidence": {
-                "words": 866,
+                "words": 867,
                 "min": 750,
                 "max": 900
               }
@@ -4501,7 +4497,7 @@
               "status": "PASS",
               "evidence": {
                 "normal_sections_total_words": 664,
-                "article_words": 866
+                "article_words": 867
               }
             },
             {
@@ -4595,7 +4591,7 @@
                 "original_owner": "pserc_adapter",
                 "proof_kind": "original_wp_manifest_and_exact_html_identity",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4622,7 +4618,7 @@
                 "original_owner": "baseline_guard",
                 "proof_kind": "real_current_lt68_source_and_original_wordpress_identity",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4648,7 +4644,7 @@
                 "original_owner": "catalog_guard",
                 "proof_kind": "unchanged_table_rule_authority_is_present",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4659,7 +4655,7 @@
                 "original_owner": "isolation_guard",
                 "proof_kind": "actual_import_statements_no_original_K0_or_Hab_runtime",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4670,7 +4666,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "no_exact_topic_branch_in_original_hobby_checker",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4723,7 +4719,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "required_section_content_nonempty",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4734,7 +4730,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "unique_original_section_ids",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4745,7 +4741,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "required_original_sections_in_authorized_order",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4822,13 +4818,13 @@
             },
             {
               "rule_id": "heading.intent_binding",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "editorial_checker",
                 "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-                "actual_pass": false,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "actual_pass": true,
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4839,7 +4835,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "original_editorial_owner_semantic_heading_review",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4872,7 +4868,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "three_original_article_introductions_not_identical",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4898,7 +4894,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "all_visible_trace_ids_exactly_bound",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4917,7 +4913,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "independent_original_fact_pack_certified",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4928,7 +4924,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "actual_original_publisher_rows",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4947,7 +4943,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "original_fact_pack_has_required_certification",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4958,7 +4954,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "original_source_quotation_anchors_occurring_in_manuscript",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4969,7 +4965,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "no_unbound_fact_ids_in_manuscript",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -4980,7 +4976,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f",
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c",
                 "duplicate_internal_link_destinations": [],
                 "actual_distinct_destination_count": 3,
                 "expected_distinct_destination_count": 3,
@@ -5022,7 +5018,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_wp_link_registry_verified",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5062,7 +5058,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "roles_visible_in_distinct_original_sections",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5095,7 +5091,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "table_present_or_original_editorial_candidate_exception",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5106,7 +5102,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "original_four_content_rows_plus_header_if_present",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5117,7 +5113,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "original_thead_and_tbody_when_table_present",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5135,7 +5131,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_wordpress_issuer_immutable_category_binding",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5173,7 +5169,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "actual_kmulti_rulebook_typebook_and_article_sections",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5199,7 +5195,7 @@
               "rule_id": "integrity.article_content_hash_bound",
               "status": "PASS",
               "evidence": {
-                "html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5210,7 +5206,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_type_sections_and_lists_bound",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5221,7 +5217,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_original_immutable_typebook_section_requirements",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5232,7 +5228,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "same_exact_manuscript_for_source_and_language",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5243,7 +5239,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "actual_kmulti_source_language_links_and_sections",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5254,7 +5250,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_sealed_single_qa_owner_binding",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5265,7 +5261,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_the_existing_quality_owner_binding",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5285,7 +5281,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_original_verified_wp_registry",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5296,7 +5292,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "genuine_language_owner_exact_html_identity",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5314,7 +5310,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_known_error_checks_pass",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5334,7 +5330,7 @@
                 "original_owner": "catalog_guard",
                 "proof_kind": "current_shared_121_catalog_identity_and_original_rulebook_hash",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5358,7 +5354,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "explicit_table_omit_exception_with_reason",
                 "actual_pass": true,
-                "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
+                "article_html_sha256": "b8c27f353118a4f079f3073969a7e92c0c204e0eebec8177ed4d974982eea34c"
               }
             },
             {
@@ -5381,7 +5377,7 @@
             }
           ]
         },
-        "authoring_approved": false,
+        "authoring_approved": true,
         "actual_checks_executed_here": 104,
         "upstream_title_rule_ids": [
           "title.colon_forbidden",
@@ -5389,9 +5385,7 @@
           "type.question_mark_policy"
         ],
         "title_semantic_rechecks_here": 0,
-        "failed_rule_ids": [
-          "heading.intent_binding"
-        ],
+        "failed_rule_ids": [],
         "pending_hard_rule_ids": [
           "endstempel.signature",
           "wordpress.final_verify",
@@ -5405,11 +5399,11 @@
       {
         "article_id": "article:5897ccb8599afc9df1dc6c98",
         "plan_slot": "f639764dd4ba3896a2a5e456de2c76f7a435eda692e88e044603a0e2e4bf9f63",
-        "html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6",
+        "html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c",
         "research": {
           "status": "PASS",
           "reason": "FULL_VERIFIED_ORIGINAL_FACT_PACK",
-          "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6",
+          "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c",
           "sources_verified": true,
           "claims_traced": true
         },
@@ -5418,18 +5412,18 @@
           "engine": "LanguageTool 6.8",
           "jar_sha256": "2122882e800d312a0543d895c56c0a84a9bb131c9b9846efd8fc033129353ae8",
           "unresolved_findings": 0,
-          "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+          "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
         },
         "rules": {
-          "status": "FAIL_CLOSED_OWNER_REPAIRS_REQUIRED",
-          "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6",
+          "status": "READY_FOR_WORDPRESS_DRAFT_VERIFY",
+          "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c",
           "results": [
             {
               "rule_id": "lt68.language_zero_unresolved",
               "status": "PASS",
               "evidence": {
                 "engine": "LanguageTool 6.8",
-                "html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6",
+                "html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c",
                 "findings": 0
               }
             },
@@ -5471,7 +5465,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "actual_source_spans_and_original_blocks",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5482,7 +5476,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "source_traces_in_factual_blocks",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5500,7 +5494,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "multiple_distinct_heading_openings",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5509,7 +5503,7 @@
               "evidence": {
                 "headings": [
                   "Welche Verstecke zum Einstieg passen",
-                  "Ausrüstung für die erste Tour zusammenstellen",
+                  "Smartphone und Stift für den Start",
                   "Eine passende Strecke vorab auswählen",
                   "Verantwortungsvoll im Gelände unterwegs sein",
                   "Die Auswahl des ersten Verstecks erleichtern",
@@ -5527,7 +5521,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "no_keyword_only_heading_staccato",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5538,7 +5532,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "independent_exact_html_editorial_approval_required",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5547,7 +5541,7 @@
               "evidence": {
                 "heading_first_words": [
                   "welche",
-                  "ausrüstung",
+                  "smartphone",
                   "eine",
                   "verantwortungsvoll",
                   "die"
@@ -5562,7 +5556,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "original_keyword_phrase_heading_limit",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5597,7 +5591,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_section_marker_names_unique",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5608,7 +5602,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_type_required_sections_present",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5626,7 +5620,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "current_html_editorial_approval_and_forbidden_phrases",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5637,7 +5631,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "no_exact_repeated_paragraph_or_forbidden_generator_text",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5648,7 +5642,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_table_uses_original_canonical_class",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5659,7 +5653,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_table_cell_compact",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5670,7 +5664,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "every_present_header_compact",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5681,7 +5675,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "post_table_summary_after_any_present_table",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5700,7 +5694,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "actual_table_values_and_one_existing_editorial_content_decision",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6",
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c",
                 "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
                 "actual_table_values": [
                   {
@@ -5720,7 +5714,7 @@
                   "original_editorial_table_review": {
                     "status": "PASS",
                     "article_id": "article:5897ccb8599afc9df1dc6c98",
-                    "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6",
+                    "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c",
                     "candidate_adds_reader_value": true,
                     "tables": [
                       {
@@ -5807,7 +5801,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "actual_original_type_metadata_schema",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5943,7 +5937,7 @@
                 "original_owner": "pserc_adapter",
                 "proof_kind": "original_wp_manifest_and_exact_html_identity",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5970,7 +5964,7 @@
                 "original_owner": "baseline_guard",
                 "proof_kind": "real_current_lt68_source_and_original_wordpress_identity",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -5996,7 +5990,7 @@
                 "original_owner": "catalog_guard",
                 "proof_kind": "unchanged_table_rule_authority_is_present",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6007,7 +6001,7 @@
                 "original_owner": "isolation_guard",
                 "proof_kind": "actual_import_statements_no_original_K0_or_Hab_runtime",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6018,7 +6012,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "no_exact_topic_branch_in_original_hobby_checker",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6071,7 +6065,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "required_section_content_nonempty",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6082,7 +6076,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "unique_original_section_ids",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6093,7 +6087,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "required_original_sections_in_authorized_order",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6170,13 +6164,13 @@
             },
             {
               "rule_id": "heading.intent_binding",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "editorial_checker",
                 "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-                "actual_pass": false,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "actual_pass": true,
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6187,7 +6181,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "original_editorial_owner_semantic_heading_review",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6220,7 +6214,7 @@
                 "original_owner": "editorial_checker",
                 "proof_kind": "three_original_article_introductions_not_identical",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6246,7 +6240,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "all_visible_trace_ids_exactly_bound",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6265,7 +6259,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "independent_original_fact_pack_certified",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6276,7 +6270,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "actual_original_publisher_rows",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6295,7 +6289,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "original_fact_pack_has_required_certification",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6306,7 +6300,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "original_source_quotation_anchors_occurring_in_manuscript",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6317,7 +6311,7 @@
                 "original_owner": "fact_trace_checker",
                 "proof_kind": "no_unbound_fact_ids_in_manuscript",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6328,7 +6322,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6",
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c",
                 "duplicate_internal_link_destinations": [],
                 "actual_distinct_destination_count": 3,
                 "expected_distinct_destination_count": 3,
@@ -6370,7 +6364,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_wp_link_registry_verified",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6410,7 +6404,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "roles_visible_in_distinct_original_sections",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6443,7 +6437,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "table_present_or_original_editorial_candidate_exception",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6454,7 +6448,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "original_four_content_rows_plus_header_if_present",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6465,7 +6459,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "original_thead_and_tbody_when_table_present",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6483,7 +6477,7 @@
                 "original_owner": "structural_checker",
                 "proof_kind": "original_wordpress_issuer_immutable_category_binding",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6521,7 +6515,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "actual_kmulti_rulebook_typebook_and_article_sections",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6547,7 +6541,7 @@
               "rule_id": "integrity.article_content_hash_bound",
               "status": "PASS",
               "evidence": {
-                "html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6558,7 +6552,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_type_sections_and_lists_bound",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6569,7 +6563,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_original_immutable_typebook_section_requirements",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6580,7 +6574,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "same_exact_manuscript_for_source_and_language",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6591,7 +6585,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "actual_kmulti_source_language_links_and_sections",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6602,7 +6596,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_sealed_single_qa_owner_binding",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6613,7 +6607,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_the_existing_quality_owner_binding",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6633,7 +6627,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "hash_of_original_verified_wp_registry",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6644,7 +6638,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "genuine_language_owner_exact_html_identity",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6662,7 +6656,7 @@
                 "original_owner": "integrity_guard",
                 "proof_kind": "original_known_error_checks_pass",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6682,7 +6676,7 @@
                 "original_owner": "catalog_guard",
                 "proof_kind": "current_shared_121_catalog_identity_and_original_rulebook_hash",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6704,7 +6698,7 @@
                 "original_owner": "table_checker",
                 "proof_kind": "explicit_table_omit_exception_with_reason",
                 "actual_pass": true,
-                "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
+                "article_html_sha256": "92b72581e60630cde1a4d02035305f312ed158ae1b9ca7005e571ac912e6e97c"
               }
             },
             {
@@ -6727,7 +6721,7 @@
             }
           ]
         },
-        "authoring_approved": false,
+        "authoring_approved": true,
         "actual_checks_executed_here": 104,
         "upstream_title_rule_ids": [
           "title.colon_forbidden",
@@ -6735,9 +6729,7 @@
           "type.question_mark_policy"
         ],
         "title_semantic_rechecks_here": 0,
-        "failed_rule_ids": [
-          "heading.intent_binding"
-        ],
+        "failed_rule_ids": [],
         "pending_hard_rule_ids": [
           "endstempel.signature",
           "wordpress.final_verify",
@@ -8112,19 +8104,8 @@
   },
   "grouped_author_repairs": [
     {
-      "original_rule_owner": "table_checker",
+      "original_rule_owner": "original_table_content_owner",
       "findings": [
-        {
-          "article_id": "article:9570c8d6c9359cbc94433aa6",
-          "rule_id": "table.compact_cells",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "table_checker",
-            "proof_kind": "every_present_table_cell_compact",
-            "actual_pass": false,
-            "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
-          }
-        },
         {
           "article_id": "article:9570c8d6c9359cbc94433aa6",
           "rule_id": "table.value_required_if_present",
@@ -8133,55 +8114,57 @@
             "original_owner": "table_checker",
             "proof_kind": "actual_table_values_and_one_existing_editorial_content_decision",
             "actual_pass": false,
-            "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd",
+            "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
             "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
             "actual_table_values": [
               {
                 "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
-                "actual_pass": false,
+                "actual_pass": true,
                 "rows_without_information": [],
                 "columns_without_information": [],
-                "duplicate_row_labels": true,
-                "distinct_word_ratio": 0.5555555555555556
+                "duplicate_row_labels": false,
+                "distinct_word_ratio": 0.5862068965517241
               }
             ],
             "original_table_inclusion_observations": {
               "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
-              "actual_pass": true,
-              "errors": [],
-              "repair_owner": null,
+              "actual_pass": false,
+              "errors": [
+                "ACTUAL_TABLE_MATRIX_NOT_BOUND:1"
+              ],
+              "repair_owner": "ORIGINAL_EDITORIAL_SOURCE_OWNER",
               "original_editorial_table_review": {
                 "status": "PASS",
                 "article_id": "article:9570c8d6c9359cbc94433aa6",
-                "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd",
+                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
                 "candidate_adds_reader_value": true,
                 "tables": [
                   {
                     "candidate": {
                       "headers": [
-                        "Baumart",
+                        "<tr><th>Baumart",
                         "Höhe",
                         "Angebotspreis"
                       ],
                       "rows": [
                         [
                           "Bergkiefer",
-                          "ca. 25 cm",
+                          "etwa 25 cm",
                           "595 Euro"
                         ],
                         [
-                          "Grüner Fächerahorn",
-                          "ca. 46 cm",
+                          "Kleiner grüner Fächerahorn",
+                          "etwa 46 cm",
                           "1.150 Euro"
                         ],
                         [
                           "Roter Fächerahorn",
-                          "ca. 50 cm",
+                          "etwa 50 cm",
                           "1.450 Euro"
                         ],
                         [
-                          "Grüner Fächerahorn",
-                          "ca. 85 cm",
+                          "Großer grüner Fächerahorn",
+                          "etwa 85 cm",
                           "2.250 Euro"
                         ]
                       ]
@@ -8194,66 +8177,6 @@
               }
             },
             "repair_requirement": "The existing editorial owner must decide real reader benefit of the exact table, not just its format. Remove or rewrite filler, redundant or misleading content at the original author; if no useful table is possible, use the existing permitted omission exception."
-          }
-        }
-      ]
-    },
-    {
-      "original_rule_owner": "editorial_checker",
-      "findings": [
-        {
-          "article_id": "article:9570c8d6c9359cbc94433aa6",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "ead1400b9f79aa1c0391c9bf5da52d06816b4f98e06f10fba639980555d115dd"
-          }
-        },
-        {
-          "article_id": "article:9f9dec278423513836cebeec",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "a656b2d7044dfacaad6bc8de01b453553639d0585161bb751acc50efb0623648"
-          }
-        },
-        {
-          "article_id": "article:bf683c2d301c61e07b1338c2",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "a085116f66d2f38ec2b3c8926bb142a95ce7dfb9c13d25312eda3c4f89172027"
-          }
-        },
-        {
-          "article_id": "article:1d427e8bdc84c309662c4c39",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "4f97ecf3ab82cfd68fb44dfb1a67cce48193567f08c9adabb27fc77a9b3c796f"
-          }
-        },
-        {
-          "article_id": "article:5897ccb8599afc9df1dc6c98",
-          "rule_id": "heading.intent_binding",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "editorial_checker",
-            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
-            "actual_pass": false,
-            "article_html_sha256": "4a05cab11a2cce534c37d15ff1338f8a4ea430bb5afbf9dd73a98b527cd6bbe6"
           }
         }
       ]
