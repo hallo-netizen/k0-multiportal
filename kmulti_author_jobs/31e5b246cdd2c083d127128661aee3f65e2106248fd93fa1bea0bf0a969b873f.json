@@ -1,100 +1,220 @@
 {
-  "contract": "KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1",
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "31e5b246cdd2c083d127128661aee3f65e2106248fd93fa1bea0bf0a969b873f",
-  "status": "WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_wordpress_identity": "CURRENT_VERIFIED_BATCH",
-  "item_count": 6,
-  "items": [
-    {
-      "article_id": "article:9570c8d6c9359cbc94433aa6",
-      "original_five_fields": {
-        "title": "Was kostet ein 30 Jahre alter Bonsai?",
-        "target_keyword": "Was kostet ein 30 Jahre alter Bonsai?",
-        "category": "bonsai-ausruestung-kosten",
-        "article_type": "FAQ",
-        "plan_slot": "e4cd087550ecb5f76113c42c4f07a9a7014e494e6db8855caabe25b841ed89bb"
-      },
-      "search_intent_from_original_wordpress": "Die Kosten eines 30 Jahre alten Bonsais anhand wertbestimmender Merkmale einordnen.",
-      "existing_research_order": "kmulti_research_orders/31e5b246cdd2c083d127128661aee3f65e2106248fd93fa1bea0bf0a969b873f.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:9f9dec278423513836cebeec",
-      "original_five_fields": {
-        "title": "Japanischen Staudenknöterich erkennen und einordnen",
-        "target_keyword": "japanischer staudenknöterich",
-        "category": "pflanzenbestimmung-einstieg-und-merkmale",
-        "article_type": "Beratung",
-        "plan_slot": "1c125b98eb574d685309996c5024e91287e6d48eeab13b6450098bc48e67846a"
-      },
-      "search_intent_from_original_wordpress": "Japanischen Staudenknöterich erkennen und anhand seiner Merkmale einordnen.",
-      "existing_research_order": "kmulti_research_orders/31e5b246cdd2c083d127128661aee3f65e2106248fd93fa1bea0bf0a969b873f.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:bf683c2d301c61e07b1338c2",
-      "original_five_fields": {
-        "title": "Einen Bonsai fachgerecht umtopfen",
-        "target_keyword": "bonsai umpflanzen",
-        "category": "bonsai-substrat-umtopfen",
-        "article_type": "Anleitung",
-        "plan_slot": "33ad128cf4ffd60e18433282c0694c40e1fb6580c81a73546892682b97d0bb1a"
-      },
-      "search_intent_from_original_wordpress": "Einen bereits eingetopften Bonsai fachgerecht aus der alten Schale nehmen, Wurzeln kontrollieren und umtopfen.",
-      "existing_research_order": "kmulti_research_orders/31e5b246cdd2c083d127128661aee3f65e2106248fd93fa1bea0bf0a969b873f.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 12,
+          "length": 16,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 138,
+          "length": 11,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 665,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "COMPOUND_INFINITIV_RULE",
+          "message": "Wenn der erweiterte Infinitiv von dem Verb 'offenlassen' abgeleitet ist, sollte er zusammengeschrieben werden.",
+          "offset": 3416,
+          "length": 15,
+          "replacements": [
+            "offenzulassen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5894,
+          "length": 17,
+          "replacements": []
+        }
+      ]
     },
     {
       "article_id": "article:1d427e8bdc84c309662c4c39",
-      "original_five_fields": {
-        "title": "Den LEGO Bonsai als Miniaturmodell auswählen",
-        "target_keyword": "lego bonsai",
-        "category": "miniaturwelten-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "ca3dfd6cba14097f70751e2ee746565eac9c3dc5feb328a72a8d7ed15297c4dd"
-      },
-      "search_intent_from_original_wordpress": "Das Bonsai-Modell aus LEGO-Steinen als kreatives Miniaturprojekt einordnen und auswählen.",
-      "existing_research_order": "kmulti_research_orders/31e5b246cdd2c083d127128661aee3f65e2106248fd93fa1bea0bf0a969b873f.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 326,
+          "length": 8,
+          "replacements": [
+            "Cricket",
+            "Bringst",
+            "Kricket",
+            "Blickset",
+            "Tricksen",
+            "Trickser",
+            "Trickset",
+            "Trekkst",
+            "Trekktet",
+            "Druckset",
+            "Trickse",
+            "Tricksest",
+            "Briefset",
+            "Trickst",
+            "Trickste",
+            "Dickset",
+            "Trickstet",
+            "Bringzeit",
+            "Blickst",
+            "Bruchset",
+            "Blicktet",
+            "Bockset",
+            "Brichst",
+            "Dreckset"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1639,
+          "length": 8,
+          "replacements": [
+            "Cricket",
+            "Bringst",
+            "Blickset",
+            "Kricket",
+            "Trickset",
+            "Tricksen",
+            "Druckset",
+            "Trickser",
+            "Briefset",
+            "Trekkst",
+            "Dickset",
+            "Trekktet",
+            "Blickst",
+            "Bruchset",
+            "Trickse",
+            "Blicktet",
+            "Bockset",
+            "Tricksest",
+            "Brichst",
+            "Dreckset"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:5897ccb8599afc9df1dc6c98",
-      "original_five_fields": {
-        "title": "Geocaching für Anfänger",
-        "target_keyword": "geocaching für anfänger",
-        "category": "geocaching-einstieg-cachetypen",
-        "article_type": "Beratung",
-        "plan_slot": "f639764dd4ba3896a2a5e456de2c76f7a435eda692e88e044603a0e2e4bf9f63"
-      },
-      "search_intent_from_original_wordpress": "Den Einstieg ins Geocaching mit Voraussetzungen, Cachetypen und geeigneter Ausrüstung planen.",
-      "existing_research_order": "kmulti_research_orders/31e5b246cdd2c083d127128661aee3f65e2106248fd93fa1bea0bf0a969b873f.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:3645ad0fee3e56b9ce737c43",
-      "original_five_fields": {
-        "title": "Einen Geocache suchen und finden",
-        "target_keyword": "geocaching anleitung",
-        "category": "geocaching-suchen-finden",
-        "article_type": "Anleitung",
-        "plan_slot": "bc1bdee776a40892ef9e4906e5f60fff1a850b08e70babf5dd1a356a1d900560"
-      },
-      "search_intent_from_original_wordpress": "Einen ausgewählten Geocache Schritt für Schritt suchen, vor Ort finden und den Fund korrekt dokumentieren.",
-      "existing_research_order": "kmulti_research_orders/31e5b246cdd2c083d127128661aee3f65e2106248fd93fa1bea0bf0a969b873f.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 149,
+          "length": 11,
+          "replacements": [
+            "Tradition al",
+            "Traditionell",
+            "Tradition",
+            "Traditionen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 564,
+          "length": 11,
+          "replacements": [
+            "Tradition al",
+            "Traditionell",
+            "Tradition",
+            "Traditionen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 616,
+          "length": 11,
+          "replacements": [
+            "Tradition al",
+            "Traditionell",
+            "Tradition",
+            "Traditionen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1553,
+          "length": 8,
+          "replacements": [
+            "Wagentyp",
+            "Archetyp",
+            "Jägertyp",
+            "Lagertyp",
+            "Nageltyp",
+            "Machertyp"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_WORD_REPEAT_BEGINNING_RULE",
+          "message": "Drei aufeinanderfolgende Sätze beginnen mit dem gleichen Wort. Evtl. können Sie den Satz umformulieren, zum Beispiel, indem Sie ein Synonym nutzen.",
+          "offset": 4561,
+          "length": 3,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4600,
+          "length": 11,
+          "replacements": [
+            "Tradition al",
+            "Traditionell",
+            "Tradition",
+            "Traditionen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5225,
+          "length": 11,
+          "replacements": [
+            "Tradition al",
+            "Traditionell",
+            "Tradition",
+            "Traditionen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5732,
+          "length": 11,
+          "replacements": [
+            "Tradition al",
+            "Traditionell",
+            "Tradition",
+            "Traditionen"
+          ]
+        }
+      ]
     }
   ],
-  "source_owner_must_verify_original_facts": true,
-  "writer_must_return_to_existing_inbox": "kmulti_author_drafts/31e5b246cdd2c083d127128661aee3f65e2106248fd93fa1bea0bf0a969b873f.json",
+  "next_submission_same_existing_file": "kmulti_author_drafts/31e5b246cdd2c083d127128661aee3f65e2106248fd93fa1bea0bf0a969b873f.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
-  "writer_allowed_before_source_review": false,
   "publish_allowed": false
 }
