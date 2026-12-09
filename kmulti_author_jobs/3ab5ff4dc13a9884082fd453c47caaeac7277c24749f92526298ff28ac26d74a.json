@@ -1,156 +1,1085 @@
 {
-  "contract": "KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1",
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a",
-  "status": "WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_wordpress_identity": "CURRENT_VERIFIED_BATCH",
-  "item_count": 10,
-  "items": [
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:0647b0e9f4b03af5580d4513",
-      "original_five_fields": {
-        "title": "Lohnt sich ein 3D Drucker für Privatpersonen?",
-        "target_keyword": "Lohnt es sich für Privatpersonen, einen 3D-Drucker zu kaufen?",
-        "category": "3d-druck-vergleich-kaufberatung",
-        "article_type": "FAQ",
-        "plan_slot": "ec60b9773e27d85168caa47e93297113de1d1da78785da64860bb32b55bbe434"
-      },
-      "search_intent_from_original_wordpress": "Entscheidung, ob ein eigener 3D-Drucker für die private Nutzung im Verhältnis zu Bedarf, Aufwand und Nutzen sinnvoll ist; keine bloße Wiederholung der Kaufkriterien.",
-      "existing_research_order": "kmulti_research_orders/3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 149,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1632,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2713,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "KOMMA_VOR_ERLAEUTERUNG",
+          "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+          "offset": 2748,
+          "length": 15,
+          "replacements": [
+            ", einschließlich"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5038,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:df7d0e2a66c2b980f1f941e2",
-      "original_five_fields": {
-        "title": "Welche Software braucht man für einen 3D Drucker?",
-        "target_keyword": "Was für ein Programm braucht man für einen 3D-Drucker?",
-        "category": "3d-druck-einstieg",
-        "article_type": "FAQ",
-        "plan_slot": "c03a08c393b3d8daa49dc452d8639ca7aec0cc21f934dcd58d4a8bcce3da528e"
-      },
-      "search_intent_from_original_wordpress": "Die für den 3D-Druck nötigen Programme und ihre unterschiedlichen Aufgaben von der Modellerstellung bis zur Druckvorbereitung verstehen.",
-      "existing_research_order": "kmulti_research_orders/3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 97,
+          "length": 6,
+          "replacements": [
+            "Slider",
+            "Slicen",
+            "Sickre",
+            "Oliver",
+            "Sliders",
+            "Seiner",
+            "Linker",
+            "Slidern",
+            "Sicher",
+            "Alice",
+            "Stier",
+            "Silke",
+            "Heizer",
+            "Solider",
+            "Seiler",
+            "Spike",
+            "Elitär",
+            "Alices",
+            "Setzer",
+            "Blazer",
+            "Skier",
+            "Seliger",
+            "Zicke",
+            "Bilker"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 105,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 131,
+          "length": 6,
+          "replacements": [
+            "Slider",
+            "Slicen",
+            "Oliver",
+            "Seiner",
+            "Linker",
+            "Sicher",
+            "Alice",
+            "Stier",
+            "Silke",
+            "Heizer",
+            "Solider",
+            "Seiler",
+            "Spike",
+            "Elitär",
+            "Alices",
+            "Setzer",
+            "Blazer",
+            "Skier",
+            "Seliger",
+            "Zicke"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 841,
+          "length": 19,
+          "replacements": [
+            "Brust-Dokumentation",
+            "Gruß-Dokumentation",
+            "Press-Dokumentation",
+            "Prüf-Dokumentation",
+            "Putz-Dokumentation"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1588,
+          "length": 11,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2030,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2317,
+          "length": 6,
+          "replacements": [
+            "Slider",
+            "Slicen",
+            "Oliver",
+            "Seiner",
+            "Linker",
+            "Sicher",
+            "Alice",
+            "Stier",
+            "Silke",
+            "Heizer",
+            "Solider",
+            "Seiler",
+            "Spike",
+            "Elitär",
+            "Alices",
+            "Setzer",
+            "Blazer",
+            "Skier",
+            "Seliger",
+            "Zicke"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3008,
+          "length": 6,
+          "replacements": [
+            "Slider",
+            "Slicen",
+            "Oliver",
+            "Seiner",
+            "Linker",
+            "Sicher",
+            "Alice",
+            "Stier",
+            "Silke",
+            "Heizer",
+            "Solider",
+            "Seiler",
+            "Spike",
+            "Elitär",
+            "Alices",
+            "Setzer",
+            "Blazer",
+            "Skier",
+            "Seliger",
+            "Zicke"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3028,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4773,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4878,
+          "length": 6,
+          "replacements": [
+            "Slider",
+            "Slicen",
+            "Sickre",
+            "Oliver",
+            "Sliders",
+            "Seiner",
+            "Linker",
+            "Slidern",
+            "Sicher",
+            "Alice",
+            "Stier",
+            "Silke",
+            "Heizer",
+            "Solider",
+            "Seiler",
+            "Spike",
+            "Elitär",
+            "Alices",
+            "Setzer",
+            "Blazer",
+            "Skier",
+            "Seliger",
+            "Zicke",
+            "Bilker"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5792,
+          "length": 6,
+          "replacements": [
+            "Slider",
+            "Slicen",
+            "Sickre",
+            "Oliver",
+            "Sliders",
+            "Seiner",
+            "Linker",
+            "Slidern",
+            "Sicher",
+            "Alice",
+            "Stier",
+            "Silke",
+            "Heizer",
+            "Solider",
+            "Seiler",
+            "Spike",
+            "Elitär",
+            "Alices",
+            "Setzer",
+            "Blazer",
+            "Skier",
+            "Seliger",
+            "Zicke",
+            "Bilker"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5874,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:7c8ae02385518a06f65066f8",
-      "original_five_fields": {
-        "title": "Darf man selbst hergestellte 3D Drucke verkaufen?",
-        "target_keyword": "Ist es legal, 3D-Drucke zu verkaufen?",
-        "category": "3d-druck-faq",
-        "article_type": "FAQ",
-        "plan_slot": "a911863779339a4f8b5cbfcdf0f6fc5afe0062708541934a90ef753cd27f692f"
-      },
-      "search_intent_from_original_wordpress": "Die rechtlichen Voraussetzungen für den Verkauf selbst hergestellter 3D-Drucke verstehen, insbesondere die Rechte an der verwendeten Vorlage.",
-      "existing_research_order": "kmulti_research_orders/3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "EMPFOHLENE_GETRENNTSCHREIBUNG",
+          "message": "Empfehlung: Möchten Sie die Schreibweise \"nicht kommerzielle\" verwenden?",
+          "offset": 268,
+          "length": 17,
+          "replacements": [
+            "nicht kommerzielle"
+          ]
+        },
+        {
+          "rule_id": "EMPFOHLENE_GETRENNTSCHREIBUNG",
+          "message": "Empfehlung: Möchten Sie die Schreibweise \"Nicht kommerzielle\" verwenden?",
+          "offset": 5564,
+          "length": 17,
+          "replacements": [
+            "Nicht kommerzielle"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:969b06efd52117d657fa8dd2",
-      "original_five_fields": {
-        "title": "Was kostet ein 3D Drucker für den privaten Gebrauch?",
-        "target_keyword": "Was kostet ein 3D-Drucker für den privaten Gebrauch?",
-        "category": "3d-druck-drucker-material-zubehor",
-        "article_type": "FAQ",
-        "plan_slot": "f3d9cd1284d22c1538d8ffd78acfc34acd506747b473cc47b2fd2b818251ed97"
-      },
-      "search_intent_from_original_wordpress": "Anschaffungskosten privater 3D-Drucker einordnen; der vorhandene Kaufberater behandelt Auswahlkriterien, nicht die konkrete Kostenfrage.",
-      "existing_research_order": "kmulti_research_orders/3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 156,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "KOMMA_VOR_ERLAEUTERUNG",
+          "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+          "offset": 197,
+          "length": 15,
+          "replacements": [
+            ", einschließlich"
+          ]
+        },
+        {
+          "rule_id": "KOMMA_VOR_ERLAEUTERUNG",
+          "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+          "offset": 1018,
+          "length": 15,
+          "replacements": [
+            ", einschließlich"
+          ]
+        },
+        {
+          "rule_id": "KOMMA_VOR_ERLAEUTERUNG",
+          "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+          "offset": 2024,
+          "length": 15,
+          "replacements": [
+            ", einschließlich"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2736,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4871,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5433,
+          "length": 4,
+          "replacements": [
+            "Core",
+            "ORF",
+            "CERN",
+            "CRM",
+            "COPD",
+            "CSR",
+            "OCR",
+            "CAE",
+            "CEE",
+            "CMR",
+            "CPR",
+            "CEREC",
+            "CEWE",
+            "COP",
+            "CR",
+            "CR7",
+            "CRP",
+            "CRs",
+            "CSRF",
+            "CVE"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5438,
+          "length": 3,
+          "replacements": [
+            "Ode",
+            "Ohne",
+            "Orne",
+            "None",
+            "Ole",
+            "Sone",
+            "Die",
+            "Tone",
+            "In",
+            "Zone",
+            "Und",
+            "Hone",
+            "Den",
+            "Olé",
+            "An",
+            "Öde",
+            "Eine",
+            "Öle",
+            "Sie",
+            "Oje"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5463,
+          "length": 4,
+          "replacements": [
+            "Core",
+            "ORF",
+            "CERN",
+            "CRM",
+            "COPD",
+            "CSR",
+            "OCR",
+            "CAE",
+            "CEE",
+            "CMR",
+            "CPR",
+            "CEREC",
+            "CEWE",
+            "COP",
+            "CR",
+            "CR7",
+            "CRP",
+            "CRs",
+            "CSRF",
+            "CVE"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5468,
+          "length": 3,
+          "replacements": [
+            "Ode",
+            "Ohne",
+            "Orne",
+            "None",
+            "Ole",
+            "Sone",
+            "Die",
+            "Tone",
+            "In",
+            "Zone",
+            "Und",
+            "Hone",
+            "Den",
+            "Olé",
+            "An",
+            "Öde",
+            "Eine",
+            "Öle",
+            "Sie",
+            "Oje"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5781,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6390,
+          "length": 6,
+          "replacements": [
+            "Slider",
+            "Slicen",
+            "Oliver",
+            "Seiner",
+            "Linker",
+            "Sicher",
+            "Alice",
+            "Stier",
+            "Silke",
+            "Heizer",
+            "Solider",
+            "Seiler",
+            "Spike",
+            "Elitär",
+            "Alices",
+            "Setzer",
+            "Blazer",
+            "Skier",
+            "Seliger",
+            "Zicke"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:bc9f7b8c7a0b07720d952fda",
-      "original_five_fields": {
-        "title": "Welche Gegenstände darf man nicht in 3D drucken?",
-        "target_keyword": "Was darf man nicht 3D drucken?",
-        "category": "3d-druck-faq",
-        "article_type": "FAQ",
-        "plan_slot": "b129a24cf647b5aa9f88ad4a2e326286babafac11a30528142469cf393094c0b"
-      },
-      "search_intent_from_original_wordpress": "Verstehen, welche Gegenstände oder Modelle nicht legal in 3D gedruckt werden dürfen, unabhängig von einem späteren Verkauf.",
-      "existing_research_order": "kmulti_research_orders/3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2798,
+          "length": 18,
+          "replacements": [
+            "nicht gewerbsmäßige"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:6495d139ed2de122710278df",
-      "original_five_fields": {
-        "title": "Backgammon kostenlos online spielen",
-        "target_keyword": "backgammon kostenlos online spielen",
-        "category": "backgammon-einstieg",
-        "article_type": "Beratung",
-        "plan_slot": "e23df882e2c87d919c777b23920e26e4ba8c7076f335c21ebc888431626ed897"
-      },
-      "search_intent_from_original_wordpress": "Kostenlose Online-Möglichkeiten für Backgammon kennenlernen und anhand von Spielmodus, Anmeldung und Kostenfreiheit einordnen.",
-      "existing_research_order": "kmulti_research_orders/3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "DE_REPEATEDWORDS_AUSSERDEM",
+          "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+          "offset": 353,
+          "length": 8,
+          "replacements": [
+            "zudem",
+            "obendrein",
+            "überdies",
+            "zusätzlich",
+            "ebenso"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 931,
+          "length": 11,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2672,
+          "length": 11,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4753,
+          "length": 11,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5308,
+          "length": 11,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5359,
+          "length": 11,
+          "replacements": []
+        }
+      ]
     },
     {
       "article_id": "article:000ee5215a562126aeb85143",
-      "original_five_fields": {
-        "title": "Die Andentanne als Gartenbaum",
-        "target_keyword": "monkey puzzle tree",
-        "category": "gaertnern-pflanzen-pflanzzeiten",
-        "article_type": "Beratung",
-        "plan_slot": "603f418f6d52a97108a721bfa4a8d215b97ece6fafd56015f9658ec6437e8f48"
-      },
-      "search_intent_from_original_wordpress": "Die Andentanne kennenlernen und ihre Eignung als Gartenbaum anhand ihrer Eigenschaften einordnen.",
-      "existing_research_order": "kmulti_research_orders/3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:ac0ffa5ebb75fd5e8c82cc3d",
-      "original_five_fields": {
-        "title": "Einen dickeren Stamm beim Bonsai entwickeln",
-        "target_keyword": "Wie bekomme ich einen dicken Stamm beim Bonsai?",
-        "category": "bonsai-gestaltung-schnitt",
-        "article_type": "Anleitung",
-        "plan_slot": "5c34ba527d1165c66f1f6d3e7f24faabb188ed78b20585a75f0d32d5853a0e4e"
-      },
-      "search_intent_from_original_wordpress": "Praktische Methoden zur Entwicklung eines dickeren Bonsai-Stamms kennenlernen; der vorhandene Schnittartikel behandelt keine eigenständige Stammverdickungsanleitung.",
-      "existing_research_order": "kmulti_research_orders/3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:695bcbf27f247a6b44b45c11",
-      "original_five_fields": {
-        "title": "Ein Fotobuch online erstellen",
-        "target_keyword": "fotobuch erstellen online",
-        "category": "fotografie-bildgestaltung-praxis",
-        "article_type": "Anleitung",
-        "plan_slot": "62c3ead341654dfdefeefdb261be3c1a310e6da3942d6105f072c11ec26ef7a4"
-      },
-      "search_intent_from_original_wordpress": "Ein Fotobuch aus eigenen Fotos mithilfe eines Online-Editors erstellen und gestalten.",
-      "existing_research_order": "kmulti_research_orders/3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4,
+          "length": 10,
+          "replacements": [
+            "Ententänze"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 705,
+          "length": 10,
+          "replacements": [
+            "Ententänze"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1707,
+          "length": 10,
+          "replacements": [
+            "Ententänze"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4504,
+          "length": 10,
+          "replacements": [
+            "Ententänze"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4903,
+          "length": 10,
+          "replacements": [
+            "Ententänze"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5396,
+          "length": 10,
+          "replacements": [
+            "RAD-Angabe",
+            "ROH-Angabe",
+            "ROT-Angabe",
+            "RUF-Angabe"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5802,
+          "length": 10,
+          "replacements": [
+            "Ententänze"
+          ]
+        },
+        {
+          "rule_id": "FRAGEZEICHEN_STATT_PUNKT",
+          "message": "Falls es sich um eine Frage handelt, sollte sie mit einem Fragezeichen enden.",
+          "offset": 6334,
+          "length": 1,
+          "replacements": [
+            "?"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:68033870b94905bcca3bc13d",
-      "original_five_fields": {
-        "title": "LEGO Blumenmodelle zum Bauen und Dekorieren",
-        "target_keyword": "lego blumen",
-        "category": "miniaturwelten-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "f123da54ce7637e096888671ea0ae4813e413d9a0a81326032ebe1aff4430914"
-      },
-      "search_intent_from_original_wordpress": "LEGO Blumenmodelle als eigenständige kreative Bauprojekte kennenlernen und anhand von Modellart und Gestaltungswunsch auswählen.",
-      "existing_research_order": "kmulti_research_orders/3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 156,
+          "length": 8,
+          "replacements": [
+            "Cricket",
+            "Bringst",
+            "Blickset",
+            "Kricket",
+            "Trickset",
+            "Tricksen",
+            "Druckset",
+            "Trickser",
+            "Briefset",
+            "Trekkst",
+            "Dickset",
+            "Trekktet",
+            "Blickst",
+            "Bruchset",
+            "Trickse",
+            "Blicktet",
+            "Bockset",
+            "Tricksest",
+            "Brichst",
+            "Dreckset"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 703,
+          "length": 8,
+          "replacements": [
+            "Cricket",
+            "Bringst",
+            "Blickset",
+            "Kricket",
+            "Trickset",
+            "Tricksen",
+            "Druckset",
+            "Trickser",
+            "Briefset",
+            "Trekkst",
+            "Dickset",
+            "Trekktet",
+            "Blickst",
+            "Bruchset",
+            "Trickse",
+            "Blicktet",
+            "Bockset",
+            "Tricksest",
+            "Brichst",
+            "Dreckset"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1687,
+          "length": 8,
+          "replacements": [
+            "Cricket",
+            "Bringst",
+            "Blickset",
+            "Kricket",
+            "Trickset",
+            "Tricksen",
+            "Druckset",
+            "Trickser",
+            "Briefset",
+            "Trekkst",
+            "Dickset",
+            "Trekktet",
+            "Blickst",
+            "Bruchset",
+            "Trickse",
+            "Blicktet",
+            "Bockset",
+            "Tricksest",
+            "Brichst",
+            "Dreckset"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3120,
+          "length": 8,
+          "replacements": [
+            "Cricket",
+            "Bringst",
+            "Blickset",
+            "Kricket",
+            "Trickset",
+            "Tricksen",
+            "Druckset",
+            "Trickser",
+            "Briefset",
+            "Trekkst",
+            "Dickset",
+            "Trekktet",
+            "Blickst",
+            "Bruchset",
+            "Trickse",
+            "Blicktet",
+            "Bockset",
+            "Tricksest",
+            "Brichst",
+            "Dreckset"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4842,
+          "length": 8,
+          "replacements": [
+            "Cricket",
+            "Bringst",
+            "Blickset",
+            "Kricket",
+            "Trickset",
+            "Tricksen",
+            "Druckset",
+            "Trickser",
+            "Briefset",
+            "Trekkst",
+            "Dickset",
+            "Trekktet",
+            "Blickst",
+            "Bruchset",
+            "Trickse",
+            "Blicktet",
+            "Bockset",
+            "Tricksest",
+            "Brichst",
+            "Dreckset"
+          ]
+        }
+      ]
     }
   ],
-  "source_owner_must_verify_original_facts": true,
-  "writer_must_return_to_existing_inbox": "kmulti_author_drafts/3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a.json",
+  "next_submission_same_existing_file": "kmulti_author_drafts/3ab5ff4dc13a9884082fd453c47caaeac7277c24749f92526298ff28ac26d74a.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
-  "writer_allowed_before_source_review": false,
   "publish_allowed": false
 }
