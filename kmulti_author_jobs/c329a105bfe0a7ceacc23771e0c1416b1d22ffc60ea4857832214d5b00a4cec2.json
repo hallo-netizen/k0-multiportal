@@ -1,128 +1,617 @@
 {
-  "contract": "KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1",
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2",
-  "status": "WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_wordpress_identity": "CURRENT_VERIFIED_BATCH",
-  "item_count": 8,
-  "items": [
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:7c79a43d43da00330878dd1a",
-      "original_five_fields": {
-        "title": "Züge von LEGO für die Modellbahn",
-        "target_keyword": "lego zug",
-        "category": "modellbahn-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "d55f24a29df768a0ad3890b1add52a18f614cbcb5472ae7ba1d162cb008896a7"
-      },
-      "search_intent_from_original_wordpress": "Welche Arten von LEGO Zügen eignen sich als Modellbahn zum Bauen und Spielen?",
-      "existing_research_order": "kmulti_research_orders/c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2085,
+          "length": 17,
+          "replacements": [
+            "Powere-Ab-System",
+            "Powere-Und-System",
+            "Powere-USA-System",
+            "Powere-Auf-System",
+            "Powere-Ob-System"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2490,
+          "length": 11,
+          "replacements": [
+            "roll fähiges"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:9e32180b0cbbf24c1577ead6",
-      "original_five_fields": {
-        "title": "Ficus als Bonsai auswählen",
-        "target_keyword": "bonsai tree ficus",
-        "category": "bonsai-einstieg-baumwahl",
-        "article_type": "Beratung",
-        "plan_slot": "1333008932156d234cada6579bb42c176a043788ee1c562d1a578fd940c25e92"
-      },
-      "search_intent_from_original_wordpress": "Welche Ficusarten eignen sich als Bonsai und worauf kommt es bei der Wahl eines Ficusbonsais an?",
-      "existing_research_order": "kmulti_research_orders/c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 110,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 116,
+          "length": 9,
+          "replacements": [
+            "Benjamin",
+            "Benjamins"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 516,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 522,
+          "length": 9,
+          "replacements": [
+            "Benjamin",
+            "Benjamins"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 808,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 814,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4016,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4022,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4854,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4860,
+          "length": 9,
+          "replacements": [
+            "Benjamin",
+            "Benjamins"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4914,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4920,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5243,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5437,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5443,
+          "length": 10,
+          "replacements": []
+        }
+      ]
     },
     {
       "article_id": "article:31e7cfa2932123d49d43fa74",
-      "original_five_fields": {
-        "title": "Bonsaibäume im Alltag pflegen",
-        "target_keyword": "pflege eines bonsai baumes",
-        "category": "bonsai-giessen-duengen",
-        "article_type": "Pflege",
-        "plan_slot": "30db6ab18aad43a86b68ae77e05d5f322f5feb91ec09ea314c289464ecab12ba"
-      },
-      "search_intent_from_original_wordpress": "Wie pflegt man einen Bonsaibaum artgerecht im Alltag, insbesondere durch abgestimmte Versorgung mit Wasser und Nährstoffen?",
-      "existing_research_order": "kmulti_research_orders/c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "COMPOUND_INFINITIV_RULE",
+          "message": "Wenn der erweiterte Infinitiv von dem Verb 'gleichbehandeln' abgeleitet ist, sollte er zusammengeschrieben werden.",
+          "offset": 4837,
+          "length": 19,
+          "replacements": [
+            "gleichzubehandeln"
+          ]
+        },
+        {
+          "rule_id": "COMPOUND_INFINITIV_RULE",
+          "message": "Wenn der erweiterte Infinitiv von dem Verb 'gleichbehandeln' abgeleitet ist, sollte er zusammengeschrieben werden.",
+          "offset": 5493,
+          "length": 19,
+          "replacements": [
+            "gleichzubehandeln"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:13330dbcf9f144909805336d",
-      "original_five_fields": {
-        "title": "Wie groß kann ein Bonsaibaum werden?",
-        "target_keyword": "bonsai baum größe",
-        "category": "bonsai-faq",
-        "article_type": "FAQ",
-        "plan_slot": "3f196a536ff2b7b86e90d38480f5ee1c4e4216d34152366a16b8b0c3469b27ee"
-      },
-      "search_intent_from_original_wordpress": "Welche Größen können Bonsaibäume erreichen und wovon hängt ihre mögliche Größe ab?",
-      "existing_research_order": "kmulti_research_orders/c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:36318b30cf0c7b2dc72e1079",
-      "original_five_fields": {
-        "title": "Einen japanischen Garten gestalten",
-        "target_keyword": "japanischer garten",
-        "category": "gaertnern-einstieg-gartenplanung",
-        "article_type": "Beratung",
-        "plan_slot": "7512e7789bbafe386ec53d7335518350cb3df89f687e91f1e0213eee8aaeed0c"
-      },
-      "search_intent_from_original_wordpress": "Welche Merkmale kennzeichnen einen japanischen Garten und wie lassen sie sich bei der eigenen Gartenplanung berücksichtigen?",
-      "existing_research_order": "kmulti_research_orders/c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1151,
+          "length": 10,
+          "replacements": [
+            "Schalen maß",
+            "Gabelmaß",
+            "Schälendes",
+            "Galenits",
+            "Schadensmaß",
+            "Schädelmaß"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2756,
+          "length": 10,
+          "replacements": [
+            "Schalen maß",
+            "Gabelmaß",
+            "Schälendes",
+            "Galenits",
+            "Schadensmaß",
+            "Schädelmaß"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:ac6ce1bb622535d39f48a6c4",
-      "original_five_fields": {
-        "title": "Welche Temperaturen verträgt ein Bonsai?",
-        "target_keyword": "Wie viel Grad hält ein Bonsai aus?",
-        "category": "bonsai-standort-jahreslauf",
-        "article_type": "FAQ",
-        "plan_slot": "1cd2b92dacaf6d643e36401de9cb204daab69e318c96832a1312752f7ec9122b"
-      },
-      "search_intent_from_original_wordpress": "Welche Temperaturen verträgt ein Bonsai je nach Baumart und Jahreszeit?",
-      "existing_research_order": "kmulti_research_orders/c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3770,
+          "length": 12,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4362,
+          "length": 12,
+          "replacements": []
+        }
+      ]
     },
     {
       "article_id": "article:f6d3cd055517119fc5959ae1",
-      "original_five_fields": {
-        "title": "Der Ginsengbonsai als Zimmerpflanze",
-        "target_keyword": "ginseng bonsai",
-        "category": "bonsai-einstieg-baumwahl",
-        "article_type": "Beratung",
-        "plan_slot": "61f16ea2c4e63237ec344920714d22261b0ca3c9d45f66bde96edfdf8c8cd9f8"
-      },
-      "search_intent_from_original_wordpress": "Was kennzeichnet den Ginsengbonsai als Zimmerbonsai und für welche Haltung ist dieser Typ geeignet?",
-      "existing_research_order": "kmulti_research_orders/c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4,
+          "length": 13,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 95,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 101,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 579,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 585,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1038,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1044,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1719,
+          "length": 13,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3803,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3809,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5085,
+          "length": 13,
+          "replacements": []
+        }
+      ]
     },
     {
       "article_id": "article:af1dd9f17f5b8beea09ab7d7",
-      "original_five_fields": {
-        "title": "Bonsai für Anfänger",
-        "target_keyword": "bonsai für anfänger",
-        "category": "bonsai-einstieg-baumwahl",
-        "article_type": "Beratung",
-        "plan_slot": "9947155289e10479e0c110bf20b547c8d97dfb08eeb6419bccc6915c187c46c1"
-      },
-      "search_intent_from_original_wordpress": "Wie bereitet ein Einsteiger den praktischen Start in die Bonsaihaltung nach der Auswahl des ersten Baums vor?",
-      "existing_research_order": "kmulti_research_orders/c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "SENT_START_SIN_PLU",
+          "message": "Bitte prüfen Sie, ob hier der Plural benutzt werden muss.",
+          "offset": 134,
+          "length": 6,
+          "replacements": [
+            "Bonsais"
+          ]
+        },
+        {
+          "rule_id": "SENT_START_SIN_PLU",
+          "message": "Bitte prüfen Sie, ob hier der Plural benutzt werden muss.",
+          "offset": 1088,
+          "length": 6,
+          "replacements": [
+            "Bonsais"
+          ]
+        },
+        {
+          "rule_id": "SENT_START_SIN_PLU",
+          "message": "Bitte prüfen Sie, ob hier der Plural benutzt werden muss.",
+          "offset": 5234,
+          "length": 6,
+          "replacements": [
+            "Bonsais"
+          ]
+        }
+      ]
     }
   ],
-  "source_owner_must_verify_original_facts": true,
-  "writer_must_return_to_existing_inbox": "kmulti_author_drafts/c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2.json",
+  "next_submission_same_existing_file": "kmulti_author_drafts/c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
-  "writer_allowed_before_source_review": false,
   "publish_allowed": false
 }
