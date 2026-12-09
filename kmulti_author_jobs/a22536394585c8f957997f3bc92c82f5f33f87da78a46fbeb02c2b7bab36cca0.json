@@ -1,128 +1,381 @@
 {
-  "contract": "KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1",
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0",
-  "status": "WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_wordpress_identity": "CURRENT_VERIFIED_BATCH",
-  "item_count": 8,
-  "items": [
-    {
-      "article_id": "article:e967af6cf1315c259fd6da41",
-      "original_five_fields": {
-        "title": "Einen Bonsai im Topf gesund halten",
-        "target_keyword": "bonsai im topf",
-        "category": "bonsai-substrat-umtopfen",
-        "article_type": "Pflege",
-        "plan_slot": "ff3d3050394d23f6c3b0a04571fe566b0e5c7e5c9470c5457ef515f94a706d74"
-      },
-      "search_intent_from_original_wordpress": "Topfkultur eines Bonsais, insbesondere Wurzelraum und Substrat im begrenzten Pflanzgefäß erhalten.",
-      "existing_research_order": "kmulti_research_orders/a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:d340eadcf7fd4081886b5cdb",
-      "original_five_fields": {
-        "title": "Woran du einen guten Bonsaishop erkennst",
-        "target_keyword": "bonsai shop",
-        "category": "bonsai-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "54565dde089e9c87c73ad845fc809548370e92380150da5e542927cf674b98e4"
-      },
-      "search_intent_from_original_wordpress": "Woran erkennt man einen geeigneten Bonsaishop als Bezugsquelle, unabhängig von einem bestimmten Standort?",
-      "existing_research_order": "kmulti_research_orders/a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 10,
+          "length": 10,
+          "replacements": [
+            "Bonsaison",
+            "Bonsalzhof",
+            "Bonseilhof"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 154,
+          "length": 11,
+          "replacements": [
+            "unverderbte",
+            "unverzerrte",
+            "verfärbte",
+            "ungefärbte",
+            "unverderbt",
+            "unverderbtem",
+            "unverderbten",
+            "unverderbter",
+            "unverderbtes",
+            "unvermerkte",
+            "überfärbte"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5136,
+          "length": 10,
+          "replacements": [
+            "Bonsaison",
+            "Bonsalzhof",
+            "Bonseilhof"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:a05069e09576a3e1032aa5f4",
-      "original_five_fields": {
-        "title": "Ahorn als Bonsai und seine Ansprüche an die Haltung",
-        "target_keyword": "ahorn als bonsai",
-        "category": "bonsai-einstieg-baumwahl",
-        "article_type": "Beratung",
-        "plan_slot": "4d10be06cfe9b783be741bddb9535167202504c16cce02be8a4761625df1ec4d"
-      },
-      "search_intent_from_original_wordpress": "Welche Ahornarten eignen sich als Bonsai und welche Eigenschaften bestimmen ihre Eignung für die Haltung?",
-      "existing_research_order": "kmulti_research_orders/a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:4a8568bfd78163acc25eec22",
-      "original_five_fields": {
-        "title": "Einen Bonsai in eine Pflanzschale pflanzen",
-        "target_keyword": "bonsai pflanzen",
-        "category": "bonsai-substrat-umtopfen",
-        "article_type": "Anleitung",
-        "plan_slot": "d374ccc8d052526fdc0865bac8231de2d89d00af7ce487036e4bd78a465e922a"
-      },
-      "search_intent_from_original_wordpress": "Wie setzt man einen Bonsai in eine Pflanzschale mit geeignetem Substrat ein?",
-      "existing_research_order": "kmulti_research_orders/a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4914,
+          "length": 10,
+          "replacements": [
+            "Art bezogen",
+            "Erdbezogen",
+            "Lautbezogen",
+            "Artbecken",
+            "Marktbezogen",
+            "Ortsbezogen",
+            "Wertbezogen",
+            "Wortbezogen",
+            "Erdbezogene",
+            "Mitbezogen",
+            "Farbbezogen",
+            "Mitbezögen",
+            "Tatbezogen"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:861be7442aab77483102f8b1",
-      "original_five_fields": {
-        "title": "Gartenbonsai nach Standort und Baumart auswählen",
-        "target_keyword": "garten-bonsai",
-        "category": "bonsai-einstieg-baumwahl",
-        "article_type": "Beratung",
-        "plan_slot": "608f346a6c3d5da89995368a0a0b3c8699391ec105f9c037a3edc8f96ae7bcbf"
-      },
-      "search_intent_from_original_wordpress": "Welche Gartenbonsai eignen sich für den eigenen Garten und welche Außenbedingungen bestimmen die Auswahl?",
-      "existing_research_order": "kmulti_research_orders/a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:9b797d6acd925f9f22f48ff6",
-      "original_five_fields": {
-        "title": "Geeignete Erde für Bonsai auswählen",
-        "target_keyword": "bonsai-erde",
-        "category": "bonsai-substrat-umtopfen",
-        "article_type": "Beratung",
-        "plan_slot": "246312f16388bbb7d16faae058a641658330e6e08d53c7899d6534f38e8e685f"
-      },
-      "search_intent_from_original_wordpress": "Welche Eigenschaften sollte geeignete Bonsaierde haben und wie wählt man ein Substrat aus?",
-      "existing_research_order": "kmulti_research_orders/a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "DE_AGREEMENT",
+          "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
+          "offset": 882,
+          "length": 23,
+          "replacements": [
+            "eine geschützte Stelle",
+            "eine geschütztere Stelle"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:701aa0acefca48c1814a8a74",
-      "original_five_fields": {
-        "title": "Welcher Bonsai ist am pflegeleichtesten?",
-        "target_keyword": "Welcher ist der pflegeleichteste Bonsai?",
-        "category": "bonsai-einstieg-baumwahl",
-        "article_type": "FAQ",
-        "plan_slot": "82bc3cdc95f1cde234f1bf1dadf1b7cd927ef10b143687676aa9eac2b68aa79a"
-      },
-      "search_intent_from_original_wordpress": "Welche Bonsaiart ist besonders pflegeleicht und wie unterscheiden sich die Pflegeanforderungen der Arten?",
-      "existing_research_order": "kmulti_research_orders/a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 10,
+          "length": 6,
+          "replacements": [
+            "Medusa",
+            "Fetus",
+            "Medusas",
+            "Meduse",
+            "geduzt",
+            "gedüst",
+            "redest",
+            "retour",
+            "reust",
+            "rätst"
+          ]
+        },
+        {
+          "rule_id": "SUBJECT_VERB_AGREEMENT",
+          "message": "Prüfen Sie, ob hier die korrekte Verbform verwendet wird.",
+          "offset": 81,
+          "length": 6,
+          "replacements": [
+            "hellet",
+            "hellt"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 557,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 563,
+          "length": 6,
+          "replacements": [
+            "Medusa",
+            "Fetus",
+            "Medusas",
+            "Meduse",
+            "geduzt",
+            "gedüst",
+            "redest",
+            "retour",
+            "reust",
+            "rätst"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1210,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4341,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4347,
+          "length": 6,
+          "replacements": [
+            "Medusa",
+            "Fetus",
+            "Medusas",
+            "Meduse",
+            "geduzt",
+            "gedüst",
+            "redest",
+            "retour",
+            "reust",
+            "rätst"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4707,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4713,
+          "length": 6,
+          "replacements": [
+            "Medusa",
+            "Fetus",
+            "Medusas",
+            "Meduse",
+            "geduzt",
+            "gedüst",
+            "redest",
+            "retour",
+            "reust",
+            "rätst"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5174,
+          "length": 5,
+          "replacements": [
+            "Fokus",
+            "Pius",
+            "Vitus",
+            "Zyklus",
+            "Circus",
+            "Filous",
+            "Focus",
+            "Ritus",
+            "Virus",
+            "Titus",
+            "Vicks",
+            "Minus",
+            "Visus",
+            "Vizes",
+            "Akkus",
+            "Figur",
+            "Linus",
+            "Films",
+            "Sikhs"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5180,
+          "length": 6,
+          "replacements": [
+            "Medusa",
+            "Fetus",
+            "Medusas",
+            "Meduse",
+            "geduzt",
+            "gedüst",
+            "redest",
+            "retour",
+            "reust",
+            "rätst"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:89cdc8c6324f210bd739c83f",
-      "original_five_fields": {
-        "title": "Was mögen Bonsai nicht?",
-        "target_keyword": "Was mögen Bonsai nicht?",
-        "category": "bonsai-probleme-gesundheit",
-        "article_type": "FAQ",
-        "plan_slot": "f2728b2ebe0956564a78133a83851d02ee67a7a812cf563c5b9ead9768dfc9c6"
-      },
-      "search_intent_from_original_wordpress": "Welche Bedingungen und häufigen Pflegefehler verträgt ein Bonsai schlecht?",
-      "existing_research_order": "kmulti_research_orders/a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_WORD_REPEAT_BEGINNING_RULE",
+          "message": "Drei aufeinanderfolgende Sätze beginnen mit dem gleichen Wort. Evtl. können Sie den Satz umformulieren, zum Beispiel, indem Sie ein Synonym nutzen.",
+          "offset": 4492,
+          "length": 3,
+          "replacements": []
+        }
+      ]
     }
   ],
-  "source_owner_must_verify_original_facts": true,
-  "writer_must_return_to_existing_inbox": "kmulti_author_drafts/a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0.json",
+  "next_submission_same_existing_file": "kmulti_author_drafts/a22536394585c8f957997f3bc92c82f5f33f87da78a46fbeb02c2b7bab36cca0.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
-  "writer_allowed_before_source_review": false,
   "publish_allowed": false
 }
