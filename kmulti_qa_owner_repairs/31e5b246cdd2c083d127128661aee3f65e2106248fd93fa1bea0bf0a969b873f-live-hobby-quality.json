@@ -1,6 +1,6 @@
 {
   "contract": "KMULTI_HOBBY_LATE_NATIVE_QA_REPAIR_V1",
-  "status": "RETURN_TO_EXISTING_ORIGINAL_REPAIR_OWNERS",
+  "status": "QA_RECEIVED_WAITING_UNCHANGED_FINAL_GATE",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "31e5b246cdd2c083d127128661aee3f65e2106248fd93fa1bea0bf0a969b873f",
   "native_owner_receipt": {
@@ -8,10 +8,10 @@
     "portal_id": "hobby_depot",
     "source_batch_sha256": "31e5b246cdd2c083d127128661aee3f65e2106248fd93fa1bea0bf0a969b873f",
     "rulebook_sha256": "4aca9b3d1066e716e5987f98e8dfc1710d9efbbdc7654fe6c9d01af3556e915b",
-    "source_owner_receipt_sha256": "b4ad36b31313f8aa487424af4b5d85aea59b95864cf711b9554532d9090d728a",
+    "source_owner_receipt_sha256": "b7af2792ad91aa42af42f92f06da6d270976d62cf92256cc261a7f24f6048e59",
     "language_owner_receipt_sha256": "8f6f9cc90db5de2bd949a9c25a116d96dffa6d8255b4acd0165472cc1c72999f",
     "publish_allowed": false,
-    "status": "ACTUAL_NATIVE_HOBBY_QUALITY_RESULTS_FAIL_CLOSED_REPAIR_PENDING",
+    "status": "ORIGINAL_KMULTI_PRE_WORDPRESS_QA_APPROVED",
     "items": [
       {
         "article_id": "article:9570c8d6c9359cbc94433aa6",
@@ -32,7 +32,7 @@
           "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a"
         },
         "rules": {
-          "status": "FAIL_CLOSED_OWNER_REPAIRS_REQUIRED",
+          "status": "READY_FOR_WORDPRESS_DRAFT_VERIFY",
           "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
           "results": [
             {
@@ -305,12 +305,12 @@
             },
             {
               "rule_id": "table.value_required_if_present",
-              "status": "FAIL",
+              "status": "PASS",
               "evidence": {
                 "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
                 "original_owner": "table_checker",
                 "proof_kind": "actual_table_values_and_one_existing_editorial_content_decision",
-                "actual_pass": false,
+                "actual_pass": true,
                 "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
                 "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
                 "actual_table_values": [
@@ -325,11 +325,9 @@
                 ],
                 "original_table_inclusion_observations": {
                   "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
-                  "actual_pass": false,
-                  "errors": [
-                    "ACTUAL_TABLE_MATRIX_NOT_BOUND:1"
-                  ],
-                  "repair_owner": "ORIGINAL_EDITORIAL_SOURCE_OWNER",
+                  "actual_pass": true,
+                  "errors": [],
+                  "repair_owner": null,
                   "original_editorial_table_review": {
                     "status": "PASS",
                     "article_id": "article:9570c8d6c9359cbc94433aa6",
@@ -339,7 +337,7 @@
                       {
                         "candidate": {
                           "headers": [
-                            "<tr><th>Baumart",
+                            "Baumart",
                             "Höhe",
                             "Angebotspreis"
                           ],
@@ -1341,7 +1339,7 @@
             }
           ]
         },
-        "authoring_approved": false,
+        "authoring_approved": true,
         "actual_checks_executed_here": 104,
         "upstream_title_rule_ids": [
           "title.colon_forbidden",
@@ -1349,9 +1347,7 @@
           "type.question_mark_policy"
         ],
         "title_semantic_rechecks_here": 0,
-        "failed_rule_ids": [
-          "table.value_required_if_present"
-        ],
+        "failed_rule_ids": [],
         "pending_hard_rule_ids": [
           "endstempel.signature",
           "wordpress.final_verify",
@@ -8088,7 +8084,7 @@
       }
     ],
     "full_114_hard_pass": false,
-    "all_107_pre_wordpress_hard_pass": false,
+    "all_107_pre_wordpress_hard_pass": true,
     "upstream_title_decision_owner": "MINI_TITLE",
     "upstream_title_rule_ids": [
       "title.colon_forbidden",
@@ -8102,86 +8098,7 @@
     "no_hab_rule_checker_called": true,
     "wordpress_import_created": false
   },
-  "grouped_author_repairs": [
-    {
-      "original_rule_owner": "original_table_content_owner",
-      "findings": [
-        {
-          "article_id": "article:9570c8d6c9359cbc94433aa6",
-          "rule_id": "table.value_required_if_present",
-          "evidence": {
-            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
-            "original_owner": "table_checker",
-            "proof_kind": "actual_table_values_and_one_existing_editorial_content_decision",
-            "actual_pass": false,
-            "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
-            "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
-            "actual_table_values": [
-              {
-                "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
-                "actual_pass": true,
-                "rows_without_information": [],
-                "columns_without_information": [],
-                "duplicate_row_labels": false,
-                "distinct_word_ratio": 0.5862068965517241
-              }
-            ],
-            "original_table_inclusion_observations": {
-              "table_content_rule_revision": "ORIGINAL_TABLE_CONTENT_20261205",
-              "actual_pass": false,
-              "errors": [
-                "ACTUAL_TABLE_MATRIX_NOT_BOUND:1"
-              ],
-              "repair_owner": "ORIGINAL_EDITORIAL_SOURCE_OWNER",
-              "original_editorial_table_review": {
-                "status": "PASS",
-                "article_id": "article:9570c8d6c9359cbc94433aa6",
-                "article_html_sha256": "c125e7cd5d4a4317cb52311c0f8d6be0e231fd81ae708d9f62a13f52c9c3c90a",
-                "candidate_adds_reader_value": true,
-                "tables": [
-                  {
-                    "candidate": {
-                      "headers": [
-                        "<tr><th>Baumart",
-                        "Höhe",
-                        "Angebotspreis"
-                      ],
-                      "rows": [
-                        [
-                          "Bergkiefer",
-                          "etwa 25 cm",
-                          "595 Euro"
-                        ],
-                        [
-                          "Kleiner grüner Fächerahorn",
-                          "etwa 46 cm",
-                          "1.150 Euro"
-                        ],
-                        [
-                          "Roter Fächerahorn",
-                          "etwa 50 cm",
-                          "1.450 Euro"
-                        ],
-                        [
-                          "Großer grüner Fächerahorn",
-                          "etwa 85 cm",
-                          "2.250 Euro"
-                        ]
-                      ]
-                    },
-                    "reader_task": "Was kostet ein 30 Jahre alter Bonsai?",
-                    "reason": "Die vier konkreten Angebote mit unterschiedlicher Höhe und Baumart lassen sich auf einen Blick preislich einordnen, ohne sie als allgemeine Marktspanne darzustellen."
-                  }
-                ],
-                "reason": "Die vier konkreten Angebote mit unterschiedlicher Höhe und Baumart lassen sich auf einen Blick preislich einordnen, ohne sie als allgemeine Marktspanne darzustellen."
-              }
-            },
-            "repair_requirement": "The existing editorial owner must decide real reader benefit of the exact table, not just its format. Remove or rewrite filler, redundant or misleading content at the original author; if no useful table is possible, use the existing permitted omission exception."
-          }
-        }
-      ]
-    }
-  ],
+  "grouped_author_repairs": [],
   "grouped_pending_quality_owners": [],
   "one_quality_owner_invocation": true,
   "word_press_import_created": false,
