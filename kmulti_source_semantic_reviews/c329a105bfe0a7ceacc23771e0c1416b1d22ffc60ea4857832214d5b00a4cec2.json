@@ -3,7 +3,7 @@
   "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
   "original_portal_id": "hobby_depot",
   "source_batch_sha256": "c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2",
-  "original_author_manuscript_blob_sha": "0f6a99d1af89b6db9cd1a6f520646a6e95236097",
+  "original_author_manuscript_blob_sha": "b27b4be10d6f31edd4d03b26db7d6f4e334118a6",
   "original_source_audit_blob_sha": "839091cef8c3a7c2e95acf05e66a5214a3d3be5a",
   "reviewer": "ChatGPT acting as original K-Multi source-review owner",
   "independent_human_review_claimed": false,
@@ -655,7 +655,7 @@
     {
       "article_id": "article:13330dbcf9f144909805336d",
       "original_plan_slot": "3f196a536ff2b7b86e90d38480f5ee1c4e4216d34152366a16b8b0c3469b27ee",
-      "html_sha256": "be282dd97795acd0438aa19c29965351590c364fb79665a36e557742c1e06171",
+      "html_sha256": "ae2f9e1ba39c266fbd1eb1b8187564b19e47f1af0bcf23437c82489a1833aac0",
       "article_title": "Wie groß kann ein Bonsaibaum werden?",
       "original_paragraphs_semantically_reviewed": 18,
       "paragraphs_with_archived_verified_source_excerpts": 8,
@@ -789,7 +789,7 @@
         "status": "PASS",
         "reviewer": "ChatGPT acting as original editorial/source owner",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
-        "article_html_sha256": "be282dd97795acd0438aa19c29965351590c364fb79665a36e557742c1e06171",
+        "article_html_sha256": "ae2f9e1ba39c266fbd1eb1b8187564b19e47f1af0bcf23437c82489a1833aac0",
         "original_batch_sha256": "c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2",
         "checked_on": "2026-12-09",
         "checked_scope": "Original manuscript headings, reader intent, factual anchor context and exact table reviewed. No category reassignment, no independent human, no full QA claim.",
@@ -798,7 +798,7 @@
           "Wie Baumart und Schnitt zusammenwirken",
           "Den Platz für deinen Baum bestimmen",
           "Kann ein kleiner Baum größer werden?",
-          "Welche Maße brauchst du zur Orientierung?",
+          "Abmessungen des Baumes für die Platzplanung",
           "Fazit",
           "Weiterführende Informationen"
         ],
@@ -806,7 +806,7 @@
         "table_content_review": {
           "status": "PASS",
           "article_id": "article:13330dbcf9f144909805336d",
-          "article_html_sha256": "be282dd97795acd0438aa19c29965351590c364fb79665a36e557742c1e06171",
+          "article_html_sha256": "ae2f9e1ba39c266fbd1eb1b8187564b19e47f1af0bcf23437c82489a1833aac0",
           "candidate_adds_reader_value": true,
           "tables": [
             {
@@ -843,7 +843,8 @@
               "reason": "Die Tabelle ergänzt die abstrakte Größenklasse durch vier getrennte Mess- und Platzkriterien. Sie enthält keine erfundenen Größenbereiche und hilft bei einer tatsächlichen Platzplanung."
             }
           ]
-        }
+        },
+        "heading_repair_note": "Nur die vom Original-QA beanstandete Zuordnung der Zwischenüberschriften zum jeweiligen Absatzinhalt repariert. Keine Änderung von Sachbehauptungen, Absätzen, Quellen, Tabellen, Links oder Original-Metadaten."
       },
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
@@ -1487,7 +1488,7 @@
     {
       "article_id": "article:af1dd9f17f5b8beea09ab7d7",
       "original_plan_slot": "9947155289e10479e0c110bf20b547c8d97dfb08eeb6419bccc6915c187c46c1",
-      "html_sha256": "4ab9164bb3f8b75004a7f0893ebc02c1f578866c2a6c9a69a161f1111f5ce35e",
+      "html_sha256": "e4ab322db313f5d16b232d255bd44a80b77c0d36a37060b615a5017f0d3aef10",
       "article_title": "Bonsai für Anfänger",
       "original_paragraphs_semantically_reviewed": 19,
       "paragraphs_with_archived_verified_source_excerpts": 7,
@@ -1607,14 +1608,14 @@
         "status": "PASS",
         "reviewer": "ChatGPT acting as original editorial/source owner",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
-        "article_html_sha256": "4ab9164bb3f8b75004a7f0893ebc02c1f578866c2a6c9a69a161f1111f5ce35e",
+        "article_html_sha256": "e4ab322db313f5d16b232d255bd44a80b77c0d36a37060b615a5017f0d3aef10",
         "original_batch_sha256": "c329a105bfe0a7ceacc23771e0c1416b1d22ffc60ea4857832214d5b00a4cec2",
         "checked_on": "2026-12-09",
         "checked_scope": "Original manuscript headings, reader intent, factual anchor context and exact table reviewed. No category reassignment, no independent human, no full QA claim.",
         "heading_review": [
           "Die Anforderungen des ersten Baumes kennenlernen",
-          "Mit einer einfachen Pflegeroutine beginnen",
-          "Den Jahresverlauf und Umtopfbedarf berücksichtigen",
+          "Die regelmäßige Versorgung organisieren",
+          "Umtopfen und Überwinterung rechtzeitig planen",
           "Was solltest du am Anfang vorbereiten?",
           "Fazit",
           "Weiterführende Informationen"
@@ -1623,7 +1624,7 @@
         "table_content_review": {
           "status": "PASS",
           "article_id": "article:af1dd9f17f5b8beea09ab7d7",
-          "article_html_sha256": "4ab9164bb3f8b75004a7f0893ebc02c1f578866c2a6c9a69a161f1111f5ce35e",
+          "article_html_sha256": "e4ab322db313f5d16b232d255bd44a80b77c0d36a37060b615a5017f0d3aef10",
           "candidate_adds_reader_value": true,
           "tables": [
             {
@@ -1660,7 +1661,8 @@
               "reason": "Die Tabelle trennt regelmäßige Kontrollen, Düngung, gelegentliches Umtopfen und Wintervorbereitung. Die Zeilen nennen jeweils die sachgerechte Vorbereitung und den Anlass statt starre Termine vorzugeben."
             }
           ]
-        }
+        },
+        "heading_repair_note": "Nur die vom Original-QA beanstandete Zuordnung der Zwischenüberschriften zum jeweiligen Absatzinhalt repariert. Keine Änderung von Sachbehauptungen, Absätzen, Quellen, Tabellen, Links oder Original-Metadaten."
       },
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
@@ -1699,5 +1701,6 @@
         "registry_sha256": "5e8c17c2551810975980483521afcc59494289cba0233b6d252cf0268fa839bf"
       }
     }
-  ]
+  ],
+  "heading_repair_note": "Drei Zwischenüberschriften in den zwei durch Original-QA beanstandeten Artikeln repariert; Sach- und Quellenentscheidungen aller acht Artikel unverändert."
 }
