@@ -1,0 +1,924 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1",
+  "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_BY_ORIGINAL_SOURCE_OWNER",
+  "original_portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "086559c2b8c5faa21fb516258d127990093a9a2f0333f742f362666e01904ca7",
+  "original_author_manuscript_blob_sha": "f736dd6f7d877a9948320b555531945e9a76bc8b",
+  "original_source_receipt_sha256": "a86f910ea4142d6395608baa9a4c3551cc18ad74b191cbd46b1b756eb56c4584",
+  "reviewer": "ORIGINAL_KMULTI_HAB_SOURCE_OWNER",
+  "independent_human_review_claimed": false,
+  "review_method": "Review of the actual current manuscripts against the frozen 56 original source excerpts and their scope; the actual tables are evaluated for reader value. No renewed source retrieval or independent human review claimed.",
+  "original_official_source_count": 11,
+  "reviewed_article_count": 14,
+  "reviewed_fact_count": 56,
+  "unresolved_semantic_findings": 0,
+  "items": [
+    {
+      "article_id": "article:963a5026492b5fd7f8ce7724",
+      "plan_slot": "63b43905779892c5eb81542e9dc032095256ba10775720b1ed52e6f6a7aec948",
+      "html_sha256": "b2d54010a66eee76cb7d6e349069403df778340671f085cdea6cf15ef95224e6",
+      "fact_ids": [
+        "af87ae11127fc8c0",
+        "420de63a3a784aeb",
+        "3e778e00765fe657",
+        "6ef4d139eb104fa9"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "Stiftung Warentest is correctly limited to its video-doorbell test; no results for electric door release are inferred. Night imaging is attributed to the actual test scope, not a performance result.",
+        "The Gira bus and actuator are distinct product examples, not proof of interoperability. Other statements concern planning and comparison advice."
+      ],
+      "table_content_review": {
+        "article_id": "article:963a5026492b5fd7f8ce7724",
+        "article_html_sha256": "b2d54010a66eee76cb7d6e349069403df778340671f085cdea6cf15ef95224e6",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Kriterium",
+                "Gesamtanlage",
+                "Nachrüstung"
+              ],
+              "rows": [
+                [
+                  "Leitung",
+                  "Systemgerecht neu planen",
+                  "Bestand berücksichtigen"
+                ],
+                [
+                  "Türöffnung",
+                  "Gemeinsam projektieren",
+                  "Kompatibilität klären"
+                ],
+                [
+                  "Bildempfang",
+                  "Innenstation oder App",
+                  "Vorhandene Bedienung ergänzen"
+                ],
+                [
+                  "Montage",
+                  "Mehrere Komponenten abstimmen",
+                  "Geeigneten Anschluss ermitteln"
+                ],
+                [
+                  "Testbezug",
+                  "Gesamtsystem prüfen",
+                  "Teilfunktion gesondert beurteilen"
+                ]
+              ]
+            },
+            "reader_task": "Türsprechanlagen mit Kamera und Türöffner im Testvergleich",
+            "reason": "Unterscheidet Gesamtanlage und Nachrüstung anhand Leitungsweg, Türöffnung, Bildempfang und Aussagebereich der Tests."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:62298e54c3cd300635985abd",
+      "plan_slot": "75caabee40be9366fc215775b711c58b4fe388c57dd8a54594b008e832fd7a4a",
+      "html_sha256": "e85e0ea94f5dd92f9867b7cece23d58306de607cc1c6af4334c4f714702aa5ee",
+      "fact_ids": [
+        "3e168c90a0dd2a92",
+        "46e5d73197934a67",
+        "c72c676418d868ac",
+        "d24947c21fc7abce"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "The 28-station capacity and two-wire bus are both attributed to the specific Gira controller, with no universal compatibility assertion.",
+        "Police advice is limited to necessary permissions; BayLDA guidance supports restricting surveillance outside private property. Visitor labelling and installation planning are practical recommendations."
+      ],
+      "table_content_review": {
+        "article_id": "article:62298e54c3cd300635985abd",
+        "article_html_sha256": "e85e0ea94f5dd92f9867b7cece23d58306de607cc1c6af4334c4f714702aa5ee",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Merkmal",
+                "Kleine Anlage",
+                "Größere Anlage"
+              ],
+              "rows": [
+                [
+                  "Rufziele",
+                  "Einzelne Tasten je Wohnung",
+                  "Übersichtliches Rufsystem"
+                ],
+                [
+                  "Bildempfang",
+                  "Wenige Innenstationen",
+                  "Kapazität für alle Stationen"
+                ],
+                [
+                  "Erweiterung",
+                  "Reserve für Zusatzstation",
+                  "Erweiterungsgrenzen dokumentieren"
+                ],
+                [
+                  "Nutzerrechte",
+                  "Wohnungsbezogene Freigaben",
+                  "Verwaltung klar zuordnen"
+                ],
+                [
+                  "Beschriftung",
+                  "Namen leicht ändern",
+                  "Einheitliche Orientierung"
+                ]
+              ]
+            },
+            "reader_task": "Türklingel mit Kamera für ein Mehrfamilienhaus auswählen",
+            "reason": "Zeigt, welche Anforderungen durch zusätzliche Wohnungen entstehen: Rufsystem, Bildstationen, Kapazität, Nutzerverwaltung und Beschriftung."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:1b3267b0809d18e821c01be4",
+      "plan_slot": "35b771b7c19f3aeb10c2b96c3be32bb72beacf391b572be236f242467473b31d",
+      "html_sha256": "55ca18aa641a335ecef3fbce6f2f491666482206eb1aa86b666dce2c04833123",
+      "fact_ids": [
+        "5db134562078cf82",
+        "86b5aed4f13ea645",
+        "238fa5e88a931d92"
+      ],
+      "reviewed_source_claim_count": 3,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "Axis documentation supports PoE and the required Companion recorder. The manuscript explicitly distinguishes local network, internet and standalone recording.",
+        "Tapo C200 V1 microSD capacity is attributed to the V1 datasheet, not evidence that the wireless camera operates without WLAN. Other statements are questions for the provider and installation advice."
+      ],
+      "table_content_review": {
+        "article_id": "article:1b3267b0809d18e821c01be4",
+        "article_html_sha256": "55ca18aa641a335ecef3fbce6f2f491666482206eb1aa86b666dce2c04833123",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Merkmal",
+                "Kabelsystem",
+                "Lokalspeicher am Gerät"
+              ],
+              "rows": [
+                [
+                  "Übertragung",
+                  "Netzwerkleitung",
+                  "Modellabhängige Verbindung"
+                ],
+                [
+                  "Versorgung",
+                  "PoE oder Netzteil",
+                  "Vorgesehener Stromanschluss"
+                ],
+                [
+                  "Aufzeichnung",
+                  "Passender Recorder",
+                  "Speicherkarte"
+                ],
+                [
+                  "Bildzugriff",
+                  "Über Aufnahmegerät",
+                  "Geräteabhängiger Zugriff"
+                ],
+                [
+                  "Einrichtung",
+                  "Systemanschluss prüfen",
+                  "Netzanforderungen klären"
+                ]
+              ]
+            },
+            "reader_task": "Innenkameras ohne WLAN und ihre Anschlussmöglichkeiten",
+            "reason": "Trennt Übertragung, Stromversorgung, Speicherort, Bildzugriff und Einrichtung, damit lokaler Speicher nicht mit einem WLAN-freien Betrieb verwechselt wird."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:198b97fc4f31303cfd55cd74",
+      "plan_slot": "3a6d58df361c9753afb7b3d7ea362588e1148c9afde4f89da9ac8b089010a80f",
+      "html_sha256": "e0531cd4f2d2dbad8cdf109af6bf2f8ca28c8a3590821872741e5897c1488c30",
+      "fact_ids": [
+        "4b634abacd334953",
+        "d7f94a4c78e54b11",
+        "e3171e67b613774a",
+        "a66403d6ca97c37f"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "Ring Intercom is described as a retrofit rather than a replacement, and the compatibility caveat for multiple doors is preserved. No camera or universal compatibility is attributed to Ring from these excerpts.",
+        "Gira's actuator is identified only as a control component. The Stiftung Warentest video-doorbell test is not presented as an electric-door-release test."
+      ],
+      "table_content_review": {
+        "article_id": "article:198b97fc4f31303cfd55cd74",
+        "article_html_sha256": "e0531cd4f2d2dbad8cdf109af6bf2f8ca28c8a3590821872741e5897c1488c30",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Prüfmerkmal",
+                "Nachrüstung",
+                "Eigene Steuerung"
+              ],
+              "rows": [
+                [
+                  "Bestand",
+                  "Sprechanlage vorausgesetzt",
+                  "Anlage neu planen"
+                ],
+                [
+                  "Türzuordnung",
+                  "Kompatibilität prüfen",
+                  "Zugänge projektieren"
+                ],
+                [
+                  "Kamera",
+                  "Separate Bildfunktion klären",
+                  "Bildempfang mitplanen"
+                ],
+                [
+                  "Aufwand",
+                  "Ergänzungen zum Bestand",
+                  "Abgestimmte Bauteile"
+                ],
+                [
+                  "Testbezug",
+                  "Konkrete Kombination",
+                  "Gesamte Öffnungsfunktion"
+                ]
+              ]
+            },
+            "reader_task": "Türöffner mit Kamera anhand von Tests vergleichen",
+            "reason": "Stellt Nachrüstung und eigene Steuerung nach Bestandsvoraussetzung, Türzuordnung, Bildfunktion, Aufwand und Prüfbereich gegenüber."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:9f476733c4b98b6fdf99baca",
+      "plan_slot": "3b50b11c7b9b643192a965fae3401dc7efa417c21f2ac5a77a55527e80c22e71",
+      "html_sha256": "777848bd3c1e9a372d333013a4eaf929473abb8573258cef1fe2af89cd27cd99",
+      "fact_ids": [
+        "0b6af6b48e8a28e2",
+        "8f829c83cdb23c50",
+        "7e3dbd7f0794841c",
+        "d80fa0cd6689871e"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "BayLDA guidance supports the conditional household exemption, typical insufficiency of property-protection interests, complaint information and purpose-limited retention.",
+        "The practical response distinguishes observations from confirmed filming, requests clarification and does not claim a definitive legal result. No confrontation or interference with another person's equipment is advised."
+      ],
+      "table_content_review": {
+        "article_id": "article:9f476733c4b98b6fdf99baca",
+        "article_html_sha256": "777848bd3c1e9a372d333013a4eaf929473abb8573258cef1fe2af89cd27cd99",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Situation",
+                "Klärungsbedarf",
+                "Reaktion"
+              ],
+              "rows": [
+                [
+                  "Kamera sichtbar",
+                  "Tatsächlicher Bildbereich",
+                  "Sachlich nachfragen"
+                ],
+                [
+                  "Garten im Bild",
+                  "Erfassung privater Flächen",
+                  "Begrenzung erbitten"
+                ],
+                [
+                  "Aufzeichnung vermutet",
+                  "Speicherung und Zugriff",
+                  "Informationen erfragen"
+                ],
+                [
+                  "Konflikt bleibt",
+                  "Zuständigkeit und Einzelfall",
+                  "Datenschutzaufsicht kontaktieren"
+                ]
+              ]
+            },
+            "reader_task": "Was tun, wenn der Nachbar mit einer Kamera überwacht?",
+            "reason": "Ordnet unterschiedliche tatsächliche Beobachtungen konkreten Klärungsfragen und jeweils sinnvollen Reaktionen zu."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:4af01b9e76d8aca418b43350",
+      "plan_slot": "7bbb54869cdb0e932f4b77dd4af688e63334ba323ab0b477235bed941b6896e1",
+      "html_sha256": "c7120acff9ea3bafcb756e126a66d02f2e1aa3b8e8e83d161f28a5a4b242def8",
+      "fact_ids": [
+        "0af76d3a1c388e3b",
+        "0e7bf6e318c77ca9",
+        "92396768c6a969bc",
+        "0693ebdf91890dec"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "The Stiftung Warentest source is restricted to devices that can use existing bell wires, without implying universal compatibility.",
+        "The Gira bus and controller capacity are model-specific. BayLDA guidance is used only for the caution against capturing public and neighboring areas; electrical installation questions are directed to qualified personnel."
+      ],
+      "table_content_review": {
+        "article_id": "article:4af01b9e76d8aca418b43350",
+        "article_html_sha256": "c7120acff9ea3bafcb756e126a66d02f2e1aa3b8e8e83d161f28a5a4b242def8",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Merkmal",
+                "Klingelleitung",
+                "Geplantes Bussystem"
+              ],
+              "rows": [
+                [
+                  "Bestand",
+                  "Geeignete Drähte nutzen",
+                  "Systemleitung festlegen"
+                ],
+                [
+                  "Versorgung",
+                  "Gerätevorgaben beachten",
+                  "Passendes Steuergerät"
+                ],
+                [
+                  "Bildempfang",
+                  "Geräteabhängige Bedienung",
+                  "Vorgesehene Innenstationen"
+                ],
+                [
+                  "Erweiterung",
+                  "Kompatibilität erfragen",
+                  "Kapazitätsgrenzen prüfen"
+                ],
+                [
+                  "Montage",
+                  "Bestehende Öffnung berücksichtigen",
+                  "Leitungsweg planen"
+                ]
+              ]
+            },
+            "reader_task": "Türklingeln mit Kamera und Kabelanschluss auswählen",
+            "reason": "Unterscheidet bestehende Klingeldrähte von einem geplanten Bussystem nach Versorgung, Bildempfang, Erweiterbarkeit und Montage."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:cc65b1a7bfd7302ad6b3c41b",
+      "plan_slot": "5d18660c083ac2ca8f089db851561cd36761d64d84cf03f121f2614dc92c8b60",
+      "html_sha256": "de2c0ef1dc36856e130347d5f65a54ab1c8d8c254bdf678931f3416391e3ee97",
+      "fact_ids": [
+        "47dc6ce6b1229d8a",
+        "4c422a96889fffbc",
+        "5928306c6476da59",
+        "08665cbe4bc1ebe0"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "Axis integrated IR lighting and the historical C200 V1 manufacturer range and microSD capacity are attributed to specific models, without guarantees for cellar conditions.",
+        "Police guidance supports the priority of mechanical security. Mounting, storage and access suggestions are conditional on the actual private cellar."
+      ],
+      "table_content_review": {
+        "article_id": "article:cc65b1a7bfd7302ad6b3c41b",
+        "article_html_sha256": "de2c0ef1dc36856e130347d5f65a54ab1c8d8c254bdf678931f3416391e3ee97",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Kellerbedingung",
+                "Benötigte Eigenschaft",
+                "Vor dem Kauf"
+              ],
+              "rows": [
+                [
+                  "Dunkler Raum",
+                  "Geeignete Nachtsicht",
+                  "Aufnahmebereich beurteilen"
+                ],
+                [
+                  "Entfernter Anschluss",
+                  "Passende Versorgung",
+                  "Leitungsweg klären"
+                ],
+                [
+                  "Eigener Lagerraum",
+                  "Begrenzter Bildwinkel",
+                  "Regale berücksichtigen"
+                ],
+                [
+                  "Lokale Aufzeichnung",
+                  "Geeigneter Speicher",
+                  "Bildzugriff klären"
+                ],
+                [
+                  "Schwache Tür",
+                  "Mechanische Sicherung",
+                  "Fachkundige Beurteilung"
+                ]
+              ]
+            },
+            "reader_task": "Kameras für die Überwachung des eigenen Kellers",
+            "reason": "Ordnet konkreten Kellerbedingungen die benötigte Eigenschaft und eine passende Prüfung zu, statt eine beliebige Kameraliste zu liefern."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:5df5730a3bf4a6b65e3b7ac1",
+      "plan_slot": "eb90362fb1ff055cbf1202fd879df49c2a4b2f049295e5a34bcaff41a72bd222",
+      "html_sha256": "46d7be962ab8628418a295c38147314a98f8e77a8934f1518b5f96f5270d37b1",
+      "fact_ids": [
+        "3ee249aae2c21e83",
+        "3cabd605382baa3a",
+        "0ad76442def85b88",
+        "7c517b5aa41cfaf3"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "PoE is attributed to the specific Axis example; microSD capacity is attributed to the Tapo V1 datasheet.",
+        "Police advice supports changing default passwords, while BayLDA supports caution about the household exemption. Other equipment-selection statements are conditional decision criteria rather than certified product performance."
+      ],
+      "table_content_review": {
+        "article_id": "article:5df5730a3bf4a6b65e3b7ac1",
+        "article_html_sha256": "46d7be962ab8628418a295c38147314a98f8e77a8934f1518b5f96f5270d37b1",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Funktion",
+                "Technische Möglichkeit",
+                "Auswahlkriterium"
+              ],
+              "rows": [
+                [
+                  "Bildbereich",
+                  "Feste oder bewegliche Kamera",
+                  "Benötigter Ausschnitt"
+                ],
+                [
+                  "Versorgung",
+                  "Netzteil oder PoE",
+                  "Anschluss am Standort"
+                ],
+                [
+                  "Übertragung",
+                  "Netzwerkleitung oder Funk",
+                  "Vorhandene Verbindung"
+                ],
+                [
+                  "Aufzeichnung",
+                  "Speicherkarte oder Recorder",
+                  "Zugriff auf Bilder"
+                ],
+                [
+                  "Zugang",
+                  "Benutzerkonten",
+                  "Nur benötigte Rechte"
+                ]
+              ]
+            },
+            "reader_task": "Überwachungstechnik mit Kameras und ihre technischen Möglichkeiten",
+            "reason": "Trennt Funktionen einer Überwachungslösung und ordnet jeder Funktion eine technische Möglichkeit sowie das persönliche Auswahlkriterium zu."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:f63d392187936d9138cac75e",
+      "plan_slot": "28a914976a4a2f831388d2c8afafca7a528b2cfbeebb717aaf188339852bbc05",
+      "html_sha256": "3febdec45ae41c4d8ca965a73702280c3e5fa3f437cdf0f730b820e438732a18",
+      "fact_ids": [
+        "25a2e20132b8e41a",
+        "c73ed26824d9944e",
+        "c2eb9a2fe093ae0b"
+      ],
+      "reviewed_source_claim_count": 3,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "Axis integrated IR lighting and the approximate nine-metre C200 V1 manufacturer range are explicitly model-specific and not equated with recognition performance.",
+        "The Stiftung Warentest doorbell study is used to illustrate the relevance of night-image test conditions, not to rank unrelated cameras. The remaining selection questions concern the reader's actual site."
+      ],
+      "table_content_review": {
+        "article_id": "article:f63d392187936d9138cac75e",
+        "article_html_sha256": "3febdec45ae41c4d8ca965a73702280c3e5fa3f437cdf0f730b820e438732a18",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Einsatzlage",
+                "Bildanforderung",
+                "Auswahlkriterium"
+              ],
+              "rows": [
+                [
+                  "Dunkler Keller",
+                  "Bild ohne Raumlicht",
+                  "Integrierte Infrarotbeleuchtung"
+                ],
+                [
+                  "Hauseingang",
+                  "Besucher erkennbar",
+                  "Passender Bildausschnitt"
+                ],
+                [
+                  "Längerer Zugangsweg",
+                  "Entfernten Bereich sehen",
+                  "Dokumentierte Nachtsichtreichweite"
+                ],
+                [
+                  "Beleuchteter Bereich",
+                  "Vorhandenes Licht nutzen",
+                  "Bild bei wechselnder Beleuchtung"
+                ],
+                [
+                  "Kameratest",
+                  "Nachvollziehbares Nachtbild",
+                  "Beschriebene Prüfbedingungen"
+                ]
+              ]
+            },
+            "reader_task": "Überwachungskameras mit Nachtsicht auswählen",
+            "reason": "Verknüpft nächtliche Einsatzlagen mit der gewünschten Bildaufgabe und einer dazu passenden Auswahlfrage."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:f587f0cea4f6fc71fd3c518e",
+      "plan_slot": "403753d535fb5a1eb94d55daa764e4da91527dcebd9252c8471e4b8cad29a3e2",
+      "html_sha256": "03d63409b5d294be80e86bf3296f9254fa563d6f9424ef380bb2037f7e4ac2c0",
+      "fact_ids": [
+        "737c5f023ef611b1",
+        "b833b54b11af5421",
+        "c72aa3cf5bd70f42",
+        "7afae7815d5907ab"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "BayLDA supports the conditional household exemption, limits of property-protection interests, purpose-limited retention and the complaint-information requirement.",
+        "The article distinguishes live view, recording, private and shared entryways without presenting a general legal permission; individual legal and technical circumstances remain necessary."
+      ],
+      "table_content_review": {
+        "article_id": "article:f587f0cea4f6fc71fd3c518e",
+        "article_html_sha256": "03d63409b5d294be80e86bf3296f9254fa563d6f9424ef380bb2037f7e4ac2c0",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Situation",
+                "Wesentliche Frage",
+                "Praktische Prüfung"
+              ],
+              "rows": [
+                [
+                  "Eigene Haustür",
+                  "Nur Besucher erfasst?",
+                  "Bildausschnitt begrenzen"
+                ],
+                [
+                  "Gehweg im Bild",
+                  "Rechtliche Grundlage?",
+                  "Aufnahmebereich verändern"
+                ],
+                [
+                  "Gemeinsamer Eingang",
+                  "Wer ist verantwortlich?",
+                  "Nutzung gemeinsam klären"
+                ],
+                [
+                  "Gespeicherte Bilder",
+                  "Wie lange erforderlich?",
+                  "Löschung festlegen"
+                ],
+                [
+                  "Datenschutzpflichten",
+                  "Welche Informationen nötig?",
+                  "Zuständige Stelle befragen"
+                ]
+              ]
+            },
+            "reader_task": "Ist eine Türsprechanlage mit Kamera erlaubt?",
+            "reason": "Verknüpft unterschiedliche Bild- und Betriebssituationen mit der jeweils offenen rechtlichen Frage und einer praktischen Klärungsmöglichkeit."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:3808ba0a248f5829f749baa3",
+      "plan_slot": "e71da53ba7c4d8d1f54003c503e9691ef5336ef1596b02a7ec2b031aa4522016",
+      "html_sha256": "d8d86fc64a565d450c42911026c8d65aaad887947b3cfd182b58038b100435b3",
+      "fact_ids": [
+        "b8f3ce4e579aa087",
+        "c06a152dd6871ec9",
+        "7e757e4492ab9044",
+        "161ffd82fca77f45"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "The specific Gira video controller is identified as a two-wire-bus example with the stated station capacity; no claim of compatibility across systems is made.",
+        "Police advice supports necessary user rights; BayLDA supports the limitation of the view of neighboring or public areas. Separate call targets and station counts are planning requirements."
+      ],
+      "table_content_review": {
+        "article_id": "article:3808ba0a248f5829f749baa3",
+        "article_html_sha256": "d8d86fc64a565d450c42911026c8d65aaad887947b3cfd182b58038b100435b3",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Merkmal",
+                "Je Haushalt",
+                "Gemeinsame Anlage"
+              ],
+              "rows": [
+                [
+                  "Rufziel",
+                  "Eigene Klingelzuordnung",
+                  "Eindeutige Außenstation"
+                ],
+                [
+                  "Bildempfang",
+                  "Passende Innenstation",
+                  "Unterstützte Gesamtkapazität"
+                ],
+                [
+                  "Verkabelung",
+                  "Leitungsweg zur Wohnung",
+                  "Geeignetes Steuergerät"
+                ],
+                [
+                  "Bedienung",
+                  "Individuelle Wünsche",
+                  "Gemeinsame Zutrittsfunktion"
+                ],
+                [
+                  "Nutzerrechte",
+                  "Wohnungsbezogene Freigaben",
+                  "Zuständigkeit für Einstellungen"
+                ]
+              ]
+            },
+            "reader_task": "Türsprechanlagen mit Kamera für zwei Familien auswählen",
+            "reason": "Trennt die Anforderungen jeder Familie von den gemeinsamen Systemkomponenten und Zuständigkeiten."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:2358e6b43ac72c384d1737a2",
+      "plan_slot": "f51d1e076cdc28ae7685504ecb75eefa9d1ef92a57e1804ce617589fe60b5f19",
+      "html_sha256": "35c6e87db79a5f49cd12fafe1828efcc1fbee43fa053b8e6dca2eeeb30aa8976",
+      "fact_ids": [
+        "ca287126da2c8fb9",
+        "a5c61c4b4f394f19",
+        "fd77b3a253ceabcd",
+        "284671aab02e00c8"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "The V1 Tapo data sheet supports the specific microSD capacity and pan/tilt range. eufy manufacturer documentation supports the expandable HomeBase storage and the compatibility-plan reference.",
+        "The compared concepts are a local single-camera setup and a centralized compatible system, not an asserted head-to-head image-quality or whole-brand winner. Other points are conditional selection criteria."
+      ],
+      "table_content_review": {
+        "article_id": "article:2358e6b43ac72c384d1737a2",
+        "article_html_sha256": "35c6e87db79a5f49cd12fafe1828efcc1fbee43fa053b8e6dca2eeeb30aa8976",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Kriterium",
+                "Lokale Einzelkamera",
+                "Zentrale Basisstation"
+              ],
+              "rows": [
+                [
+                  "Geräteart",
+                  "Innenkamera",
+                  "Basisstation"
+                ],
+                [
+                  "Speicherort",
+                  "Speicherkarte am Gerät",
+                  "Zentraler Festplattenspeicher"
+                ],
+                [
+                  "Erweiterbarkeit",
+                  "Geräteversion maßgeblich",
+                  "Kompatibilitätsplan maßgeblich"
+                ],
+                [
+                  "Bildfunktion",
+                  "Schwenken und Neigen",
+                  "Angeschlossene Kamera maßgeblich"
+                ],
+                [
+                  "Auswahlziel",
+                  "Einzelnen Raum beobachten",
+                  "Zentrales System planen"
+                ]
+              ]
+            },
+            "reader_task": "Kameras von Tapo oder Eufy im Vergleich",
+            "reason": "Stellt zwei unterschiedliche Speicher- und Systemkonzepte anhand derselben Kriterien gegenüber; keine Gleichsetzung von Basisstation und Kamera."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:fcd6e4f9fe9a1331cfcb9cb5",
+      "plan_slot": "e6e7e4230bbae68a0e301b44bc2b0c43568104eab2e3f6206a89da8411513f35",
+      "html_sha256": "f8950cb011ff67f28534cc4c03d88c3f0864d5298fc88b0618a86c1e12a4a567",
+      "fact_ids": [
+        "ff18052793f053eb",
+        "8a1e8e516f77bb2e",
+        "de6cf5f04fa13e14",
+        "997bd6e3637d135a",
+        "89862aa931bf9fe0",
+        "dc91904208225f44"
+      ],
+      "reviewed_source_claim_count": 6,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "The 2017 Stiftung Warentest investigation is identified as historical: four DIY sets, two rated inadequate and camera among the described components; no current model ranking is inferred.",
+        "Police guidance supports mechanical security as the foundation, the limitation that alarms do not prevent burglary alone, and professional planning, installation and maintenance. Comparison concerns approaches, not invented scores."
+      ],
+      "table_content_review": {
+        "article_id": "article:fcd6e4f9fe9a1331cfcb9cb5",
+        "article_html_sha256": "f8950cb011ff67f28534cc4c03d88c3f0864d5298fc88b0618a86c1e12a4a567",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Kriterium",
+                "Selbsteinbau",
+                "Fachgerecht geplant"
+              ],
+              "rows": [
+                [
+                  "Planung",
+                  "Eigene Anforderungen bestimmen",
+                  "Gebäudesituation fachlich beurteilen"
+                ],
+                [
+                  "Installation",
+                  "Herstellervorgaben selbst umsetzen",
+                  "Fachgerechter Einbau"
+                ],
+                [
+                  "Alarmfunktion",
+                  "Komponenten und Meldung prüfen",
+                  "Vorgesehene Funktion abstimmen"
+                ],
+                [
+                  "Kamerabild",
+                  "Bildaufgabe gesondert klären",
+                  "In Schutzkonzept einbinden"
+                ],
+                [
+                  "Instandhaltung",
+                  "Zuständigkeit selbst organisieren",
+                  "Wartungsumfang vereinbaren"
+                ]
+              ]
+            },
+            "reader_task": "Alarmanlagen mit Kamera anhand von Tests vergleichen",
+            "reason": "Stellt Selbstinstallation und fachgerechte Planung nach Planung, Einbau, Meldefunktion, Bildaufgabe und Instandhaltung gegenüber."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:44690b6e20174374508f496c",
+      "plan_slot": "9136da3d51e70e13e73d9df1eeaea5aee420c3d99d10f46a454e2dbebbefcdc6",
+      "html_sha256": "8fbd81602884a5711929cf659230bcd3c6db6eb2640ce96525dfd181074ed214",
+      "fact_ids": [
+        "061caca244fe436a",
+        "cf57de248ee23e2b",
+        "a374e72426f0d5bc",
+        "5e651c03a713d3c2"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "Ring documentation is restricted to retrofit context and the need to check support for all attached doors. No camera or wireless universal compatibility is asserted from that source.",
+        "The Gira actuator's side-door control and door-opener operating mode are attributed only to that part. The other content specifies conditional planning and professional installation advice."
+      ],
+      "table_content_review": {
+        "article_id": "article:44690b6e20174374508f496c",
+        "article_html_sha256": "8fbd81602884a5711929cf659230bcd3c6db6eb2640ce96525dfd181074ed214",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Merkmal",
+                "Nachrüstung",
+                "Neu geplante Lösung"
+              ],
+              "rows": [
+                [
+                  "Ausgangslage",
+                  "Vorhandene Sprechanlage",
+                  "Zutritt neu planen"
+                ],
+                [
+                  "Funkbedienung",
+                  "Geeignete Erweiterung",
+                  "Vorgesehenes Bedienelement"
+                ],
+                [
+                  "Türöffner",
+                  "Kompatibilität prüfen",
+                  "Passende Steuerung wählen"
+                ],
+                [
+                  "Kamerabild",
+                  "Bildfunktion zusätzlich klären",
+                  "Bildempfang mitplanen"
+                ],
+                [
+                  "Mehrere Türen",
+                  "Unterstützte Zugänge ermitteln",
+                  "Türzuordnung projektieren"
+                ]
+              ]
+            },
+            "reader_task": "Funk Türöffner mit Kamera für den Zutritt auswählen",
+            "reason": "Stellt die Voraussetzungen einer Nachrüstung den Planungsentscheidungen einer neuen Lösung gegenüber, insbesondere Türzuordnung und Bildempfang."
+          }
+        ]
+      }
+    }
+  ],
+  "publish_allowed": false,
+  "wordpress_import_created": false
+}
