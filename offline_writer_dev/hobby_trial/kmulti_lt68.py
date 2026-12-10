@@ -153,6 +153,21 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
 # Exact spelling of names in verified original Hab source references.
 # Keep the normal spelling rule active for all unrelated words and sources.
 HAB_SOURCE_PRODUCT_SPELLINGS = {
+    # Original LT68 run 48595486937, 19-article Hab source receipt 90475236.
+    # Exact first-party spelling and regular technical compounds from verified source URLs.
+    'https://reolink.com/blog/security-cameras-through-behind-window-glass/': frozenset({'Reolink'}),
+    'https://reolink.com/de/product/e1-outdoor-hub-mini-kit/': frozenset({'Reolink'}),
+    'https://www.doorbird.com/de/shop/?category=68&ean=4071355000270': frozenset({'DoorBird', 'DoorBird-Beispiel', 'DoorBird-Station', 'PoE'}),
+    'https://www.doorbird.com/de/shop/?ean=4260423860902': frozenset({'DoorBird', 'DoorBird-Innenstation', 'PoE'}),
+    'https://anran-cctv.com/pages/support': frozenset({'ANRAN', 'ANRAN-App', 'ANRAN-Kamera', 'ARCCTV', 'ARCCTV-App'}),
+    'https://de.eufy.com/blogs/robovac/robot-vacuum-with-camera': frozenset({'Eufy'}),
+    'https://www.axis.com/de-de/products/axis-m31-series': frozenset({'Axis', 'Turret', 'Turret-Kamera', 'Turret-Kameras', 'Turret-Varianten', 'M31-Turretserie', 'Dome', 'Dome-Kamera', 'Dome-Kameras', 'ausrichtbarer', 'Ausrichtbarer', 'ausrichtbaren'}),
+    'https://www.axis.com/de-de/products/axis-tq3801-hydrophilic-dome': frozenset({'Axis', 'Dome', 'Dome-Kamera', 'Dome-Kameras'}),
+    'https://support.reolink.com/articles/360007170094-Can-Reolink-WiFi-Cameras-Work-Without-WiFi-or-Internet-Connection/': frozenset({'Reolink', 'Reolink-Übersicht'}),
+    'https://www.inotherm-tuer.de/inosmart/': frozenset({'Inotherm', 'Inosmart', 'Inosmart-System'}),
+    'https://www.inotherm-tuer.de/zubehoer/sonstiges/': frozenset({'Inotherm'}),
+    'https://www.doorbird.com/de/faq-single?faq=10': frozenset({'DoorBird'}),
+    'https://burg.biz/products/door-eguard-video-bell-dg8500': frozenset({'Tuya', 'Tuya-Smart-App', 'Tuya-Smart'}),
     # Exact official names in current source receipts; actual LT68 findings, run 47871426712.
     'https://shop-m-e.de/Produkte/Tuersprechanlagen/VISTUS-Video/': frozenset({'Electronics', 'VISTUS', 'VISTUS-Reihe', 'VISTUS-', 'VISTADOOR', 'VISTADOOR-Komponenten', 'VISTUS-ALU-Komplettset', 'VISTUS-ALU-Set'}),
     'https://git-sicherheit.de/de/produkte/ajax-systems-nvr-network-video-recorder-gsa25-finalist-0': frozenset({'GIT'}),
