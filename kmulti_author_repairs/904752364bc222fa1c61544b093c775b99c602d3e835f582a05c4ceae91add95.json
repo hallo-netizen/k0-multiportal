@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "904752364bc222fa1c61544b093c775b99c602d3e835f582a05c4ceae91add95",
   "original_article_ids": [
     "article:a4082546d5076bd13e2e3d46",
@@ -23,8 +24,26 @@
     "article:37fede723a89940f402a22a8",
     "article:c85fd82d1d03ee5131206d1c"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:ab2d420d48e917a7bd7bcf88\",\"findings\":[{\"evidence\":{\"max\":900,\"min\":750,\"total\":929},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"d0965c042f67ec3ffa7e4c42682977a310b0c1e49fbc65b89ec4b467c1fced57\",\"rule_ids\":[\"words.hard_total_range\"]},{\"article_id\":\"article:15985530da0654be50a40768\",\"findings\":[{\"evidence\":{\"max\":900,\"min\":750,\"total\":907},\"rule_id\":\"words.hard_total_range\"}],\"plan_slot\":\"81ddd12fffa30c7d9cfc6a0afe76d1b2faeaf258efccf228b42e420f357d738f\",\"rule_ids\":[\"words.hard_total_range\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tet und geschützt wird. Axis bietet in seiner M31-Turretserie beispielsweise Varianten mit zwei und vier Megapi"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "gig\n\nZwei oder vier Megapixel\n\nDie Kuppel und der ausrichtbare Kamerakopf stellen unterschiedliche Anforderungen"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " ist das konkrete Modell entscheidend. In der M31-Turretserie bietet Axis unterschiedliche Auflösungen an. Prüf"
+    }
+  ],
   "publish_allowed": false
 }
