@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "71b1a20b7255b7968ef19f70e5ee80c784eb9d3c4fee19a498de0b5d3fc7c92b",
   "original_article_ids": [
     "article:1269dc77da5029d2e6dc31c9",
@@ -9,8 +10,128 @@
     "article:6b34e95c14efe455d42f3016",
     "article:5466b5ee8f09047e0fbf2c5c"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:5466b5ee8f09047e0fbf2c5c\",\"findings\":[{\"evidence\":{\"duplicate_sentence_count\":1},\"rule_id\":\"surface.repetition_forbidden\"}],\"plan_slot\":\"58daa3bb8f3bd139762980e2e04920b8afeecf497a23c0613f1f888e07aeb273\",\"rule_ids\":[\"surface.repetition_forbidden\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:32114b15a4a390c1e7d3b7a0",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "eiten Nachweis selbst kontrollieren kannst. Wähle außerdem ein Passwort, das du nicht bereits für andere Die"
+    },
+    {
+      "article_id": "article:6b34e95c14efe455d42f3016",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "dern die dokumentierte Zusammenarbeit der Geräte. Axis beschreibt für die P1377 Ereignisregeln aus Bedin"
+    },
+    {
+      "article_id": "article:6b34e95c14efe455d42f3016",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Teil der Anlage sie bereitstellen soll.\n\nBei der Axis P1377 werden Ereignisregeln aus Bedingungen und A"
+    },
+    {
+      "article_id": "article:6b34e95c14efe455d42f3016",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "wünschten Funktionen miteinander vereinbar sind.\n\nAxis beschreibt in seiner Dokumentation ein Beispiel, "
+    },
+    {
+      "article_id": "article:6b34e95c14efe455d42f3016",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "radokumentation\n\nDokumentation aller Beteiligten\n\nAxis beschreibt sowohl die bewegungsbezogene Aufzeichn"
+    },
+    {
+      "article_id": "article:6b34e95c14efe455d42f3016",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nung auf tatsächlich benötigte Bereiche.\n\nFür die Axis P1377 beschreibt der Hersteller die Möglichkeit, "
+    },
+    {
+      "article_id": "article:6b34e95c14efe455d42f3016",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Bildaufzeichnung.\n\nIm beschriebenen Beispiel von Axis wird das Signal vom Relais über das Netzwerk an e"
+    },
+    {
+      "article_id": "article:6b34e95c14efe455d42f3016",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " ihrer Geräte beschreiben. Die Ereignisregeln der Axis P1377 und das dokumentierte Beispiel mit einem ex"
+    },
+    {
+      "article_id": "article:6b34e95c14efe455d42f3016",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "it den Ereignissen, zu denen du Bilder benötigst. Axis beschreibt dafür bei der P1377 Regeln aus Bedingu"
+    },
+    {
+      "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "lässig ihre Hinweise zu beurteilen sind. Eine von USENIX veröffentlichte Untersuchung betrachtet unter and"
+    },
+    {
+      "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "upt liefern soll. Die in der Veröffentlichung von USENIX beschriebenen Verfahren zur optischen Linsenerken"
+    },
+    {
+      "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " über eine bestimmte Person ableiten.\n\nIn der von USENIX veröffentlichten Untersuchung reagierte der getes"
+    },
+    {
+      "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Funksignal\n\nGerätevergleich\n\nOptisches Verfahren\n\nFunkbezogenes Verfahren\n\nAuffälligkeit\n\nAbklärungsbedürftiger H"
+    },
+    {
+      "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erfahren\n\nFunkbezogenes Verfahren\n\nAuffälligkeit\n\nAbklärungsbedürftiger Hinweis\n\nAbklärungsbedürftiges Signal\n\nUnauffälli"
+    },
+    {
+      "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en\n\nAuffälligkeit\n\nAbklärungsbedürftiger Hinweis\n\nAbklärungsbedürftiges Signal\n\nUnauffälliges Ergebnis\n\nKeine verlässlich"
+    },
+    {
+      "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "stehenden konkreten Verdacht sicher auszuräumen.\n\nFCDO Services beschreibt als grundlegende Voraussetzun"
+    },
+    {
+      "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tsächlichen Leistung verwechselt werden.\n\nDie von USENIX veröffentlichte Untersuchung weist auf die begren"
+    },
+    {
+      "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "l ist\n\nWenn du zwischen einem optischen und einem funkbezogenen Verfahren entscheidest, solltest du die unterschi"
+    },
+    {
+      "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "se nicht als gleichwertige Beweise behandeln. Die USENIX-Veröffentlichung beschreibt beide Verfahren und weist auf die Empf"
+    },
+    {
+      "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "sen unterschiedliche Arten von Hinweisen. Die von USENIX veröffentlichte Untersuchung unterscheidet beide "
+    }
+  ],
   "publish_allowed": false
 }
