@@ -3646,7 +3646,8 @@
     {
       "publisher": "Reolink",
       "hosts": [
-        "reolink.com"
+        "reolink.com",
+        "support.reolink.com"
       ],
       "source_type": "MANUFACTURER",
       "scopes": [
@@ -5100,6 +5101,126 @@
         "traceability": {
           "evidence_url": "https://de.eufy.com/products/t80303d1",
           "finding": "Die Produktseite unterscheidet technische Details und FAQ der Basisstation und verweist zur Prüfung der Kompatibilität auf den Hersteller-Support."
+        }
+      }
+    },
+    {
+      "publisher": "Bird Home Automation GmbH / DoorBird",
+      "hosts": [
+        "www.doorbird.com",
+        "doorbird.com"
+      ],
+      "source_type": "MANUFACTURER",
+      "scopes": [
+        "OWN_PRODUCT",
+        "OWN_DOCUMENTATION",
+        "OWN_PRODUCT_SPECIFICATION"
+      ],
+      "decision": "ADMITTED",
+      "reviewed_on": "2026-12-10",
+      "reviewed_by": "Existing shared research owner (ChatGPT); no independent human review claimed",
+      "criteria": {
+        "origin": {
+          "evidence_url": "https://www.doorbird.com/de/imprint",
+          "finding": "Impressum identifiziert Bird Home Automation als Anbieter der DoorBird-Systeme."
+        },
+        "competence": {
+          "evidence_url": "https://www.doorbird.com/de/about-us",
+          "finding": "Eigene Unternehmensseite beschreibt Entwicklung und Herstellung von IP-Türstationen."
+        },
+        "traceability": {
+          "evidence_url": "https://www.doorbird.com/de/shop/?ean=4260423860902",
+          "finding": "Eigener Shop dokumentiert die Ausstattung einer konkreten Innenstation."
+        }
+      }
+    },
+    {
+      "publisher": "ANRAN",
+      "hosts": [
+        "anran-cctv.com",
+        "www.anran-cctv.com"
+      ],
+      "source_type": "MANUFACTURER",
+      "scopes": [
+        "OWN_PRODUCT",
+        "OWN_DOCUMENTATION",
+        "OWN_PRODUCT_SPECIFICATION"
+      ],
+      "decision": "ADMITTED",
+      "reviewed_on": "2026-12-10",
+      "reviewed_by": "Existing shared research owner (ChatGPT); no independent human review claimed",
+      "criteria": {
+        "origin": {
+          "evidence_url": "https://anran-cctv.com/pages/about-us",
+          "finding": "Eigene Unternehmensseite stellt ANRAN als Anbieter von Überwachungskameras vor."
+        },
+        "competence": {
+          "evidence_url": "https://anran-cctv.com/pages/support",
+          "finding": "Hersteller-Support unterscheidet die Apps seiner eigenen Kameramodelle."
+        },
+        "traceability": {
+          "evidence_url": "https://anran-cctv.com/pages/the-sd-card-of-the-camera-was-able-to-record-normally-before-but-suddenly-it-stops-recording-what-should-i-do",
+          "finding": "Konkrete technische Hilfeseite erklärt Ausschalten vor Einsetzen der Speicherkarte."
+        }
+      }
+    },
+    {
+      "publisher": "INOTHERM",
+      "hosts": [
+        "www.inotherm-tuer.de",
+        "inotherm-tuer.de"
+      ],
+      "source_type": "MANUFACTURER",
+      "scopes": [
+        "OWN_PRODUCT",
+        "OWN_DOCUMENTATION",
+        "OWN_PRODUCT_SPECIFICATION"
+      ],
+      "decision": "ADMITTED",
+      "reviewed_on": "2026-12-10",
+      "reviewed_by": "Existing shared research owner (ChatGPT); no independent human review claimed",
+      "criteria": {
+        "origin": {
+          "evidence_url": "https://www.inotherm-tuer.de/impressum/",
+          "finding": "Impressum des Herstellers identifiziert den Anbieter der Haustüren."
+        },
+        "competence": {
+          "evidence_url": "https://www.inotherm-tuer.de/inosmart/",
+          "finding": "Hersteller erläutert eigene Inosmart-Zutrittslösung und ihre Bestandteile."
+        },
+        "traceability": {
+          "evidence_url": "https://www.inotherm-tuer.de/zubehoer/sonstiges/",
+          "finding": "Eigene Zubehörseite beschreibt die Ausstattung des digitalen Türspions."
+        }
+      }
+    },
+    {
+      "publisher": "Bundesnetzagentur",
+      "hosts": [
+        "bundesnetzagentur.de",
+        "www.bundesnetzagentur.de"
+      ],
+      "source_type": "AUTHORITY",
+      "scopes": [
+        "LAW",
+        "OFFICIAL_RECOMMENDATION",
+        "GENERAL_SAFETY"
+      ],
+      "decision": "ADMITTED",
+      "reviewed_on": "2026-12-10",
+      "reviewed_by": "Existing shared research owner (ChatGPT); no independent human review claimed",
+      "criteria": {
+        "origin": {
+          "evidence_url": "https://bundesnetzagentur.de/1038012",
+          "finding": "Offizielle Pressemitteilung der Bundesnetzagentur zur Marktüberwachung."
+        },
+        "competence": {
+          "evidence_url": "https://bundesnetzagentur.de/1038012",
+          "finding": "Behörde erläutert verbotene Spionagegeräte und ihre gesetzlichen Zuständigkeiten."
+        },
+        "traceability": {
+          "evidence_url": "https://bundesnetzagentur.de/1038012",
+          "finding": "Originalmitteilung enthält konkrete Hinweise zu Klingelkameras und Saugrobotern."
         }
       }
     }
