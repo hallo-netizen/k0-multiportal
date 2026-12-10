@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "904752364bc222fa1c61544b093c775b99c602d3e835f582a05c4ceae91add95",
   "original_article_ids": [
     "article:a4082546d5076bd13e2e3d46",
@@ -23,8 +24,902 @@
     "article:37fede723a89940f402a22a8",
     "article:c85fd82d1d03ee5131206d1c"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:a4082546d5076bd13e2e3d46\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"stromversorgung im alltag\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"bc9650b86d1bc1a8aec183ad16736fff2bba3eea4037dfb12f46d414dc006375\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]},{\"article_id\":\"article:cc26fcf8f8cf1f7537731285\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"so triffst du die gerätewahl\"]},\"rule_id\":\"heading.natural_concrete_section_language\"},{\"evidence\":{\"counts\":[144,118,138,129,98]},\"rule_id\":\"words.section_range\"}],\"plan_slot\":\"7e00cd9cb9b7304e561367a465dab18ae10c53ecd2932c11a8b70abd69f4d028\",\"rule_ids\":[\"heading.natural_concrete_section_language\",\"words.section_range\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:a4082546d5076bd13e2e3d46",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Besucher vor dem Öffnen der Tür zu erkennen. Beim Door eGuard DG 8100 nennt der Hersteller einen Bereich"
+    },
+    {
+      "article_id": "article:a4082546d5076bd13e2e3d46",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "her vor dem Öffnen der Tür zu erkennen. Beim Door eGuard DG 8100 nennt der Hersteller einen Bereich für di"
+    },
+    {
+      "article_id": "article:a4082546d5076bd13e2e3d46",
+      "rule": "EINHEITEN_METRISCH",
+      "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+      "excerpt": " besitzt einen Bildschirm mit einer Diagonale von 3,2 Zoll. Die Diagonale allein entscheidet nicht, wie leic"
+    },
+    {
+      "article_id": "article:a4082546d5076bd13e2e3d46",
+      "rule": "EINHEITEN_METRISCH",
+      "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+      "excerpt": "ärke\n\n38 bis 110 mm\n\nTürblatt messen\n\nBildschirm\n\n3,2 Zoll\n\nAblesbarkeit testen\n\nStromversorgung\n\nBatterien\n"
+    },
+    {
+      "article_id": "article:a4082546d5076bd13e2e3d46",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "mmen mit den anderen Abmessungen. Die Bezeichnung Door eGuard allein reicht nicht aus, um alle Eigenscha"
+    },
+    {
+      "article_id": "article:a4082546d5076bd13e2e3d46",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "mit den anderen Abmessungen. Die Bezeichnung Door eGuard allein reicht nicht aus, um alle Eigenschaften ve"
+    },
+    {
+      "article_id": "article:86b1ad496ca114332c5643eb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ten und Aufzeichnungen selbst verwalten möchtest. Reolink beschreibt allerdings eine mögliche Reflexion der"
+    },
+    {
+      "article_id": "article:86b1ad496ca114332c5643eb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Außenbefestigung eine naheliegende Lösung sein.\n\nReolink weist darauf hin, dass Infrarotlicht an der Fenst"
+    },
+    {
+      "article_id": "article:86b1ad496ca114332c5643eb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "iner App oder einer Netzwerkverbindung abhängen.\n\nReolink bewirbt das E1 Outdoor Hub Mini Kit ohne verpflic"
+    },
+    {
+      "article_id": "article:86b1ad496ca114332c5643eb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "d Zugriff\n\nBeim genannten Hub Mini Kit beschreibt Reolink die lokale Speicherung von Aufzeichnungen verbund"
+    },
+    {
+      "article_id": "article:86b1ad496ca114332c5643eb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " aus dem eigenen Zimmer im Bild spiegeln. Die von Reolink beschriebene Reflexion von Infrarotlicht ist ein "
+    },
+    {
+      "article_id": "article:86b1ad496ca114332c5643eb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rt. Hinter Glas kann die Infrarotbeleuchtung laut Reolink reflektieren. Beurteile die Ansicht daher auch be"
+    },
+    {
+      "article_id": "article:86b1ad496ca114332c5643eb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n enthalten sind. Das E1 Outdoor Hub Mini Kit von Reolink wird ohne laufende Gebühren angeboten und nutzt e"
+    },
+    {
+      "article_id": "article:cc26fcf8f8cf1f7537731285",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "genauer Blick auf die Aufgabe der Funkverbindung. DoorBird beschreibt Bluetooth bei einer Türstation beispie"
+    },
+    {
+      "article_id": "article:cc26fcf8f8cf1f7537731285",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ndung für die Einrichtung?\n\nBei dem beschriebenen DoorBird-Beispiel steht Bluetooth in Verbindung mit einer Fernbedie"
+    },
+    {
+      "article_id": "article:cc26fcf8f8cf1f7537731285",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "er Zutrittsrechte\n\nNetzwerkverbindung am Eingang\n\nDoorBird nennt bei der beschriebenen Station sowohl WLAN a"
+    },
+    {
+      "article_id": "article:cc26fcf8f8cf1f7537731285",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "gerät\n\nRufziel im Haushalt\n\nBei der beschriebenen DoorBird-Station ist Bluetooth für die Zutrittskontrolle vorgesehe"
+    },
+    {
+      "article_id": "article:cc26fcf8f8cf1f7537731285",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "fen.\n\nInnenstation und Smartphone\n\nDie zugehörige DoorBird-Innenstation lässt sich nach Angaben des Herstellers über die "
+    },
+    {
+      "article_id": "article:cc26fcf8f8cf1f7537731285",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "gen Berechtigungen der Hersteller dafür vorsieht. DoorBird nennt eine Bluetooth-Fernbedienung als Beispiel f"
+    },
+    {
+      "article_id": "article:cc26fcf8f8cf1f7537731285",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Angebotsanfrage schriftlich fest.\n\nBeim genannten DoorBird-Beispiel sind Bluetooth für die Zutrittskontrolle und die "
+    },
+    {
+      "article_id": "article:cc26fcf8f8cf1f7537731285",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en Funktionen ausgewählt werden. Im beschriebenen DoorBird-Beispiel dient Bluetooth der Zutrittskontrolle mit einer F"
+    },
+    {
+      "article_id": "article:87346af451a1c399354146a7",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "auchbarer Bildbereich\n\nGeeigneter Stromanschluss\n\nWettergerechte Befestigung\n\nStrom und sichere Befestigung\n\nBei e"
+    },
+    {
+      "article_id": "article:e210afb6a3c3613f8764f386",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "- oder Vierdrahtverkabelungen zu nutzen. Gira und DoorBird bieten ebenfalls Komponenten für die Türkommunika"
+    },
+    {
+      "article_id": "article:e210afb6a3c3613f8764f386",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "and derselben Kriterien\n\nKriterium\n\nSiedle\n\nGira\n\nDoorBird\n\nBelegtes Beispiel\n\nVideoanlage\n\nEdelstahlstation"
+    },
+    {
+      "article_id": "article:e210afb6a3c3613f8764f386",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Tür, Verkabelung und gewünschte Innenbedienung.\n\nDoorBird und die Innenanzeige\n\nDoorBird führt als Beispiel"
+    },
+    {
+      "article_id": "article:e210afb6a3c3613f8764f386",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e Innenbedienung.\n\nDoorBird und die Innenanzeige\n\nDoorBird führt als Beispiel eine Innenstation mit einem To"
+    },
+    {
+      "article_id": "article:e210afb6a3c3613f8764f386",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "sweise eine Video-Türstation aus Edelstahl an und DoorBird nennt ein Touchdisplay als Ausstattung seiner Inn"
+    },
+    {
+      "article_id": "article:e210afb6a3c3613f8764f386",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "pielsweise eine Video-Wohnungsstation an, während DoorBird eine Innenstation mit einem Touchdisplay beschrei"
+    },
+    {
+      "article_id": "article:e210afb6a3c3613f8764f386",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ion aus Edelstahl und eine Video-Wohnungsstation, DoorBird eine Innenstation mit Touchdisplay.\n\nDiese Merkma"
+    },
+    {
+      "article_id": "article:e210afb6a3c3613f8764f386",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ung und vollständige Kosten für deinen Eingang am nachvollziehbarsten belegt sind. Vergleiche die Angebote mit derselbe"
+    },
+    {
+      "article_id": "article:dd1c68a132a328868c5efab6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " bei jedem Klingeln dein Smartphone suchen musst. DoorBird bietet beispielsweise eine Innenstation mit einem"
+    },
+    {
+      "article_id": "article:dd1c68a132a328868c5efab6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " oder weniger beweglicher Personen.\n\nDie genannte DoorBird-Innenstation verfügt über ein Touchdisplay von vier Zoll. Die "
+    },
+    {
+      "article_id": "article:dd1c68a132a328868c5efab6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "-Funktionen\n\nVerbindung zwischen außen und innen\n\nDoorBird nennt bei der beschriebenen Innenstation WLAN und"
+    },
+    {
+      "article_id": "article:dd1c68a132a328868c5efab6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Innenstationen\n\nDie beschriebenen Funktionen der DoorBird-Innenstation helfen dir, Anzeige, Verbindung und Gespräch getr"
+    },
+    {
+      "article_id": "article:dd1c68a132a328868c5efab6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eichen.\n\nGespräch mit Besuchern\n\nDie beschriebene DoorBird-Innenstation unterstützt laut Hersteller Gegensprechen in HD-A"
+    },
+    {
+      "article_id": "article:dd1c68a132a328868c5efab6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erreichbar sind.\n\nApp und mehrere Innenstationen\n\nDoorBird beschreibt bei seiner Innenstation auch die Mögli"
+    },
+    {
+      "article_id": "article:dd1c68a132a328868c5efab6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ige und Bedienung ermöglichen soll.\n\nDie genannte DoorBird-Innenstation besitzt ein Touchdisplay und unterstützt laut Her"
+    },
+    {
+      "article_id": "article:dd1c68a132a328868c5efab6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "r gewünschten Bedienung im Haus. Die beschriebene DoorBird-Innenstation bietet ein Touchdisplay von vier Zoll, WLAN und L"
+    },
+    {
+      "article_id": "article:6140dd8bd4e0bee1dbd68368",
+      "rule": "COMPOUND_INFINITIV_RULE",
+      "message": "Wenn der erweiterte Infinitiv von dem Verb 'weiternutzen' abgeleitet ist, sollte er zusammengeschrieben werden.",
+      "excerpt": "age kann es sinnvoll sein, vorhandene Komponenten weiter zu nutzen, sofern sie für das geplante Vorhaben geeignet si"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Wenn du deine eigene Kamera von Anran ausschalten möchtest, kläre zuerst das genaue Mod"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "as genaue Modell und die Art der Stromversorgung. Anran unterscheidet im Support unter anderem Geräte für"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rscheidet im Support unter anderem Geräte für die ANRAN-App und für die ARCCTV-App. Deshalb gibt es keine ver"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nter anderem Geräte für die ANRAN-App und für die ARCCTV-App. Deshalb gibt es keine verlässliche allgemeine Sc"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tändig außer Betrieb nehmen möchtest.\n\nModell der Anran Kamera bestimmen\n\nNotiere die Modellbezeichnung d"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ie mit der Anleitung und dem zuständigen Support. Anran führt Geräte für unterschiedliche Apps, darunter "
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " führt Geräte für unterschiedliche Apps, darunter ANRAN und ARCCTV, getrennt auf.\n\nEntscheide vor der Bed"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "äte für unterschiedliche Apps, darunter ANRAN und ARCCTV, getrennt auf.\n\nEntscheide vor der Bedienung, wel"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "st, lies die zugehörige Beschreibung aufmerksam.\n\nAnran weist in einem Supporthinweis zum Einsetzen einer"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "alten verwechseln\n\nEine Offline-Anzeige kann laut Anran auch mit der Entfernung zum Router zusammenhängen"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": ".\n\nBei bestimmten Arbeiten am eigenen Gerät nennt Anran das Ausschalten als Voraussetzung, etwa vor dem E"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erer Beweis für einen bestimmten Betriebszustand. Anran nennt eine zu große Entfernung zum WLAN-Router al"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Aufnahme oder den gesamten Betrieb beendet hast.\n\nAnran beschreibt die Entfernung zum Router als mögliche"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "age wieder verfügbar ist.\n\nFazit\n\nUm deine eigene Anran Kamera auszuschalten, solltest du zuerst das Mode"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "teller unterscheidet unter anderem Geräte für die ANRAN-App und die ARCCTV-App. Nutze nur die passende Anleit"
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "et unter anderem Geräte für die ANRAN-App und die ARCCTV-App. Nutze nur die passende Anleitung und beschränke "
+    },
+    {
+      "article_id": "article:2a681377cc38672c3233887f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rechen oder das ganze Gerät ausschalten möchtest. Anran setzt für bestimmte Arbeiten an der Speicherkarte"
+    },
+    {
+      "article_id": "article:e937eb5b7a63ea384049c6ea",
+      "rule": "DE_COMPOUND_COHERENCY",
+      "message": "Uneinheitliche Verwendung von Bindestrichen. Der Text enthält sowohl 'Videotürstation' als auch 'Video-Türstation'.",
+      "excerpt": "cher optischer Türspion oder eine klar erkennbare Videotürstation infrage. Welche Lösung für deinen Eingang geeigne"
+    },
+    {
+      "article_id": "article:e937eb5b7a63ea384049c6ea",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "agentur unterscheidet bei smarten Alltagsprodukten insbesondere heimliche Aufnahmen mit drahtloser Übertragung. Z"
+    },
+    {
+      "article_id": "article:e937eb5b7a63ea384049c6ea",
+      "rule": "DE_REPEATEDWORDS_INSBESONDERE",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "t\n\nEine versteckte Kamera an einer Türklingel ist insbesondere dann problematisch, wenn sie heimliche Aufnahmen "
+    },
+    {
+      "article_id": "article:d9242815f32a81c9f301a688",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "us der Ferne das Bild der Wohnung zu betrachten.\n\nEufy beschreibt für den S1 Pro eine Kombination aus In"
+    },
+    {
+      "article_id": "article:d9242815f32a81c9f301a688",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Verfahren zur Orientierung berücksichtigen.\n\nBeim Eufy S1 Pro nennt der Hersteller eine Kombination aus "
+    },
+    {
+      "article_id": "article:263b32b8c62661dac822d0ec",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "ensbruch als Beweismittel eine Rolle spielen. Die Polizeiliche Kriminalprävention erläutert, dass bei der Beweis"
+    },
+    {
+      "article_id": "article:263b32b8c62661dac822d0ec",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "nformationen außerhalb des Bildes vorliegen.\n\nDie Polizeiliche Kriminalprävention beschreibt die Bedeutung der T"
+    },
+    {
+      "article_id": "article:263b32b8c62661dac822d0ec",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "nicht allgemein aus seiner Existenz ableiten. Die Polizeiliche Kriminalprävention beschreibt die Vorstellung rel"
+    },
+    {
+      "article_id": "article:263b32b8c62661dac822d0ec",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "vermuteten Hausfriedensbruchs hilfreich sein. Die Polizeiliche Kriminalprävention beschreibt die Bedeutung relev"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Domekameras und Turretkameras unterscheiden sich vor allem in"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Domekameras und Turretkameras unterscheiden sich vor allem in ihrer Bauform und"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "henen Montageort ausgerichtet und geschützt wird. Axis bietet in seiner M31-Turretserie beispielsweise V"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tet und geschützt wird. Axis bietet in seiner M31-Turretserie beispielsweise Varianten mit zwei und vier Megapi"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erspektive und die Pflege der jeweiligen Kamera.\n\nDomekameras und Turretkameras: die Bauform\n\nBei einer typisch"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ie Pflege der jeweiligen Kamera.\n\nDomekameras und Turretkameras: die Bauform\n\nBei einer typischen Domekamera sitz"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "d Turretkameras: die Bauform\n\nBei einer typischen Domekamera sitzt die Kameratechnik hinter einer Kuppel. Eine"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "sitzt die Kameratechnik hinter einer Kuppel. Eine Turretkamera besitzt dagegen einen ausrichtbaren Kamerakopf, d"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "r Kuppel. Eine Turretkamera besitzt dagegen einen ausrichtbaren Kamerakopf, dessen Objektiv nicht von einer vergl"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "lche Teile zugänglich bleiben.\n\nDie M31-Serie von Axis enthält Turretvarianten mit zwei und vier Megapix"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "gänglich bleiben.\n\nDie M31-Serie von Axis enthält Turretvarianten mit zwei und vier Megapixeln. Dieses Beispiel zei"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "it ähnlichen Anforderungen an den Einsatzbereich. Axis führt beispielsweise Turretkameras mit zwei und v"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " an den Einsatzbereich. Axis führt beispielsweise Turretkameras mit zwei und vier Megapixeln in derselben Serie. "
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ldes am konkreten Standort.\n\nUntersuche bei einer Domekamera, wie sich die Kuppel auf die Ansicht bei den dort"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "den dortigen Lichtbedingungen auswirkt. Bei einer Turretkamera solltest du ebenso prüfen, ob der Kamerakopf sinn"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "formen für den Einsatzort vergleichen\n\nKriterium\n\nDomekamera\n\nTurretkamera\n\nBauform\n\nKamera hinter Kuppel\n\nAus"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en Einsatzort vergleichen\n\nKriterium\n\nDomekamera\n\nTurretkamera\n\nBauform\n\nKamera hinter Kuppel\n\nAusrichtbarer Kam"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "era\n\nTurretkamera\n\nBauform\n\nKamera hinter Kuppel\n\nAusrichtbarer Kamerakopf\n\nReinigung\n\nKuppeloberfläche berücksic"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "gig\n\nZwei oder vier Megapixel\n\nDie Kuppel und der ausrichtbare Kamerakopf stellen unterschiedliche Anforderungen"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e riskante Wartungsposition einnehmen zu müssen.\n\nAxis beschreibt für seine hydrophile Ersatzkuppel eine"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "pel abgestimmt ist. Daraus folgt nicht, dass jede Domekamera über eine solche Oberfläche verfügt.\n\nAuch bei ei"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "r eine solche Oberfläche verfügt.\n\nAuch bei einer Turretkamera solltest du die Reinigung und Eignung für den vor"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "htige fremde Flächen unabhängig davon, ob du eine Domekamera oder eine Turretkamera einsetzt. Die äußere Form "
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "unabhängig davon, ob du eine Domekamera oder eine Turretkamera einsetzt. Die äußere Form bestimmt nicht, welche "
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en\n\nWelche Bauform passt zu welchem Bedarf?\n\nEine Domekamera ist eine interessante Option, wenn du eine Baufor"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ten Lichtbedingungen. Für bestimmte Geräte bietet Axis eine hydrophile Ersatzkuppel gegen die Ansammlung"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n die Ansammlung von Wassertropfen an.\n\nBei einer Turretkamera solltest du die Verstellmöglichkeiten des Kamerak"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " des Kamerakopfes und dessen Position beurteilen. Axis bietet in der M31-Serie Varianten mit unterschied"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "lls und der konkreten Montagebedingungen.\n\nFazit\n\nDomekameras und Turretkameras solltest du anhand der Bedingun"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "reten Montagebedingungen.\n\nFazit\n\nDomekameras und Turretkameras solltest du anhand der Bedingungen am tatsächlich"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ichen Montageort vergleichen. Eine Kuppel und ein ausrichtbarer Kamerakopf stellen unterschiedliche Anforderungen"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "forderungen an die Pflege und die Positionierung. Axis bietet beispielsweise eine hydrophile Ersatzkuppe"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " ist das konkrete Modell entscheidend. In der M31-Turretserie bietet Axis unterschiedliche Auflösungen an. Prüf"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "odell entscheidend. In der M31-Turretserie bietet Axis unterschiedliche Auflösungen an. Prüfe deshalb fü"
+    },
+    {
+      "article_id": "article:ab2d420d48e917a7bd7bcf88",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Lösung, deren Eigenschaften für deinen Einsatz am nachvollziehbarsten belegt sind. Beziehe bei beiden Bauformen außerde"
+    },
+    {
+      "article_id": "article:15985530da0654be50a40768",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "füllen, wenn keine Verbindung nach außen besteht. Reolink beschreibt für die in seiner Übersicht behandelte"
+    },
+    {
+      "article_id": "article:15985530da0654be50a40768",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Einstellungen an der Kamera vornehmen möchtest.\n\nReolink unterscheidet in seiner Funktionsübersicht den Zu"
+    },
+    {
+      "article_id": "article:15985530da0654be50a40768",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eichermöglichkeit ein wichtiges Auswahlkriterium. Reolink nennt in seiner Übersicht für die dort behandelte"
+    },
+    {
+      "article_id": "article:15985530da0654be50a40768",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erte Gerätegruppe\n\nModellspezifische Bedingungen\n\nReolink beschreibt lokale Aufzeichnung und lokalen Zugrif"
+    },
+    {
+      "article_id": "article:15985530da0654be50a40768",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ldung an ein entferntes Mobilgerät senden können. Reolink führt für die behandelten Modelle Push-Benachrich"
+    },
+    {
+      "article_id": "article:15985530da0654be50a40768",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n ein geeignetes lokales Netzwerk infrage kommen. Reolink beschreibt den lokalen Zugriff im Netzwerk getren"
+    },
+    {
+      "article_id": "article:15985530da0654be50a40768",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "t Fernzugriff.\n\nStromversorgung und Außenmontage\n\nReolink unterscheidet in seiner Übersicht akkubetriebene "
+    },
+    {
+      "article_id": "article:15985530da0654be50a40768",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " fehlender Internetverbindung gespeichert werden. Reolink nennt für bestimmte Modelle den Einsatz einer SD-"
+    },
+    {
+      "article_id": "article:15985530da0654be50a40768",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " möchtest, prüfe die vorgesehene Zugriffsart. Die Reolink-Übersicht unterscheidet diesen Zugriff von einem Betrieb oh"
+    },
+    {
+      "article_id": "article:15985530da0654be50a40768",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "sschließlich auf die allgemeine Bezeichnung einer internetunabhängigen Kamera zu verlassen.\n\nFazit\n\nWähle eine Außenkame"
+    },
+    {
+      "article_id": "article:15985530da0654be50a40768",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "h unter diesen Bedingungen verfügbar sein müssen. Reolink nennt für die behandelten Modelle eine lokale Auf"
+    },
+    {
+      "article_id": "article:15985530da0654be50a40768",
+      "rule": "DE_REPEATEDWORDS_INSBESONDERE",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": " Wiedergabe tatsächlich möglich sind. Wichtig ist insbesondere, dass du die benötigte Wiedergabe auch unter den "
+    },
+    {
+      "article_id": "article:eb5ccfef4ededb2c1360b8de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tritt mit der Möglichkeit, Besucher zu sehen. Bei Inotherm gehört zum Inosmart-System unter anderem ein auto"
+    },
+    {
+      "article_id": "article:eb5ccfef4ededb2c1360b8de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "hkeit, Besucher zu sehen. Bei Inotherm gehört zum Inosmart-System unter anderem ein automatisches Motorschloss. Der"
+    },
+    {
+      "article_id": "article:eb5ccfef4ededb2c1360b8de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "lichkeit, einen berechtigten Nutzer zu erkennen.\n\nInotherm nennt beim Inosmart-System ein automatisches Moto"
+    },
+    {
+      "article_id": "article:eb5ccfef4ededb2c1360b8de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "chtigten Nutzer zu erkennen.\n\nInotherm nennt beim Inosmart-System ein automatisches Motorschloss, einen Kabelüberga"
+    },
+    {
+      "article_id": "article:eb5ccfef4ededb2c1360b8de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "der eine andere Form der Innenstation benötigst.\n\nInotherm beschreibt einen digitalen Türspion mit LCD-Anzei"
+    },
+    {
+      "article_id": "article:eb5ccfef4ededb2c1360b8de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " im benötigten Bereich ausreichend erkennbar ist. Inotherm beschreibt bei seinem digitalen Türspion eine hoc"
+    },
+    {
+      "article_id": "article:eb5ccfef4ededb2c1360b8de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "verschiedenen Komponenten hat. Beim beschriebenen Inosmart-System gehören unter anderem ein Netzteil und eine Steue"
+    },
+    {
+      "article_id": "article:eb5ccfef4ededb2c1360b8de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "der Fingerabdruckerkennung und dem Kamerasystem.\n\nInotherm beschreibt das Inosmart-System und einen digitale"
+    },
+    {
+      "article_id": "article:eb5ccfef4ededb2c1360b8de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ng und dem Kamerasystem.\n\nInotherm beschreibt das Inosmart-System und einen digitalen Türspion mit LCD-Anzeige. Die"
+    },
+    {
+      "article_id": "article:eb5ccfef4ededb2c1360b8de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tattung und der benötigten Zutrittsmöglichkeiten. Inotherm beschreibt für Inosmart unter anderem ein automat"
+    },
+    {
+      "article_id": "article:eb5ccfef4ededb2c1360b8de",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en Zutrittsmöglichkeiten. Inotherm beschreibt für Inosmart unter anderem ein automatisches Motorschloss und "
+    },
+    {
+      "article_id": "article:0344336ecb468e0b82ca295f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Besuchern und die Erkennung berechtigter Nutzer. DoorBird unterscheidet beispielsweise seine D21x-Serie mit"
+    },
+    {
+      "article_id": "article:0344336ecb468e0b82ca295f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "lichkeit entspricht automatisch einem Chipleser.\n\nDoorBird nennt für die D21x-Serie einen integrierten RFID-"
+    },
+    {
+      "article_id": "article:0344336ecb468e0b82ca295f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "her über die Türsprechanlage angekündigt werden.\n\nDoorBird beschreibt bei einer bestimmten Türstation auch d"
+    },
+    {
+      "article_id": "article:0344336ecb468e0b82ca295f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "es Berechtigungsverfahren\n\nVerbindung\n\nWLAN, LAN, PoE\n\nVorgesehene Installation\n\nDie Beispiele zeigen, "
+    },
+    {
+      "article_id": "article:0344336ecb468e0b82ca295f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "weiteren vorgesehenen Komponenten verbunden wird. DoorBird nennt für eine konkrete Türstation WLAN, LAN und "
+    },
+    {
+      "article_id": "article:0344336ecb468e0b82ca295f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " nennt für eine konkrete Türstation WLAN, LAN und PoE. Welche Verbindungsart und Versorgung für deine A"
+    },
+    {
+      "article_id": "article:0344336ecb468e0b82ca295f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Funktion dieser Zusammenstellung bestätigen.\n\nBei DoorBird ist die Unterscheidung zwischen der D21x-Serie mi"
+    },
+    {
+      "article_id": "article:0344336ecb468e0b82ca295f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "utritt anhand der tatsächlichen Modellfunktionen. DoorBird unterscheidet die D21x-Serie mit integriertem RFI"
+    },
+    {
+      "article_id": "article:0344336ecb468e0b82ca295f",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "vollständigen Anlage. Bestätige vor der Bestellung insbesondere die geeigneten Berechtigungsmedien und die Bedien"
+    },
+    {
+      "article_id": "article:37fede723a89940f402a22a8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ers auf die getrennte Bedienung der Wohnungen an. DoorBird nennt für eine konkrete Türstation WLAN und LAN a"
+    },
+    {
+      "article_id": "article:37fede723a89940f402a22a8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "t und wer für dessen Betrieb verantwortlich ist.\n\nDoorBird nennt bei einer konkreten Türstation sowohl WLAN "
+    },
+    {
+      "article_id": "article:37fede723a89940f402a22a8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "andere möchten zusätzlich ein Mobilgerät nutzen.\n\nDoorBird beschreibt bei einer zugehörigen Innenstation ein"
+    },
+    {
+      "article_id": "article:37fede723a89940f402a22a8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "bindungen gemeinsam aufführen.\n\nDie Beispiele von DoorBird und Siedle zeigen unterschiedliche Eigenschaften:"
+    },
+    {
+      "article_id": "article:37fede723a89940f402a22a8",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "enhaus anhand der Anforderungen beider Wohnungen. DoorBird nennt für eine konkrete Türstation WLAN und LAN; "
+    },
+    {
+      "article_id": "article:c85fd82d1d03ee5131206d1c",
+      "rule": "EINHEITEN_METRISCH",
+      "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+      "excerpt": "t beim digitalen Türspion DG 8100 ein Display mit 3,2 Zoll. Beim DG 8500 nennt der Hersteller dagegen ausdrü"
+    },
+    {
+      "article_id": "article:c85fd82d1d03ee5131206d1c",
+      "rule": "EINHEITEN_METRISCH",
+      "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+      "excerpt": "t beim digitalen Türspion DG 8100 ein Display mit 3,2 Zoll. Beim DG 8500 handelt es sich dagegen um eine Vid"
+    },
+    {
+      "article_id": "article:c85fd82d1d03ee5131206d1c",
+      "rule": "EINHEITEN_METRISCH",
+      "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+      "excerpt": "mte Situationen ausreichend sein.\n\nDie Angabe von 3,2 Zoll beim DG 8100 beschreibt die Größe seines Displays"
+    },
+    {
+      "article_id": "article:c85fd82d1d03ee5131206d1c",
+      "rule": "EINHEITEN_METRISCH",
+      "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+      "excerpt": "rt\n\nDigitaler Türspion\n\nVideotürklingel\n\nAnzeige\n\n3,2 Zoll\n\nKonfiguration bestätigen lassen\n\nGegensprechen\n\n"
+    },
+    {
+      "article_id": "article:c85fd82d1d03ee5131206d1c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Beschrieben\n\nWLAN und App\n\nNicht belegt\n\nWLAN und Tuya\n\nSD-Karte\n\nNicht belegt\n\nMöglich\n\nDer DG 8100 und"
+    },
+    {
+      "article_id": "article:c85fd82d1d03ee5131206d1c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " die Anbindung über WLAN sowie die Verwendung der Tuya Smart App. Diese Angaben betreffen das konkrete M"
+    },
+    {
+      "article_id": "article:c85fd82d1d03ee5131206d1c",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "und wie sich dieser später verändern lässt. Kläre außerdem, welche Bedienung bei fehlender Verbindung vorges"
+    },
+    {
+      "article_id": "article:c85fd82d1d03ee5131206d1c",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "den eigenen Zweck erforderlich beobachten.\n\nPrüfe außerdem, wie die Anzeige für alle vorgesehenen Bewohner e"
+    },
+    {
+      "article_id": "article:c85fd82d1d03ee5131206d1c",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "ich eine Gegensprechfunktion. Beim DG 8500 werden außerdem WLAN, die Tuya Smart App und die Möglichkeit eine"
+    },
+    {
+      "article_id": "article:c85fd82d1d03ee5131206d1c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "hfunktion. Beim DG 8500 werden außerdem WLAN, die Tuya Smart App und die Möglichkeit einer SD-Karte gena"
+    },
+    {
+      "article_id": "article:c85fd82d1d03ee5131206d1c",
+      "rule": "EINHEITEN_METRISCH",
+      "message": "Wollen Sie eine Umwandlung ins metrische System automatisch hinzufügen?",
+      "excerpt": "g-Wächter beschreibt beim DG 8100 ein Display mit 3,2 Zoll, während der DG 8500 eine Videotürklingel mit Geg"
+    },
+    {
+      "article_id": "article:c85fd82d1d03ee5131206d1c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "igst. Beim DG 8500 nennt der Hersteller WLAN, die Tuya Smart App und eine mögliche SD-Karte. Prüfe die M"
+    }
+  ],
   "publish_allowed": false
 }
