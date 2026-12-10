@@ -161,7 +161,7 @@ HAB_SOURCE_PRODUCT_SPELLINGS = {
     'https://www.doorbird.com/de/shop/?ean=4260423860902': frozenset({'DoorBird', 'DoorBird-Innenstation', 'PoE'}),
     'https://anran-cctv.com/pages/support': frozenset({'ANRAN', 'ANRAN-App', 'ANRAN-Kamera', 'ARCCTV', 'ARCCTV-App'}),
     'https://de.eufy.com/blogs/robovac/robot-vacuum-with-camera': frozenset({'Eufy'}),
-    'https://www.axis.com/de-de/products/axis-m31-series': frozenset({'Axis', 'Turret', 'Turret-Kamera', 'Turret-Kameras', 'Turret-Varianten', 'M31-Turretserie', 'Dome', 'Dome-Kamera', 'Dome-Kameras', 'ausrichtbarer', 'Ausrichtbarer', 'ausrichtbaren'}),
+    'https://www.axis.com/de-de/products/axis-m31-series': frozenset({'Axis', 'Turret', 'Turret-Kamera', 'Turret-Kameras', 'Turret-Varianten', 'M31-Turretserie', 'Dome', 'Dome-Kamera', 'Dome-Kameras'}),
     'https://www.axis.com/de-de/products/axis-tq3801-hydrophilic-dome': frozenset({'Axis', 'Dome', 'Dome-Kamera', 'Dome-Kameras'}),
     'https://support.reolink.com/articles/360007170094-Can-Reolink-WiFi-Cameras-Work-Without-WiFi-or-Internet-Connection/': frozenset({'Reolink', 'Reolink-Übersicht'}),
     'https://www.inotherm-tuer.de/inosmart/': frozenset({'Inotherm', 'Inosmart', 'Inosmart-System'}),
