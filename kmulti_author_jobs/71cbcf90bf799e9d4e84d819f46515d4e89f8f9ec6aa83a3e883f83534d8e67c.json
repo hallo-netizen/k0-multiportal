@@ -2,481 +2,421 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "71cbcf90bf799e9d4e84d819f46515d4e89f8f9ec6aa83a3e883f83534d8e67c",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:74a5329b5c54d63850f5b490",
+    "article:2bf7df0c03533bdb44725ac9",
+    "article:dc11cd0918a0ff877256dedf",
+    "article:2a892f26937cc85e7488b73f",
+    "article:09d64ab0aabe3af7d7f94149",
+    "article:b273ca81868c56ee1bbc0585",
+    "article:ba5dd96df7f45333b88995e4",
+    "article:38937d33e54fc2d541e4f5ba",
+    "article:07fd3f71b66ea28592138487",
+    "article:bcf7aba72138effd54378bf1",
+    "article:df6a90496a399c859f1c1470",
+    "article:d5df2157681ffdc06133a8e2"
+  ],
+  "current_original_wordpress_articles": [
     {
       "article_id": "article:74a5329b5c54d63850f5b490",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4478,
-          "length": 5,
-          "replacements": [
-            "Balz",
-            "Salsa",
-            "Balsam",
-            "Balze",
-            "Balzt",
-            "Als",
-            "Also",
-            "Hals",
-            "Bald",
-            "Malta",
-            "Salz",
-            "Balkan",
-            "Baus",
-            "Passt",
-            "Hansa",
-            "Palma",
-            "Salze",
-            "Tals",
-            "Bali"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Welches Holz eignet sich für den Architekturmodellbau?",
+        "target_keyword": "Welches Holz für Modellbau Architektur?",
+        "category": "architekturmodellbau-materialien-und-zuschnitt",
+        "article_type": "FAQ",
+        "plan_slot": "00d46dae2c6e983c796bf0d9ebaf570172839453726f763a94dccfb6744cc3b8"
+      },
+      "current_html_sha256": "8dd1a7fd7d374cbc253a72cfa6c1290b723f4a2db4f5116e39230931c1847a58"
+    },
+    {
+      "article_id": "article:2bf7df0c03533bdb44725ac9",
+      "original_five_fields": {
+        "title": "Welche Arten von Architekturmodellen gibt es?",
+        "target_keyword": "Welche Arten von Architekturmodellen gibt es?",
+        "category": "architekturmodellbau-einstieg-und-massstab",
+        "article_type": "FAQ",
+        "plan_slot": "f65a273e1803b099febc2838bced22535bab3b061d47b84500eeea96b50cd9aa"
+      },
+      "current_html_sha256": "68562810d582fd676f474e3308fa57fff1b2d98e1d1e0870405a95bffac4a129"
     },
     {
       "article_id": "article:dc11cd0918a0ff877256dedf",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1447,
-          "length": 17,
-          "replacements": [
-            "Feuchte gefährdete",
-            "Fluchtgefährdete"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Ein Hochbeet aus Holz nach Material und Haltbarkeit auswählen",
+        "target_keyword": "hochbeet holz",
+        "category": "gaertnern-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "4b2bb93e400354921e93ab4e1e5ae71e999bbb654c06680d6f579f0a640c55e1"
+      },
+      "current_html_sha256": "e2463eb5710c2192c089e4f24b8e20bc4bc5486300f29594861383826b89e746"
+    },
+    {
+      "article_id": "article:2a892f26937cc85e7488b73f",
+      "original_five_fields": {
+        "title": "Werkzeuge für den Architekturmodellbau nach Arbeitsaufgabe auswählen",
+        "target_keyword": "architektur modellbau werkzeug",
+        "category": "architekturmodellbau-ausruestung-kosten",
+        "article_type": "Beratung",
+        "plan_slot": "522ca4889213664caac352d6322adeb2cd2cc77888289fad67de36ba65655e95"
+      },
+      "current_html_sha256": "4d6607a150fc143eae930f7fef56180daed2ef0e4c67aaa4d3583d2e81ffd3d1"
     },
     {
       "article_id": "article:09d64ab0aabe3af7d7f94149",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5671,
-          "length": 6,
-          "replacements": [
-            "Start",
-            "Retard",
-            "Seeart",
-            "Zetert",
-            "Statt",
-            "Seward",
-            "Starb",
-            "Stadt",
-            "Stark",
-            "Staat",
-            "Setzt",
-            "Senat",
-            "Bedarf",
-            "Derart",
-            "Seat",
-            "Betrat",
-            "Stewart",
-            "Separat",
-            "Stuart",
-            "Getarnt"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Ein geeignetes Set für den Architekturmodellbau auswählen",
+        "target_keyword": "architektur modellbau set",
+        "category": "architekturmodellbau-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "8607c8f360c234c79511145b870cb1e5d9c9ea7ee246a683b5137e35341cb6d8"
+      },
+      "current_html_sha256": "1f51734385d54cfd8ba6268ba7951ca1d27c2e846754b1b1b0308fe1fda8afcb"
     },
     {
       "article_id": "article:b273ca81868c56ee1bbc0585",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2008,
-          "length": 11,
-          "replacements": []
-        },
-        {
-          "rule_id": "DE_SUBJECT_VERB_AGREEMENT",
-          "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
-          "offset": 4202,
-          "length": 3,
-          "replacements": [
-            "sind"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5452,
-          "length": 11,
-          "replacements": [
-            "Wege verlauf",
-            "Wegverlauf",
-            "Wegeierlauf",
-            "Leseverlauf",
-            "Wegverkauf",
-            "Wegoberlauf",
-            "Venenverlauf",
-            "Wegleerlauf",
-            "Weltverlauf",
-            "Wegüberlauf",
-            "Werteverlauf",
-            "Wegefeulaub",
-            "Westverlauf",
-            "Wegelbverlauf",
-            "Wochenverlauf",
-            "Wegendverlauf",
-            "Wegvorlauf",
-            "Weguferlauf",
-            "Wegvierlauf",
-            "Wegtierlauf"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Maßstabsgerechte Figuren für Architekturmodelle auswählen",
+        "target_keyword": "architekturmodellbau figuren",
+        "category": "architekturmodellbau-details-und-praesentation",
+        "article_type": "Beratung",
+        "plan_slot": "033a115d567ae2615726a83393b72b9c9366e84b85598742b3897b45bed2d17d"
+      },
+      "current_html_sha256": "7cd2284d46789aac13fa1878650cddaeba9baa87b4c26c339198373ba473217e"
     },
     {
       "article_id": "article:ba5dd96df7f45333b88995e4",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5524,
-          "length": 18,
-          "replacements": [
-            "Material geeigneter"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Zubehör für den Architekturmodellbau sinnvoll zusammenstellen",
+        "target_keyword": "architekturmodellbau zubehör",
+        "category": "architekturmodellbau-ausruestung-kosten",
+        "article_type": "Beratung",
+        "plan_slot": "d5ff3a917e1f17247726a12c6a45e559595ac8548edf2dd5c1fb00b4221fcfc8"
+      },
+      "current_html_sha256": "dafbf76afff677a628fad34e2f176c20126face54902f0f358c4af053bf8acc8"
     },
     {
       "article_id": "article:38937d33e54fc2d541e4f5ba",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 196,
-          "length": 14,
-          "replacements": [
-            "schmelz fähigen",
-            "schmelz Fähigen",
-            "schwellfähigen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 525,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 569,
-          "length": 14,
-          "replacements": [
-            "schmelz fähigen",
-            "schmelz Fähigen",
-            "schwellfähigen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4999,
-          "length": 17,
-          "replacements": [
-            "Filament verfahren"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5048,
-          "length": 14,
-          "replacements": [
-            "schmelz fähigem",
-            "schwellfähigem"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5604,
-          "length": 13,
-          "replacements": [
-            "Filament druck"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5717,
-          "length": 13,
-          "replacements": [
-            "Filament druck"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6038,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6067,
-          "length": 14,
-          "replacements": [
-            "schmelz fähigem",
-            "schwellfähigem"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Drucker für den dreidimensionalen Druck von Architekturmodellen auswählen",
+        "target_keyword": "3d drucker für architekturmodellbau",
+        "category": "architekturmodellbau-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "a8dd1058d230872a14c1b420e408aa2dce593c2999f14d84c048c07368e56638"
+      },
+      "current_html_sha256": "cb822813a798e7cc1ac498b3637eb62387a4f398dc64bb487f2a75ada77ab758"
     },
     {
       "article_id": "article:07fd3f71b66ea28592138487",
-      "findings": [
-        {
-          "rule_id": "DE_AGREEMENT",
-          "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
-          "offset": 1795,
-          "length": 19,
-          "replacements": [
-            "mehreren Millimetern"
-          ]
-        },
-        {
-          "rule_id": "DE_REPEATEDWORDS_INSBESONDERE",
-          "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
-          "offset": 2584,
-          "length": 12,
-          "replacements": [
-            "vornehmlich",
-            "speziell",
-            "vorwiegend",
-            "hauptsächlich",
-            "primär"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Platten für Architekturmodelle nach Stärke und Einsatz auswählen",
+        "target_keyword": "architekturmodellbau platten",
+        "category": "architekturmodellbau-materialien-und-zuschnitt",
+        "article_type": "Beratung",
+        "plan_slot": "6ad1858da44a2739925529b18a278069cf48daaff109795ebe3198babe43eea6"
+      },
+      "current_html_sha256": "e43f068206fd5e5a8fe84e7b00832dc3efcfa986b74a1fd9e0fb79fd84225d7f"
     },
     {
       "article_id": "article:bcf7aba72138effd54378bf1",
-      "findings": [
-        {
-          "rule_id": "GERMAN_WORD_REPEAT_BEGINNING_RULE",
-          "message": "Drei aufeinanderfolgende Sätze beginnen mit dem gleichen Wort. Evtl. können Sie den Satz umformulieren, zum Beispiel, indem Sie ein Synonym nutzen.",
-          "offset": 66,
-          "length": 3,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3748,
-          "length": 14,
-          "replacements": [
-            "Schwarzstellung",
-            "Schafstellung",
-            "Schaustellung",
-            "Scharfstellen",
-            "Schiefstellung",
-            "Golfstellung",
-            "Gasstellung",
-            "Schachstellung",
-            "Scharfstellend",
-            "Schafstallung",
-            "Grabstellung",
-            "Schaltstellung",
-            "Scharfstellens",
-            "Schallstellung",
-            "Schlafstellung",
-            "Schirmstellung",
-            "Gangstellung",
-            "Girostellung",
-            "Grasstellung",
-            "Gurtstellung"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3920,
-          "length": 14,
-          "replacements": [
-            "Schwarzstellung",
-            "Schafstellung",
-            "Schaustellung",
-            "Scharfstellen",
-            "Golfstellung",
-            "Schiefstellung",
-            "Scharfstellend",
-            "Grabstellung",
-            "Gasstellung",
-            "Schachstellung",
-            "Schallstellung",
-            "Schafstallung",
-            "Schirmstellung",
-            "Schaltstellung",
-            "Schlafstellung",
-            "Gangstellung",
-            "Scharfstellens",
-            "Girostellung",
-            "Grasstellung",
-            "Gurtstellung"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4863,
-          "length": 14,
-          "replacements": [
-            "Schwarzstellung",
-            "Schafstellung",
-            "Schaustellung",
-            "Scharfstellen",
-            "Golfstellung",
-            "Schiefstellung",
-            "Scharfstellend",
-            "Grabstellung",
-            "Gasstellung",
-            "Schachstellung",
-            "Schallstellung",
-            "Schafstallung",
-            "Schirmstellung",
-            "Schaltstellung",
-            "Schlafstellung",
-            "Gangstellung",
-            "Scharfstellens",
-            "Girostellung",
-            "Grasstellung",
-            "Gurtstellung"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6681,
-          "length": 14,
-          "replacements": [
-            "Schwarzstellung",
-            "Schafstellung",
-            "Schaustellung",
-            "Scharfstellen",
-            "Schiefstellung",
-            "Golfstellung",
-            "Gasstellung",
-            "Schachstellung",
-            "Scharfstellend",
-            "Schafstallung",
-            "Grabstellung",
-            "Schaltstellung",
-            "Scharfstellens",
-            "Schallstellung",
-            "Schlafstellung",
-            "Schirmstellung",
-            "Gangstellung",
-            "Girostellung",
-            "Grasstellung",
-            "Gurtstellung"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Welche Brennweite braucht man für die Astrofotografie?",
+        "target_keyword": "Wie viel Brennweite braucht man für Astrofotografie?",
+        "category": "astrofotografie-optik-kamera-nachfuhrung",
+        "article_type": "FAQ",
+        "plan_slot": "aa9c7c0731e6abd695caddd6e0f6f3dc1a73a2856cdac3217b675ac4ff30d083"
+      },
+      "current_html_sha256": "94998d1eef50bd1ac7efac4db2458ba618a1a54c08953b5ab53e933619632ce0"
     },
     {
       "article_id": "article:df6a90496a399c859f1c1470",
+      "original_five_fields": {
+        "title": "Eine Nachführung für die Astrofotografie selbst bauen",
+        "target_keyword": "astrofotografie nachführung selbstbau",
+        "category": "astrofotografie-optik-kamera-nachfuhrung",
+        "article_type": "Anleitung",
+        "plan_slot": "a710b683bbd4d18d2392f0f6cd0128de125c93adfb1480c3d6d8b95ea4a729e5"
+      },
+      "current_html_sha256": "a6b9a84ea9099232e2f9a4cd7926e71d907e142c8748f05b7b48a545f173cc1b"
+    },
+    {
+      "article_id": "article:d5df2157681ffdc06133a8e2",
+      "original_five_fields": {
+        "title": "Welche Symbole stehen für die Planeten?",
+        "target_keyword": "symbol planeten",
+        "category": "amateurastronomie-mond-planeten",
+        "article_type": "FAQ",
+        "plan_slot": "a2b8b5a05074bfc702f91d685fde5cc0e375fcbbfbcba6208fe9f503174e23b6"
+      },
+      "current_html_sha256": "48c4ffc2ec24701a1212f012ef9d9119b30912f0e11f5eeb7ddd07d9319cfcda"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "structural_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 73,
-          "length": 19,
-          "replacements": [
-            "Barmoor-Montierung",
-            "Barstör-Montierung"
-          ]
+          "article_id": "article:74a5329b5c54d63850f5b490",
+          "rule_id": "structure.title_not_repeated_in_body",
+          "evidence": {
+            "original_title": "Welches Holz eignet sich für den Architekturmodellbau?"
+          }
         },
         {
-          "rule_id": "DE_SUBJECT_VERB_AGREEMENT",
-          "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
-          "offset": 378,
-          "length": 3,
-          "replacements": [
-            "sind"
-          ]
+          "article_id": "article:2bf7df0c03533bdb44725ac9",
+          "rule_id": "structure.title_not_repeated_in_body",
+          "evidence": {
+            "original_title": "Welche Arten von Architekturmodellen gibt es?"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 709,
-          "length": 19,
-          "replacements": [
-            "Barmoor-Montierung",
-            "Barstör-Montierung"
-          ]
+          "article_id": "article:bcf7aba72138effd54378bf1",
+          "rule_id": "structure.title_not_repeated_in_body",
+          "evidence": {
+            "original_title": "Welche Brennweite braucht man für die Astrofotografie?"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3955,
-          "length": 19,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6830,
-          "length": 14,
-          "replacements": [
-            "Schwarzstellung",
-            "Schafstellung",
-            "Schaustellung",
-            "Scharfstellen",
-            "Schiefstellung",
-            "Golfstellung",
-            "Gasstellung",
-            "Schachstellung",
-            "Scharfstellend",
-            "Schafstallung",
-            "Grabstellung",
-            "Schaltstellung",
-            "Scharfstellens",
-            "Schallstellung",
-            "Schlafstellung",
-            "Schirmstellung",
-            "Gangstellung",
-            "Girostellung",
-            "Grasstellung",
-            "Gurtstellung"
-          ]
+          "article_id": "article:d5df2157681ffdc06133a8e2",
+          "rule_id": "structure.title_not_repeated_in_body",
+          "evidence": {
+            "original_title": "Welche Symbole stehen für die Planeten?"
+          }
         }
       ]
     },
     {
-      "article_id": "article:d5df2157681ffdc06133a8e2",
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 547,
-          "length": 10,
-          "replacements": [
-            "Heeresstab"
-          ]
+          "article_id": "article:2bf7df0c03533bdb44725ac9",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "68562810d582fd676f474e3308fa57fff1b2d98e1d1e0870405a95bffac4a129"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5375,
-          "length": 10,
-          "replacements": [
-            "Heeresstab"
-          ]
+          "article_id": "article:dc11cd0918a0ff877256dedf",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "e2463eb5710c2192c089e4f24b8e20bc4bc5486300f29594861383826b89e746"
+          }
+        },
+        {
+          "article_id": "article:2a892f26937cc85e7488b73f",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "4d6607a150fc143eae930f7fef56180daed2ef0e4c67aaa4d3583d2e81ffd3d1"
+          }
+        },
+        {
+          "article_id": "article:09d64ab0aabe3af7d7f94149",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "1f51734385d54cfd8ba6268ba7951ca1d27c2e846754b1b1b0308fe1fda8afcb"
+          }
+        },
+        {
+          "article_id": "article:b273ca81868c56ee1bbc0585",
+          "rule_id": "heading.keyword_staccato_forbidden",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "no_keyword_only_heading_staccato",
+            "actual_pass": false,
+            "article_html_sha256": "7cd2284d46789aac13fa1878650cddaeba9baa87b4c26c339198373ba473217e"
+          }
+        },
+        {
+          "article_id": "article:ba5dd96df7f45333b88995e4",
+          "rule_id": "heading.keyword_staccato_forbidden",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "no_keyword_only_heading_staccato",
+            "actual_pass": false,
+            "article_html_sha256": "dafbf76afff677a628fad34e2f176c20126face54902f0f358c4af053bf8acc8"
+          }
+        },
+        {
+          "article_id": "article:ba5dd96df7f45333b88995e4",
+          "rule_id": "heading.phrase_family_repetition_forbidden",
+          "evidence": {
+            "heading_first_words": [
+              "zubehör",
+              "zubehör",
+              "zubehör",
+              "verbrauchsmaterial",
+              "zubehör"
+            ]
+          }
+        },
+        {
+          "article_id": "article:ba5dd96df7f45333b88995e4",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "dafbf76afff677a628fad34e2f176c20126face54902f0f358c4af053bf8acc8"
+          }
+        },
+        {
+          "article_id": "article:bcf7aba72138effd54378bf1",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "94998d1eef50bd1ac7efac4db2458ba618a1a54c08953b5ab53e933619632ce0"
+          }
+        },
+        {
+          "article_id": "article:df6a90496a399c859f1c1470",
+          "rule_id": "heading.keyword_staccato_forbidden",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "no_keyword_only_heading_staccato",
+            "actual_pass": false,
+            "article_html_sha256": "a6b9a84ea9099232e2f9a4cd7926e71d907e142c8748f05b7b48a545f173cc1b"
+          }
+        },
+        {
+          "article_id": "article:d5df2157681ffdc06133a8e2",
+          "rule_id": "heading.natural_concrete_section_language",
+          "evidence": {
+            "forbidden_generic_heading_found": true
+          }
+        },
+        {
+          "article_id": "article:d5df2157681ffdc06133a8e2",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "48c4ffc2ec24701a1212f012ef9d9119b30912f0e11f5eeb7ddd07d9319cfcda"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "fact_trace_checker",
+      "findings": [
+        {
+          "article_id": "article:dc11cd0918a0ff877256dedf",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "e2463eb5710c2192c089e4f24b8e20bc4bc5486300f29594861383826b89e746"
+          }
+        },
+        {
+          "article_id": "article:2a892f26937cc85e7488b73f",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "4d6607a150fc143eae930f7fef56180daed2ef0e4c67aaa4d3583d2e81ffd3d1"
+          }
+        },
+        {
+          "article_id": "article:b273ca81868c56ee1bbc0585",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "7cd2284d46789aac13fa1878650cddaeba9baa87b4c26c339198373ba473217e"
+          }
+        },
+        {
+          "article_id": "article:ba5dd96df7f45333b88995e4",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "dafbf76afff677a628fad34e2f176c20126face54902f0f358c4af053bf8acc8"
+          }
+        },
+        {
+          "article_id": "article:07fd3f71b66ea28592138487",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "e43f068206fd5e5a8fe84e7b00832dc3efcfa986b74a1fd9e0fb79fd84225d7f"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "table_checker",
+      "findings": [
+        {
+          "article_id": "article:dc11cd0918a0ff877256dedf",
+          "rule_id": "table.compact_labels",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "table_checker",
+            "proof_kind": "every_present_header_compact",
+            "actual_pass": false,
+            "article_html_sha256": "e2463eb5710c2192c089e4f24b8e20bc4bc5486300f29594861383826b89e746"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:bcf7aba72138effd54378bf1",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 907,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:df6a90496a399c859f1c1470",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 903,
+            "min": 750,
+            "max": 900
+          }
         }
       ]
     }
@@ -484,6 +424,277 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/71cbcf90bf799e9d4e84d819f46515d4e89f8f9ec6aa83a3e883f83534d8e67c.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "structural_checker",
+      "findings": [
+        {
+          "article_id": "article:74a5329b5c54d63850f5b490",
+          "rule_id": "structure.title_not_repeated_in_body",
+          "evidence": {
+            "original_title": "Welches Holz eignet sich für den Architekturmodellbau?"
+          }
+        },
+        {
+          "article_id": "article:2bf7df0c03533bdb44725ac9",
+          "rule_id": "structure.title_not_repeated_in_body",
+          "evidence": {
+            "original_title": "Welche Arten von Architekturmodellen gibt es?"
+          }
+        },
+        {
+          "article_id": "article:bcf7aba72138effd54378bf1",
+          "rule_id": "structure.title_not_repeated_in_body",
+          "evidence": {
+            "original_title": "Welche Brennweite braucht man für die Astrofotografie?"
+          }
+        },
+        {
+          "article_id": "article:d5df2157681ffdc06133a8e2",
+          "rule_id": "structure.title_not_repeated_in_body",
+          "evidence": {
+            "original_title": "Welche Symbole stehen für die Planeten?"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:2bf7df0c03533bdb44725ac9",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "68562810d582fd676f474e3308fa57fff1b2d98e1d1e0870405a95bffac4a129"
+          }
+        },
+        {
+          "article_id": "article:dc11cd0918a0ff877256dedf",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "e2463eb5710c2192c089e4f24b8e20bc4bc5486300f29594861383826b89e746"
+          }
+        },
+        {
+          "article_id": "article:2a892f26937cc85e7488b73f",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "4d6607a150fc143eae930f7fef56180daed2ef0e4c67aaa4d3583d2e81ffd3d1"
+          }
+        },
+        {
+          "article_id": "article:09d64ab0aabe3af7d7f94149",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "1f51734385d54cfd8ba6268ba7951ca1d27c2e846754b1b1b0308fe1fda8afcb"
+          }
+        },
+        {
+          "article_id": "article:b273ca81868c56ee1bbc0585",
+          "rule_id": "heading.keyword_staccato_forbidden",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "no_keyword_only_heading_staccato",
+            "actual_pass": false,
+            "article_html_sha256": "7cd2284d46789aac13fa1878650cddaeba9baa87b4c26c339198373ba473217e"
+          }
+        },
+        {
+          "article_id": "article:ba5dd96df7f45333b88995e4",
+          "rule_id": "heading.keyword_staccato_forbidden",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "no_keyword_only_heading_staccato",
+            "actual_pass": false,
+            "article_html_sha256": "dafbf76afff677a628fad34e2f176c20126face54902f0f358c4af053bf8acc8"
+          }
+        },
+        {
+          "article_id": "article:ba5dd96df7f45333b88995e4",
+          "rule_id": "heading.phrase_family_repetition_forbidden",
+          "evidence": {
+            "heading_first_words": [
+              "zubehör",
+              "zubehör",
+              "zubehör",
+              "verbrauchsmaterial",
+              "zubehör"
+            ]
+          }
+        },
+        {
+          "article_id": "article:ba5dd96df7f45333b88995e4",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "dafbf76afff677a628fad34e2f176c20126face54902f0f358c4af053bf8acc8"
+          }
+        },
+        {
+          "article_id": "article:bcf7aba72138effd54378bf1",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "94998d1eef50bd1ac7efac4db2458ba618a1a54c08953b5ab53e933619632ce0"
+          }
+        },
+        {
+          "article_id": "article:df6a90496a399c859f1c1470",
+          "rule_id": "heading.keyword_staccato_forbidden",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "no_keyword_only_heading_staccato",
+            "actual_pass": false,
+            "article_html_sha256": "a6b9a84ea9099232e2f9a4cd7926e71d907e142c8748f05b7b48a545f173cc1b"
+          }
+        },
+        {
+          "article_id": "article:d5df2157681ffdc06133a8e2",
+          "rule_id": "heading.natural_concrete_section_language",
+          "evidence": {
+            "forbidden_generic_heading_found": true
+          }
+        },
+        {
+          "article_id": "article:d5df2157681ffdc06133a8e2",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "48c4ffc2ec24701a1212f012ef9d9119b30912f0e11f5eeb7ddd07d9319cfcda"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "fact_trace_checker",
+      "findings": [
+        {
+          "article_id": "article:dc11cd0918a0ff877256dedf",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "e2463eb5710c2192c089e4f24b8e20bc4bc5486300f29594861383826b89e746"
+          }
+        },
+        {
+          "article_id": "article:2a892f26937cc85e7488b73f",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "4d6607a150fc143eae930f7fef56180daed2ef0e4c67aaa4d3583d2e81ffd3d1"
+          }
+        },
+        {
+          "article_id": "article:b273ca81868c56ee1bbc0585",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "7cd2284d46789aac13fa1878650cddaeba9baa87b4c26c339198373ba473217e"
+          }
+        },
+        {
+          "article_id": "article:ba5dd96df7f45333b88995e4",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "dafbf76afff677a628fad34e2f176c20126face54902f0f358c4af053bf8acc8"
+          }
+        },
+        {
+          "article_id": "article:07fd3f71b66ea28592138487",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "e43f068206fd5e5a8fe84e7b00832dc3efcfa986b74a1fd9e0fb79fd84225d7f"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "table_checker",
+      "findings": [
+        {
+          "article_id": "article:dc11cd0918a0ff877256dedf",
+          "rule_id": "table.compact_labels",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "table_checker",
+            "proof_kind": "every_present_header_compact",
+            "actual_pass": false,
+            "article_html_sha256": "e2463eb5710c2192c089e4f24b8e20bc4bc5486300f29594861383826b89e746"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:bcf7aba72138effd54378bf1",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 907,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:df6a90496a399c859f1c1470",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 903,
+            "min": 750,
+            "max": 900
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
