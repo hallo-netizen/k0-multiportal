@@ -2,26 +2,465 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "efa34c18d732ab854abb873e47bf275b7c8989a033ad1541c356d9c0cc62631f",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:d75f04b803577b0520d75af7",
+    "article:d46d6575323f8d7b4caba960",
+    "article:d645fa5bb31d4f4804d15c5c",
+    "article:1254ec21bc8745681c1a9f93",
+    "article:dec1aee504771a0113f45d7d",
+    "article:a8bb197a5ed0475666d553d0",
+    "article:8751e8c76747654ff0ea55a2",
+    "article:bacbd9ee204459c79c870575",
+    "article:8278d18d1f9604e50f0e6791",
+    "article:41db1f54368e493edbcd2e50",
+    "article:67ce66e861433cdd64d7b3f8",
+    "article:e2e63e4a5e8ca46c347c4ab7",
+    "article:96663b5c77ab6b99e812db00",
+    "article:c511fd2fee82fe92de51447d",
+    "article:e5a20075f1255816eb2292c9",
+    "article:25c6f48fd60c58cf8271611b",
+    "article:437aa2f41c079b13504646f8"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:d75f04b803577b0520d75af7",
+      "original_five_fields": {
+        "title": "Kameraeinstellungen für die Astrofotografie vornehmen",
+        "target_keyword": "astrofotografie einstellungen",
+        "category": "astrofotografie-belichtung-fokus",
+        "article_type": "Anleitung",
+        "plan_slot": "71b5677c99c9cda4f652b1f00651aef321f90efbca320ff28612adbfa4d250fb"
+      },
+      "current_html_sha256": "bcf2c7c002f9ac8bca01fb3083afbb67a76f66916756ea4424935b858c096be8"
+    },
+    {
+      "article_id": "article:d46d6575323f8d7b4caba960",
+      "original_five_fields": {
+        "title": "Ein Bild mit Planeten malen",
+        "target_keyword": "planeten bilder malen",
+        "category": "malen-bildaufbau-motive",
+        "article_type": "Anleitung",
+        "plan_slot": "9bfba878cc558d361580dfc4cf3cdeb00dc87a42a9ca40fd1c9b4d1d77c0e0b2"
+      },
+      "current_html_sha256": "4fe947ef03de4405d89efc7eb87aaf4d94e53e4473e3836f706a183568889211"
+    },
+    {
+      "article_id": "article:d645fa5bb31d4f4804d15c5c",
+      "original_five_fields": {
+        "title": "Wann sich ein UHC Filter für die Astrofotografie eignet",
+        "target_keyword": "uhc filter astrofotografie",
+        "category": "deep-sky-fotografie-belichtung-filter",
+        "article_type": "Beratung",
+        "plan_slot": "0c9e1ebfbc0374b6f97de26fb73d2ca9e5909609df5cf24aa5c11d8333626fd0"
+      },
+      "current_html_sha256": "8214f1f7e8ef4044d67dcead3cef463352999759795bab2459b06669146fd40a"
+    },
+    {
+      "article_id": "article:1254ec21bc8745681c1a9f93",
+      "original_five_fields": {
+        "title": "Objektive für die Astrofotografie mit Sony Vollformatkameras",
+        "target_keyword": "objektiv astrofotografie sony vollformat",
+        "category": "astrofotografie-optik-kamera-nachfuhrung",
+        "article_type": "Beratung",
+        "plan_slot": "4ac3922d2160108872f45f3bdaa661407ef7fd4c2a354c2fec26086393af7a5e"
+      },
+      "current_html_sha256": "3cb4ef898a1d7f319b326693efb0bf8ca4185158bd30e4973ec5b72fc34321e3"
+    },
     {
       "article_id": "article:dec1aee504771a0113f45d7d",
+      "original_five_fields": {
+        "title": "Eine Kameranachführung für die Astrofotografie nach Einsatzbereich auswählen",
+        "target_keyword": "kamera-nachführung für astrofotografie",
+        "category": "astrofotografie-optik-kamera-nachfuhrung",
+        "article_type": "Beratung",
+        "plan_slot": "e36c2e569f0b539ab00bc4a08815b7e66ad360c824e5c1f46ea427a2d6098741"
+      },
+      "current_html_sha256": "445e770ca28cf1db4fb80f284d64dc300c227e4add84b152e0623f4344aa3aa1"
+    },
+    {
+      "article_id": "article:a8bb197a5ed0475666d553d0",
+      "original_five_fields": {
+        "title": "Was ist ein Planet in der Astronomie?",
+        "target_keyword": "planeten astronomie",
+        "category": "amateurastronomie-mond-planeten",
+        "article_type": "FAQ",
+        "plan_slot": "d7611984e44814e42443f007957bd9e3d59924878b4142b55d7b83ef9b8d8858"
+      },
+      "current_html_sha256": "fd685d063c0e46d8f49730b18506bd31809e16ea9297bb494e7f829859e26b0b"
+    },
+    {
+      "article_id": "article:8751e8c76747654ff0ea55a2",
+      "original_five_fields": {
+        "title": "Was ist Astrofotografie?",
+        "target_keyword": "Was ist Astrofotografie?",
+        "category": "astrofotografie-einstieg-setup",
+        "article_type": "FAQ",
+        "plan_slot": "3cc86bcdb1762d23294a9b8efe688bd09709689da0043849f4e0211dc8fc7e30"
+      },
+      "current_html_sha256": "56f2056e7f47fecf99cdeb148b240c77e1433820bef4377ac4f47930b376d0a2"
+    },
+    {
+      "article_id": "article:bacbd9ee204459c79c870575",
+      "original_five_fields": {
+        "title": "Das Kosmos Entdecker Teleskop nach seinen Einsatzmöglichkeiten beurteilen",
+        "target_keyword": "kosmos entdecker teleskop",
+        "category": "teleskop-astronomie-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "85b4b097a864dbb3c28e8e3289522631e7025212b32a6c3432ec83298cd21428"
+      },
+      "current_html_sha256": "64de26b594d9817be026a552015b981c598759c43eee57a13d104665ae01300e"
+    },
+    {
+      "article_id": "article:8278d18d1f9604e50f0e6791",
+      "original_five_fields": {
+        "title": "Planeten am Sternenhimmel erkennen und finden",
+        "target_keyword": "sternenhimmel planeten",
+        "category": "amateurastronomie-einstieg-himmelsorientierung",
+        "article_type": "Anleitung",
+        "plan_slot": "ab5530ddbea039f9d416c01e47af7f6d07a81738ecf031063ee57ac24bd0981d"
+      },
+      "current_html_sha256": "8dd015ac50396dba7e6d9d2bf57fae283117b76e69a7277368671dd36da8df16"
+    },
+    {
+      "article_id": "article:41db1f54368e493edbcd2e50",
+      "original_five_fields": {
+        "title": "Canon Kameras für die Astrofotografie nach ihren Eigenschaften beurteilen",
+        "target_keyword": "canon astrofotografie",
+        "category": "astrofotografie-optik-kamera-nachfuhrung",
+        "article_type": "Beratung",
+        "plan_slot": "16de560755a1820af7f973051e5ac2f9a7ae92c661741daf1b5123681053a36a"
+      },
+      "current_html_sha256": "3f471872b5b2b470457d305d305d11d4c7101db5deed85644254fdea80b01465"
+    },
+    {
+      "article_id": "article:67ce66e861433cdd64d7b3f8",
+      "original_five_fields": {
+        "title": "Welche Planeten gehören zu den inneren Planeten?",
+        "target_keyword": "innere planeten",
+        "category": "amateurastronomie-mond-planeten",
+        "article_type": "FAQ",
+        "plan_slot": "338c5a48d3bfbb81535131b1c08dd171fbdaa1475470951b81ba5f72a0efda4f"
+      },
+      "current_html_sha256": "3775c99720bb6180955d26e04137def151efbb83be4385b0a36ec32197f5130f"
+    },
+    {
+      "article_id": "article:e2e63e4a5e8ca46c347c4ab7",
+      "original_five_fields": {
+        "title": "Filter für die Astrofotografie nach Aufnahmemotiv auswählen",
+        "target_keyword": "astrofotografie filter",
+        "category": "astrofotografie-optik-kamera-nachfuhrung",
+        "article_type": "Beratung",
+        "plan_slot": "2faa4b4f7ec53b92be3dc6d0fd81c782bddbe0ec0001bc1ed706e28402a3c98d"
+      },
+      "current_html_sha256": "8a0b746133d06755d8dd5721192038f68d0d644d00dc49d5acfa672f9a1b83bf"
+    },
+    {
+      "article_id": "article:96663b5c77ab6b99e812db00",
+      "original_five_fields": {
+        "title": "Astrofotografie für Anfänger mit der ersten eigenen Himmelsaufnahme",
+        "target_keyword": "astrofotografie anfänger",
+        "category": "astrofotografie-einstieg-setup",
+        "article_type": "Anleitung",
+        "plan_slot": "957aaed7a2c15d5afb85adc3e344c070f9244e79a45a951aad204ba875aef26a"
+      },
+      "current_html_sha256": "da38126448faae237d4702803ee914ac87edd5e6032366c9fa4013823d8adfb3"
+    },
+    {
+      "article_id": "article:c511fd2fee82fe92de51447d",
+      "original_five_fields": {
+        "title": "Welche Arten von Planeten gibt es?",
+        "target_keyword": "planeten arten",
+        "category": "amateurastronomie-mond-planeten",
+        "article_type": "FAQ",
+        "plan_slot": "7a5839182328764d1aea4d422787eeed8f4f30026c35a7c01702386a5748fb24"
+      },
+      "current_html_sha256": "c75f14202749e8d7d825abfa1732ece2a0ab85d51cc339a0700da8f25c7b793b"
+    },
+    {
+      "article_id": "article:e5a20075f1255816eb2292c9",
+      "original_five_fields": {
+        "title": "Linsenteleskop und Spiegelteleskop im Vergleich",
+        "target_keyword": "Was ist besser, Linsen oder Spiegelteleskop?",
+        "category": "teleskop-astronomie-vergleich",
+        "article_type": "Vergleich",
+        "plan_slot": "0d7f440c916f9a7357d697966022b1de60b34e427749100d2cc88d35395656e6"
+      },
+      "current_html_sha256": "be910b7a741a814b9424416a83215dfbb9553b935a8c98bf2a9ae887c9372303"
+    },
+    {
+      "article_id": "article:25c6f48fd60c58cf8271611b",
+      "original_five_fields": {
+        "title": "Eine Kamera für die Astrofotografie nach Einsatzbereich auswählen",
+        "target_keyword": "astrofotografie kamera",
+        "category": "astrofotografie-optik-kamera-nachfuhrung",
+        "article_type": "Beratung",
+        "plan_slot": "1484b7f149d89d1f98c5af8deda919e7b3d5f9ba040eb94468359f39a2006883"
+      },
+      "current_html_sha256": "8f0979e1cc76bcb54775fa84b9280a66642072f5681e0841b0b763cb2c1edd56"
+    },
+    {
+      "article_id": "article:437aa2f41c079b13504646f8",
+      "original_five_fields": {
+        "title": "Lasius niger in der Ameisenhaltung pflegen",
+        "target_keyword": "ameisenhaltung lasius niger",
+        "category": "ameisenhaltung-einstieg-arten",
+        "article_type": "Pflege",
+        "plan_slot": "b81953d92742bc9af7389ce5d1e58f2d90689c77bb9d250981723adbdc1ea21a"
+      },
+      "current_html_sha256": "a53d97913ddce01fb3465f5c4035fbf07a67df150c9cc5d93cdb3e5ae3840428"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3820,
-          "length": 17,
-          "replacements": []
+          "article_id": "article:d75f04b803577b0520d75af7",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "bcf2c7c002f9ac8bca01fb3083afbb67a76f66916756ea4424935b858c096be8"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5964,
-          "length": 17,
-          "replacements": []
+          "article_id": "article:d46d6575323f8d7b4caba960",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "4fe947ef03de4405d89efc7eb87aaf4d94e53e4473e3836f706a183568889211"
+          }
+        },
+        {
+          "article_id": "article:d645fa5bb31d4f4804d15c5c",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8214f1f7e8ef4044d67dcead3cef463352999759795bab2459b06669146fd40a"
+          }
+        },
+        {
+          "article_id": "article:1254ec21bc8745681c1a9f93",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "3cb4ef898a1d7f319b326693efb0bf8ca4185158bd30e4973ec5b72fc34321e3"
+          }
+        },
+        {
+          "article_id": "article:dec1aee504771a0113f45d7d",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "445e770ca28cf1db4fb80f284d64dc300c227e4add84b152e0623f4344aa3aa1"
+          }
+        },
+        {
+          "article_id": "article:a8bb197a5ed0475666d553d0",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "fd685d063c0e46d8f49730b18506bd31809e16ea9297bb494e7f829859e26b0b"
+          }
+        },
+        {
+          "article_id": "article:bacbd9ee204459c79c870575",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "64de26b594d9817be026a552015b981c598759c43eee57a13d104665ae01300e"
+          }
+        },
+        {
+          "article_id": "article:8278d18d1f9604e50f0e6791",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8dd015ac50396dba7e6d9d2bf57fae283117b76e69a7277368671dd36da8df16"
+          }
+        },
+        {
+          "article_id": "article:41db1f54368e493edbcd2e50",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "3f471872b5b2b470457d305d305d11d4c7101db5deed85644254fdea80b01465"
+          }
+        },
+        {
+          "article_id": "article:67ce66e861433cdd64d7b3f8",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "3775c99720bb6180955d26e04137def151efbb83be4385b0a36ec32197f5130f"
+          }
+        },
+        {
+          "article_id": "article:e2e63e4a5e8ca46c347c4ab7",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8a0b746133d06755d8dd5721192038f68d0d644d00dc49d5acfa672f9a1b83bf"
+          }
+        },
+        {
+          "article_id": "article:96663b5c77ab6b99e812db00",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "da38126448faae237d4702803ee914ac87edd5e6032366c9fa4013823d8adfb3"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:d46d6575323f8d7b4caba960",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 902,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:1254ec21bc8745681c1a9f93",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 910,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:dec1aee504771a0113f45d7d",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0991,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:dec1aee504771a0113f45d7d",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              165,
+              144,
+              150,
+              144,
+              106
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:a8bb197a5ed0475666d553d0",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              148,
+              140,
+              138,
+              168,
+              103
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:41db1f54368e493edbcd2e50",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 905,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:67ce66e861433cdd64d7b3f8",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              144,
+              148,
+              144,
+              157,
+              104
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:c511fd2fee82fe92de51447d",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 903,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:e5a20075f1255816eb2292c9",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              153,
+              171,
+              134,
+              132,
+              111
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:25c6f48fd60c58cf8271611b",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 905,
+            "min": 750,
+            "max": 900
+          }
         }
       ]
     }
@@ -29,6 +468,7 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/efa34c18d732ab854abb873e47bf275b7c8989a033ad1541c356d9c0cc62631f.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
   "publish_allowed": false
 }
