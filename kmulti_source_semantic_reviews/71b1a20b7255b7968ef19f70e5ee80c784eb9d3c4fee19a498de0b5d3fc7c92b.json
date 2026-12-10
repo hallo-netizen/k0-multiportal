@@ -1,0 +1,340 @@
+{
+  "contract": "KMULTI_HAB_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1",
+  "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_BY_ORIGINAL_SOURCE_OWNER",
+  "original_portal_id": "hab_und_bewahr",
+  "source_batch_sha256": "71b1a20b7255b7968ef19f70e5ee80c784eb9d3c4fee19a498de0b5d3fc7c92b",
+  "original_author_manuscript_blob_sha": "4b2cec34a42ce024eb462a79f4aab98fa81febb3",
+  "original_source_receipt_sha256": "e595b6a89d71ddace97f44f046af17c2c042739b8e769b3af3168a031b46a7ca",
+  "reviewer": "ORIGINAL_KMULTI_HAB_SOURCE_OWNER",
+  "independent_human_review_claimed": false,
+  "review_method": "Review of the actual five current manuscripts against the frozen 21 original source claims and their scope, after the actual author and LanguageTool repair. The current table matrices are reviewed for reader value. No renewed source retrieval or independent human review claimed.",
+  "original_official_source_count": 10,
+  "reviewed_article_count": 5,
+  "reviewed_fact_count": 21,
+  "unresolved_semantic_findings": 0,
+  "publish_allowed": false,
+  "wordpress_import_created": false,
+  "items": [
+    {
+      "article_id": "article:1269dc77da5029d2e6dc31c9",
+      "plan_slot": "93be737740eb9ebe18a1bd40b54794ef51b00830157aacecb1838b7046d1f330",
+      "html_sha256": "72fe7cafecffb7a37cf341fec466f45941e78c19171f6e243c4da558991227fa",
+      "fact_ids": [
+        "cb047df223b5d363",
+        "ee5e1220ef8cf772",
+        "f05d92e92ce6a244",
+        "b694d14dcc13b1f7"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "The article confines the Stiftung Warentest statements to anonymous retail procurement, night imaging and mobile notification assessment; it explicitly rejects ranking from the unsorted free sample. No winner, scores or unsupported individual-device performance is asserted.",
+        "The indoor versus entrance comparison is a planning matrix, not a purported test result. It gives distinct image, lighting, notice, placement and privacy considerations."
+      ],
+      "table_content_review": {
+        "article_id": "article:1269dc77da5029d2e6dc31c9",
+        "article_html_sha256": "72fe7cafecffb7a37cf341fec466f45941e78c19171f6e243c4da558991227fa",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Kriterium",
+                "Innenraum",
+                "Eingangsbereich"
+              ],
+              "rows": [
+                [
+                  "Bild bei Tag",
+                  "Person im Raum",
+                  "Gesicht am Eingang"
+                ],
+                [
+                  "Bild bei Nacht",
+                  "Dunkler Raum",
+                  "Unbeleuchteter Zugang"
+                ],
+                [
+                  "Meldung",
+                  "Relevante Bewegung",
+                  "Ankunft einer Person"
+                ],
+                [
+                  "Montage",
+                  "Geeigneter Raumstandort",
+                  "Geeigneter Außenstandort"
+                ],
+                [
+                  "Privatsphäre",
+                  "Mitbewohner berücksichtigen",
+                  "Fremde Flächen ausnehmen"
+                ]
+              ]
+            },
+            "reader_task": "Kameras für die Hausüberwachung anhand von Tests vergleichen",
+            "reason": "The five rows differentiate the practical test criteria for indoor and entrance use without implying performance rankings."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:c7f9cd87108ac86c4e9768d5",
+      "plan_slot": "15f98593bf3c49a644c89f86444abab6eb3c5f56b050f2762e3ab4d0a6032c47",
+      "html_sha256": "f22bf88475db6264f8bc907933517caf6491ab4bfdbecec110c0875445a6b412",
+      "fact_ids": [
+        "ad15cb22cc18818e",
+        "d2f701f605c318b4",
+        "703ca048bf4d0f10",
+        "3776d5177ac8fead"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "The Bosch examples remain model-specific: integrated siren and independent use of the indoor camera, radio connection via the controller, no 5 GHz WLAN for the named cameras, and missing event data and clips when the indoor camera loses Internet. No extrapolation to other models or claim about local alarm behavior during an outage.",
+        "The matrix distinguishes single camera and central system by covered areas, communication, expansion, operation and failure questions; these are selection requirements, not unsupported performance claims."
+      ],
+      "table_content_review": {
+        "article_id": "article:c7f9cd87108ac86c4e9768d5",
+        "article_html_sha256": "f22bf88475db6264f8bc907933517caf6491ab4bfdbecec110c0875445a6b412",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Merkmal",
+                "Einzelkamera",
+                "Anlage mit Zentrale"
+              ],
+              "rows": [
+                [
+                  "Alarmbereiche",
+                  "Vorgesehener Kamerabereich",
+                  "Mehrere geplante Bereiche"
+                ],
+                [
+                  "Geräteverbindung",
+                  "Modellabhängige Anbindung",
+                  "Unterstützte Funkkomponenten"
+                ],
+                [
+                  "Erweiterung",
+                  "Kamerafunktionen",
+                  "Kompatible Melder"
+                ],
+                [
+                  "Bedienung",
+                  "Kameraeinstellungen",
+                  "Gemeinsame Steuerung"
+                ],
+                [
+                  "Verbindungsausfall",
+                  "Kameraverhalten klären",
+                  "Zentrale und Kamera prüfen"
+                ]
+              ]
+            },
+            "reader_task": "WLAN Alarmanlagen mit Kamera auswählen",
+            "reason": "The five rows distinguish the actual planning requirements for a single camera and a central alarm system."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:32114b15a4a390c1e7d3b7a0",
+      "plan_slot": "b9de45f5efed801a39a389a3bad45b468a73d5629b7fae8152e691df32f3d3e3",
+      "html_sha256": "584265983118b53e612e8c563d64d6409afca7b9962eb088291a4d7790e49551",
+      "fact_ids": [
+        "490a030f7b0e8e01",
+        "0cdc69a6c5dd8e33",
+        "3e1c2657114b18aa",
+        "9b3229205ad339ad",
+        "79c372d1bdc28c7e"
+      ],
+      "reviewed_source_claim_count": 5,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "The Ring statements concern the required second factor, authorized devices, security update information, cloud video encryption and optional end-to-end encryption with specified feature restrictions. The text does not claim that these measures guarantee safety.",
+        "The matrix gives five distinct controls and a corresponding owner action; it does not imply a guarantee or unverified update term."
+      ],
+      "table_content_review": {
+        "article_id": "article:32114b15a4a390c1e7d3b7a0",
+        "article_html_sha256": "584265983118b53e612e8c563d64d6409afca7b9962eb088291a4d7790e49551",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Funktion",
+                "Nutzen",
+                "Eigene Aufgabe"
+              ],
+              "rows": [
+                [
+                  "Anmeldung",
+                  "Zweiter Nachweis",
+                  "Zugangsmittel schützen"
+                ],
+                [
+                  "Endgeräte",
+                  "Zugangsübersicht",
+                  "Unklare Einträge klären"
+                ],
+                [
+                  "Cloud-Videos",
+                  "Verschlüsselte Speicherung",
+                  "Speicherbedarf beurteilen"
+                ],
+                [
+                  "Zusatzverschlüsselung",
+                  "Weitergehender Schutz",
+                  "Funktionsverzicht abwägen"
+                ],
+                [
+                  "Sicherheitsupdates",
+                  "Information zur Versorgung",
+                  "Gerätestatus beachten"
+                ]
+              ]
+            },
+            "reader_task": "Wie sicher sind Ring Kameras für den privaten Einsatz?",
+            "reason": "Five distinct security functions are linked to concrete account-owner tasks."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:6b34e95c14efe455d42f3016",
+      "plan_slot": "1a2af69ea6bbbbc594c3ed7ff4db4c3af9e4386ed2bc55b490611b7b3194c307",
+      "html_sha256": "24f7c32e63251fec29b6a6e457d6e865f5d3d6fc06f8b705943b2fcc587b05cc",
+      "fact_ids": [
+        "3555c19f5c3121c9",
+        "e955ad6a50bcd9a3",
+        "e8b4e07d793b0b5d",
+        "36103ce67d9476a0"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "The P1377 event-rule and motion-recording statements are limited to that model. The relay and virtual input are described as the manufacturer's documented example, not universal compatibility or a wiring instruction. The text leaves outage behavior and cross-model compatibility to the actual suppliers.",
+        "The matrix distinguishes camera events and external events by trigger, condition, response, dependency and the necessary documentation. These are concrete distinctions supported by the two source descriptions."
+      ],
+      "table_content_review": {
+        "article_id": "article:6b34e95c14efe455d42f3016",
+        "article_html_sha256": "24f7c32e63251fec29b6a6e457d6e865f5d3d6fc06f8b705943b2fcc587b05cc",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Merkmal",
+                "Kameraereignis",
+                "Externes Ereignis"
+              ],
+              "rows": [
+                [
+                  "Auslöser",
+                  "Bewegung im Bild",
+                  "Türsensor als Beispiel"
+                ],
+                [
+                  "Bedingung",
+                  "Kameraregel",
+                  "Empfangenes Signal"
+                ],
+                [
+                  "Reaktion",
+                  "Vorgesehene Aufzeichnung",
+                  "Vereinbarte Kameraaktion"
+                ],
+                [
+                  "Abhängigkeit",
+                  "Kamerafunktion",
+                  "Zusammenarbeit mehrerer Geräte"
+                ],
+                [
+                  "Nachweis",
+                  "Kameradokumentation",
+                  "Dokumentation aller Beteiligten"
+                ]
+              ]
+            },
+            "reader_task": "Alarmanlagen mit IP Kameras kombinieren",
+            "reason": "Five separate aspects clarify camera-triggered versus externally triggered recording and compatibility."
+          }
+        ]
+      }
+    },
+    {
+      "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+      "plan_slot": "58daa3bb8f3bd139762980e2e04920b8afeecf497a23c0613f1f888e07aeb273",
+      "html_sha256": "9cdc89b1dd33a8e88ef6a649358a1ff187cca4b6aec9f7b310a218bb4bee66d3",
+      "fact_ids": [
+        "1dce049c2e889107",
+        "7df9b0da8dfb8644",
+        "6114144390b448cc",
+        "dd45f5617eaf15b9"
+      ],
+      "reviewed_source_claim_count": 4,
+      "article_visible_paragraphs_reviewed": true,
+      "unsupported_new_factual_assertions": [],
+      "full_article_semantic_approval": true,
+      "scope_notes": [
+        "The study is accurately limited to optical versus radio-frequency detection, the tested physical RF detector's sensitivity to other signals and the researchers' warning about unreliable consumer devices. The British government source supplies only the power and video transfer or storage requirement. No detection guarantees, evasion instructions or unsupported product ratings are asserted.",
+        "The table compares kinds of evidence, the one specific RF study finding versus no individual optical assessment presented here, and the limitations of positive and negative indications. It supports cautious interpretation rather than implying reliable detection."
+      ],
+      "table_content_review": {
+        "article_id": "article:5466b5ee8f09047e0fbf2c5c",
+        "article_html_sha256": "9cdc89b1dd33a8e88ef6a649358a1ff187cca4b6aec9f7b310a218bb4bee66d3",
+        "status": "PASS",
+        "candidate_adds_reader_value": true,
+        "tables": [
+          {
+            "candidate": {
+              "headers": [
+                "Merkmal",
+                "Linsendetektor",
+                "Funkdetektor"
+              ],
+              "rows": [
+                [
+                  "Erfasster Hinweis",
+                  "Optisches Merkmal",
+                  "Funksignal"
+                ],
+                [
+                  "Studienbefund",
+                  "Hier keine Einzelbewertung",
+                  "Empfindlich für andere Signale"
+                ],
+                [
+                  "Auffälligkeit",
+                  "Hinweis zur Abklärung",
+                  "Signal zur Abklärung"
+                ],
+                [
+                  "Unauffälliges Ergebnis",
+                  "Keine verlässliche Entwarnung",
+                  "Kein sicherer Ausschluss"
+                ]
+              ]
+            },
+            "reader_task": "Detektoren für Kameras und Wanzen vergleichen",
+            "reason": "Four rows distinguish detection indications, the actual RF study finding and the limitations of both positive and negative indications."
+          }
+        ]
+      }
+    }
+  ]
+}
