@@ -2,10 +2,155 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "f9ed332219ce6f9068862676ab6b045aac33dbe4643f2d9c406e66d990bd2a27",
-  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
-  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
-  "reason": "ORIGINAL_RESEARCH_OWNER_REPAIR_REQUIRED:SOURCE_NOT_ON_APPROVED_ORIGINAL_PUBLISHERS:SOURCE_OWNER_REVIEW_REQUIRED",
-  "next_submission_same_existing_file": "kmulti_research_requests/f9ed332219ce6f9068862676ab6b045aac33dbe4643f2d9c406e66d990bd2a27.json",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
+    {
+      "article_id": "article:39dbeff94f5a882f5bdc84e1",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2343,
+          "length": 7,
+          "replacements": [
+            "Alabama",
+            "Ramadama",
+            "Agatha",
+            "Atacama",
+            "Academy",
+            "Agata",
+            "Agatas",
+            "Apadana"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4135,
+          "length": 15,
+          "replacements": [
+            "Althofzeitpunkt",
+            "Rothofzeitpunkt",
+            "Nothofzeitpunkt",
+            "Osthofzeitpunkt"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4235,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4935,
+          "length": 14,
+          "replacements": [
+            "wasserspaltende",
+            "Gassehaltende"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:9a5ea3a8ea93a04be293fb9e",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1662,
+          "length": 12,
+          "replacements": [
+            "ausgestopften",
+            "ausgelobten",
+            "aufgetupften",
+            "ausgebufften",
+            "ausgedorrten",
+            "ausgedörrten",
+            "ausgeklopften",
+            "ausgerupften",
+            "ausgestoppten",
+            "ausklopfen",
+            "ausklopften",
+            "auskämpfen",
+            "auskämpften",
+            "ausstopfen",
+            "ausstopften",
+            "umgetopften",
+            "ausgeduftet"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:73a6fce6385499ed8dd2548d",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3506,
+          "length": 6,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:23a23d9f80889ffb5043639a",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3463,
+          "length": 6,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4068,
+          "length": 16,
+          "replacements": [
+            "Querschnittstücke",
+            "Überschnittstücke"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4860,
+          "length": 14,
+          "replacements": [
+            "Schnittarbeit",
+            "Schnittbargeld",
+            "Schnittbauzeit",
+            "Schnittbankett",
+            "Schnittparkett",
+            "Schnittbarke",
+            "Schnittbarwert",
+            "Schnittbarken",
+            "Schnittkargheit",
+            "Schnittbackzeit",
+            "Schnittbargelds",
+            "Schnittbarkredit",
+            "Schnittbarset",
+            "Schnittbaugeld",
+            "Schnittblockzeit",
+            "Schnittparkzeit",
+            "Schnittbarzeit",
+            "Schnittbarkent",
+            "Schnittbarkeil",
+            "Schnittbarneid"
+          ]
+        }
+      ]
+    }
+  ],
+  "next_submission_same_existing_file": "kmulti_author_drafts/f9ed332219ce6f9068862676ab6b045aac33dbe4643f2d9c406e66d990bd2a27.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
   "publish_allowed": false
