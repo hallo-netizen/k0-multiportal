@@ -2,21 +2,169 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "f9ed332219ce6f9068862676ab6b045aac33dbe4643f2d9c406e66d990bd2a27",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:39dbeff94f5a882f5bdc84e1",
+    "article:148978c5bdf61c7eb6886abd",
+    "article:9a5ea3a8ea93a04be293fb9e",
+    "article:73a6fce6385499ed8dd2548d",
+    "article:23a23d9f80889ffb5043639a"
+  ],
+  "current_original_wordpress_articles": [
     {
       "article_id": "article:39dbeff94f5a882f5bdc84e1",
+      "original_five_fields": {
+        "title": "Kann man normale Erde für Bonsai verwenden?",
+        "target_keyword": "Kann man normale Erde für Bonsai nehmen?",
+        "category": "bonsai-substrat-umtopfen",
+        "article_type": "FAQ",
+        "plan_slot": "bec2711baac599d7cedd95185f100315edf7d19d003e359ff6f43b23ea8aaf71"
+      },
+      "current_html_sha256": "9351f18ebd19f86299d18eb18f23df0a390be43275e80c075ed221b1351ae99f"
+    },
+    {
+      "article_id": "article:148978c5bdf61c7eb6886abd",
+      "original_five_fields": {
+        "title": "Welcher Bonsai ist der schönste?",
+        "target_keyword": "Welcher Bonsai ist der schönste?",
+        "category": "bonsai-einstieg-baumwahl",
+        "article_type": "FAQ",
+        "plan_slot": "d9e122de93e806380f1fec24da4d8dd5ab4b59604a4d298c6a84fe51a76ecbdd"
+      },
+      "current_html_sha256": "0e10cd93cab4a7d9b63a073e2b28a51b8dac187b344ffb08a14e177e465a4ec2"
+    },
+    {
+      "article_id": "article:9a5ea3a8ea93a04be293fb9e",
+      "original_five_fields": {
+        "title": "Erdbeerpflanzen für den eigenen Anbau auswählen und kaufen",
+        "target_keyword": "erdbeerpflanzen kaufen",
+        "category": "gaertnern-pflanzen-pflanzzeiten",
+        "article_type": "Beratung",
+        "plan_slot": "398f4765342fd5cf5e2f42b6d819bdb689b9a506f58ffda7e4a371cdb30d5cb7"
+      },
+      "current_html_sha256": "da2b9d046ac35edbf5643418e08f392431e0f42bb43b3340aaf6560abdcca15a"
+    },
+    {
+      "article_id": "article:73a6fce6385499ed8dd2548d",
+      "original_five_fields": {
+        "title": "Architekturmodellbau lernen mit dem ersten eigenen Modell",
+        "target_keyword": "architekturmodellbau lernen",
+        "category": "architekturmodellbau-einstieg-und-massstab",
+        "article_type": "Anleitung",
+        "plan_slot": "8568e6acec865c123d2394b3d80d6afd6c0787f090e47f2b046cfed9e655c43e"
+      },
+      "current_html_sha256": "9666321bb044d2a8f52cd1bd6eacfbf6604ba3dc9ee0562cd958db8dd4cbfcf1"
+    },
+    {
+      "article_id": "article:23a23d9f80889ffb5043639a",
+      "original_five_fields": {
+        "title": "Materialien für den Architekturmodellbau auswählen",
+        "target_keyword": "architektur modellbau materialien",
+        "category": "architekturmodellbau-materialien-und-zuschnitt",
+        "article_type": "Beratung",
+        "plan_slot": "8fb45194e7ac21b80c0cbe9dec7d06c20915eda5b878b8e361a2c7e5dc45b6a8"
+      },
+      "current_html_sha256": "5d2e9eff16169ee9cc3717cb95d0ef2ce25c2ea82ad4b9b17fb453c113cb6b04"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "KOMMA_ZWISCHEN_HAUPT_UND_NEBENSATZ",
-          "message": "Hier sollte ein Komma eingefügt werden, wenn es sich bei dem hinteren Satzteil um einen Nebensatz handelt.",
-          "offset": 5002,
-          "length": 11,
-          "replacements": [
-            "abführt, ist"
-          ]
+          "article_id": "article:39dbeff94f5a882f5bdc84e1",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "9351f18ebd19f86299d18eb18f23df0a390be43275e80c075ed221b1351ae99f"
+          }
+        },
+        {
+          "article_id": "article:148978c5bdf61c7eb6886abd",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "0e10cd93cab4a7d9b63a073e2b28a51b8dac187b344ffb08a14e177e465a4ec2"
+          }
+        },
+        {
+          "article_id": "article:9a5ea3a8ea93a04be293fb9e",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "da2b9d046ac35edbf5643418e08f392431e0f42bb43b3340aaf6560abdcca15a"
+          }
+        },
+        {
+          "article_id": "article:23a23d9f80889ffb5043639a",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "5d2e9eff16169ee9cc3717cb95d0ef2ce25c2ea82ad4b9b17fb453c113cb6b04"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:148978c5bdf61c7eb6886abd",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              121,
+              120,
+              121,
+              126,
+              97
+            ],
+            "min": 100,
+            "max": 220
+          }
+        },
+        {
+          "article_id": "article:73a6fce6385499ed8dd2548d",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              123,
+              128,
+              116,
+              122,
+              95
+            ],
+            "min": 100,
+            "max": 220
+          }
+        },
+        {
+          "article_id": "article:23a23d9f80889ffb5043639a",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              125,
+              115,
+              113,
+              120,
+              97
+            ],
+            "min": 100,
+            "max": 220
+          }
         }
       ]
     }
@@ -24,6 +172,109 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/f9ed332219ce6f9068862676ab6b045aac33dbe4643f2d9c406e66d990bd2a27.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:39dbeff94f5a882f5bdc84e1",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "9351f18ebd19f86299d18eb18f23df0a390be43275e80c075ed221b1351ae99f"
+          }
+        },
+        {
+          "article_id": "article:148978c5bdf61c7eb6886abd",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "0e10cd93cab4a7d9b63a073e2b28a51b8dac187b344ffb08a14e177e465a4ec2"
+          }
+        },
+        {
+          "article_id": "article:9a5ea3a8ea93a04be293fb9e",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "da2b9d046ac35edbf5643418e08f392431e0f42bb43b3340aaf6560abdcca15a"
+          }
+        },
+        {
+          "article_id": "article:23a23d9f80889ffb5043639a",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "5d2e9eff16169ee9cc3717cb95d0ef2ce25c2ea82ad4b9b17fb453c113cb6b04"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:148978c5bdf61c7eb6886abd",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              121,
+              120,
+              121,
+              126,
+              97
+            ],
+            "min": 100,
+            "max": 220
+          }
+        },
+        {
+          "article_id": "article:73a6fce6385499ed8dd2548d",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              123,
+              128,
+              116,
+              122,
+              95
+            ],
+            "min": 100,
+            "max": 220
+          }
+        },
+        {
+          "article_id": "article:23a23d9f80889ffb5043639a",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              125,
+              115,
+              113,
+              120,
+              97
+            ],
+            "min": 100,
+            "max": 220
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
