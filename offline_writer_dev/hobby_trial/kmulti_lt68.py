@@ -68,7 +68,9 @@ OFFICIAL_SPECIALIST_TERMS = {
 HOBBY_FIRST_PARTY_SPELLINGS = {
     # Original LT68 findings 48369475298; exact linked publisher and model spellings only.
     'prusa3d.com': frozenset({'Prusa', 'CORE', 'One'}),
-    'help.prusa3d.com': frozenset({'Prusa', 'Prusa-Dokumentation', 'PrusaSlicer', 'PETG'}),
+    'help.prusa3d.com': frozenset({'Prusa', 'Prusa-Dokumentation', 'PrusaSlicer', 'PETG', 'MSLA'}),
+    # Original LT68 findings 48798328466; exact documented source terminology.
+    'blog.prusa3d.com': frozenset({'Prusa', 'Lithophane'}),
     'boardgammon.com': frozenset({'Boardgammon'}),
     'brickset.com': frozenset({'Brickset'}),
     # Original LT68 findings 47809297926; exact source-bound proper names.
@@ -77,7 +79,7 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
     'biokids.umich.edu': frozenset({'BioKIDS'}),
     'antcube.shop': frozenset({'ANTCUBE', 'Messor', 'barbarus', 'Camponotus', 'nicobarensis'}),
     # Original LT68 findings 48783707573; exact article names and product terms in the captured sources only.
-    'de.wikipedia.org': frozenset({'Messor', 'barbarus'}),
+    'de.wikipedia.org': frozenset({'Messor', 'barbarus', 'DTF-Druck', 'DTF-Verfahren'}),
     'en.wikipedia.org': frozenset({'Messor', 'barbarus', 'Formicarium', 'Sculpteo', 'Shapeways', 'Bambu', 'Lite', 'Creality'}),
     # Original LT68 findings 48791426176; exact names in the captured material and QR documentation.
     'eos.info': frozenset({'AlSi'}),
