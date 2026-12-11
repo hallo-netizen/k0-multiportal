@@ -78,7 +78,10 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
     'antcube.shop': frozenset({'ANTCUBE', 'Messor', 'barbarus', 'Camponotus', 'nicobarensis'}),
     # Original LT68 findings 48783707573; exact article names and product terms in the captured sources only.
     'de.wikipedia.org': frozenset({'Messor', 'barbarus'}),
-    'en.wikipedia.org': frozenset({'Messor', 'barbarus', 'Formicarium', 'Sculpteo', 'Shapeways', 'Bambu', 'Lite'}),
+    'en.wikipedia.org': frozenset({'Messor', 'barbarus', 'Formicarium', 'Sculpteo', 'Shapeways', 'Bambu', 'Lite', 'Creality'}),
+    # Original LT68 findings 48791426176; exact names in the captured material and QR documentation.
+    'eos.info': frozenset({'AlSi'}),
+    'qrcode.com': frozenset({'Denso'}),
     'rowohlt.de': frozenset({'Foitzik'}),
     'diplomica-verlag.de': frozenset({'Formikarien'}),
     # Exact original book titles/author names verified from the linked publishers.
