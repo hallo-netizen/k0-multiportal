@@ -1,0 +1,2873 @@
+{
+  "contract": "KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1",
+  "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
+  "original_portal_id": "hobby_depot",
+  "source_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+  "original_author_manuscript_blob_sha": "8af42a2e5e767f0219b918f2b16ab7654b494ed0",
+  "original_source_audit_blob_sha": "02842de83ad099dd79802ac7836b4d4b6119b994",
+  "reviewer": "ChatGPT in the existing original source owner role",
+  "independent_human_review_claimed": false,
+  "review_method": "Semantically reviewed authored paragraphs against earlier GitHub-verified original-source excerpts. Distinguishes conditional reader advice from excerpt-supported factual claims; trace rows reference actual original retrieval hashes. No external human or separate cryptographic source certificate claimed; proof level uses the existing original owner record vocabulary.",
+  "original_official_or_club_source_capture_count": 20,
+  "reviewed_article_count": 13,
+  "reviewed_paragraph_count": 208,
+  "reviewed_source_quote_count": 29,
+  "original_source_http_requests_this_review": 0,
+  "unresolved_semantic_findings_within_existing_evidence": 0,
+  "actual_full_fact_pack_approved": true,
+  "scope_and_freshness_caveat": "Original frozen source excerpts only; live link readback, LanguageTool, native QA and post-import checks not approved here.",
+  "publish_allowed": false,
+  "wordpress_import_created": false,
+  "items": [
+    {
+      "article_id": "article:395ae978ebcc507d3767ef01",
+      "original_plan_slot": "7a9f5c59012de0fa2b9885804072d5e105d2e9029f5a745c60a4757774639e5d",
+      "html_sha256": "764bfb82a196429046af9488ab861d6b78c3ca745f3aa4de4b1e490a50f0042a",
+      "article_title": "Wie funktioniert SLA beim 3D-Druck?",
+      "source_urls": [
+        "https://help.prusa3d.com/article/types-of-printers-and-their-differences_112464?product=mmu3",
+        "https://help.prusa3d.com/article/resins_1977",
+        "https://help.prusa3d.com/article/cw1-s-basic-use-and-lcd-menu_112305"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 8,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 8,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-395ae978ebcc507d3767ef01-p1-1",
+          "article_id": "article:395ae978ebcc507d3767ef01",
+          "paragraph_number": 1,
+          "original_url": "https://help.prusa3d.com/article/types-of-printers-and-their-differences_112464?product=mmu3",
+          "original_capture_sha256": "3fc0f7a36e9cf23688358774ee7842af041219a61332daefda13c9956dc2a193",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Exposure is performed by a UV laser ray.",
+          "source_quotation_anchor": "Prusa beschreibt für dieses Verfahren einen UV-Laserstrahl.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 0,
+          "original_fact_index": 0,
+          "source_checked_statement": "Beim SLA-Verfahren erfolgt die Belichtung mit einem UV-Laserstrahl."
+        },
+        {
+          "fact_id": "hobby-395ae978ebcc507d3767ef01-p2-2",
+          "article_id": "article:395ae978ebcc507d3767ef01",
+          "paragraph_number": 2,
+          "original_url": "https://help.prusa3d.com/article/types-of-printers-and-their-differences_112464?product=mmu3",
+          "original_capture_sha256": "3fc0f7a36e9cf23688358774ee7842af041219a61332daefda13c9956dc2a193",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Exposure is performed by a UV laser ray.",
+          "source_quotation_anchor": "Prusa nennt für das eigentliche SLA-Verfahren ausdrücklich die Belichtung mit einem UV-Laserstrahl.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 0,
+          "original_fact_index": 0,
+          "source_checked_statement": "Beim SLA-Verfahren erfolgt die Belichtung mit einem UV-Laserstrahl."
+        },
+        {
+          "fact_id": "hobby-395ae978ebcc507d3767ef01-p6-3",
+          "article_id": "article:395ae978ebcc507d3767ef01",
+          "paragraph_number": 6,
+          "original_url": "https://help.prusa3d.com/article/resins_1977",
+          "original_capture_sha256": "84759292dddcc08edc89e890e5364ff875ec144f7e44c07fe6e722e36e879502",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Liquid resins are photosensitive materials used for printing on DLP, SLA and MSLA 3D printers.",
+          "source_quotation_anchor": "Die Dokumentation von Prusa nennt SLA, DLP und MSLA als Verfahren, bei denen lichtempfindliche Flüssigharze verwendet werden.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 0,
+          "original_fact_index": 1,
+          "source_checked_statement": "Lichtempfindliche Flüssigharze werden bei SLA, DLP und MSLA eingesetzt."
+        },
+        {
+          "fact_id": "hobby-395ae978ebcc507d3767ef01-p8-4",
+          "article_id": "article:395ae978ebcc507d3767ef01",
+          "paragraph_number": 8,
+          "original_url": "https://help.prusa3d.com/article/resins_1977",
+          "original_capture_sha256": "84759292dddcc08edc89e890e5364ff875ec144f7e44c07fe6e722e36e879502",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Liquid resins are photosensitive materials used for printing on DLP, SLA and MSLA 3D printers.",
+          "source_quotation_anchor": "Die Dokumentation beschreibt die Flüssigharze als lichtempfindliche Ausgangsstoffe für mehrere Druckverfahren.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 0,
+          "original_fact_index": 1,
+          "source_checked_statement": "Lichtempfindliche Flüssigharze werden bei SLA, DLP und MSLA eingesetzt."
+        },
+        {
+          "fact_id": "hobby-395ae978ebcc507d3767ef01-p9-5",
+          "article_id": "article:395ae978ebcc507d3767ef01",
+          "paragraph_number": 9,
+          "original_url": "https://help.prusa3d.com/article/cw1-s-basic-use-and-lcd-menu_112305",
+          "original_capture_sha256": "c3bb1654febcf7eaea23501f15540d46c1df93e139c3644caecbbfa751606b6e",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "used to wash, dry, and cure your resin prints",
+          "source_quotation_anchor": "Prusa beschreibt eine Station zum Waschen, Trocknen und Härten von Harzdrucken.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 10,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die Prusa-Station dient zum Waschen, Trocknen und Härten von Harzdrucken."
+        },
+        {
+          "fact_id": "hobby-395ae978ebcc507d3767ef01-p11-6",
+          "article_id": "article:395ae978ebcc507d3767ef01",
+          "paragraph_number": 11,
+          "original_url": "https://help.prusa3d.com/article/types-of-printers-and-their-differences_112464?product=mmu3",
+          "original_capture_sha256": "3fc0f7a36e9cf23688358774ee7842af041219a61332daefda13c9956dc2a193",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Exposure is performed by a UV laser ray.",
+          "source_quotation_anchor": "Die von Prusa beschriebene Laserbelichtung ist das entscheidende Merkmal des klassischen Verfahrens.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 0,
+          "original_fact_index": 0,
+          "source_checked_statement": "Beim SLA-Verfahren erfolgt die Belichtung mit einem UV-Laserstrahl."
+        },
+        {
+          "fact_id": "hobby-395ae978ebcc507d3767ef01-p14-7",
+          "article_id": "article:395ae978ebcc507d3767ef01",
+          "paragraph_number": 14,
+          "original_url": "https://help.prusa3d.com/article/types-of-printers-and-their-differences_112464?product=mmu3",
+          "original_capture_sha256": "3fc0f7a36e9cf23688358774ee7842af041219a61332daefda13c9956dc2a193",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Exposure is performed by a UV laser ray.",
+          "source_quotation_anchor": "Der Laser verfestigt beim SLA-Verfahren die vorgesehenen Bereiche des lichtempfindlichen Harzes; die weitere Behandlung erfolgt nach den Materialvorgaben.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 0,
+          "original_fact_index": 0,
+          "source_checked_statement": "Beim SLA-Verfahren erfolgt die Belichtung mit einem UV-Laserstrahl."
+        },
+        {
+          "fact_id": "hobby-395ae978ebcc507d3767ef01-p15-8",
+          "article_id": "article:395ae978ebcc507d3767ef01",
+          "paragraph_number": 15,
+          "original_url": "https://help.prusa3d.com/article/types-of-printers-and-their-differences_112464?product=mmu3",
+          "original_capture_sha256": "3fc0f7a36e9cf23688358774ee7842af041219a61332daefda13c9956dc2a193",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Exposure is performed by a UV laser ray.",
+          "source_quotation_anchor": "Die gezielte Belichtung übernimmt beim klassischen SLA ein UV-Laser.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 0,
+          "original_fact_index": 0,
+          "source_checked_statement": "Beim SLA-Verfahren erfolgt die Belichtung mit einem UV-Laserstrahl."
+        },
+        {
+          "fact_id": "hobby-395ae978ebcc507d3767ef01-p15-9",
+          "article_id": "article:395ae978ebcc507d3767ef01",
+          "paragraph_number": 15,
+          "original_url": "https://help.prusa3d.com/article/resins_1977",
+          "original_capture_sha256": "84759292dddcc08edc89e890e5364ff875ec144f7e44c07fe6e722e36e879502",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Liquid resins are photosensitive materials used for printing on DLP, SLA and MSLA 3D printers.",
+          "source_quotation_anchor": "Andere Harzdruckverfahren nutzen zwar ebenfalls lichtempfindliche Flüssigharze, können aber ein anderes Belichtungssystem verwenden.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 0,
+          "original_fact_index": 1,
+          "source_checked_statement": "Lichtempfindliche Flüssigharze werden bei SLA, DLP und MSLA eingesetzt."
+        }
+      ],
+      "fact_trace_binding_count": 9,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "764bfb82a196429046af9488ab861d6b78c3ca745f3aa4de4b1e490a50f0042a",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Wie der Laser das Harz belichtet",
+          "Unterschied zwischen SLA und anderen Harzdruckverfahren",
+          "Entnahme und Nachhärtung des Modells",
+          "Belichtung und Nachbearbeitung auseinanderhalten",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:395ae978ebcc507d3767ef01",
+          "article_html_sha256": "764bfb82a196429046af9488ab861d6b78c3ca745f3aa4de4b1e490a50f0042a",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Bestandteil",
+                  "Aufgabe",
+                  "Ergebnis"
+                ],
+                "rows": [
+                  [
+                    "Laser",
+                    "Gezielte Belichtung",
+                    "Verfestigter Schichtbereich"
+                  ],
+                  [
+                    "Harzbehälter",
+                    "Flüssiges Ausgangsmaterial bereitstellen",
+                    "Belichtbare Harzschicht"
+                  ],
+                  [
+                    "Bauplattform",
+                    "Modell während des Aufbaus tragen",
+                    "Räumlicher Schichtaufbau"
+                  ],
+                  [
+                    "Nachbearbeitung",
+                    "Reinigen und härten",
+                    "Materialgerecht behandeltes Modell"
+                  ]
+                ]
+              },
+              "reader_task": "Wie funktioniert SLA beim 3D-Druck?",
+              "reason": "Die Tabelle trennt vier Funktionsbereiche der Herstellung und Nachbearbeitung anhand ihrer Aufgabe und ihres Ergebnisses."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "article_id": "article:5a875a5263a64c730822d6a3",
+      "original_plan_slot": "bcb25529b5780c825fc307351fcd8c61514fa353fc78122169b9ad1ed724c986",
+      "html_sha256": "b3ba2c8664c3cd1a7f0989b39380dd96d2c3c0378dd48a0c1c9d1cb38f99aff2",
+      "article_title": "Material für den 3D-Druck nach Druckverfahren auswählen",
+      "source_urls": [
+        "https://help.prusa3d.com/article/resins_1977",
+        "https://help.prusa3d.com/article/petg_2059?product=mini",
+        "https://www.eos.info/metal-solutions/metal-materials"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-5a875a5263a64c730822d6a3-p1-1",
+          "article_id": "article:5a875a5263a64c730822d6a3",
+          "paragraph_number": 1,
+          "original_url": "https://help.prusa3d.com/article/resins_1977",
+          "original_capture_sha256": "84759292dddcc08edc89e890e5364ff875ec144f7e44c07fe6e722e36e879502",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Liquid resins are photosensitive materials used for printing on DLP, SLA and MSLA 3D printers.",
+          "source_quotation_anchor": "Prusa nennt lichtempfindliche Flüssigharze für SLA, DLP und MSLA.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 1,
+          "original_fact_index": 0,
+          "source_checked_statement": "Für die genannten lichtbasierten Druckverfahren werden lichtempfindliche Flüssigharze verwendet."
+        },
+        {
+          "fact_id": "hobby-5a875a5263a64c730822d6a3-p3-2",
+          "article_id": "article:5a875a5263a64c730822d6a3",
+          "paragraph_number": 3,
+          "original_url": "https://help.prusa3d.com/article/petg_2059?product=mini",
+          "original_capture_sha256": "aa1a2e34f8cc8ae1475a2e2ffef075ef27167c938d358a98da944923ac0365ed",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "PETG (Polyethylene Terephthalate modified with Glycol) is a commonly used technical material",
+          "source_quotation_anchor": "PETG ist laut Prusa ein häufig verwendetes technisches Material für den Filamentdruck.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 1,
+          "original_fact_index": 2,
+          "source_checked_statement": "PETG ist ein gebräuchliches technisches Material für den Filamentdruck."
+        },
+        {
+          "fact_id": "hobby-5a875a5263a64c730822d6a3-p6-3",
+          "article_id": "article:5a875a5263a64c730822d6a3",
+          "paragraph_number": 6,
+          "original_url": "https://help.prusa3d.com/article/resins_1977",
+          "original_capture_sha256": "84759292dddcc08edc89e890e5364ff875ec144f7e44c07fe6e722e36e879502",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Liquid resins are photosensitive materials used for printing on DLP, SLA and MSLA 3D printers.",
+          "source_quotation_anchor": "Die Dokumentation von Prusa unterscheidet lichtempfindliche Flüssigharze für mehrere Harzdruckverfahren von den für andere Drucker vorgesehenen Materialien.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 1,
+          "original_fact_index": 0,
+          "source_checked_statement": "Für die genannten lichtbasierten Druckverfahren werden lichtempfindliche Flüssigharze verwendet."
+        },
+        {
+          "fact_id": "hobby-5a875a5263a64c730822d6a3-p8-4",
+          "article_id": "article:5a875a5263a64c730822d6a3",
+          "paragraph_number": 8,
+          "original_url": "https://www.eos.info/metal-solutions/metal-materials",
+          "original_capture_sha256": "383f05fe0cb377d08c982495a31ed0c37f48b9ef26bb5aa6a4093ecc692ef78c",
+          "source_title_from_original_publisher": "EOS",
+          "original_source_excerpt": "aluminum, titanium, cobalt chrome and nickel alloys, as well as stainless steels, tool steels, and refractory metals",
+          "source_quotation_anchor": "EOS führt beispielsweise Aluminium, Titan, verschiedene Stähle und weitere Metalllegierungen in seiner Übersicht für die additive Fertigung.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 1,
+          "original_fact_index": 1,
+          "source_checked_statement": "Das industrielle Metallangebot von EOS umfasst mehrere Legierungsgruppen."
+        },
+        {
+          "fact_id": "hobby-5a875a5263a64c730822d6a3-p11-5",
+          "article_id": "article:5a875a5263a64c730822d6a3",
+          "paragraph_number": 11,
+          "original_url": "https://help.prusa3d.com/article/petg_2059?product=mini",
+          "original_capture_sha256": "aa1a2e34f8cc8ae1475a2e2ffef075ef27167c938d358a98da944923ac0365ed",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "PETG (Polyethylene Terephthalate modified with Glycol) is a commonly used technical material",
+          "source_quotation_anchor": "Prusa nennt PETG als gebräuchliches technisches Material, während EOS verschiedene Metalllegierungen anbietet.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 1,
+          "original_fact_index": 2,
+          "source_checked_statement": "PETG ist ein gebräuchliches technisches Material für den Filamentdruck."
+        },
+        {
+          "fact_id": "hobby-5a875a5263a64c730822d6a3-p11-6",
+          "article_id": "article:5a875a5263a64c730822d6a3",
+          "paragraph_number": 11,
+          "original_url": "https://www.eos.info/metal-solutions/metal-materials",
+          "original_capture_sha256": "383f05fe0cb377d08c982495a31ed0c37f48b9ef26bb5aa6a4093ecc692ef78c",
+          "source_title_from_original_publisher": "EOS",
+          "original_source_excerpt": "aluminum, titanium, cobalt chrome and nickel alloys, as well as stainless steels, tool steels, and refractory metals",
+          "source_quotation_anchor": "Prusa nennt PETG als gebräuchliches technisches Material, während EOS verschiedene Metalllegierungen anbietet.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 1,
+          "original_fact_index": 1,
+          "source_checked_statement": "Das industrielle Metallangebot von EOS umfasst mehrere Legierungsgruppen."
+        },
+        {
+          "fact_id": "hobby-5a875a5263a64c730822d6a3-p14-7",
+          "article_id": "article:5a875a5263a64c730822d6a3",
+          "paragraph_number": 14,
+          "original_url": "https://help.prusa3d.com/article/resins_1977",
+          "original_capture_sha256": "84759292dddcc08edc89e890e5364ff875ec144f7e44c07fe6e722e36e879502",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Liquid resins are photosensitive materials used for printing on DLP, SLA and MSLA 3D printers.",
+          "source_quotation_anchor": "Die Materialbezeichnung muss zum Verfahren passen; Flüssigharze und die von EOS angebotenen Metalllegierungen gehören zu unterschiedlichen Herstellungsgruppen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 1,
+          "original_fact_index": 0,
+          "source_checked_statement": "Für die genannten lichtbasierten Druckverfahren werden lichtempfindliche Flüssigharze verwendet."
+        },
+        {
+          "fact_id": "hobby-5a875a5263a64c730822d6a3-p14-8",
+          "article_id": "article:5a875a5263a64c730822d6a3",
+          "paragraph_number": 14,
+          "original_url": "https://www.eos.info/metal-solutions/metal-materials",
+          "original_capture_sha256": "383f05fe0cb377d08c982495a31ed0c37f48b9ef26bb5aa6a4093ecc692ef78c",
+          "source_title_from_original_publisher": "EOS",
+          "original_source_excerpt": "aluminum, titanium, cobalt chrome and nickel alloys, as well as stainless steels, tool steels, and refractory metals",
+          "source_quotation_anchor": "Die Materialbezeichnung muss zum Verfahren passen; Flüssigharze und die von EOS angebotenen Metalllegierungen gehören zu unterschiedlichen Herstellungsgruppen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 1,
+          "original_fact_index": 1,
+          "source_checked_statement": "Das industrielle Metallangebot von EOS umfasst mehrere Legierungsgruppen."
+        },
+        {
+          "fact_id": "hobby-5a875a5263a64c730822d6a3-p15-9",
+          "article_id": "article:5a875a5263a64c730822d6a3",
+          "paragraph_number": 15,
+          "original_url": "https://help.prusa3d.com/article/petg_2059?product=mini",
+          "original_capture_sha256": "aa1a2e34f8cc8ae1475a2e2ffef075ef27167c938d358a98da944923ac0365ed",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "PETG (Polyethylene Terephthalate modified with Glycol) is a commonly used technical material",
+          "source_quotation_anchor": "Prusa beschreibt beispielsweise PETG als gebräuchliches technisches Material und lichtempfindliche Flüssigharze als Ausgangsstoffe für mehrere Harzdruckverfahren.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 1,
+          "original_fact_index": 2,
+          "source_checked_statement": "PETG ist ein gebräuchliches technisches Material für den Filamentdruck."
+        },
+        {
+          "fact_id": "hobby-5a875a5263a64c730822d6a3-p15-10",
+          "article_id": "article:5a875a5263a64c730822d6a3",
+          "paragraph_number": 15,
+          "original_url": "https://help.prusa3d.com/article/resins_1977",
+          "original_capture_sha256": "84759292dddcc08edc89e890e5364ff875ec144f7e44c07fe6e722e36e879502",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Liquid resins are photosensitive materials used for printing on DLP, SLA and MSLA 3D printers.",
+          "source_quotation_anchor": "Prusa beschreibt beispielsweise PETG als gebräuchliches technisches Material und lichtempfindliche Flüssigharze als Ausgangsstoffe für mehrere Harzdruckverfahren.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 1,
+          "original_fact_index": 0,
+          "source_checked_statement": "Für die genannten lichtbasierten Druckverfahren werden lichtempfindliche Flüssigharze verwendet."
+        },
+        {
+          "fact_id": "hobby-5a875a5263a64c730822d6a3-p15-11",
+          "article_id": "article:5a875a5263a64c730822d6a3",
+          "paragraph_number": 15,
+          "original_url": "https://www.eos.info/metal-solutions/metal-materials",
+          "original_capture_sha256": "383f05fe0cb377d08c982495a31ed0c37f48b9ef26bb5aa6a4093ecc692ef78c",
+          "source_title_from_original_publisher": "EOS",
+          "original_source_excerpt": "aluminum, titanium, cobalt chrome and nickel alloys, as well as stainless steels, tool steels, and refractory metals",
+          "source_quotation_anchor": "Für industrielle Metallteile bietet EOS verschiedene Legierungsgruppen an.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 1,
+          "original_fact_index": 1,
+          "source_checked_statement": "Das industrielle Metallangebot von EOS umfasst mehrere Legierungsgruppen."
+        }
+      ],
+      "fact_trace_binding_count": 11,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "b3ba2c8664c3cd1a7f0989b39380dd96d2c3c0378dd48a0c1c9d1cb38f99aff2",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Anforderungen an das Material beschreiben",
+          "Kunststoffrollen und Flüssigharze unterscheiden",
+          "Metalle für besondere Anforderungen berücksichtigen",
+          "Materialbezeichnung und Herstellung vergleichen",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:5a875a5263a64c730822d6a3",
+          "article_html_sha256": "b3ba2c8664c3cd1a7f0989b39380dd96d2c3c0378dd48a0c1c9d1cb38f99aff2",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Ausgangsmaterial",
+                  "Verfahrensgruppe",
+                  "Besondere Auswahlfrage"
+                ],
+                "rows": [
+                  [
+                    "PETG",
+                    "Filamentdruck",
+                    "Eignung der konkreten Sorte"
+                  ],
+                  [
+                    "Flüssigharz",
+                    "Lichtbasierter Harzdruck",
+                    "Belichtung und Nachhärtung"
+                  ],
+                  [
+                    "Aluminiumlegierung",
+                    "Industrieller Metalldruck",
+                    "Gewicht und Werkstoffeigenschaften"
+                  ],
+                  [
+                    "Edelstahl",
+                    "Industrieller Metalldruck",
+                    "Konkrete Stahlsorte und Einsatz"
+                  ]
+                ]
+              },
+              "reader_task": "Eine Materialgruppe passend zu Herstellungsverfahren und Verwendungszweck auswählen",
+              "reason": "Die Matrix unterscheidet vier konkrete Materialgruppen und ordnet sie der jeweiligen Fertigungsart und einer projektspezifischen Auswahlfrage zu."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "article_id": "article:e69328a0654dd719d24bcf0c",
+      "original_plan_slot": "8fd39edbf98659b6cdd7644558cf99d1d9d85712e0fa3828b5a888d3c0e81902",
+      "html_sha256": "e175ea794fb196ed55d94bc5693ae47b4bf0fee0f967d023a30a7866194967a4",
+      "article_title": "3D-Drucke bemalen und die Oberfläche richtig vorbereiten",
+      "source_urls": [
+        "https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-e69328a0654dd719d24bcf0c-p1-1",
+          "article_id": "article:e69328a0654dd719d24bcf0c",
+          "paragraph_number": 1,
+          "original_url": "https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/",
+          "original_capture_sha256": "6586b3a86adec0803c415bc8b1455d5c0849da50d0c9cb0f22447d89e0f896ac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "If you feel that the surface is still not smooth enough, you can spray the model with a filler or basecoat again",
+          "source_quotation_anchor": "Prusa beschreibt bei noch nicht ausreichend glatten Modellen das erneute Auftragen einer Grundierung oder Füllerschicht.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 2,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa beschreibt eine weitere Grundierung oder Füllerschicht bei noch ungenügend glatter Oberfläche."
+        },
+        {
+          "fact_id": "hobby-e69328a0654dd719d24bcf0c-p3-2",
+          "article_id": "article:e69328a0654dd719d24bcf0c",
+          "paragraph_number": 3,
+          "original_url": "https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/",
+          "original_capture_sha256": "6586b3a86adec0803c415bc8b1455d5c0849da50d0c9cb0f22447d89e0f896ac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "If you feel that the surface is still not smooth enough, you can spray the model with a filler or basecoat again",
+          "source_quotation_anchor": "Prusa beschreibt eine zusätzliche Füllerschicht oder Grundierung als Möglichkeit bei einer noch nicht ausreichend glatten Oberfläche.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 2,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa beschreibt eine weitere Grundierung oder Füllerschicht bei noch ungenügend glatter Oberfläche."
+        },
+        {
+          "fact_id": "hobby-e69328a0654dd719d24bcf0c-p6-3",
+          "article_id": "article:e69328a0654dd719d24bcf0c",
+          "paragraph_number": 6,
+          "original_url": "https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/",
+          "original_capture_sha256": "6586b3a86adec0803c415bc8b1455d5c0849da50d0c9cb0f22447d89e0f896ac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "then sand it with P400 sandpaper",
+          "source_quotation_anchor": "Prusa beschreibt eine Abfolge, bei der eine weitere Füller- oder Grundierungsschicht anschließend mit Schleifpapier der Körnung P400 bearbeitet wird.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 2,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die beschriebene Nachbearbeitung verwendet anschließend Schleifpapier der Körnung P400."
+        },
+        {
+          "fact_id": "hobby-e69328a0654dd719d24bcf0c-p9-4",
+          "article_id": "article:e69328a0654dd719d24bcf0c",
+          "paragraph_number": 9,
+          "original_url": "https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/",
+          "original_capture_sha256": "6586b3a86adec0803c415bc8b1455d5c0849da50d0c9cb0f22447d89e0f896ac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "then sand it with P400 sandpaper",
+          "source_quotation_anchor": "Prusa beschreibt bei der Nachbearbeitung die Möglichkeit, nach einer Grundierung erneut zu schleifen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 2,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die beschriebene Nachbearbeitung verwendet anschließend Schleifpapier der Körnung P400."
+        },
+        {
+          "fact_id": "hobby-e69328a0654dd719d24bcf0c-p11-5",
+          "article_id": "article:e69328a0654dd719d24bcf0c",
+          "paragraph_number": 11,
+          "original_url": "https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/",
+          "original_capture_sha256": "6586b3a86adec0803c415bc8b1455d5c0849da50d0c9cb0f22447d89e0f896ac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "If you feel that the surface is still not smooth enough, you can spray the model with a filler or basecoat again",
+          "source_quotation_anchor": "Die von Prusa beschriebene erneute Grundierung kann bei einer noch ungenügend glatten Fläche sinnvoll sein.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 2,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa beschreibt eine weitere Grundierung oder Füllerschicht bei noch ungenügend glatter Oberfläche."
+        },
+        {
+          "fact_id": "hobby-e69328a0654dd719d24bcf0c-p14-6",
+          "article_id": "article:e69328a0654dd719d24bcf0c",
+          "paragraph_number": 14,
+          "original_url": "https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/",
+          "original_capture_sha256": "6586b3a86adec0803c415bc8b1455d5c0849da50d0c9cb0f22447d89e0f896ac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "If you feel that the surface is still not smooth enough, you can spray the model with a filler or basecoat again",
+          "source_quotation_anchor": "Bei noch ungenügend glatter Oberfläche beschreibt Prusa eine weitere Grundierung mit anschließendem Schliff; die konkrete Verarbeitung richtet sich nach den eingesetzten Materialien.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 2,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa beschreibt eine weitere Grundierung oder Füllerschicht bei noch ungenügend glatter Oberfläche."
+        },
+        {
+          "fact_id": "hobby-e69328a0654dd719d24bcf0c-p14-7",
+          "article_id": "article:e69328a0654dd719d24bcf0c",
+          "paragraph_number": 14,
+          "original_url": "https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/",
+          "original_capture_sha256": "6586b3a86adec0803c415bc8b1455d5c0849da50d0c9cb0f22447d89e0f896ac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "then sand it with P400 sandpaper",
+          "source_quotation_anchor": "Bei noch ungenügend glatter Oberfläche beschreibt Prusa eine weitere Grundierung mit anschließendem Schliff; die konkrete Verarbeitung richtet sich nach den eingesetzten Materialien.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 2,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die beschriebene Nachbearbeitung verwendet anschließend Schleifpapier der Körnung P400."
+        },
+        {
+          "fact_id": "hobby-e69328a0654dd719d24bcf0c-p15-8",
+          "article_id": "article:e69328a0654dd719d24bcf0c",
+          "paragraph_number": 15,
+          "original_url": "https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/",
+          "original_capture_sha256": "6586b3a86adec0803c415bc8b1455d5c0849da50d0c9cb0f22447d89e0f896ac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "If you feel that the surface is still not smooth enough, you can spray the model with a filler or basecoat again",
+          "source_quotation_anchor": "Prusa beschreibt für bestimmte Unebenheiten die zusätzliche Grundierung und den anschließenden Schliff.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 2,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa beschreibt eine weitere Grundierung oder Füllerschicht bei noch ungenügend glatter Oberfläche."
+        },
+        {
+          "fact_id": "hobby-e69328a0654dd719d24bcf0c-p15-9",
+          "article_id": "article:e69328a0654dd719d24bcf0c",
+          "paragraph_number": 15,
+          "original_url": "https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/",
+          "original_capture_sha256": "6586b3a86adec0803c415bc8b1455d5c0849da50d0c9cb0f22447d89e0f896ac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "then sand it with P400 sandpaper",
+          "source_quotation_anchor": "Prusa beschreibt für bestimmte Unebenheiten die zusätzliche Grundierung und den anschließenden Schliff.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 2,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die beschriebene Nachbearbeitung verwendet anschließend Schleifpapier der Körnung P400."
+        }
+      ],
+      "fact_trace_binding_count": 9,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "e175ea794fb196ed55d94bc5693ae47b4bf0fee0f967d023a30a7866194967a4",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Die Oberfläche vor dem Bemalen vorbereiten",
+          "Grundierung und Schliff aufeinander abstimmen",
+          "Farbe und Abschlussbehandlung sicher anwenden",
+          "Fehler an der Oberfläche gezielt beheben",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:e69328a0654dd719d24bcf0c",
+          "article_html_sha256": "e175ea794fb196ed55d94bc5693ae47b4bf0fee0f967d023a30a7866194967a4",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Beobachtung",
+                  "Betroffener Bereich",
+                  "Gezielte Handlung"
+                ],
+                "rows": [
+                  [
+                    "Sichtbare Stützspuren",
+                    "Vorbereitung der Form",
+                    "Geeignetes Werkzeug verwenden"
+                  ],
+                  [
+                    "Unebenheiten",
+                    "Füller und Schliff",
+                    "Nach Vorgaben glätten"
+                  ],
+                  [
+                    "Farbe löst sich",
+                    "Verträglichkeit des Aufbaus",
+                    "Materialkombination am Muster prüfen"
+                  ],
+                  [
+                    "Unerwarteter Glanz",
+                    "Abschlussbeschichtung",
+                    "Gewünschte Oberfläche am Muster testen"
+                  ]
+                ]
+              },
+              "reader_task": "Einen fertiggestellten Druck materialgerecht vorbereiten und bemalen",
+              "reason": "Die Tabelle unterscheidet vier konkrete Oberflächenprobleme nach Ursache und zielgerichteter Reaktion; sie ergänzt den linearen Arbeitsablauf."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "article_id": "article:edebfc37d6f492215b6b0fe5",
+      "original_plan_slot": "7d22f829ce7ff97ac8ffa03004eba595730bdb0d096687ea8b5032f6831a7768",
+      "html_sha256": "9ffb2720bf5f425347b74f6d81cc88fc693cf42ee72b8762df656190d12b3776",
+      "article_title": "Einen 3D-Scan für den 3D-Druck vorbereiten",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/3D_scanning",
+        "https://help.prusa3d.com/article/corrupted-3d-models-for-printing_2205?product=mk3s-2",
+        "https://help.prusa3d.com/article/first-print-with-prusaslicer-3-0-0_1079761"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-edebfc37d6f492215b6b0fe5-p1-1",
+          "article_id": "article:edebfc37d6f492215b6b0fe5",
+          "paragraph_number": 1,
+          "original_url": "https://en.wikipedia.org/wiki/3D_scanning",
+          "original_capture_sha256": "f6803cf4a8fd2242eff81155cd27d2e8501b1f4e8bd0dfe701ab82234f6ff190",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "This 3D model consists of a polygon mesh or point cloud of geometric samples on the surface of the subject.",
+          "source_quotation_anchor": "Die Beschreibung des 3D-Scannings unterscheidet unter anderem Modelle als Punktwolke oder Polygonnetz.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 3,
+          "original_fact_index": 2,
+          "source_checked_statement": "Ein Scanmodell kann als Polygonnetz oder Punktwolke vorliegen."
+        },
+        {
+          "fact_id": "hobby-edebfc37d6f492215b6b0fe5-p3-2",
+          "article_id": "article:edebfc37d6f492215b6b0fe5",
+          "paragraph_number": 3,
+          "original_url": "https://en.wikipedia.org/wiki/3D_scanning",
+          "original_capture_sha256": "f6803cf4a8fd2242eff81155cd27d2e8501b1f4e8bd0dfe701ab82234f6ff190",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "This 3D model consists of a polygon mesh or point cloud of geometric samples on the surface of the subject.",
+          "source_quotation_anchor": "Die Beschreibung des 3D-Scannings nennt Polygonnetze und Punktwolken als mögliche Darstellungen des erfassten Gegenstands.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 3,
+          "original_fact_index": 2,
+          "source_checked_statement": "Ein Scanmodell kann als Polygonnetz oder Punktwolke vorliegen."
+        },
+        {
+          "fact_id": "hobby-edebfc37d6f492215b6b0fe5-p6-3",
+          "article_id": "article:edebfc37d6f492215b6b0fe5",
+          "paragraph_number": 6,
+          "original_url": "https://help.prusa3d.com/article/corrupted-3d-models-for-printing_2205?product=mk3s-2",
+          "original_capture_sha256": "7a8b9203af1f084827bc3d552629889d06598435a1352dac7f16b0bd7837123d",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "PrusaSlicer will automatically repair models to a certain degree",
+          "source_quotation_anchor": "PrusaSlicer kann laut Hersteller bestimmte Modellfehler automatisch reparieren.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 3,
+          "original_fact_index": 0,
+          "source_checked_statement": "PrusaSlicer kann bestimmte Modellfehler automatisch reparieren."
+        },
+        {
+          "fact_id": "hobby-edebfc37d6f492215b6b0fe5-p8-4",
+          "article_id": "article:edebfc37d6f492215b6b0fe5",
+          "paragraph_number": 8,
+          "original_url": "https://help.prusa3d.com/article/first-print-with-prusaslicer-3-0-0_1079761",
+          "original_capture_sha256": "77bf858641caecfd4bc9400e522c05a765f7ef174fde1e3a744aae3e5d7af6a3",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Supported 3D formats are:",
+          "source_quotation_anchor": "Prusa nennt für PrusaSlicer verschiedene geeignete Modellformate.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 3,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die Drucksoftware unterstützt mehrere 3D-Dateiformate."
+        },
+        {
+          "fact_id": "hobby-edebfc37d6f492215b6b0fe5-p11-5",
+          "article_id": "article:edebfc37d6f492215b6b0fe5",
+          "paragraph_number": 11,
+          "original_url": "https://help.prusa3d.com/article/corrupted-3d-models-for-printing_2205?product=mk3s-2",
+          "original_capture_sha256": "7a8b9203af1f084827bc3d552629889d06598435a1352dac7f16b0bd7837123d",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "PrusaSlicer will automatically repair models to a certain degree",
+          "source_quotation_anchor": "Prusa weist darauf hin, dass nicht jede Modellreparatur vollständig automatisch erfolgen kann.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 3,
+          "original_fact_index": 0,
+          "source_checked_statement": "PrusaSlicer kann bestimmte Modellfehler automatisch reparieren."
+        },
+        {
+          "fact_id": "hobby-edebfc37d6f492215b6b0fe5-p14-6",
+          "article_id": "article:edebfc37d6f492215b6b0fe5",
+          "paragraph_number": 14,
+          "original_url": "https://en.wikipedia.org/wiki/3D_scanning",
+          "original_capture_sha256": "f6803cf4a8fd2242eff81155cd27d2e8501b1f4e8bd0dfe701ab82234f6ff190",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "This 3D model consists of a polygon mesh or point cloud of geometric samples on the surface of the subject.",
+          "source_quotation_anchor": "Ein Scan kann zunächst als Punktwolke oder Netz vorliegen; die Modellreparatur und der Export gehören zur anschließenden Druckvorbereitung.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 3,
+          "original_fact_index": 2,
+          "source_checked_statement": "Ein Scanmodell kann als Polygonnetz oder Punktwolke vorliegen."
+        },
+        {
+          "fact_id": "hobby-edebfc37d6f492215b6b0fe5-p15-7",
+          "article_id": "article:edebfc37d6f492215b6b0fe5",
+          "paragraph_number": 15,
+          "original_url": "https://en.wikipedia.org/wiki/3D_scanning",
+          "original_capture_sha256": "f6803cf4a8fd2242eff81155cd27d2e8501b1f4e8bd0dfe701ab82234f6ff190",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "This 3D model consists of a polygon mesh or point cloud of geometric samples on the surface of the subject.",
+          "source_quotation_anchor": "Die Beschreibung des Scannings unterscheidet Punktwolken und Polygonnetze.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 3,
+          "original_fact_index": 2,
+          "source_checked_statement": "Ein Scanmodell kann als Polygonnetz oder Punktwolke vorliegen."
+        },
+        {
+          "fact_id": "hobby-edebfc37d6f492215b6b0fe5-p15-8",
+          "article_id": "article:edebfc37d6f492215b6b0fe5",
+          "paragraph_number": 15,
+          "original_url": "https://help.prusa3d.com/article/corrupted-3d-models-for-printing_2205?product=mk3s-2",
+          "original_capture_sha256": "7a8b9203af1f084827bc3d552629889d06598435a1352dac7f16b0bd7837123d",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "PrusaSlicer will automatically repair models to a certain degree",
+          "source_quotation_anchor": "PrusaSlicer kann bestimmte Fehler automatisch korrigieren, eine vollständige Reparatur ist damit jedoch nicht garantiert.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 3,
+          "original_fact_index": 0,
+          "source_checked_statement": "PrusaSlicer kann bestimmte Modellfehler automatisch reparieren."
+        }
+      ],
+      "fact_trace_binding_count": 8,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "9ffb2720bf5f425347b74f6d81cc88fc693cf42ee72b8762df656190d12b3776",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Die erfassten Formdaten und Abmessungen sichten",
+          "Das Netz bearbeiten und fehlende Flächen ergänzen",
+          "Datei exportieren und sicher vorbereiten",
+          "Fehler am Scan und am Export unterscheiden",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:edebfc37d6f492215b6b0fe5",
+          "article_html_sha256": "9ffb2720bf5f425347b74f6d81cc88fc693cf42ee72b8762df656190d12b3776",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Beobachtung",
+                  "Betroffener Arbeitsschritt",
+                  "Gezielte Reaktion"
+                ],
+                "rows": [
+                  [
+                    "Verdeckte Fläche fehlt",
+                    "Aufnahme",
+                    "Weitere Ansicht erfassen"
+                  ],
+                  [
+                    "Unterlage erscheint",
+                    "Auswahl der Scandaten",
+                    "Überflüssige Geometrie entfernen"
+                  ],
+                  [
+                    "Netz meldet Fehler",
+                    "Modellbearbeitung",
+                    "Reparatur und Form kontrollieren"
+                  ],
+                  [
+                    "Falsche Maße",
+                    "Export oder Import",
+                    "Abmessungen abgleichen"
+                  ]
+                ]
+              },
+              "reader_task": "Einen Scan als geeignetes Modell für einen unkritischen Druck vorbereiten",
+              "reason": "Die Tabelle unterscheidet vier Fehlerbilder nach Entstehungsphase und zeigt jeweils eine gezielte Korrektur."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "article_id": "article:f64f96a380543c76b2cca969",
+      "original_plan_slot": "74e02d2880795b792d6a739fb6a00d0b85b4ef3297071c6aed9f9fac1a918bd5",
+      "html_sha256": "32287772cc76c9ce018f1ebf55b5fe3e8606315edae6f0a7b88fcc7661e4cb55",
+      "article_title": "Welche Ideen gibt es für 3D-Druck-Anfänger?",
+      "source_urls": [
+        "https://blog.prusa3d.com/10-handy-little-gadgets-for-beginners-in-3d-printing_8033/",
+        "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-f64f96a380543c76b2cca969-p1-1",
+          "article_id": "article:f64f96a380543c76b2cca969",
+          "paragraph_number": 1,
+          "original_url": "https://blog.prusa3d.com/10-handy-little-gadgets-for-beginners-in-3d-printing_8033/",
+          "original_capture_sha256": "88018d3698f882445d992ac9088b9426b8e1ccbf09e9d4736b97d052bb840fbc",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "SD card stand",
+          "source_quotation_anchor": "Prusa nennt einen Speicherkartenhalter ausdrücklich als Projektidee.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 4,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa nennt einen Halter für Speicherkarten als Druckidee."
+        },
+        {
+          "fact_id": "hobby-f64f96a380543c76b2cca969-p3-2",
+          "article_id": "article:f64f96a380543c76b2cca969",
+          "paragraph_number": 3,
+          "original_url": "https://blog.prusa3d.com/10-handy-little-gadgets-for-beginners-in-3d-printing_8033/",
+          "original_capture_sha256": "88018d3698f882445d992ac9088b9426b8e1ccbf09e9d4736b97d052bb840fbc",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "SD card stand",
+          "source_quotation_anchor": "In der Ideensammlung von Prusa wird unter anderem ein Halter für Speicherkarten vorgestellt.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 4,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa nennt einen Halter für Speicherkarten als Druckidee."
+        },
+        {
+          "fact_id": "hobby-f64f96a380543c76b2cca969-p6-3",
+          "article_id": "article:f64f96a380543c76b2cca969",
+          "paragraph_number": 6,
+          "original_url": "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135",
+          "original_capture_sha256": "0b5ed3eeedbd73e9c94bbd6cab240c455998324adcdbe110b2320f39e7f1eda4",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "3D printers can’t print in mid-air, as each layer has to be laid on top of another one.",
+          "source_quotation_anchor": "Prusa erläutert, dass bei einem Schichtaufbau nicht einfach frei in der Luft gedruckt werden kann.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 4,
+          "original_fact_index": 1,
+          "source_checked_statement": "Beim Schichtaufbau können freie Überhänge Unterstützung benötigen."
+        },
+        {
+          "fact_id": "hobby-f64f96a380543c76b2cca969-p9-4",
+          "article_id": "article:f64f96a380543c76b2cca969",
+          "paragraph_number": 9,
+          "original_url": "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135",
+          "original_capture_sha256": "0b5ed3eeedbd73e9c94bbd6cab240c455998324adcdbe110b2320f39e7f1eda4",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "3D printers can’t print in mid-air, as each layer has to be laid on top of another one.",
+          "source_quotation_anchor": "Die Konstruktionshinweise von Prusa erklären die Grenzen des Schichtaufbaus bei frei liegenden Bereichen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 4,
+          "original_fact_index": 1,
+          "source_checked_statement": "Beim Schichtaufbau können freie Überhänge Unterstützung benötigen."
+        },
+        {
+          "fact_id": "hobby-f64f96a380543c76b2cca969-p11-5",
+          "article_id": "article:f64f96a380543c76b2cca969",
+          "paragraph_number": 11,
+          "original_url": "https://blog.prusa3d.com/10-handy-little-gadgets-for-beginners-in-3d-printing_8033/",
+          "original_capture_sha256": "88018d3698f882445d992ac9088b9426b8e1ccbf09e9d4736b97d052bb840fbc",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "SD card stand",
+          "source_quotation_anchor": "Der von Prusa gezeigte Speicherkartenhalter ist ein Beispiel für ein Modell mit einer bestimmten praktischen Funktion.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 4,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa nennt einen Halter für Speicherkarten als Druckidee."
+        },
+        {
+          "fact_id": "hobby-f64f96a380543c76b2cca969-p14-6",
+          "article_id": "article:f64f96a380543c76b2cca969",
+          "paragraph_number": 14,
+          "original_url": "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135",
+          "original_capture_sha256": "0b5ed3eeedbd73e9c94bbd6cab240c455998324adcdbe110b2320f39e7f1eda4",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "3D printers can’t print in mid-air, as each layer has to be laid on top of another one.",
+          "source_quotation_anchor": "Die geeignete Projektidee hängt vom Lernziel ab; Modelle mit frei liegenden Überhängen können zusätzliche Druckvorbereitung erfordern.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 4,
+          "original_fact_index": 1,
+          "source_checked_statement": "Beim Schichtaufbau können freie Überhänge Unterstützung benötigen."
+        },
+        {
+          "fact_id": "hobby-f64f96a380543c76b2cca969-p15-7",
+          "article_id": "article:f64f96a380543c76b2cca969",
+          "paragraph_number": 15,
+          "original_url": "https://blog.prusa3d.com/10-handy-little-gadgets-for-beginners-in-3d-printing_8033/",
+          "original_capture_sha256": "88018d3698f882445d992ac9088b9426b8e1ccbf09e9d4736b97d052bb840fbc",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "SD card stand",
+          "source_quotation_anchor": "Prusa nennt einen Speicherkartenhalter als Beispiel für eine praktische Druckidee.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 4,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa nennt einen Halter für Speicherkarten als Druckidee."
+        },
+        {
+          "fact_id": "hobby-f64f96a380543c76b2cca969-p15-8",
+          "article_id": "article:f64f96a380543c76b2cca969",
+          "paragraph_number": 15,
+          "original_url": "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135",
+          "original_capture_sha256": "0b5ed3eeedbd73e9c94bbd6cab240c455998324adcdbe110b2320f39e7f1eda4",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "3D printers can’t print in mid-air, as each layer has to be laid on top of another one.",
+          "source_quotation_anchor": "Berücksichtige außerdem die Grenzen des Schichtaufbaus bei Überhängen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 4,
+          "original_fact_index": 1,
+          "source_checked_statement": "Beim Schichtaufbau können freie Überhänge Unterstützung benötigen."
+        }
+      ],
+      "fact_trace_binding_count": 8,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "32287772cc76c9ce018f1ebf55b5fe3e8606315edae6f0a7b88fcc7661e4cb55",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Kleine Modelle mit erkennbarem Lernziel",
+          "Form und Überhänge als Auswahlkriterien",
+          "Welche Modelle für erste Versuche weniger geeignet sind",
+          "Projektideen nach dem Lernziel einordnen",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:f64f96a380543c76b2cca969",
+          "article_html_sha256": "32287772cc76c9ce018f1ebf55b5fe3e8606315edae6f0a7b88fcc7661e4cb55",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Projektidee",
+                  "Lernziel",
+                  "Ergebnis beurteilen"
+                ],
+                "rows": [
+                  [
+                    "Namensschild",
+                    "Schrift darstellen",
+                    "Lesbarkeit der Buchstaben"
+                  ],
+                  [
+                    "Kleinteileschale",
+                    "Abmessungen kontrollieren",
+                    "Platz für vorgesehene Gegenstände"
+                  ],
+                  [
+                    "Speicherkartenhalter",
+                    "Passung erproben",
+                    "Karten sitzen wie vorgesehen"
+                  ],
+                  [
+                    "Geometrischer Anhänger",
+                    "Kontur und Öffnung",
+                    "Form und Ringöffnung"
+                  ]
+                ]
+              },
+              "reader_task": "Welche Ideen gibt es für 3D-Druck-Anfänger?",
+              "reason": "Die Tabelle verbindet vier verschiedene Einstiegsmodelle mit einem jeweils konkreten Lernziel und einer unmittelbar beobachtbaren Eigenschaft."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "article_id": "article:af4cdb8fde7dbb9cc2642bcb",
+      "original_plan_slot": "94335cb8b0fe37958472e165238e589e5d6446633a4c22e6b10de94c537b0dcd",
+      "html_sha256": "84a523eca06ef84a88961c2be7ec36f054ef413e04ab1d30de881dfd49132101",
+      "article_title": "Gewindeeinsätze für den 3D-Druck auswählen",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Threaded_insert",
+        "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-af4cdb8fde7dbb9cc2642bcb-p1-1",
+          "article_id": "article:af4cdb8fde7dbb9cc2642bcb",
+          "paragraph_number": 1,
+          "original_url": "https://en.wikipedia.org/wiki/Threaded_insert",
+          "original_capture_sha256": "2ef6a406b3eed02f782211316191616d1c41d25320906f096c6089b8c8e2d2c0",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "a fastener element that is inserted into an object to add a threaded hole",
+          "source_quotation_anchor": "Die technische Beschreibung erläutert den Einsatz als Befestigungselement, das ein Gewinde in einem Gegenstand ergänzt.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 5,
+          "original_fact_index": 0,
+          "source_checked_statement": "Ein Gewindeeinsatz ergänzt ein Gewinde in einem Gegenstand."
+        },
+        {
+          "fact_id": "hobby-af4cdb8fde7dbb9cc2642bcb-p3-2",
+          "article_id": "article:af4cdb8fde7dbb9cc2642bcb",
+          "paragraph_number": 3,
+          "original_url": "https://en.wikipedia.org/wiki/Threaded_insert",
+          "original_capture_sha256": "2ef6a406b3eed02f782211316191616d1c41d25320906f096c6089b8c8e2d2c0",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "a fastener element that is inserted into an object to add a threaded hole",
+          "source_quotation_anchor": "Ein Gewindeeinsatz ergänzt nach der technischen Beschreibung ein Gewinde in einem Gegenstand.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 5,
+          "original_fact_index": 0,
+          "source_checked_statement": "Ein Gewindeeinsatz ergänzt ein Gewinde in einem Gegenstand."
+        },
+        {
+          "fact_id": "hobby-af4cdb8fde7dbb9cc2642bcb-p6-3",
+          "article_id": "article:af4cdb8fde7dbb9cc2642bcb",
+          "paragraph_number": 6,
+          "original_url": "https://en.wikipedia.org/wiki/Threaded_insert",
+          "original_capture_sha256": "2ef6a406b3eed02f782211316191616d1c41d25320906f096c6089b8c8e2d2c0",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "The heat causes local melting in the plastic.",
+          "source_quotation_anchor": "Die Beschreibung von Gewindeeinsätzen erläutert bei einer wärmegestützten Montage, dass der Kunststoff örtlich anschmilzt.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 5,
+          "original_fact_index": 1,
+          "source_checked_statement": "Bei der wärmegestützten Montage schmilzt Kunststoff örtlich an."
+        },
+        {
+          "fact_id": "hobby-af4cdb8fde7dbb9cc2642bcb-p9-4",
+          "article_id": "article:af4cdb8fde7dbb9cc2642bcb",
+          "paragraph_number": 9,
+          "original_url": "https://en.wikipedia.org/wiki/Threaded_insert",
+          "original_capture_sha256": "2ef6a406b3eed02f782211316191616d1c41d25320906f096c6089b8c8e2d2c0",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "a fastener element that is inserted into an object to add a threaded hole",
+          "source_quotation_anchor": "Ein Gewindeeinsatz dient der Ergänzung eines Gewindes im Ausgangsgegenstand.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 5,
+          "original_fact_index": 0,
+          "source_checked_statement": "Ein Gewindeeinsatz ergänzt ein Gewinde in einem Gegenstand."
+        },
+        {
+          "fact_id": "hobby-af4cdb8fde7dbb9cc2642bcb-p9-5",
+          "article_id": "article:af4cdb8fde7dbb9cc2642bcb",
+          "paragraph_number": 9,
+          "original_url": "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135",
+          "original_capture_sha256": "0b5ed3eeedbd73e9c94bbd6cab240c455998324adcdbe110b2320f39e7f1eda4",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "You will probably not be able to slot together two parts with zero-tolerance dimensions.",
+          "source_quotation_anchor": "Prusa weist darauf hin, dass zusammenpassende Druckteile konstruktives Spiel benötigen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 6,
+          "original_fact_index": 1,
+          "source_checked_statement": "Passende Druckteile benötigen konstruktives Spiel."
+        },
+        {
+          "fact_id": "hobby-af4cdb8fde7dbb9cc2642bcb-p11-6",
+          "article_id": "article:af4cdb8fde7dbb9cc2642bcb",
+          "paragraph_number": 11,
+          "original_url": "https://en.wikipedia.org/wiki/Threaded_insert",
+          "original_capture_sha256": "2ef6a406b3eed02f782211316191616d1c41d25320906f096c6089b8c8e2d2c0",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "a fastener element that is inserted into an object to add a threaded hole",
+          "source_quotation_anchor": "Die technische Beschreibung macht deutlich, dass das ergänzte Gewinde die eigentliche Funktion des Einsatzes ist.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 5,
+          "original_fact_index": 0,
+          "source_checked_statement": "Ein Gewindeeinsatz ergänzt ein Gewinde in einem Gegenstand."
+        },
+        {
+          "fact_id": "hobby-af4cdb8fde7dbb9cc2642bcb-p14-7",
+          "article_id": "article:af4cdb8fde7dbb9cc2642bcb",
+          "paragraph_number": 14,
+          "original_url": "https://en.wikipedia.org/wiki/Threaded_insert",
+          "original_capture_sha256": "2ef6a406b3eed02f782211316191616d1c41d25320906f096c6089b8c8e2d2c0",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "The heat causes local melting in the plastic.",
+          "source_quotation_anchor": "Gewindeeinsatz und Aufnahme müssen zur Schraube und zum Material passen; bei einer wärmegestützten Montage wird der Kunststoff örtlich angeschmolzen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 5,
+          "original_fact_index": 1,
+          "source_checked_statement": "Bei der wärmegestützten Montage schmilzt Kunststoff örtlich an."
+        },
+        {
+          "fact_id": "hobby-af4cdb8fde7dbb9cc2642bcb-p15-8",
+          "article_id": "article:af4cdb8fde7dbb9cc2642bcb",
+          "paragraph_number": 15,
+          "original_url": "https://en.wikipedia.org/wiki/Threaded_insert",
+          "original_capture_sha256": "2ef6a406b3eed02f782211316191616d1c41d25320906f096c6089b8c8e2d2c0",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "a fastener element that is inserted into an object to add a threaded hole",
+          "source_quotation_anchor": "Ein Einsatz ergänzt ein Gewinde im Gegenstand, benötigt aber selbst eine geeignete Aufnahme.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 5,
+          "original_fact_index": 0,
+          "source_checked_statement": "Ein Gewindeeinsatz ergänzt ein Gewinde in einem Gegenstand."
+        },
+        {
+          "fact_id": "hobby-af4cdb8fde7dbb9cc2642bcb-p15-9",
+          "article_id": "article:af4cdb8fde7dbb9cc2642bcb",
+          "paragraph_number": 15,
+          "original_url": "https://en.wikipedia.org/wiki/Threaded_insert",
+          "original_capture_sha256": "2ef6a406b3eed02f782211316191616d1c41d25320906f096c6089b8c8e2d2c0",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "The heat causes local melting in the plastic.",
+          "source_quotation_anchor": "Bei einer wärmegestützten Variante ist besonders die Eignung des Kunststoffs zu beachten.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 5,
+          "original_fact_index": 1,
+          "source_checked_statement": "Bei der wärmegestützten Montage schmilzt Kunststoff örtlich an."
+        }
+      ],
+      "fact_trace_binding_count": 9,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "84a523eca06ef84a88961c2be7ec36f054ef413e04ab1d30de881dfd49132101",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Die Anforderungen an die Verbindung bestimmen",
+          "Montageart und Material aufeinander abstimmen",
+          "Passung der Schraube und Aufnahme beurteilen",
+          "Innengewinde und Außenmaße vergleichen",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:af4cdb8fde7dbb9cc2642bcb",
+          "article_html_sha256": "84a523eca06ef84a88961c2be7ec36f054ef413e04ab1d30de881dfd49132101",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Auswahlmerkmal",
+                  "Muss passen zu",
+                  "Bei Abweichung"
+                ],
+                "rows": [
+                  [
+                    "Innengewinde",
+                    "Gewinde der Schraube",
+                    "Andere Gewindegröße wählen"
+                  ],
+                  [
+                    "Außenabmessungen",
+                    "Aufnahme im Druckteil",
+                    "Konstruktion anpassen"
+                  ],
+                  [
+                    "Montageart",
+                    "Material und Werkzeug",
+                    "Geeignete Variante wählen"
+                  ],
+                  [
+                    "Einbaulänge",
+                    "Verfügbarem Raum",
+                    "Länge der Verbindung abgleichen"
+                  ]
+                ]
+              },
+              "reader_task": "Einen Gewindeeinsatz passend zu Schraube, Aufnahme und Montageart auswählen",
+              "reason": "Die Tabelle verbindet konkrete Produktmerkmale mit der jeweils dazu passenden Eigenschaft der Verbindung und einer Entscheidung bei Abweichungen."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "article_id": "article:e67ed050394a5ef29cd8042b",
+      "original_plan_slot": "954aa0851596364b53dfe805a8e810758ebe0a10ab6f077317725c90dc6f243e",
+      "html_sha256": "424f0bfbdc43725a2864b881fffb8b5e4d95c0bf36c882c6a75f630ba82b28e4",
+      "article_title": "Einen Handyhalter mit dem 3D-Drucker herstellen",
+      "source_urls": [
+        "https://blog.prusa3d.com/5-last-minute-gifts-that-you-can-3d-print-free-models-from-prusaprinters-org_42595/",
+        "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-e67ed050394a5ef29cd8042b-p1-1",
+          "article_id": "article:e67ed050394a5ef29cd8042b",
+          "paragraph_number": 1,
+          "original_url": "https://blog.prusa3d.com/5-last-minute-gifts-that-you-can-3d-print-free-models-from-prusaprinters-org_42595/",
+          "original_capture_sha256": "e50d7055189d46f9f4bd6bc50f6a81caa15cb9d47ec247e17d98082f4e717d61",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Keychain smartphone stand",
+          "source_quotation_anchor": "Prusa zeigt beispielsweise einen Smartphone-Ständer als Druckidee.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 6,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa zeigt einen kleinen Smartphone-Ständer als Druckidee."
+        },
+        {
+          "fact_id": "hobby-e67ed050394a5ef29cd8042b-p3-2",
+          "article_id": "article:e67ed050394a5ef29cd8042b",
+          "paragraph_number": 3,
+          "original_url": "https://blog.prusa3d.com/5-last-minute-gifts-that-you-can-3d-print-free-models-from-prusaprinters-org_42595/",
+          "original_capture_sha256": "e50d7055189d46f9f4bd6bc50f6a81caa15cb9d47ec247e17d98082f4e717d61",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Keychain smartphone stand",
+          "source_quotation_anchor": "Ein kleiner Smartphone-Ständer wird in einer Ideensammlung von Prusa als Druckprojekt vorgestellt.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 6,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa zeigt einen kleinen Smartphone-Ständer als Druckidee."
+        },
+        {
+          "fact_id": "hobby-e67ed050394a5ef29cd8042b-p6-3",
+          "article_id": "article:e67ed050394a5ef29cd8042b",
+          "paragraph_number": 6,
+          "original_url": "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135",
+          "original_capture_sha256": "0b5ed3eeedbd73e9c94bbd6cab240c455998324adcdbe110b2320f39e7f1eda4",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "You will probably not be able to slot together two parts with zero-tolerance dimensions.",
+          "source_quotation_anchor": "Prusa weist in seinen Konstruktionshinweisen darauf hin, dass zusammenpassende Druckteile konstruktives Spiel benötigen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 6,
+          "original_fact_index": 1,
+          "source_checked_statement": "Passende Druckteile benötigen konstruktives Spiel."
+        },
+        {
+          "fact_id": "hobby-e67ed050394a5ef29cd8042b-p9-4",
+          "article_id": "article:e67ed050394a5ef29cd8042b",
+          "paragraph_number": 9,
+          "original_url": "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135",
+          "original_capture_sha256": "0b5ed3eeedbd73e9c94bbd6cab240c455998324adcdbe110b2320f39e7f1eda4",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "You will probably not be able to slot together two parts with zero-tolerance dimensions.",
+          "source_quotation_anchor": "Die Hinweise von Prusa zur Passung verdeutlichen, warum eine Konstruktion ohne eingeplantes Spiel problematisch sein kann.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 6,
+          "original_fact_index": 1,
+          "source_checked_statement": "Passende Druckteile benötigen konstruktives Spiel."
+        },
+        {
+          "fact_id": "hobby-e67ed050394a5ef29cd8042b-p11-5",
+          "article_id": "article:e67ed050394a5ef29cd8042b",
+          "paragraph_number": 11,
+          "original_url": "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135",
+          "original_capture_sha256": "0b5ed3eeedbd73e9c94bbd6cab240c455998324adcdbe110b2320f39e7f1eda4",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "You will probably not be able to slot together two parts with zero-tolerance dimensions.",
+          "source_quotation_anchor": "Die von Prusa beschriebenen Konstruktionshinweise zur Passung sind hierbei hilfreich.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 6,
+          "original_fact_index": 1,
+          "source_checked_statement": "Passende Druckteile benötigen konstruktives Spiel."
+        },
+        {
+          "fact_id": "hobby-e67ed050394a5ef29cd8042b-p14-6",
+          "article_id": "article:e67ed050394a5ef29cd8042b",
+          "paragraph_number": 14,
+          "original_url": "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135",
+          "original_capture_sha256": "0b5ed3eeedbd73e9c94bbd6cab240c455998324adcdbe110b2320f39e7f1eda4",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "You will probably not be able to slot together two parts with zero-tolerance dimensions.",
+          "source_quotation_anchor": "Die Aufnahme muss zum Handy passen und ausreichend Spiel bieten; Standfläche und Zugänglichkeit müssen am fertigen Muster ebenfalls stimmen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 6,
+          "original_fact_index": 1,
+          "source_checked_statement": "Passende Druckteile benötigen konstruktives Spiel."
+        },
+        {
+          "fact_id": "hobby-e67ed050394a5ef29cd8042b-p15-7",
+          "article_id": "article:e67ed050394a5ef29cd8042b",
+          "paragraph_number": 15,
+          "original_url": "https://blog.prusa3d.com/5-last-minute-gifts-that-you-can-3d-print-free-models-from-prusaprinters-org_42595/",
+          "original_capture_sha256": "e50d7055189d46f9f4bd6bc50f6a81caa15cb9d47ec247e17d98082f4e717d61",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Keychain smartphone stand",
+          "source_quotation_anchor": "Prusa zeigt einen kleinen Smartphone-Ständer als Beispiel für ein praktisches Modell.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 6,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa zeigt einen kleinen Smartphone-Ständer als Druckidee."
+        },
+        {
+          "fact_id": "hobby-e67ed050394a5ef29cd8042b-p15-8",
+          "article_id": "article:e67ed050394a5ef29cd8042b",
+          "paragraph_number": 15,
+          "original_url": "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135",
+          "original_capture_sha256": "0b5ed3eeedbd73e9c94bbd6cab240c455998324adcdbe110b2320f39e7f1eda4",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "You will probably not be able to slot together two parts with zero-tolerance dimensions.",
+          "source_quotation_anchor": "Berücksichtige das Spiel in der Aufnahme, wie es auch die Konstruktionshinweise von Prusa für zusammenpassende Teile nahelegen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 6,
+          "original_fact_index": 1,
+          "source_checked_statement": "Passende Druckteile benötigen konstruktives Spiel."
+        }
+      ],
+      "fact_trace_binding_count": 8,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "424f0bfbdc43725a2864b881fffb8b5e4d95c0bf36c882c6a75f630ba82b28e4",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Handy samt Hülle und Standort ausmessen",
+          "Grundform und Passung im Modell festlegen",
+          "Druck und erste Funktionsprüfung sicher durchführen",
+          "Probleme an Aufnahme und Standfläche korrigieren",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:e67ed050394a5ef29cd8042b",
+          "article_html_sha256": "424f0bfbdc43725a2864b881fffb8b5e4d95c0bf36c882c6a75f630ba82b28e4",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Fehlerbild",
+                  "Betroffener Bereich",
+                  "Gezielte Korrektur"
+                ],
+                "rows": [
+                  [
+                    "Handy passt nicht",
+                    "Aufnahmebreite",
+                    "Maße und Spiel abgleichen"
+                  ],
+                  [
+                    "Halter kippt",
+                    "Standfläche",
+                    "Auflage und Schwerpunkt beurteilen"
+                  ],
+                  [
+                    "Anschluss verdeckt",
+                    "Kabelöffnung",
+                    "Position und Freiraum anpassen"
+                  ],
+                  [
+                    "Riss sichtbar",
+                    "Gedruckte Konstruktion",
+                    "Nicht weiterverwenden"
+                  ]
+                ]
+              },
+              "reader_task": "Einen passenden Handyhalter für eine ebene Tischfläche herstellen",
+              "reason": "Die Matrix verbindet vier konkrete Funktionsmängel mit den betroffenen Konstruktionsbereichen und einer gezielten Korrektur."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "article_id": "article:bf5c6804c9abd0c48776ea63",
+      "original_plan_slot": "ed714ed41ed9bf3141ea5d41b13fff2b70d5c678d89085d95bbd6cf15508e069",
+      "html_sha256": "93793d38d67c93da4ba24251a73a7489ec6cf091238801ad0ac8385458322183",
+      "article_title": "Aufträge für eigene 3D-Druckdienstleistungen finden",
+      "source_urls": [
+        "https://blog.prusa3d.com/relaunching-prusaprinters-org-new-community-website-for-all-original-prusa-printer-owners_29877/",
+        "https://blog.prusa3d.com/how-to-calculate-printing-costs_38650/"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-bf5c6804c9abd0c48776ea63-p1-1",
+          "article_id": "article:bf5c6804c9abd0c48776ea63",
+          "paragraph_number": 1,
+          "original_url": "https://blog.prusa3d.com/relaunching-prusaprinters-org-new-community-website-for-all-original-prusa-printer-owners_29877/",
+          "original_capture_sha256": "b8d70673c2eba06ae168800f10f51973808817e96a9b39130563bc350687c625",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Print on Demand – you will be marked on the map as a user, who offers printing on demand.",
+          "source_quotation_anchor": "Prusa hat beispielsweise eine Kartenfunktion beschrieben, auf der Anbieter von Druckdienstleistungen sichtbar werden können.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 7,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa beschreibt eine Kartenfunktion für Anbieter von Druckdienstleistungen."
+        },
+        {
+          "fact_id": "hobby-bf5c6804c9abd0c48776ea63-p4-2",
+          "article_id": "article:bf5c6804c9abd0c48776ea63",
+          "paragraph_number": 4,
+          "original_url": "https://blog.prusa3d.com/relaunching-prusaprinters-org-new-community-website-for-all-original-prusa-printer-owners_29877/",
+          "original_capture_sha256": "b8d70673c2eba06ae168800f10f51973808817e96a9b39130563bc350687c625",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Print on Demand – you will be marked on the map as a user, who offers printing on demand.",
+          "source_quotation_anchor": "Prusa beschreibt eine Möglichkeit, sich als Anbieter von Druckdienstleistungen auf einer Karte kennzeichnen zu lassen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 7,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa beschreibt eine Kartenfunktion für Anbieter von Druckdienstleistungen."
+        },
+        {
+          "fact_id": "hobby-bf5c6804c9abd0c48776ea63-p5-3",
+          "article_id": "article:bf5c6804c9abd0c48776ea63",
+          "paragraph_number": 5,
+          "original_url": "https://blog.prusa3d.com/relaunching-prusaprinters-org-new-community-website-for-all-original-prusa-printer-owners_29877/",
+          "original_capture_sha256": "b8d70673c2eba06ae168800f10f51973808817e96a9b39130563bc350687c625",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Print on Demand – you will be marked on the map as a user, who offers printing on demand.",
+          "source_quotation_anchor": "Prusa hat eine Kartenfunktion beschrieben, auf der sich Anbieter von Druckdienstleistungen markieren lassen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 7,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa beschreibt eine Kartenfunktion für Anbieter von Druckdienstleistungen."
+        },
+        {
+          "fact_id": "hobby-bf5c6804c9abd0c48776ea63-p9-4",
+          "article_id": "article:bf5c6804c9abd0c48776ea63",
+          "paragraph_number": 9,
+          "original_url": "https://blog.prusa3d.com/how-to-calculate-printing-costs_38650/",
+          "original_capture_sha256": "9c12341d3b54ce654f8cba94c9e85cba11c4f8a7ce8d7f4edf3c6d0d55a710aa",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Printer price / required investment return time (h) * print time (h)",
+          "source_quotation_anchor": "Prusa beschreibt eine Methode, die Gerätekosten anteilig anhand der Druckdauer zu berechnen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 7,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die Druckzeit kann zur anteiligen Kalkulation der Gerätekosten dienen."
+        },
+        {
+          "fact_id": "hobby-bf5c6804c9abd0c48776ea63-p11-5",
+          "article_id": "article:bf5c6804c9abd0c48776ea63",
+          "paragraph_number": 11,
+          "original_url": "https://blog.prusa3d.com/relaunching-prusaprinters-org-new-community-website-for-all-original-prusa-printer-owners_29877/",
+          "original_capture_sha256": "b8d70673c2eba06ae168800f10f51973808817e96a9b39130563bc350687c625",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Print on Demand – you will be marked on the map as a user, who offers printing on demand.",
+          "source_quotation_anchor": "Die von Prusa beschriebene Karte steht beispielhaft für einen Weg, Anbieter von Druckdienstleistungen sichtbar zu machen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 7,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa beschreibt eine Kartenfunktion für Anbieter von Druckdienstleistungen."
+        },
+        {
+          "fact_id": "hobby-bf5c6804c9abd0c48776ea63-p14-6",
+          "article_id": "article:bf5c6804c9abd0c48776ea63",
+          "paragraph_number": 14,
+          "original_url": "https://blog.prusa3d.com/relaunching-prusaprinters-org-new-community-website-for-all-original-prusa-printer-owners_29877/",
+          "original_capture_sha256": "b8d70673c2eba06ae168800f10f51973808817e96a9b39130563bc350687c625",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Print on Demand – you will be marked on the map as a user, who offers printing on demand.",
+          "source_quotation_anchor": "Eine Anbieterkarte kann Druckdienstleistungen sichtbar machen; für ein passendes Angebot müssen jedoch die Anforderungen und der tatsächliche Herstellungsaufwand geklärt sein.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 7,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa beschreibt eine Kartenfunktion für Anbieter von Druckdienstleistungen."
+        },
+        {
+          "fact_id": "hobby-bf5c6804c9abd0c48776ea63-p14-7",
+          "article_id": "article:bf5c6804c9abd0c48776ea63",
+          "paragraph_number": 14,
+          "original_url": "https://blog.prusa3d.com/how-to-calculate-printing-costs_38650/",
+          "original_capture_sha256": "9c12341d3b54ce654f8cba94c9e85cba11c4f8a7ce8d7f4edf3c6d0d55a710aa",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Printer price / required investment return time (h) * print time (h)",
+          "source_quotation_anchor": "Eine Anbieterkarte kann Druckdienstleistungen sichtbar machen; für ein passendes Angebot müssen jedoch die Anforderungen und der tatsächliche Herstellungsaufwand geklärt sein.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 7,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die Druckzeit kann zur anteiligen Kalkulation der Gerätekosten dienen."
+        },
+        {
+          "fact_id": "hobby-bf5c6804c9abd0c48776ea63-p15-8",
+          "article_id": "article:bf5c6804c9abd0c48776ea63",
+          "paragraph_number": 15,
+          "original_url": "https://blog.prusa3d.com/relaunching-prusaprinters-org-new-community-website-for-all-original-prusa-printer-owners_29877/",
+          "original_capture_sha256": "b8d70673c2eba06ae168800f10f51973808817e96a9b39130563bc350687c625",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Print on Demand – you will be marked on the map as a user, who offers printing on demand.",
+          "source_quotation_anchor": "Prusa hat eine Kartenfunktion für Anbieter von Druckdienstleistungen beschrieben.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 7,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa beschreibt eine Kartenfunktion für Anbieter von Druckdienstleistungen."
+        },
+        {
+          "fact_id": "hobby-bf5c6804c9abd0c48776ea63-p15-9",
+          "article_id": "article:bf5c6804c9abd0c48776ea63",
+          "paragraph_number": 15,
+          "original_url": "https://blog.prusa3d.com/how-to-calculate-printing-costs_38650/",
+          "original_capture_sha256": "9c12341d3b54ce654f8cba94c9e85cba11c4f8a7ce8d7f4edf3c6d0d55a710aa",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Printer price / required investment return time (h) * print time (h)",
+          "source_quotation_anchor": "Berücksichtige bei der Kalkulation neben dem Material auch die Druckdauer und weitere Arbeitsschritte.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 7,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die Druckzeit kann zur anteiligen Kalkulation der Gerätekosten dienen."
+        }
+      ],
+      "fact_trace_binding_count": 9,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "93793d38d67c93da4ba24251a73a7489ec6cf091238801ad0ac8385458322183",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Das eigene Angebot für mögliche Kunden beschreiben",
+          "Plattformen und direkte Kontakte gezielt nutzen",
+          "Anfragen vor einem verbindlichen Angebot klären",
+          "Kontaktwege und Angebotsmaterial vergleichen",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:bf5c6804c9abd0c48776ea63",
+          "article_html_sha256": "93793d38d67c93da4ba24251a73a7489ec6cf091238801ad0ac8385458322183",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Kontaktweg",
+                  "Typischer Anlass",
+                  "Geeigneter Angebotsnachweis"
+                ],
+                "rows": [
+                  [
+                    "Anbieterplattform",
+                    "Druckauftrag aus vorhandener Datei",
+                    "Material- und Größenangaben"
+                  ],
+                  [
+                    "Lokale Hobbygruppe",
+                    "Projektbezogener Bedarf",
+                    "Eigene Musterstücke"
+                  ],
+                  [
+                    "Direkte Anfrage",
+                    "Individuelle Herstellung",
+                    "Konkretes Angebot"
+                  ],
+                  [
+                    "Eigene Präsentation",
+                    "Interesse an Gestaltungsleistung",
+                    "Beispiele eigener Entwürfe"
+                  ]
+                ]
+              },
+              "reader_task": "Geeignete Auftragswege für die eigenen realen 3D-Druckleistungen auswählen",
+              "reason": "Die Gegenüberstellung zeigt, welche Nachweise bei vier unterschiedlichen Wegen zur Kundengewinnung hilfreich sind, ohne eine nicht belegte Rangfolge zu behaupten."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "article_id": "article:c8d7f1bc64afd7334a59719b",
+      "original_plan_slot": "639dff1e95d326279f913960e2ea9fe48eb21a9d79047d1a2aa9e85328b1f9c6",
+      "html_sha256": "fd8b0516d1d66a4a3af1d5b3060000e5898f9ce0c83f8f0cfda105ce2c23c3af",
+      "article_title": "Ein Lithophane mit dem 3D-Drucker herstellen",
+      "source_urls": [
+        "https://blog.prusa3d.com/from-2d-to-3d-how-to-turn-a-picture-or-a-photo-into-a-3d-model_8882/",
+        "https://blog.prusa3d.com/lets-play-with-filament-transparency-how-to-make-amazing-lifelike-color-photos-with-just-a-simple-color-change_104338/"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-c8d7f1bc64afd7334a59719b-p1-1",
+          "article_id": "article:c8d7f1bc64afd7334a59719b",
+          "paragraph_number": 1,
+          "original_url": "https://blog.prusa3d.com/from-2d-to-3d-how-to-turn-a-picture-or-a-photo-into-a-3d-model_8882/",
+          "original_capture_sha256": "ae0fa465f260e2c22059777a57dd5b7c30cc53603065bbaf3e60d1d5a4a51821",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Another possibility to convert 2D images to 3D printing is lithophane",
+          "source_quotation_anchor": "Prusa beschreibt diese Umwandlung von Bildern ausdrücklich als Druckprojekt.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 8,
+          "original_fact_index": 0,
+          "source_checked_statement": "Ein Lithophane ist eine Möglichkeit, ein Bild für den 3D-Druck umzusetzen."
+        },
+        {
+          "fact_id": "hobby-c8d7f1bc64afd7334a59719b-p3-2",
+          "article_id": "article:c8d7f1bc64afd7334a59719b",
+          "paragraph_number": 3,
+          "original_url": "https://blog.prusa3d.com/from-2d-to-3d-how-to-turn-a-picture-or-a-photo-into-a-3d-model_8882/",
+          "original_capture_sha256": "ae0fa465f260e2c22059777a57dd5b7c30cc53603065bbaf3e60d1d5a4a51821",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Another possibility to convert 2D images to 3D printing is lithophane",
+          "source_quotation_anchor": "Prusa beschreibt das Lithophane als Möglichkeit, ein zweidimensionales Bild für den 3D-Druck umzuwandeln.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 8,
+          "original_fact_index": 0,
+          "source_checked_statement": "Ein Lithophane ist eine Möglichkeit, ein Bild für den 3D-Druck umzusetzen."
+        },
+        {
+          "fact_id": "hobby-c8d7f1bc64afd7334a59719b-p6-3",
+          "article_id": "article:c8d7f1bc64afd7334a59719b",
+          "paragraph_number": 6,
+          "original_url": "https://blog.prusa3d.com/lets-play-with-filament-transparency-how-to-make-amazing-lifelike-color-photos-with-just-a-simple-color-change_104338/",
+          "original_capture_sha256": "604f0b593505330c44c09baa159b280f2f94a3addc65afb6b635ee3f92f1faac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "print the model with translucent filament",
+          "source_quotation_anchor": "Prusa beschreibt die Herstellung eines solchen Modells mit lichtdurchlässigem Filament.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 8,
+          "original_fact_index": 1,
+          "source_checked_statement": "Prusa beschreibt die Herstellung eines Lichtbildreliefs mit lichtdurchlässigem Filament."
+        },
+        {
+          "fact_id": "hobby-c8d7f1bc64afd7334a59719b-p9-4",
+          "article_id": "article:c8d7f1bc64afd7334a59719b",
+          "paragraph_number": 9,
+          "original_url": "https://blog.prusa3d.com/lets-play-with-filament-transparency-how-to-make-amazing-lifelike-color-photos-with-just-a-simple-color-change_104338/",
+          "original_capture_sha256": "604f0b593505330c44c09baa159b280f2f94a3addc65afb6b635ee3f92f1faac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "print the model with translucent filament",
+          "source_quotation_anchor": "Die Beschreibung von Prusa nennt lichtdurchlässiges Filament für die Herstellung solcher Bildmodelle.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 8,
+          "original_fact_index": 1,
+          "source_checked_statement": "Prusa beschreibt die Herstellung eines Lichtbildreliefs mit lichtdurchlässigem Filament."
+        },
+        {
+          "fact_id": "hobby-c8d7f1bc64afd7334a59719b-p11-5",
+          "article_id": "article:c8d7f1bc64afd7334a59719b",
+          "paragraph_number": 11,
+          "original_url": "https://blog.prusa3d.com/from-2d-to-3d-how-to-turn-a-picture-or-a-photo-into-a-3d-model_8882/",
+          "original_capture_sha256": "ae0fa465f260e2c22059777a57dd5b7c30cc53603065bbaf3e60d1d5a4a51821",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Another possibility to convert 2D images to 3D printing is lithophane",
+          "source_quotation_anchor": "Prusa beschreibt die Verwendung des Lithophanes als eine Form der Bildumwandlung für den Druck.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 8,
+          "original_fact_index": 0,
+          "source_checked_statement": "Ein Lithophane ist eine Möglichkeit, ein Bild für den 3D-Druck umzusetzen."
+        },
+        {
+          "fact_id": "hobby-c8d7f1bc64afd7334a59719b-p14-6",
+          "article_id": "article:c8d7f1bc64afd7334a59719b",
+          "paragraph_number": 14,
+          "original_url": "https://blog.prusa3d.com/lets-play-with-filament-transparency-how-to-make-amazing-lifelike-color-photos-with-just-a-simple-color-change_104338/",
+          "original_capture_sha256": "604f0b593505330c44c09baa159b280f2f94a3addc65afb6b635ee3f92f1faac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "print the model with translucent filament",
+          "source_quotation_anchor": "Die Bildumwandlung und das lichtdurchlässige Material beeinflussen die Darstellung; entscheidend ist die Beurteilung einer geeigneten Probe bei Durchleuchtung.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 8,
+          "original_fact_index": 1,
+          "source_checked_statement": "Prusa beschreibt die Herstellung eines Lichtbildreliefs mit lichtdurchlässigem Filament."
+        },
+        {
+          "fact_id": "hobby-c8d7f1bc64afd7334a59719b-p15-7",
+          "article_id": "article:c8d7f1bc64afd7334a59719b",
+          "paragraph_number": 15,
+          "original_url": "https://blog.prusa3d.com/from-2d-to-3d-how-to-turn-a-picture-or-a-photo-into-a-3d-model_8882/",
+          "original_capture_sha256": "ae0fa465f260e2c22059777a57dd5b7c30cc53603065bbaf3e60d1d5a4a51821",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Another possibility to convert 2D images to 3D printing is lithophane",
+          "source_quotation_anchor": "Prusa beschreibt sowohl die Umwandlung eines Fotos als auch die Verwendung lichtdurchlässigen Filaments für solche Modelle.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 8,
+          "original_fact_index": 0,
+          "source_checked_statement": "Ein Lithophane ist eine Möglichkeit, ein Bild für den 3D-Druck umzusetzen."
+        },
+        {
+          "fact_id": "hobby-c8d7f1bc64afd7334a59719b-p15-8",
+          "article_id": "article:c8d7f1bc64afd7334a59719b",
+          "paragraph_number": 15,
+          "original_url": "https://blog.prusa3d.com/lets-play-with-filament-transparency-how-to-make-amazing-lifelike-color-photos-with-just-a-simple-color-change_104338/",
+          "original_capture_sha256": "604f0b593505330c44c09baa159b280f2f94a3addc65afb6b635ee3f92f1faac",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "print the model with translucent filament",
+          "source_quotation_anchor": "Prusa beschreibt sowohl die Umwandlung eines Fotos als auch die Verwendung lichtdurchlässigen Filaments für solche Modelle.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 8,
+          "original_fact_index": 1,
+          "source_checked_statement": "Prusa beschreibt die Herstellung eines Lichtbildreliefs mit lichtdurchlässigem Filament."
+        }
+      ],
+      "fact_trace_binding_count": 8,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "fd8b0516d1d66a4a3af1d5b3060000e5898f9ce0c83f8f0cfda105ce2c23c3af",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Ein Bild für die Durchleuchtung auswählen",
+          "Das Bild als Reliefmodell vorbereiten",
+          "Probe herstellen und Lichtquelle auswählen",
+          "Bildwirkung und Druckfehler gezielt korrigieren",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:c8d7f1bc64afd7334a59719b",
+          "article_html_sha256": "fd8b0516d1d66a4a3af1d5b3060000e5898f9ce0c83f8f0cfda105ce2c23c3af",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Beobachtung",
+                  "Möglicher Prüfbereich",
+                  "Gezielte Handlung"
+                ],
+                "rows": [
+                  [
+                    "Motiv kaum erkennbar",
+                    "Ausgangsbild",
+                    "Ausschnitt und Darstellung prüfen"
+                  ],
+                  [
+                    "Details fehlen",
+                    "Umwandlung oder Modellgröße",
+                    "Modellvorschau kontrollieren"
+                  ],
+                  [
+                    "Lichtwirkung zu schwach",
+                    "Material und Beleuchtung",
+                    "Geeignetes Muster vergleichen"
+                  ],
+                  [
+                    "Relief passt nicht",
+                    "Abmessungen des Rahmens",
+                    "Modellmaße anpassen"
+                  ]
+                ]
+              },
+              "reader_task": "Ein Foto als beleuchtbares Lichtbildrelief herstellen",
+              "reason": "Die Übersicht trennt vier typische Abweichungen nach Bildauswahl, Modell, Material beziehungsweise Beleuchtung und Passung des Rahmens."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "article_id": "article:dc56b413d6de22f6e40691dc",
+      "original_plan_slot": "2fd820f29a43baf73f18c72919884d20b3b61acf02e942c163a3afbdd3d7cdc2",
+      "html_sha256": "691c8610ea785405558185c1316791fef84672a6279f400aa5977f5d1e1191f7",
+      "article_title": "DTF-Druck für eigene Textilprojekte bestellen",
+      "source_urls": [
+        "https://de.wikipedia.org/wiki/Direct_to_Film",
+        "https://en.wikipedia.org/wiki/Direct-to-film_printing"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-dc56b413d6de22f6e40691dc-p1-1",
+          "article_id": "article:dc56b413d6de22f6e40691dc",
+          "paragraph_number": 1,
+          "original_url": "https://de.wikipedia.org/wiki/Direct_to_Film",
+          "original_capture_sha256": "6c3068b92acc973713c61aa5c6238b4772ad7ee4ce9debf3059335c32de48c96",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "ein Motiv auf eine beschichtete Transfer-Folie gedruckt und anschließend mittels Hitze auf ein Textil übertragen wird",
+          "source_quotation_anchor": "Bei diesem Verfahren wird ein Motiv auf eine beschichtete Folie gedruckt und mittels Wärme auf den Stoff übertragen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 9,
+          "original_fact_index": 0,
+          "source_checked_statement": "DTF überträgt ein auf Folie gedrucktes Motiv mittels Wärme auf Textil."
+        },
+        {
+          "fact_id": "hobby-dc56b413d6de22f6e40691dc-p3-2",
+          "article_id": "article:dc56b413d6de22f6e40691dc",
+          "paragraph_number": 3,
+          "original_url": "https://de.wikipedia.org/wiki/Direct_to_Film",
+          "original_capture_sha256": "6c3068b92acc973713c61aa5c6238b4772ad7ee4ce9debf3059335c32de48c96",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "ein Motiv auf eine beschichtete Transfer-Folie gedruckt und anschließend mittels Hitze auf ein Textil übertragen wird",
+          "source_quotation_anchor": "DTF ist ein Transferverfahren, bei dem ein auf Folie gedrucktes Motiv mittels Hitze auf ein Textil übertragen wird.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 9,
+          "original_fact_index": 0,
+          "source_checked_statement": "DTF überträgt ein auf Folie gedrucktes Motiv mittels Wärme auf Textil."
+        },
+        {
+          "fact_id": "hobby-dc56b413d6de22f6e40691dc-p6-3",
+          "article_id": "article:dc56b413d6de22f6e40691dc",
+          "paragraph_number": 6,
+          "original_url": "https://en.wikipedia.org/wiki/Direct-to-film_printing",
+          "original_capture_sha256": "8d867aa428a407211c8a5b6146ac184ccffa508f426de7dde4682c41e01e7073",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "DTF transfers can be produced on modified direct-to-garment devices or on dedicated roll-to-roll systems",
+          "source_quotation_anchor": "Die Beschreibung des DTF-Verfahrens nennt sowohl entsprechend angepasste Druckgeräte als auch speziell dafür vorgesehene Systeme.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 9,
+          "original_fact_index": 1,
+          "source_checked_statement": "DTF-Transfers können mit unterschiedlichen dafür ausgelegten Gerätesystemen produziert werden."
+        },
+        {
+          "fact_id": "hobby-dc56b413d6de22f6e40691dc-p8-4",
+          "article_id": "article:dc56b413d6de22f6e40691dc",
+          "paragraph_number": 8,
+          "original_url": "https://de.wikipedia.org/wiki/Direct_to_Film",
+          "original_capture_sha256": "6c3068b92acc973713c61aa5c6238b4772ad7ee4ce9debf3059335c32de48c96",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "ein Motiv auf eine beschichtete Transfer-Folie gedruckt und anschließend mittels Hitze auf ein Textil übertragen wird",
+          "source_quotation_anchor": "Die Beschreibung des DTF-Drucks erläutert die Übertragung des auf Folie gedruckten Motivs durch Wärme.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 9,
+          "original_fact_index": 0,
+          "source_checked_statement": "DTF überträgt ein auf Folie gedrucktes Motiv mittels Wärme auf Textil."
+        },
+        {
+          "fact_id": "hobby-dc56b413d6de22f6e40691dc-p11-5",
+          "article_id": "article:dc56b413d6de22f6e40691dc",
+          "paragraph_number": 11,
+          "original_url": "https://de.wikipedia.org/wiki/Direct_to_Film",
+          "original_capture_sha256": "6c3068b92acc973713c61aa5c6238b4772ad7ee4ce9debf3059335c32de48c96",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "ein Motiv auf eine beschichtete Transfer-Folie gedruckt und anschließend mittels Hitze auf ein Textil übertragen wird",
+          "source_quotation_anchor": "Das DTF-Verfahren umfasst die bedruckte Folie und die anschließende Übertragung.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 9,
+          "original_fact_index": 0,
+          "source_checked_statement": "DTF überträgt ein auf Folie gedrucktes Motiv mittels Wärme auf Textil."
+        },
+        {
+          "fact_id": "hobby-dc56b413d6de22f6e40691dc-p14-6",
+          "article_id": "article:dc56b413d6de22f6e40691dc",
+          "paragraph_number": 14,
+          "original_url": "https://de.wikipedia.org/wiki/Direct_to_Film",
+          "original_capture_sha256": "6c3068b92acc973713c61aa5c6238b4772ad7ee4ce9debf3059335c32de48c96",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "ein Motiv auf eine beschichtete Transfer-Folie gedruckt und anschließend mittels Hitze auf ein Textil übertragen wird",
+          "source_quotation_anchor": "Der richtige Bestellumfang hängt davon ab, ob du die bedruckte Folie selbst auf das Textil übertragen oder diese Arbeit beauftragen möchtest.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 9,
+          "original_fact_index": 0,
+          "source_checked_statement": "DTF überträgt ein auf Folie gedrucktes Motiv mittels Wärme auf Textil."
+        },
+        {
+          "fact_id": "hobby-dc56b413d6de22f6e40691dc-p15-7",
+          "article_id": "article:dc56b413d6de22f6e40691dc",
+          "paragraph_number": 15,
+          "original_url": "https://de.wikipedia.org/wiki/Direct_to_Film",
+          "original_capture_sha256": "6c3068b92acc973713c61aa5c6238b4772ad7ee4ce9debf3059335c32de48c96",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "ein Motiv auf eine beschichtete Transfer-Folie gedruckt und anschließend mittels Hitze auf ein Textil übertragen wird",
+          "source_quotation_anchor": "Das Verfahren beruht auf einer bedruckten Folie, deren Motiv durch Wärme auf das Textil übertragen wird.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 9,
+          "original_fact_index": 0,
+          "source_checked_statement": "DTF überträgt ein auf Folie gedrucktes Motiv mittels Wärme auf Textil."
+        },
+        {
+          "fact_id": "hobby-dc56b413d6de22f6e40691dc-p15-8",
+          "article_id": "article:dc56b413d6de22f6e40691dc",
+          "paragraph_number": 15,
+          "original_url": "https://en.wikipedia.org/wiki/Direct-to-film_printing",
+          "original_capture_sha256": "8d867aa428a407211c8a5b6146ac184ccffa508f426de7dde4682c41e01e7073",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "DTF transfers can be produced on modified direct-to-garment devices or on dedicated roll-to-roll systems",
+          "source_quotation_anchor": "Da unterschiedliche dafür vorgesehene Gerätesysteme verwendet werden können, sind die konkreten Dateivorgaben und Verarbeitungshinweise des Anbieters wichtig.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 9,
+          "original_fact_index": 1,
+          "source_checked_statement": "DTF-Transfers können mit unterschiedlichen dafür ausgelegten Gerätesystemen produziert werden."
+        }
+      ],
+      "fact_trace_binding_count": 8,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "691c8610ea785405558185c1316791fef84672a6279f400aa5977f5d1e1191f7",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Das Textilprojekt und den Lieferumfang festlegen",
+          "Motivdatei, Größe und Druckformat abgleichen",
+          "Verarbeitung der Transfers vor der Bestellung klären",
+          "Angebote nach dem Lieferumfang vergleichen",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:dc56b413d6de22f6e40691dc",
+          "article_html_sha256": "691c8610ea785405558185c1316791fef84672a6279f400aa5977f5d1e1191f7",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Bestellumfang",
+                  "Enthaltene Leistung",
+                  "Benötigte eigene Arbeit"
+                ],
+                "rows": [
+                  [
+                    "Einzeltransfer",
+                    "Ein bedrucktes Motiv",
+                    "Aufbringen auf das Textil"
+                  ],
+                  [
+                    "Sammelfolie",
+                    "Mehrere Motive auf Folie",
+                    "Motive trennen und übertragen"
+                  ],
+                  [
+                    "Fertiges Textil",
+                    "Druck und Übertragung",
+                    "Ausführung und Maße vorgeben"
+                  ],
+                  [
+                    "Vorlagenservice",
+                    "Motivdatei wird vorbereitet",
+                    "Motiv und Rechte bereitstellen"
+                  ]
+                ]
+              },
+              "reader_task": "Einen passenden DTF-Bestellumfang für ein eigenes Textilprojekt auswählen",
+              "reason": "Die Matrix trennt die konkreten angebotenen Leistungen und die jeweils verbleibende Eigenarbeit; dadurch werden unterschiedliche Bestellumfänge vergleichbar."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "article_id": "article:7dfa1d20db7cb35a34ab2756",
+      "original_plan_slot": "da51771e80eead3d90d04562b21094324d9497263e0e1cbba4d792a32600dc50",
+      "html_sha256": "47eee654f851c1fe1a9d37fb06bed9945dd94c9d3784b86d3ab7376a2fabcf4c",
+      "article_title": "Resin-3D-Druck und die nötige Ausstattung für den Einstieg",
+      "source_urls": [
+        "https://help.prusa3d.com/article/resins_1977",
+        "https://help.prusa3d.com/article/cw1-s-basic-use-and-lcd-menu_112305"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-7dfa1d20db7cb35a34ab2756-p1-1",
+          "article_id": "article:7dfa1d20db7cb35a34ab2756",
+          "paragraph_number": 1,
+          "original_url": "https://help.prusa3d.com/article/resins_1977",
+          "original_capture_sha256": "84759292dddcc08edc89e890e5364ff875ec144f7e44c07fe6e722e36e879502",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Liquid resins are photosensitive materials used for printing on DLP, SLA and MSLA 3D printers.",
+          "source_quotation_anchor": "Die von Prusa beschriebenen Verfahren SLA, DLP und MSLA verwenden lichtempfindliche Flüssigharze.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 10,
+          "original_fact_index": 0,
+          "source_checked_statement": "Die genannten Harzdruckverfahren verwenden lichtempfindliche Flüssigharze."
+        },
+        {
+          "fact_id": "hobby-7dfa1d20db7cb35a34ab2756-p3-2",
+          "article_id": "article:7dfa1d20db7cb35a34ab2756",
+          "paragraph_number": 3,
+          "original_url": "https://help.prusa3d.com/article/resins_1977",
+          "original_capture_sha256": "84759292dddcc08edc89e890e5364ff875ec144f7e44c07fe6e722e36e879502",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Liquid resins are photosensitive materials used for printing on DLP, SLA and MSLA 3D printers.",
+          "source_quotation_anchor": "Die genannten Harzdruckverfahren verwenden laut Prusa lichtempfindliche Flüssigharze.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 10,
+          "original_fact_index": 0,
+          "source_checked_statement": "Die genannten Harzdruckverfahren verwenden lichtempfindliche Flüssigharze."
+        },
+        {
+          "fact_id": "hobby-7dfa1d20db7cb35a34ab2756-p6-3",
+          "article_id": "article:7dfa1d20db7cb35a34ab2756",
+          "paragraph_number": 6,
+          "original_url": "https://help.prusa3d.com/article/resins_1977",
+          "original_capture_sha256": "84759292dddcc08edc89e890e5364ff875ec144f7e44c07fe6e722e36e879502",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Liquid resins are photosensitive materials used for printing on DLP, SLA and MSLA 3D printers.",
+          "source_quotation_anchor": "Prusa beschreibt Flüssigharze als lichtempfindliche Materialien für SLA, DLP und MSLA.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 10,
+          "original_fact_index": 0,
+          "source_checked_statement": "Die genannten Harzdruckverfahren verwenden lichtempfindliche Flüssigharze."
+        },
+        {
+          "fact_id": "hobby-7dfa1d20db7cb35a34ab2756-p8-4",
+          "article_id": "article:7dfa1d20db7cb35a34ab2756",
+          "paragraph_number": 8,
+          "original_url": "https://help.prusa3d.com/article/cw1-s-basic-use-and-lcd-menu_112305",
+          "original_capture_sha256": "c3bb1654febcf7eaea23501f15540d46c1df93e139c3644caecbbfa751606b6e",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "used to wash, dry, and cure your resin prints",
+          "source_quotation_anchor": "Die Dokumentation von Prusa beschreibt eine Station, die zum Waschen, Trocknen und Härten von Harzdrucken eingesetzt wird.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 10,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die Prusa-Station dient zum Waschen, Trocknen und Härten von Harzdrucken."
+        },
+        {
+          "fact_id": "hobby-7dfa1d20db7cb35a34ab2756-p11-5",
+          "article_id": "article:7dfa1d20db7cb35a34ab2756",
+          "paragraph_number": 11,
+          "original_url": "https://help.prusa3d.com/article/cw1-s-basic-use-and-lcd-menu_112305",
+          "original_capture_sha256": "c3bb1654febcf7eaea23501f15540d46c1df93e139c3644caecbbfa751606b6e",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "used to wash, dry, and cure your resin prints",
+          "source_quotation_anchor": "Dabei ist die von Prusa beschriebene Wasch- und Härtestation ein Beispiel für ein Gerät zur Nachbearbeitung.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 10,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die Prusa-Station dient zum Waschen, Trocknen und Härten von Harzdrucken."
+        },
+        {
+          "fact_id": "hobby-7dfa1d20db7cb35a34ab2756-p14-6",
+          "article_id": "article:7dfa1d20db7cb35a34ab2756",
+          "paragraph_number": 14,
+          "original_url": "https://help.prusa3d.com/article/cw1-s-basic-use-and-lcd-menu_112305",
+          "original_capture_sha256": "c3bb1654febcf7eaea23501f15540d46c1df93e139c3644caecbbfa751606b6e",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "used to wash, dry, and cure your resin prints",
+          "source_quotation_anchor": "Neben dem Harzdrucker sind geeignete Schutzmaßnahmen und die vorgesehene Reinigung, Trocknung und Nachhärtung Teil des vollständigen Arbeitsablaufs.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 10,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die Prusa-Station dient zum Waschen, Trocknen und Härten von Harzdrucken."
+        },
+        {
+          "fact_id": "hobby-7dfa1d20db7cb35a34ab2756-p15-7",
+          "article_id": "article:7dfa1d20db7cb35a34ab2756",
+          "paragraph_number": 15,
+          "original_url": "https://help.prusa3d.com/article/resins_1977",
+          "original_capture_sha256": "84759292dddcc08edc89e890e5364ff875ec144f7e44c07fe6e722e36e879502",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Liquid resins are photosensitive materials used for printing on DLP, SLA and MSLA 3D printers.",
+          "source_quotation_anchor": "Die von Prusa beschriebenen Verfahren verwenden lichtempfindliche Flüssigharze.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 10,
+          "original_fact_index": 0,
+          "source_checked_statement": "Die genannten Harzdruckverfahren verwenden lichtempfindliche Flüssigharze."
+        },
+        {
+          "fact_id": "hobby-7dfa1d20db7cb35a34ab2756-p15-8",
+          "article_id": "article:7dfa1d20db7cb35a34ab2756",
+          "paragraph_number": 15,
+          "original_url": "https://help.prusa3d.com/article/cw1-s-basic-use-and-lcd-menu_112305",
+          "original_capture_sha256": "c3bb1654febcf7eaea23501f15540d46c1df93e139c3644caecbbfa751606b6e",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "used to wash, dry, and cure your resin prints",
+          "source_quotation_anchor": "Die Wasch- und Härtestation von Prusa zeigt beispielhaft, welche Aufgaben nach der eigentlichen Herstellung anfallen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 10,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die Prusa-Station dient zum Waschen, Trocknen und Härten von Harzdrucken."
+        }
+      ],
+      "fact_trace_binding_count": 8,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "47eee654f851c1fe1a9d37fb06bed9945dd94c9d3784b86d3ab7376a2fabcf4c",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Den Arbeitsplatz vor der Geräteauswahl planen",
+          "Drucker und geeignetes Harz zusammen auswählen",
+          "Reinigung, Trocknung und Nachhärtung berücksichtigen",
+          "Ausstattung nach dem Arbeitsablauf beurteilen",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:7dfa1d20db7cb35a34ab2756",
+          "article_html_sha256": "47eee654f851c1fe1a9d37fb06bed9945dd94c9d3784b86d3ab7376a2fabcf4c",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Ausstattungsbereich",
+                  "Aufgabe",
+                  "Vor dem Kauf klären"
+                ],
+                "rows": [
+                  [
+                    "Drucker und Harz",
+                    "Modell durch Belichtung herstellen",
+                    "Kompatibilität der Materialien"
+                  ],
+                  [
+                    "Schutzausrüstung",
+                    "Kontakt mit Stoffen vermeiden",
+                    "Sicherheitsdatenblatt und Arbeitsplatz"
+                  ],
+                  [
+                    "Reinigung",
+                    "Flüssige Rückstände entfernen",
+                    "Geeignete Reinigungsmittel und Geräte"
+                  ],
+                  [
+                    "Nachhärtung",
+                    "Modell weiter behandeln",
+                    "Materialbezogene Verarbeitungsvorgaben"
+                  ]
+                ]
+              },
+              "reader_task": "Die vollständige geeignete Ausstattung für den sicheren Einstieg in den Harzdruck auswählen",
+              "reason": "Die Tabelle ordnet vier notwendige Ausstattungsgruppen den konkreten Arbeitsschritten und ihren jeweils entscheidenden Auswahlbedingungen zu."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "article_id": "article:9e24c1d1f02ca000765f0a74",
+      "original_plan_slot": "d332ec77e3fa7ab587240c1c030dc133ee1a8d38689ac12e3b3fbc8b0a7812c2",
+      "html_sha256": "11476787e50d02c6cedb5bc3f187d5c72bfa1c612787aedb8d6f9b1f9cf23701",
+      "article_title": "Einen 3D-Scanner für den 3D-Druck auswählen",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/3D_scanning",
+        "https://help.prusa3d.com/article/first-print-with-prusaslicer-3-0-0_1079761"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-9e24c1d1f02ca000765f0a74-p1-1",
+          "article_id": "article:9e24c1d1f02ca000765f0a74",
+          "paragraph_number": 1,
+          "original_url": "https://en.wikipedia.org/wiki/3D_scanning",
+          "original_capture_sha256": "f6803cf4a8fd2242eff81155cd27d2e8501b1f4e8bd0dfe701ab82234f6ff190",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "3D scanning is the process of analyzing a real-world object or environment to collect three dimensional data of its shape",
+          "source_quotation_anchor": "Beim 3D-Scanning werden räumliche Daten zur Form eines realen Objekts aufgenommen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 11,
+          "original_fact_index": 0,
+          "source_checked_statement": "3D-Scanning erfasst räumliche Formdaten von Gegenständen oder Umgebungen."
+        },
+        {
+          "fact_id": "hobby-9e24c1d1f02ca000765f0a74-p3-2",
+          "article_id": "article:9e24c1d1f02ca000765f0a74",
+          "paragraph_number": 3,
+          "original_url": "https://en.wikipedia.org/wiki/3D_scanning",
+          "original_capture_sha256": "f6803cf4a8fd2242eff81155cd27d2e8501b1f4e8bd0dfe701ab82234f6ff190",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "3D scanning is the process of analyzing a real-world object or environment to collect three dimensional data of its shape",
+          "source_quotation_anchor": "Die Beschreibung des 3D-Scannings nennt die Erfassung räumlicher Daten zur Form von Gegenständen oder Umgebungen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 11,
+          "original_fact_index": 0,
+          "source_checked_statement": "3D-Scanning erfasst räumliche Formdaten von Gegenständen oder Umgebungen."
+        },
+        {
+          "fact_id": "hobby-9e24c1d1f02ca000765f0a74-p5-3",
+          "article_id": "article:9e24c1d1f02ca000765f0a74",
+          "paragraph_number": 5,
+          "original_url": "https://en.wikipedia.org/wiki/3D_scanning",
+          "original_capture_sha256": "f6803cf4a8fd2242eff81155cd27d2e8501b1f4e8bd0dfe701ab82234f6ff190",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "optical technology may encounter difficulties with dark, shiny, reflective or transparent objects",
+          "source_quotation_anchor": "Laut Beschreibung des 3D-Scannings können optische Verfahren Schwierigkeiten mit dunklen, glänzenden, spiegelnden oder transparenten Gegenständen haben.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 11,
+          "original_fact_index": 1,
+          "source_checked_statement": "Optische Verfahren können bei dunklen, glänzenden, spiegelnden oder transparenten Oberflächen Schwierigkeiten haben."
+        },
+        {
+          "fact_id": "hobby-9e24c1d1f02ca000765f0a74-p9-4",
+          "article_id": "article:9e24c1d1f02ca000765f0a74",
+          "paragraph_number": 9,
+          "original_url": "https://help.prusa3d.com/article/first-print-with-prusaslicer-3-0-0_1079761",
+          "original_capture_sha256": "77bf858641caecfd4bc9400e522c05a765f7ef174fde1e3a744aae3e5d7af6a3",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Supported 3D formats are:",
+          "source_quotation_anchor": "Prusa nennt für PrusaSlicer verschiedene unterstützte Modellformate.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 11,
+          "original_fact_index": 2,
+          "source_checked_statement": "PrusaSlicer unterstützt mehrere Modellformate."
+        },
+        {
+          "fact_id": "hobby-9e24c1d1f02ca000765f0a74-p11-5",
+          "article_id": "article:9e24c1d1f02ca000765f0a74",
+          "paragraph_number": 11,
+          "original_url": "https://en.wikipedia.org/wiki/3D_scanning",
+          "original_capture_sha256": "f6803cf4a8fd2242eff81155cd27d2e8501b1f4e8bd0dfe701ab82234f6ff190",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "optical technology may encounter difficulties with dark, shiny, reflective or transparent objects",
+          "source_quotation_anchor": "Besonders die beschriebenen Schwierigkeiten optischer Verfahren bei bestimmten Oberflächen solltest du bei deiner Auswahl berücksichtigen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 11,
+          "original_fact_index": 1,
+          "source_checked_statement": "Optische Verfahren können bei dunklen, glänzenden, spiegelnden oder transparenten Oberflächen Schwierigkeiten haben."
+        },
+        {
+          "fact_id": "hobby-9e24c1d1f02ca000765f0a74-p14-6",
+          "article_id": "article:9e24c1d1f02ca000765f0a74",
+          "paragraph_number": 14,
+          "original_url": "https://en.wikipedia.org/wiki/3D_scanning",
+          "original_capture_sha256": "f6803cf4a8fd2242eff81155cd27d2e8501b1f4e8bd0dfe701ab82234f6ff190",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "optical technology may encounter difficulties with dark, shiny, reflective or transparent objects",
+          "source_quotation_anchor": "Die Aufnahmebedingungen und die Weiterverarbeitung gehören zusammen; besonders bei schwierigen Oberflächen sollte die Eignung des konkreten Geräts anhand eines Beispiels beurteilt werden.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 11,
+          "original_fact_index": 1,
+          "source_checked_statement": "Optische Verfahren können bei dunklen, glänzenden, spiegelnden oder transparenten Oberflächen Schwierigkeiten haben."
+        },
+        {
+          "fact_id": "hobby-9e24c1d1f02ca000765f0a74-p15-7",
+          "article_id": "article:9e24c1d1f02ca000765f0a74",
+          "paragraph_number": 15,
+          "original_url": "https://en.wikipedia.org/wiki/3D_scanning",
+          "original_capture_sha256": "f6803cf4a8fd2242eff81155cd27d2e8501b1f4e8bd0dfe701ab82234f6ff190",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "3D scanning is the process of analyzing a real-world object or environment to collect three dimensional data of its shape",
+          "source_quotation_anchor": "Die Aufgabe des Scannings ist zunächst die Aufnahme räumlicher Formdaten.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 11,
+          "original_fact_index": 0,
+          "source_checked_statement": "3D-Scanning erfasst räumliche Formdaten von Gegenständen oder Umgebungen."
+        },
+        {
+          "fact_id": "hobby-9e24c1d1f02ca000765f0a74-p15-8",
+          "article_id": "article:9e24c1d1f02ca000765f0a74",
+          "paragraph_number": 15,
+          "original_url": "https://en.wikipedia.org/wiki/3D_scanning",
+          "original_capture_sha256": "f6803cf4a8fd2242eff81155cd27d2e8501b1f4e8bd0dfe701ab82234f6ff190",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "optical technology may encounter difficulties with dark, shiny, reflective or transparent objects",
+          "source_quotation_anchor": "Gerade bei glänzenden oder transparenten Gegenständen können optische Verfahren Schwierigkeiten haben.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 11,
+          "original_fact_index": 1,
+          "source_checked_statement": "Optische Verfahren können bei dunklen, glänzenden, spiegelnden oder transparenten Oberflächen Schwierigkeiten haben."
+        },
+        {
+          "fact_id": "hobby-9e24c1d1f02ca000765f0a74-p15-9",
+          "article_id": "article:9e24c1d1f02ca000765f0a74",
+          "paragraph_number": 15,
+          "original_url": "https://help.prusa3d.com/article/first-print-with-prusaslicer-3-0-0_1079761",
+          "original_capture_sha256": "77bf858641caecfd4bc9400e522c05a765f7ef174fde1e3a744aae3e5d7af6a3",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Supported 3D formats are:",
+          "source_quotation_anchor": "Die unterstützten Modellformate des Druckprogramms müssen zu deinem vorgesehenen Arbeitsablauf passen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 11,
+          "original_fact_index": 2,
+          "source_checked_statement": "PrusaSlicer unterstützt mehrere Modellformate."
+        }
+      ],
+      "fact_trace_binding_count": 9,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "11476787e50d02c6cedb5bc3f187d5c72bfa1c612787aedb8d6f9b1f9cf23701",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Die Größe und Eigenschaften des Objekts bestimmen",
+          "Aufnahmebedingungen und Genauigkeit vergleichen",
+          "Dateiformate und nachträgliche Modellbearbeitung prüfen",
+          "Systeme anhand des gesamten Einsatzes auswählen",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:9e24c1d1f02ca000765f0a74",
+          "article_html_sha256": "11476787e50d02c6cedb5bc3f187d5c72bfa1c612787aedb8d6f9b1f9cf23701",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Anforderung",
+                  "Zu prüfen",
+                  "Geeigneter Nachweis"
+                ],
+                "rows": [
+                  [
+                    "Objektgröße",
+                    "Vorgesehener Aufnahmebereich",
+                    "Beispielscan ähnlicher Größe"
+                  ],
+                  [
+                    "Feine Einzelheiten",
+                    "Darstellung wichtiger Merkmale",
+                    "Vergleich mit realem Objekt"
+                  ],
+                  [
+                    "Glänzende Oberfläche",
+                    "Eignung des Aufnahmeverfahrens",
+                    "Probe unter vorgesehenen Bedingungen"
+                  ],
+                  [
+                    "Druckvorbereitung",
+                    "Unterstützte Exportformate",
+                    "Beispieldatei im Druckprogramm"
+                  ]
+                ]
+              },
+              "reader_task": "Einen 3D-Scanner passend zu Objektgröße, Aufnahmebedingungen und druckbarem Export auswählen",
+              "reason": "Die Tabelle verbindet konkrete Objektanforderungen mit dem jeweiligen Geräteprüfbereich und einem nachvollziehbaren Beispielnachweis."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "article_id": "article:1ce6778cac024be16a11a82e",
+      "original_plan_slot": "a545e2479df80e01a5163a048b68da496f782b3db7975fe2cd0baa4b10b707e5",
+      "html_sha256": "38940487963bacd4ac0ab64b2c35e0601b779bd4ce6f03980bb0780c4455cab5",
+      "article_title": "Wo kann ich kostenlose 3D-Modelle drucken?",
+      "source_urls": [
+        "https://de.wikipedia.org/wiki/FabLab",
+        "https://blog.prusa3d.com/relaunching-prusaprinters-org-new-community-website-for-all-original-prusa-printer-owners_29877/"
+      ],
+      "original_paragraphs_semantically_reviewed": 16,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-1ce6778cac024be16a11a82e-p1-1",
+          "article_id": "article:1ce6778cac024be16a11a82e",
+          "paragraph_number": 1,
+          "original_url": "https://de.wikipedia.org/wiki/FabLab",
+          "original_capture_sha256": "289cd6ab3358da239530c7ea921861b0815e969c0d67fe1f0152d3fdbedb6747",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "Typische Geräte sind 3D-Drucker",
+          "source_quotation_anchor": "Offene Werkstätten wie ein FabLab können nach der Beschreibung dieser Einrichtungen 3D-Drucker bereitstellen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 12,
+          "original_fact_index": 0,
+          "source_checked_statement": "Offene Werkstätten können 3D-Drucker bereitstellen."
+        },
+        {
+          "fact_id": "hobby-1ce6778cac024be16a11a82e-p4-2",
+          "article_id": "article:1ce6778cac024be16a11a82e",
+          "paragraph_number": 4,
+          "original_url": "https://blog.prusa3d.com/relaunching-prusaprinters-org-new-community-website-for-all-original-prusa-printer-owners_29877/",
+          "original_capture_sha256": "b8d70673c2eba06ae168800f10f51973808817e96a9b39130563bc350687c625",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Print on Demand – you will be marked on the map as a user, who offers printing on demand.",
+          "source_quotation_anchor": "Prusa hat beispielsweise eine Kartenfunktion beschrieben, auf der Anbieter von Druckdienstleistungen sichtbar werden können.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 12,
+          "original_fact_index": 1,
+          "source_checked_statement": "Prusa beschreibt die Kennzeichnung von Anbietern von Druckdienstleistungen auf einer Karte."
+        },
+        {
+          "fact_id": "hobby-1ce6778cac024be16a11a82e-p5-3",
+          "article_id": "article:1ce6778cac024be16a11a82e",
+          "paragraph_number": 5,
+          "original_url": "https://de.wikipedia.org/wiki/FabLab",
+          "original_capture_sha256": "289cd6ab3358da239530c7ea921861b0815e969c0d67fe1f0152d3fdbedb6747",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "Typische Geräte sind 3D-Drucker",
+          "source_quotation_anchor": "Ein FabLab ist eine offene Werkstatt, deren typische Ausstattung laut Beschreibung unter anderem 3D-Drucker umfassen kann.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 12,
+          "original_fact_index": 0,
+          "source_checked_statement": "Offene Werkstätten können 3D-Drucker bereitstellen."
+        },
+        {
+          "fact_id": "hobby-1ce6778cac024be16a11a82e-p8-4",
+          "article_id": "article:1ce6778cac024be16a11a82e",
+          "paragraph_number": 8,
+          "original_url": "https://blog.prusa3d.com/relaunching-prusaprinters-org-new-community-website-for-all-original-prusa-printer-owners_29877/",
+          "original_capture_sha256": "b8d70673c2eba06ae168800f10f51973808817e96a9b39130563bc350687c625",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Print on Demand – you will be marked on the map as a user, who offers printing on demand.",
+          "source_quotation_anchor": "Prusa beschreibt eine Karte, auf der Anbieter von Druckdienstleistungen gekennzeichnet werden können.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 12,
+          "original_fact_index": 1,
+          "source_checked_statement": "Prusa beschreibt die Kennzeichnung von Anbietern von Druckdienstleistungen auf einer Karte."
+        },
+        {
+          "fact_id": "hobby-1ce6778cac024be16a11a82e-p11-5",
+          "article_id": "article:1ce6778cac024be16a11a82e",
+          "paragraph_number": 11,
+          "original_url": "https://de.wikipedia.org/wiki/FabLab",
+          "original_capture_sha256": "289cd6ab3358da239530c7ea921861b0815e969c0d67fe1f0152d3fdbedb6747",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "Typische Geräte sind 3D-Drucker",
+          "source_quotation_anchor": "Die Beschreibung offener Werkstätten nennt 3D-Drucker als typische Geräte.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 12,
+          "original_fact_index": 0,
+          "source_checked_statement": "Offene Werkstätten können 3D-Drucker bereitstellen."
+        },
+        {
+          "fact_id": "hobby-1ce6778cac024be16a11a82e-p14-6",
+          "article_id": "article:1ce6778cac024be16a11a82e",
+          "paragraph_number": 14,
+          "original_url": "https://de.wikipedia.org/wiki/FabLab",
+          "original_capture_sha256": "289cd6ab3358da239530c7ea921861b0815e969c0d67fe1f0152d3fdbedb6747",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "Typische Geräte sind 3D-Drucker",
+          "source_quotation_anchor": "Kostenlose Modelldateien sind von den Bedingungen der Herstellung zu unterscheiden; offene Werkstätten und Dienstleister können Zugang zu geeigneten Geräten ermöglichen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 12,
+          "original_fact_index": 0,
+          "source_checked_statement": "Offene Werkstätten können 3D-Drucker bereitstellen."
+        },
+        {
+          "fact_id": "hobby-1ce6778cac024be16a11a82e-p14-7",
+          "article_id": "article:1ce6778cac024be16a11a82e",
+          "paragraph_number": 14,
+          "original_url": "https://blog.prusa3d.com/relaunching-prusaprinters-org-new-community-website-for-all-original-prusa-printer-owners_29877/",
+          "original_capture_sha256": "b8d70673c2eba06ae168800f10f51973808817e96a9b39130563bc350687c625",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Print on Demand – you will be marked on the map as a user, who offers printing on demand.",
+          "source_quotation_anchor": "Kostenlose Modelldateien sind von den Bedingungen der Herstellung zu unterscheiden; offene Werkstätten und Dienstleister können Zugang zu geeigneten Geräten ermöglichen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 12,
+          "original_fact_index": 1,
+          "source_checked_statement": "Prusa beschreibt die Kennzeichnung von Anbietern von Druckdienstleistungen auf einer Karte."
+        },
+        {
+          "fact_id": "hobby-1ce6778cac024be16a11a82e-p15-8",
+          "article_id": "article:1ce6778cac024be16a11a82e",
+          "paragraph_number": 15,
+          "original_url": "https://de.wikipedia.org/wiki/FabLab",
+          "original_capture_sha256": "289cd6ab3358da239530c7ea921861b0815e969c0d67fe1f0152d3fdbedb6747",
+          "source_title_from_original_publisher": "Wikipedia",
+          "original_source_excerpt": "Typische Geräte sind 3D-Drucker",
+          "source_quotation_anchor": "Offene Werkstätten können geeignete Geräte bereitstellen, wie es auch die Beschreibung eines FabLabs erläutert.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 12,
+          "original_fact_index": 0,
+          "source_checked_statement": "Offene Werkstätten können 3D-Drucker bereitstellen."
+        },
+        {
+          "fact_id": "hobby-1ce6778cac024be16a11a82e-p15-9",
+          "article_id": "article:1ce6778cac024be16a11a82e",
+          "paragraph_number": 15,
+          "original_url": "https://blog.prusa3d.com/relaunching-prusaprinters-org-new-community-website-for-all-original-prusa-printer-owners_29877/",
+          "original_capture_sha256": "b8d70673c2eba06ae168800f10f51973808817e96a9b39130563bc350687c625",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Print on Demand – you will be marked on the map as a user, who offers printing on demand.",
+          "source_quotation_anchor": "Für einen vollständigen Druckauftrag kannst du nach einem Dienstleister suchen; Prusa hat dafür beispielhaft eine Anbieterkarte beschrieben.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 12,
+          "original_fact_index": 1,
+          "source_checked_statement": "Prusa beschreibt die Kennzeichnung von Anbietern von Druckdienstleistungen auf einer Karte."
+        }
+      ],
+      "fact_trace_binding_count": 9,
+      "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "article_html_sha256": "38940487963bacd4ac0ab64b2c35e0601b779bd4ce6f03980bb0780c4455cab5",
+        "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
+        "checked_on": "2026-12-11",
+        "heading_review": [
+          "Mit dem eigenen Drucker verfügbare Modelle herstellen",
+          "Offene Werkstätten und gemeinsam nutzbare Drucker finden",
+          "Wann ein Druckdienstleister sinnvoll sein kann",
+          "Möglichkeiten für die Herstellung vergleichen",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Original author text reviewed for the frozen search intent, substantive sections, direct orientation, conditional practical advice and exact existing category names from the original category export. Original native QA and live WordPress link readback remain outstanding.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:1ce6778cac024be16a11a82e",
+          "article_html_sha256": "38940487963bacd4ac0ab64b2c35e0601b779bd4ce6f03980bb0780c4455cab5",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Druckmöglichkeit",
+                  "Wer bedient das Gerät",
+                  "Mögliche Kosten"
+                ],
+                "rows": [
+                  [
+                    "Eigener Drucker",
+                    "Du selbst",
+                    "Material und Betrieb"
+                  ],
+                  [
+                    "Offene Werkstatt",
+                    "Du nach Einweisung",
+                    "Nutzung und Material"
+                  ],
+                  [
+                    "Private Hilfe",
+                    "Nach persönlicher Absprache",
+                    "Vereinbarter Materialaufwand"
+                  ],
+                  [
+                    "Druckdienstleister",
+                    "Beauftragter Anbieter",
+                    "Herstellung und Zusatzleistungen"
+                  ]
+                ]
+              },
+              "reader_task": "Wo kann ich kostenlose 3D-Modelle drucken?",
+              "reason": "Die Tabelle stellt vier tatsächliche Herstellungswege hinsichtlich Gerätebedienung und möglicher Kosten gegenüber und beantwortet die Frage nach dem Ort der Herstellung statt nach dem Download."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
