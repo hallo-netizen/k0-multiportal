@@ -2,1272 +2,287 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "1fa85b875fd7857c8b67fc0ca2361c7e70cd7c96b038d826aa9c6b7cdce9aad7",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:f4a82d04bb8a9f3218b4527a",
+    "article:bbad5ef2045f183ceb74d531",
+    "article:50ebd22123a32e49a1282728",
+    "article:5e0dcb8ab1f06fdabde8c795",
+    "article:f48d484bcfcace658b836f2c",
+    "article:50c3b50a3af7ffcde4802130",
+    "article:d7a8f956c0f9eab80fa74ff0",
+    "article:acc7538b4c32a0306d48a698",
+    "article:eeeaea089599d8b55a6d35f5",
+    "article:78142352d22023a173e1e3bd",
+    "article:caddb218aa798eb150e399c6",
+    "article:b1c6de3fe90d079ce353ed58",
+    "article:01a61ce1c08d5b23ae5d523b",
+    "article:db604f4538ecb1338faef38a"
+  ],
+  "current_original_wordpress_articles": [
     {
       "article_id": "article:f4a82d04bb8a9f3218b4527a",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2194,
-          "length": 8,
-          "replacements": [
-            "Gebietes",
-            "Geeintes",
-            "Gebinde",
-            "Gebendes",
-            "Gebildes",
-            "Gebildet",
-            "Gebietest",
-            "Gewindes",
-            "Gebunden",
-            "Gebinden",
-            "Gesindes",
-            "Keines",
-            "Gebautes",
-            "Geringes",
-            "Gebäudes",
-            "Feindes",
-            "Gebilde",
-            "Gebiete",
-            "Gebietet",
-            "Gebirges",
-            "Gebiets",
-            "Gesundes",
-            "Geländes"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Dahlien kaufen und geeignetes Pflanzmaterial auswählen",
+        "target_keyword": "dahlien kaufen",
+        "category": "gaertnern-pflanzen-pflanzzeiten",
+        "article_type": "Beratung",
+        "plan_slot": "171c1555d3b5e679a6a722e95a2632a540df2ea2710081b6d7dab640205ce748"
+      },
+      "current_html_sha256": "0d6954ca864f902bad62e43b568f5185e09e8b7334c9e42b2876451f74618644"
     },
     {
       "article_id": "article:bbad5ef2045f183ceb74d531",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5,
-          "length": 12,
-          "replacements": [
-            "Filament kauf"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 577,
-          "length": 19,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1608,
-          "length": 19,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2427,
-          "length": 19,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4425,
-          "length": 19,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5666,
-          "length": 19,
-          "replacements": []
-        }
-      ]
+      "original_five_fields": {
+        "title": "Filament für den 3D-Drucker kaufen",
+        "target_keyword": "filament kaufen",
+        "category": "3d-druck-drucker-material-zubehor",
+        "article_type": "Beratung",
+        "plan_slot": "30ba1dbf732b7450f271a3373e7aa82ca04e96ccb25e10e22009e246e0b01cb0"
+      },
+      "current_html_sha256": "11ed5bc70806ff3785712ac3a3ecf5dfeff9de7b12d238c41d0f25c64e78ed32"
     },
     {
       "article_id": "article:50ebd22123a32e49a1282728",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 185,
-          "length": 13,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 203,
-          "length": 6,
-          "replacements": [
-            "Messer",
-            "Besser",
-            "Messort",
-            "Messen",
-            "Mäßig",
-            "Messe",
-            "Mentor",
-            "Messbar",
-            "Messner",
-            "Ressort",
-            "Meteor",
-            "Sensor",
-            "Fässer",
-            "Zensor",
-            "Wässer",
-            "Mensur",
-            "Messers",
-            "Metzer",
-            "Herzohr",
-            "Nestor"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 210,
-          "length": 8,
-          "replacements": [
-            "Barbaras",
-            "Tartarus",
-            "baubares"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 343,
-          "length": 10,
-          "replacements": [
-            "pflege frei",
-            "flugfrei"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1517,
-          "length": 6,
-          "replacements": [
-            "Messer",
-            "Besser",
-            "Messort",
-            "Messen",
-            "Mäßig",
-            "Messe",
-            "Mentor",
-            "Messbar",
-            "Messner",
-            "Ressort",
-            "Meteor",
-            "Sensor",
-            "Fässer",
-            "Zensor",
-            "Wässer",
-            "Mensur",
-            "Messers",
-            "Metzer",
-            "Herzohr",
-            "Nestor"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1524,
-          "length": 8,
-          "replacements": [
-            "Barbaras",
-            "Tartarus",
-            "baubares"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1561,
-          "length": 6,
-          "replacements": [
-            "Messer",
-            "Besser",
-            "Messort",
-            "Messen",
-            "Mäßig",
-            "Messe",
-            "Mentor",
-            "Messbar",
-            "Messner",
-            "Ressort",
-            "Meteor",
-            "Sensor",
-            "Fässer",
-            "Zensor",
-            "Wässer",
-            "Mensur",
-            "Messers",
-            "Metzer",
-            "Herzohr",
-            "Nestor"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1568,
-          "length": 8,
-          "replacements": [
-            "Barbaras",
-            "Tartarus",
-            "baubares"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2952,
-          "length": 6,
-          "replacements": [
-            "Messer",
-            "Besser",
-            "Messort",
-            "Messen",
-            "Mäßig",
-            "Messe",
-            "Mentor",
-            "Messbar",
-            "Messner",
-            "Ressort",
-            "Meteor",
-            "Sensor",
-            "Fässer",
-            "Zensor",
-            "Wässer",
-            "Mensur",
-            "Messers",
-            "Metzer",
-            "Herzohr",
-            "Nestor"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2959,
-          "length": 8,
-          "replacements": [
-            "Barbaras",
-            "Tartarus",
-            "baubares"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3502,
-          "length": 12,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3931,
-          "length": 6,
-          "replacements": [
-            "Messer",
-            "Besser",
-            "Messort",
-            "Messen",
-            "Mäßig",
-            "Messe",
-            "Mentor",
-            "Messbar",
-            "Messner",
-            "Ressort",
-            "Meteor",
-            "Sensor",
-            "Fässer",
-            "Zensor",
-            "Wässer",
-            "Mensur",
-            "Messers",
-            "Metzer",
-            "Herzohr",
-            "Nestor"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3938,
-          "length": 8,
-          "replacements": [
-            "Barbaras",
-            "Tartarus",
-            "baubares"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4903,
-          "length": 6,
-          "replacements": [
-            "Messer",
-            "Besser",
-            "Messort",
-            "Messen",
-            "Mäßig",
-            "Messe",
-            "Mentor",
-            "Messbar",
-            "Messner",
-            "Ressort",
-            "Meteor",
-            "Sensor",
-            "Fässer",
-            "Zensor",
-            "Wässer",
-            "Mensur",
-            "Messers",
-            "Metzer",
-            "Herzohr",
-            "Nestor"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4910,
-          "length": 8,
-          "replacements": [
-            "Barbaras",
-            "Tartarus",
-            "baubares"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4974,
-          "length": 14,
-          "replacements": [
-            "Körperstammlern"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5232,
-          "length": 6,
-          "replacements": [
-            "Messer",
-            "Besser",
-            "Messort",
-            "Messen",
-            "Mäßig",
-            "Messe",
-            "Mentor",
-            "Messbar",
-            "Messner",
-            "Ressort",
-            "Meteor",
-            "Sensor",
-            "Fässer",
-            "Zensor",
-            "Wässer",
-            "Mensur",
-            "Messers",
-            "Metzer",
-            "Herzohr",
-            "Nestor"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5239,
-          "length": 8,
-          "replacements": [
-            "Barbaras",
-            "Tartarus",
-            "baubares"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5416,
-          "length": 6,
-          "replacements": [
-            "Messer",
-            "Besser",
-            "Messort",
-            "Messen",
-            "Mäßig",
-            "Messe",
-            "Mentor",
-            "Messbar",
-            "Messner",
-            "Ressort",
-            "Meteor",
-            "Sensor",
-            "Fässer",
-            "Zensor",
-            "Wässer",
-            "Mensur",
-            "Messers",
-            "Metzer",
-            "Herzohr",
-            "Nestor"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5423,
-          "length": 8,
-          "replacements": [
-            "Barbaras",
-            "Tartarus",
-            "baubares"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Welche Ameisen sind einfach zu halten?",
+        "target_keyword": "Welche Ameisen sind einfach zu halten?",
+        "category": "ameisenhaltung-einstieg-arten",
+        "article_type": "FAQ",
+        "plan_slot": "3c08cdc3c18270057402e910ef9394c26e1e4344f7db8f2d667af84f4e9ea67d"
+      },
+      "current_html_sha256": "cedc320446a70a034ff47c2f2991b287e627d6df8867b79fac8fbbde0ad47b78"
     },
     {
       "article_id": "article:5e0dcb8ab1f06fdabde8c795",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 121,
-          "length": 6,
-          "replacements": [
-            "Messer",
-            "Besser",
-            "Messort",
-            "Messen",
-            "Mäßig",
-            "Messe",
-            "Mentor",
-            "Messbar",
-            "Messner",
-            "Ressort",
-            "Meteor",
-            "Sensor",
-            "Fässer",
-            "Zensor",
-            "Wässer",
-            "Mensur",
-            "Messers",
-            "Metzer",
-            "Herzohr",
-            "Nestor"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 128,
-          "length": 8,
-          "replacements": [
-            "Barbaras",
-            "Tartarus",
-            "baubares"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 773,
-          "length": 6,
-          "replacements": [
-            "Messer",
-            "Besser",
-            "Messort",
-            "Messen",
-            "Mäßig",
-            "Messe",
-            "Mentor",
-            "Messbar",
-            "Messner",
-            "Ressort",
-            "Meteor",
-            "Sensor",
-            "Fässer",
-            "Zensor",
-            "Wässer",
-            "Mensur",
-            "Messers",
-            "Metzer",
-            "Herzohr",
-            "Nestor"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 780,
-          "length": 8,
-          "replacements": [
-            "Barbaras",
-            "Tartarus",
-            "baubares"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2039,
-          "length": 6,
-          "replacements": [
-            "Messer",
-            "Besser",
-            "Messort",
-            "Messen",
-            "Mäßig",
-            "Messe",
-            "Mentor",
-            "Messbar",
-            "Messner",
-            "Ressort",
-            "Meteor",
-            "Sensor",
-            "Fässer",
-            "Zensor",
-            "Wässer",
-            "Mensur",
-            "Messers",
-            "Metzer",
-            "Herzohr",
-            "Nestor"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2046,
-          "length": 8,
-          "replacements": [
-            "Barbaras",
-            "Tartarus",
-            "baubares"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3919,
-          "length": 7,
-          "replacements": [
-            "Festtyp",
-            "Testtyp",
-            "Texttyp",
-            "Feldtyp",
-            "Käsetyp",
-            "Neotyp",
-            "Testtyps",
-            "Netztyp",
-            "Werttyp",
-            "Zelttyp",
-            "Jettyp"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5042,
-          "length": 7,
-          "replacements": [
-            "Festtyp",
-            "Testtyp",
-            "Texttyp",
-            "Feldtyp",
-            "Käsetyp",
-            "Neotyp",
-            "Testtyps",
-            "Netztyp",
-            "Werttyp",
-            "Zelttyp",
-            "Jettyp"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5370,
-          "length": 6,
-          "replacements": [
-            "Messer",
-            "Besser",
-            "Messort",
-            "Messen",
-            "Mäßig",
-            "Messe",
-            "Mentor",
-            "Messbar",
-            "Messner",
-            "Ressort",
-            "Meteor",
-            "Sensor",
-            "Fässer",
-            "Zensor",
-            "Wässer",
-            "Mensur",
-            "Messers",
-            "Metzer",
-            "Herzohr",
-            "Nestor"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5377,
-          "length": 8,
-          "replacements": [
-            "Barbaras",
-            "Tartarus",
-            "baubares"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Ameisenarten für die Haltung und ihre Ansprüche",
+        "target_keyword": "ameisenhaltung arten",
+        "category": "ameisenhaltung-einstieg-arten",
+        "article_type": "Beratung",
+        "plan_slot": "8d6bb1fce5dda312a2d1312e47391d1f25b371e639f2caff5db02bd4f45fcfdb"
+      },
+      "current_html_sha256": "c738a9b90b8614dae6f6475e67c11cf6c266f487ab2cbce1dd704ad99460a34b"
     },
     {
       "article_id": "article:f48d484bcfcace658b836f2c",
-      "findings": [
-        {
-          "rule_id": "KOMMA_INFINITIVGRUPPEN",
-          "message": "Wenn es sich hier um eine Infinitivgruppe ('zu' + Grundform) handelt, muss in der Regel ein Komma gesetzt werden.",
-          "offset": 2128,
-          "length": 4,
-          "replacements": [
-            ", als"
-          ]
-        },
-        {
-          "rule_id": "DE_REPEATEDWORDS_AUSSERDEM",
-          "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
-          "offset": 3186,
-          "length": 8,
-          "replacements": [
-            "zudem",
-            "obendrein",
-            "überdies",
-            "zusätzlich",
-            "ebenso"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Gadgets aus dem 3D-Drucker für den Alltag und das Hobby",
+        "target_keyword": "3d druck gadgets",
+        "category": "3d-druck-modelle-praxis-fehler",
+        "article_type": "Beratung",
+        "plan_slot": "607ed7c0f230e71d302971a3ce54b95b7654c781b7b52e2d7addeaa552b5f7fa"
+      },
+      "current_html_sha256": "31235834bff6e3cde3ee563f453e7b6cc7e59e4bbb097de0318e608130baaa02"
     },
     {
       "article_id": "article:50c3b50a3af7ffcde4802130",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 149,
-          "length": 8,
-          "replacements": [
-            "Skulptur",
-            "Stülpte",
-            "Skulpteur",
-            "Stülpten",
-            "Stülptet"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 840,
-          "length": 8,
-          "replacements": [
-            "Skulptur",
-            "Stülpte",
-            "Skulpteur",
-            "Stülpten",
-            "Stülptet"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1843,
-          "length": 9,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3581,
-          "length": 18,
-          "replacements": [
-            "Skulptur-Verfahren",
-            "Stülpte-Verfahren",
-            "Skulpteur-Verfahren",
-            "Stülpten-Verfahren",
-            "Stülptet-Verfahren"
-          ]
-        },
-        {
-          "rule_id": "DE_REPEATEDWORDS_AUSSERDEM",
-          "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
-          "offset": 3835,
-          "length": 8,
-          "replacements": [
-            "zudem",
-            "obendrein",
-            "überdies",
-            "zusätzlich",
-            "ebenso"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4386,
-          "length": 9,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5745,
-          "length": 8,
-          "replacements": [
-            "Skulptur",
-            "Stülpte",
-            "Skulpteur",
-            "Stülpten",
-            "Stülptet"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Einen passenden 3D-Druckservice auswählen",
+        "target_keyword": "3d druckservice",
+        "category": "3d-druck-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "0afa24722e2c1570e6dbadf446125882277d05fce82b95d124bf932c6c32af4a"
+      },
+      "current_html_sha256": "aa7c762810b5746f965926cf057f2fa6ba3bdf5eb8f739bc64cdfe07c6991d0f"
+    },
+    {
+      "article_id": "article:d7a8f956c0f9eab80fa74ff0",
+      "original_five_fields": {
+        "title": "3D-Druck für Anfänger - die ersten Schritte",
+        "target_keyword": "3d druck für anfänger",
+        "category": "3d-druck-einstieg",
+        "article_type": "Anleitung",
+        "plan_slot": "479ad980370bf3b1cf91f682eaf09da8f03002e82b2965dda2ffab79cadb7d78"
+      },
+      "current_html_sha256": "cacbde7b6367dbe2f7c6bd0bf692161c62378dc44e078d6643fa5601ac9332b7"
+    },
+    {
+      "article_id": "article:acc7538b4c32a0306d48a698",
+      "original_five_fields": {
+        "title": "Kostenlose 3D-Druckvorlagen finden und auswählen",
+        "target_keyword": "kostenlose 3d druckvorlagen",
+        "category": "3d-druck-modelle-praxis-fehler",
+        "article_type": "Beratung",
+        "plan_slot": "29d2ef657932998857af5d4a8437b2cde5e54726e17115395af1931e9c05439f"
+      },
+      "current_html_sha256": "376f3aff183b1fd8721eb2a3b5d26246294a7b4eb74f01b6ca227fcfa070758a"
     },
     {
       "article_id": "article:eeeaea089599d8b55a6d35f5",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3221,
-          "length": 8,
-          "replacements": [
-            "Skulptur",
-            "Stülpte",
-            "Skulpteur",
-            "Stülpten",
-            "Stülptet"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Wie funktioniert 3D-Druck mit Metall?",
+        "target_keyword": "metall 3d-druck",
+        "category": "3d-druck-einstieg-druckverfahren",
+        "article_type": "FAQ",
+        "plan_slot": "3519f630cf618b6299e978966eacf4e1a9fd95a8a2b98c1702ef18b0a4ebef9f"
+      },
+      "current_html_sha256": "a97780c64dd1f3d1f0029df271c4e196df2d9d718d17c059c3d2748819b05e21"
     },
     {
       "article_id": "article:78142352d22023a173e1e3bd",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 184,
-          "length": 11,
-          "replacements": [
-            "FUSS-Drucker",
-            "PFAD-Drucker",
-            "VOR-Drucker"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2091,
-          "length": 15,
-          "replacements": [
-            "FUSS-Druckteilen",
-            "PFAD-Druckteilen",
-            "VOR-Druckteilen"
-          ]
-        },
-        {
-          "rule_id": "DE_SUBJECT_VERB_AGREEMENT",
-          "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
-          "offset": 5650,
-          "length": 3,
-          "replacements": [
-            "sind"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5907,
-          "length": 14,
-          "replacements": [
-            "FUSS-Druckteils",
-            "PFAD-Druckteils",
-            "VOR-Druckteils"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Einen Kleiderhaken mit dem 3D-Drucker herstellen",
+        "target_keyword": "kleiderhaken 3d druck",
+        "category": "3d-druck-modelle-praxis-fehler",
+        "article_type": "Anleitung",
+        "plan_slot": "268c452c8cf97ceaab87f0a429b5ed504d5dc13eb1cf5eca3a7f665d92646417"
+      },
+      "current_html_sha256": "bc1faeaaedd145f0c8ddaff2b06ff2f32f810e47da0ba1a99c754b97223c8b6f"
     },
     {
       "article_id": "article:caddb218aa798eb150e399c6",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 42,
-          "length": 13,
-          "replacements": [
-            "Filament arten",
-            "Filmentarten",
-            "Islamentarten",
-            "Filzentarten"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 157,
-          "length": 4,
-          "replacements": [
-            "PE TG",
-            "PET",
-            "PETA",
-            "EG",
-            "AEG",
-            "ETH",
-            "EEG",
-            "ETA",
-            "EWG",
-            "EKG",
-            "JPEG",
-            "ETV",
-            "EVG",
-            "MPEG",
-            "PNG",
-            "PTT",
-            "CETA",
-            "EPG",
-            "ETF",
-            "ETW"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1108,
-          "length": 19,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1836,
-          "length": 4,
-          "replacements": [
-            "PE TG",
-            "PET",
-            "PETA",
-            "EG",
-            "AEG",
-            "ETH",
-            "EEG",
-            "ETA",
-            "EWG",
-            "EKG",
-            "JPEG",
-            "ETV",
-            "EVG",
-            "MPEG",
-            "PNG",
-            "PTT",
-            "CETA",
-            "EPG",
-            "ETF",
-            "ETW"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1881,
-          "length": 4,
-          "replacements": [
-            "PE TG",
-            "PET",
-            "PETA",
-            "EG",
-            "AEG",
-            "ETH",
-            "EEG",
-            "ETA",
-            "EWG",
-            "EKG",
-            "JPEG",
-            "ETV",
-            "EVG",
-            "MPEG",
-            "PNG",
-            "PTT",
-            "CETA",
-            "EPG",
-            "ETF",
-            "ETW"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1940,
-          "length": 11,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_WORD_REPEAT_BEGINNING_RULE",
-          "message": "Drei aufeinanderfolgende Sätze beginnen mit dem gleichen Wort. Evtl. können Sie den Satz umformulieren, zum Beispiel, indem Sie ein Synonym nutzen.",
-          "offset": 3291,
-          "length": 3,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5441,
-          "length": 17,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5864,
-          "length": 4,
-          "replacements": [
-            "PE TG",
-            "PET",
-            "PETA",
-            "EG",
-            "AEG",
-            "ETH",
-            "EEG",
-            "ETA",
-            "EWG",
-            "EKG",
-            "JPEG",
-            "ETV",
-            "EVG",
-            "MPEG",
-            "PNG",
-            "PTT",
-            "CETA",
-            "EPG",
-            "ETF",
-            "ETW"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Filamentarten für den 3D-Druck und ihre Einsatzbereiche",
+        "target_keyword": "3d druck filament",
+        "category": "3d-druck-drucker-material-zubehor",
+        "article_type": "Beratung",
+        "plan_slot": "299575b621a207e5e1fabd685c675ced662547df1f9761d56434108ee250c000"
+      },
+      "current_html_sha256": "6319133592f105b2321cbea661acf271c82721bd17c79ec3d80ac9e8b21e92ea"
     },
     {
       "article_id": "article:b1c6de3fe90d079ce353ed58",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 111,
-          "length": 5,
-          "replacements": [
-            "Bambus",
-            "Kampf",
-            "Bambi",
-            "Dampf",
-            "Bau",
-            "Rampe",
-            "Bombe",
-            "Kamp",
-            "Lampe",
-            "Baku",
-            "Campe",
-            "Mambo",
-            "Pampa",
-            "Pumpt",
-            "Tabu",
-            "Rambo",
-            "Jambus",
-            "Vamp",
-            "Pump",
-            "Baby"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 170,
-          "length": 13,
-          "replacements": [
-            "Titelvariante",
-            "Lade-Variante",
-            "Bade-Variante",
-            "Code-Variante",
-            "Eiter-Variante",
-            "Elite-Variante",
-            "Güte-Variante",
-            "Hitze-Variante",
-            "Jute-Variante",
-            "Laden-Variante",
-            "Leder-Variante",
-            "Leit-Variante",
-            "Leiter-Variante",
-            "Lese-Variante",
-            "Liege-Variante",
-            "Listen-Variante",
-            "Löt-Variante",
-            "Miet-Variante",
-            "Mit-Variante",
-            "Mode-Variante"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 899,
-          "length": 5,
-          "replacements": [
-            "Bambus",
-            "Kampf",
-            "Bambi",
-            "Dampf",
-            "Bau",
-            "Rampe",
-            "Bombe",
-            "Kamp",
-            "Lampe",
-            "Baku",
-            "Campe",
-            "Mambo",
-            "Pampa",
-            "Pumpt",
-            "Tabu",
-            "Rambo",
-            "Jambus",
-            "Vamp",
-            "Pump",
-            "Baby"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2262,
-          "length": 19,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2478,
-          "length": 14,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3052,
-          "length": 13,
-          "replacements": [
-            "Titelvariante",
-            "Lade-Variante",
-            "Bade-Variante",
-            "Code-Variante",
-            "Eiter-Variante",
-            "Elite-Variante",
-            "Güte-Variante",
-            "Hitze-Variante",
-            "Jute-Variante",
-            "Laden-Variante",
-            "Leder-Variante",
-            "Leit-Variante",
-            "Leiter-Variante",
-            "Lese-Variante",
-            "Liege-Variante",
-            "Listen-Variante",
-            "Löt-Variante",
-            "Miet-Variante",
-            "Mit-Variante",
-            "Mode-Variante"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3070,
-          "length": 5,
-          "replacements": [
-            "Bambus",
-            "Kampf",
-            "Bambi",
-            "Dampf",
-            "Bau",
-            "Rampe",
-            "Bombe",
-            "Kamp",
-            "Lampe",
-            "Baku",
-            "Campe",
-            "Mambo",
-            "Pampa",
-            "Pumpt",
-            "Tabu",
-            "Rambo",
-            "Jambus",
-            "Vamp",
-            "Pump",
-            "Baby"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4545,
-          "length": 5,
-          "replacements": [
-            "Bambus",
-            "Kampf",
-            "Bambi",
-            "Dampf",
-            "Bau",
-            "Rampe",
-            "Bombe",
-            "Kamp",
-            "Lampe",
-            "Baku",
-            "Campe",
-            "Mambo",
-            "Pampa",
-            "Pumpt",
-            "Tabu",
-            "Rambo",
-            "Jambus",
-            "Vamp",
-            "Pump",
-            "Baby"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4584,
-          "length": 14,
-          "replacements": [
-            "Filament spulen",
-            "Filaments pulen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5961,
-          "length": 5,
-          "replacements": [
-            "Bambus",
-            "Kampf",
-            "Bambi",
-            "Dampf",
-            "Bau",
-            "Rampe",
-            "Bombe",
-            "Kamp",
-            "Lampe",
-            "Baku",
-            "Campe",
-            "Mambo",
-            "Pampa",
-            "Pumpt",
-            "Tabu",
-            "Rambo",
-            "Jambus",
-            "Vamp",
-            "Pump",
-            "Baby"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6020,
-          "length": 15,
-          "replacements": [
-            "Lade-Ausführung",
-            "Bade-Ausführung",
-            "Code-Ausführung",
-            "Eiter-Ausführung",
-            "Elite-Ausführung",
-            "Güte-Ausführung",
-            "Hitze-Ausführung",
-            "Jute-Ausführung",
-            "Laden-Ausführung",
-            "Leder-Ausführung",
-            "Leit-Ausführung",
-            "Leiter-Ausführung",
-            "Lese-Ausführung",
-            "Liege-Ausführung",
-            "Listen-Ausführung",
-            "Löt-Ausführung",
-            "Miet-Ausführung",
-            "Mit-Ausführung",
-            "Mode-Ausführung",
-            "Rede-Ausführung"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "AMS für den 3D-Druck auswählen",
+        "target_keyword": "3d druck ams",
+        "category": "3d-druck-drucker-material-zubehor",
+        "article_type": "Beratung",
+        "plan_slot": "6b8ef85a70c6c3311c516c9505450c8c47f4d2bcfef806a0e8b3f16e6cd50e45"
+      },
+      "current_html_sha256": "9e57b80a1b48fc9fa40686967a27ee1418a7e57fc1abed79d5d40064850c42e2"
     },
     {
       "article_id": "article:01a61ce1c08d5b23ae5d523b",
-      "findings": [
-        {
-          "rule_id": "DE_REPEATEDWORDS_AUSSERDEM",
-          "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
-          "offset": 3312,
-          "length": 8,
-          "replacements": [
-            "zudem",
-            "obendrein",
-            "überdies",
-            "zusätzlich",
-            "ebenso"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Drachenmodelle für den 3D-Druck auswählen",
+        "target_keyword": "3d druck drache",
+        "category": "3d-druck-modelle-praxis-fehler",
+        "article_type": "Beratung",
+        "plan_slot": "c69cbb80ef669cb9fdf8790710650e0116f7cf0fdd9220dfa6b56e6c92a77b1c"
+      },
+      "current_html_sha256": "10ea3b3f87e8967902b0a705ceac5f4656e17f6bf41262fe6bb0e303a45e80be"
     },
     {
       "article_id": "article:db604f4538ecb1338faef38a",
+      "original_five_fields": {
+        "title": "TPU-Filament mit dem 3D-Drucker verarbeiten",
+        "target_keyword": "tpu 3d druck",
+        "category": "3d-druck-drucker-material-zubehor",
+        "article_type": "Anleitung",
+        "plan_slot": "7f7e6b1c36eea77706f34609c1aa3eb0b83c0030548126ca6c3691910e0c8230"
+      },
+      "current_html_sha256": "8c2a7c6a8a36c57c230fcee330ad27032a2683c167482b4dbb0359e0cacc47fa"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 664,
-          "length": 19,
-          "replacements": []
+          "article_id": "article:50ebd22123a32e49a1282728",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 12,
+            "original_title_subject_overlap": []
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5351,
-          "length": 9,
-          "replacements": [
-            "Zuführung",
-            "Zuführen",
-            "Zuführte",
-            "Zugfahrweg",
-            "Zuführe",
-            "Zuführten",
-            "Zuführtet"
-          ]
+          "article_id": "article:5e0dcb8ab1f06fdabde8c795",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "c738a9b90b8614dae6f6475e67c11cf6c266f487ab2cbce1dd704ad99460a34b"
+          }
+        },
+        {
+          "article_id": "article:5e0dcb8ab1f06fdabde8c795",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 17,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:f48d484bcfcace658b836f2c",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "31235834bff6e3cde3ee563f453e7b6cc7e59e4bbb097de0318e608130baaa02"
+          }
+        },
+        {
+          "article_id": "article:d7a8f956c0f9eab80fa74ff0",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "cacbde7b6367dbe2f7c6bd0bf692161c62378dc44e078d6643fa5601ac9332b7"
+          }
+        },
+        {
+          "article_id": "article:acc7538b4c32a0306d48a698",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "376f3aff183b1fd8721eb2a3b5d26246294a7b4eb74f01b6ca227fcfa070758a"
+          }
+        },
+        {
+          "article_id": "article:eeeaea089599d8b55a6d35f5",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "a97780c64dd1f3d1f0029df271c4e196df2d9d718d17c059c3d2748819b05e21"
+          }
+        },
+        {
+          "article_id": "article:caddb218aa798eb150e399c6",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "6319133592f105b2321cbea661acf271c82721bd17c79ec3d80ac9e8b21e92ea"
+          }
+        },
+        {
+          "article_id": "article:b1c6de3fe90d079ce353ed58",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "9e57b80a1b48fc9fa40686967a27ee1418a7e57fc1abed79d5d40064850c42e2"
+          }
+        },
+        {
+          "article_id": "article:01a61ce1c08d5b23ae5d523b",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "10ea3b3f87e8967902b0a705ceac5f4656e17f6bf41262fe6bb0e303a45e80be"
+          }
         }
       ]
     }
@@ -1275,6 +290,7 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/1fa85b875fd7857c8b67fc0ca2361c7e70cd7c96b038d826aa9c6b7cdce9aad7.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
   "publish_allowed": false
 }
