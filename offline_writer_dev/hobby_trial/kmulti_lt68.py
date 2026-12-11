@@ -68,7 +68,7 @@ OFFICIAL_SPECIALIST_TERMS = {
 HOBBY_FIRST_PARTY_SPELLINGS = {
     # Original LT68 findings 48369475298; exact linked publisher and model spellings only.
     'prusa3d.com': frozenset({'Prusa', 'CORE', 'One'}),
-    'help.prusa3d.com': frozenset({'Prusa', 'Prusa-Dokumentation', 'PrusaSlicer'}),
+    'help.prusa3d.com': frozenset({'Prusa', 'Prusa-Dokumentation', 'PrusaSlicer', 'PETG'}),
     'boardgammon.com': frozenset({'Boardgammon'}),
     'brickset.com': frozenset({'Brickset'}),
     # Original LT68 findings 47809297926; exact source-bound proper names.
@@ -76,7 +76,9 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
     'animaldiversity.org': frozenset({'Animal', 'Tapinoma', 'sessile'}),
     'biokids.umich.edu': frozenset({'BioKIDS'}),
     'antcube.shop': frozenset({'ANTCUBE', 'Messor', 'barbarus', 'Camponotus', 'nicobarensis'}),
-    'en.wikipedia.org': frozenset({'Messor', 'barbarus', 'Formicarium'}),
+    # Original LT68 findings 48783707573; exact article names and product terms in the captured sources only.
+    'de.wikipedia.org': frozenset({'Messor', 'barbarus'}),
+    'en.wikipedia.org': frozenset({'Messor', 'barbarus', 'Formicarium', 'Sculpteo', 'Shapeways', 'Bambu', 'Lite'}),
     'rowohlt.de': frozenset({'Foitzik'}),
     'diplomica-verlag.de': frozenset({'Formikarien'}),
     # Exact original book titles/author names verified from the linked publishers.
