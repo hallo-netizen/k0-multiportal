@@ -3,7 +3,7 @@
   "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
   "original_portal_id": "hobby_depot",
   "source_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
-  "original_author_manuscript_blob_sha": "8af42a2e5e767f0219b918f2b16ab7654b494ed0",
+  "original_author_manuscript_blob_sha": "81bbb97a7da9311f90a62618939a4b54e41b2b25",
   "original_source_audit_blob_sha": "02842de83ad099dd79802ac7836b4d4b6119b994",
   "reviewer": "ChatGPT in the existing original source owner role",
   "independent_human_review_claimed": false,
@@ -504,14 +504,15 @@
     {
       "article_id": "article:e69328a0654dd719d24bcf0c",
       "original_plan_slot": "8fd39edbf98659b6cdd7644558cf99d1d9d85712e0fa3828b5a888d3c0e81902",
-      "html_sha256": "e175ea794fb196ed55d94bc5693ae47b4bf0fee0f967d023a30a7866194967a4",
+      "html_sha256": "9f7a9fecac1ff6f55c38e8e6f981a927ce607dbc731abd8672dd32cdbe4e2a60",
       "article_title": "3D-Drucke bemalen und die Oberfläche richtig vorbereiten",
       "source_urls": [
-        "https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/"
+        "https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/",
+        "https://help.prusa3d.com/article/cw1-s-basic-use-and-lcd-menu_112305"
       ],
       "original_paragraphs_semantically_reviewed": 16,
-      "paragraphs_with_archived_verified_source_excerpts": 7,
-      "paragraphs_practical_guidance_with_no_statistic_claimed": 9,
+      "paragraphs_with_archived_verified_source_excerpts": 8,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 8,
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
@@ -660,15 +661,31 @@
           "original_research_position": 2,
           "original_fact_index": 1,
           "source_checked_statement": "Die beschriebene Nachbearbeitung verwendet anschließend Schleifpapier der Körnung P400."
+        },
+        {
+          "fact_id": "hobby-e69328a0654dd719d24bcf0c-p2-extra",
+          "article_id": "article:e69328a0654dd719d24bcf0c",
+          "paragraph_number": 2,
+          "original_url": "https://help.prusa3d.com/article/cw1-s-basic-use-and-lcd-menu_112305",
+          "original_capture_sha256": "c3bb1654febcf7eaea23501f15540d46c1df93e139c3644caecbbfa751606b6e",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "used to wash, dry, and cure your resin prints",
+          "source_quotation_anchor": "Prusa beschreibt eine Station zum Waschen, Trocknen und Härten von Harzdrucken.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-11",
+          "original_research_position": 10,
+          "original_fact_index": 1,
+          "source_checked_statement": "Die Prusa-Station dient zum Waschen, Trocknen und Härten von Harzdrucken."
         }
       ],
-      "fact_trace_binding_count": 9,
+      "fact_trace_binding_count": 10,
       "claim_scope_assessment": "Current exact manuscript: factual statements marked with captured excerpts verified in the original batch; practical reader guidance is conditional, not a measured result. No external human review.",
       "original_editorial_owner_review": {
         "status": "PASS",
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
-        "article_html_sha256": "e175ea794fb196ed55d94bc5693ae47b4bf0fee0f967d023a30a7866194967a4",
+        "article_html_sha256": "9f7a9fecac1ff6f55c38e8e6f981a927ce607dbc731abd8672dd32cdbe4e2a60",
         "original_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
         "checked_on": "2026-12-11",
         "heading_review": [
@@ -684,7 +701,7 @@
         "table_content_review": {
           "status": "PASS",
           "article_id": "article:e69328a0654dd719d24bcf0c",
-          "article_html_sha256": "e175ea794fb196ed55d94bc5693ae47b4bf0fee0f967d023a30a7866194967a4",
+          "article_html_sha256": "9f7a9fecac1ff6f55c38e8e6f981a927ce607dbc731abd8672dd32cdbe4e2a60",
           "candidate_adds_reader_value": true,
           "tables": [
             {
