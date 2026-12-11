@@ -2,21 +2,397 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "7ed6d2c630c4f0ba08fd5ad21d140bb2f67aae6611238790398fbaab1030031d",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:7d54a3aaed3c8c2d0aff8605",
+    "article:e9b4b5830a17875c7669d61f",
+    "article:3f1af218db4b78bbf755a736",
+    "article:9ce838fd7482cd680f4e37eb",
+    "article:3dc479ce8b8d8b47a002f5b0",
+    "article:f694e050ffd88149aeee84cd",
+    "article:f389a44a8209f4d17991c113",
+    "article:904e53543524ccda80869fd0",
+    "article:c21029e66d93c86f85f06c2c",
+    "article:ebf61828d083bb0352e3d284",
+    "article:cadc514e21d8409f2d5c2bb0",
+    "article:665817d2c0b7b320517bdb2b",
+    "article:1d16b0ef537d4ac10522a4ad",
+    "article:604f52e4776c63098276a6e9",
+    "article:6b8fe8e3bf9e6105b7cd31b5"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:7d54a3aaed3c8c2d0aff8605",
+      "original_five_fields": {
+        "title": "Ein Moodboard erstellen und Gestaltungsideen sichtbar machen",
+        "target_keyword": "moodboard erstellen",
+        "category": "collage-digitale-analoge-projekte",
+        "article_type": "Anleitung",
+        "plan_slot": "f2d97d791a4260b1e831f2576740b480f7532db7c9b42385105f6e1459d7f9a9"
+      },
+      "current_html_sha256": "aff028450c87c17701a4a6c0c897ffc967190041b1fa16be92c4f8ff2323e205"
+    },
+    {
+      "article_id": "article:e9b4b5830a17875c7669d61f",
+      "original_five_fields": {
+        "title": "Metalle für den 3D-Druck und ihre Einsatzbereiche",
+        "target_keyword": "3d druck metalle",
+        "category": "3d-druck-einstieg-druckverfahren",
+        "article_type": "Beratung",
+        "plan_slot": "1c36e4490acd417b267a58e77006edb01579171c04b999e034251f2cefa7173e"
+      },
+      "current_html_sha256": "91db2eb24e0b3ddafbeecfc107bb20e4b64a414c926f334a68343281fcff6828"
+    },
+    {
+      "article_id": "article:3f1af218db4b78bbf755a736",
+      "original_five_fields": {
+        "title": "3D-Druck zu Weihnachten - Ideen für Dekoration und Geschenke",
+        "target_keyword": "3d druck weihnachten",
+        "category": "3d-druck-modelle-praxis-fehler",
+        "article_type": "Beratung",
+        "plan_slot": "696c3f8afe2440fc3da2cb6281f8839dc8f8ff1fed7297676835db006e8d321c"
+      },
+      "current_html_sha256": "dc640dcd8aabdebc14d8cc0c01436ca23c5c2464314a460209c9b11c7d48fa22"
+    },
+    {
+      "article_id": "article:9ce838fd7482cd680f4e37eb",
+      "original_five_fields": {
+        "title": "Was kostet ein 3D-Druck?",
+        "target_keyword": "Was kostet ein 3d druck?",
+        "category": "3d-druck-faq",
+        "article_type": "FAQ",
+        "plan_slot": "ab07b028536ea409797f4999df820d220e1ba9d2eae57e2f89acc17108fc18e6"
+      },
+      "current_html_sha256": "e04cf00a97aa4c453e794b7dd92cc1ab4fc2c7da9ae567ebc3e636fcfa8d2da1"
+    },
+    {
+      "article_id": "article:3dc479ce8b8d8b47a002f5b0",
+      "original_five_fields": {
+        "title": "Scharniere mit dem 3D-Drucker herstellen",
+        "target_keyword": "scharniere 3d druck",
+        "category": "3d-druck-modelle-praxis-fehler",
+        "article_type": "Anleitung",
+        "plan_slot": "5b6b40ba6359b00808c9af390087c514de0ed113c7bc15fc854fe6fae018f3ea"
+      },
+      "current_html_sha256": "397fa4789272cd3056b94ec2f811ecf5d14b438b28a53d3164761b6647431883"
+    },
+    {
+      "article_id": "article:f694e050ffd88149aeee84cd",
+      "original_five_fields": {
+        "title": "Was bedeutet STL beim 3D-Druck?",
+        "target_keyword": "3d-druck stl",
+        "category": "3d-druck-modelle-praxis-fehler",
+        "article_type": "FAQ",
+        "plan_slot": "dce6c81c2548cd97cf1d343249c8882b21b9a1888ee9d2c363558e17242f15e6"
+      },
+      "current_html_sha256": "ef457935701aa8ac6aeb5be67148e8471a2a346501861f453e45c5d644e5be3f"
+    },
+    {
+      "article_id": "article:f389a44a8209f4d17991c113",
+      "original_five_fields": {
+        "title": "Einen Slicer für den 3D-Druck verwenden",
+        "target_keyword": "slicer 3d druck",
+        "category": "3d-druck-slicer-druckeinstellungen",
+        "article_type": "Anleitung",
+        "plan_slot": "d09ea06d58e095db46edf16daaf48d69b8631bc42acaa3c6e8c37f301507e1c8"
+      },
+      "current_html_sha256": "ae707de2220247be867e21817c95a79846b2bfc24cfce6b7dda959ec539a67c7"
+    },
+    {
+      "article_id": "article:904e53543524ccda80869fd0",
+      "original_five_fields": {
+        "title": "Marken von 3D-Druckern im Vergleich",
+        "target_keyword": "3d drucker marken",
+        "category": "3d-druck-vergleich",
+        "article_type": "Vergleich",
+        "plan_slot": "858d186390fd6138e5bafa23dd102a599170e2fae8fbbc9a0ba6107bf556ba5c"
+      },
+      "current_html_sha256": "510162977bcc1f37ac344200ec9cb547571fc9df1a157125e4bde1c0f063c57e"
+    },
+    {
+      "article_id": "article:c21029e66d93c86f85f06c2c",
+      "original_five_fields": {
+        "title": "3D-Druck für Autodarts und die Auswahl passender Bauteile",
+        "target_keyword": "autodarts 3d druck",
+        "category": "3d-druck-modelle-praxis-fehler",
+        "article_type": "Beratung",
+        "plan_slot": "6b5e171127f6462e24983818d1b853e7c18ffe1c6023e4bbb827d05553e9d62c"
+      },
+      "current_html_sha256": "5b58e04750ef30aa43205986bbd46c5da61996078ee3d131fa856c71a02110a3"
+    },
+    {
+      "article_id": "article:ebf61828d083bb0352e3d284",
+      "original_five_fields": {
+        "title": "Aus einem Bild ein Modell für den 3D-Druck erstellen",
+        "target_keyword": "bild zu 3d druck",
+        "category": "3d-druck-modelle-praxis-fehler",
+        "article_type": "Anleitung",
+        "plan_slot": "7404c9265e4ebefabc03e96c17037447204025c0b3a7c391aeaa5e946d5edcb0"
+      },
+      "current_html_sha256": "b38814200c096e025d62f2050f42dddc6608078bc0407400f09033401a5739ca"
+    },
+    {
+      "article_id": "article:cadc514e21d8409f2d5c2bb0",
+      "original_five_fields": {
+        "title": "Einen 3D-Drucker selber bauen",
+        "target_keyword": "3d drucker selber bauen",
+        "category": "3d-druck-drucker-material-zubehor",
+        "article_type": "Anleitung",
+        "plan_slot": "ca6293ec8e72758e8ad3c1d6fc3348296b4e2653c4b1c9c154df6a7adcebedea"
+      },
+      "current_html_sha256": "e2a15c24c824d3bcd314b5ce821f10175e013e77dd84b1bbf5dd19b406950a1d"
+    },
+    {
+      "article_id": "article:665817d2c0b7b320517bdb2b",
+      "original_five_fields": {
+        "title": "Einen QR-Code mit dem 3D-Drucker herstellen",
+        "target_keyword": "qr-code 3d-druck",
+        "category": "3d-druck-modelle-praxis-fehler",
+        "article_type": "Anleitung",
+        "plan_slot": "b34036c94a313a5fa39ff207be525f1fe029edd9616feae9f7b44857a4e2ed37"
+      },
+      "current_html_sha256": "418bdca1a188e555af3606870249235d1ddd8dd09d7f6d3b0ee3d9a1f8d2054f"
+    },
+    {
+      "article_id": "article:1d16b0ef537d4ac10522a4ad",
+      "original_five_fields": {
+        "title": "Schlüsselanhänger mit dem 3D-Drucker herstellen",
+        "target_keyword": "3d druck schlüsselanhänger",
+        "category": "3d-druck-modelle-praxis-fehler",
+        "article_type": "Anleitung",
+        "plan_slot": "91bf5b52aa5c2e9f48b4bc884ba194404823822126bbb55e0ca174bfa737d1dd"
+      },
+      "current_html_sha256": "16022939b64930aabca0585addb98165002c9596cb55c6bf29051eb47ac91196"
+    },
+    {
+      "article_id": "article:604f52e4776c63098276a6e9",
+      "original_five_fields": {
+        "title": "Welche Nachteile hat der 3D-Druck?",
+        "target_keyword": "Welche Nachteile hat der 3D-Druck?",
+        "category": "3d-druck-faq",
+        "article_type": "FAQ",
+        "plan_slot": "797c7ab28d213c322564e74ec20c3fb4a1ed04d65fad0203ec9a64115a7526a6"
+      },
+      "current_html_sha256": "f613f4031619ef508e28587f0e613111f396e0abb10f1dbb4c96947437747155"
+    },
     {
       "article_id": "article:6b8fe8e3bf9e6105b7cd31b5",
+      "original_five_fields": {
+        "title": "Ist 3D-Druck stabil?",
+        "target_keyword": "Ist 3D-Druck stabil?",
+        "category": "3d-druck-faq",
+        "article_type": "FAQ",
+        "plan_slot": "2ca04874941284122d273e386ecc2e510e374a697a349d8046bff7c4b4e18ecf"
+      },
+      "current_html_sha256": "f1f4e51b159ba2afc8c7f0dc206b72e0be00998bad602fd264ac2744cd7af3ab"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3408,
-          "length": 13,
-          "replacements": [
-            "Filament druck"
-          ]
+          "article_id": "article:7d54a3aaed3c8c2d0aff8605",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "aff028450c87c17701a4a6c0c897ffc967190041b1fa16be92c4f8ff2323e205"
+          }
+        },
+        {
+          "article_id": "article:e9b4b5830a17875c7669d61f",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "91db2eb24e0b3ddafbeecfc107bb20e4b64a414c926f334a68343281fcff6828"
+          }
+        },
+        {
+          "article_id": "article:3f1af218db4b78bbf755a736",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "dc640dcd8aabdebc14d8cc0c01436ca23c5c2464314a460209c9b11c7d48fa22"
+          }
+        },
+        {
+          "article_id": "article:ebf61828d083bb0352e3d284",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "b38814200c096e025d62f2050f42dddc6608078bc0407400f09033401a5739ca"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:e9b4b5830a17875c7669d61f",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 903,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:9ce838fd7482cd680f4e37eb",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 904,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:9ce838fd7482cd680f4e37eb",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              154,
+              167,
+              162,
+              235
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:9ce838fd7482cd680f4e37eb",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              154,
+              167,
+              162,
+              235
+            ],
+            "min": 100,
+            "max": 220
+          }
+        },
+        {
+          "article_id": "article:3dc479ce8b8d8b47a002f5b0",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 906,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:904e53543524ccda80869fd0",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 935,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:665817d2c0b7b320517bdb2b",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 927,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:1d16b0ef537d4ac10522a4ad",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 901,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:604f52e4776c63098276a6e9",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 905,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:604f52e4776c63098276a6e9",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              170,
+              147,
+              156,
+              231
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:604f52e4776c63098276a6e9",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              170,
+              147,
+              156,
+              231
+            ],
+            "min": 100,
+            "max": 220
+          }
+        },
+        {
+          "article_id": "article:6b8fe8e3bf9e6105b7cd31b5",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 922,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:6b8fe8e3bf9e6105b7cd31b5",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              162,
+              155,
+              158,
+              241
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:6b8fe8e3bf9e6105b7cd31b5",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              162,
+              155,
+              158,
+              241
+            ],
+            "min": 100,
+            "max": 220
+          }
         }
       ]
     }
@@ -24,6 +400,217 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/7ed6d2c630c4f0ba08fd5ad21d140bb2f67aae6611238790398fbaab1030031d.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:7d54a3aaed3c8c2d0aff8605",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "aff028450c87c17701a4a6c0c897ffc967190041b1fa16be92c4f8ff2323e205"
+          }
+        },
+        {
+          "article_id": "article:e9b4b5830a17875c7669d61f",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "91db2eb24e0b3ddafbeecfc107bb20e4b64a414c926f334a68343281fcff6828"
+          }
+        },
+        {
+          "article_id": "article:3f1af218db4b78bbf755a736",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "dc640dcd8aabdebc14d8cc0c01436ca23c5c2464314a460209c9b11c7d48fa22"
+          }
+        },
+        {
+          "article_id": "article:ebf61828d083bb0352e3d284",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "b38814200c096e025d62f2050f42dddc6608078bc0407400f09033401a5739ca"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:e9b4b5830a17875c7669d61f",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 903,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:9ce838fd7482cd680f4e37eb",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 904,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:9ce838fd7482cd680f4e37eb",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              154,
+              167,
+              162,
+              235
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:9ce838fd7482cd680f4e37eb",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              154,
+              167,
+              162,
+              235
+            ],
+            "min": 100,
+            "max": 220
+          }
+        },
+        {
+          "article_id": "article:3dc479ce8b8d8b47a002f5b0",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 906,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:904e53543524ccda80869fd0",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 935,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:665817d2c0b7b320517bdb2b",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 927,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:1d16b0ef537d4ac10522a4ad",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 901,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:604f52e4776c63098276a6e9",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 905,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:604f52e4776c63098276a6e9",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              170,
+              147,
+              156,
+              231
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:604f52e4776c63098276a6e9",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              170,
+              147,
+              156,
+              231
+            ],
+            "min": 100,
+            "max": 220
+          }
+        },
+        {
+          "article_id": "article:6b8fe8e3bf9e6105b7cd31b5",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 922,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:6b8fe8e3bf9e6105b7cd31b5",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              162,
+              155,
+              158,
+              241
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:6b8fe8e3bf9e6105b7cd31b5",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              162,
+              155,
+              158,
+              241
+            ],
+            "min": 100,
+            "max": 220
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
