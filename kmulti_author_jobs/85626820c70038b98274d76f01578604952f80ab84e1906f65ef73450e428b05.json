@@ -1,198 +1,847 @@
 {
-  "contract": "KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1",
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05",
-  "status": "WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_wordpress_identity": "CURRENT_VERIFIED_BATCH",
-  "item_count": 13,
-  "items": [
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:395ae978ebcc507d3767ef01",
-      "original_five_fields": {
-        "title": "Wie funktioniert SLA beim 3D-Druck?",
-        "target_keyword": "sla 3d druck",
-        "category": "resin-3d-druck-einstieg-drucker",
-        "article_type": "FAQ",
-        "plan_slot": "7a9f5c59012de0fa2b9885804072d5e105d2e9029f5a745c60a4757774639e5d"
-      },
-      "search_intent_from_original_wordpress": "Verstehen, wie das SLA-Verfahren beim 3D-Druck funktioniert. Der Schwerpunkt liegt auf dem konkreten Verfahren und nicht auf einer allgemeinen Kauf- oder Einstiegsberatung für Resin-Drucker.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 909,
+          "length": 16,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2168,
+          "length": 4,
+          "replacements": [
+            "MSA",
+            "SLA",
+            "USA",
+            "SA",
+            "ESA",
+            "MBA",
+            "AStA",
+            "DSL",
+            "NSA",
+            "PSA",
+            "MFA",
+            "MTA",
+            "MdL",
+            "SSL",
+            "XSLT",
+            "ASTA",
+            "DSLAM",
+            "DSLR",
+            "JSA",
+            "MPL"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3368,
+          "length": 14,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5600,
+          "length": 11,
+          "replacements": [
+            "Belegbare",
+            "Beleuchtbare"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:5a875a5263a64c730822d6a3",
-      "original_five_fields": {
-        "title": "Material für den 3D-Druck nach Druckverfahren auswählen",
-        "target_keyword": "3d-druck material",
-        "category": "3d-druck-drucker-material-zubehor",
-        "article_type": "Beratung",
-        "plan_slot": "bcb25529b5780c825fc307351fcd8c61514fa353fc78122169b9ad1ed724c986"
-      },
-      "search_intent_from_original_wordpress": "Geeignete Materialgruppen für den 3D-Druck abhängig vom Druckverfahren und vorgesehenen Einsatz auswählen. Als verfahrensübergreifende Orientierung für Kunststoffe, Harze und Metalle, nicht als Wiederholung der einzelnen Filament- oder Metallartikel.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:e69328a0654dd719d24bcf0c",
-      "original_five_fields": {
-        "title": "3D-Drucke bemalen und die Oberfläche richtig vorbereiten",
-        "target_keyword": "3d druck bemalen",
-        "category": "3d-druck-modelle-praxis-fehler",
-        "article_type": "Anleitung",
-        "plan_slot": "8fd39edbf98659b6cdd7644558cf99d1d9d85712e0fa3828b5a888d3c0e81902"
-      },
-      "search_intent_from_original_wordpress": "Einen fertig gedruckten 3D-Gegenstand bemalen und geeignete Vorbereitung, Farbauftrag und Abschlussbehandlung auf das Material abstimmen.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 353,
+          "length": 4,
+          "replacements": [
+            "MSA",
+            "SLA",
+            "DSLAM",
+            "USA",
+            "SA",
+            "ESA",
+            "MBA",
+            "AStA",
+            "DSL",
+            "NSA",
+            "PSA",
+            "MFA",
+            "MTA",
+            "MdL",
+            "SSL",
+            "XSLT",
+            "ASTA",
+            "DSLR",
+            "JSA",
+            "MPL"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1049,
+          "length": 13,
+          "replacements": [
+            "Filament druck"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1900,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "KOMMA_VOR_ERLAEUTERUNG",
+          "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+          "offset": 4832,
+          "length": 13,
+          "replacements": [
+            ", insbesondere"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5502,
+          "length": 13,
+          "replacements": [
+            "Filament druck"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5559,
+          "length": 14,
+          "replacements": [
+            "Licht basierter"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:edebfc37d6f492215b6b0fe5",
-      "original_five_fields": {
-        "title": "Einen 3D-Scan für den 3D-Druck vorbereiten",
-        "target_keyword": "3d-scan für 3d-druck",
-        "category": "3d-scanning-mesh-reparatur-export",
-        "article_type": "Anleitung",
-        "plan_slot": "7d22f829ce7ff97ac8ffa03004eba595730bdb0d096687ea8b5032f6831a7768"
-      },
-      "search_intent_from_original_wordpress": "Ein dreidimensional gescanntes Objekt als Modell für einen 3D-Druck vorbereiten, das Netz kontrollieren, gegebenenfalls korrigieren und in einem geeigneten Format exportieren.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 218,
+          "length": 11,
+          "replacements": [
+            "Poltonnetz",
+            "Polschonnetz",
+            "Polschönnetz",
+            "Polgennetz",
+            "Polozonnetz",
+            "Polbonnetz",
+            "Polechonetz",
+            "Polökonetz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 901,
+          "length": 12,
+          "replacements": [
+            "Polschonnetze",
+            "Polschönnetze",
+            "Polgennetze",
+            "Polozonnetze",
+            "Polbonnetze",
+            "Polechonetze",
+            "Poltonnetze",
+            "Polökonetze"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6071,
+          "length": 12,
+          "replacements": [
+            "Polschonnetze",
+            "Polschönnetze",
+            "Polgennetze",
+            "Polozonnetze",
+            "Polbonnetze",
+            "Polechonetze",
+            "Poltonnetze",
+            "Polökonetze"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:f64f96a380543c76b2cca969",
-      "original_five_fields": {
-        "title": "Welche Ideen gibt es für 3D-Druck-Anfänger?",
-        "target_keyword": "Welche Ideen gibt es für 3D-Druck-Anfänger?",
-        "category": "3d-druck-faq",
-        "article_type": "FAQ",
-        "plan_slot": "74e02d2880795b792d6a739fb6a00d0b85b4ef3297071c6aed9f9fac1a918bd5"
-      },
-      "search_intent_from_original_wordpress": "Geeignete erste Druckprojekte für Anfänger finden und anhand einfacher Form, überschaubarer Druckvorbereitung und erkennbarer Lernziele auswählen. Nicht den bereits vorhandenen allgemeinen Ablauf des ersten Drucks wiederholen.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "DE_AGREEMENT",
+          "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
+          "offset": 3284,
+          "length": 24,
+          "replacements": [
+            "vielem feinen Überhängen"
+          ]
+        },
+        {
+          "rule_id": "BEI_AUFWACHEN",
+          "message": "Meinten Sie hier möglicherweise die Präposition 'beim' (bei dem)?",
+          "offset": 6027,
+          "length": 14,
+          "replacements": [
+            "beim Überhängen"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:af4cdb8fde7dbb9cc2642bcb",
-      "original_five_fields": {
-        "title": "Gewindeeinsätze für den 3D-Druck auswählen",
-        "target_keyword": "gewindeeinsätze 3d druck",
-        "category": "3d-druck-drucker-material-zubehor",
-        "article_type": "Beratung",
-        "plan_slot": "94335cb8b0fe37958472e165238e589e5d6446633a4c22e6b10de94c537b0dcd"
-      },
-      "search_intent_from_original_wordpress": "Gewindeeinsätze für 3D-gedruckte Bauteile auswählen und ihre Eignung anhand der Passung, des Materials und der vorgesehenen Verbindung beurteilen.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:e67ed050394a5ef29cd8042b",
-      "original_five_fields": {
-        "title": "Einen Handyhalter mit dem 3D-Drucker herstellen",
-        "target_keyword": "handyhalter 3d druck",
-        "category": "3d-druck-modelle-praxis-fehler",
-        "article_type": "Anleitung",
-        "plan_slot": "954aa0851596364b53dfe805a8e810758ebe0a10ab6f077317725c90dc6f243e"
-      },
-      "search_intent_from_original_wordpress": "Einen Handyhalter mit dem 3D-Drucker herstellen und dabei Abmessungen, Standfläche, Zugänglichkeit und Passung zum vorgesehenen Smartphone beachten.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2143,
+          "length": 15,
+          "replacements": [
+            "wärme gestützten",
+            "wärme Gestützten"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2526,
+          "length": 14,
+          "replacements": [
+            "wärme gestützte",
+            "wärme Gestützte"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5585,
+          "length": 15,
+          "replacements": [
+            "wärme gestützten",
+            "wärme Gestützten"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5976,
+          "length": 15,
+          "replacements": [
+            "wärme gestützten",
+            "wärme Gestützten"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:bf5c6804c9abd0c48776ea63",
-      "original_five_fields": {
-        "title": "Aufträge für eigene 3D-Druckdienstleistungen finden",
-        "target_keyword": "3d-druck aufträge finden",
-        "category": "3d-druck-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "ed714ed41ed9bf3141ea5d41b13fff2b70d5c678d89085d95bbd6cf15508e069"
-      },
-      "search_intent_from_original_wordpress": "Möglichkeiten kennenlernen, eigene 3D-Druckdienstleistungen anzubieten und geeignete Kundenaufträge zu finden. Der vorhandene Verkaufsartikel behandelt rechtliche Voraussetzungen, nicht die Gewinnung passender Aufträge.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 143,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1335,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2076,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3471,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4424,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5968,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:c8d7f1bc64afd7334a59719b",
-      "original_five_fields": {
-        "title": "Ein Lithophane mit dem 3D-Drucker herstellen",
-        "target_keyword": "lithophane 3d druck",
-        "category": "3d-druck-modelle-praxis-fehler",
-        "article_type": "Anleitung",
-        "plan_slot": "639dff1e95d326279f913960e2ea9fe48eb21a9d79047d1a2aa9e85328b1f9c6"
-      },
-      "search_intent_from_original_wordpress": "Ein Lithophane als eigenständiges Lichtbildrelief mit dem 3D-Drucker herstellen, das Bild und Modell gezielt vorbereiten und die Wirkung bei Durchleuchtung beurteilen. Der allgemeine Artikel 906162 nennt das Relief nur als einen von mehreren Umwandlungswegen.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4,
+          "length": 10,
+          "replacements": [
+            "Lotophage"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 118,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 872,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 893,
+          "length": 10,
+          "replacements": [
+            "Lotophage"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2116,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3455,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4399,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4435,
+          "length": 11,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5706,
+          "length": 10,
+          "replacements": [
+            "Lotophage"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5848,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:dc56b413d6de22f6e40691dc",
-      "original_five_fields": {
-        "title": "DTF-Druck für eigene Textilprojekte bestellen",
-        "target_keyword": "dtf druck bestellen",
-        "category": "textildruck-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "2fd820f29a43baf73f18c72919884d20b3b61acf02e942c163a3afbdd3d7cdc2"
-      },
-      "search_intent_from_original_wordpress": "Einen DTF-Druck für ein eigenes Textilprojekt bestellen und den Anbieter anhand der Motivdatei, des gewünschten Transferformats und der vorgesehenen Verarbeitung auswählen.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 0,
+          "length": 9,
+          "replacements": [
+            "Stiftdruck",
+            "DOM-Druck"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4363,
+          "length": 13,
+          "replacements": [
+            "DOM-Verfahren"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5629,
+          "length": 9,
+          "replacements": [
+            "Stiftdruck",
+            "DOM-Druck"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:7dfa1d20db7cb35a34ab2756",
-      "original_five_fields": {
-        "title": "Resin-3D-Druck und die nötige Ausstattung für den Einstieg",
-        "target_keyword": "resin 3d-druck",
-        "category": "resin-3d-druck-einstieg-drucker",
-        "article_type": "Beratung",
-        "plan_slot": "da51771e80eead3d90d04562b21094324d9497263e0e1cbba4d792a32600dc50"
-      },
-      "search_intent_from_original_wordpress": "Den Einstieg in Resin-3D-Druck planen und die notwendige Ausstattung, den Umgang mit Harz sowie die vorgesehenen Schritte zum Waschen und Härten berücksichtigen. Keine vertiefte Erklärung allein des SLA-Verfahrens.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 148,
+          "length": 4,
+          "replacements": [
+            "MSA",
+            "SLA",
+            "USA",
+            "SA",
+            "ESA",
+            "MBA",
+            "AStA",
+            "DSL",
+            "NSA",
+            "PSA",
+            "MFA",
+            "MTA",
+            "MdL",
+            "SSL",
+            "XSLT",
+            "ASTA",
+            "DSLAM",
+            "DSLR",
+            "JSA",
+            "MPL"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2268,
+          "length": 4,
+          "replacements": [
+            "MSA",
+            "SLA",
+            "DSLAM",
+            "USA",
+            "SA",
+            "ESA",
+            "MBA",
+            "AStA",
+            "DSL",
+            "NSA",
+            "PSA",
+            "MFA",
+            "MTA",
+            "MdL",
+            "SSL",
+            "XSLT",
+            "ASTA",
+            "DSLR",
+            "JSA",
+            "MPL"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:9e24c1d1f02ca000765f0a74",
-      "original_five_fields": {
-        "title": "Einen 3D-Scanner für den 3D-Druck auswählen",
-        "target_keyword": "3d-scanner für 3d-druck",
-        "category": "3d-scanning-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "d332ec77e3fa7ab587240c1c030dc133ee1a8d38689ac12e3b3fbc8b0a7812c2"
-      },
-      "search_intent_from_original_wordpress": "Einen 3D-Scanner für die Erstellung druckbarer Modelle auswählen und anhand von Objektgröße, Erfassungsgenauigkeit und Exportmöglichkeiten beurteilen.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "KOMMA_VOR_ERLAEUTERUNG",
+          "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+          "offset": 5021,
+          "length": 15,
+          "replacements": [
+            ", einschließlich"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:1ce6778cac024be16a11a82e",
-      "original_five_fields": {
-        "title": "Wo kann ich kostenlose 3D-Modelle drucken?",
-        "target_keyword": "Wo kann ich kostenlose 3D-Modelle drucken?",
-        "category": "3d-druck-faq",
-        "article_type": "FAQ",
-        "plan_slot": "a545e2479df80e01a5163a048b68da496f782b3db7975fe2cd0baa4b10b707e5"
-      },
-      "search_intent_from_original_wordpress": "Möglichkeiten zum Drucken kostenlos verfügbarer 3D-Modelle einordnen, insbesondere eigene Geräte, gemeinsam nutzbare Werkstätten und Druckdienstleister. Nicht behaupten, dass das eigentliche Drucken stets kostenlos ist. Die vorhandene Vorlagensuche betrifft den Download; die Frage zielt auf den Ort oder die Möglichkeit der Herstellung.",
-      "existing_research_order": "kmulti_research_orders/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1351,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3047,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6030,
+          "length": 5,
+          "replacements": [
+            "Prosa",
+            "Brüsk",
+            "Pruße",
+            "Plus",
+            "Rosa",
+            "Brust",
+            "Cruz",
+            "Pause",
+            "Brutal",
+            "Pius",
+            "Paula",
+            "Prüft",
+            "Pisa",
+            "Gruß",
+            "Susa",
+            "Perus",
+            "Prima",
+            "Prüm",
+            "Arosa",
+            "Puma"
+          ]
+        }
+      ]
     }
   ],
-  "source_owner_must_verify_original_facts": true,
-  "writer_must_return_to_existing_inbox": "kmulti_author_drafts/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
+  "next_submission_same_existing_file": "kmulti_author_drafts/85626820c70038b98274d76f01578604952f80ab84e1906f65ef73450e428b05.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
-  "writer_allowed_before_source_review": false,
   "publish_allowed": false
 }
