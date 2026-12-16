@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "7da481bd787fbab5923f7d8477457cf53f34c4be910640a69127527421a03665",
   "original_article_ids": [
     "article:b0417cac8347827a2b88841a",
@@ -22,8 +23,584 @@
     "article:ed6f59fbdd8c1b553589ae5f",
     "article:c1a6874cb891763e485d0e48"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:b0417cac8347827a2b88841a\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"einbauhöhe\",\"höhe\",\"kamera\",\"montiert\",\"sollte\",\"türsprechanlage\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"e48c7830b6960cd177fbf4aa080c1ae3b52b881fd54c1c1c38068c763a0026c4\",\"rule_ids\":[\"heading.intent_binding\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:b0417cac8347827a2b88841a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "r\n\nAbweichende Vorgabe\n\nGira Schwenkung\n\n20 Grad\n\nAusrichtbarer Ausschnitt\n\nTasterhöhe\n\nErreichbarkeit\n\nBedienpro"
+    },
+    {
+      "article_id": "article:b0417cac8347827a2b88841a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ra Schwenkung\n\n20 Grad\n\nAusrichtbarer Ausschnitt\n\nTasterhöhe\n\nErreichbarkeit\n\nBedienprobe\n\nDie unterschiedlich"
+    },
+    {
+      "article_id": "article:b0417cac8347827a2b88841a",
+      "rule": "DE_REPEATEDWORDS_INSBESONDERE",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "am Eingang Schwierigkeiten macht. Vergleichen Sie insbesondere eine Person im Schatten vor einem hellen Hintergr"
+    },
+    {
+      "article_id": "article:b0417cac8347827a2b88841a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ichbarer Klingel, bevor Sie getrennte Kamera- und Tasterlösungen geprüft haben. Nehmen Sie die Erkenntnisse zur Be"
+    },
+    {
+      "article_id": "article:9d8ec403437569c0de2911fe",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "m Haus zu unterscheiden. Bei einem dokumentierten DoorBird-Modell sind WLAN oder LAN mit PoE möglich. Entscheidend "
+    },
+    {
+      "article_id": "article:9d8ec403437569c0de2911fe",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "atz zuverlässig auf den Besuch reagieren können.\n\nDoorBird-Anbindung am Eingang planen\n\nErmitteln Sie, wo die Außensta"
+    },
+    {
+      "article_id": "article:9d8ec403437569c0de2911fe",
+      "rule": "BRAUCHEN_OHNE_ZU",
+      "message": "Meinten Sie \"zu einen\"? Brauchen ohne 'zu' ist umgangssprachlich.",
+      "excerpt": "rständliche Rufannahme braucht nicht zwangsläufig einen möglichst weitreichenden Blick über die Straße.\n\n"
+    },
+    {
+      "article_id": "article:9d8ec403437569c0de2911fe",
+      "rule": "FRAGEZEICHEN_STATT_PUNKT",
+      "message": "Falls es sich um eine Frage handelt, sollte sie mit einem Fragezeichen enden.",
+      "excerpt": "hen Eingang vorgesehen sind und wer Zugriff erhält. Das betrachtete DoorBird-Modell lässt sich über W"
+    },
+    {
+      "article_id": "article:9d8ec403437569c0de2911fe",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ehen sind und wer Zugriff erhält. Das betrachtete DoorBird-Modell lässt sich über WLAN oder LAN mit PoE anbinden.\n\n"
+    },
+    {
+      "article_id": "article:9d8ec403437569c0de2911fe",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te System Bezug genommen werden.\n\nFazit\n\nFür eine DoorBird-Anlage sollten Sie verbindlich klären, wie die Außenstat"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "auch als Bediengerät für den Eingang dienen soll. DoorBird beschreibt für seine FRITZ-Integration die Anzeig"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "DE_SENTENCE_WHITESPACE",
+      "message": "Fügen Sie zwischen Sätzen ein Leerzeichen ein.",
+      "excerpt": "e Anzeige des Besuchers und das Gespräch am FRITZ!Fon. Klären Sie für die konkrete Kombination zuerst, "
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "DE_SENTENCE_WHITESPACE",
+      "message": "Fügen Sie zwischen Sätzen ein Leerzeichen ein.",
+      "excerpt": "nen gemeinsam unterstützen.\n\nWie der Ruf am FRITZ!Fon ankommt\n\nNotieren Sie die Bezeichnung Ihres Telef"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "die ein beliebiges Mobilteil mit Display zeigen.\n\nDoorBird beschreibt die Anzeige und die Gesprächsmöglichke"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "DE_SENTENCE_WHITESPACE",
+      "message": "Fügen Sie zwischen Sätzen ein Leerzeichen ein.",
+      "excerpt": "die Anzeige und die Gesprächsmöglichkeit am FRITZ!Fon als Funktionen seiner Integration. Fragen Sie, wi"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bildansicht zusammen mit dem Gespräch zeigen. Die DoorBird-Integration wird für Sehen und Sprechen am Telefon beschriebe"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ließlich anhand eines Bildschirmfotos.\n\nFunktion\n\nDoorBird Beleg\n\nPrüfziel\n\nAnzeige\n\nFRITZ!Fon\n\nGesicht erke"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "DE_SENTENCE_WHITESPACE",
+      "message": "Fügen Sie zwischen Sätzen ein Leerzeichen ein.",
+      "excerpt": "unktion\n\nDoorBird Beleg\n\nPrüfziel\n\nAnzeige\n\nFRITZ!Fon\n\nGesicht erkennbar\n\nGespräch\n\nFRITZ!Fon\n\nVerständ"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "DE_SENTENCE_WHITESPACE",
+      "message": "Fügen Sie zwischen Sätzen ein Leerzeichen ein.",
+      "excerpt": "ge\n\nFRITZ!Fon\n\nGesicht erkennbar\n\nGespräch\n\nFRITZ!Fon\n\nVerständigung\n\nTüröffnung\n\nIntegration\n\nSchlossz"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Türöffnung.\n\nTüröffner ist eine eigene Funktion\n\nDoorBird nennt bei seiner FRITZ-Integration auch die Mögli"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " steht.\n\nDirekte SIP-Verbindung oder Integration\n\nDoorBird führt die direkte Verbindung zwischen einer IP-Vi"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "uf von gewöhnlichen Anrufen unterscheiden können. DoorBird Connect FRITZ! unterstützt hierfür Besucherbild u"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "wöhnlichen Anrufen unterscheiden können. DoorBird Connect FRITZ! unterstützt hierfür Besucherbild und Gespr"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "UPPERCASE_SENTENCE_START",
+      "message": "Dieser Satz fängt nicht mit einem großgeschriebenen Wort an.",
+      "excerpt": "fen unterscheiden können. DoorBird Connect FRITZ! unterstützt hierfür Besucherbild und Gespräch am FRITZ!Fon.\n\n"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "DE_SENTENCE_WHITESPACE",
+      "message": "Fügen Sie zwischen Sätzen ein Leerzeichen ein.",
+      "excerpt": "stützt hierfür Besucherbild und Gespräch am FRITZ!Fon.\n\nWenn Sie eine Öffnungsmöglichkeit vereinbart ha"
+    },
+    {
+      "article_id": "article:354b63c48c7e82be046f32af",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "indeutigen Identifikation der vorhandenen Geräte. DoorBird beschreibt für seine Integration Bild, Gespräch u"
+    },
+    {
+      "article_id": "article:3066f0c86691c5853d7c2157",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Eine Klingelanlage mit Kamera von Mathfel sollte nach der benötigten Teilnehmerzahl und der"
+    },
+    {
+      "article_id": "article:3066f0c86691c5853d7c2157",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "l und der vorgesehenen Montage ausgewählt werden. Mathfel bietet beispielsweise eine Video-Türklingel für e"
+    },
+    {
+      "article_id": "article:3066f0c86691c5853d7c2157",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "s ergibt sich der gewünschte Umfang des Systems.\n\nMathfel beschreibt das betrachtete Beispiel als Video-Tür"
+    },
+    {
+      "article_id": "article:3066f0c86691c5853d7c2157",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n können.\n\nDie Zweidrahttechnik des beschriebenen Mathfel-Systems ist eine Eigenschaft des vorgesehenen Anschlusses"
+    },
+    {
+      "article_id": "article:3066f0c86691c5853d7c2157",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "späteren Bild- und Tonqualität im Haus.\n\nMerkmal\n\nMathfel Beispiel\n\nPrüfziel\n\nTeilnehmer\n\nEin Teilnehmer\n\nR"
+    },
+    {
+      "article_id": "article:3066f0c86691c5853d7c2157",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nhand des eigenen Eingangs beurteilen.\n\nBei einer Mathfel-Anlage sollten Rufzuordnung, Leitungsplanung und Montage"
+    },
+    {
+      "article_id": "article:3066f0c86691c5853d7c2157",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ng feststehen.\n\nKamerabild am Eingang beurteilen\n\nMathfel nennt für die Kamera des konkreten Beispiels zwei"
+    },
+    {
+      "article_id": "article:3066f0c86691c5853d7c2157",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "utz oder Unterputz auswählen\n\nFür das betrachtete Mathfel-Set werden Aufputz und Unterputz als Montageoptionen "
+    },
+    {
+      "article_id": "article:3066f0c86691c5853d7c2157",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "enenfalls noch benötigt werden. Beim betrachteten Mathfel-Set stehen Aufputz und Unterputz zur Wahl.\n\nBespreche"
+    },
+    {
+      "article_id": "article:3066f0c86691c5853d7c2157",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n für die Anlage verfügbar ist.\n\nFazit\n\nBei einem Mathfel-Set mit Kamera sollten Sie die Teilnehmerzahl und die"
+    },
+    {
+      "article_id": "article:f1a15cbf5f5c637475e16242",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "men kann. TCS bietet dafür die Video-Innenstation IVH4222-0140 an. Ob ein solches Gerät für Ihren Einga"
+    },
+    {
+      "article_id": "article:9a055ee86ed37e9f5b1516d6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ht vorgesehen\n\nSystemeinbindung\n\nBedienung\n\nSmart Camera App\n\nBediengerät\n\nDie dokumentierten Funktionen b"
+    },
+    {
+      "article_id": "article:9a055ee86ed37e9f5b1516d6",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ung der konkreten Eyes Außenkamera II seine Smart Camera App. Das ist relevant, wenn Sie den Besuch am lie"
+    },
+    {
+      "article_id": "article:e5fed4a43561739ac9bc1d7b",
+      "rule": "DE_AGREEMENT",
+      "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+      "excerpt": "Eine Dome Kamera für den Außenbereich sollte ausdrücklich für die "
+    },
+    {
+      "article_id": "article:e5fed4a43561739ac9bc1d7b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " die geplanten Umweltbedingungen vorgesehen sein. Axis bezeichnet die P3277-LVE beispielsweise als Außen"
+    },
+    {
+      "article_id": "article:e5fed4a43561739ac9bc1d7b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "gungen vorgesehen sein. Axis bezeichnet die P3277-LVE beispielsweise als Außenkamera mit Schutzart IP66"
+    },
+    {
+      "article_id": "article:e5fed4a43561739ac9bc1d7b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ese mit den Angaben zur vorgesehenen Ausführung.\n\nAxis beschreibt die P3277-LVE ausdrücklich als geeigne"
+    },
+    {
+      "article_id": "article:e5fed4a43561739ac9bc1d7b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rgesehenen Ausführung.\n\nAxis beschreibt die P3277-LVE ausdrücklich als geeignete Außenkamera mit IP66 u"
+    },
+    {
+      "article_id": "article:e5fed4a43561739ac9bc1d7b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "grierte Wetterschutz bedeutet\n\nBeim beschriebenen Axis-Modell gehört ein integrierter Wetterschutz zur Ausstatt"
+    },
+    {
+      "article_id": "article:e5fed4a43561739ac9bc1d7b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "hkeit, eine größere Fläche zu erfassen.\n\nMerkmal\n\nAxis Beispiel\n\nPrüfziel\n\nWetter\n\nIP66\n\nStandortbeanspr"
+    },
+    {
+      "article_id": "article:e5fed4a43561739ac9bc1d7b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "henen Stelle.\n\nSichtwinkel und Erkennungsaufgabe\n\nAxis dokumentiert für das genannte Modell einen horizo"
+    },
+    {
+      "article_id": "article:e5fed4a43561739ac9bc1d7b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tterbeanspruchung und zum Sichtwinkel stützt. Die AXIS P3277-LVE ist beispielsweise mit IP66 und IK10 be"
+    },
+    {
+      "article_id": "article:e5fed4a43561739ac9bc1d7b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "uchung und zum Sichtwinkel stützt. Die AXIS P3277-LVE ist beispielsweise mit IP66 und IK10 beschrieben."
+    },
+    {
+      "article_id": "article:e5fed4a43561739ac9bc1d7b",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ücklich beschriebenes Modell auswählen. Die P3277-LVE zeigt anhand der dokumentierten Schutzmerkmale, d"
+    },
+    {
+      "article_id": "article:064dd87c657bcb96babf7f05",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "en Sie daher die vereinbarten Zugangsmöglichkeiten einschließlich der regulären Alternative bei der Übergabe.\n\nWeit"
+    },
+    {
+      "article_id": "article:3906638aacdacb433a3939eb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "thoden bietet die Rubrik Abdichtung, Drainage und Feuchtemessmethoden vergleichen einen ergänzenden Blick. Besprechen S"
+    },
+    {
+      "article_id": "article:3906638aacdacb433a3939eb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\nOberflächenmessung\n\nWanduntersuchung\n\nAuffällige Feuchtestelle\n\nUrsache anschließend bestätigen\n\nRohrinspektion\n"
+    },
+    {
+      "article_id": "article:3906638aacdacb433a3939eb",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nnenbild\n\nZugängliche Leitung\n\nFachlicher Befund\n\nUrsacheneingrenzung\n\nBewertung der Messung\n\nDie Bildverfahren beantwo"
+    },
+    {
+      "article_id": "article:ba5ebbd86b9aa969d8a34ca0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "genau Ihrer Innenstation. Das Modell Siedle Basic VIB 150-0 bietet nach Herstellerangabe Funktionen für"
+    },
+    {
+      "article_id": "article:ba5ebbd86b9aa969d8a34ca0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e Bedienfolge nicht unbesehen auf Ihr Gerät.\n\nDie VIB 150-0 ist von Siedle mit den Funktionen Rufen, Sp"
+    },
+    {
+      "article_id": "article:ba5ebbd86b9aa969d8a34ca0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Darstellung anschließend kontrollieren\n\nFunktion\n\nVIB 150-0\n\nErgebnisprobe\n\nFarbe\n\nSieben Stufen\n\nNatür"
+    },
+    {
+      "article_id": "article:ba5ebbd86b9aa969d8a34ca0",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": " verständigen können. Siedle nennt für das Modell außerdem Türöffnung und Licht als Bedienfunktionen. Falls "
+    },
+    {
+      "article_id": "article:f329af4a971d371c143943a0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "tem eingebunden werden.\n\nBewegung gezielt melden\n\nMelderaufgabe klar begrenzen\n\nEreignisbild mit Kamera beurteile"
+    },
+    {
+      "article_id": "article:f329af4a971d371c143943a0",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "ich benötigten Umfang. Klären Sie vor dem Betrieb außerdem, wie Sie die erfassten Daten angemessen behandeln"
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "DE_AGREEMENT",
+      "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+      "excerpt": "Eine Olympia Alarmanlage mit Kamera sollte so zusammengestellt werden, das"
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ständigen Betrieb als auch für die Verwendung mit Protect- oder ProHome-Anlagen. Legen Sie vor der Auswahl f"
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ieb als auch für die Verwendung mit Protect- oder ProHome-Anlagen. Legen Sie vor der Auswahl fest, welche Ereigniss"
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e OC 1280 P als Kamera, die eigenständig oder mit Protect- beziehungsweise ProHome-Anlagen genutzt werden ka"
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ie eigenständig oder mit Protect- beziehungsweise ProHome-Anlagen genutzt werden kann. Entscheiden Sie, ob Sie nur "
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ympia die Möglichkeit einer Aktivierung durch die Protect-Alarmanlage, wenn ein Sensor ausgelöst wird. Diese Eigenschaf"
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\n\nUnabhängig\n\nSeparater Zugriff\n\nSystemanbindung\n\nProtect oder ProHome\n\nKompatibilität\n\nAktivierung\n\nProtec"
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\nSeparater Zugriff\n\nSystemanbindung\n\nProtect oder ProHome\n\nKompatibilität\n\nAktivierung\n\nProtect-Sensor\n\nAla"
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rotect oder ProHome\n\nKompatibilität\n\nAktivierung\n\nProtect-Sensor\n\nAlarmzuordnung\n\nKommunikation\n\nSmartphone\n\nBild "
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "werden soll. Die Olympia OC 1280 P kann auch ohne Protect- oder ProHome-Anlage betrieben werden.\n\nFühren Sie"
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ie Olympia OC 1280 P kann auch ohne Protect- oder ProHome-Anlage betrieben werden.\n\nFühren Sie bei der Übergabe ei"
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "DE_AGREEMENT",
+      "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+      "excerpt": "bination erneut nachvollzogen werden.\n\nFazit\n\nFür eine Olympia Alarmanlage mit Kamera sollten Sie zuerst die vorhandene Zent"
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "owohl für den eigenständigen Betrieb als auch für Protect- und ProHome-Anlagen beschrieben. Prüfen Sie ausdr"
+    },
+    {
+      "article_id": "article:914dfa9f57b48e4967106e09",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " eigenständigen Betrieb als auch für Protect- und ProHome-Anlagen beschrieben. Prüfen Sie ausdrücklich, welche der "
+    },
+    {
+      "article_id": "article:38e8f356e232b78234901d7a",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "prüfen\n\nHHG nennt für die VILLA-Reihe Komplettsets einschließlich Außenstation, Innenstation und Netzgerät. Das ist"
+    },
+    {
+      "article_id": "article:38e8f356e232b78234901d7a",
+      "rule": "DE_VERBAGREEMENT",
+      "message": "Möglicherweise fehlende grammatische Übereinstimmung zwischen Subjekt und Prädikat (aufputz) bezüglich Person oder Numerus (Einzahl, Mehrzahl - Beispiel: 'Max bist' statt 'Max ist').",
+      "excerpt": "nach Angabe von HHG mit dem VILLA AG-Gehäuse auch aufputz montieren. Prüfen Sie diesen Weg insbesondere dan"
+    },
+    {
+      "article_id": "article:38e8f356e232b78234901d7a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nach Angabe von HHG mit dem VILLA AG-Gehäuse auch aufputz montieren. Prüfen Sie diesen Weg insbesondere dan"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "DE_AGREEMENT",
+      "message": "Wenn es sich um ein zusammengesetztes Nomen handelt, wird es zusammengeschrieben.",
+      "excerpt": "Wer eine Video Türsprechanlage von Legrand auswählt, sollte zuerst die vorgesehe"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "lichkeiten klären. Ein konkretes Beispiel aus dem BTicino-Angebot ist das Video-Set Linea 3000 mit vernetzter Zweid"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eispiel aus dem BTicino-Angebot ist das Video-Set Linea 3000 mit vernetzter Zweidraht-Innenstation Classe"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Linea 3000 mit vernetzter Zweidraht-Innenstation Classe 300EOS. Legen Sie vor der Bestellung fest, welche"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "er erkennen und bedienen soll.\n\nBeim betrachteten BTicino-Set ist eine schwarze Linea-3000-Außenstation für ein"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\n\nBeim betrachteten BTicino-Set ist eine schwarze Linea-3000-Außenstation für ein oder zwei Rufziele vorg"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n auswählen\n\nDen Anschluss im Gebäude beurteilen\n\nBTicino bietet das Linea-3000-Video-Set mit einer vernetz"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "schluss im Gebäude beurteilen\n\nBTicino bietet das Linea-3000-Video-Set mit einer vernetzten Zweidraht-Inn"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "o-Set mit einer vernetzten Zweidraht-Innenstation Classe 300EOS an. Die Bezeichnung des Geräts beantwortet"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "uftragung von Umbauten am Eingang.\n\nAuswahlpunkt\n\nBTicino-Set\n\nGebäudeplanung\n\nAußenstation\n\nSchwarz, Linea 300"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "icino-Set\n\nGebäudeplanung\n\nAußenstation\n\nSchwarz, Linea 3000\n\nMontageort\n\nRufziele\n\nEins oder zwei\n\nHaush"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ele\n\nEins oder zwei\n\nHaushaltszahl\n\nInnenstation\n\nClasse 300EOS\n\nBedienplatz\n\nKommunikation\n\nGegensprechen"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "handenen Anschlusssituation passen.\n\nDie konkrete BTicino-Gerätekombination und die Anschlussplanung entscheiden zusammen, ob"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "on des betrachteten Sets erlaubt nach Angaben von BTicino das Gegensprechen, Öffnen und Anzeigen des Kamera"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "stlegen\n\nFragen Sie bei der Auswahl des konkreten Linea-3000-Sets nach der vollständigen Aufstellung der "
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e Außenstation für ein oder zwei Rufziele mit der Classe-300EOS-Innenstation kombiniert. Prüfen Sie das ta"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ie benötigten Rufziele festlegen. Das betrachtete BTicino-Beispiel verbindet eine Linea-3000-Außenstation für ein od"
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": ". Das betrachtete BTicino-Beispiel verbindet eine Linea-3000-Außenstation für ein oder zwei Rufziele mit "
+    },
+    {
+      "article_id": "article:c1a6874cb891763e485d0e48",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ufziele mit der vernetzten Zweidraht-Innenstation Classe 300EOS. Die Innenstation bietet Sprech-, Türöffnu"
+    }
+  ],
   "publish_allowed": false
 }
