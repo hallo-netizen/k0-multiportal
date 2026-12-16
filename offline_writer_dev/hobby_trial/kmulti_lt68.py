@@ -58,6 +58,8 @@ OFFICIAL_SPECIALIST_TERMS = {
 
     'Blankbogen': 'https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d',
     'Instinktivbogen': 'https://www.dsb.de/bogensport/sport/wettkampfformate/modus-3d',
+    # Exact canonical frozen Hab WordPress category name (retained unchanged).
+    'Feuchtemessmethoden': 'https://hab-und-bewahr.de/category/c23-abdichtung-drainage-und-feuchtemessmethoden-vergleichen-4b19f9c87b/',
 }
 
 
@@ -164,7 +166,7 @@ HAB_SOURCE_PRODUCT_SPELLINGS = {
     # Exact first-party spelling and regular technical compounds from verified source URLs.
     'https://reolink.com/blog/security-cameras-through-behind-window-glass/': frozenset({'Reolink'}),
     'https://reolink.com/de/product/e1-outdoor-hub-mini-kit/': frozenset({'Reolink'}),
-    'https://www.doorbird.com/de/shop/?category=68&ean=4071355000270': frozenset({'DoorBird', 'DoorBird-Beispiel', 'DoorBird-Station', 'PoE'}),
+    'https://www.doorbird.com/de/shop/?category=68&ean=4071355000270': frozenset({'DoorBird', 'DoorBird-Beispiel', 'DoorBird-Station', 'PoE', 'DoorBird-Modell', 'DoorBird-Anbindung', 'DoorBird-Anlage'}),
     'https://www.doorbird.com/de/shop/?ean=4260423860902': frozenset({'DoorBird', 'DoorBird-Innenstation', 'PoE'}),
     'https://anran-cctv.com/pages/support': frozenset({'ANRAN', 'ANRAN-App', 'ANRAN-Kamera', 'ARCCTV', 'ARCCTV-App'}),
     'https://de.eufy.com/blogs/robovac/robot-vacuum-with-camera': frozenset({'Eufy'}),
@@ -217,6 +219,22 @@ HAB_SOURCE_PRODUCT_SPELLINGS = {
     'https://www.test.de/Video-Tuerklingeln-im-Test-Wer-schellt-denn-da-5530143-0/': frozenset({'Doorbell', 'PoE'}),
     'https://www.computerbild.de/bestenlisten/Tuerklingel-mit-Kamera-Test-26478139.html': frozenset({'Eufy', 'Doorbell'}),
     'https://finexhome.com/de/products/intelligenter-turgriff-v2-turklingel': frozenset({'Finex'}),
+    # Genuine current HAB LanguageTool findings; exact official source-bound names.
+    'https://www.doorbird.com/de/connect': frozenset({'DoorBird', 'DoorBird-Integration'}),
+    # Genuine current HAB LanguageTool findings; exact official source-bound names.
+    'https://mathfel.de/produkt/2-draht-bus-video-tuersprechanlage-fuer-1-teilnehmer-7-zoll-wlan-monitor-anthrazit-kamera-aufputz-oder-unterputz-montage/': frozenset({'Mathfel', 'Mathfel-Systems', 'Mathfel-Anlage', 'Mathfel-Set'}),
+    # Genuine current HAB LanguageTool findings; exact official source-bound names.
+    'https://www.tcsag.de/fileadmin/user_upload/TCS_DE/Metanavigation/Downloads/Produktinformationen/HTML_Dokumente/Systemhandbuch_V2D/IVH4222/index.html': frozenset({'IVH'}),
+    # Genuine current HAB LanguageTool findings; exact official source-bound names.
+    'https://www.bosch-smarthome.com/de/de/support/hilfe/hilfe-zum-produkt/hilfe-zur-eyes-aussenkamera-2/': frozenset({'Camera'}),
+    # Genuine current HAB LanguageTool findings; exact official source-bound names.
+    'https://www.axis.com/products/axis-p3277-lve': frozenset({'Axis', 'AXIS', 'LVE', 'Axis-Modell'}),
+    # Genuine current HAB LanguageTool findings; exact official source-bound names.
+    'https://www.siedle.de/de-de/produkte/vib-150-0-video-innenstation-siedle-basic/': frozenset({'VIB'}),
+    # Genuine current HAB LanguageTool findings; exact official source-bound names.
+    'https://www.olympia-vertrieb.de/de/produkte/sicherheit/alarmsysteme-uebersicht/zubehoer-fuer-alarmsysteme-protect-prohome-serie/ip-kamera-oc-1280-p.html': frozenset({'Protect-', 'ProHome-Anlagen', 'Protect-Alarmanlage', 'Protect', 'ProHome', 'Protect-Sensor', 'ProHome-Anlage'}),
+    # Genuine current HAB LanguageTool findings; exact official source-bound names.
+    'https://www.bticino.com/products/bt-363916': frozenset({'BTicino-Angebot', 'Linea', 'Classe', 'BTicino-Set', 'BTicino', 'BTicino-Gerätekombination', 'BTicino-Beispiel'}),
 }
 
 def _original_hab_product_term(article, token):
