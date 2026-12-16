@@ -2,10 +2,757 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-  "owner": "KMULTI_HOBBY_SOURCE_OWNER",
-  "status": "LIVE_HOBBY_WAITING_EXISTING_SOURCE_OWNER",
-  "reason": "ORIGINAL_RESEARCH_OWNER_REPAIR_REQUIRED:SOURCE_OWNER_REVIEW_EVIDENCE_INCOMPLETE",
-  "next_submission_same_existing_file": "kmulti_research_requests/e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e.json",
+  "owner": "KMULTI_HOBBY_AUTHOR",
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_MORE_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
+    {
+      "article_id": "article:e3a326a4a441ccfbefb0e8a3",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2084,
+          "length": 6,
+          "replacements": [
+            "Prosa",
+            "Brutal",
+            "Drusus",
+            "Primas",
+            "Brüsk",
+            "Pumas",
+            "Präzis",
+            "Grußes",
+            "Paulas",
+            "Arubas",
+            "Bursas",
+            "Frusts",
+            "Grünas",
+            "Susas",
+            "Passas",
+            "Trusts",
+            "Pisas",
+            "Beisaß",
+            "Pizzas"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3368,
+          "length": 13,
+          "replacements": [
+            "Filament druck"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6411,
+          "length": 6,
+          "replacements": [
+            "Prosa",
+            "Brutal",
+            "Drusus",
+            "Primas",
+            "Brüsk",
+            "Pumas",
+            "Präzis",
+            "Grußes",
+            "Paulas",
+            "Arubas",
+            "Bursas",
+            "Frusts",
+            "Grünas",
+            "Susas",
+            "Passas",
+            "Trusts",
+            "Pisas",
+            "Beisaß",
+            "Pizzas"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:0e35690ad0796525fae708a2",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1955,
+          "length": 9,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:39e373c75117b862e9304fd9",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 205,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 486,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 583,
+          "length": 19,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1752,
+          "length": 15,
+          "replacements": [
+            "Brust-Anleitung",
+            "Gruß-Anleitung",
+            "Press-Anleitung",
+            "Prüf-Anleitung",
+            "Putz-Anleitung"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2978,
+          "length": 13,
+          "replacements": [
+            "Filament druck"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5670,
+          "length": 9,
+          "replacements": [
+            "Spulen maß",
+            "Spurengas",
+            "Spulendes",
+            "Spülendes"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6191,
+          "length": 20,
+          "replacements": [
+            "Firmentaufbewahrung",
+            "Volumentaufbewahrung",
+            "Villentaufbewahrung",
+            "Vitamintaufbewahrung",
+            "Flammentaufbewahrung"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:e4f0c3564f494cfd56af7ae5",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 221,
+          "length": 16,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 890,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5246,
+          "length": 14,
+          "replacements": [
+            "Filament spulen",
+            "Filaments pulen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5722,
+          "length": 13,
+          "replacements": [
+            "Filament druck"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5797,
+          "length": 13,
+          "replacements": [
+            "Filament druck"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6427,
+          "length": 15,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:deb23286ad5b898825ca5e94",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 196,
+          "length": 13,
+          "replacements": [
+            "Filament druck"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 491,
+          "length": 13,
+          "replacements": [
+            "Filament druck"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2350,
+          "length": 14,
+          "replacements": [
+            "licht basierten",
+            "licht Basierten"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3600,
+          "length": 15,
+          "replacements": [
+            "Brust-Übersicht",
+            "Gruß-Übersicht",
+            "Press-Übersicht",
+            "Prüf-Übersicht",
+            "Putz-Übersicht"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4469,
+          "length": 13,
+          "replacements": [
+            "Filament druck"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6128,
+          "length": 18,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6748,
+          "length": 15,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:628cea7dffedd2aa64b463a3",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 446,
+          "length": 18,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1206,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1971,
+          "length": 21,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3280,
+          "length": 21,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5097,
+          "length": 10,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5912,
+          "length": 17,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:027ff7869c8cb5a7f7b5e0b0",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 516,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 900,
+          "length": 12,
+          "replacements": [
+            "Filament kauf"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:ec6fb7113a9bdf7d69338307",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4,
+          "length": 9,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 58,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 441,
+          "length": 9,
+          "replacements": []
+        },
+        {
+          "rule_id": "DE_REPEATEDWORDS_AUSSERDEM",
+          "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+          "offset": 5675,
+          "length": 8,
+          "replacements": [
+            "zudem",
+            "obendrein",
+            "überdies",
+            "zusätzlich",
+            "ebenso"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6229,
+          "length": 9,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6309,
+          "length": 15,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:5df461ab66c845d0ec474937",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 3040,
+          "length": 16,
+          "replacements": [
+            "Rücknetzfunktion",
+            "Rücksatzfunktion",
+            "Rückherzfunktion",
+            "Rückstützfunktion",
+            "Rückmessfunktion",
+            "Rücknutzfunktion",
+            "Rückortsfunktion",
+            "Rücksehfunktion",
+            "Rückstoßfunktion",
+            "Rücksitzfunktion"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:99547d1b1b4ce9ecba0cb5bf",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1736,
+          "length": 15,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:89745ce6e764bba6b25c2c48",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 199,
+          "length": 9,
+          "replacements": [
+            "Steinring",
+            "Stringent",
+            "Steinkind",
+            "Springring",
+            "Steingang",
+            "Stringenz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 223,
+          "length": 13,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 496,
+          "length": 9,
+          "replacements": [
+            "Steinring",
+            "Stringent",
+            "Steinkind",
+            "Springring",
+            "Steingang",
+            "Stringenz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 913,
+          "length": 9,
+          "replacements": [
+            "Steinring",
+            "Stringent",
+            "Steinkind",
+            "Springring",
+            "Steingang",
+            "Stringenz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5013,
+          "length": 9,
+          "replacements": [
+            "Steinring",
+            "Stringent",
+            "Steinkind",
+            "Springring",
+            "Steingang",
+            "Stringenz"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5034,
+          "length": 13,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5984,
+          "length": 13,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6024,
+          "length": 9,
+          "replacements": [
+            "Steinring",
+            "Stringent",
+            "Steinkind",
+            "Springring",
+            "Steingang",
+            "Stringenz"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:f209004d8bb3b674c5e03186",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 8,
+          "length": 13,
+          "replacements": [
+            "Brust-Drucker",
+            "Gruß-Drucker",
+            "Press-Drucker",
+            "Prüf-Drucker",
+            "Putz-Drucker"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 326,
+          "length": 16,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 656,
+          "length": 12,
+          "replacements": [
+            "Brust-Geräte",
+            "Gruß-Geräte",
+            "Press-Geräte",
+            "Prüf-Geräte",
+            "Putz-Geräte"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1028,
+          "length": 14,
+          "replacements": [
+            "Filaments-ödem"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1705,
+          "length": 13,
+          "replacements": [
+            "Filament druck"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1755,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1831,
+          "length": 11,
+          "replacements": [
+            "Brust-Gerät",
+            "Gruß-Gerät",
+            "Press-Gerät",
+            "Prüf-Gerät",
+            "Putz-Gerät"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5006,
+          "length": 17,
+          "replacements": [
+            "Brust-Ausstattung",
+            "Gruß-Ausstattung",
+            "Press-Ausstattung",
+            "Prüf-Ausstattung",
+            "Putz-Ausstattung"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5121,
+          "length": 14,
+          "replacements": [
+            "Brust-Druckers",
+            "Gruß-Druckers",
+            "Press-Druckers",
+            "Prüf-Druckers",
+            "Putz-Druckers"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5354,
+          "length": 16,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5835,
+          "length": 15,
+          "replacements": []
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6100,
+          "length": 17,
+          "replacements": [
+            "Brust-Ausstattung",
+            "Gruß-Ausstattung",
+            "Press-Ausstattung",
+            "Prüf-Ausstattung",
+            "Putz-Ausstattung"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6256,
+          "length": 13,
+          "replacements": [
+            "Brust-Drucker",
+            "Gruß-Drucker",
+            "Press-Drucker",
+            "Prüf-Drucker",
+            "Putz-Drucker"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 6587,
+          "length": 14,
+          "replacements": [
+            "Filaments-ödem"
+          ]
+        }
+      ]
+    },
+    {
+      "article_id": "article:37442c93b18f17db7bb8ca9c",
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2198,
+          "length": 18,
+          "replacements": []
+        }
+      ]
+    },
+    {
+      "article_id": "article:fd57ddd2c588dbce47fb0a20",
+      "findings": [
+        {
+          "rule_id": "DE_COMPOUND_COHERENCY",
+          "message": "Uneinheitliche Verwendung von Bindestrichen. Der Text enthält sowohl '3D-Druckverfahren' als auch '3D-Druck-Verfahren'.",
+          "offset": 1515,
+          "length": 17,
+          "replacements": [
+            "3D-Druck-Verfahren"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1621,
+          "length": 13,
+          "replacements": [
+            "Filament druck"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1839,
+          "length": 14,
+          "replacements": [
+            "licht basierten",
+            "licht Basierten"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5018,
+          "length": 15,
+          "replacements": [
+            "Brust-Anleitung",
+            "Gruß-Anleitung",
+            "Press-Anleitung",
+            "Prüf-Anleitung",
+            "Putz-Anleitung"
+          ]
+        }
+      ]
+    }
+  ],
+  "next_submission_same_existing_file": "kmulti_author_drafts/e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
   "publish_allowed": false
