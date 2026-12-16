@@ -3,7 +3,7 @@
   "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
   "original_portal_id": "hobby_depot",
   "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-  "original_author_manuscript_blob_sha": "43eed36547380eb193dd3b75a5881ad7f001b88c",
+  "original_author_manuscript_blob_sha": "3699f42092904ea7d8e08683c40f7de66b0270b0",
   "original_source_audit_blob_sha": "26f200b130da00209161f1609480d1fbec8f733d",
   "reviewer": "ChatGPT in the existing original source owner role",
   "independent_human_review_claimed": false,
@@ -1407,7 +1407,8 @@
       "original_plan_slot": "dfad095ea2739cb17ae71873c0d6adee16bb478c2361706ef16d7cbde8da0aac",
       "article_title": "Snapmaker U1 als 3D Drucker im Hobbyeinsatz",
       "source_urls": [
-        "https://wiki.snapmaker.com/en/FAQ/u1"
+        "https://wiki.snapmaker.com/en/FAQ/u1",
+        "https://help.prusa3d.com/article/selftest-failed-xl-single-tool_401278"
       ],
       "original_paragraphs_semantically_reviewed": 19,
       "paragraphs_with_archived_verified_source_excerpts": 7,
@@ -1528,10 +1529,26 @@
           "original_research_position": 7,
           "original_fact_index": 1,
           "source_checked_statement": "Der Hersteller beschreibt vier unabhängige Druckköpfe."
+        },
+        {
+          "fact_id": "hobby-ec6fb7113a9bdf7d69338307-p5-8",
+          "article_id": "article:ec6fb7113a9bdf7d69338307",
+          "paragraph_number": 5,
+          "original_url": "https://help.prusa3d.com/article/selftest-failed-xl-single-tool_401278",
+          "original_capture_sha256": "da91ed1f42de58c3102b7d434fcbf68ac382b645f16b7cc9aed666d709d662a2",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "The printer should be placed on a stable surface.",
+          "source_quotation_anchor": "Prusa empfiehlt bei der Kalibrierung des XL einen stabilen Untergrund.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-16",
+          "original_research_position": 1,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa empfiehlt beim XL für die Kalibrierung einen stabilen Untergrund."
         }
       ],
-      "fact_trace_binding_count": 7,
-      "claim_scope_assessment": "Current exact manuscript: source-backed factual statements use the independently captured original excerpts; other guidance is conditional and specific to the reader's project. Calculated electricity examples are explicitly transparent hypothetical calculations, not measured market figures; manufacturer specifications are attributed. No new HTTP verification or human review.",
+      "fact_trace_binding_count": 8,
+      "claim_scope_assessment": "Current exact manuscript: source-backed factual statements use the independently captured original excerpts; other guidance is conditional and specific to the reader's project. Calculated electricity examples are explicitly transparent hypothetical calculations, not measured market figures; manufacturer specifications are attributed. No new HTTP verification or human review. The separate Prusa XL source is from the already verified same batch and explicitly not attributed to U1.",
       "original_editorial_owner_review": {
         "status": "PASS",
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
@@ -1588,11 +1605,11 @@
               "reason": "Die vier Zeilen unterscheiden konkrete Auswahlmöglichkeiten anhand der für den Leser entscheidenden Merkmale Herstellerangabe, Eigene Auswahlfrage."
             }
           ],
-          "article_html_sha256": "aa595f9666b9141b2a9ac41fc3ca07fbc036e5ed36bd4c9148bf05193195122f"
+          "article_html_sha256": "86d50a4c6a0713e7fa62e4397bd9d9caa79dae8e6dfc5f1ebac2b64c5f0e2218"
         },
-        "article_html_sha256": "aa595f9666b9141b2a9ac41fc3ca07fbc036e5ed36bd4c9148bf05193195122f"
+        "article_html_sha256": "86d50a4c6a0713e7fa62e4397bd9d9caa79dae8e6dfc5f1ebac2b64c5f0e2218"
       },
-      "html_sha256": "aa595f9666b9141b2a9ac41fc3ca07fbc036e5ed36bd4c9148bf05193195122f"
+      "html_sha256": "86d50a4c6a0713e7fa62e4397bd9d9caa79dae8e6dfc5f1ebac2b64c5f0e2218"
     },
     {
       "article_id": "article:5df461ab66c845d0ec474937",
