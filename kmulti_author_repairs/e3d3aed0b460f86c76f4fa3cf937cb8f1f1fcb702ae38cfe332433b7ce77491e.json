@@ -2,751 +2,428 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:e3a326a4a441ccfbefb0e8a3",
+    "article:0e35690ad0796525fae708a2",
+    "article:39e373c75117b862e9304fd9",
+    "article:e4f0c3564f494cfd56af7ae5",
+    "article:deb23286ad5b898825ca5e94",
+    "article:628cea7dffedd2aa64b463a3",
+    "article:027ff7869c8cb5a7f7b5e0b0",
+    "article:ec6fb7113a9bdf7d69338307",
+    "article:5df461ab66c845d0ec474937",
+    "article:99547d1b1b4ce9ecba0cb5bf",
+    "article:89745ce6e764bba6b25c2c48",
+    "article:f209004d8bb3b674c5e03186",
+    "article:37442c93b18f17db7bb8ca9c",
+    "article:fd57ddd2c588dbce47fb0a20"
+  ],
+  "current_original_wordpress_articles": [
     {
       "article_id": "article:e3a326a4a441ccfbefb0e8a3",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2084,
-          "length": 6,
-          "replacements": [
-            "Prosa",
-            "Brutal",
-            "Drusus",
-            "Primas",
-            "Brüsk",
-            "Pumas",
-            "Präzis",
-            "Grußes",
-            "Paulas",
-            "Arubas",
-            "Bursas",
-            "Frusts",
-            "Grünas",
-            "Susas",
-            "Passas",
-            "Trusts",
-            "Pisas",
-            "Beisaß",
-            "Pizzas"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3368,
-          "length": 13,
-          "replacements": [
-            "Filament druck"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6411,
-          "length": 6,
-          "replacements": [
-            "Prosa",
-            "Brutal",
-            "Drusus",
-            "Primas",
-            "Brüsk",
-            "Pumas",
-            "Präzis",
-            "Grußes",
-            "Paulas",
-            "Arubas",
-            "Bursas",
-            "Frusts",
-            "Grünas",
-            "Susas",
-            "Passas",
-            "Trusts",
-            "Pisas",
-            "Beisaß",
-            "Pizzas"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Ideen für den 3D Druck vom Modellbau bis zu eigenen Alltagsprojekten",
+        "target_keyword": "3d druck idee",
+        "category": "3d-druck-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "221a3ae8a7b36a9ccc6256135478ba517c444ba23a3f0e50966e2ef2b25c9c2c"
+      },
+      "current_html_sha256": "8ac1c36c83c3146af7e1ea3bb252af75ceb607a4405340bb4a7a34a4072fd582"
     },
     {
       "article_id": "article:0e35690ad0796525fae708a2",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1955,
-          "length": 9,
-          "replacements": []
-        }
-      ]
+      "original_five_fields": {
+        "title": "Einen stabilen Tisch für den 3D Drucker auswählen",
+        "target_keyword": "3d-druck tisch",
+        "category": "3d-druck-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "833836fca673336ee879d9eb4321f608570c3ec0676b627ee137c03800da47ec"
+      },
+      "current_html_sha256": "02936982febe13649d78d29664d86a1051a3be746a94fcaf6dbf9c3354464362"
     },
     {
       "article_id": "article:39e373c75117b862e9304fd9",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 205,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 486,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 583,
-          "length": 19,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1752,
-          "length": 15,
-          "replacements": [
-            "Brust-Anleitung",
-            "Gruß-Anleitung",
-            "Press-Anleitung",
-            "Prüf-Anleitung",
-            "Putz-Anleitung"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2978,
-          "length": 13,
-          "replacements": [
-            "Filament druck"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5670,
-          "length": 9,
-          "replacements": [
-            "Spulen maß",
-            "Spurengas",
-            "Spulendes",
-            "Spülendes"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6191,
-          "length": 20,
-          "replacements": [
-            "Firmentaufbewahrung",
-            "Volumentaufbewahrung",
-            "Villentaufbewahrung",
-            "Vitamintaufbewahrung",
-            "Flammentaufbewahrung"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Welches Zubehör beim 3D Druck wofür gebraucht wird",
+        "target_keyword": "3d-druck zubehör",
+        "category": "3d-druck-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "e151294c4dc2e40a8020acd97b2205eab634e88479881eaf3724ffa21578e44b"
+      },
+      "current_html_sha256": "b883c330cb5dc9277532c2ff9a8d8ec2bb8412fc9f8be051fa1cba4119939010"
     },
     {
       "article_id": "article:e4f0c3564f494cfd56af7ae5",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 221,
-          "length": 16,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 890,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5246,
-          "length": 14,
-          "replacements": [
-            "Filament spulen",
-            "Filaments pulen"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5722,
-          "length": 13,
-          "replacements": [
-            "Filament druck"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5797,
-          "length": 13,
-          "replacements": [
-            "Filament druck"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6427,
-          "length": 15,
-          "replacements": []
-        }
-      ]
+      "original_five_fields": {
+        "title": "Den passenden 3D Drucker 2026 für eigene Projekte finden",
+        "target_keyword": "Welchen 3D-Drucker soll ich 2026 kaufen?",
+        "category": "3d-druck-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "aebe363d1e645175f002161aac443d1edb38f15b526a687efcd3e68d74c4f081"
+      },
+      "current_html_sha256": "56ac9e728efc14d82929e0a20ed5bbd1bbe563d569b243a3907d7042a1eb3e8d"
     },
     {
       "article_id": "article:deb23286ad5b898825ca5e94",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 196,
-          "length": 13,
-          "replacements": [
-            "Filament druck"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 491,
-          "length": 13,
-          "replacements": [
-            "Filament druck"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2350,
-          "length": 14,
-          "replacements": [
-            "licht basierten",
-            "licht Basierten"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3600,
-          "length": 15,
-          "replacements": [
-            "Brust-Übersicht",
-            "Gruß-Übersicht",
-            "Press-Übersicht",
-            "Prüf-Übersicht",
-            "Putz-Übersicht"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4469,
-          "length": 13,
-          "replacements": [
-            "Filament druck"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6128,
-          "length": 18,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6748,
-          "length": 15,
-          "replacements": []
-        }
-      ]
+      "original_five_fields": {
+        "title": "Verfahren für den 3D Druck im Vergleich",
+        "target_keyword": "3d druck verfahren",
+        "category": "3d-druck-vergleich",
+        "article_type": "Vergleich",
+        "plan_slot": "82ea5e2405213b0f1616aebec1d62935a3d483d7bf861732a147afbb7b6da964"
+      },
+      "current_html_sha256": "a2635f5396b0265c9c791ccf44ff0a811c91f7a3aa918cb0059bd85a8a2c80f2"
     },
     {
       "article_id": "article:628cea7dffedd2aa64b463a3",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 446,
-          "length": 18,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1206,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1971,
-          "length": 21,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3280,
-          "length": 21,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5097,
-          "length": 10,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5912,
-          "length": 17,
-          "replacements": []
-        }
-      ]
+      "original_five_fields": {
+        "title": "Mit MakerWorld Modelle für den 3D Druck finden und vorbereiten",
+        "target_keyword": "makerworld 3d-druck",
+        "category": "3d-druck-einstieg",
+        "article_type": "Anleitung",
+        "plan_slot": "25f6fab46d3ce5186a27b238dc5b8dee093a21304036d6972163dccb6db84f71"
+      },
+      "current_html_sha256": "0dda0ed0fce20d86f9739f540edf32968afb22755891eb7a07d2ebfc92f18a63"
     },
     {
       "article_id": "article:027ff7869c8cb5a7f7b5e0b0",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 516,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 900,
-          "length": 12,
-          "replacements": [
-            "Filament kauf"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Bauteile und Ersatzteile für den 3D Drucker auswählen",
+        "target_keyword": "3d drucker teile",
+        "category": "3d-druck-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "b6cf0e3f3ed9a4b07ae57b42b657b65f84ea96451727cceb638ceec43e0291b4"
+      },
+      "current_html_sha256": "b410c5e9a4ebcf4a3747740283dd78a8ced1f50931ec5da53c3ef4359d4b1762"
     },
     {
       "article_id": "article:ec6fb7113a9bdf7d69338307",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4,
-          "length": 9,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 58,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 441,
-          "length": 9,
-          "replacements": []
-        },
-        {
-          "rule_id": "DE_REPEATEDWORDS_AUSSERDEM",
-          "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
-          "offset": 5675,
-          "length": 8,
-          "replacements": [
-            "zudem",
-            "obendrein",
-            "überdies",
-            "zusätzlich",
-            "ebenso"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6229,
-          "length": 9,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6309,
-          "length": 15,
-          "replacements": []
-        }
-      ]
+      "original_five_fields": {
+        "title": "Snapmaker U1 als 3D Drucker im Hobbyeinsatz",
+        "target_keyword": "snapmaker u1 3d printer",
+        "category": "3d-druck-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "dfad095ea2739cb17ae71873c0d6adee16bb478c2361706ef16d7cbde8da0aac"
+      },
+      "current_html_sha256": "8c13e1a34c3a1c231b917dd5e8b426f0868b5aa1989bb7ff278d965203181a33"
     },
     {
       "article_id": "article:5df461ab66c845d0ec474937",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3040,
-          "length": 16,
-          "replacements": [
-            "Rücknetzfunktion",
-            "Rücksatzfunktion",
-            "Rückherzfunktion",
-            "Rückstützfunktion",
-            "Rückmessfunktion",
-            "Rücknutzfunktion",
-            "Rückortsfunktion",
-            "Rücksehfunktion",
-            "Rückstoßfunktion",
-            "Rücksitzfunktion"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Was kostet eine Stunde 3D Druck an Strom?",
+        "target_keyword": "Was kostet 1 Stunde 3D-Druck Strom?",
+        "category": "3d-druck-faq",
+        "article_type": "FAQ",
+        "plan_slot": "03faabd35f2a7f264bbb2d61366c43a972829e8f10dd01173e486c49b7879900"
+      },
+      "current_html_sha256": "82f1ecae82e63569887d856e22d0b66df4866b7376ebe4cf13e10c7b1bcac736"
     },
     {
       "article_id": "article:99547d1b1b4ce9ecba0cb5bf",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1736,
-          "length": 15,
-          "replacements": []
-        }
-      ]
+      "original_five_fields": {
+        "title": "Geeignete Figuren für den 3D Druck finden",
+        "target_keyword": "3d druck figur",
+        "category": "3d-druck-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "b4042bcbc188fe5a193682ee217cd821e21d6d346882bad03547326725ca4c91"
+      },
+      "current_html_sha256": "197e68f4f3a273a9b3170e2acde13a1fcdecc18f1873d0a735aac7059d644108"
     },
     {
       "article_id": "article:89745ce6e764bba6b25c2c48",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 199,
-          "length": 9,
-          "replacements": [
-            "Steinring",
-            "Stringent",
-            "Steinkind",
-            "Springring",
-            "Steingang",
-            "Stringenz"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 223,
-          "length": 13,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 496,
-          "length": 9,
-          "replacements": [
-            "Steinring",
-            "Stringent",
-            "Steinkind",
-            "Springring",
-            "Steingang",
-            "Stringenz"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 913,
-          "length": 9,
-          "replacements": [
-            "Steinring",
-            "Stringent",
-            "Steinkind",
-            "Springring",
-            "Steingang",
-            "Stringenz"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5013,
-          "length": 9,
-          "replacements": [
-            "Steinring",
-            "Stringent",
-            "Steinkind",
-            "Springring",
-            "Steingang",
-            "Stringenz"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5034,
-          "length": 13,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5984,
-          "length": 13,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6024,
-          "length": 9,
-          "replacements": [
-            "Steinring",
-            "Stringent",
-            "Steinkind",
-            "Springring",
-            "Steingang",
-            "Stringenz"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Woran erkennt man typische Fehler beim 3D Druck?",
+        "target_keyword": "3d druck fehler",
+        "category": "3d-druck-faq",
+        "article_type": "FAQ",
+        "plan_slot": "c34c7ba775a62a6b3c99dfa61658ea8caa17999fe80198cae6f0b9beee0834b4"
+      },
+      "current_html_sha256": "5758e2525bb87e8a6fd09b70055b115849d3e1641a7309a2a60d08122ac7cd8a"
     },
     {
       "article_id": "article:f209004d8bb3b674c5e03186",
-      "findings": [
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 8,
-          "length": 13,
-          "replacements": [
-            "Brust-Drucker",
-            "Gruß-Drucker",
-            "Press-Drucker",
-            "Prüf-Drucker",
-            "Putz-Drucker"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 326,
-          "length": 16,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 656,
-          "length": 12,
-          "replacements": [
-            "Brust-Geräte",
-            "Gruß-Geräte",
-            "Press-Geräte",
-            "Prüf-Geräte",
-            "Putz-Geräte"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1028,
-          "length": 14,
-          "replacements": [
-            "Filaments-ödem"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1705,
-          "length": 13,
-          "replacements": [
-            "Filament druck"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1755,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1831,
-          "length": 11,
-          "replacements": [
-            "Brust-Gerät",
-            "Gruß-Gerät",
-            "Press-Gerät",
-            "Prüf-Gerät",
-            "Putz-Gerät"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5006,
-          "length": 17,
-          "replacements": [
-            "Brust-Ausstattung",
-            "Gruß-Ausstattung",
-            "Press-Ausstattung",
-            "Prüf-Ausstattung",
-            "Putz-Ausstattung"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5121,
-          "length": 14,
-          "replacements": [
-            "Brust-Druckers",
-            "Gruß-Druckers",
-            "Press-Druckers",
-            "Prüf-Druckers",
-            "Putz-Druckers"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5354,
-          "length": 16,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5835,
-          "length": 15,
-          "replacements": []
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6100,
-          "length": 17,
-          "replacements": [
-            "Brust-Ausstattung",
-            "Gruß-Ausstattung",
-            "Press-Ausstattung",
-            "Prüf-Ausstattung",
-            "Putz-Ausstattung"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6256,
-          "length": 13,
-          "replacements": [
-            "Brust-Drucker",
-            "Gruß-Drucker",
-            "Press-Drucker",
-            "Prüf-Drucker",
-            "Putz-Drucker"
-          ]
-        },
-        {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 6587,
-          "length": 14,
-          "replacements": [
-            "Filaments-ödem"
-          ]
-        }
-      ]
+      "original_five_fields": {
+        "title": "Prusa Drucker für eigene 3D Druckprojekte auswählen",
+        "target_keyword": "prusa 3d-druck",
+        "category": "3d-druck-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "f5c2f8255ee05de9b63af00dca0d3183562aa0cc00d4ce0f06265fbd3e5d4600"
+      },
+      "current_html_sha256": "bf9ba6ccc61b74196a9f4cddbc1b9233ae6279ed6b509fb22fc3ca82d54b52d9"
     },
     {
       "article_id": "article:37442c93b18f17db7bb8ca9c",
+      "original_five_fields": {
+        "title": "Wo kommt der 3D Druck zum Einsatz?",
+        "target_keyword": "Wo kommt der 3D-Druck zum Einsatz?",
+        "category": "3d-druck-faq",
+        "article_type": "FAQ",
+        "plan_slot": "b5fc4223254abe0287b06bb8c89275917b3bb6477a3be3a1c5a6e68ca9cfc130"
+      },
+      "current_html_sha256": "7862becab374573d70165fe56ab88fe0913b7e757e4c46c64ca3996f005eea78"
+    },
+    {
+      "article_id": "article:fd57ddd2c588dbce47fb0a20",
+      "original_five_fields": {
+        "title": "Wie funktioniert der 3D Druck?",
+        "target_keyword": "3d druck wie funktioniert",
+        "category": "3d-druck-einstieg",
+        "article_type": "FAQ",
+        "plan_slot": "2b9566d3b38d83ce9c59f0dc1e8581712459d2d608d39ed9569c3e45c5a85c4f"
+      },
+      "current_html_sha256": "efaf8bc050c3fcbee5c91e80a736fa785852c74af93dee613d6964620e380f3c"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "balance_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2198,
-          "length": 18,
-          "replacements": []
+          "article_id": "article:e3a326a4a441ccfbefb0e8a3",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0926,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:e3a326a4a441ccfbefb0e8a3",
+          "rule_id": "words.hard_total_range",
+          "evidence": {
+            "words": 907,
+            "min": 750,
+            "max": 900
+          }
+        },
+        {
+          "article_id": "article:0e35690ad0796525fae708a2",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.095,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:39e373c75117b862e9304fd9",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0992,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:e4f0c3564f494cfd56af7ae5",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0977,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:027ff7869c8cb5a7f7b5e0b0",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0965,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:ec6fb7113a9bdf7d69338307",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0999,
+            "original_type_minimum": 0.1
+          }
+        },
+        {
+          "article_id": "article:99547d1b1b4ce9ecba0cb5bf",
+          "rule_id": "conclusion.type_minimum_ratio",
+          "evidence": {
+            "actual_ratio": 0.0942,
+            "original_type_minimum": 0.1
+          }
         }
       ]
     },
     {
-      "article_id": "article:fd57ddd2c588dbce47fb0a20",
+      "original_rule_owner": "fact_trace_checker",
       "findings": [
         {
-          "rule_id": "DE_COMPOUND_COHERENCY",
-          "message": "Uneinheitliche Verwendung von Bindestrichen. Der Text enthält sowohl '3D-Druckverfahren' als auch '3D-Druck-Verfahren'.",
-          "offset": 1515,
-          "length": 17,
-          "replacements": [
-            "3D-Druck-Verfahren"
-          ]
+          "article_id": "article:e3a326a4a441ccfbefb0e8a3",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "8ac1c36c83c3146af7e1ea3bb252af75ceb607a4405340bb4a7a34a4072fd582"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1621,
-          "length": 13,
-          "replacements": [
-            "Filament druck"
-          ]
+          "article_id": "article:0e35690ad0796525fae708a2",
+          "rule_id": "facts.trace_required_blocks",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "fact_trace_checker",
+            "proof_kind": "source_traces_in_factual_blocks",
+            "actual_pass": false,
+            "article_html_sha256": "02936982febe13649d78d29664d86a1051a3be746a94fcaf6dbf9c3354464362"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:e3a326a4a441ccfbefb0e8a3",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8ac1c36c83c3146af7e1ea3bb252af75ceb607a4405340bb4a7a34a4072fd582"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1839,
-          "length": 14,
-          "replacements": [
-            "licht basierten",
-            "licht Basierten"
-          ]
+          "article_id": "article:0e35690ad0796525fae708a2",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "02936982febe13649d78d29664d86a1051a3be746a94fcaf6dbf9c3354464362"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5018,
-          "length": 15,
-          "replacements": [
-            "Brust-Anleitung",
-            "Gruß-Anleitung",
-            "Press-Anleitung",
-            "Prüf-Anleitung",
-            "Putz-Anleitung"
-          ]
+          "article_id": "article:e4f0c3564f494cfd56af7ae5",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "56ac9e728efc14d82929e0a20ed5bbd1bbe563d569b243a3907d7042a1eb3e8d"
+          }
+        },
+        {
+          "article_id": "article:deb23286ad5b898825ca5e94",
+          "rule_id": "heading.keyword_staccato_forbidden",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "no_keyword_only_heading_staccato",
+            "actual_pass": false,
+            "article_html_sha256": "a2635f5396b0265c9c791ccf44ff0a811c91f7a3aa918cb0059bd85a8a2c80f2"
+          }
+        },
+        {
+          "article_id": "article:deb23286ad5b898825ca5e94",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "a2635f5396b0265c9c791ccf44ff0a811c91f7a3aa918cb0059bd85a8a2c80f2"
+          }
+        },
+        {
+          "article_id": "article:628cea7dffedd2aa64b463a3",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "0dda0ed0fce20d86f9739f540edf32968afb22755891eb7a07d2ebfc92f18a63"
+          }
+        },
+        {
+          "article_id": "article:ec6fb7113a9bdf7d69338307",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8c13e1a34c3a1c231b917dd5e8b426f0868b5aa1989bb7ff278d965203181a33"
+          }
+        },
+        {
+          "article_id": "article:99547d1b1b4ce9ecba0cb5bf",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "197e68f4f3a273a9b3170e2acde13a1fcdecc18f1873d0a735aac7059d644108"
+          }
+        },
+        {
+          "article_id": "article:89745ce6e764bba6b25c2c48",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "5758e2525bb87e8a6fd09b70055b115849d3e1641a7309a2a60d08122ac7cd8a"
+          }
+        },
+        {
+          "article_id": "article:f209004d8bb3b674c5e03186",
+          "rule_id": "heading.keyword_staccato_forbidden",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "no_keyword_only_heading_staccato",
+            "actual_pass": false,
+            "article_html_sha256": "bf9ba6ccc61b74196a9f4cddbc1b9233ae6279ed6b509fb22fc3ca82d54b52d9"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "table_checker",
+      "findings": [
+        {
+          "article_id": "article:027ff7869c8cb5a7f7b5e0b0",
+          "rule_id": "table.compact_labels",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "table_checker",
+            "proof_kind": "every_present_header_compact",
+            "actual_pass": false,
+            "article_html_sha256": "b410c5e9a4ebcf4a3747740283dd78a8ced1f50931ec5da53c3ef4359d4b1762"
+          }
+        },
+        {
+          "article_id": "article:99547d1b1b4ce9ecba0cb5bf",
+          "rule_id": "table.compact_labels",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "table_checker",
+            "proof_kind": "every_present_header_compact",
+            "actual_pass": false,
+            "article_html_sha256": "197e68f4f3a273a9b3170e2acde13a1fcdecc18f1873d0a735aac7059d644108"
+          }
+        },
+        {
+          "article_id": "article:f209004d8bb3b674c5e03186",
+          "rule_id": "table.compact_labels",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "table_checker",
+            "proof_kind": "every_present_header_compact",
+            "actual_pass": false,
+            "article_html_sha256": "bf9ba6ccc61b74196a9f4cddbc1b9233ae6279ed6b509fb22fc3ca82d54b52d9"
+          }
         }
       ]
     }
@@ -754,6 +431,7 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
   "publish_allowed": false
 }
