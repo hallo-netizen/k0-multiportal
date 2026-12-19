@@ -2,88 +2,196 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:0592236e3df22a87ae32ac65",
+    "article:12f31d4b56be1e1de235e1fe",
+    "article:4ff514c04cc235e719f6a017",
+    "article:aca412912e7eacf0bcb6ce42",
+    "article:2b5e01bdd3bdb905cd5f646c",
+    "article:cbea101fba0582025b268a43",
+    "article:653fbe80d358c81b56d236cb",
+    "article:dc347ebc95b29fb34f5d3fc1"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:0592236e3df22a87ae32ac65",
+      "original_five_fields": {
+        "title": "Was ist 3D Druck?",
+        "target_keyword": "3d-druck",
+        "category": "3d-druck-einstieg",
+        "article_type": "FAQ",
+        "plan_slot": "c20fa8bce13ae80276b4db8244ad5db7a55f78ae4bad2cf44eb650bae88252d8"
+      },
+      "current_html_sha256": "8db78cb511f499c1953f7a74628770737e5628b6df85d73732db664dc1cf26e4"
+    },
+    {
+      "article_id": "article:12f31d4b56be1e1de235e1fe",
+      "original_five_fields": {
+        "title": "Welche Werkzeuge beim 3D Druck und bei der Nachbearbeitung helfen",
+        "target_keyword": "3d druck werkzeug",
+        "category": "3d-druck-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "0a3319ad40e9d4fc04a07defed8cebb921b3432f08b1a50680286e093749f9b1"
+      },
+      "current_html_sha256": "73e25d5acb0f8224540f6d60633e63d11cbbf5cd449be8f4642bdb45567e9f71"
+    },
     {
       "article_id": "article:4ff514c04cc235e719f6a017",
+      "original_five_fields": {
+        "title": "Passende 3D Druckmodelle nach Modellart und Dateiformat auswählen",
+        "target_keyword": "3d-druck modelle",
+        "category": "3d-druck-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "8f7d5038d8ab2d980756a25c9c856a479edeb911ff74cbfe92ef17f6349ec722"
+      },
+      "current_html_sha256": "ee5c1253d2932f39e03894d8427620ae262cb49a6ccabedfbc1dc8be6f213558"
+    },
+    {
+      "article_id": "article:aca412912e7eacf0bcb6ce42",
+      "original_five_fields": {
+        "title": "US Dollar Banknoten bestimmen und einordnen",
+        "target_keyword": "us-dollar banknoten",
+        "category": "banknoten-bestimmen-einordnen",
+        "article_type": "Beratung",
+        "plan_slot": "4b822563de32fbf22282916e6bd42d7a14670fcb34f34675392fb0d3bfa69a56"
+      },
+      "current_html_sha256": "15a0de821c8fd6729e9d82f87224ce33a41ee5e34232951398b4601cbbeccc2f"
+    },
+    {
+      "article_id": "article:2b5e01bdd3bdb905cd5f646c",
+      "original_five_fields": {
+        "title": "Was sind Banknoten?",
+        "target_keyword": "Was sind banknoten?",
+        "category": "banknoten-einstieg-sammelgebiet",
+        "article_type": "FAQ",
+        "plan_slot": "e82fec3c1a46c20671652b6e16edf4170b23d973fa8d9fa8494b623eeab11daf"
+      },
+      "current_html_sha256": "d481869fcadb10c1c38718ebe7e57f185f894a577ba265a0eea9d84cf4925d87"
+    },
+    {
+      "article_id": "article:cbea101fba0582025b268a43",
+      "original_five_fields": {
+        "title": "Welche 5 Euro Scheine sind besonders wertvoll?",
+        "target_keyword": "Welche 5-Euro-Scheine sind besonders wertvoll?",
+        "category": "banknoten-zustand-echtheit",
+        "article_type": "FAQ",
+        "plan_slot": "9dcc2006be0dbf11e6238ab24dc38248b69462ca1a3c0a5a5bbcc45ed877c685"
+      },
+      "current_html_sha256": "86ee09a44600359e02f8e2e356a182708aafe0d81b64830fc4a2d0e0b4eaf28a"
+    },
+    {
+      "article_id": "article:653fbe80d358c81b56d236cb",
+      "original_five_fields": {
+        "title": "Banknoten für die eigene Sammlung auswählen",
+        "target_keyword": "banknoten für sammler",
+        "category": "banknoten-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "6c8848ff43eebeab27b0669e1ed998f0d00d3a72ec841ffb736512510db81ac8"
+      },
+      "current_html_sha256": "a45cf828a76d93d99340668442c3c25894000ca1e546330307a4dd439936a54d"
+    },
+    {
+      "article_id": "article:dc347ebc95b29fb34f5d3fc1",
+      "original_five_fields": {
+        "title": "Was sagt das Gesetz zum Nachmachen oder Verfälschen von Banknoten?",
+        "target_keyword": "wer banknoten nachmacht oder verfälscht gesetz",
+        "category": "banknoten-faq",
+        "article_type": "FAQ",
+        "plan_slot": "6c38311c058ce61137359562f6a2d06b0d4e743a39c388a723df27b76c652e99"
+      },
+      "current_html_sha256": "65175f1bf90ed1c85fd5285bc80c3ea94b5ec3cc08d2de0bfe255e657ccbf773"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "editorial_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 1791,
-          "length": 15,
-          "replacements": [
-            "MV-Projektdatei",
-            "MAI-Projektdatei",
-            "SV-Projektdatei",
-            "TV-Projektdatei",
-            "BMW-Projektdatei"
-          ]
+          "article_id": "article:0592236e3df22a87ae32ac65",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "8db78cb511f499c1953f7a74628770737e5628b6df85d73732db664dc1cf26e4"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 2790,
-          "length": 16,
-          "replacements": [
-            "Warmfront-Format",
-            "Wahlfront-Format",
-            "Hafenfront-Format",
-            "Wagenfront-Format"
-          ]
+          "article_id": "article:12f31d4b56be1e1de235e1fe",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "73e25d5acb0f8224540f6d60633e63d11cbbf5cd449be8f4642bdb45567e9f71"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4565,
-          "length": 15,
-          "replacements": [
-            "MV-Projektdatei",
-            "MAI-Projektdatei",
-            "SV-Projektdatei",
-            "TV-Projektdatei",
-            "BMW-Projektdatei"
-          ]
+          "article_id": "article:4ff514c04cc235e719f6a017",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "ee5c1253d2932f39e03894d8427620ae262cb49a6ccabedfbc1dc8be6f213558"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5219,
-          "length": 15,
-          "replacements": [
-            "MV-Projektdatei",
-            "MAI-Projektdatei",
-            "SV-Projektdatei",
-            "TV-Projektdatei",
-            "BMW-Projektdatei"
-          ]
+          "article_id": "article:aca412912e7eacf0bcb6ce42",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "15a0de821c8fd6729e9d82f87224ce33a41ee5e34232951398b4601cbbeccc2f"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5332,
-          "length": 16,
-          "replacements": [
-            "Warmfront-Format",
-            "Wahlfront-Format",
-            "Hafenfront-Format",
-            "Wagenfront-Format"
-          ]
+          "article_id": "article:2b5e01bdd3bdb905cd5f646c",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "d481869fcadb10c1c38718ebe7e57f185f894a577ba265a0eea9d84cf4925d87"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 5733,
-          "length": 15,
-          "replacements": [
-            "MV-Projektdatei",
-            "MAI-Projektdatei",
-            "SV-Projektdatei",
-            "TV-Projektdatei",
-            "BMW-Projektdatei"
-          ]
+          "article_id": "article:653fbe80d358c81b56d236cb",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "a45cf828a76d93d99340668442c3c25894000ca1e546330307a4dd439936a54d"
+          }
+        },
+        {
+          "article_id": "article:653fbe80d358c81b56d236cb",
+          "rule_id": "intro.orientation_sentence",
+          "evidence": {
+            "first_sentence_word_count": 15,
+            "original_title_subject_overlap": []
+          }
+        },
+        {
+          "article_id": "article:dc347ebc95b29fb34f5d3fc1",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "65175f1bf90ed1c85fd5285bc80c3ea94b5ec3cc08d2de0bfe255e657ccbf773"
+          }
         }
       ]
     }
@@ -91,6 +199,7 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
   "publish_allowed": false
 }
