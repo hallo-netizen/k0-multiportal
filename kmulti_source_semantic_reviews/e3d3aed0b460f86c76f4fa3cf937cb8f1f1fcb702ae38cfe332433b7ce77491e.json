@@ -3,14 +3,14 @@
   "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
   "original_portal_id": "hobby_depot",
   "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-  "original_author_manuscript_blob_sha": "9142982eeeed595b75316bd15d3301e02ba15a00",
+  "original_author_manuscript_blob_sha": "9d10c5dafc37c7548e21d4d7579a54fd9d735c61",
   "original_source_audit_blob_sha": "26f200b130da00209161f1609480d1fbec8f733d",
   "reviewer": "ChatGPT in the existing original source owner role",
   "independent_human_review_claimed": false,
-  "review_method": "Exact authored paragraphs reviewed against the original GitHub verified source excerpts. Conditional reader advice distinguished from factual claims; trace rows reference actual original retrieval hashes. Numeric electricity examples are explicitly hypothetical arithmetic, actual U1 specifications attributable to the manufacturer. No independent human or cryptographic source certificate claimed; existing owner record vocabulary. Original LanguageTool findings prompted narrow rephrasing of compound vocabulary; exact verified product and platform names retained. Rebound and reviewed the corrected text.",
+  "review_method": "Exact authored paragraphs reviewed against the original GitHub verified source excerpts. Conditional reader advice distinguished from factual claims; trace rows reference actual original retrieval hashes. Numeric electricity examples are explicitly hypothetical arithmetic, actual U1 specifications attributable to the manufacturer. No independent human or cryptographic source certificate claimed; existing owner record vocabulary. Original LanguageTool findings prompted narrow rephrasing of compound vocabulary; exact verified product and platform names retained. Rebound and reviewed the corrected text. On 2026-12-19 the original owner's reported heading, conclusion, table-label and missing source-trace findings were repaired in the same manuscript; revised passages and table labels reviewed, original captured evidence reused without retrieval.",
   "original_official_or_club_source_capture_count": 27,
   "reviewed_article_count": 14,
-  "reviewed_paragraph_count": 266,
+  "reviewed_paragraph_count": 264,
   "reviewed_source_quote_count": 54,
   "original_source_http_requests_this_review": 0,
   "unresolved_semantic_findings_within_existing_evidence": 0,
@@ -29,9 +29,9 @@
         "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135",
         "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135?product=core-one-plus"
       ],
-      "original_paragraphs_semantically_reviewed": 19,
-      "paragraphs_with_archived_verified_source_excerpts": 6,
-      "paragraphs_practical_guidance_with_no_statistic_claimed": 13,
+      "original_paragraphs_semantically_reviewed": 18,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 11,
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
@@ -120,7 +120,7 @@
         {
           "fact_id": "hobby-e3a326a4a441ccfbefb0e8a3-p18-6",
           "article_id": "article:e3a326a4a441ccfbefb0e8a3",
-          "paragraph_number": 18,
+          "paragraph_number": 17,
           "original_url": "https://www.prusa3d.com/p/3d-printing/",
           "original_capture_sha256": "f2fd9bf4e93fa0d2b67276976748753a9378fd72e14b4b3f3de73d36bbd66ecb",
           "source_title_from_original_publisher": "Prusa",
@@ -132,21 +132,37 @@
           "original_research_position": 0,
           "original_fact_index": 0,
           "source_checked_statement": "Prusa zeigt einen stapelbaren Flaschenhalter als Beispiel eines druckbaren Alltagsgegenstands."
+        },
+        {
+          "fact_id": "hobby-e3a326a4a441ccfbefb0e8a3-p2-criteria",
+          "article_id": "article:e3a326a4a441ccfbefb0e8a3",
+          "paragraph_number": 2,
+          "original_url": "https://www.prusa3d.com/p/3d-printing/",
+          "original_capture_sha256": "f2fd9bf4e93fa0d2b67276976748753a9378fd72e14b4b3f3de73d36bbd66ecb",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Stackable Bottle Holder",
+          "source_quotation_anchor": "Als praktisches Gegenstück zeigt Prusa einen stapelbaren Flaschenhalter.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-16",
+          "original_research_position": 0,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa zeigt einen stapelbaren Flaschenhalter als Beispiel eines druckbaren Alltagsgegenstands."
         }
       ],
-      "fact_trace_binding_count": 6,
+      "fact_trace_binding_count": 7,
       "claim_scope_assessment": "Current exact manuscript: source-backed factual statements use the independently captured original excerpts; other guidance is conditional and specific to the reader's project. Calculated electricity examples are explicitly transparent hypothetical calculations, not measured market figures; manufacturer specifications are attributed. No new HTTP verification or human review.",
       "original_editorial_owner_review": {
         "status": "PASS",
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
         "original_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-        "checked_on": "2026-12-16",
+        "checked_on": "2026-12-19",
         "heading_review": [
           "3D-Druck-Ideen für Modellbau und Gestaltung",
-          "Ordnungssysteme für besondere Arbeitsplätze",
+          "Aufbewahrung für Werkzeuge und Kleinteile",
           "Eigene Konstruktionen in Etappen erproben",
-          "Materialproben für eine Projektserie",
+          "Kleine Probe für die Modellanlage",
           "Projekte nach Aufwand und Zweck wählen",
           "Fazit",
           "Weiterführende Informationen"
@@ -192,11 +208,11 @@
               "reason": "Die vier Zeilen unterscheiden konkrete Auswahlmöglichkeiten anhand der für den Leser entscheidenden Merkmale Planungsziel, Erster Test."
             }
           ],
-          "article_html_sha256": "8ac1c36c83c3146af7e1ea3bb252af75ceb607a4405340bb4a7a34a4072fd582"
+          "article_html_sha256": "9f42ad9896d00547df6b14974a451c853db6222bb40bf6901b0ba991641fb5f3"
         },
-        "article_html_sha256": "8ac1c36c83c3146af7e1ea3bb252af75ceb607a4405340bb4a7a34a4072fd582"
+        "article_html_sha256": "9f42ad9896d00547df6b14974a451c853db6222bb40bf6901b0ba991641fb5f3"
       },
-      "html_sha256": "8ac1c36c83c3146af7e1ea3bb252af75ceb607a4405340bb4a7a34a4072fd582",
+      "html_sha256": "9f42ad9896d00547df6b14974a451c853db6222bb40bf6901b0ba991641fb5f3",
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
         "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
@@ -242,9 +258,9 @@
         "https://help.prusa3d.com/article/selftest-failed-xl-single-tool_401278",
         "https://wiki.snapmaker.com/en/FAQ/u1"
       ],
-      "original_paragraphs_semantically_reviewed": 19,
-      "paragraphs_with_archived_verified_source_excerpts": 6,
-      "paragraphs_practical_guidance_with_no_statistic_claimed": 13,
+      "original_paragraphs_semantically_reviewed": 18,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 11,
       "conclusions_restate_reviewed_claims": 1,
       "new_untraced_numeric_claims": [],
       "unsupported_new_official_rules_in_text": [],
@@ -333,7 +349,7 @@
         {
           "fact_id": "hobby-0e35690ad0796525fae708a2-p18-6",
           "article_id": "article:0e35690ad0796525fae708a2",
-          "paragraph_number": 18,
+          "paragraph_number": 17,
           "original_url": "https://help.prusa3d.com/article/selftest-failed-xl-single-tool_401278",
           "original_capture_sha256": "da91ed1f42de58c3102b7d434fcbf68ac382b645f16b7cc9aed666d709d662a2",
           "source_title_from_original_publisher": "Prusa",
@@ -345,22 +361,38 @@
           "original_research_position": 1,
           "original_fact_index": 0,
           "source_checked_statement": "Prusa empfiehlt beim XL für die Kalibrierung einen stabilen Untergrund."
+        },
+        {
+          "fact_id": "hobby-0e35690ad0796525fae708a2-p2-criteria",
+          "article_id": "article:0e35690ad0796525fae708a2",
+          "paragraph_number": 2,
+          "original_url": "https://help.prusa3d.com/article/selftest-failed-xl-single-tool_401278",
+          "original_capture_sha256": "da91ed1f42de58c3102b7d434fcbf68ac382b645f16b7cc9aed666d709d662a2",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "The printer should be placed on a stable surface.",
+          "source_quotation_anchor": "Prusa empfiehlt für die Kalibrierung des XL einen stabilen Untergrund.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-16",
+          "original_research_position": 1,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa empfiehlt beim XL für die Kalibrierung einen stabilen Untergrund."
         }
       ],
-      "fact_trace_binding_count": 6,
+      "fact_trace_binding_count": 7,
       "claim_scope_assessment": "Current exact manuscript: source-backed factual statements use the independently captured original excerpts; other guidance is conditional and specific to the reader's project. Calculated electricity examples are explicitly transparent hypothetical calculations, not measured market figures; manufacturer specifications are attributed. No new HTTP verification or human review.",
       "original_editorial_owner_review": {
         "status": "PASS",
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
         "original_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-        "checked_on": "2026-12-16",
+        "checked_on": "2026-12-19",
         "heading_review": [
           "3D-Drucker-Tisch nach Stellfläche auswählen",
-          "Tragfähigkeit und Schwingungen beurteilen",
+          "Belastung und stabilen Aufbau beurteilen",
           "Zugang und Kabel sicher planen",
-          "Arbeitsplatz vor der Einrichtung ausmessen",
-          "Tischformen für verschiedene Arbeitsplätze",
+          "Grundriss und Höhe des Tisches planen",
+          "Tischform nach der Aufstellung wählen",
           "Fazit",
           "Weiterführende Informationen"
         ],
@@ -405,11 +437,11 @@
               "reason": "Die vier Zeilen unterscheiden konkrete Auswahlmöglichkeiten anhand der für den Leser entscheidenden Merkmale Geeigneter Einsatz, Besonders wichtig."
             }
           ],
-          "article_html_sha256": "02936982febe13649d78d29664d86a1051a3be746a94fcaf6dbf9c3354464362"
+          "article_html_sha256": "f71780dc590a3454571c74b5d36d7e73148534daa6e923f46a12e73341cfe9af"
         },
-        "article_html_sha256": "02936982febe13649d78d29664d86a1051a3be746a94fcaf6dbf9c3354464362"
+        "article_html_sha256": "f71780dc590a3454571c74b5d36d7e73148534daa6e923f46a12e73341cfe9af"
       },
-      "html_sha256": "02936982febe13649d78d29664d86a1051a3be746a94fcaf6dbf9c3354464362",
+      "html_sha256": "f71780dc590a3454571c74b5d36d7e73148534daa6e923f46a12e73341cfe9af",
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
         "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
@@ -585,7 +617,7 @@
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
         "original_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-        "checked_on": "2026-12-16",
+        "checked_on": "2026-12-19",
         "heading_review": [
           "3D-Druck-Zubehör für die Vorbereitung",
           "Hilfsmittel während des Druckens",
@@ -636,11 +668,11 @@
               "reason": "Die vier Zeilen unterscheiden konkrete Auswahlmöglichkeiten anhand der für den Leser entscheidenden Merkmale Arbeitsschritt, Auswahlkriterium."
             }
           ],
-          "article_html_sha256": "b883c330cb5dc9277532c2ff9a8d8ec2bb8412fc9f8be051fa1cba4119939010"
+          "article_html_sha256": "08d3a79e49646dc00a7b24c726a9778a6d825e1430f12a8e0d704cd3af800a60"
         },
-        "article_html_sha256": "b883c330cb5dc9277532c2ff9a8d8ec2bb8412fc9f8be051fa1cba4119939010"
+        "article_html_sha256": "08d3a79e49646dc00a7b24c726a9778a6d825e1430f12a8e0d704cd3af800a60"
       },
-      "html_sha256": "b883c330cb5dc9277532c2ff9a8d8ec2bb8412fc9f8be051fa1cba4119939010",
+      "html_sha256": "08d3a79e49646dc00a7b24c726a9778a6d825e1430f12a8e0d704cd3af800a60",
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
         "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
@@ -816,13 +848,13 @@
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
         "original_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-        "checked_on": "2026-12-16",
+        "checked_on": "2026-12-19",
         "heading_review": [
           "Welcher 3D-Drucker passt zu deinen Projekten?",
           "Filament, Harz und Farbwechsel",
           "Service und Folgekosten berücksichtigen",
           "Geeigneten Platz vor dem Kauf festlegen",
-          "Gerätearten nach Projektbedarf",
+          "Vier Optionen für dein Vorhaben",
           "Fazit",
           "Weiterführende Informationen"
         ],
@@ -867,11 +899,11 @@
               "reason": "Die vier Zeilen unterscheiden konkrete Auswahlmöglichkeiten anhand der für den Leser entscheidenden Merkmale Typisches Vorhaben, Besonders wichtig."
             }
           ],
-          "article_html_sha256": "56ac9e728efc14d82929e0a20ed5bbd1bbe563d569b243a3907d7042a1eb3e8d"
+          "article_html_sha256": "d40ac51b72523eab4329b5cf61a0e2f05685ec441f5c6258f9686ce2dc914744"
         },
-        "article_html_sha256": "56ac9e728efc14d82929e0a20ed5bbd1bbe563d569b243a3907d7042a1eb3e8d"
+        "article_html_sha256": "d40ac51b72523eab4329b5cf61a0e2f05685ec441f5c6258f9686ce2dc914744"
       },
-      "html_sha256": "56ac9e728efc14d82929e0a20ed5bbd1bbe563d569b243a3907d7042a1eb3e8d",
+      "html_sha256": "d40ac51b72523eab4329b5cf61a0e2f05685ec441f5c6258f9686ce2dc914744",
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
         "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
@@ -1079,13 +1111,13 @@
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
         "original_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-        "checked_on": "2026-12-16",
+        "checked_on": "2026-12-19",
         "heading_review": [
           "Verfahren für den 3D-Druck nach Aufbau unterscheiden",
-          "Materialwahl und benötigte Modellqualität vergleichen",
-          "Arbeitsaufwand und Platzbedarf berücksichtigen",
-          "Welche Verfahren sich für wen eignen",
-          "Vier Verfahren anhand gleicher Kriterien",
+          "Material und gewünschte Modellform vergleichen",
+          "Vollständigen Arbeitsweg und Aufstellort planen",
+          "Für dein Hobbyprojekt das passende Material",
+          "Material und Herstellung nebeneinander",
           "Fazit",
           "Weiterführende Informationen"
         ],
@@ -1135,11 +1167,11 @@
               "reason": "Die vier Zeilen unterscheiden konkrete Druckverfahren anhand der für den Leser entscheidenden Merkmale Ausgangsmaterial, Herstellung, Mögliches Vorhaben."
             }
           ],
-          "article_html_sha256": "a2635f5396b0265c9c791ccf44ff0a811c91f7a3aa918cb0059bd85a8a2c80f2"
+          "article_html_sha256": "4470d3afa663b231ecfeae77a1b2a3dec10273816c3899f05caa3a74b78219bc"
         },
-        "article_html_sha256": "a2635f5396b0265c9c791ccf44ff0a811c91f7a3aa918cb0059bd85a8a2c80f2"
+        "article_html_sha256": "4470d3afa663b231ecfeae77a1b2a3dec10273816c3899f05caa3a74b78219bc"
       },
-      "html_sha256": "a2635f5396b0265c9c791ccf44ff0a811c91f7a3aa918cb0059bd85a8a2c80f2",
+      "html_sha256": "4470d3afa663b231ecfeae77a1b2a3dec10273816c3899f05caa3a74b78219bc",
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
         "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
@@ -1330,12 +1362,12 @@
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
         "original_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-        "checked_on": "2026-12-16",
+        "checked_on": "2026-12-19",
         "heading_review": [
           "Modelle auf MakerWorld nach Verwendungszweck suchen",
           "Druckprofil und Modelldatei richtig vorbereiten",
           "Vor dem Start die Vorschau kontrollieren",
-          "Häufige Auswahlfehler bei Druckprofilen vermeiden",
+          "Auswahl einer gut beschriebenen Vorlage",
           "Auswahl und Vorbereitung kontrollieren",
           "Fazit",
           "Weiterführende Informationen"
@@ -1381,11 +1413,11 @@
               "reason": "Die vier Zeilen unterscheiden konkrete Auswahlmöglichkeiten anhand der für den Leser entscheidenden Merkmale Zuerst prüfen, Handlung."
             }
           ],
-          "article_html_sha256": "0dda0ed0fce20d86f9739f540edf32968afb22755891eb7a07d2ebfc92f18a63"
+          "article_html_sha256": "b2827eabda69b79834ea38537259bd885808b479106929ff4b26afa672b185f2"
         },
-        "article_html_sha256": "0dda0ed0fce20d86f9739f540edf32968afb22755891eb7a07d2ebfc92f18a63"
+        "article_html_sha256": "b2827eabda69b79834ea38537259bd885808b479106929ff4b26afa672b185f2"
       },
-      "html_sha256": "0dda0ed0fce20d86f9739f540edf32968afb22755891eb7a07d2ebfc92f18a63",
+      "html_sha256": "b2827eabda69b79834ea38537259bd885808b479106929ff4b26afa672b185f2",
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
         "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
@@ -1561,7 +1593,7 @@
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
         "original_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-        "checked_on": "2026-12-16",
+        "checked_on": "2026-12-19",
         "heading_review": [
           "3D-Drucker-Teile nach ihrer Funktion unterscheiden",
           "Druckfläche und Druckkopf richtig zuordnen",
@@ -1583,7 +1615,7 @@
                 "headers": [
                   "Bauteilgruppe",
                   "Aufgabe",
-                  "Vor dem Kauf prüfen"
+                  "Kaufkriterium"
                 ],
                 "rows": [
                   [
@@ -1612,11 +1644,11 @@
               "reason": "Die vier Zeilen unterscheiden konkrete Auswahlmöglichkeiten anhand der für den Leser entscheidenden Merkmale Aufgabe, Vor dem Kauf prüfen."
             }
           ],
-          "article_html_sha256": "b410c5e9a4ebcf4a3747740283dd78a8ced1f50931ec5da53c3ef4359d4b1762"
+          "article_html_sha256": "20bc51b5db9a7abec5826f0b3537e9cb7b117bb0f11d1fdecf06db7a9d4d9049"
         },
-        "article_html_sha256": "b410c5e9a4ebcf4a3747740283dd78a8ced1f50931ec5da53c3ef4359d4b1762"
+        "article_html_sha256": "20bc51b5db9a7abec5826f0b3537e9cb7b117bb0f11d1fdecf06db7a9d4d9049"
       },
-      "html_sha256": "b410c5e9a4ebcf4a3747740283dd78a8ced1f50931ec5da53c3ef4359d4b1762",
+      "html_sha256": "20bc51b5db9a7abec5826f0b3537e9cb7b117bb0f11d1fdecf06db7a9d4d9049",
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
         "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
@@ -1806,12 +1838,12 @@
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
         "original_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-        "checked_on": "2026-12-16",
+        "checked_on": "2026-12-19",
         "heading_review": [
           "Snapmaker U1 anhand eigener Modelle beurteilen",
-          "Platzbedarf und Bedienung des U1",
+          "Gewicht und geeigneten Arbeitsplatz planen",
           "Für welche Druckprojekte sich die Ausstattung lohnt",
-          "Den späteren Arbeitsablauf vorbereiten",
+          "Einrichtung und Modelle vorbereiten",
           "U1-Ausstattung für den Hobbyeinsatz prüfen",
           "Fazit",
           "Weiterführende Informationen"
@@ -1857,11 +1889,11 @@
               "reason": "Die vier Zeilen unterscheiden konkrete Auswahlmöglichkeiten anhand der für den Leser entscheidenden Merkmale Herstellerangabe, Eigene Auswahlfrage."
             }
           ],
-          "article_html_sha256": "8c13e1a34c3a1c231b917dd5e8b426f0868b5aa1989bb7ff278d965203181a33"
+          "article_html_sha256": "f6e91f5ac41159ca7d3e6d5fd43b595417fb2ba213dfb6822bec30416e2fc533"
         },
-        "article_html_sha256": "8c13e1a34c3a1c231b917dd5e8b426f0868b5aa1989bb7ff278d965203181a33"
+        "article_html_sha256": "f6e91f5ac41159ca7d3e6d5fd43b595417fb2ba213dfb6822bec30416e2fc533"
       },
-      "html_sha256": "8c13e1a34c3a1c231b917dd5e8b426f0868b5aa1989bb7ff278d965203181a33",
+      "html_sha256": "f6e91f5ac41159ca7d3e6d5fd43b595417fb2ba213dfb6822bec30416e2fc533",
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
         "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
@@ -2266,11 +2298,11 @@
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
         "original_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-        "checked_on": "2026-12-16",
+        "checked_on": "2026-12-19",
         "heading_review": [
           "3D-Druck-Figuren nach Motiv und Größe auswählen",
           "Detailgrad und Material sinnvoll wählen",
-          "Stützen und getrennte Bauteile berücksichtigen",
+          "Ausrichtung und Montage der Teile",
           "Eine Figur zuerst in kleinen Teilen erproben",
           "Figurenarten nach späterer Nutzung auswählen",
           "Fazit",
@@ -2288,7 +2320,7 @@
                 "headers": [
                   "Figurenart",
                   "Ziel",
-                  "Vor dem Druck prüfen"
+                  "Druckkontrolle"
                 ],
                 "rows": [
                   [
@@ -2317,11 +2349,11 @@
               "reason": "Die vier Zeilen unterscheiden konkrete Auswahlmöglichkeiten anhand der für den Leser entscheidenden Merkmale Ziel, Vor dem Druck prüfen."
             }
           ],
-          "article_html_sha256": "197e68f4f3a273a9b3170e2acde13a1fcdecc18f1873d0a735aac7059d644108"
+          "article_html_sha256": "ae6d2e4fdb73bb2fc9445358cd6ace31bcc5d50b7127ff849fb75360832d07ab"
         },
-        "article_html_sha256": "197e68f4f3a273a9b3170e2acde13a1fcdecc18f1873d0a735aac7059d644108"
+        "article_html_sha256": "ae6d2e4fdb73bb2fc9445358cd6ace31bcc5d50b7127ff849fb75360832d07ab"
       },
-      "html_sha256": "197e68f4f3a273a9b3170e2acde13a1fcdecc18f1873d0a735aac7059d644108",
+      "html_sha256": "ae6d2e4fdb73bb2fc9445358cd6ace31bcc5d50b7127ff849fb75360832d07ab",
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
         "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
@@ -2512,12 +2544,12 @@
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
         "original_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-        "checked_on": "2026-12-16",
+        "checked_on": "2026-12-19",
         "heading_review": [
           "3D-Druck-Fehler anhand sichtbarer Fäden erkennen",
-          "Haftungsprobleme zu Beginn des Drucks beobachten",
-          "Problematische Modellbereiche und Überhänge",
-          "Fehler gezielt eingrenzen und sicher reagieren",
+          "Haftung und Vorbereitung der Druckfläche",
+          "Modellvorschau und ausladende Bereiche",
+          "Aufzeichnungen nutzen und sicher reagieren",
           "Fehlerbilder und erste Kontrollen",
           "Fazit",
           "Weiterführende Informationen"
@@ -2563,11 +2595,11 @@
               "reason": "Die vier Zeilen unterscheiden konkrete Anwendungs- oder Kontrollfälle anhand der für den Leser entscheidenden Merkmale Erste Kontrolle, Nächste Handlung."
             }
           ],
-          "article_html_sha256": "5758e2525bb87e8a6fd09b70055b115849d3e1641a7309a2a60d08122ac7cd8a"
+          "article_html_sha256": "1d384e83174d71f37e0758e3cc1c5bd07ad2329b9351843f2505ec5318258437"
         },
-        "article_html_sha256": "5758e2525bb87e8a6fd09b70055b115849d3e1641a7309a2a60d08122ac7cd8a"
+        "article_html_sha256": "1d384e83174d71f37e0758e3cc1c5bd07ad2329b9351843f2505ec5318258437"
       },
-      "html_sha256": "5758e2525bb87e8a6fd09b70055b115849d3e1641a7309a2a60d08122ac7cd8a",
+      "html_sha256": "1d384e83174d71f37e0758e3cc1c5bd07ad2329b9351843f2505ec5318258437",
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
         "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
@@ -2743,13 +2775,13 @@
         "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
         "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
         "original_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
-        "checked_on": "2026-12-16",
+        "checked_on": "2026-12-19",
         "heading_review": [
           "Prusa-3D-Drucker passend zum Projekt wählen",
           "Druck mit Filament und spezielle Harzprojekte",
           "Montage, Ersatzteile und Softwareunterstützung",
           "Auswahl anhand des späteren Arbeitsplatzes",
-          "Ausstattung der Drucker von Prusa",
+          "Ausstattung für verschiedene Vorhaben",
           "Fazit",
           "Weiterführende Informationen"
         ],
@@ -2765,7 +2797,7 @@
                 "headers": [
                   "Vorhaben",
                   "Wichtige Ausstattung",
-                  "Vor dem Kauf prüfen"
+                  "Kaufkriterium"
                 ],
                 "rows": [
                   [
@@ -2794,11 +2826,11 @@
               "reason": "Die vier Zeilen unterscheiden konkrete Auswahlmöglichkeiten anhand der für den Leser entscheidenden Merkmale Wichtige Ausstattung, Vor dem Kauf prüfen."
             }
           ],
-          "article_html_sha256": "bf9ba6ccc61b74196a9f4cddbc1b9233ae6279ed6b509fb22fc3ca82d54b52d9"
+          "article_html_sha256": "fc0713dd2d7b495ea3c69d113bc19d2d70ca40e3b3bd7fc511c901384ab84a9b"
         },
-        "article_html_sha256": "bf9ba6ccc61b74196a9f4cddbc1b9233ae6279ed6b509fb22fc3ca82d54b52d9"
+        "article_html_sha256": "fc0713dd2d7b495ea3c69d113bc19d2d70ca40e3b3bd7fc511c901384ab84a9b"
       },
-      "html_sha256": "bf9ba6ccc61b74196a9f4cddbc1b9233ae6279ed6b509fb22fc3ca82d54b52d9",
+      "html_sha256": "fc0713dd2d7b495ea3c69d113bc19d2d70ca40e3b3bd7fc511c901384ab84a9b",
       "original_wp_link_registry": {
         "site_host": "www.hobby-depot.de",
         "source_batch_sha256": "e3d3aed0b460f86c76f4fa3cf937cb8f1f1fcb702ae38cfe332433b7ce77491e",
