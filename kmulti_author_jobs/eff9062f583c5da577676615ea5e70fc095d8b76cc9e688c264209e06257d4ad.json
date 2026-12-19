@@ -1,128 +1,365 @@
 {
-  "contract": "KMULTI_HOBBY_ORIGINAL_CHAT_AUTHOR_JOB_V1",
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad",
-  "status": "WAITING_ORIGINAL_RESEARCH_AND_CHAT_AUTHOR",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "original_wordpress_identity": "CURRENT_VERIFIED_BATCH",
-  "item_count": 8,
-  "items": [
-    {
-      "article_id": "article:0592236e3df22a87ae32ac65",
-      "original_five_fields": {
-        "title": "Was ist 3D Druck?",
-        "target_keyword": "3d-druck",
-        "category": "3d-druck-einstieg",
-        "article_type": "FAQ",
-        "plan_slot": "c20fa8bce13ae80276b4db8244ad5db7a55f78ae4bad2cf44eb650bae88252d8"
-      },
-      "search_intent_from_original_wordpress": "Den 3D-Druck als Fertigungsmethode in einem allgemeinen Überblick einordnen, einschließlich typischer Einsatzmöglichkeiten, relevanter Druckverfahren und benötigter Grundausstattung.",
-      "existing_research_order": "kmulti_research_orders/eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:12f31d4b56be1e1de235e1fe",
-      "original_five_fields": {
-        "title": "Welche Werkzeuge beim 3D Druck und bei der Nachbearbeitung helfen",
-        "target_keyword": "3d druck werkzeug",
-        "category": "3d-druck-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "0a3319ad40e9d4fc04a07defed8cebb921b3432f08b1a50680286e093749f9b1"
-      },
-      "search_intent_from_original_wordpress": "Konkrete Handwerkzeuge für den 3D-Druck nach Arbeitsaufgabe auswählen, insbesondere für Ablösen, Entgraten, Entfernen von Stützstrukturen und das Bearbeiten von Oberflächen.",
-      "existing_research_order": "kmulti_research_orders/eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
+  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
+  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
+  "actual_qa_owner_failure_groups": [
     {
       "article_id": "article:4ff514c04cc235e719f6a017",
-      "original_five_fields": {
-        "title": "Passende 3D Druckmodelle nach Modellart und Dateiformat auswählen",
-        "target_keyword": "3d-druck modelle",
-        "category": "3d-druck-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "8f7d5038d8ab2d980756a25c9c856a479edeb911ff74cbfe92ef17f6349ec722"
-      },
-      "search_intent_from_original_wordpress": "3D-Druckmodelle anhand von Modellart, vorgesehenem Verwendungszweck, Dateiformat und Anforderungen an die Druckvorbereitung auswählen, unabhängig davon, ob es kostenlose oder kostenpflichtige Modelle sind.",
-      "existing_research_order": "kmulti_research_orders/eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1451,
+          "length": 2,
+          "replacements": [
+            "MV",
+            "MAI",
+            "SV",
+            "TV",
+            "BMW",
+            "MHz",
+            "MTV",
+            "MW",
+            "SMS",
+            "AMD",
+            "CV",
+            "DFB",
+            "MB",
+            "MDR",
+            "MVP",
+            "MfS",
+            "MK",
+            "MR",
+            "RFC",
+            "XML"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1780,
+          "length": 2,
+          "replacements": [
+            "MV",
+            "MAI",
+            "SV",
+            "TV",
+            "BMW",
+            "MHz",
+            "MTV",
+            "MW",
+            "SMS",
+            "AMD",
+            "CV",
+            "DFB",
+            "MB",
+            "MDR",
+            "MVP",
+            "MfS",
+            "MK",
+            "MR",
+            "RFC",
+            "XML"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2430,
+          "length": 3,
+          "replacements": [
+            "OBI",
+            "OBM",
+            "OBS",
+            "ORT",
+            "DB",
+            "DJ",
+            "BBC",
+            "IBM",
+            "NBA",
+            "ORF",
+            "OS",
+            "OST",
+            "SBB",
+            "ABC",
+            "BP",
+            "BR",
+            "FBI",
+            "GB",
+            "KB",
+            "MB"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 2773,
+          "length": 3,
+          "replacements": [
+            "OBI",
+            "OBM",
+            "OBS",
+            "ORT",
+            "DB",
+            "DJ",
+            "BBC",
+            "IBM",
+            "NBA",
+            "ORF",
+            "OS",
+            "OST",
+            "SBB",
+            "ABC",
+            "BP",
+            "BR",
+            "FBI",
+            "GB",
+            "KB",
+            "MB"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 4531,
+          "length": 2,
+          "replacements": [
+            "MV",
+            "MAI",
+            "SV",
+            "TV",
+            "BMW",
+            "MHz",
+            "MTV",
+            "MW",
+            "SMS",
+            "AMD",
+            "CV",
+            "DFB",
+            "MB",
+            "MDR",
+            "MVP",
+            "MfS",
+            "MK",
+            "MR",
+            "RFC",
+            "XML"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5172,
+          "length": 2,
+          "replacements": [
+            "MV",
+            "MAI",
+            "SV",
+            "TV",
+            "BMW",
+            "MHz",
+            "MTV",
+            "MW",
+            "SMS",
+            "AMD",
+            "CV",
+            "DFB",
+            "MB",
+            "MDR",
+            "MVP",
+            "MfS",
+            "MK",
+            "MR",
+            "RFC",
+            "XML"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5272,
+          "length": 3,
+          "replacements": [
+            "OBI",
+            "OBM",
+            "OBS",
+            "ORT",
+            "DB",
+            "DJ",
+            "BBC",
+            "IBM",
+            "NBA",
+            "ORF",
+            "OS",
+            "OST",
+            "SBB",
+            "ABC",
+            "BP",
+            "BR",
+            "FBI",
+            "GB",
+            "KB",
+            "MB"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5683,
+          "length": 2,
+          "replacements": [
+            "MV",
+            "MAI",
+            "SV",
+            "TV",
+            "BMW",
+            "MHz",
+            "MTV",
+            "MW",
+            "SMS",
+            "AMD",
+            "CV",
+            "DFB",
+            "MB",
+            "MDR",
+            "MVP",
+            "MfS",
+            "MK",
+            "MR",
+            "RFC",
+            "XML"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:aca412912e7eacf0bcb6ce42",
-      "original_five_fields": {
-        "title": "US Dollar Banknoten bestimmen und einordnen",
-        "target_keyword": "us-dollar banknoten",
-        "category": "banknoten-bestimmen-einordnen",
-        "article_type": "Beratung",
-        "plan_slot": "4b822563de32fbf22282916e6bd42d7a14670fcb34f34675392fb0d3bfa69a56"
-      },
-      "search_intent_from_original_wordpress": "US-Dollar-Banknoten anhand von Nennwert, Serien und typischen Merkmalen für eine Sammlung bestimmen und einordnen.",
-      "existing_research_order": "kmulti_research_orders/eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1647,
+          "length": 8,
+          "replacements": [
+            "Kurrent",
+            "Kurrente",
+            "Zurren",
+            "Zurrend",
+            "Zurrende",
+            "Zutränke"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1656,
+          "length": 9,
+          "replacements": [
+            "Edukation",
+            "Emulation",
+            "Eruktation",
+            "Edukativ",
+            "Evokation",
+            "Edukative",
+            "Edukativen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 1666,
+          "length": 7,
+          "replacements": [
+            "Pro gram",
+            "Programm",
+            "Programme",
+            "Programms",
+            "Pogrom",
+            "Vorkram",
+            "Prokura",
+            "Prokurat",
+            "Prora"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:2b5e01bdd3bdb905cd5f646c",
-      "original_five_fields": {
-        "title": "Was sind Banknoten?",
-        "target_keyword": "Was sind banknoten?",
-        "category": "banknoten-einstieg-sammelgebiet",
-        "article_type": "FAQ",
-        "plan_slot": "e82fec3c1a46c20671652b6e16edf4170b23d973fa8d9fa8494b623eeab11daf"
-      },
-      "search_intent_from_original_wordpress": "Verstehen, was Banknoten sind, welche Funktion sie haben und wie sie sich von anderen Geldformen unterscheiden.",
-      "existing_research_order": "kmulti_research_orders/eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "DASSELBE_DAS_GLEICHE",
+          "message": "Spricht man von einer ganz bestimmten und einzigen Sache (hier: Moment), sollte 'im selben' statt 'im gleichen' verwendet werden.",
+          "offset": 1684,
+          "length": 8,
+          "replacements": [
+            "selben"
+          ]
+        },
+        {
+          "rule_id": "VIELZAHL_PLUS_SINGULAR",
+          "message": "Möglicher Tippfehler: Müsste dieses Wort im Plural stehen?",
+          "offset": 2433,
+          "length": 4,
+          "replacements": [
+            "Noten"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:cbea101fba0582025b268a43",
-      "original_five_fields": {
-        "title": "Welche 5 Euro Scheine sind besonders wertvoll?",
-        "target_keyword": "Welche 5-Euro-Scheine sind besonders wertvoll?",
-        "category": "banknoten-zustand-echtheit",
-        "article_type": "FAQ",
-        "plan_slot": "9dcc2006be0dbf11e6238ab24dc38248b69462ca1a3c0a5a5bbcc45ed877c685"
-      },
-      "search_intent_from_original_wordpress": "Verstehen, welche Merkmale bei 5-Euro-Scheinen für einen möglichen Sammlerwert bedeutsam sind, ohne pauschale Wertversprechen.",
-      "existing_research_order": "kmulti_research_orders/eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
-    },
-    {
-      "article_id": "article:653fbe80d358c81b56d236cb",
-      "original_five_fields": {
-        "title": "Banknoten für die eigene Sammlung auswählen",
-        "target_keyword": "banknoten für sammler",
-        "category": "banknoten-vergleich-kaufberatung",
-        "article_type": "Beratung",
-        "plan_slot": "6c8848ff43eebeab27b0669e1ed998f0d00d3a72ec841ffb736512510db81ac8"
-      },
-      "search_intent_from_original_wordpress": "Banknoten für eine eigene Sammlung anhand des Sammelgebiets, Zustands und Budgets auswählen.",
-      "existing_research_order": "kmulti_research_orders/eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "COMPOUND_INFINITIV_RULE",
+          "message": "Wenn der erweiterte Infinitiv von dem Verb 'offenlassen' abgeleitet ist, sollte er zusammengeschrieben werden.",
+          "offset": 4002,
+          "length": 15,
+          "replacements": [
+            "offenzulassen"
+          ]
+        },
+        {
+          "rule_id": "GERMAN_SPELLER_RULE",
+          "message": "Möglicher Tippfehler gefunden.",
+          "offset": 5053,
+          "length": 16,
+          "replacements": [
+            "Zustands bezogene",
+            "Umstandsbezogene"
+          ]
+        }
+      ]
     },
     {
       "article_id": "article:dc347ebc95b29fb34f5d3fc1",
-      "original_five_fields": {
-        "title": "Was sagt das Gesetz zum Nachmachen oder Verfälschen von Banknoten?",
-        "target_keyword": "wer banknoten nachmacht oder verfälscht gesetz",
-        "category": "banknoten-faq",
-        "article_type": "FAQ",
-        "plan_slot": "6c38311c058ce61137359562f6a2d06b0d4e743a39c388a723df27b76c652e99"
-      },
-      "search_intent_from_original_wordpress": "Die gesetzlichen Grenzen des Nachmachens oder Verfälschens von Banknoten für den Umgang mit Sammlerstücken verstehen, ohne Herstellungsanleitung.",
-      "existing_research_order": "kmulti_research_orders/eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad.json",
-      "research_owner_approved": false,
-      "manuscript_ready": false
+      "findings": [
+        {
+          "rule_id": "DE_SUBJECT_VERB_AGREEMENT",
+          "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
+          "offset": 2089,
+          "length": 3,
+          "replacements": [
+            "sind"
+          ]
+        },
+        {
+          "rule_id": "DE_SUBJECT_VERB_AGREEMENT",
+          "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
+          "offset": 3522,
+          "length": 3,
+          "replacements": [
+            "sind"
+          ]
+        }
+      ]
     }
   ],
-  "source_owner_must_verify_original_facts": true,
-  "writer_must_return_to_existing_inbox": "kmulti_author_drafts/eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad.json",
+  "next_submission_same_existing_file": "kmulti_author_drafts/eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad.json",
+  "return_to_existing_kmulti_intake_on_file_update": true,
+  "rewrite_original_five_fields_allowed": false,
   "quality_approved": false,
-  "writer_allowed_before_source_review": false,
   "publish_allowed": false
 }
