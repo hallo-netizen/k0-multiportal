@@ -1,0 +1,1540 @@
+{
+  "contract": "KMULTI_HOBBY_ORIGINAL_SOURCE_OWNER_FULL_ARTICLE_REVIEW_V1",
+  "status": "FULL_ARTICLE_SEMANTIC_REVIEW_APPROVED_WITHIN_EXISTING_FROZEN_SOURCE_EVIDENCE",
+  "original_portal_id": "hobby_depot",
+  "source_batch_sha256": "eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad",
+  "original_author_manuscript_blob_sha": "3cad4fd2e46f21eae7f2a0f7a5ddb8f7f9e43655",
+  "original_source_audit_blob_sha": "0499a663592ff19efc09b66efe7887367cb24192",
+  "reviewer": "ChatGPT in the existing original source owner role",
+  "independent_human_review_claimed": false,
+  "review_method": "Exakte Manuskripte mit den im Original-GitHub-Lauf zurückgegebenen Auszügen und den tatsächlichen Originalquellen inhaltlich abgeglichen. Die rechtlichen Angaben sind auf den deutschen Gesetzeswortlaut und die EZB-Regelungen beschränkt, hypothetische Beispiele als solche formuliert, keine Preisprognosen. Der Bewertungsdienst PMG wird als solcher kenntlich gemacht; keine unabhängige Marktpreisbehauptung.",
+  "original_official_or_club_source_capture_count": 19,
+  "reviewed_article_count": 8,
+  "reviewed_paragraph_count": 144,
+  "reviewed_source_quote_count": 54,
+  "original_source_http_requests_this_review": 0,
+  "unresolved_semantic_findings_within_existing_evidence": 0,
+  "actual_full_fact_pack_approved": true,
+  "scope_and_freshness_caveat": "Original verified source excerpts and corresponding publisher text; native QA, live WordPress link readback, LanguageTool and post-import checks not approved here.",
+  "publish_allowed": false,
+  "wordpress_import_created": false,
+  "items": [
+    {
+      "article_id": "article:0592236e3df22a87ae32ac65",
+      "original_plan_slot": "c20fa8bce13ae80276b4db8244ad5db7a55f78ae4bad2cf44eb650bae88252d8",
+      "article_title": "Was ist 3D Druck?",
+      "source_urls": [
+        "https://www.nist.gov/additive-manufacturing/additive-manufacturing-faqs",
+        "https://help.prusa3d.com/article/pla_2062"
+      ],
+      "original_paragraphs_semantically_reviewed": 18,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 11,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-0592236e3df22a87ae32ac65-p1-1",
+          "article_id": "article:0592236e3df22a87ae32ac65",
+          "paragraph_number": 1,
+          "original_url": "https://www.nist.gov/additive-manufacturing/additive-manufacturing-faqs",
+          "original_capture_sha256": "c07d19f8196e367ad95ced7dac04b5ba2b26e595b3eba01d06236a1ae6fc4305",
+          "source_title_from_original_publisher": "NIST",
+          "original_source_excerpt": "Additive manufacturing fabricates parts by building them up layer-by-layer",
+          "source_quotation_anchor": "3D-Druck ist ein Verfahren, bei dem ein räumlicher Gegenstand aus digital beschriebenen Schichten entsteht.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 0,
+          "original_fact_index": 0,
+          "source_checked_statement": "Additive Fertigung baut Teile Schicht für Schicht auf."
+        },
+        {
+          "fact_id": "hobby-0592236e3df22a87ae32ac65-p2-2",
+          "article_id": "article:0592236e3df22a87ae32ac65",
+          "paragraph_number": 2,
+          "original_url": "https://www.nist.gov/additive-manufacturing/additive-manufacturing-faqs",
+          "original_capture_sha256": "c07d19f8196e367ad95ced7dac04b5ba2b26e595b3eba01d06236a1ae6fc4305",
+          "source_title_from_original_publisher": "NIST",
+          "original_source_excerpt": "placed precisely as directed by a digital design file",
+          "source_quotation_anchor": "Nach der Erklärung des amerikanischen Forschungsinstituts NIST wird die Ablage des Materials durch digitale Konstruktionsdaten gesteuert.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 0,
+          "original_fact_index": 1,
+          "source_checked_statement": "Digitale Konstruktionsdaten steuern die Ablage von Material."
+        },
+        {
+          "fact_id": "hobby-0592236e3df22a87ae32ac65-p5-3",
+          "article_id": "article:0592236e3df22a87ae32ac65",
+          "paragraph_number": 5,
+          "original_url": "https://www.nist.gov/additive-manufacturing/additive-manufacturing-faqs",
+          "original_capture_sha256": "c07d19f8196e367ad95ced7dac04b5ba2b26e595b3eba01d06236a1ae6fc4305",
+          "source_title_from_original_publisher": "NIST",
+          "original_source_excerpt": "Metallic, plastic or ceramic materials",
+          "source_quotation_anchor": "Das NIST nennt Kunststoffe, Metalle und Keramik als Beispiele für Werkstoffe der additiven Fertigung.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 0,
+          "original_fact_index": 2,
+          "source_checked_statement": "NIST nennt Kunststoffe, Metalle und Keramik als Werkstoffe."
+        },
+        {
+          "fact_id": "hobby-0592236e3df22a87ae32ac65-p7-4",
+          "article_id": "article:0592236e3df22a87ae32ac65",
+          "paragraph_number": 7,
+          "original_url": "https://help.prusa3d.com/article/pla_2062",
+          "original_capture_sha256": "884469c99a4b085ee517bf4a224ebbf14cbb265c09592d7a264e4ea5219e5730",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Easy to print, suitable for beginners",
+          "source_quotation_anchor": "Prusa beschreibt PLA als einsteigerfreundliches Druckmaterial.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 0,
+          "original_fact_index": 3,
+          "source_checked_statement": "Prusa beschreibt PLA als einsteigerfreundlich."
+        },
+        {
+          "fact_id": "hobby-0592236e3df22a87ae32ac65-p8-5",
+          "article_id": "article:0592236e3df22a87ae32ac65",
+          "paragraph_number": 8,
+          "original_url": "https://www.nist.gov/additive-manufacturing/additive-manufacturing-faqs",
+          "original_capture_sha256": "c07d19f8196e367ad95ced7dac04b5ba2b26e595b3eba01d06236a1ae6fc4305",
+          "source_title_from_original_publisher": "NIST",
+          "original_source_excerpt": "placed precisely as directed by a digital design file",
+          "source_quotation_anchor": "Die vom NIST beschriebene Fertigung anhand digitaler Daten",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 0,
+          "original_fact_index": 1,
+          "source_checked_statement": "Digitale Konstruktionsdaten steuern die Ablage von Material."
+        },
+        {
+          "fact_id": "hobby-0592236e3df22a87ae32ac65-p15-6",
+          "article_id": "article:0592236e3df22a87ae32ac65",
+          "paragraph_number": 15,
+          "original_url": "https://www.nist.gov/additive-manufacturing/additive-manufacturing-faqs",
+          "original_capture_sha256": "c07d19f8196e367ad95ced7dac04b5ba2b26e595b3eba01d06236a1ae6fc4305",
+          "source_title_from_original_publisher": "NIST",
+          "original_source_excerpt": "Metallic, plastic or ceramic materials",
+          "source_quotation_anchor": "Die vom NIST beschriebenen unterschiedlichen Werkstoffe",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 0,
+          "original_fact_index": 2,
+          "source_checked_statement": "NIST nennt Kunststoffe, Metalle und Keramik als Werkstoffe."
+        },
+        {
+          "fact_id": "hobby-0592236e3df22a87ae32ac65-p17-7",
+          "article_id": "article:0592236e3df22a87ae32ac65",
+          "paragraph_number": 17,
+          "original_url": "https://www.nist.gov/additive-manufacturing/additive-manufacturing-faqs",
+          "original_capture_sha256": "c07d19f8196e367ad95ced7dac04b5ba2b26e595b3eba01d06236a1ae6fc4305",
+          "source_title_from_original_publisher": "NIST",
+          "original_source_excerpt": "Additive manufacturing fabricates parts by building them up layer-by-layer",
+          "source_quotation_anchor": "3D-Druck ermöglicht es, Gegenstände anhand digitaler Entwürfe schichtweise herzustellen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 0,
+          "original_fact_index": 0,
+          "source_checked_statement": "Additive Fertigung baut Teile Schicht für Schicht auf."
+        }
+      ],
+      "fact_trace_binding_count": 7,
+      "claim_scope_assessment": "Konkrete Aussagen mit Originalauszügen verknüpft; die sonstigen Beispiele und Auswahlhinweise sind als bedingte Empfehlungen formuliert. Keine erfundenen Preisangaben und keine unabhängige menschliche Prüfung. Die aktuellen Quellen wurden im Original-GitHub-Quellenlauf geprüft, nicht erneut abgerufen.",
+      "html_sha256": "8db78cb511f499c1953f7a74628770737e5628b6df85d73732db664dc1cf26e4",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "original_batch_sha256": "eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad",
+        "checked_on": "2026-12-19",
+        "heading_review": [
+          "Eine Form entsteht aus digitalen Daten",
+          "Verschiedene Verfahren und Werkstoffe",
+          "Wofür sich eigene Druckprojekte eignen",
+          "Die Grundausstattung für den Einstieg",
+          "Welche Aufgaben unterschiedliche Verfahren erfüllen",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Originaler Suchauftrag, konkrete eigenständige Abschnitte, bedingte Handlungshinweise und wirkliche Tabellenmatrix in der exakt vorliegenden Fassung. Native QA, LanguageTool und tatsächlicher WordPress-Kategorierücklauf erfolgen im Originalworkflow.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:0592236e3df22a87ae32ac65",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Anwendung",
+                  "Wichtiges Ziel",
+                  "Geeigneter erster Versuch"
+                ],
+                "rows": [
+                  [
+                    "Dekoration",
+                    "Oberflächenwirkung",
+                    "Kleines Relief"
+                  ],
+                  [
+                    "Modellbau",
+                    "Maßstäbliche Details",
+                    "Einzelne Fassade"
+                  ],
+                  [
+                    "Aufbewahrung",
+                    "Passende Abmessungen",
+                    "Einzelfach"
+                  ],
+                  [
+                    "Spezialwerkstück",
+                    "Definierte Materialeigenschaft",
+                    "Muster beim Anbieter"
+                  ]
+                ]
+              },
+              "reader_task": "Den 3D-Druck als Fertigungsmethode in einem allgemeinen Überblick einordnen, einschließlich typischer Einsatzmöglichkeiten, relevanter Druckverfahren und benötigter Grundausstattung.",
+              "reason": "Die Matrix unterscheidet Hobbyanwendungen nach dem eigentlichen Ziel und der kleinsten aussagekräftigen Probe statt nur nach dem Namen des Druckobjekts."
+            }
+          ],
+          "article_html_sha256": "8db78cb511f499c1953f7a74628770737e5628b6df85d73732db664dc1cf26e4"
+        },
+        "article_html_sha256": "8db78cb511f499c1953f7a74628770737e5628b6df85d73732db664dc1cf26e4"
+      }
+    },
+    {
+      "article_id": "article:12f31d4b56be1e1de235e1fe",
+      "original_plan_slot": "0a3319ad40e9d4fc04a07defed8cebb921b3432f08b1a50680286e093749f9b1",
+      "article_title": "Welche Werkzeuge beim 3D Druck und bei der Nachbearbeitung helfen",
+      "source_urls": [
+        "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932",
+        "https://help.prusa3d.com/article/flexible-steel-sheets-guidepost_2195?product=mk3s",
+        "https://help.prusa3d.com/article/support-material_1698?product=cw1"
+      ],
+      "original_paragraphs_semantically_reviewed": 18,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 11,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-12f31d4b56be1e1de235e1fe-p1-1",
+          "article_id": "article:12f31d4b56be1e1de235e1fe",
+          "paragraph_number": 1,
+          "original_url": "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932",
+          "original_capture_sha256": "25a473d315e6ca9c24911b9521dd68ae8d3999c4d9c49772d0653d17b6cf37a7",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "side-cutter/flush-cutter pliers",
+          "source_quotation_anchor": "Prusa nennt beispielsweise den Seitenschneider als mögliches Zusatzwerkzeug.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 1,
+          "original_fact_index": 1,
+          "source_checked_statement": "Prusa nennt einen Seitenschneider als nützliches Zusatzwerkzeug."
+        },
+        {
+          "fact_id": "hobby-12f31d4b56be1e1de235e1fe-p2-2",
+          "article_id": "article:12f31d4b56be1e1de235e1fe",
+          "paragraph_number": 2,
+          "original_url": "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932",
+          "original_capture_sha256": "25a473d315e6ca9c24911b9521dd68ae8d3999c4d9c49772d0653d17b6cf37a7",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "pliers, screwdriver, hex keys, wrenches",
+          "source_quotation_anchor": "Prusa nennt Zangen, Schraubendreher, Innensechskantschlüssel und weitere Schlüssel unter den mit seinen Druckern gelieferten Werkzeugen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 1,
+          "original_fact_index": 0,
+          "source_checked_statement": "Prusa nennt Zangen, Schraubendreher und Innensechskantschlüssel als mitgelieferte Werkzeuge."
+        },
+        {
+          "fact_id": "hobby-12f31d4b56be1e1de235e1fe-p5-3",
+          "article_id": "article:12f31d4b56be1e1de235e1fe",
+          "paragraph_number": 5,
+          "original_url": "https://help.prusa3d.com/article/flexible-steel-sheets-guidepost_2195?product=mk3s",
+          "original_capture_sha256": "c5479708bf57dc8e88236ee82b64bd60c5f7631b39d278d2480dafaa5124648c",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "always wait until the steel sheet cools down to room temperature",
+          "source_quotation_anchor": "Für flexible Stahlplatten empfiehlt Prusa, bis zur Abkühlung auf Raumtemperatur zu warten, bevor das gedruckte Objekt entfernt wird.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 1,
+          "original_fact_index": 2,
+          "source_checked_statement": "Prusa empfiehlt vor dem Ablösen von der flexiblen Stahlplatte Abkühlung auf Raumtemperatur."
+        },
+        {
+          "fact_id": "hobby-12f31d4b56be1e1de235e1fe-p8-4",
+          "article_id": "article:12f31d4b56be1e1de235e1fe",
+          "paragraph_number": 8,
+          "original_url": "https://help.prusa3d.com/article/support-material_1698?product=cw1",
+          "original_capture_sha256": "680791cdfbd5604d701985a8c30e8a621c1e0ed63090c1f55a344becfb81221e",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "You can use pliers to get a better grip in otherwise hard-to-reach places.",
+          "source_quotation_anchor": "Prusa weist darauf hin, dass Zangen an schwer erreichbaren Stellen einen besseren Griff ermöglichen können.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 1,
+          "original_fact_index": 3,
+          "source_checked_statement": "Bei schwer zugänglichen Stützen können Zangen helfen."
+        },
+        {
+          "fact_id": "hobby-12f31d4b56be1e1de235e1fe-p9-5",
+          "article_id": "article:12f31d4b56be1e1de235e1fe",
+          "paragraph_number": 9,
+          "original_url": "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932",
+          "original_capture_sha256": "25a473d315e6ca9c24911b9521dd68ae8d3999c4d9c49772d0653d17b6cf37a7",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "side-cutter/flush-cutter pliers",
+          "source_quotation_anchor": "Ein bündig schneidender Seitenschneider gehört zu den von Prusa genannten möglichen Zusatzwerkzeugen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 1,
+          "original_fact_index": 1,
+          "source_checked_statement": "Prusa nennt einen Seitenschneider als nützliches Zusatzwerkzeug."
+        },
+        {
+          "fact_id": "hobby-12f31d4b56be1e1de235e1fe-p15-6",
+          "article_id": "article:12f31d4b56be1e1de235e1fe",
+          "paragraph_number": 15,
+          "original_url": "https://help.prusa3d.com/article/flexible-steel-sheets-guidepost_2195?product=mk3s",
+          "original_capture_sha256": "c5479708bf57dc8e88236ee82b64bd60c5f7631b39d278d2480dafaa5124648c",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "always wait until the steel sheet cools down to room temperature",
+          "source_quotation_anchor": "Prusa empfiehlt das Abkühlen der flexiblen Stahlplatte vor dem Ablösen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 1,
+          "original_fact_index": 2,
+          "source_checked_statement": "Prusa empfiehlt vor dem Ablösen von der flexiblen Stahlplatte Abkühlung auf Raumtemperatur."
+        },
+        {
+          "fact_id": "hobby-12f31d4b56be1e1de235e1fe-p17-7",
+          "article_id": "article:12f31d4b56be1e1de235e1fe",
+          "paragraph_number": 17,
+          "original_url": "https://help.prusa3d.com/article/support-material_1698?product=cw1",
+          "original_capture_sha256": "680791cdfbd5604d701985a8c30e8a621c1e0ed63090c1f55a344becfb81221e",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "You can use pliers to get a better grip in otherwise hard-to-reach places.",
+          "source_quotation_anchor": "Eine passende Zange kann laut Prusa bei schwer erreichbaren Stützen helfen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 1,
+          "original_fact_index": 3,
+          "source_checked_statement": "Bei schwer zugänglichen Stützen können Zangen helfen."
+        }
+      ],
+      "fact_trace_binding_count": 7,
+      "claim_scope_assessment": "Konkrete Aussagen mit Originalauszügen verknüpft; die sonstigen Beispiele und Auswahlhinweise sind als bedingte Empfehlungen formuliert. Keine erfundenen Preisangaben und keine unabhängige menschliche Prüfung. Die aktuellen Quellen wurden im Original-GitHub-Quellenlauf geprüft, nicht erneut abgerufen.",
+      "html_sha256": "73e25d5acb0f8224540f6d60633e63d11cbbf5cd449be8f4642bdb45567e9f71",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "original_batch_sha256": "eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad",
+        "checked_on": "2026-12-19",
+        "heading_review": [
+          "Vorhandene Ausstattung und Bedarf abgleichen",
+          "Gedruckte Gegenstände von der Platte lösen",
+          "Stützen und überstehendes Material bearbeiten",
+          "Kanten glätten und Maße kontrollieren",
+          "Werkzeugwahl nach Arbeitsaufgabe",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Originaler Suchauftrag, konkrete eigenständige Abschnitte, bedingte Handlungshinweise und wirkliche Tabellenmatrix in der exakt vorliegenden Fassung. Native QA, LanguageTool und tatsächlicher WordPress-Kategorierücklauf erfolgen im Originalworkflow.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:12f31d4b56be1e1de235e1fe",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Aufgabe",
+                  "Mögliches Werkzeug",
+                  "Entscheidendes Merkmal"
+                ],
+                "rows": [
+                  [
+                    "Modell ablösen",
+                    "Zugelassene Spachtel",
+                    "Eignung für Druckfläche"
+                  ],
+                  [
+                    "Stütze greifen",
+                    "Spitzzange",
+                    "Schmale Greifbacken"
+                  ],
+                  [
+                    "Überstand trennen",
+                    "Seitenschneider",
+                    "Geeignete Schneidenform"
+                  ],
+                  [
+                    "Maße ermitteln",
+                    "Messschieber",
+                    "Zugängliche Messstelle"
+                  ]
+                ]
+              },
+              "reader_task": "Konkrete Handwerkzeuge für den 3D-Druck nach Arbeitsaufgabe auswählen, insbesondere für Ablösen, Entgraten, Entfernen von Stützstrukturen und das Bearbeiten von Oberflächen.",
+              "reason": "Die konkreten Aufgaben werden geeigneten Werkzeugformen und deren relevanten Eigenschaften zugeordnet; der Leser kann aus dem Bedarf die passende Anschaffung ableiten."
+            }
+          ],
+          "article_html_sha256": "73e25d5acb0f8224540f6d60633e63d11cbbf5cd449be8f4642bdb45567e9f71"
+        },
+        "article_html_sha256": "73e25d5acb0f8224540f6d60633e63d11cbbf5cd449be8f4642bdb45567e9f71"
+      }
+    },
+    {
+      "article_id": "article:4ff514c04cc235e719f6a017",
+      "original_plan_slot": "8f7d5038d8ab2d980756a25c9c856a479edeb911ff74cbfe92ef17f6349ec722",
+      "article_title": "Passende 3D Druckmodelle nach Modellart und Dateiformat auswählen",
+      "source_urls": [
+        "https://help.prusa3d.com/article/saving-projects-as-3mf_1773",
+        "https://help.prusa3d.com/article/supported-file-formats_1772?product=prusaslicer"
+      ],
+      "original_paragraphs_semantically_reviewed": 18,
+      "paragraphs_with_archived_verified_source_excerpts": 8,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 10,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-4ff514c04cc235e719f6a017-p1-1",
+          "article_id": "article:4ff514c04cc235e719f6a017",
+          "paragraph_number": 1,
+          "original_url": "https://help.prusa3d.com/article/saving-projects-as-3mf_1773",
+          "original_capture_sha256": "bd2a8403c3e8bdc83130ded332d7d8e3d3f38b091c214d283c098617c3537eea",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Unlike an STL file, which only stores the geometry of an object (as a series of surface triangles)",
+          "source_quotation_anchor": "Während STL die Modellgeometrie als Dreiecke beschreibt, können andere Formate weitere Informationen enthalten.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 2,
+          "original_fact_index": 0,
+          "source_checked_statement": "STL speichert die Geometrie als Oberflächendreiecke, 3MF kann weitere Dateien umfassen."
+        },
+        {
+          "fact_id": "hobby-4ff514c04cc235e719f6a017-p2-2",
+          "article_id": "article:4ff514c04cc235e719f6a017",
+          "paragraph_number": 2,
+          "original_url": "https://help.prusa3d.com/article/saving-projects-as-3mf_1773",
+          "original_capture_sha256": "bd2a8403c3e8bdc83130ded332d7d8e3d3f38b091c214d283c098617c3537eea",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Unlike an STL file, which only stores the geometry of an object (as a series of surface triangles)",
+          "source_quotation_anchor": "Die reine geometrische Beschreibung einer STL-Datei",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 2,
+          "original_fact_index": 0,
+          "source_checked_statement": "STL speichert die Geometrie als Oberflächendreiecke, 3MF kann weitere Dateien umfassen."
+        },
+        {
+          "fact_id": "hobby-4ff514c04cc235e719f6a017-p5-3",
+          "article_id": "article:4ff514c04cc235e719f6a017",
+          "paragraph_number": 5,
+          "original_url": "https://help.prusa3d.com/article/saving-projects-as-3mf_1773",
+          "original_capture_sha256": "bd2a8403c3e8bdc83130ded332d7d8e3d3f38b091c214d283c098617c3537eea",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Unlike an STL file, which only stores the geometry of an object (as a series of surface triangles)",
+          "source_quotation_anchor": "Laut Prusa beschreibt eine STL-Datei die Geometrie eines Gegenstandes als Oberflächendreiecke.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 2,
+          "original_fact_index": 0,
+          "source_checked_statement": "STL speichert die Geometrie als Oberflächendreiecke, 3MF kann weitere Dateien umfassen."
+        },
+        {
+          "fact_id": "hobby-4ff514c04cc235e719f6a017-p6-4",
+          "article_id": "article:4ff514c04cc235e719f6a017",
+          "paragraph_number": 6,
+          "original_url": "https://help.prusa3d.com/article/supported-file-formats_1772?product=prusaslicer",
+          "original_capture_sha256": "137c9b5ddef94ad1f5144275d5bc7bc23ead3f1bb4e4a8f24bd9da81d11c2fc9",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "The preferred file format also used to save Project files.",
+          "source_quotation_anchor": "Prusa verwendet 3MF bevorzugt zum Speichern von Projektdateien im PrusaSlicer.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 2,
+          "original_fact_index": 1,
+          "source_checked_statement": "PrusaSlicer verwendet 3MF bevorzugt zum Speichern von Projekten."
+        },
+        {
+          "fact_id": "hobby-4ff514c04cc235e719f6a017-p8-5",
+          "article_id": "article:4ff514c04cc235e719f6a017",
+          "paragraph_number": 8,
+          "original_url": "https://help.prusa3d.com/article/supported-file-formats_1772?product=prusaslicer",
+          "original_capture_sha256": "137c9b5ddef94ad1f5144275d5bc7bc23ead3f1bb4e4a8f24bd9da81d11c2fc9",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "The STEP file is triangulated during import.",
+          "source_quotation_anchor": "Beim Import einer STEP-Datei zerlegt PrusaSlicer die Geometrie in Dreiecke.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 2,
+          "original_fact_index": 2,
+          "source_checked_statement": "STEP wird beim Import in Dreiecke zerlegt."
+        },
+        {
+          "fact_id": "hobby-4ff514c04cc235e719f6a017-p9-6",
+          "article_id": "article:4ff514c04cc235e719f6a017",
+          "paragraph_number": 9,
+          "original_url": "https://help.prusa3d.com/article/supported-file-formats_1772?product=prusaslicer",
+          "original_capture_sha256": "137c9b5ddef94ad1f5144275d5bc7bc23ead3f1bb4e4a8f24bd9da81d11c2fc9",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "Information such as material and texture is ignored during import.",
+          "source_quotation_anchor": "Die Herstellerdokumentation von PrusaSlicer weist darauf hin, dass Material- und Texturinformationen beim Import ignoriert werden.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 2,
+          "original_fact_index": 3,
+          "source_checked_statement": "OBJ-Material- und Texturinformationen werden beim Import ignoriert."
+        },
+        {
+          "fact_id": "hobby-4ff514c04cc235e719f6a017-p14-7",
+          "article_id": "article:4ff514c04cc235e719f6a017",
+          "paragraph_number": 14,
+          "original_url": "https://help.prusa3d.com/article/supported-file-formats_1772?product=prusaslicer",
+          "original_capture_sha256": "137c9b5ddef94ad1f5144275d5bc7bc23ead3f1bb4e4a8f24bd9da81d11c2fc9",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "The preferred file format also used to save Project files.",
+          "source_quotation_anchor": "Prusa empfiehlt 3MF zur Speicherung von Projekten.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 2,
+          "original_fact_index": 1,
+          "source_checked_statement": "PrusaSlicer verwendet 3MF bevorzugt zum Speichern von Projekten."
+        },
+        {
+          "fact_id": "hobby-4ff514c04cc235e719f6a017-p17-8",
+          "article_id": "article:4ff514c04cc235e719f6a017",
+          "paragraph_number": 17,
+          "original_url": "https://help.prusa3d.com/article/supported-file-formats_1772?product=prusaslicer",
+          "original_capture_sha256": "137c9b5ddef94ad1f5144275d5bc7bc23ead3f1bb4e4a8f24bd9da81d11c2fc9",
+          "source_title_from_original_publisher": "Prusa",
+          "original_source_excerpt": "The preferred file format also used to save Project files.",
+          "source_quotation_anchor": "Bei einer Projektdatei im Format 3MF, dem bevorzugten Projektformat von PrusaSlicer,",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 2,
+          "original_fact_index": 1,
+          "source_checked_statement": "PrusaSlicer verwendet 3MF bevorzugt zum Speichern von Projekten."
+        }
+      ],
+      "fact_trace_binding_count": 8,
+      "claim_scope_assessment": "Konkrete Aussagen mit Originalauszügen verknüpft; die sonstigen Beispiele und Auswahlhinweise sind als bedingte Empfehlungen formuliert. Keine erfundenen Preisangaben und keine unabhängige menschliche Prüfung. Die aktuellen Quellen wurden im Original-GitHub-Quellenlauf geprüft, nicht erneut abgerufen.",
+      "html_sha256": "b3fe90cc62a304511634fd5e3a92ed812198b34f0afbe2d6d359627684e06344",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "original_batch_sha256": "eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad",
+        "checked_on": "2026-12-19",
+        "heading_review": [
+          "Modellform nach Verwendungszweck beurteilen",
+          "STL und 3MF voneinander unterscheiden",
+          "Wann OBJ oder STEP sinnvoll sein kann",
+          "Eine Vorlage vor dem Druck einordnen",
+          "Welche Informationen die Dateiformate enthalten",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Originaler Suchauftrag, konkrete eigenständige Abschnitte, bedingte Handlungshinweise und wirkliche Tabellenmatrix in der exakt vorliegenden Fassung. Native QA, LanguageTool und tatsächlicher WordPress-Kategorierücklauf erfolgen im Originalworkflow.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:4ff514c04cc235e719f6a017",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Dateiformat",
+                  "Information oder Funktion",
+                  "Zu beachten"
+                ],
+                "rows": [
+                  [
+                    "STL",
+                    "Oberflächendreiecke",
+                    "Maße kontrollieren"
+                  ],
+                  [
+                    "3MF",
+                    "Projektdaten möglich",
+                    "Druckprofil abgleichen"
+                  ],
+                  [
+                    "STEP",
+                    "Konstruktionsgeometrie",
+                    "Import in Dreiecke"
+                  ],
+                  [
+                    "OBJ",
+                    "Räumliche Modellform",
+                    "Texturimport eingeschränkt"
+                  ]
+                ]
+              },
+              "reader_task": "3D-Druckmodelle anhand von Modellart, vorgesehenem Verwendungszweck, Dateiformat und Anforderungen an die Druckvorbereitung auswählen, unabhängig davon, ob es kostenlose oder kostenpflichtige Modelle sind.",
+              "reason": "Die vier Dateiformate unterscheiden sich durch ihren Informationsgehalt und die konkreten Einschränkungen beim Import in PrusaSlicer."
+            }
+          ],
+          "article_html_sha256": "b3fe90cc62a304511634fd5e3a92ed812198b34f0afbe2d6d359627684e06344"
+        },
+        "article_html_sha256": "b3fe90cc62a304511634fd5e3a92ed812198b34f0afbe2d6d359627684e06344"
+      }
+    },
+    {
+      "article_id": "article:aca412912e7eacf0bcb6ce42",
+      "original_plan_slot": "4b822563de32fbf22282916e6bd42d7a14670fcb34f34675392fb0d3bfa69a56",
+      "article_title": "US Dollar Banknoten bestimmen und einordnen",
+      "source_urls": [
+        "https://www.uscurrency.gov/denominations",
+        "https://www.uscurrency.gov/denominations/bank-note-identifiers"
+      ],
+      "original_paragraphs_semantically_reviewed": 18,
+      "paragraphs_with_archived_verified_source_excerpts": 6,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 12,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-aca412912e7eacf0bcb6ce42-p1-1",
+          "article_id": "article:aca412912e7eacf0bcb6ce42",
+          "paragraph_number": 1,
+          "original_url": "https://www.uscurrency.gov/denominations",
+          "original_capture_sha256": "99dbfb2b4b855c021cad398107a68a1475d7599d5ef6d0caeec78cb9bcf7da07",
+          "source_title_from_original_publisher": "U.S. Currency Education Program",
+          "original_source_excerpt": "The Federal Reserve Board currently issues $1, $2, $5, $10, $20, $50, and $100 notes.",
+          "source_quotation_anchor": "Die amerikanische Notenbank gibt gegenwärtig Scheine zu einem, zwei, fünf, zehn, zwanzig, fünfzig und hundert Dollar aus.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 3,
+          "original_fact_index": 0,
+          "source_checked_statement": "Die Federal Reserve gibt derzeit sieben Stückelungen von 1 bis 100 Dollar aus."
+        },
+        {
+          "fact_id": "hobby-aca412912e7eacf0bcb6ce42-p2-2",
+          "article_id": "article:aca412912e7eacf0bcb6ce42",
+          "paragraph_number": 2,
+          "original_url": "https://www.uscurrency.gov/denominations",
+          "original_capture_sha256": "99dbfb2b4b855c021cad398107a68a1475d7599d5ef6d0caeec78cb9bcf7da07",
+          "source_title_from_original_publisher": "U.S. Currency Education Program",
+          "original_source_excerpt": "The Federal Reserve Board currently issues $1, $2, $5, $10, $20, $50, and $100 notes.",
+          "source_quotation_anchor": "Die von der amerikanischen Notenbank ausgegebenen sieben Stückelungen",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 3,
+          "original_fact_index": 0,
+          "source_checked_statement": "Die Federal Reserve gibt derzeit sieben Stückelungen von 1 bis 100 Dollar aus."
+        },
+        {
+          "fact_id": "hobby-aca412912e7eacf0bcb6ce42-p5-3",
+          "article_id": "article:aca412912e7eacf0bcb6ce42",
+          "paragraph_number": 5,
+          "original_url": "https://www.uscurrency.gov/denominations/bank-note-identifiers",
+          "original_capture_sha256": "aac4c707dd7a8427099c4d1aa764b2f866387df5b2a037874df5c2a8774c0ea3",
+          "source_title_from_original_publisher": "U.S. Currency Education Program",
+          "original_source_excerpt": "The first letter of the serial number corresponds to the series year.",
+          "source_quotation_anchor": "Das amerikanische Currency Education Program erläutert die Beziehung zwischen dem Serienjahr und dem Anfangsbuchstaben der Seriennummer.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 3,
+          "original_fact_index": 2,
+          "source_checked_statement": "Die erste Seriennummernstelle steht im Zusammenhang mit dem Serienjahr."
+        },
+        {
+          "fact_id": "hobby-aca412912e7eacf0bcb6ce42-p8-4",
+          "article_id": "article:aca412912e7eacf0bcb6ce42",
+          "paragraph_number": 8,
+          "original_url": "https://www.uscurrency.gov/denominations/bank-note-identifiers",
+          "original_capture_sha256": "aac4c707dd7a8427099c4d1aa764b2f866387df5b2a037874df5c2a8774c0ea3",
+          "source_title_from_original_publisher": "U.S. Currency Education Program",
+          "original_source_excerpt": "A “star” suffix is used to identify notes that serve as replacements during the production process.",
+          "source_quotation_anchor": "Ein Stern am Ende der Seriennummer kennzeichnet laut der offiziellen amerikanischen Informationsstelle Noten, die im Produktionsprozess als Ersatz verwendet werden.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 3,
+          "original_fact_index": 1,
+          "source_checked_statement": "Ein Stern kennzeichnet Ersatznoten aus dem Produktionsprozess."
+        },
+        {
+          "fact_id": "hobby-aca412912e7eacf0bcb6ce42-p14-5",
+          "article_id": "article:aca412912e7eacf0bcb6ce42",
+          "paragraph_number": 14,
+          "original_url": "https://www.uscurrency.gov/denominations/bank-note-identifiers",
+          "original_capture_sha256": "aac4c707dd7a8427099c4d1aa764b2f866387df5b2a037874df5c2a8774c0ea3",
+          "source_title_from_original_publisher": "U.S. Currency Education Program",
+          "original_source_excerpt": "A “star” suffix is used to identify notes that serve as replacements during the production process.",
+          "source_quotation_anchor": "Die offizielle amerikanische Informationsstelle beschreibt auch das Sternsuffix als Ersatznotenkennzeichen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 3,
+          "original_fact_index": 1,
+          "source_checked_statement": "Ein Stern kennzeichnet Ersatznoten aus dem Produktionsprozess."
+        },
+        {
+          "fact_id": "hobby-aca412912e7eacf0bcb6ce42-p17-6",
+          "article_id": "article:aca412912e7eacf0bcb6ce42",
+          "paragraph_number": 17,
+          "original_url": "https://www.uscurrency.gov/denominations/bank-note-identifiers",
+          "original_capture_sha256": "aac4c707dd7a8427099c4d1aa764b2f866387df5b2a037874df5c2a8774c0ea3",
+          "source_title_from_original_publisher": "U.S. Currency Education Program",
+          "original_source_excerpt": "A “star” suffix is used to identify notes that serve as replacements during the production process.",
+          "source_quotation_anchor": "Wenn ein Stern als Ersatznotenkennzeichen vorhanden ist,",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 3,
+          "original_fact_index": 1,
+          "source_checked_statement": "Ein Stern kennzeichnet Ersatznoten aus dem Produktionsprozess."
+        }
+      ],
+      "fact_trace_binding_count": 6,
+      "claim_scope_assessment": "Konkrete Aussagen mit Originalauszügen verknüpft; die sonstigen Beispiele und Auswahlhinweise sind als bedingte Empfehlungen formuliert. Keine erfundenen Preisangaben und keine unabhängige menschliche Prüfung. Die aktuellen Quellen wurden im Original-GitHub-Quellenlauf geprüft, nicht erneut abgerufen.",
+      "html_sha256": "720f5cbca77cd66d534e684486b248fdb1ffe0f2126cef3dd92ae3cea9724bd7",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "original_batch_sha256": "eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad",
+        "checked_on": "2026-12-19",
+        "heading_review": [
+          "US-Dollar-Scheine nach Nennwert ordnen",
+          "Die Serie und die Nummer richtig lesen",
+          "Was ein Stern bei der Nummer bedeutet",
+          "Eine Sammlung sinnvoll dokumentieren",
+          "Merkmale zur Unterscheidung der Ausgaben",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Originaler Suchauftrag, konkrete eigenständige Abschnitte, bedingte Handlungshinweise und wirkliche Tabellenmatrix in der exakt vorliegenden Fassung. Native QA, LanguageTool und tatsächlicher WordPress-Kategorierücklauf erfolgen im Originalworkflow.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:aca412912e7eacf0bcb6ce42",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Merkmal",
+                  "Bedeutung",
+                  "Erfassung"
+                ],
+                "rows": [
+                  [
+                    "Nennwert",
+                    "Aufgedruckter Betrag",
+                    "Dollarbetrag"
+                  ],
+                  [
+                    "Serie",
+                    "Zuordnung zur Ausgabe",
+                    "Aufdruck"
+                  ],
+                  [
+                    "Sternsuffix",
+                    "Ersatznote",
+                    "Kennzeichen notieren"
+                  ],
+                  [
+                    "Erhaltung",
+                    "Sichtbare Gebrauchsspuren",
+                    "Zustandsbeschreibung"
+                  ]
+                ]
+              },
+              "reader_task": "US-Dollar-Banknoten anhand von Nennwert, Serien und typischen Merkmalen für eine Sammlung bestimmen und einordnen.",
+              "reason": "Die Merkmale für die Bestimmung werden von ihrer Bedeutung und dem im Sammlungsverzeichnis sinnvoll zu erfassenden Wert unterschieden."
+            }
+          ],
+          "article_html_sha256": "720f5cbca77cd66d534e684486b248fdb1ffe0f2126cef3dd92ae3cea9724bd7"
+        },
+        "article_html_sha256": "720f5cbca77cd66d534e684486b248fdb1ffe0f2126cef3dd92ae3cea9724bd7"
+      }
+    },
+    {
+      "article_id": "article:2b5e01bdd3bdb905cd5f646c",
+      "original_plan_slot": "e82fec3c1a46c20671652b6e16edf4170b23d973fa8d9fa8494b623eeab11daf",
+      "article_title": "Was sind Banknoten?",
+      "source_urls": [
+        "https://www.bundesbank.de/de/service/schule-und-bildung/erklaerfilme/was-ist-geld--800972",
+        "https://www.ecb.europa.eu/euro/banknotes/html/index.de.html"
+      ],
+      "original_paragraphs_semantically_reviewed": 18,
+      "paragraphs_with_archived_verified_source_excerpts": 5,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 13,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-2b5e01bdd3bdb905cd5f646c-p1-1",
+          "article_id": "article:2b5e01bdd3bdb905cd5f646c",
+          "paragraph_number": 1,
+          "original_url": "https://www.bundesbank.de/de/service/schule-und-bildung/erklaerfilme/was-ist-geld--800972",
+          "original_capture_sha256": "a4a5fd72b89ae0868023839bdfbbd74b7082104b15ce2a201cc3cf376b8270c1",
+          "source_title_from_original_publisher": "Deutsche Bundesbank",
+          "original_source_excerpt": "als Banknoten und Münzen, als Buchgeld auf Bankkonten",
+          "source_quotation_anchor": "Banknoten sind körperliche Geldscheine, die einen bestimmten Geldbetrag darstellen und zusammen mit Münzen zum Bargeld gehören.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 4,
+          "original_fact_index": 0,
+          "source_checked_statement": "Bargeld umfasst Banknoten und Münzen."
+        },
+        {
+          "fact_id": "hobby-2b5e01bdd3bdb905cd5f646c-p3-2",
+          "article_id": "article:2b5e01bdd3bdb905cd5f646c",
+          "paragraph_number": 3,
+          "original_url": "https://www.bundesbank.de/de/service/schule-und-bildung/erklaerfilme/was-ist-geld--800972",
+          "original_capture_sha256": "a4a5fd72b89ae0868023839bdfbbd74b7082104b15ce2a201cc3cf376b8270c1",
+          "source_title_from_original_publisher": "Deutsche Bundesbank",
+          "original_source_excerpt": "Die Tauschmittelfunktion, die Funktion als Recheneinheit und die Funktion als Wertspeicher.",
+          "source_quotation_anchor": "Die Bundesbank erläutert die Funktionen von Geld als Zahlungsmittel, Recheneinheit und Mittel zur Aufbewahrung von Wert.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 4,
+          "original_fact_index": 1,
+          "source_checked_statement": "Geld hat Zahlungs-, Rechen- und Wertaufbewahrungsfunktion."
+        },
+        {
+          "fact_id": "hobby-2b5e01bdd3bdb905cd5f646c-p8-3",
+          "article_id": "article:2b5e01bdd3bdb905cd5f646c",
+          "paragraph_number": 8,
+          "original_url": "https://www.ecb.europa.eu/euro/banknotes/html/index.de.html",
+          "original_capture_sha256": "672ac7558bd9ccc3bd7e5a5e6a408edaad1d85b8d1a2e184d0b475131f944630",
+          "source_title_from_original_publisher": "Europäische Zentralbank",
+          "original_source_excerpt": "Es gibt zwei Euro-Banknotenserien.",
+          "source_quotation_anchor": "Die Europäische Zentralbank unterscheidet zwei Euro-Banknotenserien.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 4,
+          "original_fact_index": 2,
+          "source_checked_statement": "Zwei Euro-Banknotenserien existieren."
+        },
+        {
+          "fact_id": "hobby-2b5e01bdd3bdb905cd5f646c-p15-4",
+          "article_id": "article:2b5e01bdd3bdb905cd5f646c",
+          "paragraph_number": 15,
+          "original_url": "https://www.ecb.europa.eu/euro/banknotes/html/index.de.html",
+          "original_capture_sha256": "672ac7558bd9ccc3bd7e5a5e6a408edaad1d85b8d1a2e184d0b475131f944630",
+          "source_title_from_original_publisher": "Europäische Zentralbank",
+          "original_source_excerpt": "Es gibt zwei Euro-Banknotenserien.",
+          "source_quotation_anchor": "Die EZB unterscheidet aktuell zwei Euro-Banknotenserien.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 4,
+          "original_fact_index": 2,
+          "source_checked_statement": "Zwei Euro-Banknotenserien existieren."
+        },
+        {
+          "fact_id": "hobby-2b5e01bdd3bdb905cd5f646c-p17-5",
+          "article_id": "article:2b5e01bdd3bdb905cd5f646c",
+          "paragraph_number": 17,
+          "original_url": "https://www.bundesbank.de/de/service/schule-und-bildung/erklaerfilme/was-ist-geld--800972",
+          "original_capture_sha256": "a4a5fd72b89ae0868023839bdfbbd74b7082104b15ce2a201cc3cf376b8270c1",
+          "source_title_from_original_publisher": "Deutsche Bundesbank",
+          "original_source_excerpt": "als Banknoten und Münzen, als Buchgeld auf Bankkonten",
+          "source_quotation_anchor": "Banknoten sind Geldscheine und gehören neben Münzen zum Bargeld.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 4,
+          "original_fact_index": 0,
+          "source_checked_statement": "Bargeld umfasst Banknoten und Münzen."
+        }
+      ],
+      "fact_trace_binding_count": 5,
+      "claim_scope_assessment": "Konkrete Aussagen mit Originalauszügen verknüpft; die sonstigen Beispiele und Auswahlhinweise sind als bedingte Empfehlungen formuliert. Keine erfundenen Preisangaben und keine unabhängige menschliche Prüfung. Die aktuellen Quellen wurden im Original-GitHub-Quellenlauf geprüft, nicht erneut abgerufen.",
+      "html_sha256": "f3240b91652b70d8dc6294225ffcbfc12377fb696df325fad0311d83d132b1ee",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "original_batch_sha256": "eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad",
+        "checked_on": "2026-12-19",
+        "heading_review": [
+          "Der aufgedruckte Betrag und seine Funktion",
+          "Bargeld von anderen Geldformen unterscheiden",
+          "Ausgaben und verschiedene Gestaltungen erkennen",
+          "Warum ein Geldschein zum Sammelobjekt werden kann",
+          "Geldformen von Sammelstücken unterscheiden",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Originaler Suchauftrag, konkrete eigenständige Abschnitte, bedingte Handlungshinweise und wirkliche Tabellenmatrix in der exakt vorliegenden Fassung. Native QA, LanguageTool und tatsächlicher WordPress-Kategorierücklauf erfolgen im Originalworkflow.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:2b5e01bdd3bdb905cd5f646c",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Form",
+                  "Darstellung des Werts",
+                  "Bezug zur Sammlung"
+                ],
+                "rows": [
+                  [
+                    "Banknote",
+                    "Aufgedruckter Nennwert",
+                    "Körperliches Exemplar"
+                  ],
+                  [
+                    "Münze",
+                    "Geprägter Nennwert",
+                    "Eigenes Sammelgebiet"
+                  ],
+                  [
+                    "Kontoguthaben",
+                    "Gebuchter Betrag",
+                    "Kein Geldschein"
+                  ],
+                  [
+                    "Historischer Geldschein",
+                    "Frühere Währung",
+                    "Ausgabe dokumentieren"
+                  ]
+                ]
+              },
+              "reader_task": "Verstehen, was Banknoten sind, welche Funktion sie haben und wie sie sich von anderen Geldformen unterscheiden.",
+              "reason": "Die Darstellung trennt die physische Form eines Geldscheins von Nennwert, Kontoangaben und einem historischen Sammelobjekt."
+            }
+          ],
+          "article_html_sha256": "f3240b91652b70d8dc6294225ffcbfc12377fb696df325fad0311d83d132b1ee"
+        },
+        "article_html_sha256": "f3240b91652b70d8dc6294225ffcbfc12377fb696df325fad0311d83d132b1ee"
+      }
+    },
+    {
+      "article_id": "article:cbea101fba0582025b268a43",
+      "original_plan_slot": "9dcc2006be0dbf11e6238ab24dc38248b69462ca1a3c0a5a5bbcc45ed877c685",
+      "article_title": "Welche 5 Euro Scheine sind besonders wertvoll?",
+      "source_urls": [
+        "https://www.ecb.europa.eu/euro/banknotes/europa/html/index.de.html",
+        "https://www.pmgnotes.com/about/paper-money-collecting/",
+        "https://www.pmgnotes.com/news/article/5901/Fancy-Serial-Numbers-On-Currency/",
+        "https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-euro-banknoten"
+      ],
+      "original_paragraphs_semantically_reviewed": 18,
+      "paragraphs_with_archived_verified_source_excerpts": 7,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 11,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-cbea101fba0582025b268a43-p1-1",
+          "article_id": "article:cbea101fba0582025b268a43",
+          "paragraph_number": 1,
+          "original_url": "https://www.pmgnotes.com/about/paper-money-collecting/",
+          "original_capture_sha256": "6491449c98c700c22b9a886e31b091f4d95bc8ada1ad0ddfcc0363b92e4e4ec0",
+          "source_title_from_original_publisher": "Paper Money Guaranty",
+          "original_source_excerpt": "A note’s condition is one of the most important factors in determining its value.",
+          "source_quotation_anchor": "Laut Paper Money Guaranty gehört der Erhaltungszustand zu den wesentlichen Wertfaktoren.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 5,
+          "original_fact_index": 1,
+          "source_checked_statement": "Der Erhaltungszustand ist ein bedeutender Faktor für den Sammlerwert."
+        },
+        {
+          "fact_id": "hobby-cbea101fba0582025b268a43-p2-2",
+          "article_id": "article:cbea101fba0582025b268a43",
+          "paragraph_number": 2,
+          "original_url": "https://www.ecb.europa.eu/euro/banknotes/europa/html/index.de.html",
+          "original_capture_sha256": "509e408dcf176664cf83130088043a2982bc597f8a458a8af00c00dd4accec71",
+          "source_title_from_original_publisher": "Europäische Zentralbank",
+          "original_source_excerpt": "wurden in dieser Reihenfolge erstmals 2013, 2014, 2015 bzw. 2017 ausgegeben.",
+          "source_quotation_anchor": "Die Europäische Zentralbank dokumentiert, dass der Fünf-Euro-Schein der Europa-Serie 2013 eingeführt wurde.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 5,
+          "original_fact_index": 0,
+          "source_checked_statement": "Der Fünfer der Europa-Serie wurde 2013 eingeführt."
+        },
+        {
+          "fact_id": "hobby-cbea101fba0582025b268a43-p5-3",
+          "article_id": "article:cbea101fba0582025b268a43",
+          "paragraph_number": 5,
+          "original_url": "https://www.pmgnotes.com/news/article/5901/Fancy-Serial-Numbers-On-Currency/",
+          "original_capture_sha256": "1b8940b7ba4a63439955d4fae1243124ad490afc297647887d120f312e34e02a",
+          "source_title_from_original_publisher": "Paper Money Guaranty",
+          "original_source_excerpt": "solid digits, radars, low serial numbers 1 through 10",
+          "source_quotation_anchor": "Der Bewertungsdienst Paper Money Guaranty beschreibt in seinem Fachbeitrag unter anderem gleichlautende Ziffern, spiegelbildliche Zahlenfolgen und sehr niedrige Nummern als Kategorien besonderer Seriennummern.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 5,
+          "original_fact_index": 2,
+          "source_checked_statement": "Besondere Nummern umfassen unter anderem gleiche Ziffern, spiegelbildliche und sehr niedrige Nummern."
+        },
+        {
+          "fact_id": "hobby-cbea101fba0582025b268a43-p7-4",
+          "article_id": "article:cbea101fba0582025b268a43",
+          "paragraph_number": 7,
+          "original_url": "https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-euro-banknoten",
+          "original_capture_sha256": "638260ab3ac29f2bf9f8c539bd874b3d073f6fa2fd765aba5b3613645186ce08",
+          "source_title_from_original_publisher": "Deutsche Bundesbank",
+          "original_source_excerpt": "Die Ausgabe von Banknoten mit bestimmten Nummern",
+          "source_quotation_anchor": "Die Bundesbank weist darauf hin, dass sie Banknoten mit bestimmten Nummern nicht für Sammler ausgeben kann.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 5,
+          "original_fact_index": 3,
+          "source_checked_statement": "Die Bundesbank gibt keine Banknoten auf Wunsch nach bestimmten Seriennummern aus."
+        },
+        {
+          "fact_id": "hobby-cbea101fba0582025b268a43-p8-5",
+          "article_id": "article:cbea101fba0582025b268a43",
+          "paragraph_number": 8,
+          "original_url": "https://www.pmgnotes.com/about/paper-money-collecting/",
+          "original_capture_sha256": "6491449c98c700c22b9a886e31b091f4d95bc8ada1ad0ddfcc0363b92e4e4ec0",
+          "source_title_from_original_publisher": "Paper Money Guaranty",
+          "original_source_excerpt": "A note’s condition is one of the most important factors in determining its value.",
+          "source_quotation_anchor": "Paper Money Guaranty bezeichnet den Zustand einer Banknote als einen der wesentlichen Einflussfaktoren auf deren Sammlerwert.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 5,
+          "original_fact_index": 1,
+          "source_checked_statement": "Der Erhaltungszustand ist ein bedeutender Faktor für den Sammlerwert."
+        },
+        {
+          "fact_id": "hobby-cbea101fba0582025b268a43-p14-6",
+          "article_id": "article:cbea101fba0582025b268a43",
+          "paragraph_number": 14,
+          "original_url": "https://www.pmgnotes.com/news/article/5901/Fancy-Serial-Numbers-On-Currency/",
+          "original_capture_sha256": "1b8940b7ba4a63439955d4fae1243124ad490afc297647887d120f312e34e02a",
+          "source_title_from_original_publisher": "Paper Money Guaranty",
+          "original_source_excerpt": "solid digits, radars, low serial numbers 1 through 10",
+          "source_quotation_anchor": "PMG führt verschiedene Kategorien besonderer Seriennummern auf.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 5,
+          "original_fact_index": 2,
+          "source_checked_statement": "Besondere Nummern umfassen unter anderem gleiche Ziffern, spiegelbildliche und sehr niedrige Nummern."
+        },
+        {
+          "fact_id": "hobby-cbea101fba0582025b268a43-p17-7",
+          "article_id": "article:cbea101fba0582025b268a43",
+          "paragraph_number": 17,
+          "original_url": "https://www.pmgnotes.com/about/paper-money-collecting/",
+          "original_capture_sha256": "6491449c98c700c22b9a886e31b091f4d95bc8ada1ad0ddfcc0363b92e4e4ec0",
+          "source_title_from_original_publisher": "Paper Money Guaranty",
+          "original_source_excerpt": "A note’s condition is one of the most important factors in determining its value.",
+          "source_quotation_anchor": "Der Zustand ist laut PMG ein wichtiger Wertfaktor.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 5,
+          "original_fact_index": 1,
+          "source_checked_statement": "Der Erhaltungszustand ist ein bedeutender Faktor für den Sammlerwert."
+        }
+      ],
+      "fact_trace_binding_count": 7,
+      "claim_scope_assessment": "Konkrete Aussagen mit Originalauszügen verknüpft; die sonstigen Beispiele und Auswahlhinweise sind als bedingte Empfehlungen formuliert. Keine erfundenen Preisangaben und keine unabhängige menschliche Prüfung. Die aktuellen Quellen wurden im Original-GitHub-Quellenlauf geprüft, nicht erneut abgerufen.",
+      "html_sha256": "6741cfd4c994a2fbbbcfd847a20049d9b35eb95a1ee1085fd5d82abc439f6249",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "original_batch_sha256": "eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad",
+        "checked_on": "2026-12-19",
+        "heading_review": [
+          "Die Ausgabe des Fünfers zuerst feststellen",
+          "Besondere Seriennummern erkennen",
+          "Auf Gebrauchsspuren und Erhaltung achten",
+          "Angebotspreis und erzielten Preis trennen",
+          "Wann sich die genauere Bewertung lohnt",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Originaler Suchauftrag, konkrete eigenständige Abschnitte, bedingte Handlungshinweise und wirkliche Tabellenmatrix in der exakt vorliegenden Fassung. Native QA, LanguageTool und tatsächlicher WordPress-Kategorierücklauf erfolgen im Originalworkflow.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:cbea101fba0582025b268a43",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Merkmal",
+                  "Möglicher Sammlerbezug",
+                  "Nächste Prüfung"
+                ],
+                "rows": [
+                  [
+                    "Frühere Serie",
+                    "Sammeln nach Ausgabe",
+                    "Genaue Variante"
+                  ],
+                  [
+                    "Auffällige Nummer",
+                    "Sammeln nach Muster",
+                    "Vergleich gleiche Serie"
+                  ],
+                  [
+                    "Sehr gute Erhaltung",
+                    "Zustandsbezogene Sammlung",
+                    "Knicke und Ränder"
+                  ],
+                  [
+                    "Ungewöhnlicher Aufdruck",
+                    "Mögliche Abweichung",
+                    "Fachliche Bestätigung"
+                  ]
+                ]
+              },
+              "reader_task": "Verstehen, welche Merkmale bei 5-Euro-Scheinen für einen möglichen Sammlerwert bedeutsam sind, ohne pauschale Wertversprechen.",
+              "reason": "Die Tabelle trennt unterschiedliche mögliche Sammlermerkmale und die jeweils nötige Bestätigung, ohne einen unbelegten Preis zu suggerieren."
+            }
+          ],
+          "article_html_sha256": "6741cfd4c994a2fbbbcfd847a20049d9b35eb95a1ee1085fd5d82abc439f6249"
+        },
+        "article_html_sha256": "6741cfd4c994a2fbbbcfd847a20049d9b35eb95a1ee1085fd5d82abc439f6249"
+      }
+    },
+    {
+      "article_id": "article:653fbe80d358c81b56d236cb",
+      "original_plan_slot": "6c8848ff43eebeab27b0669e1ed998f0d00d3a72ec841ffb736512510db81ac8",
+      "article_title": "Banknoten für die eigene Sammlung auswählen",
+      "source_urls": [
+        "https://www.pmgnotes.com/about/paper-money-collecting/",
+        "https://www.pmgnotes.com/priceguide/world-note-price-guide.aspx",
+        "https://www.ecb.europa.eu/euro/banknotes/html/index.de.html"
+      ],
+      "original_paragraphs_semantically_reviewed": 18,
+      "paragraphs_with_archived_verified_source_excerpts": 6,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 12,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-653fbe80d358c81b56d236cb-p1-1",
+          "article_id": "article:653fbe80d358c81b56d236cb",
+          "paragraph_number": 1,
+          "original_url": "https://www.pmgnotes.com/about/paper-money-collecting/",
+          "original_capture_sha256": "6491449c98c700c22b9a886e31b091f4d95bc8ada1ad0ddfcc0363b92e4e4ec0",
+          "source_title_from_original_publisher": "Paper Money Guaranty",
+          "original_source_excerpt": "A note’s condition is one of the most important factors in determining its value.",
+          "source_quotation_anchor": "Der Zustand ist nach Angaben von Paper Money Guaranty einer der wichtigen Faktoren für den Wert.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 6,
+          "original_fact_index": 0,
+          "source_checked_statement": "Der Erhaltungszustand gehört zu den wichtigen Faktoren für den Wert."
+        },
+        {
+          "fact_id": "hobby-653fbe80d358c81b56d236cb-p3-2",
+          "article_id": "article:653fbe80d358c81b56d236cb",
+          "paragraph_number": 3,
+          "original_url": "https://www.ecb.europa.eu/euro/banknotes/html/index.de.html",
+          "original_capture_sha256": "672ac7558bd9ccc3bd7e5a5e6a408edaad1d85b8d1a2e184d0b475131f944630",
+          "source_title_from_original_publisher": "Europäische Zentralbank",
+          "original_source_excerpt": "Es gibt zwei Euro-Banknotenserien.",
+          "source_quotation_anchor": "Die Europäische Zentralbank unterscheidet beispielsweise zwei Euro-Banknotenserien.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 6,
+          "original_fact_index": 2,
+          "source_checked_statement": "Eurobanknoten bestehen aus zwei Serien."
+        },
+        {
+          "fact_id": "hobby-653fbe80d358c81b56d236cb-p5-3",
+          "article_id": "article:653fbe80d358c81b56d236cb",
+          "paragraph_number": 5,
+          "original_url": "https://www.pmgnotes.com/priceguide/world-note-price-guide.aspx",
+          "original_capture_sha256": "4fcde2a971ddd7621a468389897106e1a101cddc6246bcf2ddc46aa816149b9a",
+          "source_title_from_original_publisher": "Paper Money Guaranty",
+          "original_source_excerpt": "issuer, type and printer.",
+          "source_quotation_anchor": "Der Weltbanknotenkatalog von Paper Money Guaranty enthält unter anderem Angaben zum Herausgeber, zum Typ und zur Druckerei.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 6,
+          "original_fact_index": 1,
+          "source_checked_statement": "Der PMG-Katalog enthält Angaben zu Herausgeber, Banknotentyp und Druckerei."
+        },
+        {
+          "fact_id": "hobby-653fbe80d358c81b56d236cb-p8-4",
+          "article_id": "article:653fbe80d358c81b56d236cb",
+          "paragraph_number": 8,
+          "original_url": "https://www.pmgnotes.com/about/paper-money-collecting/",
+          "original_capture_sha256": "6491449c98c700c22b9a886e31b091f4d95bc8ada1ad0ddfcc0363b92e4e4ec0",
+          "source_title_from_original_publisher": "Paper Money Guaranty",
+          "original_source_excerpt": "A note’s condition is one of the most important factors in determining its value.",
+          "source_quotation_anchor": "Der Bewertungsdienst Paper Money Guaranty beschreibt den Erhaltungszustand als wesentlichen Einflussfaktor auf den Wert einer Banknote.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 6,
+          "original_fact_index": 0,
+          "source_checked_statement": "Der Erhaltungszustand gehört zu den wichtigen Faktoren für den Wert."
+        },
+        {
+          "fact_id": "hobby-653fbe80d358c81b56d236cb-p15-5",
+          "article_id": "article:653fbe80d358c81b56d236cb",
+          "paragraph_number": 15,
+          "original_url": "https://www.ecb.europa.eu/euro/banknotes/html/index.de.html",
+          "original_capture_sha256": "672ac7558bd9ccc3bd7e5a5e6a408edaad1d85b8d1a2e184d0b475131f944630",
+          "source_title_from_original_publisher": "Europäische Zentralbank",
+          "original_source_excerpt": "Es gibt zwei Euro-Banknotenserien.",
+          "source_quotation_anchor": "Die beiden Euro-Banknotenserien laut EZB",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 6,
+          "original_fact_index": 2,
+          "source_checked_statement": "Eurobanknoten bestehen aus zwei Serien."
+        },
+        {
+          "fact_id": "hobby-653fbe80d358c81b56d236cb-p17-6",
+          "article_id": "article:653fbe80d358c81b56d236cb",
+          "paragraph_number": 17,
+          "original_url": "https://www.pmgnotes.com/about/paper-money-collecting/",
+          "original_capture_sha256": "6491449c98c700c22b9a886e31b091f4d95bc8ada1ad0ddfcc0363b92e4e4ec0",
+          "source_title_from_original_publisher": "Paper Money Guaranty",
+          "original_source_excerpt": "A note’s condition is one of the most important factors in determining its value.",
+          "source_quotation_anchor": "Da der Zustand für den Wert eine wichtige Rolle spielt,",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 6,
+          "original_fact_index": 0,
+          "source_checked_statement": "Der Erhaltungszustand gehört zu den wichtigen Faktoren für den Wert."
+        }
+      ],
+      "fact_trace_binding_count": 6,
+      "claim_scope_assessment": "Konkrete Aussagen mit Originalauszügen verknüpft; die sonstigen Beispiele und Auswahlhinweise sind als bedingte Empfehlungen formuliert. Keine erfundenen Preisangaben und keine unabhängige menschliche Prüfung. Die aktuellen Quellen wurden im Original-GitHub-Quellenlauf geprüft, nicht erneut abgerufen.",
+      "html_sha256": "a45cf828a76d93d99340668442c3c25894000ca1e546330307a4dd439936a54d",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "original_batch_sha256": "eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad",
+        "checked_on": "2026-12-19",
+        "heading_review": [
+          "Ein erreichbares Sammelziel bestimmen",
+          "Banknoten verlässlich bestimmen",
+          "Zustand und persönlichen Anspruch abwägen",
+          "Das Budget auf die Sammlung abstimmen",
+          "Sammelgebiete nach dem eigenen Interesse wählen",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Originaler Suchauftrag, konkrete eigenständige Abschnitte, bedingte Handlungshinweise und wirkliche Tabellenmatrix in der exakt vorliegenden Fassung. Native QA, LanguageTool und tatsächlicher WordPress-Kategorierücklauf erfolgen im Originalworkflow.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:653fbe80d358c81b56d236cb",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Sammelgebiet",
+                  "Schwerpunkt",
+                  "Sinnvolle Gliederung"
+                ],
+                "rows": [
+                  [
+                    "Ländersammlung",
+                    "Geografische Vielfalt",
+                    "Land und Währung"
+                  ],
+                  [
+                    "Seriensammlung",
+                    "Entwicklung der Ausgaben",
+                    "Serie und Nennwert"
+                  ],
+                  [
+                    "Motivsammlung",
+                    "Gestaltung der Scheine",
+                    "Motiv und Herausgeber"
+                  ],
+                  [
+                    "Zustandssammlung",
+                    "Erhaltung der Stücke",
+                    "Variante und Zustand"
+                  ]
+                ]
+              },
+              "reader_task": "Banknoten für eine eigene Sammlung anhand des Sammelgebiets, Zustands und Budgets auswählen.",
+              "reason": "Die vier Sammelgebiete haben verschiedene Schwerpunkte und jeweils eine passende Ordnungsstruktur; das hilft bei der gezielten Auswahl."
+            }
+          ],
+          "article_html_sha256": "a45cf828a76d93d99340668442c3c25894000ca1e546330307a4dd439936a54d"
+        },
+        "article_html_sha256": "a45cf828a76d93d99340668442c3c25894000ca1e546330307a4dd439936a54d"
+      }
+    },
+    {
+      "article_id": "article:dc347ebc95b29fb34f5d3fc1",
+      "original_plan_slot": "6c38311c058ce61137359562f6a2d06b0d4e743a39c388a723df27b76c652e99",
+      "article_title": "Was sagt das Gesetz zum Nachmachen oder Verfälschen von Banknoten?",
+      "source_urls": [
+        "https://www.gesetze-im-internet.de/stgb/__146.html",
+        "https://www.gesetze-im-internet.de/stgb/__147.html",
+        "https://www.ecb.europa.eu/euro/banknotes/images/html/ecb.faq_reproduction_rules_euro_banknotes.de.html"
+      ],
+      "original_paragraphs_semantically_reviewed": 18,
+      "paragraphs_with_archived_verified_source_excerpts": 8,
+      "paragraphs_practical_guidance_with_no_statistic_claimed": 10,
+      "conclusions_restate_reviewed_claims": 1,
+      "new_untraced_numeric_claims": [],
+      "unsupported_new_official_rules_in_text": [],
+      "source_owner_semantic_decision": "FULL_VERIFIED_FACT_PACK_CERTIFIED",
+      "fact_trace_bindings_pre_full_HARD_QA": [
+        {
+          "fact_id": "hobby-dc347ebc95b29fb34f5d3fc1-p1-1",
+          "article_id": "article:dc347ebc95b29fb34f5d3fc1",
+          "paragraph_number": 1,
+          "original_url": "https://www.gesetze-im-internet.de/stgb/__146.html",
+          "original_capture_sha256": "88bbbc111328f2bb99975d1e2387b216bbae564414bc6d9335a8ca2c72b8e395",
+          "source_title_from_original_publisher": "Gesetze im Internet",
+          "original_source_excerpt": "Geld in der Absicht nachmacht, daß es als echt in Verkehr gebracht",
+          "source_quotation_anchor": "Das Nachmachen oder Verfälschen von Banknoten mit der Absicht, sie als echtes Geld in Umlauf zu bringen, ist nach § 146 des deutschen Strafgesetzbuchs strafbar.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 7,
+          "original_fact_index": 0,
+          "source_checked_statement": "§ 146 StGB erfasst Nachmachen mit der Absicht, es als echtes Geld in Verkehr zu bringen."
+        },
+        {
+          "fact_id": "hobby-dc347ebc95b29fb34f5d3fc1-p2-2",
+          "article_id": "article:dc347ebc95b29fb34f5d3fc1",
+          "paragraph_number": 2,
+          "original_url": "https://www.gesetze-im-internet.de/stgb/__146.html",
+          "original_capture_sha256": "88bbbc111328f2bb99975d1e2387b216bbae564414bc6d9335a8ca2c72b8e395",
+          "source_title_from_original_publisher": "Gesetze im Internet",
+          "original_source_excerpt": "Geld in der Absicht nachmacht, daß es als echt in Verkehr gebracht",
+          "source_quotation_anchor": "§ 146 StGB erfasst nach seinem Wortlaut das Nachmachen mit dem Ziel, dass das Geld als echt in den Verkehr gelangt oder ein solches Inverkehrbringen ermöglicht wird.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 7,
+          "original_fact_index": 0,
+          "source_checked_statement": "§ 146 StGB erfasst Nachmachen mit der Absicht, es als echtes Geld in Verkehr zu bringen."
+        },
+        {
+          "fact_id": "hobby-dc347ebc95b29fb34f5d3fc1-p5-3",
+          "article_id": "article:dc347ebc95b29fb34f5d3fc1",
+          "paragraph_number": 5,
+          "original_url": "https://www.gesetze-im-internet.de/stgb/__146.html",
+          "original_capture_sha256": "88bbbc111328f2bb99975d1e2387b216bbae564414bc6d9335a8ca2c72b8e395",
+          "source_title_from_original_publisher": "Gesetze im Internet",
+          "original_source_excerpt": "Geld in der Absicht nachmacht, daß es als echt in Verkehr gebracht",
+          "source_quotation_anchor": "Bei der gesetzlich beschriebenen Verfälschung geht es um eine Veränderung, durch die in entsprechender Absicht der Anschein eines höheren Werts entsteht.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 7,
+          "original_fact_index": 0,
+          "source_checked_statement": "§ 146 StGB erfasst Nachmachen mit der Absicht, es als echtes Geld in Verkehr zu bringen."
+        },
+        {
+          "fact_id": "hobby-dc347ebc95b29fb34f5d3fc1-p8-4",
+          "article_id": "article:dc347ebc95b29fb34f5d3fc1",
+          "paragraph_number": 8,
+          "original_url": "https://www.gesetze-im-internet.de/stgb/__146.html",
+          "original_capture_sha256": "88bbbc111328f2bb99975d1e2387b216bbae564414bc6d9335a8ca2c72b8e395",
+          "source_title_from_original_publisher": "Gesetze im Internet",
+          "original_source_excerpt": "Mit Freiheitsstrafe nicht unter einem Jahr wird bestraft",
+          "source_quotation_anchor": "Für den Grundtatbestand des § 146 Absatz 1 sieht das Gesetz eine Freiheitsstrafe von mindestens einem Jahr vor.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 7,
+          "original_fact_index": 1,
+          "source_checked_statement": "§ 146 Abs. 1 sieht im Grundtatbestand mindestens ein Jahr Freiheitsstrafe vor."
+        },
+        {
+          "fact_id": "hobby-dc347ebc95b29fb34f5d3fc1-p9-5",
+          "article_id": "article:dc347ebc95b29fb34f5d3fc1",
+          "paragraph_number": 9,
+          "original_url": "https://www.gesetze-im-internet.de/stgb/__147.html",
+          "original_capture_sha256": "7ea6d71746d2ea96aed511692eeddd8d46f788f78ae8126b59412283acd1bd1a",
+          "source_title_from_original_publisher": "Gesetze im Internet",
+          "original_source_excerpt": "falsches Geld als echt in Verkehr bringt",
+          "source_quotation_anchor": "Daneben erfasst § 147 StGB unter den dort genannten Voraussetzungen das Inverkehrbringen von Falschgeld als echt außerhalb der Fälle des § 146.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 7,
+          "original_fact_index": 2,
+          "source_checked_statement": "§ 147 StGB erfasst sonstiges Inverkehrbringen von Falschgeld als echt."
+        },
+        {
+          "fact_id": "hobby-dc347ebc95b29fb34f5d3fc1-p11-6",
+          "article_id": "article:dc347ebc95b29fb34f5d3fc1",
+          "paragraph_number": 11,
+          "original_url": "https://www.ecb.europa.eu/euro/banknotes/images/html/ecb.faq_reproduction_rules_euro_banknotes.de.html",
+          "original_capture_sha256": "86d3338cd3bff8bc4ad420d0f0f5b9beadecebd3640a4e4a1a6ad1801d833111",
+          "source_title_from_original_publisher": "Europäische Zentralbank",
+          "original_source_excerpt": "Sofern die im Beschluss EZB/2013/10 festgelegten Vorschriften über die Reproduktion eingehalten werden",
+          "source_quotation_anchor": "Die Europäische Zentralbank verweist für Reproduktionen von Euro-Banknoten auf die Vorschriften ihres Beschlusses EZB/2013/10.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 7,
+          "original_fact_index": 3,
+          "source_checked_statement": "Die EZB nennt eigene Regeln für Reproduktion von Banknoten."
+        },
+        {
+          "fact_id": "hobby-dc347ebc95b29fb34f5d3fc1-p15-7",
+          "article_id": "article:dc347ebc95b29fb34f5d3fc1",
+          "paragraph_number": 15,
+          "original_url": "https://www.gesetze-im-internet.de/stgb/__147.html",
+          "original_capture_sha256": "7ea6d71746d2ea96aed511692eeddd8d46f788f78ae8126b59412283acd1bd1a",
+          "source_title_from_original_publisher": "Gesetze im Internet",
+          "original_source_excerpt": "falsches Geld als echt in Verkehr bringt",
+          "source_quotation_anchor": "Das Gesetz unterscheidet das nach § 146 erfasste Verhalten von der in § 147 geregelten sonstigen Weitergabe als echt.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 7,
+          "original_fact_index": 2,
+          "source_checked_statement": "§ 147 StGB erfasst sonstiges Inverkehrbringen von Falschgeld als echt."
+        },
+        {
+          "fact_id": "hobby-dc347ebc95b29fb34f5d3fc1-p17-8",
+          "article_id": "article:dc347ebc95b29fb34f5d3fc1",
+          "paragraph_number": 17,
+          "original_url": "https://www.gesetze-im-internet.de/stgb/__146.html",
+          "original_capture_sha256": "88bbbc111328f2bb99975d1e2387b216bbae564414bc6d9335a8ca2c72b8e395",
+          "source_title_from_original_publisher": "Gesetze im Internet",
+          "original_source_excerpt": "Geld in der Absicht nachmacht, daß es als echt in Verkehr gebracht",
+          "source_quotation_anchor": "Das deutsche Strafgesetzbuch verbietet unter den beschriebenen gesetzlichen Voraussetzungen das Nachmachen oder Verfälschen von Geld mit dem Ziel, es als echt in Verkehr zu bringen.",
+          "proof_level": "SIGNED_ORIGINAL_FACT_PACK_VERIFIED",
+          "no_new_HTTP": true,
+          "review_date": "2026-12-19",
+          "original_research_position": 7,
+          "original_fact_index": 0,
+          "source_checked_statement": "§ 146 StGB erfasst Nachmachen mit der Absicht, es als echtes Geld in Verkehr zu bringen."
+        }
+      ],
+      "fact_trace_binding_count": 8,
+      "claim_scope_assessment": "Konkrete Aussagen mit Originalauszügen verknüpft; die sonstigen Beispiele und Auswahlhinweise sind als bedingte Empfehlungen formuliert. Keine erfundenen Preisangaben und keine unabhängige menschliche Prüfung. Die aktuellen Quellen wurden im Original-GitHub-Quellenlauf geprüft, nicht erneut abgerufen.",
+      "html_sha256": "d847dcb01d61b784ebb52dea76c6c73a44c7a9e8e4231acaccedc6f7ac4cc6ce",
+      "original_editorial_owner_review": {
+        "status": "PASS",
+        "reviewer": "ChatGPT acting in the existing original K-Multi editorial role",
+        "reviewer_type": "AI_EDITORIAL_OWNER_REVIEW",
+        "original_batch_sha256": "eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad",
+        "checked_on": "2026-12-19",
+        "heading_review": [
+          "Welche Absicht das Strafgesetz erfasst",
+          "Was bei einem verfälschten Geldschein gilt",
+          "Welche Folgen die Vorschriften vorsehen",
+          "Abbildungen und Nachbildungen unterscheiden",
+          "Rechtsfragen nach Sachverhalt unterscheiden",
+          "Fazit",
+          "Weiterführende Informationen"
+        ],
+        "checked_scope": "Originaler Suchauftrag, konkrete eigenständige Abschnitte, bedingte Handlungshinweise und wirkliche Tabellenmatrix in der exakt vorliegenden Fassung. Native QA, LanguageTool und tatsächlicher WordPress-Kategorierücklauf erfolgen im Originalworkflow.",
+        "independent_human_review_claimed": false,
+        "table_content_review": {
+          "status": "PASS",
+          "article_id": "article:dc347ebc95b29fb34f5d3fc1",
+          "candidate_adds_reader_value": true,
+          "tables": [
+            {
+              "candidate": {
+                "headers": [
+                  "Situation",
+                  "Relevante Frage",
+                  "Anlaufstelle"
+                ],
+                "rows": [
+                  [
+                    "Nachgemachtes Geld",
+                    "Absicht des Inverkehrbringens",
+                    "§ 146 StGB"
+                  ],
+                  [
+                    "Verdächtige Veränderung",
+                    "Anschein eines höheren Werts",
+                    "§ 146 StGB"
+                  ],
+                  [
+                    "Weitergabe von Falschgeld",
+                    "Inverkehrbringen als echt",
+                    "§ 147 StGB"
+                  ],
+                  [
+                    "Geplante Abbildung",
+                    "Zulässige Reproduktion",
+                    "EZB"
+                  ]
+                ]
+              },
+              "reader_task": "Die gesetzlichen Grenzen des Nachmachens oder Verfälschens von Banknoten für den Umgang mit Sammlerstücken verstehen, ohne Herstellungsanleitung.",
+              "reason": "Die Übersicht trennt den rechtlichen Sachverhalt, die maßgebliche Rechtsfrage und die offizielle Anlaufstelle; die Voraussetzungen werden ausdrücklich nicht als pauschale Strafbarkeit verkürzt."
+            }
+          ],
+          "article_html_sha256": "d847dcb01d61b784ebb52dea76c6c73a44c7a9e8e4231acaccedc6f7ac4cc6ce"
+        },
+        "article_html_sha256": "d847dcb01d61b784ebb52dea76c6c73a44c7a9e8e4231acaccedc6f7ac4cc6ce"
+      }
+    }
+  ]
+}
