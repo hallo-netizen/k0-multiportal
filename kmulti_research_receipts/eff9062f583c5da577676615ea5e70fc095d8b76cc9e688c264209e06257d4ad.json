@@ -1,0 +1,233 @@
+{
+  "contract": "KMULTI_COMMON_RESEARCH_EVIDENCE_V1",
+  "status": "SOURCE_EXCERPTS_MATCHED_OFFLINE_NO_WRITER_RELEASE",
+  "source_batch_sha256": "eff9062f583c5da577676615ea5e70fc095d8b76cc9e688c264209e06257d4ad",
+  "research_owner": "ONE_PORTAL_NEUTRAL_SOURCE_OWNER",
+  "portal_text_rules_loaded": false,
+  "writer_can_run": false,
+  "publish_allowed": false,
+  "items": [
+    {
+      "position": 0,
+      "keyword": "3d-druck",
+      "source_checked_facts": [
+        {
+          "statement": "Additive Fertigung baut Teile Schicht für Schicht auf.",
+          "source_url": "https://www.nist.gov/additive-manufacturing/additive-manufacturing-faqs",
+          "evidence_text": "Additive manufacturing fabricates parts by building them up layer-by-layer",
+          "source_text_sha256": "c07d19f8196e367ad95ced7dac04b5ba2b26e595b3eba01d06236a1ae6fc4305"
+        },
+        {
+          "statement": "Digitale Konstruktionsdaten steuern die Ablage von Material.",
+          "source_url": "https://www.nist.gov/additive-manufacturing/additive-manufacturing-faqs",
+          "evidence_text": "placed precisely as directed by a digital design file",
+          "source_text_sha256": "c07d19f8196e367ad95ced7dac04b5ba2b26e595b3eba01d06236a1ae6fc4305"
+        },
+        {
+          "statement": "NIST nennt Kunststoffe, Metalle und Keramik als Werkstoffe.",
+          "source_url": "https://www.nist.gov/additive-manufacturing/additive-manufacturing-faqs",
+          "evidence_text": "Metallic, plastic or ceramic materials",
+          "source_text_sha256": "c07d19f8196e367ad95ced7dac04b5ba2b26e595b3eba01d06236a1ae6fc4305"
+        },
+        {
+          "statement": "Prusa beschreibt PLA als einsteigerfreundlich.",
+          "source_url": "https://help.prusa3d.com/article/pla_2062",
+          "evidence_text": "Easy to print, suitable for beginners",
+          "source_text_sha256": "884469c99a4b085ee517bf4a224ebbf14cbb265c09592d7a264e4ea5219e5730"
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "keyword": "3d druck werkzeug",
+      "source_checked_facts": [
+        {
+          "statement": "Prusa nennt Zangen, Schraubendreher und Innensechskantschlüssel als mitgelieferte Werkzeuge.",
+          "source_url": "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932",
+          "evidence_text": "pliers, screwdriver, hex keys, wrenches",
+          "source_text_sha256": "25a473d315e6ca9c24911b9521dd68ae8d3999c4d9c49772d0653d17b6cf37a7"
+        },
+        {
+          "statement": "Prusa nennt einen Seitenschneider als nützliches Zusatzwerkzeug.",
+          "source_url": "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932",
+          "evidence_text": "side-cutter/flush-cutter pliers",
+          "source_text_sha256": "25a473d315e6ca9c24911b9521dd68ae8d3999c4d9c49772d0653d17b6cf37a7"
+        },
+        {
+          "statement": "Prusa empfiehlt vor dem Ablösen von der flexiblen Stahlplatte Abkühlung auf Raumtemperatur.",
+          "source_url": "https://help.prusa3d.com/article/flexible-steel-sheets-guidepost_2195?product=mk3s",
+          "evidence_text": "always wait until the steel sheet cools down to room temperature",
+          "source_text_sha256": "c5479708bf57dc8e88236ee82b64bd60c5f7631b39d278d2480dafaa5124648c"
+        },
+        {
+          "statement": "Bei schwer zugänglichen Stützen können Zangen helfen.",
+          "source_url": "https://help.prusa3d.com/article/support-material_1698?product=cw1",
+          "evidence_text": "You can use pliers to get a better grip in otherwise hard-to-reach places.",
+          "source_text_sha256": "680791cdfbd5604d701985a8c30e8a621c1e0ed63090c1f55a344becfb81221e"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "keyword": "3d-druck modelle",
+      "source_checked_facts": [
+        {
+          "statement": "STL speichert die Geometrie als Oberflächendreiecke, 3MF kann weitere Dateien umfassen.",
+          "source_url": "https://help.prusa3d.com/article/saving-projects-as-3mf_1773",
+          "evidence_text": "Unlike an STL file, which only stores the geometry of an object (as a series of surface triangles)",
+          "source_text_sha256": "bd2a8403c3e8bdc83130ded332d7d8e3d3f38b091c214d283c098617c3537eea"
+        },
+        {
+          "statement": "PrusaSlicer verwendet 3MF bevorzugt zum Speichern von Projekten.",
+          "source_url": "https://help.prusa3d.com/article/supported-file-formats_1772?product=prusaslicer",
+          "evidence_text": "The preferred file format also used to save Project files.",
+          "source_text_sha256": "137c9b5ddef94ad1f5144275d5bc7bc23ead3f1bb4e4a8f24bd9da81d11c2fc9"
+        },
+        {
+          "statement": "STEP wird beim Import in Dreiecke zerlegt.",
+          "source_url": "https://help.prusa3d.com/article/supported-file-formats_1772?product=prusaslicer",
+          "evidence_text": "The STEP file is triangulated during import.",
+          "source_text_sha256": "137c9b5ddef94ad1f5144275d5bc7bc23ead3f1bb4e4a8f24bd9da81d11c2fc9"
+        },
+        {
+          "statement": "OBJ-Material- und Texturinformationen werden beim Import ignoriert.",
+          "source_url": "https://help.prusa3d.com/article/supported-file-formats_1772?product=prusaslicer",
+          "evidence_text": "Information such as material and texture is ignored during import.",
+          "source_text_sha256": "137c9b5ddef94ad1f5144275d5bc7bc23ead3f1bb4e4a8f24bd9da81d11c2fc9"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "keyword": "us-dollar banknoten",
+      "source_checked_facts": [
+        {
+          "statement": "Die Federal Reserve gibt derzeit sieben Stückelungen von 1 bis 100 Dollar aus.",
+          "source_url": "https://www.uscurrency.gov/denominations",
+          "evidence_text": "The Federal Reserve Board currently issues $1, $2, $5, $10, $20, $50, and $100 notes.",
+          "source_text_sha256": "99dbfb2b4b855c021cad398107a68a1475d7599d5ef6d0caeec78cb9bcf7da07"
+        },
+        {
+          "statement": "Ein Stern kennzeichnet Ersatznoten aus dem Produktionsprozess.",
+          "source_url": "https://www.uscurrency.gov/denominations/bank-note-identifiers",
+          "evidence_text": "A “star” suffix is used to identify notes that serve as replacements during the production process.",
+          "source_text_sha256": "aac4c707dd7a8427099c4d1aa764b2f866387df5b2a037874df5c2a8774c0ea3"
+        },
+        {
+          "statement": "Die erste Seriennummernstelle steht im Zusammenhang mit dem Serienjahr.",
+          "source_url": "https://www.uscurrency.gov/denominations/bank-note-identifiers",
+          "evidence_text": "The first letter of the serial number corresponds to the series year.",
+          "source_text_sha256": "aac4c707dd7a8427099c4d1aa764b2f866387df5b2a037874df5c2a8774c0ea3"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "keyword": "Was sind banknoten?",
+      "source_checked_facts": [
+        {
+          "statement": "Bargeld umfasst Banknoten und Münzen.",
+          "source_url": "https://www.bundesbank.de/de/service/schule-und-bildung/erklaerfilme/was-ist-geld--800972",
+          "evidence_text": "als Banknoten und Münzen, als Buchgeld auf Bankkonten",
+          "source_text_sha256": "a4a5fd72b89ae0868023839bdfbbd74b7082104b15ce2a201cc3cf376b8270c1"
+        },
+        {
+          "statement": "Geld hat Zahlungs-, Rechen- und Wertaufbewahrungsfunktion.",
+          "source_url": "https://www.bundesbank.de/de/service/schule-und-bildung/erklaerfilme/was-ist-geld--800972",
+          "evidence_text": "Die Tauschmittelfunktion, die Funktion als Recheneinheit und die Funktion als Wertspeicher.",
+          "source_text_sha256": "a4a5fd72b89ae0868023839bdfbbd74b7082104b15ce2a201cc3cf376b8270c1"
+        },
+        {
+          "statement": "Zwei Euro-Banknotenserien existieren.",
+          "source_url": "https://www.ecb.europa.eu/euro/banknotes/html/index.de.html",
+          "evidence_text": "Es gibt zwei Euro-Banknotenserien.",
+          "source_text_sha256": "672ac7558bd9ccc3bd7e5a5e6a408edaad1d85b8d1a2e184d0b475131f944630"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "keyword": "Welche 5-Euro-Scheine sind besonders wertvoll?",
+      "source_checked_facts": [
+        {
+          "statement": "Der Fünfer der Europa-Serie wurde 2013 eingeführt.",
+          "source_url": "https://www.ecb.europa.eu/euro/banknotes/europa/html/index.de.html",
+          "evidence_text": "wurden in dieser Reihenfolge erstmals 2013, 2014, 2015 bzw. 2017 ausgegeben.",
+          "source_text_sha256": "509e408dcf176664cf83130088043a2982bc597f8a458a8af00c00dd4accec71"
+        },
+        {
+          "statement": "Der Erhaltungszustand ist ein bedeutender Faktor für den Sammlerwert.",
+          "source_url": "https://www.pmgnotes.com/about/paper-money-collecting/",
+          "evidence_text": "A note’s condition is one of the most important factors in determining its value.",
+          "source_text_sha256": "6491449c98c700c22b9a886e31b091f4d95bc8ada1ad0ddfcc0363b92e4e4ec0"
+        },
+        {
+          "statement": "Besondere Nummern umfassen unter anderem gleiche Ziffern, spiegelbildliche und sehr niedrige Nummern.",
+          "source_url": "https://www.pmgnotes.com/news/article/5901/Fancy-Serial-Numbers-On-Currency/",
+          "evidence_text": "solid digits, radars, low serial numbers 1 through 10",
+          "source_text_sha256": "1b8940b7ba4a63439955d4fae1243124ad490afc297647887d120f312e34e02a"
+        },
+        {
+          "statement": "Die Bundesbank gibt keine Banknoten auf Wunsch nach bestimmten Seriennummern aus.",
+          "source_url": "https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-euro-banknoten",
+          "evidence_text": "Die Ausgabe von Banknoten mit bestimmten Nummern",
+          "source_text_sha256": "638260ab3ac29f2bf9f8c539bd874b3d073f6fa2fd765aba5b3613645186ce08"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "keyword": "banknoten für sammler",
+      "source_checked_facts": [
+        {
+          "statement": "Der Erhaltungszustand gehört zu den wichtigen Faktoren für den Wert.",
+          "source_url": "https://www.pmgnotes.com/about/paper-money-collecting/",
+          "evidence_text": "A note’s condition is one of the most important factors in determining its value.",
+          "source_text_sha256": "6491449c98c700c22b9a886e31b091f4d95bc8ada1ad0ddfcc0363b92e4e4ec0"
+        },
+        {
+          "statement": "Der PMG-Katalog enthält Angaben zu Herausgeber, Banknotentyp und Druckerei.",
+          "source_url": "https://www.pmgnotes.com/priceguide/world-note-price-guide.aspx",
+          "evidence_text": "issuer, type and printer.",
+          "source_text_sha256": "4fcde2a971ddd7621a468389897106e1a101cddc6246bcf2ddc46aa816149b9a"
+        },
+        {
+          "statement": "Eurobanknoten bestehen aus zwei Serien.",
+          "source_url": "https://www.ecb.europa.eu/euro/banknotes/html/index.de.html",
+          "evidence_text": "Es gibt zwei Euro-Banknotenserien.",
+          "source_text_sha256": "672ac7558bd9ccc3bd7e5a5e6a408edaad1d85b8d1a2e184d0b475131f944630"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "keyword": "wer banknoten nachmacht oder verfälscht gesetz",
+      "source_checked_facts": [
+        {
+          "statement": "§ 146 StGB erfasst Nachmachen mit der Absicht, es als echtes Geld in Verkehr zu bringen.",
+          "source_url": "https://www.gesetze-im-internet.de/stgb/__146.html",
+          "evidence_text": "Geld in der Absicht nachmacht, daß es als echt in Verkehr gebracht",
+          "source_text_sha256": "88bbbc111328f2bb99975d1e2387b216bbae564414bc6d9335a8ca2c72b8e395"
+        },
+        {
+          "statement": "§ 146 Abs. 1 sieht im Grundtatbestand mindestens ein Jahr Freiheitsstrafe vor.",
+          "source_url": "https://www.gesetze-im-internet.de/stgb/__146.html",
+          "evidence_text": "Mit Freiheitsstrafe nicht unter einem Jahr wird bestraft",
+          "source_text_sha256": "88bbbc111328f2bb99975d1e2387b216bbae564414bc6d9335a8ca2c72b8e395"
+        },
+        {
+          "statement": "§ 147 StGB erfasst sonstiges Inverkehrbringen von Falschgeld als echt.",
+          "source_url": "https://www.gesetze-im-internet.de/stgb/__147.html",
+          "evidence_text": "falsches Geld als echt in Verkehr bringt",
+          "source_text_sha256": "7ea6d71746d2ea96aed511692eeddd8d46f788f78ae8126b59412283acd1bd1a"
+        },
+        {
+          "statement": "Die EZB nennt eigene Regeln für Reproduktion von Banknoten.",
+          "source_url": "https://www.ecb.europa.eu/euro/banknotes/images/html/ecb.faq_reproduction_rules_euro_banknotes.de.html",
+          "evidence_text": "Sofern die im Beschluss EZB/2013/10 festgelegten Vorschriften über die Reproduktion eingehalten werden",
+          "source_text_sha256": "86d3338cd3bff8bc4ad420d0f0f5b9beadecebd3640a4e4a1a6ad1801d833111"
+        }
+      ]
+    }
+  ]
+}
