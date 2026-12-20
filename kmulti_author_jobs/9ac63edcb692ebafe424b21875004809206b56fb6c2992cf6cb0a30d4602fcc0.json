@@ -2,40 +2,287 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "9ac63edcb692ebafe424b21875004809206b56fb6c2992cf6cb0a30d4602fcc0",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:930e668ad101027fec556f47",
+    "article:6a322eba8bd404b53a900b82",
+    "article:84f9688908d5911b9a594cb8",
+    "article:83111e61f9c063cb0f2e0ff4",
+    "article:6e6759f805fc5554a836f5ec",
+    "article:2d975de0677a7aba4169d069",
+    "article:4cd4dc8615a07ebd493e8978"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:930e668ad101027fec556f47",
+      "original_five_fields": {
+        "title": "Einen Hexenbesen selber machen",
+        "target_keyword": "Wie macht man einen Hexenbesen?",
+        "category": "besenbinden-techniken-praxis",
+        "article_type": "Anleitung",
+        "plan_slot": "d3ae18ae5aaa7297494acfbd95859e15b975bd113e0c3ee481f0afb3551b94d9"
+      },
+      "current_html_sha256": "225c6646bf2bf79f5cca4c1268ba1c8b22b09b9a11f6f9aed2ee6c2f2581ac22"
+    },
+    {
+      "article_id": "article:6a322eba8bd404b53a900b82",
+      "original_five_fields": {
+        "title": "LaserGRBL Anleitung auf Deutsch für die ersten Gravuren",
+        "target_keyword": "lasergrbl anleitung deutsch",
+        "category": "lasergravieren-einstieg-geraete",
+        "article_type": "Anleitung",
+        "plan_slot": "ccad295dbaad69d840a119d5ed5897e8d6a10d29464a11862251fef90cfce48d"
+      },
+      "current_html_sha256": "164943d71da3a0eb588767e5fe9f4b02ebbf6f56f3e5a454d9d05a11e53de2f5"
+    },
+    {
+      "article_id": "article:84f9688908d5911b9a594cb8",
+      "original_five_fields": {
+        "title": "Wozu dient eine Ahle als Werkzeug?",
+        "target_keyword": "ahle werkzeug",
+        "category": "lederarbeiten-faq",
+        "article_type": "FAQ",
+        "plan_slot": "c51c537ef9afcc1535da34f4cf1e189deaf7a721af8b8d74471f8b32b0ac7346"
+      },
+      "current_html_sha256": "c17d1e511f709050e97e426b355c41f4f205e33dbc3a56d00146a38f4c091ef9"
+    },
+    {
+      "article_id": "article:83111e61f9c063cb0f2e0ff4",
+      "original_five_fields": {
+        "title": "Anleitung zum Gießen von Beton für eigene Gussobjekte",
+        "target_keyword": "beton gießen anleitung",
+        "category": "betonkunst-einstieg-grundlagen",
+        "article_type": "Anleitung",
+        "plan_slot": "3e2e7497f9b847d028fb9cdabd986c5bfe04bd40531a6e80a6c8b7cf15e10aa4"
+      },
+      "current_html_sha256": "7d60b4a04fffe8f81291de0503bd4873e376b7ea22b26b7bce2de9a257dbb65d"
+    },
+    {
+      "article_id": "article:6e6759f805fc5554a836f5ec",
+      "original_five_fields": {
+        "title": "Das passende Werkzeug für das Tretlager am Fahrrad",
+        "target_keyword": "tretlager werkzeug",
+        "category": "radfahren-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "eb88ed431ed8cf952005bbcc1076522ace95832b470d0b428f736404270c547a"
+      },
+      "current_html_sha256": "909fe75f8fa5e9cb179e5ba5f49fc9b28aafb99381556a243f6e88a564613f9e"
+    },
     {
       "article_id": "article:2d975de0677a7aba4169d069",
+      "original_five_fields": {
+        "title": "Ein Fahrradwerkzeugset für die eigene Werkstatt zusammenstellen",
+        "target_keyword": "fahrrad werkzeug set",
+        "category": "radfahren-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "81201ecdba40b858aa729e3519bfc4730e51af1e61ee39453f02be91a22ea37a"
+      },
+      "current_html_sha256": "9204067e306142c0d814d3606704713feb652be91bf4156113c87b3888a05dce"
+    },
+    {
+      "article_id": "article:4cd4dc8615a07ebd493e8978",
+      "original_five_fields": {
+        "title": "Werkzeug zum Öffnen von Uhren nach Gehäuseart",
+        "target_keyword": "uhr öffnen werkzeug",
+        "category": "uhren-reparieren-gehaeuse-abschluss",
+        "article_type": "Beratung",
+        "plan_slot": "de512bf5d6010668ca6e3b5c605df0de25fb3548a435d4d188c4acd90a1e873e"
+      },
+      "current_html_sha256": "46e77c80e352e5263875b03c3cbaa50fc1d41b26df95891ef9117d217bd305a9"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "table_checker",
       "findings": [
         {
-          "rule_id": "DE_AGREEMENT",
-          "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
-          "offset": 210,
-          "length": 20,
-          "replacements": [
-            "ein kleines Werkzeug"
-          ]
+          "article_id": "article:84f9688908d5911b9a594cb8",
+          "rule_id": "table.compact_labels",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "table_checker",
+            "proof_kind": "every_present_header_compact",
+            "actual_pass": false,
+            "article_html_sha256": "c17d1e511f709050e97e426b355c41f4f205e33dbc3a56d00146a38f4c091ef9"
+          }
         },
         {
-          "rule_id": "DE_SUBJECT_VERB_AGREEMENT",
-          "message": "Bitte prüfen, ob hier \"sind\" stehen sollte.",
-          "offset": 4655,
-          "length": 3,
-          "replacements": [
-            "sind"
-          ]
+          "article_id": "article:6e6759f805fc5554a836f5ec",
+          "rule_id": "table.compact_labels",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "table_checker",
+            "proof_kind": "every_present_header_compact",
+            "actual_pass": false,
+            "article_html_sha256": "909fe75f8fa5e9cb179e5ba5f49fc9b28aafb99381556a243f6e88a564613f9e"
+          }
         },
         {
-          "rule_id": "DE_AGREEMENT",
-          "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
-          "offset": 4967,
-          "length": 14,
-          "replacements": [
-            "einem Werkzeug",
-            "ein Werkzeug"
-          ]
+          "article_id": "article:2d975de0677a7aba4169d069",
+          "rule_id": "table.compact_labels",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "table_checker",
+            "proof_kind": "every_present_header_compact",
+            "actual_pass": false,
+            "article_html_sha256": "9204067e306142c0d814d3606704713feb652be91bf4156113c87b3888a05dce"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:84f9688908d5911b9a594cb8",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              130,
+              133,
+              165,
+              123,
+              97
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:84f9688908d5911b9a594cb8",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              130,
+              133,
+              165,
+              123,
+              97
+            ],
+            "min": 100,
+            "max": 220
+          }
+        },
+        {
+          "article_id": "article:6e6759f805fc5554a836f5ec",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              131,
+              161,
+              119,
+              111,
+              100
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:2d975de0677a7aba4169d069",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              164,
+              119,
+              131,
+              126,
+              95
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:2d975de0677a7aba4169d069",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              164,
+              119,
+              131,
+              126,
+              95
+            ],
+            "min": 100,
+            "max": 220
+          }
+        },
+        {
+          "article_id": "article:4cd4dc8615a07ebd493e8978",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              128,
+              117,
+              126,
+              165,
+              95
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:4cd4dc8615a07ebd493e8978",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              128,
+              117,
+              126,
+              165,
+              95
+            ],
+            "min": 100,
+            "max": 220
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:84f9688908d5911b9a594cb8",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "c17d1e511f709050e97e426b355c41f4f205e33dbc3a56d00146a38f4c091ef9"
+          }
+        },
+        {
+          "article_id": "article:6e6759f805fc5554a836f5ec",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "909fe75f8fa5e9cb179e5ba5f49fc9b28aafb99381556a243f6e88a564613f9e"
+          }
+        },
+        {
+          "article_id": "article:2d975de0677a7aba4169d069",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "9204067e306142c0d814d3606704713feb652be91bf4156113c87b3888a05dce"
+          }
+        },
+        {
+          "article_id": "article:4cd4dc8615a07ebd493e8978",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "46e77c80e352e5263875b03c3cbaa50fc1d41b26df95891ef9117d217bd305a9"
+          }
         }
       ]
     }
@@ -43,6 +290,203 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/9ac63edcb692ebafe424b21875004809206b56fb6c2992cf6cb0a30d4602fcc0.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "table_checker",
+      "findings": [
+        {
+          "article_id": "article:84f9688908d5911b9a594cb8",
+          "rule_id": "table.compact_labels",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "table_checker",
+            "proof_kind": "every_present_header_compact",
+            "actual_pass": false,
+            "article_html_sha256": "c17d1e511f709050e97e426b355c41f4f205e33dbc3a56d00146a38f4c091ef9"
+          }
+        },
+        {
+          "article_id": "article:6e6759f805fc5554a836f5ec",
+          "rule_id": "table.compact_labels",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "table_checker",
+            "proof_kind": "every_present_header_compact",
+            "actual_pass": false,
+            "article_html_sha256": "909fe75f8fa5e9cb179e5ba5f49fc9b28aafb99381556a243f6e88a564613f9e"
+          }
+        },
+        {
+          "article_id": "article:2d975de0677a7aba4169d069",
+          "rule_id": "table.compact_labels",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "table_checker",
+            "proof_kind": "every_present_header_compact",
+            "actual_pass": false,
+            "article_html_sha256": "9204067e306142c0d814d3606704713feb652be91bf4156113c87b3888a05dce"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "balance_checker",
+      "findings": [
+        {
+          "article_id": "article:84f9688908d5911b9a594cb8",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              130,
+              133,
+              165,
+              123,
+              97
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:84f9688908d5911b9a594cb8",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              130,
+              133,
+              165,
+              123,
+              97
+            ],
+            "min": 100,
+            "max": 220
+          }
+        },
+        {
+          "article_id": "article:6e6759f805fc5554a836f5ec",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              131,
+              161,
+              119,
+              111,
+              100
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:2d975de0677a7aba4169d069",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              164,
+              119,
+              131,
+              126,
+              95
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:2d975de0677a7aba4169d069",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              164,
+              119,
+              131,
+              126,
+              95
+            ],
+            "min": 100,
+            "max": 220
+          }
+        },
+        {
+          "article_id": "article:4cd4dc8615a07ebd493e8978",
+          "rule_id": "words.section_balance_ratio",
+          "evidence": {
+            "normal_section_words": [
+              128,
+              117,
+              126,
+              165,
+              95
+            ],
+            "max_ratio": 1.5
+          }
+        },
+        {
+          "article_id": "article:4cd4dc8615a07ebd493e8978",
+          "rule_id": "words.section_range",
+          "evidence": {
+            "normal_section_words": [
+              128,
+              117,
+              126,
+              165,
+              95
+            ],
+            "min": 100,
+            "max": 220
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:84f9688908d5911b9a594cb8",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "c17d1e511f709050e97e426b355c41f4f205e33dbc3a56d00146a38f4c091ef9"
+          }
+        },
+        {
+          "article_id": "article:6e6759f805fc5554a836f5ec",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "909fe75f8fa5e9cb179e5ba5f49fc9b28aafb99381556a243f6e88a564613f9e"
+          }
+        },
+        {
+          "article_id": "article:2d975de0677a7aba4169d069",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "9204067e306142c0d814d3606704713feb652be91bf4156113c87b3888a05dce"
+          }
+        },
+        {
+          "article_id": "article:4cd4dc8615a07ebd493e8978",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "46e77c80e352e5263875b03c3cbaa50fc1d41b26df95891ef9117d217bd305a9"
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
