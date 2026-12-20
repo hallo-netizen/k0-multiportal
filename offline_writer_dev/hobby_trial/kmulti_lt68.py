@@ -237,6 +237,12 @@ HAB_SOURCE_PRODUCT_SPELLINGS = {
     'https://www.olympia-vertrieb.de/de/produkte/sicherheit/alarmsysteme-uebersicht/zubehoer-fuer-alarmsysteme-protect-prohome-serie/ip-kamera-oc-1280-p.html': frozenset({'Protect-', 'ProHome-Anlagen', 'Protect-Alarmanlage', 'Protect', 'ProHome', 'Protect-Sensor', 'ProHome-Anlage'}),
     # Genuine current HAB LanguageTool findings; exact official source-bound names.
     'https://www.bticino.com/products/bt-363916': frozenset({'BTicino-Angebot', 'Linea', 'Classe', 'BTicino-Set', 'BTicino', 'BTicino-Gerätekombination', 'BTicino-Beispiel'}),
+    # Current original LT68 findings, run 50658376815; exact first-party names and compounds from the captured official sources.
+    'https://www.balter.de/video-tuersprechanlagen/591-balter-2-draht-set-silver-edelstahl-tuerstation-4260132686022.html': frozenset({'Balter', 'Balter-Set', 'Balter-Beispiel', 'Balter-Außenkamera', 'Balter-Modell'}),
+    'https://www.axis.com/de-de/products/axis-t91b47-pole-mount': frozenset({'Axis', 'AXIS'}),
+    'https://www.loxone.com/dede/kb/intercom/': frozenset({'Loxone', 'Loxone-Zentrale', 'Loxone-System', 'PoE', 'PoE-Netzwerk'}),
+    'https://help.axis.com/de-de/axis-camera-station-5': frozenset({'Axis', 'AXIS', 'Axis-Systemen', 'Axis-Geräten'}),
+    'https://help.axis.com/de-de/axis-q1786-le': frozenset({'Axis', 'Axis-Kamera'}),
 }
 
 def _original_hab_product_term(article, token):
