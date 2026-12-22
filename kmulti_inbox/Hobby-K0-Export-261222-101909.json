@@ -1,0 +1,111 @@
+{
+    "contract": "WP_K0_UPLOAD_PACKAGE_V1",
+    "publish_allowed": false,
+    "k0_intake": {
+        "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+        "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+        "item_count": 3,
+        "publish_allowed": false,
+        "content_or_format_payload_present": false,
+        "items": [
+            {
+                "title": "Fahrradwerkzeugsets von Wera nach Ausstattung auswählen",
+                "target_keyword": "wera fahrrad werkzeug set",
+                "category": "radfahren-vergleich-kaufberatung",
+                "article_type": "Beratung",
+                "plan_slot": "778dcd0d561d02c2ffde457220e8743368393951935cb5f0aa7d1fdab883cefd"
+            },
+            {
+                "title": "Feinmechanikerwerkzeug für präzise Arbeiten auswählen",
+                "target_keyword": "feinmechaniker werkzeug",
+                "category": "heimwerken-vergleich-kaufberatung",
+                "article_type": "Beratung",
+                "plan_slot": "17dc24c196b799b8a176fa6138a55a71a3f340364dc742b040aa1525735828f3"
+            },
+            {
+                "title": "Anleitung zum Aufbau eines BILLY Regals",
+                "target_keyword": "billy regal anleitung",
+                "category": "heimwerken-montieren-reparieren",
+                "article_type": "Anleitung",
+                "plan_slot": "54598134be6a3f8cb7d95e84a951164b14f493c06cc6ffef931cb015c5d6ad9d"
+            }
+        ],
+        "batch_sha256": "f3a5575b1398b51cffbb506abbc959aeb9c2031c403f63706f8a153f72f5c711"
+    },
+    "word_press_order_receipt": {
+        "contract": "WP_K0_SOURCE_RECEIPT_V1",
+        "source": "CENTRAL_WORDPRESS_ORDER_REGISTRY",
+        "site_host": "www.hobby-depot.de",
+        "publish_allowed": false,
+        "next_textmachine_metadata_batch": {
+            "contract": "PSERC_TEXTMACHINE_METADATA_BATCH_V2",
+            "status": "READY_FOR_TEXTMACHINE_METADATA_INTAKE",
+            "item_count": 3,
+            "publish_allowed": false,
+            "content_or_format_payload_present": false,
+            "items": [
+                {
+                    "title": "Fahrradwerkzeugsets von Wera nach Ausstattung auswählen",
+                    "target_keyword": "wera fahrrad werkzeug set",
+                    "category": "radfahren-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "778dcd0d561d02c2ffde457220e8743368393951935cb5f0aa7d1fdab883cefd"
+                },
+                {
+                    "title": "Feinmechanikerwerkzeug für präzise Arbeiten auswählen",
+                    "target_keyword": "feinmechaniker werkzeug",
+                    "category": "heimwerken-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "17dc24c196b799b8a176fa6138a55a71a3f340364dc742b040aa1525735828f3"
+                },
+                {
+                    "title": "Anleitung zum Aufbau eines BILLY Regals",
+                    "target_keyword": "billy regal anleitung",
+                    "category": "heimwerken-montieren-reparieren",
+                    "article_type": "Anleitung",
+                    "plan_slot": "54598134be6a3f8cb7d95e84a951164b14f493c06cc6ffef931cb015c5d6ad9d"
+                }
+            ],
+            "batch_sha256": "f3a5575b1398b51cffbb506abbc959aeb9c2031c403f63706f8a153f72f5c711"
+        },
+        "items": [
+            {
+                "metadata_binding": {
+                    "title": "Fahrradwerkzeugsets von Wera nach Ausstattung auswählen",
+                    "target_keyword": "wera fahrrad werkzeug set",
+                    "category": "radfahren-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "778dcd0d561d02c2ffde457220e8743368393951935cb5f0aa7d1fdab883cefd"
+                },
+                "order_id": "TXE-19b13b48ebf5ab17518cc7860380a719",
+                "article_id": "article:5008085023b89c1b6d8a2740",
+                "search_intent": "Wera Fahrradwerkzeugsets nach enthaltenen Werkzeugen und Reparaturaufgaben auswählen"
+            },
+            {
+                "metadata_binding": {
+                    "title": "Feinmechanikerwerkzeug für präzise Arbeiten auswählen",
+                    "target_keyword": "feinmechaniker werkzeug",
+                    "category": "heimwerken-vergleich-kaufberatung",
+                    "article_type": "Beratung",
+                    "plan_slot": "17dc24c196b799b8a176fa6138a55a71a3f340364dc742b040aa1525735828f3"
+                },
+                "order_id": "TXE-3e052db10bf46a66b148da39b12eaf7b",
+                "article_id": "article:11e1dfb8c6521d53eb6d7a03",
+                "search_intent": "Ein Feinmechaniker-Werkzeugset nach Schraubengrößen und Präzisionsarbeiten auswählen"
+            },
+            {
+                "metadata_binding": {
+                    "title": "Anleitung zum Aufbau eines BILLY Regals",
+                    "target_keyword": "billy regal anleitung",
+                    "category": "heimwerken-montieren-reparieren",
+                    "article_type": "Anleitung",
+                    "plan_slot": "54598134be6a3f8cb7d95e84a951164b14f493c06cc6ffef931cb015c5d6ad9d"
+                },
+                "order_id": "TXE-7bd3a03724de2814263c1a1498dc3dc7",
+                "article_id": "article:be560ffff5410dc239f628b2",
+                "search_intent": "Ein BILLY-Regal anhand der notwendigen Montageschritte richtig zusammenbauen"
+            }
+        ],
+        "manifest_sha256": "d48b56b3a62c1c5394127ec3342e7234c9d6b747c0e8027e08726e411b8ddcae"
+    }
+}
