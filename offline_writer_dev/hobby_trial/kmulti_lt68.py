@@ -18,6 +18,8 @@ ENGINE='LanguageTool 6.8'
 # Exact, independently documented sports term. This is the single LT owner
 # decision, not a later editorial or release re-check.
 OFFICIAL_SPECIALIST_TERMS = {
+    # Exact frozen Hab WordPress category label; genuine LT68 finding run 51020687554.
+    'PoE-Netzwerk': 'https://hab-und-bewahr.de/category/c23-poe-netzwerk-fuer-kameras-und-sensoren-richtig-planen-97700fccca/',
     # Original LT68 findings 48369475298; exact specialist names verified in original sources.
     'Andentanne': 'https://de.wikipedia.org/wiki/Chilenische_Araukarie',
     'Slicer': 'https://help.prusa3d.com/de/article/erster-druck-mit-prusaslicer-3-0_1079761',
@@ -164,6 +166,17 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
 # Exact spelling of names in verified original Hab source references.
 # Keep the normal spelling rule active for all unrelated words and sources.
 HAB_SOURCE_PRODUCT_SPELLINGS = {
+    # Actual original LT68 findings run 51020687554; exact verified source-bound spellings.
+    'https://assets.legrand.com/general/legrand-fr/pc/cam%C3%A9ra%20ext%C3%A9rieure.pdf': frozenset({'NOC-PRO'}),
+    'https://www.ezviz.com/de/product/EP7/60745': frozenset({'EZVIZ'}),
+    'https://help.axis.com/de-de/axis-companion-eye-lve': frozenset({'Axis', 'LVE'}),
+    'https://www.annke.com/products/c800': frozenset({'ANNKE', 'PoE'}),
+    'https://www.annke.com/products/annke-4k-8mp-poe-security-camera-system': frozenset({'ANNKE', 'ANNKE-Komplettsystem', 'ANNKE-System', 'PoE'}),
+    'https://www.doorbird.com/de/sip': frozenset({'DoorBird'}),
+    'https://www.axis.com/dam/public/54/fd/f2/datasheet-axis-a8207-ve-mkii-network-video-door-station-de-DE-468095.pdf': frozenset({'Axis', 'Axis-Türstation', 'Axis-Beispiel'}),
+    'https://agshome.com/pages/about-us': frozenset({'AGSHOME'}),
+    'https://blaupunkt-sicherheitssysteme.de/produkt/smart-home-alarmanlage-starterset-q3600-kit/': frozenset({'PIR-Kamera'}),
+    'https://metzlergmbh.de/faq/dokument/728/montageanleitung-vdm10.pdf': frozenset({'PoE'}),
     # Original LT68 run 48595486937, 19-article Hab source receipt 90475236.
     # Exact first-party spelling and regular technical compounds from verified source URLs.
     'https://reolink.com/blog/security-cameras-through-behind-window-glass/': frozenset({'Reolink'}),
