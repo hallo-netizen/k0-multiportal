@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "a1dcb97aca098860d87003a2c90ea32ab1632b08c8429dfc1b0a67401badcc90",
   "original_article_ids": [
     "article:8aa6bcf15175d9d27048983c",
@@ -17,8 +18,410 @@
     "article:83c8d637556625570fd07637",
     "article:30f901a480c06b265b40c932"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:7d272e2cec462e2a3a9c6112\",\"findings\":[{\"evidence\":{\"duplicate_sentence_count\":1},\"rule_id\":\"surface.repetition_forbidden\"}],\"plan_slot\":\"ca69758d4f94b77ef7396706ecb5b2870e5c2c506291fa211c25e6c7dc1def73\",\"rule_ids\":[\"surface.repetition_forbidden\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:8aa6bcf15175d9d27048983c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "r eine Position fest.\n\nDas Datenblatt der Netatmo NOC-PRO nennt einen dimmbaren LED-Strahler in einem Kamer"
+    },
+    {
+      "article_id": "article:8aa6bcf15175d9d27048983c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "meragerät mit dimmbarem Strahler, wie der Netatmo NOC-PRO, bleibt die Lesbarkeit der Hausnummer separat zu "
+    },
+    {
+      "article_id": "article:08a779b21622ef54d705053d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ingangsbereichs kombinieren möchtest. Die Netatmo NOC-PRO kann laut Datenblatt eine vorhandene Außenleuchte"
+    },
+    {
+      "article_id": "article:08a779b21622ef54d705053d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Vorhandene Befestigung und Anschluss\n\nDie Netatmo NOC-PRO ist laut Datenblatt für den Außenbereich vorgeseh"
+    },
+    {
+      "article_id": "article:08a779b21622ef54d705053d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "alt auf Meldungen zugreifen soll. Für die Netatmo NOC-PRO nennt das Datenblatt eine App für den Zugriff auf"
+    },
+    {
+      "article_id": "article:08a779b21622ef54d705053d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "enen Wandfläche und des Lichtbedarfs. Die Netatmo NOC-PRO kann laut technischem Datenblatt eine vorhandene "
+    },
+    {
+      "article_id": "article:08a779b21622ef54d705053d",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "itt und der Zugriff. Bei einem Kombigerät gehören außerdem der gemeinsame Montageort und die Stromversorgung"
+    },
+    {
+      "article_id": "article:08a779b21622ef54d705053d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "lanung hilfreich sein. Das Datenblatt der Netatmo NOC-PRO beschreibt sie ausdrücklich als Ersatz für vorhan"
+    },
+    {
+      "article_id": "article:e70c3486272ebeaaf7b3ccc0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ein Stromanschluss vorhanden ist. Bei der EP7 von EZVIZ wird die Außentürklingel mit einem Akku oder eine"
+    },
+    {
+      "article_id": "article:55ab0631bdee78bee8a244ee",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "allein bestimmt noch nicht den passenden Einsatz. Axis beschreibt die Companion Eye LVE als kleine Dome-"
+    },
+    {
+      "article_id": "article:55ab0631bdee78bee8a244ee",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "senden Einsatz. Axis beschreibt die Companion Eye LVE als kleine Dome-Kamera für den Außenbereich. Dane"
+    },
+    {
+      "article_id": "article:55ab0631bdee78bee8a244ee",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "mera ihre gesamte Umgebung gleichzeitig erfasst.\n\nAxis führt beispielsweise die Companion Eye LVE als Do"
+    },
+    {
+      "article_id": "article:55ab0631bdee78bee8a244ee",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "sst.\n\nAxis führt beispielsweise die Companion Eye LVE als Dome-Kamera für den Außenbereich. Prüfe bei e"
+    },
+    {
+      "article_id": "article:55ab0631bdee78bee8a244ee",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "htbild\n\nInfrarotbeleuchtung\n\nTest bei Dunkelheit\n\nVandalismusschutz\n\nIK08 beim Außenmodell\n\nKonkrete Schutzklasse\n\nBe"
+    },
+    {
+      "article_id": "article:55ab0631bdee78bee8a244ee",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rete Schutzklasse\n\nBeim Außenmodell Companion Eye LVE sind Infrarotbeleuchtung sowie ein Schutz gegen V"
+    },
+    {
+      "article_id": "article:55ab0631bdee78bee8a244ee",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ebenso wichtig wie am Tag. Die Axis Companion Eye LVE besitzt laut Dokumentation WDR-Technik und Infrar"
+    },
+    {
+      "article_id": "article:55ab0631bdee78bee8a244ee",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rete Gerätefreigabe maßgeblich. Die Companion Eye LVE nennt Axis als Außenkamera mit Schutz gegen Vanda"
+    },
+    {
+      "article_id": "article:55ab0631bdee78bee8a244ee",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "efreigabe maßgeblich. Die Companion Eye LVE nennt Axis als Außenkamera mit Schutz gegen Vandalismus gemä"
+    },
+    {
+      "article_id": "article:55ab0631bdee78bee8a244ee",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "lbezeichnung und die Aussagen zum Einsatzort. Bei Axis gibt es sowohl Dome-Kameras für den Innenraum als"
+    },
+    {
+      "article_id": "article:55ab0631bdee78bee8a244ee",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "te ebenso stimmen wie der benötigte Blickbereich. Axis bietet Beispiele für beide Einsatzorte an.\n\nKläre"
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Für die Überwachung von Haus und Grundstück führt ANNKE einzelne Kameras und zusammengestellte Systeme. D"
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rt beispielsweise die C800 als 4K-Außenkamera mit PoE. Frage bei der Auswahl zuerst, welche Teile des e"
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ne möglichst hohe Anzahl an Kameras festzulegen.\n\nANNKE nennt die C800 als Außenkamera mit 4K-Auflösung u"
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Außenkamera mit 4K-Auflösung und Versorgung über PoE. Überlege anhand deines Gebäudes, ob eine solche "
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "mit Speicheroption\n\nDie genannte Einzelkamera von ANNKE verfügt laut Produktseite über ein integriertes M"
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Kanäle, 2 TB\n\nGemeinsame Verwaltung\n\nDas genannte ANNKE-Komplettsystem kombiniert vier Kameras mit einem Achtkanalrecord"
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "steckplatz.\n\nMehrere Kameras gemeinsam betreiben\n\nANNKE führt ein Überwachungssystem aus vier Kameras, ei"
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "\n\nKläre bei einer Anlage mit mehreren Komponenten außerdem, welche Leitungen und welches Zubehör tatsächlich"
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "t enthalten sind. Für Fragen zum Netzwerk liefert PoE-Netzwerk für Kameras und Sensoren richtig planen weitere O"
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bedingungen möglichst nahekommt. Für das genannte ANNKE-System beschreibt der Hersteller Farb- und Infrarot-Nach"
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "zwischen Einzelgerät und Komplettsystem hängt bei ANNKE besonders von den geplanten Kameraplätzen und der"
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " nachvollziehbar bedient werden kann.\n\nFazit\n\nFür ANNKE Überwachungskameras solltest du vor allem die Anz"
+    },
+    {
+      "article_id": "article:6bde687fcbdbe727ab35609f",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nt als Beispiel für eine einzelne Außenkamera mit PoE und Speicherkartenplatz.\n\nEin System mit Recorder"
+    },
+    {
+      "article_id": "article:957390057dcb023f88311f29",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "vorhandene Netzwerkgeräte angenommen werden soll. DoorBird stattet seine Video-Türstationen nach eigenen Ang"
+    },
+    {
+      "article_id": "article:957390057dcb023f88311f29",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "m Gebäude nutzen? Notiere diese Wünsche einzeln.\n\nDoorBird beschreibt die eigenen Video-Türstationen als Ger"
+    },
+    {
+      "article_id": "article:957390057dcb023f88311f29",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en als Geräte zur Integration in SIP-Telefone und Heimautomationssysteme. Frage für die konkrete Kombination nach dem unte"
+    },
+    {
+      "article_id": "article:957390057dcb023f88311f29",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": ".\n\nBei der Planung von Netzwerkanschlüssen bietet PoE-Netzwerk für Kameras und Sensoren richtig planen weitere H"
+    },
+    {
+      "article_id": "article:957390057dcb023f88311f29",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\nKlingelruf\n\nSIP-Telefon\n\nRufannahme\n\nKamerabild\n\nVideofähiges Bediengerät\n\nBildübertragung\n\nGespräch\n\nInnenstel"
+    },
+    {
+      "article_id": "article:957390057dcb023f88311f29",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rfreigabe\n\nZutrittssystem\n\nBerechtigte Bedienung\n\nDoorBird beschreibt die SIP-Integration in Telefone und He"
+    },
+    {
+      "article_id": "article:957390057dcb023f88311f29",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rd beschreibt die SIP-Integration in Telefone und Heimautomationssysteme, während die Axis-Türstation zusätzlich Möglichke"
+    },
+    {
+      "article_id": "article:957390057dcb023f88311f29",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " Telefone und Heimautomationssysteme, während die Axis-Türstation zusätzlich Möglichkeiten zur Zutrittskontrolle bi"
+    },
+    {
+      "article_id": "article:957390057dcb023f88311f29",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "er eine Vorführung am konkreten Bediengerät.\n\nBei DoorBird ist die SIP-Integration für Audio- und Videokommu"
+    },
+    {
+      "article_id": "article:957390057dcb023f88311f29",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "dienkonzept wählst.\n\nKommunikation von unterwegs\n\nDoorBird weist darauf hin, dass SIP zwar in lokalen Netzwe"
+    },
+    {
+      "article_id": "article:957390057dcb023f88311f29",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n.\n\nTüröffnung und Systemwahl\n\nDie Türstation von Axis verbindet Videosicherheit, Gegensprechen und die "
+    },
+    {
+      "article_id": "article:957390057dcb023f88311f29",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "esehenen Bediengeräte in die Auswahl einbeziehen. DoorBird dokumentiert ein SIP-Modul für seine Video-Türsta"
+    },
+    {
+      "article_id": "article:89fb92a6b030dd2efba2fbd5",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "estbild an einem vergleichbar gelegenen Eingang.\n\nAxis nennt bei seiner beschriebenen Türstation unter a"
+    },
+    {
+      "article_id": "article:89fb92a6b030dd2efba2fbd5",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n.\n\nBedienung und Sicherheit getrennt beurteilen\n\nEZVIZ nennt bei der EP7 Livebild, Wiedergabe und Gegens"
+    },
+    {
+      "article_id": "article:89fb92a6b030dd2efba2fbd5",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "leiche die Vorführungen der ausgewählten Anlagen. Axis nennt beispielsweise ausdrücklich Funktionen zur "
+    },
+    {
+      "article_id": "article:b9d0c2f6cc9a09205dc4a1c1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ritt miteinander zu verbinden. Die Türstation von Axis kombiniert laut Hersteller Video, Gegensprechen u"
+    },
+    {
+      "article_id": "article:b9d0c2f6cc9a09205dc4a1c1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " nach Vereinbarung\n\nZuständigkeit festhalten\n\nDie Axis-Türstation verbindet Video und Gespräch mit der Möglichkeit "
+    },
+    {
+      "article_id": "article:b9d0c2f6cc9a09205dc4a1c1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ang festgelegt werden.\n\nZutritt ohne Besucherruf\n\nAxis nennt für die beschriebene Türstation einen integ"
+    },
+    {
+      "article_id": "article:b9d0c2f6cc9a09205dc4a1c1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "möchten.\n\nVerbindung zur Tür und zum Bediengerät\n\nAxis führt bei der genannten Türstation einen HDMI-Aus"
+    },
+    {
+      "article_id": "article:b9d0c2f6cc9a09205dc4a1c1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "sfälle, nicht nur anhand der Kameraauflösung. Das Axis-Beispiel zeigt, dass Video, Gespräch und integrierbare Zut"
+    },
+    {
+      "article_id": "article:b9d0c2f6cc9a09205dc4a1c1",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "rden. Frage für deine Anlage nach dem Gesamtumfang einschließlich Tür und Bediengeräten.\n\nBitte den Fachbetrieb um "
+    },
+    {
+      "article_id": "article:b9d0c2f6cc9a09205dc4a1c1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Ein integrierter RFID-Leser mit Tastatur, wie ihn Axis nennt, bietet hierfür einen konkreten Ansatzpunkt"
+    },
+    {
+      "article_id": "article:8f8fbe7ec4f7b58f913ffacf",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "einer Leitungen und zur erforderlichen Ausstattung einschließlich eventuell benötigter Systemgeräte.\n\nNotiere bei d"
+    },
+    {
+      "article_id": "article:b9a4e123c571bc95aa49b1a9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bei einer Alarmanlage mit Kamera von AGSHOME solltest du zunächst überlegen, ob du einzelne Be"
+    },
+    {
+      "article_id": "article:b9a4e123c571bc95aa49b1a9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "h trotz eingeschalteter Anlage im Haus befinden.\n\nAGSHOME beschreibt für seine Alarmanlagen Tür- und Fenste"
+    },
+    {
+      "article_id": "article:b9a4e123c571bc95aa49b1a9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "uf den gewünschten privaten Aufnahmebereich.\n\nBei AGSHOME nennt der Anbieter Kameramodelle, bei denen eine "
+    },
+    {
+      "article_id": "article:b9a4e123c571bc95aa49b1a9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "dung\n\nAblauf vorführen\n\nDie Selbstdarstellung von AGSHOME umfasst Alarmanlagen und Kameraklingeln, aber die"
+    },
+    {
+      "article_id": "article:b9a4e123c571bc95aa49b1a9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n Geräten.\n\nGemeinsames System oder Einzelgeräte\n\nAGSHOME nennt auch integrierte Sicherheitslösungen in sei"
+    },
+    {
+      "article_id": "article:b9a4e123c571bc95aa49b1a9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nötigten Bestandteile in einer Liste zusammen. Da AGSHOME Alarmanlagen mit Tür- und Fenstersensoren sowie B"
+    },
+    {
+      "article_id": "article:b9a4e123c571bc95aa49b1a9",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "icht.\n\nFazit\n\nFür eine Alarmanlage mit Kamera von AGSHOME kommt es nicht allein auf die Marke an. Bestimme,"
+    },
+    {
+      "article_id": "article:7d272e2cec462e2a3a9c6112",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "er Blaupunkt-Servicepartner nennt für das Set die PIR-Kamera IRC-P5. Frage im konkreten Angebot, ob diese Kame"
+    },
+    {
+      "article_id": "article:83c8d637556625570fd07637",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nnenstation je nach Version ein Netzwerkkabel mit PoE oder eine Zweidrahtleitung zur Versorgung. Kläre "
+    },
+    {
+      "article_id": "article:83c8d637556625570fd07637",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " die sich auf das angebotene Modell beziehen. Die VDM10-Innenstation verfügt laut Produktseite über WLA"
+    },
+    {
+      "article_id": "article:83c8d637556625570fd07637",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "det die Stromversorgung seiner Funkklingeln; beim VDM10-Beispiel betrifft die WLAN-Angabe die Innenstat"
+    }
+  ],
   "publish_allowed": false
 }
