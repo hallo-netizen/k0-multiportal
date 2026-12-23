@@ -168,6 +168,10 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
 # Exact spelling of names in verified original Hab source references.
 # Keep the normal spelling rule active for all unrelated words and sources.
 HAB_SOURCE_PRODUCT_SPELLINGS = {
+    # Original LT68 findings 51311587944; exact names and regular compounds from captured first-party product pages.
+    'https://www.tp-link.com/de/home-networking/cloud-camera/tapo-c200/v3/': frozenset({'Tapo', 'Tapo-Modell', 'Tapo-Beispiel'}),
+    'https://www.avitec24.de/tuersprechanlage-sprechanlage-mit-kamera/a-100099': frozenset({'Avitec', 'Avitec-Set', 'Avitec-Angebot', 'Avitec-Beispiel', 'Avitec-Sets', 'Avitec-Türsprechanlage'}),
+    'https://www.doorline-tuersprechanlagen.de/produkte/videotuerklingeln/doorline-cam': frozenset({'DoorLine', 'DoorLine-Modellen', 'DoorLine-Komponenten', 'DoorLine-Modelle'}),
     # Actual original LT68 findings run 51020687554; exact verified source-bound spellings.
     'https://assets.legrand.com/general/legrand-fr/pc/cam%C3%A9ra%20ext%C3%A9rieure.pdf': frozenset({'NOC-PRO'}),
     'https://www.ezviz.com/de/product/EP7/60745': frozenset({'EZVIZ'}),
