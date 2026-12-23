@@ -540,6 +540,8 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
     except Exception:
         actual={}
     for slug in sorted(wanted-set(actual)):
+        if slug in actual:
+            continue
         api='https://'+host+'/wp-json/wp/v2/categories?'+urlencode(
             {'slug':slug,'per_page':1})
         try:
@@ -598,6 +600,30 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
                                 and final.hostname==host):
                             choices=json.loads(result.read(262144))
                             if isinstance(choices,list):
+                                # A transport timeout is not a negative category
+                                # decision. Reuse this very same original issuer
+                                # response for exact, unique requested slugs.
+                                # No inferred URL, alternate source or additional QA.
+                                if isinstance(exc,(TimeoutError,ConnectionError,ConnectionResetError,OSError)):
+                                    for pending in sorted(wanted-set(actual)):
+                                        exact=[m for m in choices if isinstance(m,dict)
+                                               and m.get('slug')==pending]
+                                        if len(exact)!=1:
+                                            continue
+                                        entry=exact[0]
+                                        dest=urlparse(entry.get('link',''))
+                                        name=entry.get('name')
+                                        parent=entry.get('parent')
+                                        if (type(entry.get('id')) is int and entry['id']>0
+                                                and isinstance(name,str) and name.strip()
+                                                and type(parent) is int and parent>=0
+                                                and dest.scheme=='https' and dest.hostname==host
+                                                and not dest.query and not dest.fragment
+                                                and dest.path.startswith('/category/')):
+                                            actual[pending]={'category_id':entry['id'],
+                                                'category_name':name.strip(),
+                                                'parent_category_id':parent,
+                                                'canonical_path':dest.path}
                                 for match in choices:
                                     if not isinstance(match,dict):
                                         continue
@@ -618,6 +644,8 @@ def bind_original_wordpress_category_links(package, draft, source_receipt):
                                             'canonical_path':actual_link.path})
             except Exception:
                 pass
+            if slug in actual:
+                continue
             return {'status':'ORIGINAL_WORDPRESS_LIVE_CATEGORY_READBACK_UNAVAILABLE',
                     'verified':False,'source_receipt':source_receipt,
                     'failed_slug':slug,'reason':type(exc).__name__+': '+str(exc)[:180],
