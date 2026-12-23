@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "7fc1bb5b0e7a7c3e8d7b4dde26f2ddb30b12b074ffb409f0868fe24ef936202e",
   "original_article_ids": [
     "article:e9b5399e8de0404b766c61df",
@@ -17,8 +18,260 @@
     "article:7545485ff8f1bae2d759feaa",
     "article:2860782364b3440ba9272f98"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:e9b5399e8de0404b766c61df\",\"findings\":[{\"evidence\":{\"first_column\":[\"Speicherung am Gerät\",\"Mehrere Kameras\",\"Lokale Bedienung\",\"Fernzugriff\"],\"headers\":[\"Anforderung\",\"Mögliche Lösung\",\"Vor dem Kauf prüfen\"]},\"rule_id\":\"table.compact_labels\"},{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"00\",\"unit\":\"Die Tapo C200 V3 führt neben dem lokalen Speicher einen Cloud-Die\"}]},\"rule_id\":\"facts.numeric_claim_supported\"}],\"plan_slot\":\"20489b4f62f87c69197f8f19e9e4d696b3583402a5bef78634365256a327d70a\",\"rule_ids\":[\"table.compact_labels\",\"facts.numeric_claim_supported\"]},{\"article_id\":\"article:a2a1809fdaaf2050e472f0b6\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"so begleitest du die montage\",\"kritische arbeiten und typische fehler\"]},\"rule_id\":\"heading.natural_concrete_section_language\"},{\"evidence\":{\"expected\":[\"intro\",\"preparation\",\"steps\",\"table\",\"risks\",\"mistakes\",\"verification\",\"conclusion\",\"further_information\"],\"observed\":[\"intro\",\"preparation\",\"steps\",\"table\",\"risks\",\"verification\",\"body-5\",\"conclusion\",\"further_information\"]},\"rule_id\":\"structure.section_order\"}],\"plan_slot\":\"caeef5a880bcaa91ccb6b277d1f8c0e85855b52b1c4d4a24a1b40a52f04b5fca\",\"rule_ids\":[\"heading.natural_concrete_section_language\",\"structure.section_order\"]},{\"article_id\":\"article:1a1db33de66adb7081f6f688\",\"findings\":[{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"00\",\"unit\":\"Bei der Tapo C200 V3 beträgt der mechanische horizontale Schwenkb\"},{\"number\":\"00\",\"unit\":\"TP-Link nennt für die Tapo C200 V3 ein eingebautes Mikrofon und e\"},{\"number\":\"00\",\"unit\":\"Wähle eine Kamera mit Rundumblick auf Grundlage der tatsächlich b\"}]},\"rule_id\":\"facts.numeric_claim_supported\"}],\"plan_slot\":\"8fbf320479897d16ef4b1bcdfbe5a754a8f85252115b705618e3ee4aea3711e1\",\"rule_ids\":[\"facts.numeric_claim_supported\"]},{\"article_id\":\"article:88e2c0a73809e10bb09915e9\",\"findings\":[{\"evidence\":{\"first_column\":[\"Zweidrahtsystem\",\"Netzwerksystem\",\"Außenstation\",\"Innenstation\"],\"headers\":[\"Komponente\",\"Auswahlfrage\",\"Vor dem Kauf klären\"]},\"rule_id\":\"table.compact_labels\"}],\"plan_slot\":\"93e63212e90ec685bb4067d39aa565f5e26f4ad3fb3cac1f96d2275ee65aa864\",\"rule_ids\":[\"table.compact_labels\"]},{\"article_id\":\"article:24ca52accaa58f4305179c94\",\"findings\":[{\"evidence\":{\"first_column\":[\"Versorgung\",\"Bild\",\"Ton\",\"Kosten\"],\"headers\":[\"Kriterium\",\"Klingel mit Akku\",\"Klingel mit fester Versorgung\"]},\"rule_id\":\"table.compact_labels\"},{\"evidence\":{\"expected\":[\"intro\",\"options\",\"body-2\",\"table\",\"body-3\",\"body-4\",\"comparison\",\"conclusion\",\"further_information\"],\"observed\":[\"intro\",\"options\",\"comparison\",\"table\",\"body-3\",\"body-4\",\"decision\",\"conclusion\",\"further_information\"]},\"rule_id\":\"structure.section_order\"},{\"evidence\":{\"actual\":2,\"minimum\":4},\"rule_id\":\"structure.list_minimum_items\"}],\"plan_slot\":\"3d04ed1418158608e4ae9d5d91a49837f079148191f8802aad49ffac2551e90d\",\"rule_ids\":[\"table.compact_labels\",\"structure.section_order\",\"structure.list_minimum_items\"]},{\"article_id\":\"article:573c95fd6da401a69c68c6f4\",\"findings\":[{\"evidence\":{\"prose_units\":21,\"untraced_unit_samples\":[\"Unter Kameras & Datenschutz findest du weitere Informationen zum Einsatz vo\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"}],\"plan_slot\":\"0e023b0ad69ea402802b27b142a33e5fe65badc7f074bfa1f4d463d6d392cc16\",\"rule_ids\":[\"facts.visible_unit_fact_refs\"]},{\"article_id\":\"article:f96ce82814649f2fb71137ab\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"familienhaus\",\"kamera\",\"klingelanlage\",\"planen\",\"siebenfamilienhaus\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"914435902ce98943be88492ea0f621537f4734bbea938445090f92fba3a490ab\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:3e84d1f22ff5d564ef2ab821\",\"findings\":[{\"evidence\":{\"conclusion_refs\":[\"0b0b9686bec9f612\"],\"new_untraced_claims\":[{\"paragraph\":\"Berücksichtige die Sicherung der Gebäudezugänge und überlege, welche konkrete Aufgabe zusä\",\"referenced\":[]}],\"previously_traced_ids\":[\"0b0b9686bec9f612\",\"0f06bb61535558f1\",\"c05662bdce43884a\"]},\"rule_id\":\"facts.conclusion_no_new_untraced_facts\"},{\"evidence\":{\"headings_not_supported_by_section\":[\"was bleibt nach der installation zu tun\"]},\"rule_id\":\"heading.natural_concrete_section_language\"},{\"evidence\":{\"prose_units\":21,\"untraced_unit_samples\":[\"Wenn du die Benachrichtigung einer Kamera erhältst und der Verdacht auf ein\",\"Wenn ein Ereignis aufgenommen wurde und du eine mögliche Straftat vermutest\",\"Berücksichtige die Sicherung der Gebäudezugänge und überlege, welche konkre\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"}],\"plan_slot\":\"52d282fb853f6e018b1f4a5047d40a75964b309c69695cfc8a146c94b76ced86\",\"rule_ids\":[\"facts.conclusion_no_new_untraced_facts\",\"heading.natural_concrete_section_language\",\"facts.visible_unit_fact_refs\"]},{\"article_id\":\"article:906d0c850ba362e379a7ea8f\",\"findings\":[{\"evidence\":{\"conclusion_refs\":[\"ebb7fd28e9068454\",\"f5671c0b164a2046\"],\"new_untraced_claims\":[{\"paragraph\":\"Kläre zunächst, wer die Kamera betreibt und welcher Bereich zu welchem Zweck erfasst wird.\",\"referenced\":[]}],\"previously_traced_ids\":[\"28573f305994b1a2\",\"ebb7fd28e9068454\",\"f5671c0b164a2046\"]},\"rule_id\":\"facts.conclusion_no_new_untraced_facts\"},{\"evidence\":{\"first_column\":[\"Bildaufnahme\",\"Tonaufnahme\",\"Datenschutz\",\"Betreiber\"],\"headers\":[\"Fragestellung\",\"Darauf kommt es an\",\"Nächster Schritt\"]},\"rule_id\":\"table.compact_labels\"},{\"evidence\":{\"prose_units\":21,\"untraced_unit_samples\":[\"Unter Kameras & Datenschutz findest du weitere Hinweise zu den Grenzen der \",\"Kläre zunächst, wer die Kamera betreibt und welcher Bereich zu welchem Zwec\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"}],\"plan_slot\":\"e7e1a08261848f16642f727dc6464bb8715072f22a8798e78498018bf4ae4f1d\",\"rule_ids\":[\"facts.conclusion_no_new_untraced_facts\",\"table.compact_labels\",\"facts.visible_unit_fact_refs\"]},{\"article_id\":\"article:2860782364b3440ba9272f98\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"hauseingang\",\"kamera\",\"telegärtner\",\"türsprechanlage\",\"türsprechanlagen\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"6f8e5ee696717426bb23a91979534053a3f4fac764ac53bc2ea54f37c02115ae\",\"rule_ids\":[\"heading.intent_binding\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:e9b5399e8de0404b766c61df",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "er im eigenen Zuhause speichern möchtest. Bei der Tapo C200 der Version V3 sitzt der Steckplatz für die "
+    },
+    {
+      "article_id": "article:e9b5399e8de0404b766c61df",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ewünschter Zugriffsdienst\n\nBenötigtes Konto\n\nBeim Tapo-Beispiel befindet sich der Kartensteckplatz am Gerät. Desh"
+    },
+    {
+      "article_id": "article:e9b5399e8de0404b766c61df",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "der Verzicht auf die Cloud bedeutet\n\nDas genannte Tapo-Modell führt neben dem lokalen Speicher einen Cloud-Dien"
+    },
+    {
+      "article_id": "article:1a1db33de66adb7081f6f688",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n einem Standort aus betrachten möchtest. Bei der Tapo C200 der Version V3 nennt TP-Link einen horizonta"
+    },
+    {
+      "article_id": "article:1a1db33de66adb7081f6f688",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "räteauswahl schriftlich fest.\n\nBeim beschriebenen Tapo-Modell beträgt der mechanische horizontale Schwenkbereic"
+    },
+    {
+      "article_id": "article:1a1db33de66adb7081f6f688",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "stabiler Standort\n\nSicht im Raum betrachten\n\nBeim Tapo-Beispiel unterscheiden sich der mechanische Schwenkbereich"
+    },
+    {
+      "article_id": "article:1a1db33de66adb7081f6f688",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " sehen möchtest. Der horizontale Sichtbereich der Tapo C200 V3 ist laut Hersteller mit 360 Grad angegebe"
+    },
+    {
+      "article_id": "article:88e2c0a73809e10bb09915e9",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": " sollen.\n\nDie Basic Line richtet sich laut Goliath insbesondere an Einfamilienhäuser. Wenn dein Gebäude mehrere W"
+    },
+    {
+      "article_id": "article:88e2c0a73809e10bb09915e9",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "bäude. Die Basic Line richtet sich laut Hersteller insbesondere an Einfamilienhäuser. Bei mehreren Wohnungen soll"
+    },
+    {
+      "article_id": "article:24ca52accaa58f4305179c94",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ät unter unterschiedlichen Lichtverhältnissen und Mikrofonqualität zählen zu den veröffentlichten Prüfbereichen der "
+    },
+    {
+      "article_id": "article:24ca52accaa58f4305179c94",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "teilen\n\nBei der Stiftung Warentest floss auch die Mikrofonqualität in die Tonprüfung ein. Beziehe dieses Kriterium b"
+    },
+    {
+      "article_id": "article:24ca52accaa58f4305179c94",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "weise zu schließen.\n\nPrüfe bei einer Besichtigung außerdem, wie der Bildausschnitt zur Lage deines Eingangs "
+    },
+    {
+      "article_id": "article:24ca52accaa58f4305179c94",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "fergebnissen ableiten\n\nDie Stiftung Warentest hat Mikrofonqualität und Bildqualität bei unterschiedlichen Lichtverhä"
+    },
+    {
+      "article_id": "article:f96ce82814649f2fb71137ab",
+      "rule": "DER_SCHILD",
+      "message": "'Schild' im Sinne von 'Zeichen, Tafel' ist ein Neutrum.",
+      "excerpt": "ge auch nach einer Lösung für künftige Änderungen der Namensschilder.\n\nWohnungen und Eingänge erfassen\n\nRufzuordnung"
+    },
+    {
+      "article_id": "article:3e84d1f22ff5d564ef2ab821",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "ten aber keine Garantie gegen einen Einbruch. Die Polizeiliche Kriminalprävention erläutert in einer Broschüre z"
+    },
+    {
+      "article_id": "article:3e84d1f22ff5d564ef2ab821",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "zu wollen.\n\nWie eine Kamera abschrecken kann\n\nDie Polizeiliche Kriminalprävention beschreibt für viele Täter ein"
+    },
+    {
+      "article_id": "article:3e84d1f22ff5d564ef2ab821",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "he Fragen zum konkreten Standort klären. Besprich außerdem mit den Bewohnern, welche Personen die Aufnahmen "
+    },
+    {
+      "article_id": "article:3e84d1f22ff5d564ef2ab821",
+      "rule": "DE_CASE",
+      "message": "Außer am Satzanfang werden nur Nomen und Eigennamen großgeschrieben.",
+      "excerpt": "azit\n\nJa, Kameras können abschreckend wirken. Die Polizeiliche Kriminalprävention betont allerdings, dass Videoü"
+    },
+    {
+      "article_id": "article:9278d88c5eecd7161914d5c3",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bei einer Türsprechanlage mit Kamera von Avitec solltest du den tatsächlichen Setumfang und die A"
+    },
+    {
+      "article_id": "article:9278d88c5eecd7161914d5c3",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "allation prüfen. Für ein konkretes Beispiel führt Avitec ein Komplettset einschließlich Transformator auf."
+    },
+    {
+      "article_id": "article:9278d88c5eecd7161914d5c3",
+      "rule": "KOMMA_VOR_ERLAEUTERUNG",
+      "message": "Vor einer nachgestellten Erläuterung steht üblicherweise ein Komma.",
+      "excerpt": "in konkretes Beispiel führt Avitec ein Komplettset einschließlich Transformator auf. Entscheidend ist, welche Außen"
+    },
+    {
+      "article_id": "article:9278d88c5eecd7161914d5c3",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en Anschluss benötigt werden.\n\nPrüfe das konkrete Avitec-Set mit seiner Artikelnummer, der vorhandenen Install"
+    },
+    {
+      "article_id": "article:9278d88c5eecd7161914d5c3",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ation und den gewünschten Bedienplätzen.\n\nMit dem Avitec-Angebot beginnen\n\nBesichtige zunächst deinen Eingang und "
+    },
+    {
+      "article_id": "article:9278d88c5eecd7161914d5c3",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "allationsunterlagen für den Fachbetrieb.\n\nDas von Avitec beschriebene Set enthält eine Außenstation und me"
+    },
+    {
+      "article_id": "article:9278d88c5eecd7161914d5c3",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n vom Bedienplatz\n\nKompatibilität bestätigen\n\nDas Avitec-Beispiel enthält laut Anbieter einen Transformator. Berück"
+    },
+    {
+      "article_id": "article:9278d88c5eecd7161914d5c3",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "enstationen passend zur Wohnung\n\nFür das konkrete Avitec-Beispiel werden Innenstationen mit einer Bilddiagonale von"
+    },
+    {
+      "article_id": "article:9278d88c5eecd7161914d5c3",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "fner\n\nIn der Produktbeschreibung des untersuchten Avitec-Sets wird ein zuschaltbarer elektrischer Türöffner erw"
+    },
+    {
+      "article_id": "article:9278d88c5eecd7161914d5c3",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ummern und die Liste der enthaltenen Komponenten. Avitec nennt für das betrachtete Beispiel einen Transfor"
+    },
+    {
+      "article_id": "article:9278d88c5eecd7161914d5c3",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "bweichungen für die Korrektur.\n\nFazit\n\nWähle eine Avitec-Türsprechanlage mit Kamera anhand des tatsächlich benötigten Setu"
+    },
+    {
+      "article_id": "article:7545485ff8f1bae2d759feaa",
+      "rule": "EMPFOHLENE_GETRENNTSCHREIBUNG",
+      "message": "Empfehlung: Möchten Sie die Schreibweise \"frei stehende\" verwenden?",
+      "excerpt": "usammen planen. Siedle bietet beispielsweise eine freistehende Kommunikationsstele mit Briefkastengehäuse an. Ob"
+    },
+    {
+      "article_id": "article:2860782364b3440ba9272f98",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nen Technik am Hauseingang ausgewählt werden. Die DoorLine Cam wird vom Hersteller Telegärtner Elektronik al"
+    },
+    {
+      "article_id": "article:2860782364b3440ba9272f98",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ersteller Telegärtner Elektronik als Ergänzung zu DoorLine-Modellen um eine Kamerafunktion beschrieben. Kläre deshalb"
+    },
+    {
+      "article_id": "article:2860782364b3440ba9272f98",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "auf verändern soll.\n\nLaut Telegärtner besitzt die DoorLine Cam die Möglichkeit zum Anschluss eines Klingelta"
+    },
+    {
+      "article_id": "article:2860782364b3440ba9272f98",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "elefon oder Smartphone\n\nTelegärtner nennt für die DoorLine Cam die Bildübertragung an ein FRITZ!Fon. Wenn du"
+    },
+    {
+      "article_id": "article:2860782364b3440ba9272f98",
+      "rule": "DE_SENTENCE_WHITESPACE",
+      "message": "Fügen Sie zwischen Sätzen ein Leerzeichen ein.",
+      "excerpt": "die DoorLine Cam die Bildübertragung an ein FRITZ!Fon. Wenn du deine vorhandenen Telefone auch zur Anze"
+    },
+    {
+      "article_id": "article:2860782364b3440ba9272f98",
+      "rule": "DE_SENTENCE_WHITESPACE",
+      "message": "Fügen Sie zwischen Sätzen ein Leerzeichen ein.",
+      "excerpt": "elegärtner führt die Bildübertragung an ein FRITZ!Fon ausdrücklich auf. Prüfe die Bedienung anhand der "
+    },
+    {
+      "article_id": "article:2860782364b3440ba9272f98",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "den willst.\n\nVerbindung mit dem Heimnetzwerk\n\nDie DoorLine Cam wird von Telegärtner als Gerät ohne Cloud-Zwa"
+    },
+    {
+      "article_id": "article:2860782364b3440ba9272f98",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rüfen\n\nBitte um ein Angebot, das die vorgesehenen DoorLine-Komponenten konkret aufführt. Telegärtner bietet die DoorLine"
+    },
+    {
+      "article_id": "article:2860782364b3440ba9272f98",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ponenten konkret aufführt. Telegärtner bietet die DoorLine Cam als Erweiterung von DoorLine-Modellen an. Prü"
+    },
+    {
+      "article_id": "article:2860782364b3440ba9272f98",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rtner bietet die DoorLine Cam als Erweiterung von DoorLine-Modellen an. Prüfe daher, ob alle für das gewünschte Gespr"
+    },
+    {
+      "article_id": "article:2860782364b3440ba9272f98",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n Türkommunikation. Der Hersteller beschreibt die DoorLine Cam als Erweiterung seiner DoorLine-Modelle um ei"
+    },
+    {
+      "article_id": "article:2860782364b3440ba9272f98",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eschreibt die DoorLine Cam als Erweiterung seiner DoorLine-Modelle um eine Kamerafunktion. Deshalb solltest du das K"
+    }
+  ],
   "publish_allowed": false
 }
