@@ -71,7 +71,7 @@ OFFICIAL_SPECIALIST_TERMS = {
 # Do not auto-correct immutable manufacturer names into unrelated dictionary words.
 HOBBY_FIRST_PARTY_SPELLINGS = {
     # Original LT68 run 51023105058: verified manufacturer and original model spellings.
-    'wera.de': frozenset({'Wera', 'Bicycle', 'TORX', 'TORX-Schrauben', 'TORX-Winkelschlüssel', 'Micro', 'Micro-Reihe', 'Electronics', 'Phillips', 'BO', 'IPR', 'Microstix-Werkzeuge', 'Ausheber'}),
+    'wera.de': frozenset({'Wera', 'Bicycle', 'TX', 'TORX', 'TORX-Schrauben', 'TORX-Winkelschlüssel', 'Micro', 'Micro-Reihe', 'Electronics', 'Phillips', 'BO', 'IPR', 'Microstix-Werkzeuge', 'Microstix', 'Ausheber'}),
     # Original LT68 findings 48369475298; exact linked publisher and model spellings only.
     'prusa3d.com': frozenset({'Prusa', 'CORE', 'One'}),
     'help.prusa3d.com': frozenset({'Prusa', 'Prusa-Dokumentation', 'PrusaSlicer', 'PETG', 'MSLA'}),
