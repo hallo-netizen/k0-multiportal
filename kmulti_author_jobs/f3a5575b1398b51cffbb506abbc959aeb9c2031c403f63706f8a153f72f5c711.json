@@ -2,80 +2,226 @@
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "portal_id": "hobby_depot",
   "source_batch_sha256": "f3a5575b1398b51cffbb506abbc959aeb9c2031c403f63706f8a153f72f5c711",
+  "status": "WAITING_ORIGINAL_CHAT_AUTHOR_REVISION",
   "owner": "KMULTI_HOBBY_AUTHOR",
-  "status": "LIVE_HOBBY_AUTHOR_REPAIR_QUEUED",
-  "reason": "ORIGINAL_LT68_AUTHOR_REPAIR_REQUIRED",
-  "actual_qa_owner_failure_groups": [
+  "original_article_ids": [
+    "article:5008085023b89c1b6d8a2740",
+    "article:11e1dfb8c6521d53eb6d7a03",
+    "article:be560ffff5410dc239f628b2"
+  ],
+  "current_original_wordpress_articles": [
+    {
+      "article_id": "article:5008085023b89c1b6d8a2740",
+      "original_five_fields": {
+        "title": "Fahrradwerkzeugsets von Wera nach Ausstattung auswählen",
+        "target_keyword": "wera fahrrad werkzeug set",
+        "category": "radfahren-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "778dcd0d561d02c2ffde457220e8743368393951935cb5f0aa7d1fdab883cefd"
+      },
+      "current_html_sha256": "f3cbe8a7ea5088fcb9d599deaf383ebbd6c5f5059fb668ec9b13499c50b2ad12"
+    },
     {
       "article_id": "article:11e1dfb8c6521d53eb6d7a03",
+      "original_five_fields": {
+        "title": "Feinmechanikerwerkzeug für präzise Arbeiten auswählen",
+        "target_keyword": "feinmechaniker werkzeug",
+        "category": "heimwerken-vergleich-kaufberatung",
+        "article_type": "Beratung",
+        "plan_slot": "17dc24c196b799b8a176fa6138a55a71a3f340364dc742b040aa1525735828f3"
+      },
+      "current_html_sha256": "be177fd3b0183875d8ba3878e15519169c7198dfee1975aac344b9f2625a31c7"
+    },
+    {
+      "article_id": "article:be560ffff5410dc239f628b2",
+      "original_five_fields": {
+        "title": "Anleitung zum Aufbau eines BILLY Regals",
+        "target_keyword": "billy regal anleitung",
+        "category": "heimwerken-montieren-reparieren",
+        "article_type": "Anleitung",
+        "plan_slot": "54598134be6a3f8cb7d95e84a951164b14f493c06cc6ffef931cb015c5d6ad9d"
+      },
+      "current_html_sha256": "be424dc6808a7ddf416a849a1d01d5bc70a11a0788914efe0369375c47355b50"
+    }
+  ],
+  "actual_qa_owner_failure_groups": [
+    {
+      "original_rule_owner": "structural_checker",
       "findings": [
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 3231,
-          "length": 2,
-          "replacements": [
-            "TOD",
-            "TV",
-            "TAG",
-            "TSV",
-            "TAL",
-            "TOR",
-            "TYP",
-            "MTV",
-            "RTL",
-            "TuS",
-            "ATP",
-            "ETH",
-            "THAI",
-            "TIM",
-            "TÜR",
-            "UTC",
-            "ATV",
-            "ETA",
-            "TC",
-            "TCP"
-          ]
+          "article_id": "article:5008085023b89c1b6d8a2740",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "f3cbe8a7ea5088fcb9d599deaf383ebbd6c5f5059fb668ec9b13499c50b2ad12",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/radfahren-vergleich-kaufberatung/",
+                "role": "parent_category",
+                "actual_link_text": "Beratung Radfahren",
+                "expected_wordpress_category_name": "",
+                "category_slug": "radfahren-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/radfahren-ausrustung-wartung/",
+                "role": "semantic_related",
+                "actual_link_text": "Ausrüstung & Wartung",
+                "expected_wordpress_category_name": "",
+                "category_slug": "radfahren-ausrustung-wartung",
+                "exact": false
+              },
+              {
+                "href": "/category/radfahren-touren-training/",
+                "role": "further_information",
+                "actual_link_text": "Touren & Training",
+                "expected_wordpress_category_name": "",
+                "category_slug": "radfahren-touren-training",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4203,
-          "length": 9,
-          "replacements": [
-            "Phillips",
-            "Philips",
-            "Phyllis",
-            "Phyllits",
-            "Filips",
-            "Phillip"
-          ]
+          "article_id": "article:5008085023b89c1b6d8a2740",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "f3cbe8a7ea5088fcb9d599deaf383ebbd6c5f5059fb668ec9b13499c50b2ad12"
+          }
         },
         {
-          "rule_id": "GERMAN_SPELLER_RULE",
-          "message": "Möglicher Tippfehler gefunden.",
-          "offset": 4235,
-          "length": 4,
-          "replacements": [
-            "IP",
-            "IRA",
-            "IPA",
-            "IR",
-            "PR",
-            "IPCC",
-            "IPS",
-            "IRC",
-            "IRQ",
-            "CPR",
-            "IPEX",
-            "IPF",
-            "IPP",
-            "IPTV",
-            "IPs",
-            "IPv4",
-            "IPv6",
-            "NPR"
-          ]
+          "article_id": "article:11e1dfb8c6521d53eb6d7a03",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "be177fd3b0183875d8ba3878e15519169c7198dfee1975aac344b9f2625a31c7",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/heimwerken-vergleich-kaufberatung/",
+                "role": "parent_category",
+                "actual_link_text": "Beratung Heimwerken",
+                "expected_wordpress_category_name": "",
+                "category_slug": "heimwerken-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/heimwerken-werkstatt-projektpraxis/",
+                "role": "semantic_related",
+                "actual_link_text": "Werkstatt & Projektpraxis",
+                "expected_wordpress_category_name": "",
+                "category_slug": "heimwerken-werkstatt-projektpraxis",
+                "exact": false
+              },
+              {
+                "href": "/category/heimwerken-einstieg-werkzeug-sicherheit/",
+                "role": "further_information",
+                "actual_link_text": "Einstieg, Werkzeug & Sicherheit",
+                "expected_wordpress_category_name": "",
+                "category_slug": "heimwerken-einstieg-werkzeug-sicherheit",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:11e1dfb8c6521d53eb6d7a03",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "be177fd3b0183875d8ba3878e15519169c7198dfee1975aac344b9f2625a31c7"
+          }
+        },
+        {
+          "article_id": "article:be560ffff5410dc239f628b2",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "be424dc6808a7ddf416a849a1d01d5bc70a11a0788914efe0369375c47355b50",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/heimwerken-montieren-reparieren/",
+                "role": "parent_category",
+                "actual_link_text": "Montieren & Reparieren",
+                "expected_wordpress_category_name": "",
+                "category_slug": "heimwerken-montieren-reparieren",
+                "exact": false
+              },
+              {
+                "href": "/category/heimwerken-messen-bohren-befestigen/",
+                "role": "semantic_related",
+                "actual_link_text": "Messen, Bohren & Befestigen",
+                "expected_wordpress_category_name": "",
+                "category_slug": "heimwerken-messen-bohren-befestigen",
+                "exact": false
+              },
+              {
+                "href": "/category/heimwerken-kleine-bauprojekte/",
+                "role": "further_information",
+                "actual_link_text": "Kleine Bauprojekte",
+                "expected_wordpress_category_name": "",
+                "category_slug": "heimwerken-kleine-bauprojekte",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:be560ffff5410dc239f628b2",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "be424dc6808a7ddf416a849a1d01d5bc70a11a0788914efe0369375c47355b50"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:11e1dfb8c6521d53eb6d7a03",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "be177fd3b0183875d8ba3878e15519169c7198dfee1975aac344b9f2625a31c7"
+          }
         }
       ]
     }
@@ -83,6 +229,261 @@
   "next_submission_same_existing_file": "kmulti_author_drafts/f3a5575b1398b51cffbb506abbc959aeb9c2031c403f63706f8a153f72f5c711.json",
   "return_to_existing_kmulti_intake_on_file_update": true,
   "rewrite_original_five_fields_allowed": false,
+  "additional_keyword_or_type_decision": false,
   "quality_approved": false,
-  "publish_allowed": false
+  "publish_allowed": false,
+  "full_original_qa_failure_groups": [
+    {
+      "original_rule_owner": "structural_checker",
+      "findings": [
+        {
+          "article_id": "article:5008085023b89c1b6d8a2740",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "f3cbe8a7ea5088fcb9d599deaf383ebbd6c5f5059fb668ec9b13499c50b2ad12",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/radfahren-vergleich-kaufberatung/",
+                "role": "parent_category",
+                "actual_link_text": "Beratung Radfahren",
+                "expected_wordpress_category_name": "",
+                "category_slug": "radfahren-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/radfahren-ausrustung-wartung/",
+                "role": "semantic_related",
+                "actual_link_text": "Ausrüstung & Wartung",
+                "expected_wordpress_category_name": "",
+                "category_slug": "radfahren-ausrustung-wartung",
+                "exact": false
+              },
+              {
+                "href": "/category/radfahren-touren-training/",
+                "role": "further_information",
+                "actual_link_text": "Touren & Training",
+                "expected_wordpress_category_name": "",
+                "category_slug": "radfahren-touren-training",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:5008085023b89c1b6d8a2740",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "f3cbe8a7ea5088fcb9d599deaf383ebbd6c5f5059fb668ec9b13499c50b2ad12"
+          }
+        },
+        {
+          "article_id": "article:11e1dfb8c6521d53eb6d7a03",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "be177fd3b0183875d8ba3878e15519169c7198dfee1975aac344b9f2625a31c7",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/heimwerken-vergleich-kaufberatung/",
+                "role": "parent_category",
+                "actual_link_text": "Beratung Heimwerken",
+                "expected_wordpress_category_name": "",
+                "category_slug": "heimwerken-vergleich-kaufberatung",
+                "exact": false
+              },
+              {
+                "href": "/category/heimwerken-werkstatt-projektpraxis/",
+                "role": "semantic_related",
+                "actual_link_text": "Werkstatt & Projektpraxis",
+                "expected_wordpress_category_name": "",
+                "category_slug": "heimwerken-werkstatt-projektpraxis",
+                "exact": false
+              },
+              {
+                "href": "/category/heimwerken-einstieg-werkzeug-sicherheit/",
+                "role": "further_information",
+                "actual_link_text": "Einstieg, Werkzeug & Sicherheit",
+                "expected_wordpress_category_name": "",
+                "category_slug": "heimwerken-einstieg-werkzeug-sicherheit",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:11e1dfb8c6521d53eb6d7a03",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "be177fd3b0183875d8ba3878e15519169c7198dfee1975aac344b9f2625a31c7"
+          }
+        },
+        {
+          "article_id": "article:be560ffff5410dc239f628b2",
+          "rule_id": "links.bound_pairs_exact",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "three_distinct_original_wordpress_paths_and_exact_canonical_link_text",
+            "actual_pass": false,
+            "article_html_sha256": "be424dc6808a7ddf416a849a1d01d5bc70a11a0788914efe0369375c47355b50",
+            "duplicate_internal_link_destinations": [],
+            "actual_distinct_destination_count": 3,
+            "expected_distinct_destination_count": 3,
+            "link_text_rule_revision": "CANONICAL_CATEGORY_LINK_TEXT_20261204",
+            "actual_link_text_pairs": [
+              {
+                "href": "/category/heimwerken-montieren-reparieren/",
+                "role": "parent_category",
+                "actual_link_text": "Montieren & Reparieren",
+                "expected_wordpress_category_name": "",
+                "category_slug": "heimwerken-montieren-reparieren",
+                "exact": false
+              },
+              {
+                "href": "/category/heimwerken-messen-bohren-befestigen/",
+                "role": "semantic_related",
+                "actual_link_text": "Messen, Bohren & Befestigen",
+                "expected_wordpress_category_name": "",
+                "category_slug": "heimwerken-messen-bohren-befestigen",
+                "exact": false
+              },
+              {
+                "href": "/category/heimwerken-kleine-bauprojekte/",
+                "role": "further_information",
+                "actual_link_text": "Kleine Bauprojekte",
+                "expected_wordpress_category_name": "",
+                "category_slug": "heimwerken-kleine-bauprojekte",
+                "exact": false
+              }
+            ],
+            "repair_requirement": "Use exactly 3 distinct verified internal categories; each visible anchor must equal its exact official WordPress category name. Rewrite the complete surrounding sentence in natural grammatical German with a meaningful thematic connection to the target, not a generic filler such as den passenden Themenbereich. Return to the original author; retain the verified href and original assignment. The existing editorial reviewer assesses thematic fit and natural wording in the same review."
+          }
+        },
+        {
+          "article_id": "article:be560ffff5410dc239f628b2",
+          "rule_id": "links.registry_active",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "structural_checker",
+            "proof_kind": "original_wp_link_registry_verified",
+            "actual_pass": false,
+            "article_html_sha256": "be424dc6808a7ddf416a849a1d01d5bc70a11a0788914efe0369375c47355b50"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "integrity_guard",
+      "findings": [
+        {
+          "article_id": "article:5008085023b89c1b6d8a2740",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "f3cbe8a7ea5088fcb9d599deaf383ebbd6c5f5059fb668ec9b13499c50b2ad12"
+          }
+        },
+        {
+          "article_id": "article:5008085023b89c1b6d8a2740",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "f3cbe8a7ea5088fcb9d599deaf383ebbd6c5f5059fb668ec9b13499c50b2ad12"
+          }
+        },
+        {
+          "article_id": "article:11e1dfb8c6521d53eb6d7a03",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "be177fd3b0183875d8ba3878e15519169c7198dfee1975aac344b9f2625a31c7"
+          }
+        },
+        {
+          "article_id": "article:11e1dfb8c6521d53eb6d7a03",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "be177fd3b0183875d8ba3878e15519169c7198dfee1975aac344b9f2625a31c7"
+          }
+        },
+        {
+          "article_id": "article:be560ffff5410dc239f628b2",
+          "rule_id": "integrity.wave2_contract",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "actual_kmulti_source_language_links_and_sections",
+            "actual_pass": false,
+            "article_html_sha256": "be424dc6808a7ddf416a849a1d01d5bc70a11a0788914efe0369375c47355b50"
+          }
+        },
+        {
+          "article_id": "article:be560ffff5410dc239f628b2",
+          "rule_id": "integrity.link_registry_hash",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "integrity_guard",
+            "proof_kind": "hash_of_original_verified_wp_registry",
+            "actual_pass": false,
+            "article_html_sha256": "be424dc6808a7ddf416a849a1d01d5bc70a11a0788914efe0369375c47355b50"
+          }
+        }
+      ]
+    },
+    {
+      "original_rule_owner": "editorial_checker",
+      "findings": [
+        {
+          "article_id": "article:11e1dfb8c6521d53eb6d7a03",
+          "rule_id": "heading.intent_binding",
+          "evidence": {
+            "checked_by": "ORIGINAL_HOBBY_SINGLE_GROUPED_QUALITY_OWNER",
+            "original_owner": "editorial_checker",
+            "proof_kind": "heading_content_lexical_match_plus_editorial_signoff",
+            "actual_pass": false,
+            "article_html_sha256": "be177fd3b0183875d8ba3878e15519169c7198dfee1975aac344b9f2625a31c7"
+          }
+        }
+      ]
+    }
+  ],
+  "missing_original_qa_owner_groups": []
 }
