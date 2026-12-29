@@ -168,10 +168,21 @@ HOBBY_FIRST_PARTY_SPELLINGS = {
 # Exact spelling of names in verified original Hab source references.
 # Keep the normal spelling rule active for all unrelated words and sources.
 HAB_SOURCE_PRODUCT_SPELLINGS = {
+    # Current Hab original-source receipt 1e1c7688; real LT68 findings run 52554099382.
+    # Exact first-party proper names, model abbreviations and regular German compounds only.
+    'https://www.philips.de/c-p/DES9402VDP_12/welcomeeye-lite-2-7-touchscreen-gegensprechanlage-mit-videofunktion': frozenset({'WelcomeEye', 'Lite'}),
+    'https://www.axis.com/de-de/products/axis-p3407-ve': frozenset({'Axis', 'NEMA', 'Axis-Modell'}),
+    'https://www.axis.com/de-de/products/axis-q3548-lve': frozenset({'Axis', 'LVE', 'PoE', 'Axis-Modelle'}),
+    'https://www.axis.com/de-de/products/axis-m3126-lve': frozenset({'Axis', 'LVE', 'Turret', 'Turret-Kamera', 'Turret-Kameras', 'Turret-Bauform', 'Turret-Design', 'Axis-Beispiel'}),
+    'https://www.doorline-tuersprechanlagen.de/doorline-smart-home': frozenset({'DoorLine-Lösung'}),
+    'https://www.cyphy.kaist.ac.kr/research/lapd': frozenset({'CyPhy-Forschungsprojekt', 'CyPhy-Projekts', 'CyPhy-Forschenden', 'CyPhy-Forschung'}),
+    'https://www.komtronik.de/s-h-o-p/set-s/prestige-vision-kit-s-video/': frozenset({'Balcom', 'Balcom-Anlage', 'Balcom-System', 'Balcom-Angebots'}),
+    'https://de.rothenberger.com/de-de/produktnews/rocam-mini-hd/': frozenset({'ROTHENBERGER', 'ROCAM-System', 'ROCAM'}),
+    'https://de.rothenberger.com/de-de/produkte/rohrinspektionskamera-o150mm/rocam-mini-hd-monitor-1000003921/': frozenset({'ROTHENBERGER', 'ROCAM', 'ROCAM-MINI-HD-Monitors'}),
     # Original LT68 findings 51311587944; exact names and regular compounds from captured first-party product pages.
     'https://www.tp-link.com/de/home-networking/cloud-camera/tapo-c200/v3/': frozenset({'Tapo', 'Tapo-Modell', 'Tapo-Beispiel'}),
     'https://www.avitec24.de/tuersprechanlage-sprechanlage-mit-kamera/a-100099': frozenset({'Avitec', 'Avitec-Set', 'Avitec-Angebot', 'Avitec-Beispiel', 'Avitec-Sets', 'Avitec-Türsprechanlage'}),
-    'https://www.doorline-tuersprechanlagen.de/produkte/videotuerklingeln/doorline-cam': frozenset({'DoorLine', 'DoorLine-Modellen', 'DoorLine-Komponenten', 'DoorLine-Modelle'}),
+    'https://www.doorline-tuersprechanlagen.de/produkte/videotuerklingeln/doorline-cam': frozenset({'DoorLine', 'DoorLine-Modellen', 'DoorLine-Komponenten', 'DoorLine-Modelle', 'DoorLine-Anlage', 'DoorLine-Beispiel'}),
     # Actual original LT68 findings run 51020687554; exact verified source-bound spellings.
     'https://assets.legrand.com/general/legrand-fr/pc/cam%C3%A9ra%20ext%C3%A9rieure.pdf': frozenset({'NOC-PRO'}),
     'https://www.ezviz.com/de/product/EP7/60745': frozenset({'EZVIZ'}),
