@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "1e1c76886dac3732f6e9dd4b7abad7870f4a2a54867be87b6aa22bf510f9546a",
   "original_article_ids": [
     "article:ed6707e337adbce80807def0",
@@ -25,8 +26,14 @@
     "article:5f5fa059a34d09b84a3c974a",
     "article:fef47d04be13f69b796f1786"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:e6e74f614c0e0d7142d58fbf\",\"findings\":[{\"evidence\":{\"ratio\":0.7142857142857143,\"scored_units\":7},\"rule_id\":\"facts.trace_lexical_support\"}],\"plan_slot\":\"e3b5e0665ca3795cd20ddbc67d7bc0b2a2b1a456daf73f5ccaed109ba36f14a4\",\"rule_ids\":[\"facts.trace_lexical_support\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:e86d3ff4a29d5cca9a16405b",
+      "rule": "FRAGEZEICHEN_STATT_PUNKT",
+      "message": "Falls es sich um eine Frage handelt, sollte sie mit einem Fragezeichen enden.",
+      "excerpt": "ndigkeit vor jeder Änderung mit der Hausverwaltung. Unter Türöffner & Zutritt findest du ergänzende H"
+    }
+  ],
   "publish_allowed": false
 }
