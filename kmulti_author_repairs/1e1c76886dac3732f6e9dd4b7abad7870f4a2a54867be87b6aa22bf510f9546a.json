@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "1e1c76886dac3732f6e9dd4b7abad7870f4a2a54867be87b6aa22bf510f9546a",
   "original_article_ids": [
     "article:ed6707e337adbce80807def0",
@@ -25,8 +26,728 @@
     "article:5f5fa059a34d09b84a3c974a",
     "article:fef47d04be13f69b796f1786"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:aa34e378998c172b4aac2cf1\",\"findings\":[{\"evidence\":{\"first_words\":18,\"target_overlap\":false},\"rule_id\":\"intro.orientation_sentence\"}],\"plan_slot\":\"8a1e7996baf96fe256a6e143d32e5691e85f0d64f4a87d4b4ea8303fcb9e3656\",\"rule_ids\":[\"intro.orientation_sentence\"]},{\"article_id\":\"article:4eac8cc3d4a62d3aae76efcf\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"aussen\",\"aussenbereich\",\"beschädigung\",\"kamera\",\"schutz\",\"schützen\",\"witterung\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"90ce937074c25a66c26a76e8ec125b66bf5d276272f5b828b170d76e94142217\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:f3f532c6501b82f071397907\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"funktionen jenseits der gehäuseform\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"8586fc63a30473fe515ea1c22480664b0e177aa82c847943753f94f9cd0c6765\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:ed6707e337adbce80807def0",
+      "rule": "COMPOUND_INFINITIV_RULE",
+      "message": "Wenn der erweiterte Infinitiv von dem Verb 'stehenbleiben' abgeleitet ist, sollte er zusammengeschrieben werden.",
+      "excerpt": " an den verschiedenen üblichen Stellen probeweise stehen zu bleiben.\n\nDer Hersteller nennt für die Linse seiner Außen"
+    },
+    {
+      "article_id": "article:ed6707e337adbce80807def0",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "der beide Aufgaben betroffen sind. Berücksichtige außerdem die Benutzung des Eingangs zu verschiedenen Jahre"
+    },
+    {
+      "article_id": "article:e86d3ff4a29d5cca9a16405b",
+      "rule": "FRAGEZEICHEN_STATT_PUNKT",
+      "message": "Falls es sich um eine Frage handelt, sollte sie mit einem Fragezeichen enden.",
+      "excerpt": "ndigkeit vor jeder Änderung mit der Hausverwaltung. In Türöffner & Zutritt findest du ergänzende Hinw"
+    },
+    {
+      "article_id": "article:06686ddbcf3924db86a8ac51",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "hör zur IP-Installation als auch unterschiedliche Stationsbauformen. Wähle die konkrete Zusammenstellung anhand deine"
+    },
+    {
+      "article_id": "article:891fb0b2b3e94800b204d189",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Separater Montageort\n\nBild am Taster\n\nKlingelruf\n\nTasteranbindung\n\nRuf auslösen\n\nBildanzeige\n\nPassender Monitor\n\nBi"
+    },
+    {
+      "article_id": "article:891fb0b2b3e94800b204d189",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " die Erweiterung vorhandener Modelle als auch den Tasteranschluss. Prüfe das Zusammenspiel für deine genaue Ausführ"
+    },
+    {
+      "article_id": "article:e6e74f614c0e0d7142d58fbf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "deo\n\nLichtbedingungen\n\nEigener Eingang\n\nGespräch\n\nMikrofonprüfung\n\nUmgebungsgeräusche\n\nBedienung\n\nNutzungserfahrung"
+    },
+    {
+      "article_id": "article:e6e74f614c0e0d7142d58fbf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "stand\n\nDie Stiftung Warentest berücksichtigte die Mikrofonqualität. Setze beim Vergleich also Bild und Gespräch nich"
+    },
+    {
+      "article_id": "article:e6e74f614c0e0d7142d58fbf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " der Stiftung Warentest auch eine Beurteilung der Mikrofonqualität. Vergleiche deshalb beim Lesen eines Testberichts"
+    },
+    {
+      "article_id": "article:aa34e378998c172b4aac2cf1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "retes Modellbeispiel dokumentiert Philips für die WelcomeEye Lite 2 eine Zweidrahtverbindung zwischen Türstati"
+    },
+    {
+      "article_id": "article:aa34e378998c172b4aac2cf1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "lbeispiel dokumentiert Philips für die WelcomeEye Lite 2 eine Zweidrahtverbindung zwischen Türstation un"
+    },
+    {
+      "article_id": "article:aa34e378998c172b4aac2cf1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Kauf fachlich beurteilen.\n\nPhilips beschreibt die WelcomeEye Lite 2 mit einer Zweidrahtverbindung zwischen Auß"
+    },
+    {
+      "article_id": "article:aa34e378998c172b4aac2cf1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ch beurteilen.\n\nPhilips beschreibt die WelcomeEye Lite 2 mit einer Zweidrahtverbindung zwischen Außensta"
+    },
+    {
+      "article_id": "article:aa34e378998c172b4aac2cf1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "edarf\n\nMontage\n\nTürstation\n\nLieferumfang\n\nFür die WelcomeEye Lite 2 dokumentiert Philips RFID-Ausweise. Prüfe "
+    },
+    {
+      "article_id": "article:aa34e378998c172b4aac2cf1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "age\n\nTürstation\n\nLieferumfang\n\nFür die WelcomeEye Lite 2 dokumentiert Philips RFID-Ausweise. Prüfe die f"
+    },
+    {
+      "article_id": "article:aa34e378998c172b4aac2cf1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ktionen.\n\nTüröffner und zusätzliche Ausweise\n\nDie WelcomeEye Lite 2 kann nach Angaben von Philips bis zu zehn "
+    },
+    {
+      "article_id": "article:aa34e378998c172b4aac2cf1",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "üröffner und zusätzliche Ausweise\n\nDie WelcomeEye Lite 2 kann nach Angaben von Philips bis zu zehn RFID-"
+    },
+    {
+      "article_id": "article:4eac8cc3d4a62d3aae76efcf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "uswahl eines geeigneten Gehäuses und Montageorts. Axis beschreibt die P3407-VE als gegen Vandalismus und"
+    },
+    {
+      "article_id": "article:4eac8cc3d4a62d3aae76efcf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " das Gerät dort voraussichtlich ausgesetzt wäre.\n\nAxis dokumentiert für dieses Modell die Schutzklassifi"
+    },
+    {
+      "article_id": "article:4eac8cc3d4a62d3aae76efcf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Modell die Schutzklassifizierungen IP66, IK10 und NEMA 4X. Diese Angaben beziehen sich auf das betreffen"
+    },
+    {
+      "article_id": "article:4eac8cc3d4a62d3aae76efcf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erstandsfähiges Gehäuse auswählen\n\nDer Hersteller Axis beschreibt die P3407-VE als vandalismusgeschützt "
+    },
+    {
+      "article_id": "article:4eac8cc3d4a62d3aae76efcf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\n\nWartung\n\nZugänglichkeit\n\nFachgerechter Service\n\nAxis beschreibt bei der Q3548-LVE eine Erkennung von B"
+    },
+    {
+      "article_id": "article:4eac8cc3d4a62d3aae76efcf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "hgerechter Service\n\nAxis beschreibt bei der Q3548-LVE eine Erkennung von Bildverdeckungen. Prüfe hierfü"
+    },
+    {
+      "article_id": "article:4eac8cc3d4a62d3aae76efcf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " den Montagevorgaben erklären. Das zuvor genannte Axis-Modell besitzt laut Dokumentation mehrere solcher Klassi"
+    },
+    {
+      "article_id": "article:4eac8cc3d4a62d3aae76efcf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e Betreuung auf.\n\nBildstörungen und Privatsphäre\n\nAxis beschreibt bei der Q3548-LVE eine Erkennung, wenn"
+    },
+    {
+      "article_id": "article:4eac8cc3d4a62d3aae76efcf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n und Privatsphäre\n\nAxis beschreibt bei der Q3548-LVE eine Erkennung, wenn das Bild verdeckt wird. Erku"
+    },
+    {
+      "article_id": "article:4eac8cc3d4a62d3aae76efcf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "unktionen erklären. Die als stoßfest beschriebene Axis P3407-VE verdeutlicht, dass die Gehäuseeigenschaf"
+    },
+    {
+      "article_id": "article:4eac8cc3d4a62d3aae76efcf",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eltbedingungen und der benötigten Robustheit aus. Axis nennt bei der P3407-VE konkrete Gehäuseschutzklas"
+    },
+    {
+      "article_id": "article:fcaebed0a1358f4f084ab617",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "nung mit dem passenden Taster prüfen. Organisiere außerdem die Zuständigkeit für spätere Störungen und Änder"
+    },
+    {
+      "article_id": "article:18e38ed5a2771a4537ae5447",
+      "rule": "DE_SENTENCE_WHITESPACE",
+      "message": "Fügen Sie zwischen Sätzen ein Leerzeichen ein.",
+      "excerpt": "rtner kann die DoorLine Cam das Bild an ein FRITZ!Fon übertragen. Diese Information betrifft das beschr"
+    },
+    {
+      "article_id": "article:18e38ed5a2771a4537ae5447",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " der Geräte. Lass für deine konkrete Telefon- und Routerausführung klären, wie die Bildanzeige beim Klingeln erfolgt"
+    },
+    {
+      "article_id": "article:18e38ed5a2771a4537ae5447",
+      "rule": "DE_SENTENCE_WHITESPACE",
+      "message": "Fügen Sie zwischen Sätzen ein Leerzeichen ein.",
+      "excerpt": "uf\n\nDECT-Telefon\n\nRuf am Platz\n\nKamerabild\n\nFRITZ!Fon\n\nBildanzeige\n\nVerbindung\n\nFRITZ!Box\n\nGeräteabstim"
+    },
+    {
+      "article_id": "article:18e38ed5a2771a4537ae5447",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "\nDECT und WLAN an der FRITZ!Box\n\nDie beschriebene DoorLine-Lösung kommuniziert über WLAN und DECT mit der FRITZ!Box"
+    },
+    {
+      "article_id": "article:18e38ed5a2771a4537ae5447",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "erden. Telegärtner beschreibt die Übertragung des DoorLine-Bildes an ein FRITZ!Fon. Kläre daraus nicht nur die Gerä"
+    },
+    {
+      "article_id": "article:18e38ed5a2771a4537ae5447",
+      "rule": "DE_SENTENCE_WHITESPACE",
+      "message": "Fügen Sie zwischen Sätzen ein Leerzeichen ein.",
+      "excerpt": " die Übertragung des DoorLine-Bildes an ein FRITZ!Fon. Kläre daraus nicht nur die Gerätefamilie, sonder"
+    },
+    {
+      "article_id": "article:068b138cbdb8e3f3258360e0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ass sich keine Kamera in einem Raum befindet. Das CyPhy-Forschungsprojekt weist darauf hin, dass vorhandene Smartphone-Sens"
+    },
+    {
+      "article_id": "article:068b138cbdb8e3f3258360e0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ersonen Vorwürfe zu erheben.\n\nDie Forschenden des CyPhy-Projekts beschreiben Fehlalarme bei der untersuchten Smart"
+    },
+    {
+      "article_id": "article:068b138cbdb8e3f3258360e0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " noch wenig über den praktischen Nutzen aus.\n\nDas CyPhy-Forschungsprojekt erläutert, dass vorhandene Smartphone-Sensoren ni"
+    },
+    {
+      "article_id": "article:068b138cbdb8e3f3258360e0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ändige Anlaufstelle\n\nAuch der optische Ansatz des CyPhy-Projekts kann Kameras übersehen. Verwechsle eine Suche nic"
+    },
+    {
+      "article_id": "article:068b138cbdb8e3f3258360e0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nach Blickrichtung und Gerät. Die Forschenden des CyPhy-Projekts weisen darauf hin, dass versteckte Kameras bei ih"
+    },
+    {
+      "article_id": "article:068b138cbdb8e3f3258360e0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bei einem konkreten Verdacht weiter vorgehen\n\nDie CyPhy-Forschenden nennen Fehlalarme als ein Problem ihrer Suchmetho"
+    },
+    {
+      "article_id": "article:068b138cbdb8e3f3258360e0",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": ", dass keine versteckte Kamera vorhanden ist. Die CyPhy-Forschung dokumentiert ausdrücklich Schwierigkeiten durch u"
+    },
+    {
+      "article_id": "article:8f64369b1e287a7b69ab1467",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bei einer Balcom Türsprechanlage mit Kamera solltest du besonders "
+    },
+    {
+      "article_id": "article:8f64369b1e287a7b69ab1467",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Innenmonitor zusammen betrachten.\n\nVergleiche bei Balcom die konkrete Systemtechnik und nicht nur die äuße"
+    },
+    {
+      "article_id": "article:8f64369b1e287a7b69ab1467",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "temtechnik und nicht nur die äußere Bauform.\n\nDie Balcom-Anlage eindeutig identifizieren\n\nSuche in den Unterlagen"
+    },
+    {
+      "article_id": "article:8f64369b1e287a7b69ab1467",
+      "rule": "DE_AGREEMENT",
+      "message": "Möglicherweise passen das Nomen und die Wörter, die das Nomen beschreiben, grammatisch nicht zusammen.",
+      "excerpt": " Anschlussprinzip klären\n\nDie Produktbeschreibung des Prestige Vision Kits nennt die Systemtechnik 4+N. Verwende"
+    },
+    {
+      "article_id": "article:8f64369b1e287a7b69ab1467",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "öchtest, kläre die Kompatibilität zum gewünschten Balcom-System. Überlasse die Prüfung und Herstellung der elektr"
+    },
+    {
+      "article_id": "article:8f64369b1e287a7b69ab1467",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rlich sind. Wenn ein anderes System innerhalb des Balcom-Angebots infrage kommt, vergleiche dessen Voraussetzungen "
+    },
+    {
+      "article_id": "article:8f64369b1e287a7b69ab1467",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "der tatsächlich gewählten Teile auf.\n\nFazit\n\nEine Balcom Türsprechanlage mit Kamera solltest du anhand der"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Turret-Kamera bedeutet auf Deutsch sinngemäß eine Kamera in ein"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "sinngemäß eine Kamera in einer kleinen Turm- oder Revolverkopfbauform. Die Bezeichnung beschreibt das Gehäusedesign und"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "estimmte Übertragungs- oder Aufzeichnungstechnik. Axis bezeichnet seine M3126-LVE beispielsweise als Dom"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Aufzeichnungstechnik. Axis bezeichnet seine M3126-LVE beispielsweise als Dome-Kamera mit Turret-Bauform"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eine M3126-LVE beispielsweise als Dome-Kamera mit Turret-Bauform. Wenn du in einer Produktbeschreibung auf diesen "
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "er tatsächlich angebotenen Kamera unterscheiden.\n\nTurret beschreibt das Design der Kamera, nicht automatis"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "r Kamera, nicht automatisch ihre Funktionen.\n\nWas Turret bei einer Kamera bedeutet\n\nDer englische Begriff "
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " bei einer Kamera bedeutet\n\nDer englische Begriff Turret bezeichnet eine Turmform beziehungsweise einen dr"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ufig jedes so bezeichnete Gerät besitzen müsste.\n\nAxis führt die M3126-LVE als Dome-Kamera im Turret-Des"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nete Gerät besitzen müsste.\n\nAxis führt die M3126-LVE als Dome-Kamera im Turret-Design. Das Beispiel ve"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ste.\n\nAxis führt die M3126-LVE als Dome-Kamera im Turret-Design. Das Beispiel verdeutlicht, dass die Begriffe in "
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ie Hausüberwachung. Betrachte bei einer konkreten Turret-Kamera vor allem das Produktbild und die vorgesehenen Mö"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "leiten.\n\nBauform und Kameraausrichtung\n\nBei einer Turret-Kamera interessiert dich möglicherweise vor allem die An"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Modell an deinem Montageort passt.\n\nFür die M3126-LVE nennt Axis Montagemöglichkeiten im Innen- und Auß"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "deinem Montageort passt.\n\nFür die M3126-LVE nennt Axis Montagemöglichkeiten im Innen- und Außenbereich. "
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ung beliebiger Kameras, die ebenfalls den Begriff Turret im Namen führen.\n\nWenn du dich zwischen verschied"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "timmen.\n\nBegriff\n\nBeschreibung\n\nKonkrete Prüfung\n\nTurret\n\nGehäusedesign\n\nProduktabbildung\n\nDome\n\nHerstelle"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ngabe\n\nAußenbereich\n\nEinsatzort\n\nMontagevorgaben\n\nAxis führt die M3126-LVE als Dome-Kamera im Turret-Des"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Einsatzort\n\nMontagevorgaben\n\nAxis führt die M3126-LVE als Dome-Kamera im Turret-Design. Die Bezeichnung"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "aben\n\nAxis führt die M3126-LVE als Dome-Kamera im Turret-Design. Die Bezeichnungen können sich also ergänzen.\n\nDe"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rgänzen.\n\nDer Blickwinkel als eigene Eigenschaft\n\nAxis gibt für die M3126-LVE ein Sichtfeld von 130 Grad"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "l als eigene Eigenschaft\n\nAxis gibt für die M3126-LVE ein Sichtfeld von 130 Grad an. Der Wert beschreib"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "us keine allgemein gültige Gradzahl für sämtliche Turret-Kameras ab. Vergleiche stattdessen die Angaben der Geräte"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "VERB_FEM_SUBST",
+      "message": "Bitte prüfen Sie, ob \"Frage\" hier als Nomen gebraucht wird und daher großgeschrieben werden muss.",
+      "excerpt": "zur Erfassung eines Außenbereichs vorgesehen ist, frage gezielt nach den Montagevorgaben für diesen Ort. "
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "en ist.\n\nWas du beim Lesen eines Angebots prüfst\n\nAxis bezeichnet das Modell M3126-LVE als Dome-Kamera m"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Angebots prüfst\n\nAxis bezeichnet das Modell M3126-LVE als Dome-Kamera mit Turret-Design. Wenn du solche"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "zeichnet das Modell M3126-LVE als Dome-Kamera mit Turret-Design. Wenn du solche kombinierten Bezeichnungen in and"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "keine besondere deutsche Übersetzung des Begriffs Turret im Gerätenamen verwenden. Wenn du die Bezeichnung"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ür die Gehäuseform verwendet werden.\n\nFazit\n\nEine Turret-Kamera ist auf Deutsch sinngemäß eine Kamera mit turmart"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "menklatur kann variieren, wie die Bezeichnung der Axis M3126-LVE als Dome-Kamera im Turret-Design zeigt."
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ann variieren, wie die Bezeichnung der Axis M3126-LVE als Dome-Kamera im Turret-Design zeigt. Der Begri"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bezeichnung der Axis M3126-LVE als Dome-Kamera im Turret-Design zeigt. Der Begriff allein sagt nicht, welche Ansc"
+    },
+    {
+      "article_id": "article:f3f532c6501b82f071397907",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "gevorgaben und das gewünschte Sichtfeld getrennt. Axis nennt bei seinem Modell beispielsweise einen best"
+    },
+    {
+      "article_id": "article:887db403a1b583539eaec9b9",
+      "rule": "DE_REPEATEDWORDS_AUSSERDEM",
+      "message": "Dieses Wort kommt in einem nahe gelegenen vorherigen Satz bereits vor. Verwenden Sie ein Synonym, um Ihren Text abwechslungsreicher zu gestalten, außer die Wiederholung ist beabsichtigt.",
+      "excerpt": "\n\nBei der Planung mehrerer Kameraorte solltest du außerdem den gesamten Betreuungsaufwand bedenken. Entschei"
+    },
+    {
+      "article_id": "article:e79d73e41854da3712f5561d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nden Eingang infrage kommt. Die Möglichkeit eines Tasteranschlusses allein beantwortet noch nicht alle Fragen zur vor"
+    },
+    {
+      "article_id": "article:e79d73e41854da3712f5561d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " die DoorLine Cam als Ergänzung einer bestehenden DoorLine-Anlage um die Kamerafunktion. Besprich bei der Auswahl, "
+    },
+    {
+      "article_id": "article:e79d73e41854da3712f5561d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Line Cam bietet nach Herstellerbeschreibung einen Tasteranschluss. Lass dir für dein konkretes Vorhaben erläutern, "
+    },
+    {
+      "article_id": "article:e79d73e41854da3712f5561d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " die bereits in der Türstation enthalten ist. Das DoorLine-Beispiel dokumentiert eine Erweiterung vorhandener DoorLin"
+    },
+    {
+      "article_id": "article:e79d73e41854da3712f5561d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " einen sinnvollen Kamerablick von der gewünschten Tasterposition abweicht. Die DoorLine Cam ist ein dokumentiertes"
+    },
+    {
+      "article_id": "article:e79d73e41854da3712f5561d",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " für eine Ergänzung eines vorhandenen Systems mit Tasteranschluss.\n\nLass die vorgesehene Zusammenstellung für deine"
+    },
+    {
+      "article_id": "article:b29b124f19be5197d8aea24c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": ", ohne unnötige angrenzende Bereiche zu erfassen. Axis nennt bei der M3126-LVE beispielsweise ein Sichtf"
+    },
+    {
+      "article_id": "article:b29b124f19be5197d8aea24c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "de Bereiche zu erfassen. Axis nennt bei der M3126-LVE beispielsweise ein Sichtfeld von 130 Grad. Ein br"
+    },
+    {
+      "article_id": "article:b29b124f19be5197d8aea24c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "e, parkende Fahrzeuge und die üblichen Laufwege.\n\nAxis nennt für die M3126-LVE ein Sichtfeld von 130 Gra"
+    },
+    {
+      "article_id": "article:b29b124f19be5197d8aea24c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " die üblichen Laufwege.\n\nAxis nennt für die M3126-LVE ein Sichtfeld von 130 Grad. Vergleiche bei der Ka"
+    },
+    {
+      "article_id": "article:b29b124f19be5197d8aea24c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "robe in der eigenen Zufahrt\n\nBei dem Beispiel von Axis ist der dokumentierte Bildwinkel ein konkretes Au"
+    },
+    {
+      "article_id": "article:b29b124f19be5197d8aea24c",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "h einem möglichst großen Sichtfeld auswählen. Das Axis-Beispiel zeigt eine konkrete Modellangabe zum Bildwinkel. "
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "rts und der gewünschten Bildfunktionen auswählen. Axis nennt bei der Q3548-LVE sowohl Gleichstrom als au"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "ildfunktionen auswählen. Axis nennt bei der Q3548-LVE sowohl Gleichstrom als auch Power over Ethernet a"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "etzen oder zusätzliche Geräte einbauen möchtest.\n\nAxis gibt für seine Q3548-LVE als Versorgungsoptionen "
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "äte einbauen möchtest.\n\nAxis gibt für seine Q3548-LVE als Versorgungsoptionen Gleichstrom und PoE an. D"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Q3548-LVE als Versorgungsoptionen Gleichstrom und PoE an. Die Auswahl der passenden Versorgung sollte s"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "wählen\n\nBei der Dome-Kamera P3407-VE dokumentiert Axis die Schutzklassen IP66, IK10 und NEMA 4X. Verglei"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "okumentiert Axis die Schutzklassen IP66, IK10 und NEMA 4X. Vergleiche bei einer Außenmontage solche konk"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "iel\n\nAuswahlprüfung\n\nVersorgung\n\nGleichstrom oder PoE\n\nAnschlussplanung\n\nGehäuse\n\nSchutzklassifizierung"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "zeige\n\nAufzeichnung\n\nBediengerät\n\nKompatibilität\n\nAxis dokumentiert für die P3407-VE konkrete Schutzklas"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nen Ansicht tatsächlich wahrnehmen möchtest.\n\nDie Axis Q3548-LVE verfügt laut Hersteller über eine Funkt"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": " tatsächlich wahrnehmen möchtest.\n\nDie Axis Q3548-LVE verfügt laut Hersteller über eine Funktion zur Er"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Abnahme kontrollieren\n\nDie Versorgung einer Q3548-LVE kann laut Axis über Gleichstrom oder PoE erfolgen"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "llieren\n\nDie Versorgung einer Q3548-LVE kann laut Axis über Gleichstrom oder PoE erfolgen. Lass bei eine"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "er Q3548-LVE kann laut Axis über Gleichstrom oder PoE erfolgen. Lass bei einem Angebot für diese Ausfüh"
+    },
+    {
+      "article_id": "article:5f5fa059a34d09b84a3c974a",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "mgebung und des gewünschten Bildes auswählen. Die Axis-Modelle zeigen anhand der Angaben zur Versorgung und den "
+    },
+    {
+      "article_id": "article:fef47d04be13f69b796f1786",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n und sichtbare Auffälligkeiten zu dokumentieren. ROTHENBERGER nennt bei seinem ROCAM-System für das Modul 20/16"
+    },
+    {
+      "article_id": "article:fef47d04be13f69b796f1786",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "n zu dokumentieren. ROTHENBERGER nennt bei seinem ROCAM-System für das Modul 20/16 HD einen Rohrdurchmesserberei"
+    },
+    {
+      "article_id": "article:fef47d04be13f69b796f1786",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "le, die der Fachbetrieb genauer betrachten soll.\n\nROTHENBERGER gibt für ein Modul seiner Rohrinspektionskamera e"
+    },
+    {
+      "article_id": "article:fef47d04be13f69b796f1786",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "egutachtet werden können.\n\nDas Modul 25/22 HD von ROTHENBERGER verfügt laut Hersteller über eine Kabellänge von "
+    },
+    {
+      "article_id": "article:fef47d04be13f69b796f1786",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nung\n\nErgebnis\n\nDokumentation\n\nWeitere Maßnahmen\n\nROTHENBERGER nennt beim Modul 25/22 HD eine Kabellänge von 22 "
+    },
+    {
+      "article_id": "article:fef47d04be13f69b796f1786",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "Bilder und sichtbare Auffälligkeiten\n\nDer Monitor ROCAM MINI HD unterstützt laut ROTHENBERGER die Dokumen"
+    },
+    {
+      "article_id": "article:fef47d04be13f69b796f1786",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "eiten\n\nDer Monitor ROCAM MINI HD unterstützt laut ROTHENBERGER die Dokumentation mit einem integrierten Schadens"
+    },
+    {
+      "article_id": "article:fef47d04be13f69b796f1786",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nahmen besprechen\n\nDie Dokumentationsfunktion des ROCAM-MINI-HD-Monitors ist ein Beispiel für die geordnete Erfassung sich"
+    },
+    {
+      "article_id": "article:fef47d04be13f69b796f1786",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nglichen Rohrabschnitts nachvollziehen zu können. ROTHENBERGER führt beim ROCAM-System verschiedene Angaben zur "
+    },
+    {
+      "article_id": "article:fef47d04be13f69b796f1786",
+      "rule": "GERMAN_SPELLER_RULE",
+      "message": "Möglicher Tippfehler gefunden.",
+      "excerpt": "nachvollziehen zu können. ROTHENBERGER führt beim ROCAM-System verschiedene Angaben zur geeigneten Rohrgröße und"
+    }
+  ],
   "publish_allowed": false
 }
