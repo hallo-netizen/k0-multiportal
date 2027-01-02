@@ -1,6 +1,7 @@
 {
   "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
   "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "owner": "KMULTI_HAB_AUTHOR",
   "source_batch_sha256": "b9fcae9871121e74366c7e22d3777f9174d499229fedacf1bde17c2ab05ec566",
   "original_article_ids": [
     "article:02b78384cf345b456e939944",
@@ -20,8 +21,20 @@
     "article:0762e00beb9b0557174fb44f",
     "article:cc901c1e06854d8520f188f2"
   ],
-  "owner": "KMULTI_HAB_AUTHOR",
-  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:b1717ebb4b30720ebc06a729\",\"findings\":[{\"evidence\":{\"minimum\":0.1,\"ratio\":0.09906759906759907},\"rule_id\":\"conclusion.type_minimum_ratio\"}],\"plan_slot\":\"7a1cbc26fd4311e732698a339c41792d686be14cc5f2942cde83bb7a1960dc01\",\"rule_ids\":[\"conclusion.type_minimum_ratio\"]}]",
-  "attempt": 1,
+  "reason": "LANGUAGETOOL_6_8_FINDINGS",
+  "findings": [
+    {
+      "article_id": "article:fb7861880a8ae85f7c4cf430",
+      "rule": "FRAGEZEICHEN_STATT_PUNKT",
+      "message": "Falls es sich um eine Frage handelt, sollte sie mit einem Fragezeichen enden.",
+      "excerpt": "r, lass dir eine vollständige Alternative anbieten. Bitte um eine Auskunft zu den Kosten und zum Umfa"
+    },
+    {
+      "article_id": "article:cc901c1e06854d8520f188f2",
+      "rule": "FRAGEZEICHEN_STATT_PUNKT",
+      "message": "Falls es sich um eine Frage handelt, sollte sie mit einem Fragezeichen enden.",
+      "excerpt": "e diese bei der Entscheidung berücksichtigt werden. Bitte bei Schäden auch um Hinweise zur Dokumentat"
+    }
+  ],
   "publish_allowed": false
 }
