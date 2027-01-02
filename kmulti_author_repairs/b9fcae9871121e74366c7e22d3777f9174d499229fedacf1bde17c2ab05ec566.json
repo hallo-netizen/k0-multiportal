@@ -1,0 +1,27 @@
+{
+  "contract": "KMULTI_EXISTING_AUTHOR_REWRITE_REQUEST_V1",
+  "status": "REPAIR_REQUIRED_AT_SAME_AUTHOR",
+  "source_batch_sha256": "b9fcae9871121e74366c7e22d3777f9174d499229fedacf1bde17c2ab05ec566",
+  "original_article_ids": [
+    "article:02b78384cf345b456e939944",
+    "article:47bf709b69e5746b1c97bb32",
+    "article:12e2479454f252b5c21b4f77",
+    "article:d5c952f47fbabe276e59c4bc",
+    "article:196774f0c8bace71a343fe67",
+    "article:a34ecb44d463d5542c791598",
+    "article:3bf9d34a9974a459e71a6e5c",
+    "article:b1717ebb4b30720ebc06a729",
+    "article:b918eb153d917d5835b8acae",
+    "article:19268eb7a988b87bde6172be",
+    "article:64136976e1a2790319578bfd",
+    "article:c957ea0ec4712c0746e5ca54",
+    "article:1c7a0e0965a4d1b15fb4cb2d",
+    "article:fb7861880a8ae85f7c4cf430",
+    "article:0762e00beb9b0557174fb44f",
+    "article:cc901c1e06854d8520f188f2"
+  ],
+  "owner": "KMULTI_HAB_AUTHOR",
+  "reason": "HAB_ORIGINAL_HARD_SUBSET_FAILED:[{\"article_id\":\"article:02b78384cf345b456e939944\",\"findings\":[{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"auswählen\",\"infrarot\",\"kamera\",\"kameras\",\"nachtsicht\",\"unsichtbarem\",\"unsichtbaren\"]},\"rule_id\":\"heading.intent_binding\"}],\"plan_slot\":\"74a9b8e21d7dc2343fbee0e0b174e6011137e1f69cfad5eafdcdaffac9ed1bc2\",\"rule_ids\":[\"heading.intent_binding\"]},{\"article_id\":\"article:47bf709b69e5746b1c97bb32\",\"findings\":[{\"evidence\":{\"unsupported_numbers\":[{\"number\":\"70\",\"unit\":\"Für die Videoversion der Serie 70 gibt Koch einen Farbbildschirm \"},{\"number\":\"70\",\"unit\":\"Die Sprechstellen der Serie 70 lassen sich nach Angaben von Koch \"},{\"number\":\"70\",\"unit\":\"Bei einer vollständigen Modernisierung sollten Außenstation, Vers\"}]},\"rule_id\":\"facts.numeric_claim_supported\"}],\"plan_slot\":\"91d4f8c7df0cd47e654f3709456797ff3bca40b3aa79b3d95cb0f9f6978e3dfd\",\"rule_ids\":[\"facts.numeric_claim_supported\"]},{\"article_id\":\"article:d5c952f47fbabe276e59c4bc\",\"findings\":[{\"evidence\":{\"prose_units\":21,\"untraced_unit_samples\":[\"Die Montageform darf nicht die einzige Auswahlentscheidung sein. Wenn ein b\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"}],\"plan_slot\":\"aa9288e53eb18869b1241a0ba57443f7659e8dea222455fcf9031cb674f50dcb\",\"rule_ids\":[\"facts.visible_unit_fact_refs\"]},{\"article_id\":\"article:b1717ebb4b30720ebc06a729\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"montageplatz und privatsphäre\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"7a1cbc26fd4311e732698a339c41792d686be14cc5f2942cde83bb7a1960dc01\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]},{\"article_id\":\"article:19268eb7a988b87bde6172be\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"was bei zweifeln zu tun ist\"]},\"rule_id\":\"heading.natural_concrete_section_language\"},{\"evidence\":{\"relevant_headings\":[],\"title_tokens\":[\"eingang\",\"erlaubt\",\"kamera\"]},\"rule_id\":\"heading.intent_binding\"},{\"evidence\":{\"prose_units\":24,\"untraced_unit_samples\":[\"Bei einer konkreten Beschwerde ist es sinnvoll, die zuständige Datenschutza\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"}],\"plan_slot\":\"740c1925545400e24cce677728fd2eceb7b81f7fe0f940e82d0c452dfbbc2240\",\"rule_ids\":[\"heading.natural_concrete_section_language\",\"heading.intent_binding\",\"facts.visible_unit_fact_refs\"]},{\"article_id\":\"article:1c7a0e0965a4d1b15fb4cb2d\",\"findings\":[{\"evidence\":{\"prose_units\":21,\"untraced_unit_samples\":[\"Wer wiederholt Beschädigungen am eigenen Fahrzeug feststellt, kann den Zust\"]},\"rule_id\":\"facts.visible_unit_fact_refs\"}],\"plan_slot\":\"52f2cb4230ed20045afe2bb2e8ea6280c5c49772bbbeb3ab2e817daa90a330c5\",\"rule_ids\":[\"facts.visible_unit_fact_refs\"]},{\"article_id\":\"article:cc901c1e06854d8520f188f2\",\"findings\":[{\"evidence\":{\"headings_not_supported_by_section\":[\"vor dem kauf alternativen vergleichen\"]},\"rule_id\":\"heading.natural_concrete_section_language\"}],\"plan_slot\":\"d0eac5b541a84bf34424ae78a87b4d585946a5dfaba5e5ecfeb8164915e136a7\",\"rule_ids\":[\"heading.natural_concrete_section_language\"]}]",
+  "attempt": 1,
+  "publish_allowed": false
+}
