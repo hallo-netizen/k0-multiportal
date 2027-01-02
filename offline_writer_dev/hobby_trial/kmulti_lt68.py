@@ -18,6 +18,35 @@ ENGINE='LanguageTool 6.8'
 # Exact, independently documented sports term. This is the single LT owner
 # decision, not a later editorial or release re-check.
 OFFICIAL_SPECIALIST_TERMS = {
+    # Genuine LT68 findings run 53313476375, verified original research receipt dec0f542.
+    # Exact proper names and documented terms/regular compounds only, no grammar exclusion.
+    'Birkenreiser': 'https://de.wikipedia.org/wiki/Reisig',
+    'Lyocell': 'https://de.wikipedia.org/wiki/Lyocell',
+    'Ginsterzweige': 'https://de.wikipedia.org/wiki/Besenbinder',
+    'Ginsterzweigen': 'https://de.wikipedia.org/wiki/Besenbinder',
+    'Makita': 'https://de.wikipedia.org/wiki/Makita',
+    'Makita-Werkzeug': 'https://de.wikipedia.org/wiki/Makita',
+    'Knebels': 'https://de.wikipedia.org/wiki/Knebel_(Werkzeug)',
+    'Centerlock': 'https://www.parktool.com/en-int/blog/repair-help/disc-brake-rotor-removal-installation',
+    'Centerlock-Bremsscheibe': 'https://www.parktool.com/en-int/blog/repair-help/disc-brake-rotor-removal-installation',
+    'Centerlock-Ring': 'https://www.parktool.com/en-int/blog/repair-help/disc-brake-rotor-removal-installation',
+    'Wera-Werkzeug': 'https://www.wera.de/de/werkzeuge/werkzeug-typen/schraubendreher',
+    'LUVETT': 'https://www.luvett.de/wc-sitz-scharnier',
+    'TopFix': 'https://www.luvett.de/befestigung/befestigungsscharnier-c0102g_123456904_1887',
+    'TopFix-Befestigung': 'https://www.luvett.de/befestigung/befestigungsscharnier-c0102g_123456904_1887',
+    'TopFix-System': 'https://www.luvett.de/befestigung/befestigungsscharnier-c0102g_123456904_1887',
+    'FastFix': 'https://www.luvett.de/wc-sitz-scharnier',
+    'Bitset': 'https://geizhals.de/kraftwerk-bitset-steckschluesselsatz-inkl-werkzeugbox-403-400-000-a3739925.html',
+    'Snap-on': 'https://en.wikipedia.org/wiki/Snap-on',
+    'Snap-on-Werkzeug': 'https://en.wikipedia.org/wiki/Snap-on',
+    'kwb': 'https://de.wikipedia.org/wiki/Einhell_Germany',
+    'kwb-Werkzeug': 'https://de.wikipedia.org/wiki/Einhell_Germany',
+    'kwb-Zubehör': 'https://de.wikipedia.org/wiki/Einhell_Germany',
+    'SDS-plus': 'https://geizhals.de/kwb-cross-tip-sds-plus-hammerbohrer-10x150x210mm-261510-a2825136.html',
+    'SDS-plus-Hammerbohrer': 'https://geizhals.de/kwb-cross-tip-sds-plus-hammerbohrer-10x150x210mm-261510-a2825136.html',
+    'USM': 'https://de.wikipedia.org/wiki/USM_Haller',
+    'USM-Möbel': 'https://de.wikipedia.org/wiki/USM_Haller',
+    'USM-System': 'https://de.wikipedia.org/wiki/USM_Haller',
     # Exact frozen Hab WordPress category label; genuine LT68 finding run 51020687554.
     'PoE-Netzwerk': 'https://hab-und-bewahr.de/category/c23-poe-netzwerk-fuer-kameras-und-sensoren-richtig-planen-97700fccca/',
     # Original LT68 findings 48369475298; exact specialist names verified in original sources.
